@@ -4,6 +4,8 @@ As of 2026-11-25, **63/66 reviewed local research candidates, 1,720 chunks, 3 bo
 
 The index identifies books by name and canonical position and summarizes the local evidence. Exact candidate and evidence identities are retained privately. This documentation contains no raw candidate bundles.
 
+Canonical positions 13–15 remain open. The [remaining-books section](M9_BIBLE_CHUNKING_RESEARCH.md#remaining-books) records verified partial progress for 1 Chronicles, 2 Chronicles, and Ezra separately from the accepted-book totals.
+
 | Canonical position | Book | Chunks | Local evidence |
 |---:|---|---:|---|
 | 1 | Genesis | 55 | Final check |

@@ -4,6 +4,16 @@ M9 is a research effort toward an open-source Bible knowledge graph. It develops
 
 As of 2026-11-25, **63/66 Protestant Bible books are accepted as reviewed local research candidates, comprising 1,720 chunks. Three books remain and zero are scholar-ready.** The [canonical-order book index](M9_BOOK_INDEX.md) identifies the retained versions. Candidate acceptance is reversible and does not authorize production retrieval, public source release or canonical promotion. This documentation contains no raw candidate bundles.
 
+## Remaining books
+
+The November 25, 2026 checkpoint and subsequent verified language review record partial progress for the three remaining books. The campaign is paused at this milestone.
+
+- **1 Chronicles.** The controller verified 64 of 72 provisional alternative assessments against the saved readings and source contexts. Final merger comparisons, the whole-book rival and two boundary shifts remain open. The published totals exclude these working assessments.
+- **2 Chronicles.** The L016 language review covered 49 source and argument roles, 33 context fields, 257 dependency links and scoped applications, and 11 original-to-current function comparisons. The next passage review, L017, had 40 of 53 body roles verified. Delivery of those contexts to readers and book-level review remain open.
+- **Ezra.** Independent review verified five additional findings and open questions, including 78 recorded evidence frames. The review retained open questions about chapter 10. The whole-book strategy and its two-part rival remain under review.
+
+These counts measure different review tasks. The canonical-order book index counts a book and its chunks only after local acceptance.
+
 ## Revelation
 
 Revelation adds 14 Greek anchor chunks at canonical position 66. The separate WEB Classic map has 14 units. C-map1 is a provisional research choice for tracing narrated acts, agents, and responses in context. B-map1 retains a strong 20-unit alternative for questions about individual scenes and speakers. All six maps remain available for comparison and appeal.
