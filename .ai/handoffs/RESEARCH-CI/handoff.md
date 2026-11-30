@@ -21,7 +21,7 @@
 ## Files changed
 
 - CI profile selection and two whole-Bible research validators.
-- Targeted regression checks, integration test invocation, and documentation.
+- Targeted regression checks, integration test invocation, exact test-prerequisite reporting, and documentation.
 
 ## Decisions made
 

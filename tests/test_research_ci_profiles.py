@@ -8,7 +8,7 @@ from pathlib import Path
 import pytest
 import yaml
 
-from scripts import validate_all, validate_t464_multi_model_decision_docket as docket
+from scripts import run_profiled_pytest, validate_all, validate_t464_multi_model_decision_docket as docket
 from scripts import validate_whole_bible_candidate_workflow as campaign
 
 
@@ -228,3 +228,21 @@ def test_m5_archival_conflict_is_pinned_and_fails_strictly(research_snapshot, mo
     assert any("M5_gemini_thinking: registry" in err for err in docket.validate(root))
     matrix.write_bytes(matrix.read_bytes() + b"\n")
     assert any("M5_gemini_thinking: registry" in err for err in docket.validate(root, research_blockers=[]))
+
+
+def test_only_exact_missing_historical_and_native_tests_are_deferred(tmp_path):
+    runner = run_profiled_pytest
+    helper = tmp_path / runner.HOSEA_DIR / "rematerialize_semantic_prose_v8.py"
+    helper.parent.mkdir(parents=True)
+    helper.write_text("# historical helper present\n", encoding="utf-8")
+    command, blockers = runner.test_command(True, tmp_path, windows=False)
+    assert runner.WINDOWS_TEST in blockers
+    assert "tests/test_hos_semantic_prose_rematerialization_v7_transaction.py" in blockers
+    assert all("_v8" not in name for name in blockers)
+    assert set(command[4:]) == {f"--ignore={name}" for name in blockers}
+    assert "tests/test_m7_corrective_review_contract.py" not in blockers
+    assert "tests/test_research_ci_profiles.py" not in blockers
+    assert runner.WINDOWS_TEST not in runner.research_test_blockers(tmp_path, windows=True)
+    strict_command, strict_blockers = runner.test_command(False, tmp_path, windows=False)
+    assert strict_command[1:] == ["-m", "pytest", "-q"]
+    assert strict_blockers == {}

@@ -6,6 +6,8 @@ The research profile validates the existing T464 comparison as historical eviden
 
 The archived M7 campaign also pins an older manifest digest and references a generated observation manifest absent from a clean CI checkout. Research CI reports these specific blockers for that exact campaign revision. Unexpected digest drift, missing tracked inputs, invalid records, and unsafe campaign configuration still fail validation.
 
+Research CI also reports exact tests it cannot collect without archived M7 Hosea helpers or a native Windows environment. It runs those Hosea tests when their helpers are available and runs the Windows test when the runner is Windows. Strict mode invokes pytest without those exceptions. Full promotion testing requires the archived helpers and the appropriate native environment for platform-specific tests.
+
 To validate promotion, run the `validate` workflow manually after selecting the exact branch or run this command in a checkout with the generated inputs:
 
 ```bash

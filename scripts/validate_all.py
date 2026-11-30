@@ -333,6 +333,7 @@ RESEARCH_CI_PATHS = {
     "AI_TABLE_OF_CONTENTS.md",
     "README.md",
     "scripts/validate_all.py",
+    "scripts/run_profiled_pytest.py",
     "scripts/validate_t464_multi_model_decision_docket.py",
     "scripts/validate_whole_bible_candidate_workflow.py",
     "tests/test_control_plane.py",

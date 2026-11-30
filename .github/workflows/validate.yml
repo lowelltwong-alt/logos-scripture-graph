@@ -68,5 +68,7 @@ jobs:
       - name: DATA_MAP freshness (post-ingest)
         run: python scripts/generate_data_map.py --check
 
-      - name: Tests
-        run: python -m pytest -q
+      - name: Tests with scoped CI profile
+        env:
+          VALIDATION_BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: python scripts/run_profiled_pytest.py
