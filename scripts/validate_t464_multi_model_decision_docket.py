@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import re
 import sys
@@ -97,8 +98,13 @@ def _active_models(manifest: dict[str, Any]) -> list[str]:
 def _assert_non_authorizing(row: dict[str, Any], label: str, errors: list[str]) -> None:
     if row.get("non_authorizing") is not True:
         errors.append(f"{label}: non_authorizing must be true")
-    if row.get("promotion_authority") not in {None, "none"}:
-        errors.append(f"{label}: promotion_authority must be none")
+    _assert_no_authority(row, label, errors)
+
+
+def _assert_no_authority(row: dict[str, Any], label: str, errors: list[str]) -> None:
+    for key in ("promotion_authority", "atlas_promotion_authority"):
+        if row.get(key) not in (None, "none"):
+            errors.append(f"{label}: {key} must be none")
     forbidden_truth = (
         "reviewed_gold",
         "chunk_output",
@@ -109,48 +115,166 @@ def _assert_non_authorizing(row: dict[str, Any], label: str, errors: list[str]) 
         "retrieval_truth",
         "vector_truth",
         "theology_authority",
+        "working_title_is_boundary_authority",
     )
     for key in forbidden_truth:
         if row.get(key) is True:
             errors.append(f"{label}: forbidden authority field {key}=true")
 
 
-def _validate_models(root: Path, active_models: list[str], errors: list[str]) -> None:
+RESEARCH_SLOTS = {
+    "M7_sol": ("pending_marathon_start", "corrective_rereview_in_progress"),
+    "M8_fable": ("pending_marathon_start", "marathon_in_progress"),
+}
+M7_ARCHIVED_PROGRESS_SHA256 = "32c2b6f582e3c4c18a3ac1393f2b6cac5c1a5c42eb0ac4cf44b6be2ff1e6d0b6"
+M5_ARCHIVED_MANIFEST_SHA256 = "88b2ea40e23ab2a199b0e2e171baba756d1e8caa1d36a0bbd6aeb6bb92f2b90d"
+ARCHIVED_COMPARISON_SHA256 = "e151cadf919ed3c3f146c75063f4ae26febdf62e74493eb0ff22c167e9790430"
+
+
+
+def _sha256(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def _classify_slots(
+    root: Path, manifest: dict[str, Any], active: list[str], errors: list[str], blockers: list[str] | None
+) -> set[str]:
+    if manifest.get("canon_promotion") != "forbidden_in_scratch":
+        errors.append("research CI requires canon_promotion: forbidden_in_scratch")
+    registry = manifest.get("models")
+    if not isinstance(registry, dict):
+        errors.append("manifest models must be a mapping")
+        return set()
+    research = set()
+    for model_id in active:
+        entry = registry.get(model_id)
+        if not isinstance(entry, dict) or entry.get("folder") != f"{model_id}/":
+            errors.append(f"manifest slot {model_id}: missing or misdirected model record")
+            continue
+        local_manifest = root / model_id / "model_manifest.yaml"
+        local_progress = root / model_id / "marathon_progress.yaml"
+        if not local_manifest.is_file() or not local_progress.is_file():
+            errors.append(f"{model_id}: missing model manifest or progress")
+            continue
+        metadata = _read_yaml(local_manifest)
+        progress = _read_yaml(local_progress)
+        if metadata.get("model_id") != model_id or progress.get("model_id") != model_id:
+            errors.append(f"{model_id}: model identity disagrees with its manifest or progress")
+            continue
+        registry_complete = entry.get("status") == "complete" and entry.get("books_completed") == entry.get("books_total") == 66
+        if registry_complete:
+            progress_complete = progress.get("marathon_status") == "complete" and progress.get("books_completed") == progress.get("books_total") == 66
+            if progress_complete and metadata.get("status") in {"complete", "marathon_complete"} and metadata.get("books_completed") == metadata.get("books_total") == 66:
+                continue
+            matrix = root / "comparison" / "model_agreement_matrix.yaml"
+            if (
+                blockers is not None and model_id == "M5_gemini_thinking" and progress_complete
+                and _sha256(local_manifest) == M5_ARCHIVED_MANIFEST_SHA256
+                and matrix.is_file() and _sha256(matrix) == ARCHIVED_COMPARISON_SHA256
+            ):
+                blockers.append("M5_gemini_thinking: archived comparison includes M5, but its model manifest conflicts with the completed progress record")
+                continue
+            errors.append(f"{model_id}: registry, model manifest and progress must agree on 66-book completion")
+            continue
+        expected = RESEARCH_SLOTS.get(model_id)
+        if blockers is None or expected is None:
+            errors.append(f"{model_id}: a declared complete 66-book slot is required")
+            continue
+        completed = metadata.get("books_completed")
+        progress_matches = progress.get("marathon_status") in {"in_progress", expected[1]} and progress.get("books_completed") == completed
+        archived_m7 = (
+            model_id == "M7_sol"
+            and progress.get("marathon_status") == "complete"
+            and progress.get("books_completed") == 66
+            and _sha256(local_progress) == M7_ARCHIVED_PROGRESS_SHA256
+        )
+        if (
+            entry.get("status") != expected[0]
+            or entry.get("books_completed") != 0
+            or entry.get("books_total") != 66
+            or metadata.get("status") != expected[1]
+            or type(completed) is not int
+            or not 0 <= completed < 66
+            or not (progress_matches or archived_m7)
+            or progress.get("books_total") != 66
+        ):
+            errors.append(f"{model_id}: inconsistent unfinished research identity, status, or reported coverage")
+            continue
+        if completed > sum(1 for path in (root / model_id).glob("book_chunks/*/chunks.jsonl") if path.is_file()):
+            errors.append(f"{model_id}: reported coverage exceeds available per-book evidence")
+            continue
+        for record, label in ((entry, f"registry slot {model_id}"), (metadata, _rel(local_manifest)), (progress, _rel(local_progress))):
+            _assert_research_non_authorizing(record, label, errors)
+        _validate_present_research_artifacts(root / model_id, errors)
+        if archived_m7:
+            blockers.append("M7_sol: archived 66-book progress conflicts with the active corrective rereview manifest")
+        research.add(model_id)
+    return research
+
+
+def _assert_research_non_authorizing(record: dict[str, Any], label: str, errors: list[str]) -> None:
+    for field in ("non_authorizing", "candidate_only"):
+        if field in record and record[field] is not True:
+            errors.append(f"{label}: {field} must be true")
+    _assert_no_authority(record, label, errors)
+
+
+def _validate_present_research_artifacts(folder: Path, errors: list[str]) -> None:
+    """Check present research outputs even when whole-Bible outputs cannot exist yet."""
+    chunks = sorted(folder.glob("book_chunks/*/chunks.jsonl"))
+    aggregate_files = [
+        folder / name for name in sorted(REQUIRED_MODEL_FILES) if name.endswith(".jsonl")
+    ]
+    for path in chunks + aggregate_files:
+        if not path.is_file():
+            continue
+        rows = _read_jsonl(path)
+        is_book = path.name == "chunks.jsonl"
+        if is_book and not rows:
+            errors.append(f"{_rel(path)}: present book chunk file must contain records")
+        for i, row in enumerate(rows, start=1):
+            label = f"{_rel(path)}:{i}"
+            if is_book and (row.get("book") != path.parent.name or row.get("model_id") != folder.name):
+                errors.append(f"{label}: record book and model must match its lane path")
+            _assert_research_non_authorizing(row, label, errors)
+
+
+def _validate_models(
+    root: Path,
+    active_models: list[str],
+    errors: list[str],
+    *,
+    research: set[str],
+    blockers: list[str],
+) -> None:
     canon = set(canonical_books())
     for model_id in active_models:
         folder = root / model_id
         if not folder.is_dir():
             errors.append(f"missing model folder {_rel(folder)}")
             continue
-        for filename in REQUIRED_MODEL_FILES:
+        missing_sink = blockers if model_id in research else errors
+        for filename in sorted(REQUIRED_MODEL_FILES):
             if not (folder / filename).is_file():
-                errors.append(f"missing {_rel(folder / filename)}")
+                missing_sink.append(f"missing {_rel(folder / filename)}")
         manifest_path = folder / "model_manifest.yaml"
         if manifest_path.is_file():
             model_manifest = _read_yaml(manifest_path)
             if model_manifest.get("model_id") != model_id:
                 errors.append(f"{_rel(manifest_path)}: model_id must be {model_id}")
-        book_dirs = {
-            path.name
-            for path in (folder / "book_chunks").iterdir()
-            if path.is_dir() and (path / "chunks.jsonl").is_file()
-        } if (folder / "book_chunks").is_dir() else set()
-        if book_dirs != canon:
-            missing = sorted(canon - book_dirs)
-            extra = sorted(book_dirs - canon)
-            if missing:
-                errors.append(f"{_rel(folder)}: missing canonical book chunks {missing[:10]}")
-            if extra:
-                errors.append(f"{_rel(folder)}: noncanonical book chunk dirs {extra}")
+        chunks = folder / "book_chunks"
+        book_dirs = {path.name for path in chunks.iterdir() if path.is_dir()} if chunks.is_dir() else set()
+        chunks_present = {book for book in book_dirs if (chunks / book / "chunks.jsonl").is_file()}
+        if missing_books := sorted(canon - chunks_present):
+            missing_sink.append(f"{_rel(folder)}: missing canonical book chunks ({len(missing_books)}): {missing_books}")
+        if extra_books := sorted(book_dirs - canon):
+            errors.append(f"{_rel(folder)}: noncanonical book chunk dirs {extra_books}")
         strategy_dir = folder / "book_strategy"
-        strategy_books = {path.stem for path in strategy_dir.glob("*.md")} if strategy_dir.is_dir() else set()
-        if strategy_books != canon:
-            missing = sorted(canon - strategy_books)
-            extra = sorted(strategy_books - canon)
-            if missing:
-                errors.append(f"{_rel(strategy_dir)}: missing strategies {missing[:10]}")
-            if extra:
-                errors.append(f"{_rel(strategy_dir)}: noncanonical strategies {extra}")
+        strategy_books = {path.stem for path in strategy_dir.glob("*.md") if path.is_file()}
+        if missing_strategies := sorted(canon - strategy_books):
+            missing_sink.append(f"{_rel(strategy_dir)}: missing strategies ({len(missing_strategies)}): {missing_strategies}")
+        if extra_strategies := sorted(strategy_books - canon):
+            errors.append(f"{_rel(strategy_dir)}: noncanonical strategies {extra_strategies}")
 
 
 def _validate_outputs(
@@ -246,7 +370,7 @@ def _validate_outputs(
             errors.append(f"{label}: source_id must reference agreement or delta ledger")
 
 
-def validate(root: Path = ROOT) -> list[str]:
+def validate(root: Path = ROOT, *, research_blockers: list[str] | None = None) -> list[str]:
     errors: list[str] = []
     scratch = root / ".ai" / "scratch" / "multi_model_bible_chunking"
     comparison = scratch / "comparison"
@@ -255,13 +379,22 @@ def validate(root: Path = ROOT) -> list[str]:
         return [f"missing {_rel(manifest_path)}"]
     manifest = _read_yaml(manifest_path)
     active_models = _active_models(manifest)
-    if len(active_models) < 6:
-        errors.append("T464 requires six active complete model slots")
+    if len(active_models) != len(set(active_models)):
+        errors.append("manifest active_slots contains duplicate model IDs")
+    if any(not re.fullmatch(r"M[0-9]+_[A-Za-z0-9_]+", model) for model in active_models):
+        errors.append("manifest active_slots contains an invalid model ID")
+        return errors
     stale_active = sorted(set(active_models).intersection(STALE_MODEL_IDS))
     if stale_active:
         errors.append(f"manifest active_slots contains stale model ids: {stale_active}")
 
-    _validate_models(scratch, active_models, errors)
+    blockers = research_blockers if research_blockers is not None else []
+    research = _classify_slots(scratch, manifest, active_models, errors, research_blockers)
+    comparison_models = [model for model in active_models if model not in research]
+    if len(comparison_models) < 6:
+        errors.append("T464 requires six active complete model slots")
+    blockers.extend(f"{model}: unfinished, excluded from the completed comparison" for model in sorted(research))
+    _validate_models(scratch, active_models, errors, research=research, blockers=blockers)
 
     for filename in REQUIRED_COMPARISON_FILES:
         if not (comparison / filename).is_file():
@@ -283,7 +416,7 @@ def validate(root: Path = ROOT) -> list[str]:
                 errors.append(f"{_rel(comparison / path)} contains stale model id {stale}")
 
     _validate_outputs(
-        active_models=active_models,
+        active_models=comparison_models,
         agreements=agreements,
         deltas=deltas,
         matrix=matrix,
@@ -296,13 +429,23 @@ def validate(root: Path = ROOT) -> list[str]:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.parse_args()
-    errors = validate()
+    parser.add_argument("--research-ci", action="store_true", help="Inventory explicitly unfinished slots without granting promotion readiness.")
+    args = parser.parse_args()
+    blockers = [] if args.research_ci else None
+    try:
+        errors = validate(research_blockers=blockers)
+    except (OSError, ValueError, yaml.YAMLError) as exc:
+        errors = [str(exc)]
     if errors:
         for error in errors:
             print(f"ERROR: {error}", file=sys.stderr)
         return 1
-    print("T464 multi-model comparison decision docket validation passed.")
+    if blockers:
+        print("T464 research CI: existing completed comparison validated. Promotion remains blocked.")
+        for item in blockers:
+            print(f"PROMOTION BLOCKER: {item}")
+    else:
+        print("T464 multi-model comparison decision docket validation passed.")
     return 0
 
 
