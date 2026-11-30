@@ -2,6 +2,7 @@
 """Validate the provider-neutral whole-Bible candidate campaign replay pack."""
 from __future__ import annotations
 
+import argparse
 import hashlib
 import json
 import re
@@ -29,6 +30,14 @@ M7_RUNTIME_EVIDENCE = M7_ROOT / "runtime" / "codex_adapter.yaml"
 M7_MODEL_MANIFEST = M7_ROOT / "model_manifest.yaml"
 CANON = ROOT / "config" / "canon" / "canonical_66_books.yaml"
 BUNDLE_REF = ".ai/scratch/multi_model_bible_chunking/M7_sol/checks/validate_book_completion_bundle.py"
+
+# The known public research snapshot cannot run or promote this campaign.
+# A different campaign or a third digest is an integrity failure in both modes.
+ARCHIVED_CAMPAIGN_SHA256 = "ad9aaf0ffbb704bfddf99a1679d8e9320a2b35f17e3a797f959afc8bdb1c9c83"
+ARCHIVED_MANIFEST_PIN = "sha256:e970a22ec2004484e5b06eb44a6fdccca63e4b5c478b485a334f873b47eef834"
+ARCHIVED_MANIFEST_OBSERVED = "sha256:afe132d1de4823b97e98d58724a9cd6ce0f1498caf29be90ff9b03fc8a5b85a5"
+OBSERVATION_MANIFEST = ROOT / "build/observation_substrate/current/scan_manifest.json"
+ARCHIVED_OBSERVATION_PIN = "sha256:9cfc4d0d0f1a2a215463ace6cb2ff179e4d94c835b7f81119a01a7dc890ae797"
 
 
 class WorkflowValidationError(ValueError):
@@ -436,11 +445,42 @@ def validate_adapter_and_family() -> None:
 
 
 
-def validate_live_campaign() -> None:
+def validate_pinned_input(path: Path, recorded: str, job_id: str, *, archived_campaign: bool) -> str | None:
+    """Classify only the known public-snapshot blockers; enforce all other pins."""
+    label = path.relative_to(ROOT).as_posix()
+    if (
+        archived_campaign
+        and path == OBSERVATION_MANIFEST
+        and recorded == ARCHIVED_OBSERVATION_PIN
+        and not (path.exists() or path.is_symlink())
+    ):
+        return f"generated observation manifest absent: {label} ({recorded})"
+    require(path.is_file(), f"{job_id}: pinned input missing: {label}")
+    actual = f"sha256:{digest(path)}"
+    if recorded == actual:
+        return None
+    if (
+        archived_campaign
+        and path == M7_MODEL_MANIFEST
+        and recorded == ARCHIVED_MANIFEST_PIN
+        and actual == ARCHIVED_MANIFEST_OBSERVED
+    ):
+        return f"archived M7 manifest mismatch: {label} (expected {recorded}; observed {actual})"
+    raise WorkflowValidationError(f"{job_id}: stale or placeholder input digest: {label}")
+
+
+def is_archived_research_campaign(campaign_bytes: bytes, *, research_ci: bool) -> bool:
+    return research_ci and hashlib.sha256(campaign_bytes).hexdigest() == ARCHIVED_CAMPAIGN_SHA256
+
+
+def validate_live_campaign(*, research_ci: bool = False) -> dict[str, list[str]]:
     require(M7_CAMPAIGN.is_file(), "live M7 campaign is missing")
     require(Path(ROOT / BUNDLE_REF).is_file(), "completion bundle is missing")
+    campaign_bytes = M7_CAMPAIGN.read_bytes()
+    archived_campaign = is_archived_research_campaign(campaign_bytes, research_ci=research_ci)
+    blocked_jobs: dict[str, list[str]] = {}
     try:
-        campaign = json.loads(M7_CAMPAIGN.read_text(encoding="utf-8"))
+        campaign = json.loads(campaign_bytes)
     except json.JSONDecodeError as exc:
         raise WorkflowValidationError(f"live M7 campaign is invalid JSON: {exc}") from exc
     require(isinstance(campaign, dict), "live M7 campaign must be an object")
@@ -514,8 +554,9 @@ def validate_live_campaign() -> None:
                 )
             else:
                 path = ROOT / value
-                require(path.is_file(), f"{job.get('id')}: pinned input missing: {value}")
-                require(recorded == f"sha256:{digest(path)}", f"{job.get('id')}: stale or placeholder input digest: {value}")
+                blocker = validate_pinned_input(path, recorded, job.get("id"), archived_campaign=archived_campaign)
+                if blocker:
+                    blocked_jobs.setdefault(blocker, []).append(job["id"])
         stage_plan = job.get("stage_plan")
         require(isinstance(stage_plan, list) and [row.get("stage_id") for row in stage_plan] == list(expected_stage_bindings), f"{job.get('id')}: B00-B10 stage plan missing")
         receipts = job.get("stage_receipts")
@@ -645,16 +686,27 @@ def validate_live_campaign() -> None:
         campaign.get("execution", {}).get("durability_command") == "python -m scripts.validate_whole_bible_stage_receipts --book <Book> --run-id <run_id> --require-complete --require-terminal",
         "generic campaign durability command is not the terminal replay-chain gate",
     )
+    return blocked_jobs
+
+
 def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--research-ci", action="store_true", help="Report the exact archived M7 pin as a launch and promotion blocker.")
+    args = parser.parse_args()
     try:
         validate_workflow()
         validate_prompts()
         validate_adapter_and_family()
-        validate_live_campaign()
+        blocked = validate_live_campaign(research_ci=args.research_ci)
     except WorkflowValidationError as exc:
         print(f"Whole-Bible candidate workflow validation failed: {exc}", file=sys.stderr)
         return 1
-    print("Whole-Bible candidate workflow validation passed.")
+    if blocked:
+        for blocker, jobs in blocked.items():
+            print(f"PROMOTION BLOCKER: {blocker}; {len(jobs)} jobs ({jobs[0]} through {jobs[-1]}).")
+        print("Campaign launch and promotion remain blocked.")
+    else:
+        print("Whole-Bible candidate workflow validation passed.")
     return 0
 
 

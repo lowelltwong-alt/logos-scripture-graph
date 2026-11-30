@@ -11,6 +11,7 @@ the orchestration and fallback surface.
 from __future__ import annotations
 
 import argparse
+import re
 import subprocess
 import sys
 import os
@@ -322,7 +323,94 @@ def generated_data_gates() -> list[tuple[str, list[str]]]:
     return runnable_generated_data_gates(PY, ROOT)
 
 
-def build_gates() -> list[tuple[str, list[str]]]:
+RESEARCH_CI_PATHS = {
+    ".github/workflows/validate.yml",
+    ".ai/control/chunking_lesson_index.yaml",
+    ".ai/tasks/M9-PR201.task.yaml",
+    ".ai/handoffs/M9-PR201/handoff.md",
+    ".ai/tasks/RESEARCH-CI.task.yaml",
+    ".ai/handoffs/RESEARCH-CI/handoff.md",
+    "AI_TABLE_OF_CONTENTS.md",
+    "README.md",
+    "scripts/validate_all.py",
+    "scripts/validate_t464_multi_model_decision_docket.py",
+    "scripts/validate_whole_bible_candidate_workflow.py",
+    "tests/test_control_plane.py",
+    "tests/test_t464_multi_model_decision_docket.py",
+    "tests/test_research_ci_profiles.py",
+    "docs/architecture/M9_1COR_RESEARCH.md",
+    "docs/architecture/M9_BIBLE_CHUNKING_RESEARCH.md",
+    "docs/architecture/M9_BOOK_INDEX.md",
+    "docs/architecture/RESEARCH_CI_AND_PROMOTION.md",
+}
+RESEARCH_LANE_ARTIFACT = re.compile(
+    r"\.ai/scratch/multi_model_bible_chunking/(?:M7_sol|M8_fable)/"
+    r"(?:model_manifest\.yaml|marathon_progress\.yaml|"
+    r"book_chunks/[A-Za-z0-9]+/chunks\.jsonl|book_strategy/[A-Za-z0-9]+\.md|"
+    r"whole_bible_chunk_map\.jsonl|low_confidence_register\.jsonl|"
+    r"frontier_escalation_queue\.jsonl|atlas_candidate_feed\.jsonl|model_quality_summary\.md)"
+)
+FAMILY_PATH = "config/agents/families/scripture-first-biblical-chunking/"
+FAMILY_GENERATED_DIGESTS = {
+    FAMILY_PATH + "generated/knowledge_catalog.v1.json",
+    FAMILY_PATH + "generated/reverse_dependencies.v1.json",
+    FAMILY_PATH + "generated/dad_portable_adaptation.candidate.v1.json",
+}
+
+
+def _family_digest_refresh(base_sha: str, path: str, new: bytes) -> bool:
+    """Permit only the lesson-index digest refresh on a family already held."""
+    previous = subprocess.check_output(["git", "show", f"{base_sha}:{path}"], cwd=ROOT)
+    before = yaml.safe_load(previous)
+    after = yaml.safe_load(new)
+    if path.endswith("/knowledge_manifest.v1.yaml"):
+        for record in (before, after):
+            entries = [entry for entry in record["entries"] if entry["knowledge_id"] == "governed_chunking_lessons"]
+            if len(entries) != 1:
+                return False
+            entry = entries[0]
+            if entry["source_path"] != ".ai/control/chunking_lesson_index.yaml":
+                return False
+            entry.pop("source_sha256")
+            entry["freshness"].pop("verified_sha256")
+    else:
+        for record in (before, after):
+            if record.get("release_status") != "pilot_hold" or record.get("candidate_only") is not True:
+                return False
+            if record["activation"]["approved"] is not False or record["activation"]["eligible"] is not False:
+                return False
+            entries = [entry for entry in record["constituent_hashes"] if entry["constituent_id"] == "knowledge_manifest"]
+            if len(entries) != 1 or entries[0]["source_path"] != FAMILY_PATH + "knowledge_manifest.v1.yaml":
+                return False
+            entries[0].pop("sha256")
+    return before == after
+
+
+def ci_allows_research(base_sha: str) -> bool:
+    """Choose research only for a known non-authorizing diff; unknown paths are strict."""
+    if not re.fullmatch(r"[0-9a-f]{40}", base_sha):
+        raise ValueError("CI base must be an exact Git commit SHA")
+    changed = subprocess.check_output(
+        ["git", "diff", "--name-only", "--no-renames", "-z", base_sha, "HEAD"], cwd=ROOT
+    )
+    for raw_path in changed.split(b"\0"):
+        if not raw_path:
+            continue
+        path = raw_path.decode("utf-8")
+        if path in RESEARCH_CI_PATHS or path in FAMILY_GENERATED_DIGESTS or RESEARCH_LANE_ARTIFACT.fullmatch(path):
+            continue
+        if path not in {FAMILY_PATH + "knowledge_manifest.v1.yaml", FAMILY_PATH + "release.v1.yaml"}:
+            return False
+        try:
+            if not _family_digest_refresh(base_sha, path, (ROOT / path).read_bytes()):
+                return False
+        except (OSError, TypeError, KeyError, AttributeError, subprocess.CalledProcessError, yaml.YAMLError):
+            return False
+    return True
+
+
+def build_gates(*, research_ci: bool = False) -> list[tuple[str, list[str]]]:
+    comparison_args = ["--research-ci"] if research_ci else []
     gates: list[tuple[str, list[str]]] = [
         ("validate_repo.py", [PY, str(ROOT / "scripts" / "validate_repo.py")]),
         ("validate_control_plane.py", [PY, str(ROOT / "scripts" / "validate_control_plane.py")]),
@@ -667,7 +755,7 @@ def build_gates() -> list[tuple[str, list[str]]]:
         ),
         (
             "validate_t464_multi_model_decision_docket.py",
-            [PY, str(ROOT / "scripts" / "validate_t464_multi_model_decision_docket.py")],
+            [PY, str(ROOT / "scripts" / "validate_t464_multi_model_decision_docket.py"), *comparison_args],
         ),
         (
             "validate_t465_multi_model_reconciliation_gate.py",
@@ -707,7 +795,7 @@ def build_gates() -> list[tuple[str, list[str]]]:
         ),
         (
             "validate_whole_bible_candidate_workflow.py",
-            [PY, str(ROOT / "scripts" / "validate_whole_bible_candidate_workflow.py")],
+            [PY, str(ROOT / "scripts" / "validate_whole_bible_candidate_workflow.py"), *comparison_args],
         ),
         (
             "validate_t513_portable_ocr_adoption.py",
@@ -824,17 +912,26 @@ def build_gates() -> list[tuple[str, list[str]]]:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument(
+    profiles = parser.add_mutually_exclusive_group()
+    profiles.add_argument("--research-ci", action="store_true", help="Validate non-authorizing research locally and report promotion blockers.")
+    profiles.add_argument("--ci-from", metavar="BASE_SHA", help="Select the CI profile from the changed paths against this commit.")
+    profiles.add_argument(
         "--require-generated-data",
         action="store_true",
         help="Fail before validation when any lifecycle-declared generated canonical input is absent.",
     )
     args = parser.parse_args(argv)
+    try:
+        research_ci = ci_allows_research(args.ci_from) if args.ci_from else args.research_ci
+    except (OSError, ValueError, subprocess.CalledProcessError) as exc:
+        print(f"Cannot determine the CI validation profile: {exc}", file=sys.stderr)
+        return 1
+    print(f"Validation profile: {'research CI' if research_ci else 'strict'}")
     failures = []
     missing_generated = generated_canonical_missing()
     if missing_generated:
         missing = ", ".join(path.relative_to(ROOT).as_posix() for path in missing_generated)
-        if args.require_generated_data:
+        if args.require_generated_data or args.ci_from:
             print(
                 "Release/full-data validation requires every lifecycle-declared generated canonical input. "
                 "Run `python pipelines/ingest/usfm_importer.py --canonical-66-filter` first. "
@@ -848,7 +945,7 @@ def main(argv: list[str] | None = None) -> int:
             "Run `python pipelines/ingest/usfm_importer.py --canonical-66-filter` before release/full-data "
             f"verification to enable them. Missing: {missing}. Skipped gates: {', '.join(sorted(skipped))}"
         )
-    for name, cmd in build_gates():
+    for name, cmd in build_gates(research_ci=research_ci):
         result = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True)
         if result.returncode != 0:
             failures.append(name)
@@ -859,7 +956,10 @@ def main(argv: list[str] | None = None) -> int:
     if failures:
         print(f"\nVALIDATION SUITE FAILED: {', '.join(failures)}")
         return 1
-    print("\nAll validation gates passed.")
+    if research_ci:
+        print("\nResearch CI checks passed. Strict promotion validation is required separately.")
+    else:
+        print("\nAll validation gates passed.")
     return 0
 
 

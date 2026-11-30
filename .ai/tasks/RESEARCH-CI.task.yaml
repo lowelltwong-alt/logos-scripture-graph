@@ -1,0 +1,36 @@
+id: RESEARCH-CI
+phase: phase_0
+title: Validate unfinished candidate research separately from promotion
+mode: build
+status: in_progress
+owner: Codex-root
+branch: codex/research-ci-promotion-gate
+base_ref: origin/main
+summary: Separate non-authorizing research CI from strict whole-Bible promotion checks.
+scope:
+  allowed_paths:
+  - .ai/handoffs/RESEARCH-CI/handoff.md
+  - .ai/tasks/RESEARCH-CI.task.yaml
+  - .github/workflows/validate.yml
+  - docs/architecture/RESEARCH_CI_AND_PROMOTION.md
+  - scripts/validate_all.py
+  - scripts/validate_t464_multi_model_decision_docket.py
+  - scripts/validate_whole_bible_candidate_workflow.py
+  - tests/test_control_plane.py
+  - tests/test_research_ci_profiles.py
+  forbidden_paths:
+  - .ai/control/MASTER_CONTEXT.md
+  - .ai/control/MASTER_CONTEXT.lock.yaml
+  - .ai/scratch/multi_model_bible_chunking/
+  - .ai/scratch/submissions/
+  - data/
+  - eval/
+  - config/
+acceptance_criteria:
+- Research CI validates the archived six-model comparison while reporting the M5 metadata conflict and incomplete M7 and M8 evidence.
+- Only the known archival replay blockers are reportable in research mode. New integrity defects remain errors.
+- The required CI job applies strict validation to promotion-capable changes and to manually dispatched runs.
+- Direct and full-data validation remain strict and the CI tests cover both paths.
+required_handoff: .ai/handoffs/RESEARCH-CI/handoff.md
+created_at: '2026-11-30'
+updated_at: '2026-11-30'

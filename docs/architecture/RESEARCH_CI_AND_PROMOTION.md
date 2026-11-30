@@ -1,0 +1,15 @@
+# Research CI and promotion
+
+Repository CI distinguishes unfinished, non-authorizing whole-Bible research from changes that can promote evidence. The required `validate` job still runs the source, repository, policy, schema, and test checks. It selects the research profile only for allowlisted research and documentation changes. Unrecognized paths, changes to promotion packets, canonical output, gold data, substantive release changes, and manual workflow runs use the strict profile.
+
+The research profile validates the existing T464 comparison as historical evidence. It reports that the comparison included M5 even though the archived M5 model manifest disagrees with its completed progress record. It separately reports absent book chunks, strategies, and aggregate outputs for the designated M7 corrective rereview and M8 research slots. The exact archived M7 progress record reports 66 books while the active corrective manifest reports a smaller count. CI exposes that conflict and excludes the lane from the completed comparison.
+
+The archived M7 campaign also pins an older manifest digest and references a generated observation manifest absent from a clean CI checkout. Research CI reports these specific blockers for that exact campaign revision. Unexpected digest drift, missing tracked inputs, invalid records, and unsafe campaign configuration still fail validation.
+
+To validate promotion, run the `validate` workflow manually after selecting the exact branch or run this command in a checkout with the generated inputs:
+
+```bash
+python scripts/validate_all.py --require-generated-data
+```
+
+Promotion and campaign launch retain their existing owner, review, and qualification requirements. A successful research check only verifies the non-authorizing research surface and preserves the outstanding evidence requirements.

@@ -2,6 +2,7 @@ name: validate
 
 on:
   pull_request:
+  workflow_dispatch:
   push:
     branches: [ main ]
 
@@ -35,8 +36,15 @@ jobs:
         run: |
           git diff --quiet -- data/raw/ || (echo "ERROR: data/raw mutated by pipeline"; git --no-pager diff --stat -- data/raw/; exit 1)
 
-      - name: All validation gates (repo + control plane + handoffs + manifest + JSONL)
-        run: python scripts/validate_all.py
+      - name: Repository validation with scoped CI profile
+        env:
+          VALIDATION_BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          if [ -n "$VALIDATION_BASE" ] && [ "$VALIDATION_BASE" != "0000000000000000000000000000000000000000" ]; then
+            python scripts/validate_all.py --ci-from "$VALIDATION_BASE"
+          else
+            python scripts/validate_all.py --require-generated-data
+          fi
 
       - name: JSON Schema validation (canonical small files + token sample)
         run: |
