@@ -4,6 +4,7 @@ from __future__ import annotations
 import hashlib
 import json
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 import yaml
@@ -239,10 +240,57 @@ def test_only_exact_missing_historical_and_native_tests_are_deferred(tmp_path):
     assert runner.WINDOWS_TEST in blockers
     assert "tests/test_hos_semantic_prose_rematerialization_v7_transaction.py" in blockers
     assert all("_v8" not in name for name in blockers)
-    assert set(command[4:]) == {f"--ignore={name}" for name in blockers}
+    assert command[4] == "-rs"
+    assert set(command[5:]) == {f"--ignore={name}" for name in blockers if "::" not in name}
     assert "tests/test_m7_corrective_review_contract.py" not in blockers
     assert "tests/test_research_ci_profiles.py" not in blockers
     assert runner.WINDOWS_TEST not in runner.research_test_blockers(tmp_path, windows=True)
     strict_command, strict_blockers = runner.test_command(False, tmp_path, windows=False)
     assert strict_command[1:] == ["-m", "pytest", "-q"]
     assert strict_blockers == {}
+
+
+def test_archived_runtime_test_deferral_requires_every_exact_input(tmp_path, monkeypatch):
+    runner = run_profiled_pytest
+    selector = runner.V2_REPLAY_TEST + "::test_revision7_static_contract_is_candidate_only"
+    paths = [Path("campaign.json"), Path("workflow.yaml")]
+    input_bytes = [b'{"execution": "held"}', b"non_authorizing: true\n"]
+    fingerprints = {path: hashlib.sha256(raw).hexdigest() for path, raw in zip(paths, input_bytes)}
+    monkeypatch.setattr(runner, "LEGACY_REPLAY_BLOCKERS", {selector: fingerprints})
+    assert selector not in runner.research_test_blockers(tmp_path, windows=True)
+    for path, raw in zip(paths, input_bytes):
+        (tmp_path / path).write_bytes(raw)
+    assert selector in runner.research_test_blockers(tmp_path, windows=True)
+    (tmp_path / paths[1]).write_bytes(b"wrong present bytes")
+    assert selector not in runner.research_test_blockers(tmp_path, windows=True)
+
+
+def test_only_exact_node_id_is_deferred(tmp_path):
+    runner = run_profiled_pytest
+    source = "tests/test_native.py::test_platform[case-a]"
+    deferred = []
+    hook = SimpleNamespace(pytest_deselected=lambda items: deferred.extend(items))
+    config = SimpleNamespace(hook=hook)
+    original = [SimpleNamespace(nodeid=node) for node in (
+        source, source + "_similar", "tests/test_native.py::test_platform[case-b]",
+    )]
+    items = original[:]
+    plugin = runner.research_plugin(pytest, tmp_path, {source})
+    plugin.pytest_collection_modifyitems(config, items)
+    assert deferred == original[:1]
+    assert items == original[1:]
+
+
+def test_missing_fixture_only_matches_direct_exception_and_exact_suite(tmp_path):
+    runner = run_profiled_pytest
+    suite = "tests/test_validate_v9_static_allowlist_v3_2.py"
+    source = tmp_path / runner.HOSEA_SOURCE_MANIFEST
+    missing_fixture = FileNotFoundError(2, "no such file", str(source))
+    assert runner.archive_missing_input(tmp_path, suite, missing_fixture) == runner.HOSEA_SOURCE_MANIFEST.as_posix()
+    assert runner.archive_missing_input(tmp_path, "tests/test_native.py", missing_fixture) is None
+    assert runner.archive_missing_input(tmp_path, suite, AssertionError("incorrect data")) is None
+    other_missing = FileNotFoundError(2, "no such file", str(tmp_path / "other.json"))
+    assert runner.archive_missing_input(tmp_path, suite, other_missing) is None
+    source.parent.mkdir(parents=True)
+    source.write_text("present", encoding="utf-8")
+    assert runner.archive_missing_input(tmp_path, suite, missing_fixture) is None

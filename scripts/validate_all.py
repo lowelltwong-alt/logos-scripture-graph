@@ -339,6 +339,7 @@ RESEARCH_CI_PATHS = {
     "tests/test_control_plane.py",
     "tests/test_t464_multi_model_decision_docket.py",
     "tests/test_research_ci_profiles.py",
+    "tests/test_whole_bible_replay_evidence.py",
     "docs/architecture/M9_1COR_RESEARCH.md",
     "docs/architecture/M9_BIBLE_CHUNKING_RESEARCH.md",
     "docs/architecture/M9_BOOK_INDEX.md",
@@ -946,7 +947,8 @@ def main(argv: list[str] | None = None) -> int:
             "Run `python pipelines/ingest/usfm_importer.py --canonical-66-filter` before release/full-data "
             f"verification to enable them. Missing: {missing}. Skipped gates: {', '.join(sorted(skipped))}"
         )
-    for name, cmd in build_gates(research_ci=research_ci):
+    gates = build_gates(research_ci=True) if research_ci else build_gates()
+    for name, cmd in gates:
         result = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True)
         if result.returncode != 0:
             failures.append(name)
