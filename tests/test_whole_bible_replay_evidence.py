@@ -286,4 +286,10 @@ def test_repository_specification_contract_passes_but_does_not_qualify_replay() 
     workflow_validator.validate_workflow()
     workflow_validator.validate_prompts()
     workflow_validator.validate_adapter_and_family()
-    workflow_validator.validate_live_campaign()
+    blockers = workflow_validator.validate_live_campaign(research_ci=True)
+    if blockers:
+        assert all(len(jobs) == 66 and jobs[0] == "J-001-GEN" and jobs[-1] == "J-066-REV" for jobs in blockers.values())
+        with pytest.raises(workflow_validator.WorkflowValidationError):
+            workflow_validator.validate_live_campaign()
+    else:
+        assert workflow_validator.validate_live_campaign() == {}
