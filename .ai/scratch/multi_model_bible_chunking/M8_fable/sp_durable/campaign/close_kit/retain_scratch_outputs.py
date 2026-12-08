@@ -14,7 +14,7 @@ import collections
 import hashlib
 import json
 import sys
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
 
 sys.stdout.reconfigure(encoding="utf-8")
 SP = Path(__file__).resolve().parents[2]
@@ -55,7 +55,13 @@ def main():
         if h not in found:
             missing.append({"attempt": r["attempt_id"], "path": r["listed_path"]})
             continue
-        rel = Path(a.book) / "close" / "landed" / r["attempt_id"] / Path(r["listed_path"].replace("\\", "/"))
+        # An absolute listed path keeps only its last name, as _build_landed_manifest.py reads it: joined whole, it
+        # replaced the landed prefix and named the scratch file itself, so nothing was copied (fixed 2026-12-08, John D2/D3).
+        lp = r["listed_path"]
+        lp = PureWindowsPath(lp).name if PureWindowsPath(lp).is_absolute() or Path(lp).is_absolute() else lp.replace("\\", "/")
+        rel = Path(a.book) / "close" / "landed" / r["attempt_id"] / Path(lp)
+        if Path(lp).is_absolute() or ".." in Path(lp).parts:
+            raise SystemExit("REFUSED: listed path escapes the landed folder: %r" % r["listed_path"])
         attempts.add((Path(a.book) / "close" / "landed" / r["attempt_id"]).as_posix())
         target = SP / rel
         if target.exists() and target.read_bytes() != found[h]:

@@ -1,0 +1,273 @@
+{
+ "lane": "MERGED_A",
+ "attempt_id": "john_merged_close_lane_a_a1",
+ "question": "is rows_v1_final.jsonl fit to ASSEMBLE into the book's chunks?",
+ "corpus_sha256": "4687702e3be91dc59265a7aab0dcfa11eba021d08b5451b4a5784845675478d6",
+ "verdict": "fit_to_assemble",
+ "blocking": [],
+ "residual": [
+  {
+   "row_id": "W4-011",
+   "e_class": "wording_overstates_source",
+   "severity": "low",
+   "origin": "writer W4 (device_notes)",
+   "defective_text": "8:8 lies outside the PA.csv alternate zone [EXTRACTED]",
+   "byte_evidence": "pmarks_John.json rp_pa_alternate_verses lists John.7.53, 8.1-8.7, 8.9-8.11, and rp_pa_alternate_note says these are verses 'whose wording differs'. So 8:8 is a verse whose PA.csv wording does not differ. It is not shown to lie outside any zone. PA.csv itself is not pinned.",
+   "proposed_cure": "replace with '8:8 is not among the verses whose PA.csv wording differs from the running text [EXTRACTED from pmarks rp_pa_alternate_verses]'"
+  },
+  {
+   "row_id": "W3-001",
+   "e_class": "tier_inflation_referent",
+   "severity": "low",
+   "origin": "writer W3 (boundary_rationale); sibling of the W2-004 cure in FIXUP-7",
+   "defective_text": "Across the seam, 5:10 brings a speaker change to the Judean authorities under the RP pilcrow at 5:10 (EXTRACTED)",
+   "byte_evidence": "rp:John.5.10 reads Ἔλεγον οὖν οἱ Ἰουδαῖοι; no authority noun stands in 5:10. The speaker change itself (Jesus at 5:8, then οἱ Ἰουδαῖοι at 5:10) is true on the bytes. FIXUP-7 cured the same referent-as-EXTRACTED class in W2-004 by naming οἱ Ἰουδαῖοι and tagging the authority reading INFERRED.",
+   "proposed_cure": "'5:10 brings a speaker change to οἱ Ἰουδαῖοι (rp:John.5.10), read as the Judean authorities (INFERRED), under the RP pilcrow at 5:10 (EXTRACTED)'"
+  },
+  {
+   "row_id": "W8-001, W8-003, W8-005, W8-006, W8-015, W8-017",
+   "e_class": "pilcrow_as_agent_under_EXTRACTED",
+   "severity": "low",
+   "origin": "writer W8 (observed_substrate_signals); routed as PR-11 to the end review",
+   "defective_text": "e.g. W8-005[1] 'EXTRACTED: RP pilcrow at 18:28 sets the outer edge, which is also the parent seam'",
+   "byte_evidence": "all 8 named strings place the pilcrow at a verse found in pmarks rp_paragraph_starts, and in the right position relative to the span (MEASURED, s13_pilcrow.py). Only the function claim (opens, sets, bounds) is judged, and it is tagged EXTRACTED.",
+   "proposed_cure": "PR-11's own order: one scripted rewrite to 'RP pilcrow at X; informs only' (end review)"
+  },
+  {
+   "row_id": "W3-001, W2-002",
+   "e_class": "mark_as_agent_in_rationale",
+   "severity": "low",
+   "origin": "writers W3, W2 (boundary_rationale); register-flagged, cleared not_defect_recorded by the CWO hand record",
+   "defective_text": "W3-001 'the RP pilcrow at 5:2 opens the description of the pool'; W2-002 'An RP pilcrow at 2:12 and another RP pilcrow at 2:13 frame the verse'",
+   "byte_evidence": "both pilcrows exist (pmarks rp_paragraph_starts has John.2.12, 2.13 and 5.2). The agentive verb is wording. The validator register member flags 17 such rationale strings (triage, not hard).",
+   "proposed_cure": "fold into the PR-11 rewrite at the end review: 'RP pilcrow at X (informs)'"
+  },
+  {
+   "row_id": "W4-010, W5-002",
+   "e_class": "judgement_tagged_EXTRACTED",
+   "severity": "low",
+   "origin": "writers W4, W5",
+   "defective_text": "W4-010 'this seam is drawn from the departure clause at 7:53, not from the edition apparatus [EXTRACTED]'; W5-002 'Reading this ego eimi as absolute rests on edition punctuation, a question left open [EXTRACTED]'",
+   "byte_evidence": "both are statements about the writer's method or reading. Neither is a byte fact a reader could find in a witness line.",
+   "proposed_cure": "retag both as [INFERRED]"
+  },
+  {
+   "row_id": "W2-008, W2-011",
+   "e_class": "rival_evidence_not_named",
+   "severity": "low",
+   "origin": "writer W2",
+   "defective_text": "W2-008 'Red-letter editions differ on where speech ends'; W2-011 gives no WEB quotation evidence",
+   "byte_evidence": "WEB 3:21 ends with a closing quotation mark and 3:16 opens none, so WEB punctuates 3:10-3:21 as one speech. WEB 3:31 opens a continuation quotation that 3:36 closes, so WEB reads 3:31-36 as continuing speech. Both favour each row's rejected rival, and neither row names them. Both rows are graded low and frontier-flagged, and both call the rival strong.",
+   "proposed_cure": "add to device_notes: 'WEB quotation marks run the speech through 3:21 [3:36] (EXTRACTED; WEB is tier-4 formatting, not a boundary driver)'"
+  }
+ ],
+ "rows_read": [
+  {
+   "row_id": "W1-001",
+   "tested_and_found": "quotes byte-true (1:1, 1:5, 1:3 RP/SBL punctuation); 1:5/1:6 subject change true; no RP pilcrow at 1:1 true; sound"
+  },
+  {
+   "row_id": "W1-009",
+   "tested_and_found": "1:43 RP pilcrow true; 2:1 third-day formula true; SBL difference sites agree with pmarks; seam with W2-001 agrees; sound"
+  },
+  {
+   "row_id": "W2-001",
+   "tested_and_found": "FIXUP-7 change: SBL 2:11 lacks τὴν before ἀρχὴν and keeps τῶν σημείων, true on bytes; seams 1:51/2:1 and 2:11/2:12 agree with neighbours; sound"
+  },
+  {
+   "row_id": "W2-002",
+   "tested_and_found": "one-verse bridge; RP pilcrows at 2:12 and 2:13 true; grade C is honest; 'pilcrows frame the verse' is agentive wording (low)"
+  },
+  {
+   "row_id": "W2-003",
+   "tested_and_found": "2:13 festival notice and pilcrow true; SBL 2:17 lacks δὲ true; 2:17/2:18 seam agrees with W2-004; sound"
+  },
+  {
+   "row_id": "W2-004",
+   "tested_and_found": "FIXUP-7 change: οἱ Ἰουδαῖοι at 2:18 is true; authority reading tagged INFERRED; SBL 2:22 ὃν vs ᾧ true; sound"
+  },
+  {
+   "row_id": "W2-005",
+   "tested_and_found": "2:23 RP pilcrow true; 3:1 names Nicodemus; imperfects at 2:24-25 true; sound"
+  },
+  {
+   "row_id": "W2-008",
+   "tested_and_found": "low confidence follows from a contested person-shift ground; rival is real and strong; WEB quotation evidence for the rival is not named (low)"
+  },
+  {
+   "row_id": "W2-011",
+   "tested_and_found": "low confidence follows; 3:31 RP pilcrow true; SBL 3:32 and 3:34 notes true; WEB quotation continuity not named (low)"
+  },
+  {
+   "row_id": "W2-012",
+   "tested_and_found": "4:1-4:6 setting; 4:6 time note true; SBL 4:1 Ἰησοῦς, 4:3 πάλιν and 4:6 ὡς true; sound"
+  },
+  {
+   "row_id": "W2-018",
+   "tested_and_found": "4:43 and 4:46 RP pilcrows true; SBL 4:43 lacks καὶ ἀπῆλθεν true; sound"
+  },
+  {
+   "row_id": "W3-001",
+   "tested_and_found": "SBL 5:3 lacks the waiting clause and SBL lacks 5:4, both true on bytes; 5:2 and 5:10 pilcrows true; 'speaker change to the Judean authorities (EXTRACTED)' is the W2-004 referent class (low)"
+  },
+  {
+   "row_id": "W3-002",
+   "tested_and_found": "FIXUP-7 change: Jesus speaks at 5:8, 5:9 is narration, 5:10 addresses the healed man, all true; 5:13/5:14 seam agrees with W3-003; sound"
+  },
+  {
+   "row_id": "W3-003",
+   "tested_and_found": "5:14 Μετὰ ταῦτα + temple true; 5:19 pilcrow and double amen true; SBL 5:17 and 5:19 readings true; sound"
+  },
+  {
+   "row_id": "W3-004",
+   "tested_and_found": "5:24 double amen true; grade C close honest; medium_low follows; rival real; sound"
+  },
+  {
+   "row_id": "W3-011",
+   "tested_and_found": "6:26, 6:32 double amen true; 6:34/6:35 seam shared with W3-012 graded C here and B there (BA-E1, already routed with PR-06); sound"
+  },
+  {
+   "row_id": "W3-012",
+   "tested_and_found": "6:41 RP pilcrow true; 6:40 refrain true; SBL 6:35 lacks δὲ true; sound"
+  },
+  {
+   "row_id": "W4-004",
+   "tested_and_found": "7:25 RP pilcrow true; 7:30 hour clause true; SBL 7:31 order true; sign site 7:26 agrees with pmarks; sound"
+  },
+  {
+   "row_id": "W4-010",
+   "tested_and_found": "SBL ⟦ at 7:53 true; RP running text true; no RP/SBL skeleton difference at 7:53 or 8:1 (pmarks) true; 8:2 pilcrow true; one method statement tagged EXTRACTED (low)"
+  },
+  {
+   "row_id": "W4-011",
+   "tested_and_found": "quotes 8:3-8:9 true; no skeleton difference in 8:2-8:9 (pmarks) true; '8:8 outside the PA.csv alternate zone' overstates pmarks (low)"
+  },
+  {
+   "row_id": "W4-012",
+   "tested_and_found": "SBL ⟧ at the end of 8:11 true; WEB footnote at 8:11 true; 8:12 pilcrow and SBL order true; sound"
+  },
+  {
+   "row_id": "W4-015",
+   "tested_and_found": "8:31 pilcrow true; SBL sign sites 8:28 and 8:29 agree with pmarks; grade C honest; sound"
+  },
+  {
+   "row_id": "W4-016",
+   "tested_and_found": "8:31 pilcrow true; SBL 8:33 and 8:38 readings true; sign sites 8:33, 8:35 and 8:38 agree with pmarks; sound"
+  },
+  {
+   "row_id": "W5-002",
+   "tested_and_found": "SBL 9:8 προσαίτης true; 9:9 Ἐγώ εἰμι at the end of the reply true; 9:13 pilcrow true; ego-eimi reading tagged EXTRACTED (low)"
+  },
+  {
+   "row_id": "W5-003",
+   "tested_and_found": "9:13 pilcrow true; difference sites 9:14, 9:16 and 9:17 agree with pmarks; sound"
+  },
+  {
+   "row_id": "W5-011",
+   "tested_and_found": "10:40 pilcrow true; SBL 10:39 order true; difference sites 10:32-34 and 10:38 agree with pmarks; sound"
+  },
+  {
+   "row_id": "W6-007",
+   "tested_and_found": "11:33 and 11:38 RP/SBL skeletons agree; grade C seam honest; medium_low follows; sound"
+  },
+  {
+   "row_id": "W6-014",
+   "tested_and_found": "12:9 and 12:12 pilcrows true; 12:9 SBL sign with no wording difference true; sound"
+  },
+  {
+   "row_id": "W6-016",
+   "tested_and_found": "12:20 pilcrow true; SBL 12:16, 12:19 and 12:20 readings true; sound"
+  },
+  {
+   "row_id": "W7-002",
+   "tested_and_found": "13:12 pilcrow true; 13:7 μετὰ ταῦτα read as texture is a reasonable reading; sound"
+  },
+  {
+   "row_id": "W7-008",
+   "tested_and_found": "14:5 and 14:8 speaker changes true; SBL signs at 14:5-14:7 true; sound"
+  },
+  {
+   "row_id": "W7-010",
+   "tested_and_found": "14:15/14:21 frame wording true; SBL 14:15 τηρήσετε true; sound"
+  },
+  {
+   "row_id": "W7-014",
+   "tested_and_found": "15:12/15:17 frame true; no pilcrow claims; sound"
+  },
+  {
+   "row_id": "W8-001",
+   "tested_and_found": "18:12 pilcrow true; signal[0] gives the pilcrow agency under EXTRACTED (PR-11, low)"
+  },
+  {
+   "row_id": "W8-002",
+   "tested_and_found": "18:12 and 18:15 pilcrows true; SBL 18:13 reading true; sound"
+  },
+  {
+   "row_id": "W8-005",
+   "tested_and_found": "18:25 and 18:28 pilcrows true; SBL 18:25 lacks οὖν true; signals [0] and [1] give the pilcrow agency (PR-11, low)"
+  },
+  {
+   "row_id": "W8-008",
+   "tested_and_found": "19:1 consequence clause true; SBL 19:1 Πιλᾶτος true; no pilcrow claim; sound"
+  },
+  {
+   "row_id": "W8-017",
+   "tested_and_found": "19:31 and 19:38 pilcrows true; SBL 19:31 order and 19:35 readings true; signals give the pilcrow agency (PR-11, low)"
+  },
+  {
+   "row_id": "W9-001",
+   "tested_and_found": "20:11 pilcrow true; difference and sign sites 20:6 and 20:10 agree with pmarks; sound"
+  },
+  {
+   "row_id": "W9-007",
+   "tested_and_found": "21:1 Μετὰ ταῦτα true; SBL 21:3 lacks εὐθύς true; sign sites 21:1 and 21:3 agree with pmarks; sound"
+  }
+ ],
+ "checks_run": [
+  {
+   "command": "campaign\\_cwo_parity.py --book John --check",
+   "cwd": "C:\\wt\\logos-t423-m8-fable\\.ai\\scratch\\multi_model_bible_chunking\\M8_fable\\sp_durable",
+   "exit": 0,
+   "verdict_as_printed": "{\"check\": \"MATCH\", \"status\": \"GREEN\", \"record_sha256\": \"af3e89a11ab8b19ef6b46af7f4e58f81e1449c5d052b70b83662ff386a8b8bc0\"}"
+  },
+  {
+   "command": "John\\deliverables\\gen_sidecars.py --check",
+   "cwd": "C:\\wt\\logos-t423-m8-fable\\.ai\\scratch\\multi_model_bible_chunking\\M8_fable\\sp_durable",
+   "exit": 0,
+   "verdict_as_printed": "MATCH"
+  },
+  {
+   "command": "campaign\\_close_book.py --book John --m8-root C:\\wt\\logos-t423-m8-fable\\.ai\\scratch\\multi_model_bible_chunking\\M8_fable --dry-report C:\\Users\\lowel\\AppData\\Local\\Temp\\claude\\7d39b8f3c29da5d9\\26cf239a-a933-471d-b666-1c084000cf2e\\scratchpad\\john_r\\john_close_MERGED_A\\work\\dry --acf item22 --next-book Rom",
+   "cwd": "C:\\wt\\logos-t423-m8-fable\\.ai\\scratch\\multi_model_bible_chunking\\M8_fable\\sp_durable",
+   "exit": 0,
+   "verdict_as_printed": "}"
+  },
+  {
+   "command": "work/s04_rows.py quotation test (rp/sbl Greek runs and WEB quoted strings against the attributed verse, all 153 rows)",
+   "exit": 0,
+   "verdict_as_printed": "quotes tested 465 fail 0"
+  },
+  {
+   "command": "work/s05_claims.py pilcrow, RP/SBL-difference and SBLGNT-sign claims against pmarks_John.json (all 153 rows)",
+   "exit": 0,
+   "verdict_as_printed": "pilcrow presence claims false 0 (7 regex hits were 'no pilcrow' statements, all true); no-pilcrow claims false 0; difference claims false 0 (33 regex hits were the PA.csv sentence, not SBL claims); sign claims false 0"
+  },
+  {
+   "command": "validator report (read, not run): rows_v1_final.jsonl.validator_report.json",
+   "exit": null,
+   "verdict_as_printed": "hard_status GREEN, triage_flags 50 (universals 33, register mark_as_agent 17), dead_members []"
+  },
+  {
+   "command": "close tool dry report gates.json (read by work/s09_dry.py)",
+   "exit": 0,
+   "verdict_as_printed": "80 gates, 4 unmet: params PENDING (CLOSE_EVIDENCE_PIN, LANES, READ_RECORD); close evidence not pinned (missing items 1,14,16,18,19,25); landing manifest absent; two blind lanes not landed. All four concern this pair of lanes or the close-evidence file filled after it. --acf and --next-book were given, and their gates are met."
+  }
+ ],
+ "unmet_gates_not_findings": [
+  "no parameter is PENDING",
+  "close evidence pinned",
+  "landing manifest present",
+  "two distinct blind lanes"
+ ],
+ "tier_note": "row tests are MEASURED by my scripts (quotation substring, pmarks joins) or EXTRACTED (my reading of the witness lines printed by work/s04_rows.py). Boundary soundness is INFERRED. The lanes of this book share one model family (OW-19)."
+}

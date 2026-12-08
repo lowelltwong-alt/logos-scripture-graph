@@ -1,0 +1,675 @@
+{
+ "lane": "MERGED_A",
+ "attempt_id": "john_merged_close_lane_a_a1",
+ "book": "John",
+ "corpus": "rows_v1_final.jsonl",
+ "corpus_sha256": "4687702e3be91dc59265a7aab0dcfa11eba021d08b5451b4a5784845675478d6",
+ "model": "claude-opus-5-5",
+ "grader_role": "grader_fallback (OW-25)",
+ "limits": [
+  "I am claude-opus-5-5 (my system context names that model id); it equals the carrier's declared_fallback_model. It is the recorded fallback, not the model the close gate names for this role (claude-fable-5-1).",
+  "One reader (this lane) carries all three verdicts; every lane of this book is one model family, so agreement with any other lane is one voice (OW-19).",
+  "My context was compacted mid-lane; I rebuilt from my OUT work files and progress.json only."
+ ],
+ "audit_coverage": {
+  "read": [
+   "35 rows whole by line (29 mandatory + 6 extra), each against RP/SBL/WEB extracts and pmarks",
+   "all 153 rows by script: tiling, 465 quotations, pilcrow/difference/sign claims",
+   "J1 16 sampled rows; J2 all field diffs fixup6->fixup7->final; J3 9 rows",
+   "validator report, parity record, sidecars, dry report gates, grader carrier, close gate headings and items 13-25 and addenda, ledger OW-28/36/37/40",
+   "scholar record: the six named ranges, section 2 lines 123-140, section 8, licence and boss lines by script",
+   "atlas feed, dimensions (named ids + 15 unruled pairs), README",
+   "five proposals, adjudications, adjudicated join, proposer brief, v8/v9 diff, shared log before/after"
+  ],
+  "what_i_did_not_check": [
+   "the stage-1 transcripts: none retained (0 of 107); no transcript was opened",
+   "the demand text of close-gate items 2-12 beyond their headings (assessed from the dry report's gates)",
+   "1 Corinthians' adjudicated file (not pinned; E-65), so 1Cor byte-identity in the shared log is UNAVAILABLE",
+   "RP's PA.csv (not pinned)",
+   "whether the item 16/18/19 artefacts exist now",
+   "the rest of the scholar record outside the named ranges and sections",
+   "the WEB licence against its distributor"
+  ]
+ },
+ "byte_verifications": [
+  {
+   "claim": "corpus sha256 is the pinned value",
+   "tool": "s01_hash.py, s32_final.py",
+   "result": "match 4687702e3be91dc59265a7aab0dcfa11eba021d08b5451b4a5784845675478d6"
+  },
+  {
+   "claim": "all 78 pinned inputs unchanged at lane end",
+   "tool": "s32_final.py rehash",
+   "result": "78/78 match"
+  },
+  {
+   "claim": "every quotation in the rows is in its witness",
+   "tool": "s04_rows.py",
+   "result": "465 tested, 0 fail"
+  },
+  {
+   "claim": "rows tile the book with no gap or overlap",
+   "tool": "s04_rows.py",
+   "result": "no gaps"
+  },
+  {
+   "claim": "pilcrow, difference and sign claims true",
+   "tool": "s05_claims.py",
+   "result": "0 false"
+  },
+  {
+   "claim": "parity",
+   "tool": "_cwo_parity.py --book John --check",
+   "result": "{\"check\": \"MATCH\", \"status\": \"GREEN\", \"record_sha256\": \"af3e89a11ab8b19ef6b46af7f4e58f81e1449c5d052b70b83662ff386a8b8bc0\"}"
+  },
+  {
+   "claim": "sidecars regenerate",
+   "tool": "gen_sidecars.py --check",
+   "result": "MATCH"
+  },
+  {
+   "claim": "LF sample regenerates",
+   "tool": "build_lf_support_sample.py --book John --check",
+   "result": "MATCH"
+  },
+  {
+   "claim": "FIXUP-7 bytes are what its manifest states; final differs only by change_rule",
+   "tool": "s10/s11, s32_final.py",
+   "result": "match"
+  },
+  {
+   "claim": "routed items, packet, carrier regenerate",
+   "tool": "gen_routed_items_john_v2/gen_fable_end_packet/gen_grader_models_v3 --check",
+   "result": "MATCH / MATCH / MATCH"
+  }
+ ],
+ "residual": [
+  {
+   "row_id": "W4-011",
+   "e_class": "wording_overstates_source",
+   "severity": "low",
+   "origin": "writer W4 (device_notes)",
+   "defective_text": "8:8 lies outside the PA.csv alternate zone [EXTRACTED]",
+   "byte_evidence": "pmarks_John.json rp_pa_alternate_verses lists John.7.53, 8.1-8.7, 8.9-8.11, and rp_pa_alternate_note says these are verses 'whose wording differs'. So 8:8 is a verse whose PA.csv wording does not differ. It is not shown to lie outside any zone. PA.csv itself is not pinned.",
+   "proposed_cure": "replace with '8:8 is not among the verses whose PA.csv wording differs from the running text [EXTRACTED from pmarks rp_pa_alternate_verses]'"
+  },
+  {
+   "row_id": "W3-001",
+   "e_class": "tier_inflation_referent",
+   "severity": "low",
+   "origin": "writer W3 (boundary_rationale); sibling of the W2-004 cure in FIXUP-7",
+   "defective_text": "Across the seam, 5:10 brings a speaker change to the Judean authorities under the RP pilcrow at 5:10 (EXTRACTED)",
+   "byte_evidence": "rp:John.5.10 reads Ἔλεγον οὖν οἱ Ἰουδαῖοι; no authority noun stands in 5:10. The speaker change itself (Jesus at 5:8, then οἱ Ἰουδαῖοι at 5:10) is true on the bytes. FIXUP-7 cured the same referent-as-EXTRACTED class in W2-004 by naming οἱ Ἰουδαῖοι and tagging the authority reading INFERRED.",
+   "proposed_cure": "'5:10 brings a speaker change to οἱ Ἰουδαῖοι (rp:John.5.10), read as the Judean authorities (INFERRED), under the RP pilcrow at 5:10 (EXTRACTED)'"
+  },
+  {
+   "row_id": "W8-001, W8-003, W8-005, W8-006, W8-015, W8-017",
+   "e_class": "pilcrow_as_agent_under_EXTRACTED",
+   "severity": "low",
+   "origin": "writer W8 (observed_substrate_signals); routed as PR-11 to the end review",
+   "defective_text": "e.g. W8-005[1] 'EXTRACTED: RP pilcrow at 18:28 sets the outer edge, which is also the parent seam'",
+   "byte_evidence": "all 8 named strings place the pilcrow at a verse found in pmarks rp_paragraph_starts, and in the right position relative to the span (MEASURED, s13_pilcrow.py). Only the function claim (opens, sets, bounds) is judged, and it is tagged EXTRACTED.",
+   "proposed_cure": "PR-11's own order: one scripted rewrite to 'RP pilcrow at X; informs only' (end review)"
+  },
+  {
+   "row_id": "W3-001, W2-002",
+   "e_class": "mark_as_agent_in_rationale",
+   "severity": "low",
+   "origin": "writers W3, W2 (boundary_rationale); register-flagged, cleared not_defect_recorded by the CWO hand record",
+   "defective_text": "W3-001 'the RP pilcrow at 5:2 opens the description of the pool'; W2-002 'An RP pilcrow at 2:12 and another RP pilcrow at 2:13 frame the verse'",
+   "byte_evidence": "both pilcrows exist (pmarks rp_paragraph_starts has John.2.12, 2.13 and 5.2). The agentive verb is wording. The validator register member flags 17 such rationale strings (triage, not hard).",
+   "proposed_cure": "fold into the PR-11 rewrite at the end review: 'RP pilcrow at X (informs)'"
+  },
+  {
+   "row_id": "W4-010, W5-002",
+   "e_class": "judgement_tagged_EXTRACTED",
+   "severity": "low",
+   "origin": "writers W4, W5",
+   "defective_text": "W4-010 'this seam is drawn from the departure clause at 7:53, not from the edition apparatus [EXTRACTED]'; W5-002 'Reading this ego eimi as absolute rests on edition punctuation, a question left open [EXTRACTED]'",
+   "byte_evidence": "both are statements about the writer's method or reading. Neither is a byte fact a reader could find in a witness line.",
+   "proposed_cure": "retag both as [INFERRED]"
+  },
+  {
+   "row_id": "W2-008, W2-011",
+   "e_class": "rival_evidence_not_named",
+   "severity": "low",
+   "origin": "writer W2",
+   "defective_text": "W2-008 'Red-letter editions differ on where speech ends'; W2-011 gives no WEB quotation evidence",
+   "byte_evidence": "WEB 3:21 ends with a closing quotation mark and 3:16 opens none, so WEB punctuates 3:10-3:21 as one speech. WEB 3:31 opens a continuation quotation that 3:36 closes, so WEB reads 3:31-36 as continuing speech. Both favour each row's rejected rival, and neither row names them. Both rows are graded low and frontier-flagged, and both call the rival strong.",
+   "proposed_cure": "add to device_notes: 'WEB quotation marks run the speech through 3:21 [3:36] (EXTRACTED; WEB is tier-4 formatting, not a boundary driver)'"
+  },
+  {
+   "row_id": "record: JOHN_SCHOLAR_RECORD.v1.md",
+   "e_class": "superseded_verdict_printed_without_local_note",
+   "severity": "low",
+   "origin": "scholar record generator",
+   "defective_text": "\"The audit's verdict on the entry: return.\" at lines 403, 925, 2405, 3081, 3199, 3589",
+   "byte_evidence": "no 'supersed', 'pass 2' or 'revision round 7' within 40 lines of any of the six (MEASURED, s28); the supersession is printed only at line 133 (section 2)",
+   "proposed_cure": "generator prints after each: 'A second execution superseded this verdict; see section 2.'"
+  },
+  {
+   "row_id": "record: JOHN_SCHOLAR_RECORD.v1.md",
+   "e_class": "unsupported_licence_wording_in_quoted_lines",
+   "severity": "low",
+   "origin": "quoted reader packets",
+   "defective_text": "38 lines print 'World English Bible (public domain)' or 'WEB, public domain' (first at line 1601)",
+   "byte_evidence": "no pinned John file states a WEB licence (strategy, inventory: 'its attribution terms travel with any quotation'); section 8 line 21946 prints that limit",
+   "proposed_cure": "section 8 adds: 'Quoted lines that call WEB public domain are the readers' words, not this book's files.' Confirm WEB terms before publication."
+  },
+  {
+   "row_id": "deliverables: README.md",
+   "e_class": "stale_authority_statement",
+   "severity": "low",
+   "origin": "atlas builder",
+   "defective_text": "Merging into the shared atlas feed is the owner's act",
+   "byte_evidence": "OW-29 heading (close gate line 614): 'atlas feed on the validator's rule'; OW-37 point 3",
+   "proposed_cure": "'Merging into the shared atlas feed is done by the close tool under OW-29 and OW-37 point 3.'"
+  }
+ ],
+ "close_gate_assessment": [
+  {
+   "item": "item 1: RETRO LF-SUPPORT AUDIT (the B-8 lane, applied backward). (close gate line 14)",
+   "met": false,
+   "type": "DUE_AT_CLOSE_ACT",
+   "evidence": "finding in final_check.item_1_lf_sample: 2 of 16 sampled LF-supported rows of John's rows_v1_final.jsonl defective (both low, neither touching the boundary), 0 LF-attributable.. The orchestrator fills it into the close evidence after both lanes land.",
+   "tier": "MEASURED"
+  },
+  {
+   "item": "item 2: STANDING RE-SCAN QUEUE (ERROR_PATTERN_LEDGER.v1.md). (close gate line 29)",
+   "met": true,
+   "type": null,
+   "evidence": "close-tool dry report (work/dry/gates.json, 80 gates, read by script): the only 4 unmet gates concern this pair of lanes and the close evidence; no gate for this item is unmet. I read this item's heading only.",
+   "tier": "MEASURED (dry run) / REPORTED (the tool's own gate logic)"
+  },
+  {
+   "item": "item 3: DEFERRED ITEMS STILL OPEN AT CLOSE. (close gate line 35)",
+   "met": true,
+   "type": null,
+   "evidence": "close-tool dry report (work/dry/gates.json, 80 gates, read by script): the only 4 unmet gates concern this pair of lanes and the close evidence; no gate for this item is unmet. I read this item's heading only.",
+   "tier": "MEASURED (dry run) / REPORTED (the tool's own gate logic)"
+  },
+  {
+   "item": "item 4: OW-1 OWNER-WARNING RETRO/PROSPECTIVE OBLIGATIONS (added 2026-08-31). (close gate line 38)",
+   "met": true,
+   "type": null,
+   "evidence": "close-tool dry report (work/dry/gates.json, 80 gates, read by script): the only 4 unmet gates concern this pair of lanes and the close evidence; no gate for this item is unmet. I read this item's heading only.",
+   "tier": "MEASURED (dry run) / REPORTED (the tool's own gate logic)"
+  },
+  {
+   "item": "item 5",
+   "met": true,
+   "type": null,
+   "evidence": "close-tool dry report (work/dry/gates.json, 80 gates, read by script): the only 4 unmet gates concern this pair of lanes and the close evidence; no gate for this item is unmet. I read this item's heading only.",
+   "tier": "MEASURED (dry run) / REPORTED (the tool's own gate logic)"
+  },
+  {
+   "item": "item 6: OW-2 REVELATION REQUIREMENTS (owner directive, 2026-08-31). (close gate line 82)",
+   "met": true,
+   "type": null,
+   "evidence": "Revelation-specific requirements; not applicable to John. close-tool dry report (work/dry/gates.json, 80 gates, read by script): the only 4 unmet gates concern this pair of lanes and the close evidence",
+   "tier": "MEASURED (dry run) / REPORTED (the tool's own gate logic)"
+  },
+  {
+   "item": "item 7",
+   "met": true,
+   "type": null,
+   "evidence": "close-tool dry report (work/dry/gates.json, 80 gates, read by script): the only 4 unmet gates concern this pair of lanes and the close evidence; no gate for this item is unmet. I read this item's heading only.",
+   "tier": "MEASURED (dry run) / REPORTED (the tool's own gate logic)"
+  },
+  {
+   "item": "item 8",
+   "met": true,
+   "type": null,
+   "evidence": "close-tool dry report (work/dry/gates.json, 80 gates, read by script): the only 4 unmet gates concern this pair of lanes and the close evidence; no gate for this item is unmet. I read this item's heading only.",
+   "tier": "MEASURED (dry run) / REPORTED (the tool's own gate logic)"
+  },
+  {
+   "item": "item 9: OWNER_REPAIR_ADVANCE_2026-09-06 (owner standing ruling, 2026-09-06; canonical verbatim cop (close gate line 207)",
+   "met": true,
+   "type": null,
+   "evidence": "close-tool dry report (work/dry/gates.json, 80 gates, read by script): the only 4 unmet gates concern this pair of lanes and the close evidence; no gate for this item is unmet. I read this item's heading only.",
+   "tier": "MEASURED (dry run) / REPORTED (the tool's own gate logic)"
+  },
+  {
+   "item": "item 10: OW-6 FINAL-CHECKER GATE + FABLE BOSS ESCALATION AUTHORITY (owner directive, 2026-09-07 — b (close gate line 237)",
+   "met": true,
+   "type": null,
+   "evidence": "close-tool dry report (work/dry/gates.json, 80 gates, read by script): the only 4 unmet gates concern this pair of lanes and the close evidence; no gate for this item is unmet. I read this item's heading only.",
+   "tier": "MEASURED (dry run) / REPORTED (the tool's own gate logic)"
+  },
+  {
+   "item": "item 11: OW-6b HARD-BOOK TRACK + FABLE AS CONTROLLING AGENT (owner directive, 2026-09-07 — binds ev (close gate line 257)",
+   "met": true,
+   "type": null,
+   "evidence": "close-tool dry report (work/dry/gates.json, 80 gates, read by script): the only 4 unmet gates concern this pair of lanes and the close evidence; no gate for this item is unmet. I read this item's heading only.",
+   "tier": "MEASURED (dry run) / REPORTED (the tool's own gate logic)"
+  },
+  {
+   "item": "item 12: OW-6c END-OF-CAMPAIGN RE-CHECK DECISION (owner directive, 2026-09-07 — campaign-level; blo (close gate line 273)",
+   "met": true,
+   "type": null,
+   "evidence": "close-tool dry report (work/dry/gates.json, 80 gates, read by script): the only 4 unmet gates concern this pair of lanes and the close evidence; no gate for this item is unmet. I read this item's heading only.",
+   "tier": "MEASURED (dry run) / REPORTED (the tool's own gate logic)"
+  },
+  {
+   "item": "item 13: OW-7 UNIVERSAL PER-ATTEMPT CAPTURE (owner directive 2026-09-07; answers boss ruling B3-2) (close gate line 296)",
+   "met": false,
+   "type": "OWED_TRANSCRIPT_AUDIT",
+   "evidence": "stage-1 transcript audit OWED, NOT MET: census per_book.John attempts 107, transcript_retained 0; no stage-1 audit has run.",
+   "tier": "MEASURED (census tool run by this lane)"
+  },
+  {
+   "item": "item 14: OW-10 EXECUTION IDENTITY, CURE BINDING, CENSUS COVERAGE, PERMANENT PROMPT DUTIES (owner di (close gate line 324)",
+   "met": false,
+   "type": "DUE_AT_CLOSE_ACT",
+   "evidence": "finding in final_check.item_14_repair_bytes: J2 verdict match. The orchestrator fills it into the close evidence after both lanes land.",
+   "tier": "MEASURED"
+  },
+  {
+   "item": "item 15: OW-11 WRITE AUTHORITY, ONE-BOUNDARY CONTINUATION, COMBINED CEILING (owner directive 2026-0 (close gate line 368)",
+   "met": true,
+   "type": null,
+   "evidence": "close-tool dry report (work/dry/gates.json, 80 gates, read by script): the only 4 unmet gates concern this pair of lanes and the close evidence. Close and its shared-file appends are the orchestrator's act under OW-29 and OW-37 point 3 for the six OW-36 books; the carrier's limit text and the README still say owner's act (process finding).",
+   "tier": "MEASURED (dry run) / REPORTED (the tool's own gate logic)"
+  },
+  {
+   "item": "item 16: OW-12 BOOK-CLOSE PROJECT STATUS UPDATE (owner directive 2026-09-11) (close gate line 398)",
+   "met": false,
+   "type": "DUE_AT_CLOSE_ACT",
+   "evidence": "book-close status update is written at the close act. I did not check whether it exists now: E-19 forbids an existence check and the brief names no path for it.",
+   "tier": "INFERRED"
+  },
+  {
+   "item": "item 17: OW-13 MODEL ROLES (owner directive 2026-09-11) (close gate line 408)",
+   "met": true,
+   "type": null,
+   "evidence": "every role of this close ran on claude-opus-5-5 as grader_fallback (OW-25); the carrier records the downgrade statement (a recorded downgrade, not an equivalence). close-tool dry report (work/dry/gates.json, 80 gates, read by script): the only 4 unmet gates concern this pair of lanes and the close evidence",
+   "tier": "MEASURED (dry run) / REPORTED (the tool's own gate logic)"
+  },
+  {
+   "item": "item 18: OW-14 ORCHESTRATION PLAYBOOK (owner directive 2026-09-11) (close gate line 422)",
+   "met": false,
+   "type": "DUE_AT_CLOSE_ACT",
+   "evidence": "playbook and learning-log entries is written at the close act. I did not check whether it exists now: E-19 forbids an existence check and the brief names no path for it.",
+   "tier": "INFERRED"
+  },
+  {
+   "item": "item 19: OW-16 QUALITY AND COMPLETION OVER BUDGET (owner directive 2026-09-15) (close gate line 435)",
+   "met": false,
+   "type": "DUE_AT_CLOSE_ACT",
+   "evidence": "quality-over-budget statement is written at the close act. I did not check whether it exists now: E-19 forbids an existence check and the brief names no path for it.",
+   "tier": "INFERRED"
+  },
+  {
+   "item": "item 20: OW-17 SCHOLAR-FACING TRANSPARENCY RECORD (owner directive 2026-09-15) (close gate line 448)",
+   "met": true,
+   "type": null,
+   "evidence": "graded fit_to_accept true in items_20_23.json, with reservations",
+   "tier": "MEASURED tool checks + INFERRED judgement"
+  },
+  {
+   "item": "item 21: OW-17 (a) CROSS-GENERATION CHUNKING-METHOD RECORD (owner directive 2026-09-15) (close gate line 465)",
+   "met": true,
+   "type": null,
+   "evidence": "graded fit_to_accept true in items_20_23.json, with reservations",
+   "tier": "MEASURED tool checks + INFERRED judgement"
+  },
+  {
+   "item": "item 22: OW-17 (b) DIFFICULTY / RISK / BLAST-RADIUS ATLAS (owner directive 2026-09-15) (close gate line 482)",
+   "met": true,
+   "type": null,
+   "evidence": "graded fit_to_accept true in items_20_23.json, with reservations",
+   "tier": "MEASURED tool checks + INFERRED judgement"
+  },
+  {
+   "item": "item 23: OW-17 (c) METHOD-CHANGE PROPOSALS PROPOSED AND ADJUDICATED (owner directive 2026-09-15) (close gate line 500)",
+   "met": true,
+   "type": null,
+   "evidence": "graded fit_to_accept true in items_20_23.json, with reservations",
+   "tier": "MEASURED tool checks + INFERRED judgement"
+  },
+  {
+   "item": "item 24: OW-18 NO IMPLIED PROVENANCE: EVERY CLAIM CARRIES ITS TRUE EVIDENCE TIER (owner directive 2 (close gate line 517)",
+   "met": true,
+   "type": null,
+   "evidence": "low tier residuals only (W3-001 referent, W4-010/W5-002 method statements, PR-11 pilcrow signals); none misleads on a boundary; tier findings go to the end review under OW-40 rule 2. close-tool dry report (work/dry/gates.json, 80 gates, read by script): the only 4 unmet gates concern this pair of lanes and the close evidence",
+   "tier": "MEASURED byte checks + INFERRED severity"
+  },
+  {
+   "item": "item 25: OW-19 LENS MULTIPLICITY: SINGLE-LANE REVIEW IS BANNED (owner directive 2026-09-15) (close gate line 554)",
+   "met": false,
+   "type": "DUE_AT_CLOSE_ACT",
+   "evidence": "finding in final_check.item_25_repaired_rows: 9 rows reviewed, 2 low defects, 0 high or medium. The orchestrator fills it into the close evidence after both lanes land.",
+   "tier": "MEASURED"
+  },
+  {
+   "item": "addendum OW-28 (campaign-end architect review of John)",
+   "met": false,
+   "type": "DEFERRED_OW28_FABLE_END_REVIEW",
+   "evidence": "deferred by the owner; packet John_fable_end_packet.v1.json regenerates MATCH (35 rows, 44 routed items). Deferred is never met.",
+   "tier": "MEASURED (gen_fable_end_packet --check) / EXTRACTED (close gate line 608)"
+  },
+  {
+   "item": "addendum OW-29 (orchestrator runs the close)",
+   "met": true,
+   "type": null,
+   "evidence": "no close has run; the dry run shows 4 unmet gates, all lane/close-evidence gates, so the close must wait for both lanes",
+   "tier": "MEASURED"
+  },
+  {
+   "item": "addendum OW-30 (held atlas rows)",
+   "met": true,
+   "type": null,
+   "evidence": "no John row is held (final manifest: candidate_hold_state null on all 153); no Fable call needed",
+   "tier": "MEASURED"
+  },
+  {
+   "item": "addendum OW-36 / OW-37 point 3 / OW-38",
+   "met": true,
+   "type": null,
+   "evidence": "merged-verdict shape granted for John by OW-37 (carrier book_close_shapes.John); OW-38 is 1 Corinthians only. Process findings: the carrier limit text and the completion-receipt preview (see NQ-5).",
+   "tier": "EXTRACTED (carrier; ledger lines 3412, 3525)"
+  }
+ ],
+ "item_1_lf_sample": {
+  "build_check": "build_lf_support_sample.py --book John --check printed: MATCH",
+  "sample_sha256": "7bd1422e65138145a7f8d2351c582b758008917dd1a353e6c17a744933bde964",
+  "corpus_sha256": "4687702e3be91dc59265a7aab0dcfa11eba021d08b5451b4a5784845675478d6",
+  "frame_size": 79,
+  "sample_size": 16,
+  "rows": [
+   {
+    "row_id": "W1-001",
+    "defect": false,
+    "severity": "none",
+    "defect_class": null,
+    "lf_attributable": false,
+    "finding": "1:1 book onset; 1:5/1:6 subject change from the Word/light to 'a man sent from God' holds on RP and WEB; WEB paragraph after 1:5; LF support survives",
+    "byte_evidence": "rp:John.1.6 Ἐγένετο ἄνθρωπος...; WEB 1:6 'There came a man sent from God'; WEB ¶ at 1:6 (MEASURED/EXTRACTED by s24_j1.py, s04_rows.py)"
+   },
+   {
+    "row_id": "W2-002",
+    "defect": true,
+    "severity": "low",
+    "defect_class": "mark_as_agent_wording",
+    "lf_attributable": false,
+    "finding": "boundary holds (RP pilcrows at 2:12 and 2:13, transition formula, change of place); 'pilcrows ... frame the verse' is agentive wording, register-flagged and cleared by the CWO hand record; support survives",
+    "byte_evidence": "pmarks rp_paragraph_starts has John.2.12 and John.2.13; rp:John.2.12 Μετὰ τοῦτο κατέβη εἰς Καπερναούμ (MEASURED/EXTRACTED by s24_j1.py, s04_rows.py)"
+   },
+   {
+    "row_id": "W2-012",
+    "defect": false,
+    "severity": "none",
+    "defect_class": null,
+    "lf_attributable": false,
+    "finding": "4:1-4:6 setting closes on the time note; 4:7 brings a new character and request; WEB ¶ at 4:7; support survives",
+    "byte_evidence": "rp:John.4.6 Ὥρα ἦν ὡσεὶ ἕκτη; WEB 4:7 'A woman of Samaria came to draw water' (MEASURED/EXTRACTED by s24_j1.py, s04_rows.py)"
+   },
+   {
+    "row_id": "W3-004",
+    "defect": false,
+    "severity": "none",
+    "defect_class": null,
+    "lf_attributable": false,
+    "finding": "5:19 onset under RP pilcrow true; 5:24 restart with double amen true; close is grade C and the rival 5:19-5:30 is real and stated",
+    "byte_evidence": "rp:John.5.19 Ἀπεκρίνατο οὖν ὁ Ἰησοῦς; pmarks: RP pilcrow at 5:19; WEB ¶ at 5:24 (MEASURED/EXTRACTED by s24_j1.py, s04_rows.py)"
+   },
+   {
+    "row_id": "W4-004",
+    "defect": false,
+    "severity": "none",
+    "defect_class": null,
+    "lf_attributable": false,
+    "finding": "speaker change at 7:25 and hour clause at 7:30 hold; 7:31 crowd response; WEB ¶ inside at 7:28 and 7:30 is tier-4 formatting; support survives",
+    "byte_evidence": "rp:John.7.30 Ἐζήτουν οὖν αὐτὸν πιάσαι; WEB 7:31 'But of the multitude, many believed in him' (MEASURED/EXTRACTED by s24_j1.py, s04_rows.py)"
+   },
+   {
+    "row_id": "W4-010",
+    "defect": true,
+    "severity": "low",
+    "defect_class": "judgement_tagged_EXTRACTED",
+    "lf_attributable": false,
+    "finding": "the 7:53-8:1 double departure boundary holds on all three witnesses (SBL ⟦ at 7:53); one method statement is tagged [EXTRACTED]; support survives",
+    "byte_evidence": "rp:John.7.53 Καὶ ἐπορεύθη ἕκαστος; rp:John.8.2 Ὄρθρου δὲ; WEB 7:53 carries a stray '|nb' (witness artefact) (MEASURED/EXTRACTED by s24_j1.py, s04_rows.py)"
+   },
+   {
+    "row_id": "W4-015",
+    "defect": false,
+    "severity": "none",
+    "defect_class": null,
+    "lf_attributable": false,
+    "finding": "grade C onset at 8:28 honestly disclosed with the merge kept as a live rival; 8:30 response summary; RP pilcrow at 8:31; support survives",
+    "byte_evidence": "rp:John.8.30 Ταῦτα αὐτοῦ λαλοῦντος πολλοὶ ἐπίστευσαν; pmarks: RP pilcrow at 8:31 (MEASURED/EXTRACTED by s24_j1.py, s04_rows.py)"
+   },
+   {
+    "row_id": "W5-003",
+    "defect": false,
+    "severity": "none",
+    "defect_class": null,
+    "lf_attributable": false,
+    "finding": "9:13 new audience under RP pilcrow; 9:18 narrator clause and new witnesses; support survives",
+    "byte_evidence": "rp:John.9.13 Ἄγουσιν αὐτὸν πρὸς τοὺς Φαρισαίους; WEB ¶ at 9:18 (MEASURED/EXTRACTED by s24_j1.py, s04_rows.py)"
+   },
+   {
+    "row_id": "W5-011",
+    "defect": false,
+    "severity": "none",
+    "defect_class": null,
+    "lf_attributable": false,
+    "finding": "10:31 renewed challenge; 10:40 motion to a new place under RP pilcrow; support survives",
+    "byte_evidence": "rp:John.10.31 Ἐβάστασαν οὖν πάλιν λίθους; pmarks: RP pilcrow at 10:40 (MEASURED/EXTRACTED by s24_j1.py, s04_rows.py)"
+   },
+   {
+    "row_id": "W6-007",
+    "defect": false,
+    "severity": "none",
+    "defect_class": null,
+    "lf_attributable": false,
+    "finding": "grade C seam 11:37/11:38 with the 11:33-44 rival stated as close; 11:38 verb of coming and new place true; support survives",
+    "byte_evidence": "rp:John.11.38 ... ἔρχεται εἰς τὸ μνημεῖον; WEB ¶ at 11:38 (MEASURED/EXTRACTED by s24_j1.py, s04_rows.py)"
+   },
+   {
+    "row_id": "W6-014",
+    "defect": false,
+    "severity": "none",
+    "defect_class": null,
+    "lf_attributable": false,
+    "finding": "12:9 new group under RP pilcrow; 12:12 next-day notice under RP pilcrow; support survives",
+    "byte_evidence": "rp:John.12.9 Ἔγνω οὖν ὄχλος πολὺς; pmarks: RP pilcrows at 12:9 and 12:12 (MEASURED/EXTRACTED by s24_j1.py, s04_rows.py)"
+   },
+   {
+    "row_id": "W7-002",
+    "defect": false,
+    "severity": "none",
+    "defect_class": null,
+    "lf_attributable": false,
+    "finding": "13:6 exchange with Peter; 13:11 narrator comment closes; 13:12 fresh narrator clause under RP pilcrow; support survives",
+    "byte_evidence": "rp:John.13.11 ᾜδει γὰρ τὸν παραδιδόντα αὐτόν; pmarks: RP pilcrow at 13:12 (MEASURED/EXTRACTED by s24_j1.py, s04_rows.py)"
+   },
+   {
+    "row_id": "W7-008",
+    "defect": false,
+    "severity": "none",
+    "defect_class": null,
+    "lf_attributable": false,
+    "finding": "Thomas at 14:5 and Philip at 14:8 are named speaker changes; support survives",
+    "byte_evidence": "rp:John.14.5 Λέγει αὐτῷ Θωμᾶς; rp:John.14.8 Λέγει αὐτῷ Φίλιππος; WEB ¶ at 14:5 and 14:8 (MEASURED/EXTRACTED by s24_j1.py, s04_rows.py)"
+   },
+   {
+    "row_id": "W8-002",
+    "defect": false,
+    "severity": "none",
+    "defect_class": null,
+    "lf_attributable": false,
+    "finding": "18:12 change of subject under RP pilcrow; 18:15 Peter under RP pilcrow; support survives",
+    "byte_evidence": "rp:John.18.12 Ἡ οὖν σπεῖρα; pmarks: RP pilcrows at 18:12 and 18:15 (MEASURED/EXTRACTED by s24_j1.py, s04_rows.py)"
+   },
+   {
+    "row_id": "W9-001",
+    "defect": false,
+    "severity": "none",
+    "defect_class": null,
+    "lf_attributable": false,
+    "finding": "20:1 new day; 20:10 departure home; 20:11 Mary at the tomb under RP pilcrow; support survives",
+    "byte_evidence": "rp:John.20.1 Τῇ δὲ μιᾷ τῶν σαββάτων; rp:John.20.10 Ἀπῆλθον οὖν πάλιν (MEASURED/EXTRACTED by s24_j1.py, s04_rows.py)"
+   },
+   {
+    "row_id": "W9-007",
+    "defect": false,
+    "severity": "none",
+    "defect_class": null,
+    "lf_attributable": false,
+    "finding": "21:1 transition formula and new place; 21:4 time clause; no edition mark at 21:1 or 21:4 and the row claims none; grade honest (medium_low); support survives",
+    "byte_evidence": "rp:John.21.1 Μετὰ ταῦτα ἐφανέρωσεν; rp:John.21.3 ἐπίασαν οὐδέν; pmarks: no RP pilcrow at 21:1 or 21:4 (MEASURED/EXTRACTED by s24_j1.py, s04_rows.py)"
+   }
+  ],
+  "defects": 2,
+  "lf_attributable_defects": 0,
+  "digits": "2 of 16 sampled LF-supported rows of John's rows_v1_final.jsonl defective (both low, neither touching the boundary), 0 LF-attributable.",
+  "item_met": true,
+  "tier": "MEASURED for the byte checks; the defect calls are my judgement (INFERRED)"
+ },
+ "item_14_repair_bytes": {
+  "fixup6_sha256": "36b1cc0ab4a8e481830855690a1348a08a7c74205276b4ca006b2b74c2252ae2",
+  "fixup7_sha256": "6b1193fe0ac0d231e9ae085cee4d424869b0e009f3975ba2b7063fb60f533fc0",
+  "final_sha256": "4687702e3be91dc59265a7aab0dcfa11eba021d08b5451b4a5784845675478d6",
+  "per_change": [
+   {
+    "row_id": "W2-001",
+    "field": "boundary_evidence_refs",
+    "manifest_entry": "changes[0] (row W2-001, field boundary_evidence_refs)",
+    "matches": true,
+    "evidence": "changes[0]: old_span occurs once in the fixup6 value and replacing it with new_span gives the fixup7 value byte for byte: True (MEASURED, s32_final.py)"
+   },
+   {
+    "row_id": "W2-004",
+    "field": "device_notes",
+    "manifest_entry": "changes[1] (row W2-004, field device_notes)",
+    "matches": true,
+    "evidence": "changes[1]: old_span occurs once in the fixup6 value and replacing it with new_span gives the fixup7 value byte for byte: True (MEASURED, s32_final.py)"
+   },
+   {
+    "row_id": "W3-002",
+    "field": "boundary_rationale",
+    "manifest_entry": "changes[2] (row W3-002, field boundary_rationale)",
+    "matches": true,
+    "evidence": "changes[2]: old_span occurs once in the fixup6 value and replacing it with new_span gives the fixup7 value byte for byte: True (MEASURED, s32_final.py)"
+   }
+  ],
+  "unstated_changes": [],
+  "missing_changes": [],
+  "final_vs_fixup7": {
+   "fields_differing": [
+    "candidate_hold_basis",
+    "candidate_hold_state",
+    "review_status"
+   ],
+   "differences": 459,
+   "outside_change_rule": []
+  },
+  "verdict": "match",
+  "tier": "MEASURED (s10/s11, recomputed in s32_final.py)"
+ },
+ "item_25_repaired_rows": {
+  "rows": [
+   {
+    "row_id": "W1-009",
+    "changed": false,
+    "verdict": "sound",
+    "severity": "none",
+    "finding": "seam 1:51/2:1 with W2-001 agrees; third-day formula at 2:1 true",
+    "byte_evidence": "rp:John.2.1 Καὶ τῇ ἡμέρᾳ τῇ τρίτῃ; pmarks RP pilcrow at 1:43"
+   },
+   {
+    "row_id": "W2-001",
+    "changed": true,
+    "verdict": "sound",
+    "severity": "none",
+    "finding": "FIXUP-7 text (SBL 2:11 lacks τὴν before ἀρχὴν, keeps τῶν σημείων) is the row's own and true on the bytes; seams 1:51/2:1 and 2:11/2:12 agree with neighbours",
+    "byte_evidence": "sbl:John.2.11 vs rp:John.2.11 (s04 quote check 0 fail; s10 diff)"
+   },
+   {
+    "row_id": "W2-002",
+    "changed": false,
+    "verdict": "defect",
+    "severity": "low",
+    "finding": "seams 2:11/2:12 and 2:12/2:13 sound; 'pilcrows ... frame the verse' agentive wording (register-cleared)",
+    "byte_evidence": "pmarks rp_paragraph_starts has John.2.12, John.2.13"
+   },
+   {
+    "row_id": "W2-003",
+    "changed": false,
+    "verdict": "sound",
+    "severity": "none",
+    "finding": "seam 2:12/2:13 festival notice agrees with W2-002; seam 2:17/2:18 with W2-004 agrees",
+    "byte_evidence": "rp:John.2.13 Καὶ ἐγγὺς ἦν τὸ πάσχα; rp:John.2.18 Ἀπεκρίθησαν οὖν οἱ Ἰουδαῖοι"
+   },
+   {
+    "row_id": "W2-004",
+    "changed": true,
+    "verdict": "sound",
+    "severity": "none",
+    "finding": "FIXUP-7 device_notes now name οἱ Ἰουδαῖοι and tag the authority reading INFERRED; true to RP 2:18; seams agree",
+    "byte_evidence": "rp:John.2.18 (s10 diff, changes entry for W2-004 device_notes)"
+   },
+   {
+    "row_id": "W2-005",
+    "changed": false,
+    "verdict": "sound",
+    "severity": "none",
+    "finding": "seam 2:22/2:23 with W2-004 agrees",
+    "byte_evidence": "rp:John.2.23 Ὡς δὲ ἦν ἐν τοῖς Ἱεροσολύμοις"
+   },
+   {
+    "row_id": "W3-001",
+    "changed": false,
+    "verdict": "defect",
+    "severity": "low",
+    "finding": "the same referent-as-EXTRACTED class FIXUP-7 cured in W2-004: '5:10 brings a speaker change to the Judean authorities ... (EXTRACTED)'; seam 5:9/5:10 itself sound",
+    "byte_evidence": "rp:John.5.10 Ἔλεγον οὖν οἱ Ἰουδαῖοι: no authority noun"
+   },
+   {
+    "row_id": "W3-002",
+    "changed": true,
+    "verdict": "sound",
+    "severity": "none",
+    "finding": "FIXUP-7 boundary_rationale change is the row's own and true to the witness; seams with W3-001 and W3-003 agree",
+    "byte_evidence": "s10 diff, changes entry for W3-002 boundary_rationale; s04 quote check"
+   },
+   {
+    "row_id": "W3-003",
+    "changed": false,
+    "verdict": "sound",
+    "severity": "none",
+    "finding": "seam with W3-002 agrees",
+    "byte_evidence": "spans tile with no gap (s04)"
+   }
+  ],
+  "rows_reviewed": 9,
+  "defects": 2,
+  "high_or_medium": 0,
+  "item_met": true,
+  "tier": "MEASURED byte checks; verdicts INFERRED (my judgement)"
+ },
+ "process_findings": [
+  "grader_models.v3.json limit still says 'OW-11 (closing, publication and campaign-log appends remain the owner's act)'; for the six OW-36 books OW-37 point 3 gives the close and the proposal-log append to the orchestrator. Change: add 'except where OW-37 point 3 applies'.",
+  "README.md (item 22) says merging into the shared atlas feed is the owner's act; stale against OW-29/OW-37 point 3.",
+  "Dry report lists john_review_attempt_receipts.jsonl as changed since the landing manifest was frozen; the orchestrator should re-freeze or state why.",
+  "PR-11 names 8 pilcrow-as-agent strings but not W8-002[0] or W8-014[0] ('carries an RP pilcrow and heads the span'), nor rationale strings in W2-002/W3-001; the end-review rewrite should be by pattern, not by list.",
+  "17 register mark_as_agent flags are cleared by a hand record, not a tool (TB-04 backlog).",
+  "The completion-receipt preview cites OW-37 correctly but says nothing about OW-36's authority ending at this receipt or the post-close checkpoint.",
+  "v9's change-table heading is dated 2026-12-08; this lane ran on 2026-12-07 (INFERRED: a time-zone or pre-dating artefact).",
+  "One reader carries all three verdicts of this shape; all lanes are one model family."
+ ],
+ "stage1_findings_disposition": [],
+ "transcript_coverage": {
+  "attempts_total": 107,
+  "attempts_with_a_transcript": 0,
+  "attempts_with_no_transcript": 107,
+  "bytes_audited_by_stage1": 0,
+  "reconcile_verdict": "NOT_RUN",
+  "statement": "The stage-1 transcript audit is OWED, NOT MET. None of John's 107 attempts has a retained transcript, and I opened none. Nothing in this check rests on a transcript."
+ },
+ "verdict": "fit_to_close",
+ "statement": "Fit to close on the evidence I read, with the stage-1 transcript audit OWED, NOT MET and the campaign-end architect review DEFERRED (OW-28). No high or medium residual; items 1, 14, 16, 18, 19 and 25 fall due at the close act."
+}

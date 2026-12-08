@@ -1,0 +1,104 @@
+{
+ "schema": "m8_rows_manifest.v1",
+ "book": "John",
+ "stage": "fixup6_applied (OW-40 rule 3 follow-through: FX5C finding F1 and notes N1, N2 applied as narrowings)",
+ "source_rows": {
+  "path": "sp_durable/John/fixup/draft_rows_fixup5_applied.jsonl",
+  "sha256": "4ca3476a29edb7be5d598c868c288d247d86a43fb1facc9844e93c50734e6d4d"
+ },
+ "applied": {
+  "path": "sp_durable/John/fixup/draft_rows_fixup6_applied.jsonl",
+  "sha256": "36b1cc0ab4a8e481830855690a1348a08a7c74205276b4ca006b2b74c2252ae2"
+ },
+ "changes": [
+  {
+   "row": "W6-019",
+   "index": 93,
+   "field": "device_notes",
+   "finding": "FX5C F1 (minor): the signed span inside the quoted 12:30 run has RP words and order; the order difference lies outside the run",
+   "old_span": "The 12:30 run quoted here contains an SBLGNT signed word-order span (MEASURED on the witness bytes);",
+   "new_span": "The 12:30 run quoted here contains an SBLGNT signed span whose words and order match RP (MEASURED on the witness bytes);"
+  },
+  {
+   "row": "W5-006",
+   "index": 68,
+   "field": "boundary_rationale",
+   "finding": "FX5C N2: audience continuity is not a byte fact; Pharisees are hearers at 9:40",
+   "old_span": "while place and audience continue;",
+   "new_span": "while the place continues (INFERRED);"
+  },
+  {
+   "row": "W9-002",
+   "index": 142,
+   "field": "boundary_rationale",
+   "finding": "FX5C N1: the count of seven holds under the rule finite present verb of saying; state the rule",
+   "old_span": "seven speaker clauses in RP, MEASURED on the RP bytes)",
+   "new_span": "seven speaker clauses opened by λέγουσιν (rp:John.20.13) or λέγει (rp:John.20.16) in RP, MEASURED on the RP bytes)"
+  }
+ ],
+ "field_digests": {
+  "W5-006": {
+   "boundary_rationale": {
+    "before": "569445aa1d692309604d77f644e8631d99fbf43d6c42c3278428e05e171be7fa",
+    "after": "e202a0d060346a7ea0ff5f5368b351347e3dcf239f3cb4f889d8bc2ef1473680"
+   }
+  },
+  "W6-019": {
+   "device_notes": {
+    "before": "03b8be5be1bf401bb7ba15ff8cd7f726335b586a5b373f53f8cdad10370199bb",
+    "after": "1c321ef6b01edf42407dd05fe3c571409d82fa8068b83cedd4d515c1ec5bf3c6"
+   }
+  },
+  "W9-002": {
+   "boundary_rationale": {
+    "before": "b6ba7883a22d22e258ea6dfa294373086daebff94b2a0af44f138f3111f20601",
+    "after": "cff8677b7b2574b9a8108c907c9ec3e964603310cecd809a0564649471d5916e"
+   }
+  }
+ },
+ "untouched_rows_byte_identical": true,
+ "serialization": [
+  false,
+  [
+   ", ",
+   ": "
+  ]
+ ],
+ "confirmation_basis": {
+  "lane": "FX5C (receipts lines 203-204)",
+  "deliverable": {
+   "path": "sp_durable/John/review/john_fixup5_confirm_FX5C.json",
+   "sha256": "f70a797d13594772b4f7e63649e96ff34f27f33e4024a41e98c5179f0ce4223c"
+  },
+  "why_no_second_lane": "each change narrows a FIXUP-5 span to exactly what FX5C measured on the witness bytes (F1: the signed span in the quoted 12:30 run has RP words and order; N1: count 7 under finite λέγει/λέγουσιν; N2: removes a claim FX5C found not byte-testable and tags the rest INFERRED); no new factual claim is introduced; a second confirming lane on FX5C's own measurements would repeat them (OW-40 bounds fix-up loops)"
+ },
+ "generator": {
+  "path": "scratch john_w/triage/gen_fix5.py",
+  "sha256": "b4b45298dfc657b066e737c4f00096cad1c7b6692dca62046e062e7d0bf845d9",
+  "spec": {
+   "path": "scratch john_w/triage/fix6_spec.json",
+   "sha256": "86e3201d1235df6aca94268ca99071940be418837392cbbe537f4e8d94048edd"
+  }
+ },
+ "attempts": [
+  "v1: suite and citation_sweep RED (W9-002 quoted λέγουσιν with no rp: ref); moved aside",
+  "v2: generator REFUSED (λέγει bound to 20:13, where RP has capital Λέγει)",
+  "v3: λέγει bound to rp:John.20.16; installed"
+ ],
+ "checks_on_scratch_copy": {
+  "suite": {
+   "hard_status": "GREEN",
+   "triage_flags": 50,
+   "dead_members": []
+  },
+  "tiling": "879/879, 153 decisions, GREEN",
+  "citation_sweep": "GREEN",
+  "part_validators": "W5, W6, W9 GREEN with --book-index",
+  "ngram7": "gate 10, 0 offending",
+  "cwo_sweep": {
+   "hits_total": 47,
+   "fixup5_hits": 47,
+   "new_hits": 0
+  }
+ }
+}

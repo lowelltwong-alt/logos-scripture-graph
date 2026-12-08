@@ -1,0 +1,3074 @@
+{
+ "schema": "m8_s2_receipt_extract.v1",
+ "book": "John",
+ "source": {
+  "path": "sp_durable/John/review/john_review_attempt_receipts.jsonl",
+  "sha256": "7ac62b16fba39960269ccad17460ab6ad223626db74343b2aea2e42ce45db1db",
+  "rows": 28
+ },
+ "whitelist": {
+  "whole_rows_except": {
+   "rows": [
+    7,
+    8,
+    9,
+    10,
+    11,
+    28
+   ],
+   "dropped": [
+    "parent_agent_id",
+    "agent_id",
+    "launch_message",
+    "launch_message_sha256",
+    "note",
+    "output_dir"
+   ]
+  },
+  "launch_fields": [
+   "record_kind",
+   "attempt_id",
+   "execution_id",
+   "execution_ordinal",
+   "previous_execution_id",
+   "retry_reason",
+   "lane",
+   "ordered_by",
+   "orders",
+   "brief",
+   "brief_sha256",
+   "rows_under_repair",
+   "rows_pinned",
+   "allowed_change_map",
+   "launched_at"
+  ],
+  "completion_fields": [
+   "record_kind",
+   "attempt_id",
+   "amends_execution_id",
+   "outcome",
+   "outputs",
+   "lander_checks",
+   "recorded_at"
+  ],
+  "left_out": "agent ids, launch messages and sent prompts, completion notes, token fields, output dirs, the S1 and controlling rows, and every lane's final message (S2 is blind to lane prose beyond the change records)"
+ },
+ "built_at": "2026-11-17T01:27:46Z",
+ "built_by": "orchestrator (claude-opus-5-5, OW-25)",
+ "rows": [
+  {
+   "receipt_row": 7,
+   "schema": "m8_attempt_receipt.v1",
+   "record_kind": "tool_fix_install",
+   "book": "John",
+   "rulings_file": {
+    "path": "sp_durable/John/review/john_controlling_agent_rulings_r1_e1.v1.json",
+    "sha256": "bd6f7e27d12bb4d7560831cc39c9bad1a7511b4721b5588381f7a80e69506998"
+   },
+   "rows_tested": {
+    "path": "sp_durable/John/writer/draft_rows_combined.jsonl",
+    "sha256": "6ac79882d151e4f997cca29f898837bf08d15081c5387e50f7fc370b29e644b0",
+    "note": "fixtures ran on scratch copies and slices only (E-67); staged bytes tested before install, then re-run from the installed location"
+   },
+   "tests": {
+    "script": {
+     "path": "sp_durable/John/review/tool_fixes/fixtures_tf_john.py",
+     "sha256": "3fc3395040a9a85b841497194224c6e8d71d1fbcc5c04cfa2824a28e08cdd182"
+    },
+    "result": {
+     "path": "sp_durable/John/review/tool_fixes/fixtures_tf_john.result.json",
+     "sha256": "8b614ed53c648f9c75251f2c85e3376cd8075454e2dd4096b052ea0f2ee2973f",
+     "verdict": "ALL_PASS"
+    }
+   },
+   "installer": "scratch install_tf.py: CR refused before the destination is touched (OW-39), digests pinned before and after, create-only .pre_ copy, temp file then os.replace, post-check",
+   "ordered_by": "john_controlling_rulings_r1_a1#e1 S1-03 and CWO-JOHN-01",
+   "tool_fix_id": "TF-1 (S1-03)",
+   "outcome": "INSTALLED - check_register gains class mark_as_agent (the CWO-JOHN-01 predicate verbatim, one test per sentence of the three prose fields, sentences split on . and ; with citation dots protected) and two arms: artifact_referent 'inventory/inventories', bare_rule_id 'as <letter><digits> asks/requires/says'. Only adds flags (checked per part and class). Selftest 71 vectors GREEN: the five ruled positive and three ruled negative vectors, every earlier vector, and one recorded LIMIT vector (the ruled gap admits no dot, so 'pilcrow at John.9.13 marks' is not reached; 15 such sentences on the draft, 10 in W8, are dispositioned in the CWO-JOHN-01 coverage report). Register on the pinned draft: 12 -> 57 flags (W2 0->3, W3 0->8, W4 0->9, W5 12->15, W6 0->7, W8 0->15; W1, W7, W9 0).",
+   "tools": {
+    "check_register.py": {
+     "path": "sp_durable/John/tools/check_register.py",
+     "before_sha256": "a15e558b89e2a3f0d669a02b7df8b0b182312eb10372f0b3f6cbe19c29dd5cb7",
+     "after_sha256": "a2aa386f3752dafae525bfed2fdb0839cb63fb05a319ccf009b2e20905a64f41",
+     "pre_copy": "sp_durable/John/tools/check_register.py.pre_a15e558b89e2"
+    }
+   },
+   "recorded_at": "2026-11-16T20:57:47Z"
+  },
+  {
+   "receipt_row": 8,
+   "schema": "m8_attempt_receipt.v1",
+   "record_kind": "tool_fix_install",
+   "book": "John",
+   "rulings_file": {
+    "path": "sp_durable/John/review/john_controlling_agent_rulings_r1_e1.v1.json",
+    "sha256": "bd6f7e27d12bb4d7560831cc39c9bad1a7511b4721b5588381f7a80e69506998"
+   },
+   "rows_tested": {
+    "path": "sp_durable/John/writer/draft_rows_combined.jsonl",
+    "sha256": "6ac79882d151e4f997cca29f898837bf08d15081c5387e50f7fc370b29e644b0",
+    "note": "fixtures ran on scratch copies and slices only (E-67); staged bytes tested before install, then re-run from the installed location"
+   },
+   "tests": {
+    "script": {
+     "path": "sp_durable/John/review/tool_fixes/fixtures_tf_john.py",
+     "sha256": "3fc3395040a9a85b841497194224c6e8d71d1fbcc5c04cfa2824a28e08cdd182"
+    },
+    "result": {
+     "path": "sp_durable/John/review/tool_fixes/fixtures_tf_john.result.json",
+     "sha256": "8b614ed53c648f9c75251f2c85e3376cd8075454e2dd4096b052ea0f2ee2973f",
+     "verdict": "ALL_PASS"
+    }
+   },
+   "installer": "scratch install_tf.py: CR refused before the destination is touched (OW-39), digests pinned before and after, create-only .pre_ copy, temp file then os.replace, post-check",
+   "ordered_by": "john_controlling_rulings_r1_a1#e1 S1-04",
+   "tool_fix_id": "TF-2 (S1-04)",
+   "outcome": "INSTALLED - the suite summary gains worklists {refs_mirror (the member's counts.worklist_citations_total), refs_mirror_listed, refs_mirror_reconciled}; triage_flags keeps its meaning. Slice fixture: W1 0, W5 45, W6 52, each reconciled; full draft 97 reconciled, hard GREEN, dead_members empty.",
+   "tools": {
+    "run_validator_suite.py": {
+     "path": "sp_durable/John/tools/run_validator_suite.py",
+     "before_sha256": "59d7db369247643d1f71093f798b84c283ca437a7d4e4e6ad7c5ad23508645fa",
+     "after_sha256": "1d2376fee9e77a21ad1bb4198ec31b612cf9ccc6e07e9dc0fd0e535a8da99c92",
+     "pre_copy": "sp_durable/John/tools/run_validator_suite.py.pre_59d7db369247"
+    }
+   },
+   "recorded_at": "2026-11-16T20:57:48Z"
+  },
+  {
+   "receipt_row": 9,
+   "schema": "m8_attempt_receipt.v1",
+   "record_kind": "tool_fix_install",
+   "book": "John",
+   "rulings_file": {
+    "path": "sp_durable/John/review/john_controlling_agent_rulings_r1_e1.v1.json",
+    "sha256": "bd6f7e27d12bb4d7560831cc39c9bad1a7511b4721b5588381f7a80e69506998"
+   },
+   "rows_tested": {
+    "path": "sp_durable/John/writer/draft_rows_combined.jsonl",
+    "sha256": "6ac79882d151e4f997cca29f898837bf08d15081c5387e50f7fc370b29e644b0",
+    "note": "fixtures ran on scratch copies and slices only (E-67); staged bytes tested before install, then re-run from the installed location"
+   },
+   "tests": {
+    "script": {
+     "path": "sp_durable/John/review/tool_fixes/fixtures_tf_john.py",
+     "sha256": "3fc3395040a9a85b841497194224c6e8d71d1fbcc5c04cfa2824a28e08cdd182"
+    },
+    "result": {
+     "path": "sp_durable/John/review/tool_fixes/fixtures_tf_john.result.json",
+     "sha256": "8b614ed53c648f9c75251f2c85e3376cd8075454e2dd4096b052ea0f2ee2973f",
+     "verdict": "ALL_PASS"
+    }
+   },
+   "installer": "scratch install_tf.py: CR refused before the destination is touched (OW-39), digests pinned before and after, create-only .pre_ copy, temp file then os.replace, post-check",
+   "ordered_by": "john_controlling_rulings_r1_a1#e1 S1-11",
+   "tool_fix_id": "TF-3 (S1-11)",
+   "outcome": "INSTALLED - 'arrest' joins EST_ALLOW; exactly 'read-only', 'informs only', 'inform only' are masked. The refs ordinal skip was NOT adopted. Selftest 11 cases GREEN, including a bare 'only', 'none', 'every' and a prose -est still flagging and 'the only witness, read-only' flagging once. Universals on the pinned draft: claims 51 -> 42, flags 44 -> 35 (W1 9/8 -> 8/7, W6 25/25 -> 17/17, others unchanged).",
+   "tools": {
+    "check_universals.py": {
+     "path": "sp_durable/John/tools/check_universals.py",
+     "before_sha256": "227c5445e98742e01670a6dd32c05c3482a5f87ab9b25543014c2d7e5d5c84de",
+     "after_sha256": "ad1499b17f2b6d92037c0be6f647869831c1a145472dae2bca307175af26bd9e",
+     "pre_copy": "sp_durable/John/tools/check_universals.py.pre_227c5445e987"
+    }
+   },
+   "recorded_at": "2026-11-16T20:57:48Z"
+  },
+  {
+   "receipt_row": 10,
+   "schema": "m8_attempt_receipt.v1",
+   "record_kind": "gate_flip",
+   "book": "John",
+   "ordered_by": "john_controlling_rulings_r1_a1#e1 GATE-E1 (fixup_may_launch false until TF-1..3 installed by receipt)",
+   "gate": "fixup_may_launch",
+   "from": false,
+   "to": true,
+   "basis": [
+    "tool_fix_install TF-1 (S1-03), TF-2 (S1-04) and TF-3 (S1-11), the three rows immediately above",
+    "fixtures_tf_john ALL_PASS from the installed location"
+   ],
+   "scope": "FIXUP-1 on W8, W4, W5, W6, W7, W3, W2 (gate.fixup_parts), at most three in flight, W8 first, after the CWO-JOHN-01/02/03 coverage reports; primaries_may_launch stays false; S2 only after the s2_conditions hold.",
+   "recorded_at": "2026-11-16T20:57:48Z"
+  },
+  {
+   "receipt_row": 11,
+   "schema": "m8_attempt_receipt.v1",
+   "record_kind": "cwo_coverage_report",
+   "book": "John",
+   "ordered_by": "john_controlling_rulings_r1_a1#e1 corpus_wide_orders CWO-JOHN-01/02/03",
+   "report": {
+    "path": "sp_durable/John/review/cwo_john_baseline_report.v1.json",
+    "sha256": "54acfeca5c92f19b441fd7044b6f2da4f411a69451cb1ac338ba67b885a5844f"
+   },
+   "sweep_script": {
+    "path": "sp_durable/John/review/cwo_sweep_john.py",
+    "sha256": "649b6c84a7eaaa909f2630e752161d9e58f7c127112c623d1bee72d7544e7b15"
+   },
+   "outcome": "RECORDED - baseline coverage report, every hit dispositioned (01: 38 hits, 19 row_defect; 02: 103 hits, 85 row_defect; 03: 12 hits, 12 row_defect)",
+   "rows_file": {
+    "path": "sp_durable/John/writer/draft_rows_combined.jsonl",
+    "sha256": "6ac79882d151e4f997cca29f898837bf08d15081c5387e50f7fc370b29e644b0"
+   },
+   "scanned": {
+    "rows": 153,
+    "sentences_cwo01_02": 2007,
+    "leaves_cwo03": 2365
+   },
+   "summary": {
+    "CWO-JOHN-01": {
+     "hits": 38,
+     "row_defect": 19,
+     "per_part": {
+      "W2": [
+       3,
+       2
+      ],
+      "W3": [
+       8,
+       1
+      ],
+      "W4": [
+       9,
+       0
+      ],
+      "W5": [
+       2,
+       1
+      ],
+      "W6": [
+       1,
+       0
+      ],
+      "W8": [
+       15,
+       15
+      ]
+     }
+    },
+    "CWO-JOHN-02": {
+     "hits": 103,
+     "row_defect": 85,
+     "per_part": {
+      "W4": [
+       71,
+       60
+      ],
+      "W6": [
+       6,
+       1
+      ],
+      "W7": [
+       25,
+       24
+      ],
+      "W9": [
+       1,
+       0
+      ]
+     }
+    },
+    "CWO-JOHN-03": {
+     "hits": 12,
+     "row_defect": 12,
+     "per_part": {
+      "W5": [
+       8,
+       8
+      ],
+      "W6": [
+       4,
+       4
+      ]
+     }
+    }
+   },
+   "effect": "baseline before FIXUP-1. Every row_defect hit is appended to its part's FIXUP-1 order on the exact sentence or leaf; after FIXUP-1 the same sweep must show 0 open row_defect hits for 01 and 02 and 0 hits for 03. CWO-JOHN-02 by the ruled per-sentence predicate finds 103 (W4 71, W6 6, W7 25, W9 1), above the ruling's heuristic 42/1, so W6 and W7 get tags-only orders. Not-defect noun uses are recorded, not added as TF-1 negative vectors (the verbatim predicate flags them; tension listed for Fable's end review). The dotted-gap figure in the TF install record (15) is corrected to 7, all in W8.",
+   "recorded_at": "2026-11-16T21:02:42Z"
+  },
+  {
+   "receipt_row": 12,
+   "record_kind": "launch",
+   "attempt_id": "john_fixup1_W8_a1",
+   "execution_id": "john_fixup1_W8_a1#e1",
+   "execution_ordinal": 1,
+   "previous_execution_id": null,
+   "retry_reason": null,
+   "lane": "fixup1:W8",
+   "orders": "launch message file (E-62): verify the brief sha, read it whole, execute; OW-36 grant; E-13 (NT preamble); E-19; M8-EFFICIENCY-V1",
+   "brief": "sp_durable/John/fixup/FIXUP1_BRIEF_W8.md",
+   "brief_sha256": "2c0af657f885dd12263a18610aefefe73e813e58eb87094ff058937be8508778",
+   "rows_under_repair": [
+    "W8-001",
+    "W8-002",
+    "W8-003",
+    "W8-004",
+    "W8-005",
+    "W8-006",
+    "W8-007",
+    "W8-008",
+    "W8-009",
+    "W8-010",
+    "W8-011",
+    "W8-012",
+    "W8-013",
+    "W8-014",
+    "W8-015",
+    "W8-016",
+    "W8-017",
+    "W8-018"
+   ],
+   "rows_pinned": {
+    "path": "sp_durable/John/writer/draft_rows_combined.jsonl",
+    "sha256": "6ac79882d151e4f997cca29f898837bf08d15081c5387e50f7fc370b29e644b0"
+   },
+   "allowed_change_map": [
+    {
+     "row": "W8-001",
+     "field": "boundary_rationale",
+     "kind": "free",
+     "orders": [
+      "S1-01",
+      "S1-02",
+      "CWO-JOHN-01"
+     ]
+    },
+    {
+     "row": "W8-001",
+     "field": "strongest_rejected_alternative",
+     "kind": "free",
+     "orders": [
+      "S1-01",
+      "CWO-JOHN-01"
+     ]
+    },
+    {
+     "row": "W8-002",
+     "field": "boundary_rationale",
+     "kind": "free",
+     "orders": [
+      "S1-01",
+      "S1-02",
+      "CWO-JOHN-01"
+     ]
+    },
+    {
+     "row": "W8-002",
+     "field": "strongest_rejected_alternative",
+     "kind": "free",
+     "orders": [
+      "S1-01"
+     ]
+    },
+    {
+     "row": "W8-003",
+     "field": "boundary_rationale",
+     "kind": "free",
+     "orders": [
+      "S1-01",
+      "S1-02",
+      "CWO-JOHN-01"
+     ]
+    },
+    {
+     "row": "W8-003",
+     "field": "strongest_rejected_alternative",
+     "kind": "free",
+     "orders": [
+      "S1-01",
+      "CWO-JOHN-01"
+     ]
+    },
+    {
+     "row": "W8-004",
+     "field": "boundary_rationale",
+     "kind": "free",
+     "orders": [
+      "S1-01",
+      "S1-02",
+      "CWO-JOHN-01"
+     ]
+    },
+    {
+     "row": "W8-004",
+     "field": "strongest_rejected_alternative",
+     "kind": "free",
+     "orders": [
+      "S1-01"
+     ]
+    },
+    {
+     "row": "W8-005",
+     "field": "boundary_rationale",
+     "kind": "free",
+     "orders": [
+      "S1-01",
+      "S1-02",
+      "S1-09"
+     ]
+    },
+    {
+     "row": "W8-005",
+     "field": "confidence",
+     "kind": "conf_medium",
+     "orders": [
+      "S1-09"
+     ]
+    },
+    {
+     "row": "W8-005",
+     "field": "strongest_rejected_alternative",
+     "kind": "free",
+     "orders": [
+      "S1-01",
+      "CWO-JOHN-01"
+     ]
+    },
+    {
+     "row": "W8-006",
+     "field": "boundary_rationale",
+     "kind": "free",
+     "orders": [
+      "S1-01",
+      "S1-02"
+     ]
+    },
+    {
+     "row": "W8-006",
+     "field": "strongest_rejected_alternative",
+     "kind": "free",
+     "orders": [
+      "S1-01",
+      "CWO-JOHN-01"
+     ]
+    },
+    {
+     "row": "W8-007",
+     "field": "boundary_rationale",
+     "kind": "free",
+     "orders": [
+      "S1-01",
+      "S1-02"
+     ]
+    },
+    {
+     "row": "W8-007",
+     "field": "strongest_rejected_alternative",
+     "kind": "free",
+     "orders": [
+      "S1-01",
+      "CWO-JOHN-01"
+     ]
+    },
+    {
+     "row": "W8-008",
+     "field": "boundary_rationale",
+     "kind": "tags",
+     "orders": [
+      "S1-02"
+     ]
+    },
+    {
+     "row": "W8-009",
+     "field": "boundary_rationale",
+     "kind": "tags",
+     "orders": [
+      "S1-02"
+     ]
+    },
+    {
+     "row": "W8-010",
+     "field": "boundary_rationale",
+     "kind": "tags",
+     "orders": [
+      "S1-02"
+     ]
+    },
+    {
+     "row": "W8-011",
+     "field": "boundary_rationale",
+     "kind": "tags",
+     "orders": [
+      "S1-02"
+     ]
+    },
+    {
+     "row": "W8-012",
+     "field": "boundary_rationale",
+     "kind": "tags",
+     "orders": [
+      "S1-02"
+     ]
+    },
+    {
+     "row": "W8-013",
+     "field": "boundary_rationale",
+     "kind": "free",
+     "orders": [
+      "S1-01",
+      "S1-02",
+      "S1-09",
+      "CWO-JOHN-01"
+     ]
+    },
+    {
+     "row": "W8-013",
+     "field": "confidence",
+     "kind": "conf_medium",
+     "orders": [
+      "S1-09"
+     ]
+    },
+    {
+     "row": "W8-013",
+     "field": "strongest_rejected_alternative",
+     "kind": "free",
+     "orders": [
+      "S1-01",
+      "CWO-JOHN-01"
+     ]
+    },
+    {
+     "row": "W8-014",
+     "field": "boundary_rationale",
+     "kind": "free",
+     "orders": [
+      "S1-01",
+      "S1-02",
+      "S1-09"
+     ]
+    },
+    {
+     "row": "W8-014",
+     "field": "confidence",
+     "kind": "conf_medium",
+     "orders": [
+      "S1-09"
+     ]
+    },
+    {
+     "row": "W8-014",
+     "field": "strongest_rejected_alternative",
+     "kind": "free",
+     "orders": [
+      "S1-01"
+     ]
+    },
+    {
+     "row": "W8-015",
+     "field": "boundary_rationale",
+     "kind": "free",
+     "orders": [
+      "S1-01",
+      "S1-02",
+      "S1-09",
+      "CWO-JOHN-01"
+     ]
+    },
+    {
+     "row": "W8-015",
+     "field": "confidence",
+     "kind": "conf_medium",
+     "orders": [
+      "S1-09"
+     ]
+    },
+    {
+     "row": "W8-015",
+     "field": "strongest_rejected_alternative",
+     "kind": "free",
+     "orders": [
+      "S1-01",
+      "CWO-JOHN-01"
+     ]
+    },
+    {
+     "row": "W8-016",
+     "field": "boundary_rationale",
+     "kind": "free",
+     "orders": [
+      "S1-01",
+      "S1-02"
+     ]
+    },
+    {
+     "row": "W8-016",
+     "field": "strongest_rejected_alternative",
+     "kind": "free",
+     "orders": [
+      "S1-01",
+      "CWO-JOHN-01"
+     ]
+    },
+    {
+     "row": "W8-017",
+     "field": "boundary_rationale",
+     "kind": "free",
+     "orders": [
+      "S1-01",
+      "S1-02",
+      "CWO-JOHN-01"
+     ]
+    },
+    {
+     "row": "W8-017",
+     "field": "strongest_rejected_alternative",
+     "kind": "free",
+     "orders": [
+      "S1-01"
+     ]
+    },
+    {
+     "row": "W8-018",
+     "field": "boundary_rationale",
+     "kind": "free",
+     "orders": [
+      "S1-01",
+      "S1-02"
+     ]
+    },
+    {
+     "row": "W8-018",
+     "field": "strongest_rejected_alternative",
+     "kind": "free",
+     "orders": [
+      "S1-01"
+     ]
+    }
+   ],
+   "launched_at": "2026-11-16T21:17:40Z"
+  },
+  {
+   "receipt_row": 13,
+   "record_kind": "launch",
+   "attempt_id": "john_fixup1_W4_a1",
+   "execution_id": "john_fixup1_W4_a1#e1",
+   "execution_ordinal": 1,
+   "previous_execution_id": null,
+   "retry_reason": null,
+   "lane": "fixup1:W4",
+   "orders": "launch message file (E-62): verify the brief sha, read it whole, execute; OW-36 grant; E-13 (NT preamble); E-19; M8-EFFICIENCY-V1",
+   "brief": "sp_durable/John/fixup/FIXUP1_BRIEF_W4.md",
+   "brief_sha256": "cf134077ce59623df504479d19dc4a892cde5adb508b6a20c30e0b8f96ea76a0",
+   "rows_under_repair": [
+    "W4-001",
+    "W4-002",
+    "W4-003",
+    "W4-004",
+    "W4-005",
+    "W4-006",
+    "W4-007",
+    "W4-008",
+    "W4-009",
+    "W4-010",
+    "W4-011",
+    "W4-012",
+    "W4-013",
+    "W4-014",
+    "W4-015",
+    "W4-016",
+    "W4-017",
+    "W4-018",
+    "W4-019"
+   ],
+   "rows_pinned": {
+    "path": "sp_durable/John/writer/draft_rows_combined.jsonl",
+    "sha256": "6ac79882d151e4f997cca29f898837bf08d15081c5387e50f7fc370b29e644b0"
+   },
+   "allowed_change_map": [
+    {
+     "row": "W4-001",
+     "field": "boundary_rationale",
+     "kind": "tags",
+     "orders": [
+      "S1-07",
+      "CWO-JOHN-02"
+     ]
+    },
+    {
+     "row": "W4-001",
+     "field": "device_notes",
+     "kind": "tags",
+     "orders": [
+      "S1-07"
+     ]
+    },
+    {
+     "row": "W4-001",
+     "field": "strongest_rejected_alternative",
+     "kind": "tags",
+     "orders": [
+      "S1-07"
+     ]
+    },
+    {
+     "row": "W4-002",
+     "field": "boundary_rationale",
+     "kind": "tags",
+     "orders": [
+      "S1-07",
+      "CWO-JOHN-02"
+     ]
+    },
+    {
+     "row": "W4-002",
+     "field": "device_notes",
+     "kind": "tags",
+     "orders": [
+      "S1-07"
+     ]
+    },
+    {
+     "row": "W4-002",
+     "field": "strongest_rejected_alternative",
+     "kind": "tags",
+     "orders": [
+      "S1-07"
+     ]
+    },
+    {
+     "row": "W4-003",
+     "field": "boundary_rationale",
+     "kind": "tags",
+     "orders": [
+      "S1-07",
+      "CWO-JOHN-02"
+     ]
+    },
+    {
+     "row": "W4-003",
+     "field": "device_notes",
+     "kind": "tags",
+     "orders": [
+      "S1-07"
+     ]
+    },
+    {
+     "row": "W4-003",
+     "field": "strongest_rejected_alternative",
+     "kind": "tags",
+     "orders": [
+      "S1-07"
+     ]
+    },
+    {
+     "row": "W4-004",
+     "field": "boundary_rationale",
+     "kind": "tags",
+     "orders": [
+      "S1-07",
+      "CWO-JOHN-02"
+     ]
+    },
+    {
+     "row": "W4-004",
+     "field": "device_notes",
+     "kind": "tags",
+     "orders": [
+      "S1-07"
+     ]
+    },
+    {
+     "row": "W4-004",
+     "field": "strongest_rejected_alternative",
+     "kind": "tags",
+     "orders": [
+      "S1-07"
+     ]
+    },
+    {
+     "row": "W4-005",
+     "field": "boundary_rationale",
+     "kind": "tags",
+     "orders": [
+      "S1-07",
+      "CWO-JOHN-02"
+     ]
+    },
+    {
+     "row": "W4-005",
+     "field": "device_notes",
+     "kind": "tags",
+     "orders": [
+      "S1-07"
+     ]
+    },
+    {
+     "row": "W4-005",
+     "field": "strongest_rejected_alternative",
+     "kind": "tags",
+     "orders": [
+      "S1-07"
+     ]
+    },
+    {
+     "row": "W4-006",
+     "field": "boundary_rationale",
+     "kind": "tags",
+     "orders": [
+      "S1-07",
+      "CWO-JOHN-02"
+     ]
+    },
+    {
+     "row": "W4-006",
+     "field": "device_notes",
+     "kind": "tags",
+     "orders": [
+      "S1-07"
+     ]
+    },
+    {
+     "row": "W4-006",
+     "field": "strongest_rejected_alternative",
+     "kind": "tags",
+     "orders": [
+      "S1-07"
+     ]
+    },
+    {
+     "row": "W4-007",
+     "field": "boundary_rationale",
+     "kind": "tags",
+     "orders": [
+      "S1-07",
+      "CWO-JOHN-02"
+     ]
+    },
+    {
+     "row": "W4-007",
+     "field": "device_notes",
+     "kind": "tags",
+     "orders": [
+      "S1-07"
+     ]
+    },
+    {
+     "row": "W4-007",
+     "field": "strongest_rejected_alternative",
+     "kind": "tags",
+     "orders": [
+      "S1-07"
+     ]
+    },
+    {
+     "row": "W4-008",
+     "field": "boundary_rationale",
+     "kind": "tags",
+     "orders": [
+      "S1-07",
+      "CWO-JOHN-02"
+     ]
+    },
+    {
+     "row": "W4-008",
+     "field": "device_notes",
+     "kind": "tags",
+     "orders": [
+      "S1-07"
+     ]
+    },
+    {
+     "row": "W4-008",
+     "field": "strongest_rejected_alternative",
+     "kind": "tags",
+     "orders": [
+      "S1-07"
+     ]
+    },
+    {
+     "row": "W4-009",
+     "field": "boundary_rationale",
+     "kind": "tags",
+     "orders": [
+      "S1-07",
+      "CWO-JOHN-02"
+     ]
+    },
+    {
+     "row": "W4-009",
+     "field": "device_notes",
+     "kind": "tags",
+     "orders": [
+      "S1-07"
+     ]
+    },
+    {
+     "row": "W4-009",
+     "field": "strongest_rejected_alternative",
+     "kind": "tags",
+     "orders": [
+      "S1-07"
+     ]
+    },
+    {
+     "row": "W4-010",
+     "field": "boundary_rationale",
+     "kind": "tags",
+     "orders": [
+      "S1-07",
+      "CWO-JOHN-02"
+     ]
+    },
+    {
+     "row": "W4-010",
+     "field": "device_notes",
+     "kind": "tags",
+     "orders": [
+      "S1-07",
+      "CWO-JOHN-02"
+     ]
+    },
+    {
+     "row": "W4-010",
+     "field": "strongest_rejected_alternative",
+     "kind": "tags",
+     "orders": [
+      "S1-07"
+     ]
+    },
+    {
+     "row": "W4-011",
+     "field": "boundary_rationale",
+     "kind": "tags",
+     "orders": [
+      "S1-07",
+      "CWO-JOHN-02"
+     ]
+    },
+    {
+     "row": "W4-011",
+     "field": "device_notes",
+     "kind": "tags",
+     "orders": [
+      "S1-07",
+      "CWO-JOHN-02"
+     ]
+    },
+    {
+     "row": "W4-011",
+     "field": "strongest_rejected_alternative",
+     "kind": "tags",
+     "orders": [
+      "S1-07"
+     ]
+    },
+    {
+     "row": "W4-012",
+     "field": "boundary_rationale",
+     "kind": "tags",
+     "orders": [
+      "S1-07",
+      "CWO-JOHN-02"
+     ]
+    },
+    {
+     "row": "W4-012",
+     "field": "device_notes",
+     "kind": "tags",
+     "orders": [
+      "S1-07",
+      "CWO-JOHN-02"
+     ]
+    },
+    {
+     "row": "W4-012",
+     "field": "strongest_rejected_alternative",
+     "kind": "tags",
+     "orders": [
+      "S1-07"
+     ]
+    },
+    {
+     "row": "W4-013",
+     "field": "boundary_rationale",
+     "kind": "tags",
+     "orders": [
+      "S1-07",
+      "CWO-JOHN-02"
+     ]
+    },
+    {
+     "row": "W4-013",
+     "field": "device_notes",
+     "kind": "tags",
+     "orders": [
+      "S1-07"
+     ]
+    },
+    {
+     "row": "W4-013",
+     "field": "strongest_rejected_alternative",
+     "kind": "tags",
+     "orders": [
+      "S1-07"
+     ]
+    },
+    {
+     "row": "W4-014",
+     "field": "boundary_rationale",
+     "kind": "tags",
+     "orders": [
+      "S1-07",
+      "CWO-JOHN-02"
+     ]
+    },
+    {
+     "row": "W4-014",
+     "field": "device_notes",
+     "kind": "tags",
+     "orders": [
+      "S1-07"
+     ]
+    },
+    {
+     "row": "W4-014",
+     "field": "strongest_rejected_alternative",
+     "kind": "tags",
+     "orders": [
+      "S1-07"
+     ]
+    },
+    {
+     "row": "W4-015",
+     "field": "boundary_rationale",
+     "kind": "tags",
+     "orders": [
+      "S1-07",
+      "CWO-JOHN-02"
+     ]
+    },
+    {
+     "row": "W4-015",
+     "field": "device_notes",
+     "kind": "tags",
+     "orders": [
+      "S1-07"
+     ]
+    },
+    {
+     "row": "W4-015",
+     "field": "strongest_rejected_alternative",
+     "kind": "tags",
+     "orders": [
+      "S1-07"
+     ]
+    },
+    {
+     "row": "W4-016",
+     "field": "boundary_rationale",
+     "kind": "tags",
+     "orders": [
+      "S1-07",
+      "CWO-JOHN-02"
+     ]
+    },
+    {
+     "row": "W4-016",
+     "field": "device_notes",
+     "kind": "tags",
+     "orders": [
+      "S1-07"
+     ]
+    },
+    {
+     "row": "W4-016",
+     "field": "strongest_rejected_alternative",
+     "kind": "tags",
+     "orders": [
+      "S1-07"
+     ]
+    },
+    {
+     "row": "W4-017",
+     "field": "boundary_rationale",
+     "kind": "tags_insert",
+     "orders": [
+      "S1-07",
+      "S1-15",
+      "CWO-JOHN-02"
+     ]
+    },
+    {
+     "row": "W4-017",
+     "field": "device_notes",
+     "kind": "tags",
+     "orders": [
+      "S1-07"
+     ]
+    },
+    {
+     "row": "W4-017",
+     "field": "strongest_rejected_alternative",
+     "kind": "tags",
+     "orders": [
+      "S1-07"
+     ]
+    },
+    {
+     "row": "W4-018",
+     "field": "boundary_rationale",
+     "kind": "tags",
+     "orders": [
+      "S1-07",
+      "CWO-JOHN-02"
+     ]
+    },
+    {
+     "row": "W4-018",
+     "field": "device_notes",
+     "kind": "tags",
+     "orders": [
+      "S1-07"
+     ]
+    },
+    {
+     "row": "W4-018",
+     "field": "strongest_rejected_alternative",
+     "kind": "tags",
+     "orders": [
+      "S1-07"
+     ]
+    },
+    {
+     "row": "W4-019",
+     "field": "boundary_rationale",
+     "kind": "tags",
+     "orders": [
+      "S1-07",
+      "CWO-JOHN-02"
+     ]
+    },
+    {
+     "row": "W4-019",
+     "field": "device_notes",
+     "kind": "tags",
+     "orders": [
+      "S1-07"
+     ]
+    },
+    {
+     "row": "W4-019",
+     "field": "strongest_rejected_alternative",
+     "kind": "tags",
+     "orders": [
+      "S1-07"
+     ]
+    }
+   ],
+   "launched_at": "2026-11-17T00:55:00Z"
+  },
+  {
+   "receipt_row": 14,
+   "record_kind": "launch",
+   "attempt_id": "john_fixup1_W5_a1",
+   "execution_id": "john_fixup1_W5_a1#e1",
+   "execution_ordinal": 1,
+   "previous_execution_id": null,
+   "retry_reason": null,
+   "lane": "fixup1:W5",
+   "orders": "launch message file (E-62): verify the brief sha, read it whole, execute; OW-36 grant; E-13 (NT preamble); E-19; M8-EFFICIENCY-V1",
+   "brief": "sp_durable/John/fixup/FIXUP1_BRIEF_W5.md",
+   "brief_sha256": "43750d26fb7570c87f443174445b63a33f86f80d41edc73b6d51972e0ce838dc",
+   "rows_under_repair": [
+    "W5-001",
+    "W5-002",
+    "W5-003",
+    "W5-004",
+    "W5-005",
+    "W5-006",
+    "W5-007",
+    "W5-008",
+    "W5-009",
+    "W5-010",
+    "W5-011",
+    "W5-012"
+   ],
+   "rows_pinned": {
+    "path": "sp_durable/John/writer/draft_rows_combined.jsonl",
+    "sha256": "6ac79882d151e4f997cca29f898837bf08d15081c5387e50f7fc370b29e644b0"
+   },
+   "allowed_change_map": [
+    {
+     "row": "W5-001",
+     "field": "boundary_evidence_refs",
+     "kind": "refs_add",
+     "orders": [
+      "S1-05"
+     ]
+    },
+    {
+     "row": "W5-001",
+     "field": "boundary_rationale",
+     "kind": "free",
+     "orders": [
+      "S1-08",
+      "CWO-JOHN-03"
+     ]
+    },
+    {
+     "row": "W5-002",
+     "field": "boundary_evidence_refs",
+     "kind": "refs_add",
+     "orders": [
+      "S1-05"
+     ]
+    },
+    {
+     "row": "W5-002",
+     "field": "boundary_rationale",
+     "kind": "free",
+     "orders": [
+      "S1-08",
+      "CWO-JOHN-03"
+     ]
+    },
+    {
+     "row": "W5-002",
+     "field": "device_notes",
+     "kind": "free",
+     "orders": [
+      "S1-08",
+      "CWO-JOHN-03"
+     ]
+    },
+    {
+     "row": "W5-003",
+     "field": "boundary_evidence_refs",
+     "kind": "refs_add",
+     "orders": [
+      "S1-05"
+     ]
+    },
+    {
+     "row": "W5-003",
+     "field": "device_notes",
+     "kind": "free",
+     "orders": [
+      "S1-08",
+      "CWO-JOHN-03"
+     ]
+    },
+    {
+     "row": "W5-004",
+     "field": "boundary_evidence_refs",
+     "kind": "refs_add",
+     "orders": [
+      "S1-05"
+     ]
+    },
+    {
+     "row": "W5-005",
+     "field": "boundary_evidence_refs",
+     "kind": "refs_add",
+     "orders": [
+      "S1-05"
+     ]
+    },
+    {
+     "row": "W5-006",
+     "field": "boundary_evidence_refs",
+     "kind": "refs_add",
+     "orders": [
+      "S1-05"
+     ]
+    },
+    {
+     "row": "W5-007",
+     "field": "boundary_evidence_refs",
+     "kind": "refs_add",
+     "orders": [
+      "S1-05"
+     ]
+    },
+    {
+     "row": "W5-007",
+     "field": "strongest_rejected_alternative",
+     "kind": "free",
+     "orders": [
+      "S1-08",
+      "CWO-JOHN-03"
+     ]
+    },
+    {
+     "row": "W5-008",
+     "field": "boundary_evidence_refs",
+     "kind": "refs_add",
+     "orders": [
+      "S1-05"
+     ]
+    },
+    {
+     "row": "W5-009",
+     "field": "boundary_evidence_refs",
+     "kind": "refs_add",
+     "orders": [
+      "S1-05"
+     ]
+    },
+    {
+     "row": "W5-009",
+     "field": "boundary_rationale",
+     "kind": "free",
+     "orders": [
+      "S1-08",
+      "CWO-JOHN-01",
+      "CWO-JOHN-03"
+     ]
+    },
+    {
+     "row": "W5-010",
+     "field": "boundary_evidence_refs",
+     "kind": "refs_add",
+     "orders": [
+      "S1-05"
+     ]
+    },
+    {
+     "row": "W5-010",
+     "field": "boundary_rationale",
+     "kind": "free",
+     "orders": [
+      "S1-08",
+      "CWO-JOHN-03"
+     ]
+    },
+    {
+     "row": "W5-011",
+     "field": "boundary_evidence_refs",
+     "kind": "refs_add",
+     "orders": [
+      "S1-05"
+     ]
+    },
+    {
+     "row": "W5-012",
+     "field": "boundary_evidence_refs",
+     "kind": "refs_add",
+     "orders": [
+      "S1-05"
+     ]
+    },
+    {
+     "row": "W5-012",
+     "field": "boundary_rationale",
+     "kind": "free",
+     "orders": [
+      "S1-08",
+      "CWO-JOHN-03"
+     ]
+    },
+    {
+     "row": "W5-012",
+     "field": "strongest_rejected_alternative",
+     "kind": "spans",
+     "orders": [
+      "S1-08"
+     ]
+    }
+   ],
+   "launched_at": "2026-11-17T00:56:10Z"
+  },
+  {
+   "receipt_row": 15,
+   "record_kind": "completion",
+   "attempt_id": "john_fixup1_W8_a1",
+   "amends_execution_id": "john_fixup1_W8_a1#e1",
+   "outcome": "LANDED",
+   "outputs": [
+    {
+     "path": "sp_durable/John/fixup/landed1/W8_e1/fixup1_W8_rows.jsonl",
+     "sha256": "3c3cf6e6ac65bd09fc90eb8a11b42f8249f3b3c3d068aae3aca892d4bb7ad728"
+    },
+    {
+     "path": "sp_durable/John/fixup/landed1/W8_e1/fixup1_W8_changes.json",
+     "sha256": "e8b8349581953c7b914d286bff833a5f0c17129ecd6617a41d5b06e829d3ff9a"
+    }
+   ],
+   "lander_checks": {
+    "part": "W8",
+    "execution": "john_fixup1_W8_a1#e1",
+    "lander": "sp_durable/John/fixup/fx1/land_fixup1.py",
+    "lander_sha256": "d83ea9278c09120121fc94ca66896799994bb18356f4b5f74742605caf12e542",
+    "licence_sha256": "0f7c596f2f4e06f66ae563f3028283ac3c925dc6fdd71da27b48aed426e14e0a",
+    "rows_changed": 18,
+    "fields_changed": 32,
+    "by_kind": {
+     "free": 23,
+     "conf_medium": 4,
+     "tags": 5
+    },
+    "change_log_entries": 82,
+    "blocked": []
+   },
+   "recorded_at": "2026-11-17T00:58:34Z"
+  },
+  {
+   "receipt_row": 16,
+   "record_kind": "launch",
+   "attempt_id": "john_fixup1_W6_a1",
+   "execution_id": "john_fixup1_W6_a1#e1",
+   "execution_ordinal": 1,
+   "previous_execution_id": null,
+   "retry_reason": null,
+   "lane": "fixup1:W6",
+   "orders": "launch message file (E-62): verify the brief sha, read it whole, execute; OW-36 grant; E-13 (NT preamble); E-19; M8-EFFICIENCY-V1",
+   "brief": "sp_durable/John/fixup/FIXUP1_BRIEF_W6.md",
+   "brief_sha256": "917ab14fd813877b4b064ac8df707840488c2cbc73af086c6d21887e6cd816ad",
+   "rows_under_repair": [
+    "W6-001",
+    "W6-002",
+    "W6-003",
+    "W6-005",
+    "W6-006",
+    "W6-007",
+    "W6-008",
+    "W6-009",
+    "W6-010",
+    "W6-012",
+    "W6-013",
+    "W6-014",
+    "W6-015",
+    "W6-016",
+    "W6-017",
+    "W6-018",
+    "W6-019",
+    "W6-020",
+    "W6-021",
+    "W6-022"
+   ],
+   "rows_pinned": {
+    "path": "sp_durable/John/writer/draft_rows_combined.jsonl",
+    "sha256": "6ac79882d151e4f997cca29f898837bf08d15081c5387e50f7fc370b29e644b0"
+   },
+   "allowed_change_map": [
+    {
+     "row": "W6-001",
+     "field": "boundary_evidence_refs",
+     "kind": "refs_add",
+     "orders": [
+      "S1-06"
+     ]
+    },
+    {
+     "row": "W6-001",
+     "field": "boundary_rationale",
+     "kind": "spans",
+     "orders": [
+      "CTL-02",
+      "CWO-JOHN-03"
+     ]
+    },
+    {
+     "row": "W6-001",
+     "field": "device_notes",
+     "kind": "spans",
+     "orders": [
+      "CTL-02",
+      "CWO-JOHN-03"
+     ]
+    },
+    {
+     "row": "W6-002",
+     "field": "boundary_evidence_refs",
+     "kind": "refs_add",
+     "orders": [
+      "S1-06"
+     ]
+    },
+    {
+     "row": "W6-002",
+     "field": "boundary_rationale",
+     "kind": "spans",
+     "orders": [
+      "CTL-02",
+      "CWO-JOHN-03"
+     ]
+    },
+    {
+     "row": "W6-003",
+     "field": "boundary_evidence_refs",
+     "kind": "refs_add",
+     "orders": [
+      "S1-06"
+     ]
+    },
+    {
+     "row": "W6-005",
+     "field": "boundary_evidence_refs",
+     "kind": "refs_add",
+     "orders": [
+      "S1-06"
+     ]
+    },
+    {
+     "row": "W6-006",
+     "field": "boundary_evidence_refs",
+     "kind": "refs_add",
+     "orders": [
+      "S1-06"
+     ]
+    },
+    {
+     "row": "W6-007",
+     "field": "boundary_evidence_refs",
+     "kind": "refs_add",
+     "orders": [
+      "S1-06"
+     ]
+    },
+    {
+     "row": "W6-008",
+     "field": "boundary_evidence_refs",
+     "kind": "refs_add",
+     "orders": [
+      "S1-06"
+     ]
+    },
+    {
+     "row": "W6-009",
+     "field": "boundary_evidence_refs",
+     "kind": "refs_add",
+     "orders": [
+      "S1-06"
+     ]
+    },
+    {
+     "row": "W6-010",
+     "field": "boundary_evidence_refs",
+     "kind": "refs_add",
+     "orders": [
+      "S1-06"
+     ]
+    },
+    {
+     "row": "W6-010",
+     "field": "boundary_rationale",
+     "kind": "tags",
+     "orders": [
+      "CWO-JOHN-02"
+     ]
+    },
+    {
+     "row": "W6-012",
+     "field": "boundary_evidence_refs",
+     "kind": "refs_add",
+     "orders": [
+      "S1-06"
+     ]
+    },
+    {
+     "row": "W6-012",
+     "field": "boundary_rationale",
+     "kind": "spans",
+     "orders": [
+      "CWO-JOHN-03 (added to the W6 order)",
+      "CWO-JOHN-03"
+     ]
+    },
+    {
+     "row": "W6-013",
+     "field": "boundary_evidence_refs",
+     "kind": "refs_add",
+     "orders": [
+      "S1-06"
+     ]
+    },
+    {
+     "row": "W6-014",
+     "field": "boundary_evidence_refs",
+     "kind": "refs_add",
+     "orders": [
+      "S1-06"
+     ]
+    },
+    {
+     "row": "W6-015",
+     "field": "boundary_evidence_refs",
+     "kind": "refs_add",
+     "orders": [
+      "S1-06"
+     ]
+    },
+    {
+     "row": "W6-016",
+     "field": "boundary_evidence_refs",
+     "kind": "refs_add",
+     "orders": [
+      "S1-06"
+     ]
+    },
+    {
+     "row": "W6-017",
+     "field": "boundary_evidence_refs",
+     "kind": "refs_add",
+     "orders": [
+      "S1-06"
+     ]
+    },
+    {
+     "row": "W6-018",
+     "field": "boundary_evidence_refs",
+     "kind": "refs_add",
+     "orders": [
+      "S1-06"
+     ]
+    },
+    {
+     "row": "W6-019",
+     "field": "boundary_evidence_refs",
+     "kind": "refs_add",
+     "orders": [
+      "S1-06"
+     ]
+    },
+    {
+     "row": "W6-020",
+     "field": "boundary_evidence_refs",
+     "kind": "refs_add",
+     "orders": [
+      "S1-06"
+     ]
+    },
+    {
+     "row": "W6-021",
+     "field": "boundary_evidence_refs",
+     "kind": "refs_add",
+     "orders": [
+      "S1-06"
+     ]
+    },
+    {
+     "row": "W6-022",
+     "field": "boundary_evidence_refs",
+     "kind": "refs_add",
+     "orders": [
+      "S1-06"
+     ]
+    }
+   ],
+   "launched_at": "2026-11-17T00:58:50Z"
+  },
+  {
+   "receipt_row": 17,
+   "record_kind": "completion",
+   "attempt_id": "john_fixup1_W4_a1",
+   "amends_execution_id": "john_fixup1_W4_a1#e1",
+   "outcome": "LANDED_WITH_PROBLEMS",
+   "outputs": [
+    {
+     "path": "sp_durable/John/fixup/landed1/W4_e1/fixup1_W4_rows.jsonl",
+     "sha256": "7f73ce2da7d33a996dfc9394a3b45be3d8ba04df6cad0ac65d0aa8b39b16568c"
+    },
+    {
+     "path": "sp_durable/John/fixup/landed1/W4_e1/fixup1_W4_changes.json",
+     "sha256": "bd0cd3ac611bfad4cde5fcaa50bd9a0b2da7fbbd40f719d128093436876d44f9"
+    }
+   ],
+   "lander_checks": {
+    "part": "W4",
+    "execution": "john_fixup1_W4_a1#e1",
+    "lander": "sp_durable/John/fixup/fx1/land_fixup1.py",
+    "lander_sha256": "d83ea9278c09120121fc94ca66896799994bb18356f4b5f74742605caf12e542",
+    "licence_sha256": "0f7c596f2f4e06f66ae563f3028283ac3c925dc6fdd71da27b48aed426e14e0a",
+    "rows_changed": 19,
+    "fields_changed": 22,
+    "by_kind": {
+     "tags": 21,
+     "tags_insert": 1
+    },
+    "change_log_entries": 61,
+    "blocked": []
+   },
+   "recorded_at": "2026-11-17T01:09:20Z"
+  },
+  {
+   "receipt_row": 18,
+   "record_kind": "completion",
+   "attempt_id": "john_fixup1_W5_a1",
+   "amends_execution_id": "john_fixup1_W5_a1#e1",
+   "outcome": "LANDED",
+   "outputs": [
+    {
+     "path": "sp_durable/John/fixup/landed1/W5_e1/fixup1_W5_rows.jsonl",
+     "sha256": "2f715cd768230718f41f4ee869f7756067e03ac914d3b2093cbea3572560dbc9"
+    },
+    {
+     "path": "sp_durable/John/fixup/landed1/W5_e1/fixup1_W5_changes.json",
+     "sha256": "02234380b76bb4c7db807d1303f2abaaec7e102c2cd3f2d718b4e09530b741e2"
+    }
+   ],
+   "lander_checks": {
+    "part": "W5",
+    "execution": "john_fixup1_W5_a1#e1",
+    "lander": "sp_durable/John/fixup/fx1/land_fixup1.py",
+    "lander_sha256": "d83ea9278c09120121fc94ca66896799994bb18356f4b5f74742605caf12e542",
+    "licence_sha256": "0f7c596f2f4e06f66ae563f3028283ac3c925dc6fdd71da27b48aed426e14e0a",
+    "rows_changed": 12,
+    "fields_changed": 21,
+    "by_kind": {
+     "free": 8,
+     "refs_add": 12,
+     "spans": 1
+    },
+    "change_log_entries": 56,
+    "blocked": []
+   },
+   "recorded_at": "2026-11-17T01:09:20Z"
+  },
+  {
+   "receipt_row": 19,
+   "record_kind": "launch",
+   "attempt_id": "john_fixup1_W7_a1",
+   "execution_id": "john_fixup1_W7_a1#e1",
+   "execution_ordinal": 1,
+   "previous_execution_id": null,
+   "retry_reason": null,
+   "lane": "fixup1:W7",
+   "orders": "launch message file (E-62): verify the brief sha, read it whole, execute; OW-36 grant; E-13 (NT preamble); E-19; M8-EFFICIENCY-V1",
+   "brief": "sp_durable/John/fixup/FIXUP1_BRIEF_W7.md",
+   "brief_sha256": "f6b17bafda3fd7832bfb035e8bb95893baeac8f235c381d2d6f07c76e45720f9",
+   "rows_under_repair": [
+    "W7-001",
+    "W7-004",
+    "W7-005",
+    "W7-006",
+    "W7-010",
+    "W7-013",
+    "W7-014",
+    "W7-017",
+    "W7-018",
+    "W7-019",
+    "W7-020",
+    "W7-021",
+    "W7-022",
+    "W7-023",
+    "W7-026"
+   ],
+   "rows_pinned": {
+    "path": "sp_durable/John/writer/draft_rows_combined.jsonl",
+    "sha256": "6ac79882d151e4f997cca29f898837bf08d15081c5387e50f7fc370b29e644b0"
+   },
+   "allowed_change_map": [
+    {
+     "row": "W7-001",
+     "field": "device_notes",
+     "kind": "tags",
+     "orders": [
+      "CWO-JOHN-02"
+     ]
+    },
+    {
+     "row": "W7-004",
+     "field": "device_notes",
+     "kind": "tags",
+     "orders": [
+      "CWO-JOHN-02"
+     ]
+    },
+    {
+     "row": "W7-005",
+     "field": "device_notes",
+     "kind": "tags",
+     "orders": [
+      "CWO-JOHN-02"
+     ]
+    },
+    {
+     "row": "W7-006",
+     "field": "device_notes",
+     "kind": "tags",
+     "orders": [
+      "CWO-JOHN-02"
+     ]
+    },
+    {
+     "row": "W7-010",
+     "field": "device_notes",
+     "kind": "tags",
+     "orders": [
+      "CWO-JOHN-02"
+     ]
+    },
+    {
+     "row": "W7-013",
+     "field": "device_notes",
+     "kind": "tags",
+     "orders": [
+      "CWO-JOHN-02"
+     ]
+    },
+    {
+     "row": "W7-014",
+     "field": "boundary_rationale",
+     "kind": "free",
+     "orders": [
+      "S1-10"
+     ]
+    },
+    {
+     "row": "W7-014",
+     "field": "confidence",
+     "kind": "conf_medium",
+     "orders": [
+      "S1-10"
+     ]
+    },
+    {
+     "row": "W7-017",
+     "field": "device_notes",
+     "kind": "tags",
+     "orders": [
+      "CWO-JOHN-02"
+     ]
+    },
+    {
+     "row": "W7-018",
+     "field": "device_notes",
+     "kind": "tags",
+     "orders": [
+      "CWO-JOHN-02"
+     ]
+    },
+    {
+     "row": "W7-019",
+     "field": "device_notes",
+     "kind": "tags",
+     "orders": [
+      "CWO-JOHN-02"
+     ]
+    },
+    {
+     "row": "W7-020",
+     "field": "device_notes",
+     "kind": "tags",
+     "orders": [
+      "CWO-JOHN-02"
+     ]
+    },
+    {
+     "row": "W7-021",
+     "field": "device_notes",
+     "kind": "tags",
+     "orders": [
+      "CWO-JOHN-02"
+     ]
+    },
+    {
+     "row": "W7-022",
+     "field": "device_notes",
+     "kind": "tags",
+     "orders": [
+      "CWO-JOHN-02"
+     ]
+    },
+    {
+     "row": "W7-023",
+     "field": "device_notes",
+     "kind": "tags",
+     "orders": [
+      "CWO-JOHN-02"
+     ]
+    },
+    {
+     "row": "W7-026",
+     "field": "device_notes",
+     "kind": "tags",
+     "orders": [
+      "CWO-JOHN-02"
+     ]
+    }
+   ],
+   "launched_at": "2026-11-17T01:09:56Z"
+  },
+  {
+   "receipt_row": 20,
+   "record_kind": "completion",
+   "attempt_id": "john_fixup1_W6_a1",
+   "amends_execution_id": "john_fixup1_W6_a1#e1",
+   "outcome": "LANDED",
+   "outputs": [
+    {
+     "path": "sp_durable/John/fixup/landed1/W6_e1/fixup1_W6_rows.jsonl",
+     "sha256": "9a552a7d10d59c3b07e37783d0372ac3adb51ee8e141fffd03283e2330c0b3b6"
+    },
+    {
+     "path": "sp_durable/John/fixup/landed1/W6_e1/fixup1_W6_changes.json",
+     "sha256": "5cf66f9bbfce903cb1b779fcce273adde8217a3e92adb982de78ea61b6fbe36c"
+    }
+   ],
+   "lander_checks": {
+    "part": "W6",
+    "execution": "john_fixup1_W6_a1#e1",
+    "lander": "sp_durable/John/fixup/fx1/land_fixup1.py",
+    "lander_sha256": "d83ea9278c09120121fc94ca66896799994bb18356f4b5f74742605caf12e542",
+    "licence_sha256": "0f7c596f2f4e06f66ae563f3028283ac3c925dc6fdd71da27b48aed426e14e0a",
+    "rows_changed": 20,
+    "fields_changed": 25,
+    "by_kind": {
+     "spans": 4,
+     "refs_add": 20,
+     "tags": 1
+    },
+    "change_log_entries": 59,
+    "blocked": []
+   },
+   "recorded_at": "2026-11-17T01:10:17Z"
+  },
+  {
+   "receipt_row": 21,
+   "record_kind": "launch",
+   "attempt_id": "john_fixup1_W3_a1",
+   "execution_id": "john_fixup1_W3_a1#e1",
+   "execution_ordinal": 1,
+   "previous_execution_id": null,
+   "retry_reason": null,
+   "lane": "fixup1:W3",
+   "orders": "launch message file (E-62): verify the brief sha, read it whole, execute; OW-36 grant; E-13 (NT preamble); E-19; M8-EFFICIENCY-V1",
+   "brief": "sp_durable/John/fixup/FIXUP1_BRIEF_W3.md",
+   "brief_sha256": "e212c2125b5a7fedc96b03b270a6e11326718a981b094255f909b4183240548e",
+   "rows_under_repair": [
+    "W3-006"
+   ],
+   "rows_pinned": {
+    "path": "sp_durable/John/writer/draft_rows_combined.jsonl",
+    "sha256": "6ac79882d151e4f997cca29f898837bf08d15081c5387e50f7fc370b29e644b0"
+   },
+   "allowed_change_map": [
+    {
+     "row": "W3-006",
+     "field": "strongest_rejected_alternative",
+     "kind": "spans",
+     "orders": [
+      "CTL-01",
+      "CWO-JOHN-01"
+     ]
+    }
+   ],
+   "launched_at": "2026-11-17T01:10:38Z"
+  },
+  {
+   "receipt_row": 22,
+   "record_kind": "launch",
+   "attempt_id": "john_fixup1_W4_a1",
+   "execution_id": "john_fixup1_W4_a1#e2",
+   "execution_ordinal": 2,
+   "previous_execution_id": "john_fixup1_W4_a1#e1",
+   "retry_reason": "e1 LANDED_WITH_PROBLEMS: W4-019 universals counter 0->1 from the new qualifier 'absent from the SBLGNT bytes' (lexicon item c); e2 rewords that one qualifier, starting from the pinned e1 bytes",
+   "lane": "fixup1:W4",
+   "orders": "launch message file (E-62): verify the brief sha, read it whole, execute; OW-36 grant; E-13 (NT preamble); E-19; M8-EFFICIENCY-V1",
+   "brief": "sp_durable/John/fixup/FIXUP1_BRIEF_W4_e2.md",
+   "brief_sha256": "bcaa158c130e4c0f4795163c980a1b3527a638b696c925250d76397d4204f42e",
+   "rows_under_repair": [
+    "W4-001",
+    "W4-002",
+    "W4-003",
+    "W4-004",
+    "W4-005",
+    "W4-006",
+    "W4-007",
+    "W4-008",
+    "W4-009",
+    "W4-010",
+    "W4-011",
+    "W4-012",
+    "W4-013",
+    "W4-014",
+    "W4-015",
+    "W4-016",
+    "W4-017",
+    "W4-018",
+    "W4-019"
+   ],
+   "rows_pinned": {
+    "path": "sp_durable/John/writer/draft_rows_combined.jsonl",
+    "sha256": "6ac79882d151e4f997cca29f898837bf08d15081c5387e50f7fc370b29e644b0"
+   },
+   "allowed_change_map": [
+    {
+     "row": "W4-001",
+     "field": "boundary_rationale",
+     "kind": "tags",
+     "orders": [
+      "S1-07",
+      "CWO-JOHN-02"
+     ]
+    },
+    {
+     "row": "W4-001",
+     "field": "device_notes",
+     "kind": "tags",
+     "orders": [
+      "S1-07"
+     ]
+    },
+    {
+     "row": "W4-001",
+     "field": "strongest_rejected_alternative",
+     "kind": "tags",
+     "orders": [
+      "S1-07"
+     ]
+    },
+    {
+     "row": "W4-002",
+     "field": "boundary_rationale",
+     "kind": "tags",
+     "orders": [
+      "S1-07",
+      "CWO-JOHN-02"
+     ]
+    },
+    {
+     "row": "W4-002",
+     "field": "device_notes",
+     "kind": "tags",
+     "orders": [
+      "S1-07"
+     ]
+    },
+    {
+     "row": "W4-002",
+     "field": "strongest_rejected_alternative",
+     "kind": "tags",
+     "orders": [
+      "S1-07"
+     ]
+    },
+    {
+     "row": "W4-003",
+     "field": "boundary_rationale",
+     "kind": "tags",
+     "orders": [
+      "S1-07",
+      "CWO-JOHN-02"
+     ]
+    },
+    {
+     "row": "W4-003",
+     "field": "device_notes",
+     "kind": "tags",
+     "orders": [
+      "S1-07"
+     ]
+    },
+    {
+     "row": "W4-003",
+     "field": "strongest_rejected_alternative",
+     "kind": "tags",
+     "orders": [
+      "S1-07"
+     ]
+    },
+    {
+     "row": "W4-004",
+     "field": "boundary_rationale",
+     "kind": "tags",
+     "orders": [
+      "S1-07",
+      "CWO-JOHN-02"
+     ]
+    },
+    {
+     "row": "W4-004",
+     "field": "device_notes",
+     "kind": "tags",
+     "orders": [
+      "S1-07"
+     ]
+    },
+    {
+     "row": "W4-004",
+     "field": "strongest_rejected_alternative",
+     "kind": "tags",
+     "orders": [
+      "S1-07"
+     ]
+    },
+    {
+     "row": "W4-005",
+     "field": "boundary_rationale",
+     "kind": "tags",
+     "orders": [
+      "S1-07",
+      "CWO-JOHN-02"
+     ]
+    },
+    {
+     "row": "W4-005",
+     "field": "device_notes",
+     "kind": "tags",
+     "orders": [
+      "S1-07"
+     ]
+    },
+    {
+     "row": "W4-005",
+     "field": "strongest_rejected_alternative",
+     "kind": "tags",
+     "orders": [
+      "S1-07"
+     ]
+    },
+    {
+     "row": "W4-006",
+     "field": "boundary_rationale",
+     "kind": "tags",
+     "orders": [
+      "S1-07",
+      "CWO-JOHN-02"
+     ]
+    },
+    {
+     "row": "W4-006",
+     "field": "device_notes",
+     "kind": "tags",
+     "orders": [
+      "S1-07"
+     ]
+    },
+    {
+     "row": "W4-006",
+     "field": "strongest_rejected_alternative",
+     "kind": "tags",
+     "orders": [
+      "S1-07"
+     ]
+    },
+    {
+     "row": "W4-007",
+     "field": "boundary_rationale",
+     "kind": "tags",
+     "orders": [
+      "S1-07",
+      "CWO-JOHN-02"
+     ]
+    },
+    {
+     "row": "W4-007",
+     "field": "device_notes",
+     "kind": "tags",
+     "orders": [
+      "S1-07"
+     ]
+    },
+    {
+     "row": "W4-007",
+     "field": "strongest_rejected_alternative",
+     "kind": "tags",
+     "orders": [
+      "S1-07"
+     ]
+    },
+    {
+     "row": "W4-008",
+     "field": "boundary_rationale",
+     "kind": "tags",
+     "orders": [
+      "S1-07",
+      "CWO-JOHN-02"
+     ]
+    },
+    {
+     "row": "W4-008",
+     "field": "device_notes",
+     "kind": "tags",
+     "orders": [
+      "S1-07"
+     ]
+    },
+    {
+     "row": "W4-008",
+     "field": "strongest_rejected_alternative",
+     "kind": "tags",
+     "orders": [
+      "S1-07"
+     ]
+    },
+    {
+     "row": "W4-009",
+     "field": "boundary_rationale",
+     "kind": "tags",
+     "orders": [
+      "S1-07",
+      "CWO-JOHN-02"
+     ]
+    },
+    {
+     "row": "W4-009",
+     "field": "device_notes",
+     "kind": "tags",
+     "orders": [
+      "S1-07"
+     ]
+    },
+    {
+     "row": "W4-009",
+     "field": "strongest_rejected_alternative",
+     "kind": "tags",
+     "orders": [
+      "S1-07"
+     ]
+    },
+    {
+     "row": "W4-010",
+     "field": "boundary_rationale",
+     "kind": "tags",
+     "orders": [
+      "S1-07",
+      "CWO-JOHN-02"
+     ]
+    },
+    {
+     "row": "W4-010",
+     "field": "device_notes",
+     "kind": "tags",
+     "orders": [
+      "S1-07",
+      "CWO-JOHN-02"
+     ]
+    },
+    {
+     "row": "W4-010",
+     "field": "strongest_rejected_alternative",
+     "kind": "tags",
+     "orders": [
+      "S1-07"
+     ]
+    },
+    {
+     "row": "W4-011",
+     "field": "boundary_rationale",
+     "kind": "tags",
+     "orders": [
+      "S1-07",
+      "CWO-JOHN-02"
+     ]
+    },
+    {
+     "row": "W4-011",
+     "field": "device_notes",
+     "kind": "tags",
+     "orders": [
+      "S1-07",
+      "CWO-JOHN-02"
+     ]
+    },
+    {
+     "row": "W4-011",
+     "field": "strongest_rejected_alternative",
+     "kind": "tags",
+     "orders": [
+      "S1-07"
+     ]
+    },
+    {
+     "row": "W4-012",
+     "field": "boundary_rationale",
+     "kind": "tags",
+     "orders": [
+      "S1-07",
+      "CWO-JOHN-02"
+     ]
+    },
+    {
+     "row": "W4-012",
+     "field": "device_notes",
+     "kind": "tags",
+     "orders": [
+      "S1-07",
+      "CWO-JOHN-02"
+     ]
+    },
+    {
+     "row": "W4-012",
+     "field": "strongest_rejected_alternative",
+     "kind": "tags",
+     "orders": [
+      "S1-07"
+     ]
+    },
+    {
+     "row": "W4-013",
+     "field": "boundary_rationale",
+     "kind": "tags",
+     "orders": [
+      "S1-07",
+      "CWO-JOHN-02"
+     ]
+    },
+    {
+     "row": "W4-013",
+     "field": "device_notes",
+     "kind": "tags",
+     "orders": [
+      "S1-07"
+     ]
+    },
+    {
+     "row": "W4-013",
+     "field": "strongest_rejected_alternative",
+     "kind": "tags",
+     "orders": [
+      "S1-07"
+     ]
+    },
+    {
+     "row": "W4-014",
+     "field": "boundary_rationale",
+     "kind": "tags",
+     "orders": [
+      "S1-07",
+      "CWO-JOHN-02"
+     ]
+    },
+    {
+     "row": "W4-014",
+     "field": "device_notes",
+     "kind": "tags",
+     "orders": [
+      "S1-07"
+     ]
+    },
+    {
+     "row": "W4-014",
+     "field": "strongest_rejected_alternative",
+     "kind": "tags",
+     "orders": [
+      "S1-07"
+     ]
+    },
+    {
+     "row": "W4-015",
+     "field": "boundary_rationale",
+     "kind": "tags",
+     "orders": [
+      "S1-07",
+      "CWO-JOHN-02"
+     ]
+    },
+    {
+     "row": "W4-015",
+     "field": "device_notes",
+     "kind": "tags",
+     "orders": [
+      "S1-07"
+     ]
+    },
+    {
+     "row": "W4-015",
+     "field": "strongest_rejected_alternative",
+     "kind": "tags",
+     "orders": [
+      "S1-07"
+     ]
+    },
+    {
+     "row": "W4-016",
+     "field": "boundary_rationale",
+     "kind": "tags",
+     "orders": [
+      "S1-07",
+      "CWO-JOHN-02"
+     ]
+    },
+    {
+     "row": "W4-016",
+     "field": "device_notes",
+     "kind": "tags",
+     "orders": [
+      "S1-07"
+     ]
+    },
+    {
+     "row": "W4-016",
+     "field": "strongest_rejected_alternative",
+     "kind": "tags",
+     "orders": [
+      "S1-07"
+     ]
+    },
+    {
+     "row": "W4-017",
+     "field": "boundary_rationale",
+     "kind": "tags_insert",
+     "orders": [
+      "S1-07",
+      "S1-15",
+      "CWO-JOHN-02"
+     ]
+    },
+    {
+     "row": "W4-017",
+     "field": "device_notes",
+     "kind": "tags",
+     "orders": [
+      "S1-07"
+     ]
+    },
+    {
+     "row": "W4-017",
+     "field": "strongest_rejected_alternative",
+     "kind": "tags",
+     "orders": [
+      "S1-07"
+     ]
+    },
+    {
+     "row": "W4-018",
+     "field": "boundary_rationale",
+     "kind": "tags",
+     "orders": [
+      "S1-07",
+      "CWO-JOHN-02"
+     ]
+    },
+    {
+     "row": "W4-018",
+     "field": "device_notes",
+     "kind": "tags",
+     "orders": [
+      "S1-07"
+     ]
+    },
+    {
+     "row": "W4-018",
+     "field": "strongest_rejected_alternative",
+     "kind": "tags",
+     "orders": [
+      "S1-07"
+     ]
+    },
+    {
+     "row": "W4-019",
+     "field": "boundary_rationale",
+     "kind": "tags",
+     "orders": [
+      "S1-07",
+      "CWO-JOHN-02"
+     ]
+    },
+    {
+     "row": "W4-019",
+     "field": "device_notes",
+     "kind": "tags",
+     "orders": [
+      "S1-07"
+     ]
+    },
+    {
+     "row": "W4-019",
+     "field": "strongest_rejected_alternative",
+     "kind": "tags",
+     "orders": [
+      "S1-07"
+     ]
+    }
+   ],
+   "launched_at": "2026-11-17T01:13:58Z"
+  },
+  {
+   "receipt_row": 23,
+   "record_kind": "completion",
+   "attempt_id": "john_fixup1_W7_a1",
+   "amends_execution_id": "john_fixup1_W7_a1#e1",
+   "outcome": "LANDED",
+   "outputs": [
+    {
+     "path": "sp_durable/John/fixup/landed1/W7_e1/fixup1_W7_rows.jsonl",
+     "sha256": "4e5c1de815a078c9ae5f4b00edfdf385c6db956396c7c4be1aac8dafc68e6af6"
+    },
+    {
+     "path": "sp_durable/John/fixup/landed1/W7_e1/fixup1_W7_changes.json",
+     "sha256": "0c1518c1c33ba24bc045d74616d5effe3a4f1137006a3a3fecd36e585ac09727"
+    }
+   ],
+   "lander_checks": {
+    "part": "W7",
+    "execution": "john_fixup1_W7_a1#e1",
+    "lander": "sp_durable/John/fixup/fx1/land_fixup1.py",
+    "lander_sha256": "a45e7c13deb10d8b3677e188821bf18db9928806d337d78ff4a35af99c235a52",
+    "licence_sha256": "0f7c596f2f4e06f66ae563f3028283ac3c925dc6fdd71da27b48aed426e14e0a",
+    "rows_changed": 15,
+    "fields_changed": 15,
+    "by_kind": {
+     "tags": 14,
+     "conf_medium": 1
+    },
+    "change_log_entries": 25,
+    "blocked": []
+   },
+   "recorded_at": "2026-11-17T01:14:56Z"
+  },
+  {
+   "receipt_row": 24,
+   "record_kind": "completion",
+   "attempt_id": "john_fixup1_W3_a1",
+   "amends_execution_id": "john_fixup1_W3_a1#e1",
+   "outcome": "LANDED",
+   "outputs": [
+    {
+     "path": "sp_durable/John/fixup/landed1/W3_e1/fixup1_W3_rows.jsonl",
+     "sha256": "3342278d3f113088bcfeaf5bfd284bcdb640c6c7344d5bf736032185d32eac84"
+    },
+    {
+     "path": "sp_durable/John/fixup/landed1/W3_e1/fixup1_W3_changes.json",
+     "sha256": "4bd64bd1d8eed336e80cf81f39046acdc874c569791c70e960f77ddd5b5b462e"
+    }
+   ],
+   "lander_checks": {
+    "part": "W3",
+    "execution": "john_fixup1_W3_a1#e1",
+    "lander": "sp_durable/John/fixup/fx1/land_fixup1.py",
+    "lander_sha256": "a45e7c13deb10d8b3677e188821bf18db9928806d337d78ff4a35af99c235a52",
+    "licence_sha256": "0f7c596f2f4e06f66ae563f3028283ac3c925dc6fdd71da27b48aed426e14e0a",
+    "rows_changed": 1,
+    "fields_changed": 1,
+    "by_kind": {
+     "spans": 1
+    },
+    "change_log_entries": 1,
+    "blocked": []
+   },
+   "recorded_at": "2026-11-17T01:14:57Z"
+  },
+  {
+   "receipt_row": 25,
+   "record_kind": "launch",
+   "attempt_id": "john_fixup1_W2_a1",
+   "execution_id": "john_fixup1_W2_a1#e1",
+   "execution_ordinal": 1,
+   "previous_execution_id": null,
+   "retry_reason": null,
+   "lane": "fixup1:W2",
+   "orders": "launch message file (E-62): verify the brief sha, read it whole, execute; OW-36 grant; E-13 (NT preamble); E-19; M8-EFFICIENCY-V1",
+   "brief": "sp_durable/John/fixup/FIXUP1_BRIEF_W2.md",
+   "brief_sha256": "13ac1d73f8a6d2ec35ae515d612c5b35907bc7e36b8154f7c4fbf28c7156d828",
+   "rows_under_repair": [
+    "W2-014",
+    "W2-017"
+   ],
+   "rows_pinned": {
+    "path": "sp_durable/John/writer/draft_rows_combined.jsonl",
+    "sha256": "6ac79882d151e4f997cca29f898837bf08d15081c5387e50f7fc370b29e644b0"
+   },
+   "allowed_change_map": [
+    {
+     "row": "W2-014",
+     "field": "boundary_rationale",
+     "kind": "spans",
+     "orders": [
+      "CTL-01",
+      "CWO-JOHN-01"
+     ]
+    },
+    {
+     "row": "W2-017",
+     "field": "boundary_rationale",
+     "kind": "spans",
+     "orders": [
+      "CTL-01",
+      "CWO-JOHN-01"
+     ]
+    }
+   ],
+   "launched_at": "2026-11-17T01:16:14Z"
+  },
+  {
+   "receipt_row": 26,
+   "record_kind": "completion",
+   "attempt_id": "john_fixup1_W4_a1",
+   "amends_execution_id": "john_fixup1_W4_a1#e2",
+   "outcome": "LANDED",
+   "outputs": [
+    {
+     "path": "sp_durable/John/fixup/landed1/W4_e2/fixup1_W4_rows.jsonl",
+     "sha256": "f02993690190b099d94d2a8fd02d8ded450d3aa050a9dc9131ebaa5d043e0c0a"
+    },
+    {
+     "path": "sp_durable/John/fixup/landed1/W4_e2/fixup1_W4_changes.json",
+     "sha256": "915997d83e39178eba15aff15596492669b3dbbe7eb0cd64d2dc9b6876ce2855"
+    }
+   ],
+   "lander_checks": {
+    "part": "W4",
+    "execution": "john_fixup1_W4_a1#e2",
+    "lander": "sp_durable/John/fixup/fx1/land_fixup1.py",
+    "lander_sha256": "a45e7c13deb10d8b3677e188821bf18db9928806d337d78ff4a35af99c235a52",
+    "licence_sha256": "0f7c596f2f4e06f66ae563f3028283ac3c925dc6fdd71da27b48aed426e14e0a",
+    "rows_changed": 19,
+    "fields_changed": 22,
+    "by_kind": {
+     "tags": 21,
+     "tags_insert": 1
+    },
+    "change_log_entries": 61,
+    "blocked": []
+   },
+   "recorded_at": "2026-11-17T01:18:18Z"
+  },
+  {
+   "receipt_row": 27,
+   "record_kind": "completion",
+   "attempt_id": "john_fixup1_W2_a1",
+   "amends_execution_id": "john_fixup1_W2_a1#e1",
+   "outcome": "LANDED",
+   "outputs": [
+    {
+     "path": "sp_durable/John/fixup/landed1/W2_e1/fixup1_W2_rows.jsonl",
+     "sha256": "c84a1e88f1493c6d187a9275e90816f7eec0aedf1dfc7447b50a1b6b95b46bcf"
+    },
+    {
+     "path": "sp_durable/John/fixup/landed1/W2_e1/fixup1_W2_changes.json",
+     "sha256": "31b2474b1835375b94f314fe353c7519594fc9cf59b09df5bed41207757dd06c"
+    }
+   ],
+   "lander_checks": {
+    "part": "W2",
+    "execution": "john_fixup1_W2_a1#e1",
+    "lander": "sp_durable/John/fixup/fx1/land_fixup1.py",
+    "lander_sha256": "a45e7c13deb10d8b3677e188821bf18db9928806d337d78ff4a35af99c235a52",
+    "licence_sha256": "0f7c596f2f4e06f66ae563f3028283ac3c925dc6fdd71da27b48aed426e14e0a",
+    "rows_changed": 2,
+    "fields_changed": 2,
+    "by_kind": {
+     "spans": 2
+    },
+    "change_log_entries": 2,
+    "blocked": []
+   },
+   "recorded_at": "2026-11-17T01:20:52Z"
+  },
+  {
+   "receipt_row": 28,
+   "schema": "m8_attempt_receipt.v1",
+   "record_kind": "cwo_coverage_report",
+   "book": "John",
+   "ordered_by": "john_controlling_rulings_r1_a1#e1 corpus_wide_orders CWO-JOHN-01/02/03; gate.s2_conditions[6], [9]",
+   "report": {
+    "path": "sp_durable/John/review/cwo_john_post_fixup1_report.v1.json",
+    "sha256": "f4ebb41c2a378f7c425fbb1bc007b02dca6bd2c2e111596b0a38260191853fb7"
+   },
+   "claims_flags_report": {
+    "path": "sp_durable/John/review/john_claims_flags_per_part.v1.json",
+    "sha256": "295cda21a17edb321e6be990c47886930ec7ea18575f474464a9c34e5e77391f"
+   },
+   "sweep_script": {
+    "path": "sp_durable/John/review/cwo_sweep_john.py",
+    "sha256": "649b6c84a7eaaa909f2630e752161d9e58f7c127112c623d1bee72d7544e7b15"
+   },
+   "baseline_report": {
+    "path": "sp_durable/John/review/cwo_john_baseline_report.v1.json",
+    "sha256": "54acfeca5c92f19b441fd7044b6f2da4f411a69451cb1ac338ba67b885a5844f"
+   },
+   "outcome": "RECORDED - post FIXUP-1 coverage report on the applied rows: 01: 17 hits, 0 open row_defect (baseline 19 row_defect); 02: 18 hits, 0 open (baseline 85); 03: 0 hits (baseline 12); every hit matches a baseline kept or not_defect_recorded hit, no new hit; TF-1 mark_as_agent on W8 = 0. Claims/flags per part in three states recorded.",
+   "rows_file": {
+    "path": "sp_durable/John/fixup/draft_rows_fixup1_applied.jsonl",
+    "sha256": "5fd13617982e7c496313a684004479efde9e8879564f7132ef14a88242ca3cc7"
+   },
+   "scanned": {
+    "rows": 153,
+    "sentences_cwo01_02": 2040,
+    "leaves_cwo03": 2462
+   },
+   "summary": {
+    "CWO-JOHN-01": {
+     "hits": 17,
+     "open_row_defect": 0,
+     "baseline_row_defect": 19,
+     "per_part": {
+      "W2": 1,
+      "W3": 7,
+      "W4": 9
+     }
+    },
+    "CWO-JOHN-02": {
+     "hits": 18,
+     "open_row_defect": 0,
+     "baseline_row_defect": 85,
+     "per_part": {
+      "W4": 11,
+      "W6": 5,
+      "W7": 1,
+      "W9": 1
+     }
+    },
+    "CWO-JOHN-03": {
+     "hits": 0,
+     "open_row_defect": 0,
+     "baseline_row_defect": 12,
+     "per_part": {}
+    }
+   },
+   "flag_counts": {
+    "universals": {
+     "pinned_pre_TF-3": 44,
+     "pinned_post_TF-3": 35,
+     "applied_post_TF-3": 35
+    },
+    "register": {
+     "pinned_pre_TF-1": 12,
+     "pinned_post_TF-1": 57,
+     "applied_post_TF-1": 17
+    }
+   },
+   "effect": "S2 tests gate conditions 6 and 9 against these two reports; both are claims to test. Universals flags 44 -> 35 under TF-3 and 35 after FIXUP-1 (no rise); register 12 -> 57 under TF-1 and 17 after FIXUP-1. The open row_defect count and the absence of new hits are MEASURED; the carried dispositions keep the baseline's tier (INFERRED where it says so).",
+   "recorded_at": "2026-11-17T01:25:42Z"
+  }
+ ],
+ "orchestrator_measured": {
+  "pairs": 58,
+  "counts": {
+   "match": 58
+  },
+  "items": [
+   {
+    "at": "row7.rulings_file",
+    "path": "sp_durable/John/review/john_controlling_agent_rulings_r1_e1.v1.json",
+    "sha256": "bd6f7e27d12bb4d7560831cc39c9bad1a7511b4721b5588381f7a80e69506998",
+    "class": "match"
+   },
+   {
+    "at": "row7.rows_tested",
+    "path": "sp_durable/John/writer/draft_rows_combined.jsonl",
+    "sha256": "6ac79882d151e4f997cca29f898837bf08d15081c5387e50f7fc370b29e644b0",
+    "class": "match"
+   },
+   {
+    "at": "row7.tests.script",
+    "path": "sp_durable/John/review/tool_fixes/fixtures_tf_john.py",
+    "sha256": "3fc3395040a9a85b841497194224c6e8d71d1fbcc5c04cfa2824a28e08cdd182",
+    "class": "match"
+   },
+   {
+    "at": "row7.tests.result",
+    "path": "sp_durable/John/review/tool_fixes/fixtures_tf_john.result.json",
+    "sha256": "8b614ed53c648f9c75251f2c85e3376cd8075454e2dd4096b052ea0f2ee2973f",
+    "class": "match"
+   },
+   {
+    "at": "row7.tools.check_register.py.before",
+    "path": "sp_durable/John/tools/check_register.py.pre_a15e558b89e2",
+    "sha256": "a15e558b89e2a3f0d669a02b7df8b0b182312eb10372f0b3f6cbe19c29dd5cb7",
+    "class": "match"
+   },
+   {
+    "at": "row7.tools.check_register.py.after",
+    "path": "sp_durable/John/tools/check_register.py",
+    "sha256": "a2aa386f3752dafae525bfed2fdb0839cb63fb05a319ccf009b2e20905a64f41",
+    "class": "match"
+   },
+   {
+    "at": "row8.rulings_file",
+    "path": "sp_durable/John/review/john_controlling_agent_rulings_r1_e1.v1.json",
+    "sha256": "bd6f7e27d12bb4d7560831cc39c9bad1a7511b4721b5588381f7a80e69506998",
+    "class": "match"
+   },
+   {
+    "at": "row8.rows_tested",
+    "path": "sp_durable/John/writer/draft_rows_combined.jsonl",
+    "sha256": "6ac79882d151e4f997cca29f898837bf08d15081c5387e50f7fc370b29e644b0",
+    "class": "match"
+   },
+   {
+    "at": "row8.tests.script",
+    "path": "sp_durable/John/review/tool_fixes/fixtures_tf_john.py",
+    "sha256": "3fc3395040a9a85b841497194224c6e8d71d1fbcc5c04cfa2824a28e08cdd182",
+    "class": "match"
+   },
+   {
+    "at": "row8.tests.result",
+    "path": "sp_durable/John/review/tool_fixes/fixtures_tf_john.result.json",
+    "sha256": "8b614ed53c648f9c75251f2c85e3376cd8075454e2dd4096b052ea0f2ee2973f",
+    "class": "match"
+   },
+   {
+    "at": "row8.tools.run_validator_suite.py.before",
+    "path": "sp_durable/John/tools/run_validator_suite.py.pre_59d7db369247",
+    "sha256": "59d7db369247643d1f71093f798b84c283ca437a7d4e4e6ad7c5ad23508645fa",
+    "class": "match"
+   },
+   {
+    "at": "row8.tools.run_validator_suite.py.after",
+    "path": "sp_durable/John/tools/run_validator_suite.py",
+    "sha256": "1d2376fee9e77a21ad1bb4198ec31b612cf9ccc6e07e9dc0fd0e535a8da99c92",
+    "class": "match"
+   },
+   {
+    "at": "row9.rulings_file",
+    "path": "sp_durable/John/review/john_controlling_agent_rulings_r1_e1.v1.json",
+    "sha256": "bd6f7e27d12bb4d7560831cc39c9bad1a7511b4721b5588381f7a80e69506998",
+    "class": "match"
+   },
+   {
+    "at": "row9.rows_tested",
+    "path": "sp_durable/John/writer/draft_rows_combined.jsonl",
+    "sha256": "6ac79882d151e4f997cca29f898837bf08d15081c5387e50f7fc370b29e644b0",
+    "class": "match"
+   },
+   {
+    "at": "row9.tests.script",
+    "path": "sp_durable/John/review/tool_fixes/fixtures_tf_john.py",
+    "sha256": "3fc3395040a9a85b841497194224c6e8d71d1fbcc5c04cfa2824a28e08cdd182",
+    "class": "match"
+   },
+   {
+    "at": "row9.tests.result",
+    "path": "sp_durable/John/review/tool_fixes/fixtures_tf_john.result.json",
+    "sha256": "8b614ed53c648f9c75251f2c85e3376cd8075454e2dd4096b052ea0f2ee2973f",
+    "class": "match"
+   },
+   {
+    "at": "row9.tools.check_universals.py.before",
+    "path": "sp_durable/John/tools/check_universals.py.pre_227c5445e987",
+    "sha256": "227c5445e98742e01670a6dd32c05c3482a5f87ab9b25543014c2d7e5d5c84de",
+    "class": "match"
+   },
+   {
+    "at": "row9.tools.check_universals.py.after",
+    "path": "sp_durable/John/tools/check_universals.py",
+    "sha256": "ad1499b17f2b6d92037c0be6f647869831c1a145472dae2bca307175af26bd9e",
+    "class": "match"
+   },
+   {
+    "at": "row11.report",
+    "path": "sp_durable/John/review/cwo_john_baseline_report.v1.json",
+    "sha256": "54acfeca5c92f19b441fd7044b6f2da4f411a69451cb1ac338ba67b885a5844f",
+    "class": "match"
+   },
+   {
+    "at": "row11.sweep_script",
+    "path": "sp_durable/John/review/cwo_sweep_john.py",
+    "sha256": "649b6c84a7eaaa909f2630e752161d9e58f7c127112c623d1bee72d7544e7b15",
+    "class": "match"
+   },
+   {
+    "at": "row11.rows_file",
+    "path": "sp_durable/John/writer/draft_rows_combined.jsonl",
+    "sha256": "6ac79882d151e4f997cca29f898837bf08d15081c5387e50f7fc370b29e644b0",
+    "class": "match"
+   },
+   {
+    "at": "row12.brief",
+    "path": "sp_durable/John/fixup/FIXUP1_BRIEF_W8.md",
+    "sha256": "2c0af657f885dd12263a18610aefefe73e813e58eb87094ff058937be8508778",
+    "class": "match"
+   },
+   {
+    "at": "row12.rows_pinned",
+    "path": "sp_durable/John/writer/draft_rows_combined.jsonl",
+    "sha256": "6ac79882d151e4f997cca29f898837bf08d15081c5387e50f7fc370b29e644b0",
+    "class": "match"
+   },
+   {
+    "at": "row13.brief",
+    "path": "sp_durable/John/fixup/FIXUP1_BRIEF_W4.md",
+    "sha256": "cf134077ce59623df504479d19dc4a892cde5adb508b6a20c30e0b8f96ea76a0",
+    "class": "match"
+   },
+   {
+    "at": "row13.rows_pinned",
+    "path": "sp_durable/John/writer/draft_rows_combined.jsonl",
+    "sha256": "6ac79882d151e4f997cca29f898837bf08d15081c5387e50f7fc370b29e644b0",
+    "class": "match"
+   },
+   {
+    "at": "row14.brief",
+    "path": "sp_durable/John/fixup/FIXUP1_BRIEF_W5.md",
+    "sha256": "43750d26fb7570c87f443174445b63a33f86f80d41edc73b6d51972e0ce838dc",
+    "class": "match"
+   },
+   {
+    "at": "row14.rows_pinned",
+    "path": "sp_durable/John/writer/draft_rows_combined.jsonl",
+    "sha256": "6ac79882d151e4f997cca29f898837bf08d15081c5387e50f7fc370b29e644b0",
+    "class": "match"
+   },
+   {
+    "at": "row15.outputs[0]",
+    "path": "sp_durable/John/fixup/landed1/W8_e1/fixup1_W8_rows.jsonl",
+    "sha256": "3c3cf6e6ac65bd09fc90eb8a11b42f8249f3b3c3d068aae3aca892d4bb7ad728",
+    "class": "match"
+   },
+   {
+    "at": "row15.outputs[1]",
+    "path": "sp_durable/John/fixup/landed1/W8_e1/fixup1_W8_changes.json",
+    "sha256": "e8b8349581953c7b914d286bff833a5f0c17129ecd6617a41d5b06e829d3ff9a",
+    "class": "match"
+   },
+   {
+    "at": "row16.brief",
+    "path": "sp_durable/John/fixup/FIXUP1_BRIEF_W6.md",
+    "sha256": "917ab14fd813877b4b064ac8df707840488c2cbc73af086c6d21887e6cd816ad",
+    "class": "match"
+   },
+   {
+    "at": "row16.rows_pinned",
+    "path": "sp_durable/John/writer/draft_rows_combined.jsonl",
+    "sha256": "6ac79882d151e4f997cca29f898837bf08d15081c5387e50f7fc370b29e644b0",
+    "class": "match"
+   },
+   {
+    "at": "row17.outputs[0]",
+    "path": "sp_durable/John/fixup/landed1/W4_e1/fixup1_W4_rows.jsonl",
+    "sha256": "7f73ce2da7d33a996dfc9394a3b45be3d8ba04df6cad0ac65d0aa8b39b16568c",
+    "class": "match"
+   },
+   {
+    "at": "row17.outputs[1]",
+    "path": "sp_durable/John/fixup/landed1/W4_e1/fixup1_W4_changes.json",
+    "sha256": "bd0cd3ac611bfad4cde5fcaa50bd9a0b2da7fbbd40f719d128093436876d44f9",
+    "class": "match"
+   },
+   {
+    "at": "row18.outputs[0]",
+    "path": "sp_durable/John/fixup/landed1/W5_e1/fixup1_W5_rows.jsonl",
+    "sha256": "2f715cd768230718f41f4ee869f7756067e03ac914d3b2093cbea3572560dbc9",
+    "class": "match"
+   },
+   {
+    "at": "row18.outputs[1]",
+    "path": "sp_durable/John/fixup/landed1/W5_e1/fixup1_W5_changes.json",
+    "sha256": "02234380b76bb4c7db807d1303f2abaaec7e102c2cd3f2d718b4e09530b741e2",
+    "class": "match"
+   },
+   {
+    "at": "row19.brief",
+    "path": "sp_durable/John/fixup/FIXUP1_BRIEF_W7.md",
+    "sha256": "f6b17bafda3fd7832bfb035e8bb95893baeac8f235c381d2d6f07c76e45720f9",
+    "class": "match"
+   },
+   {
+    "at": "row19.rows_pinned",
+    "path": "sp_durable/John/writer/draft_rows_combined.jsonl",
+    "sha256": "6ac79882d151e4f997cca29f898837bf08d15081c5387e50f7fc370b29e644b0",
+    "class": "match"
+   },
+   {
+    "at": "row20.outputs[0]",
+    "path": "sp_durable/John/fixup/landed1/W6_e1/fixup1_W6_rows.jsonl",
+    "sha256": "9a552a7d10d59c3b07e37783d0372ac3adb51ee8e141fffd03283e2330c0b3b6",
+    "class": "match"
+   },
+   {
+    "at": "row20.outputs[1]",
+    "path": "sp_durable/John/fixup/landed1/W6_e1/fixup1_W6_changes.json",
+    "sha256": "5cf66f9bbfce903cb1b779fcce273adde8217a3e92adb982de78ea61b6fbe36c",
+    "class": "match"
+   },
+   {
+    "at": "row21.brief",
+    "path": "sp_durable/John/fixup/FIXUP1_BRIEF_W3.md",
+    "sha256": "e212c2125b5a7fedc96b03b270a6e11326718a981b094255f909b4183240548e",
+    "class": "match"
+   },
+   {
+    "at": "row21.rows_pinned",
+    "path": "sp_durable/John/writer/draft_rows_combined.jsonl",
+    "sha256": "6ac79882d151e4f997cca29f898837bf08d15081c5387e50f7fc370b29e644b0",
+    "class": "match"
+   },
+   {
+    "at": "row22.brief",
+    "path": "sp_durable/John/fixup/FIXUP1_BRIEF_W4_e2.md",
+    "sha256": "bcaa158c130e4c0f4795163c980a1b3527a638b696c925250d76397d4204f42e",
+    "class": "match"
+   },
+   {
+    "at": "row22.rows_pinned",
+    "path": "sp_durable/John/writer/draft_rows_combined.jsonl",
+    "sha256": "6ac79882d151e4f997cca29f898837bf08d15081c5387e50f7fc370b29e644b0",
+    "class": "match"
+   },
+   {
+    "at": "row23.outputs[0]",
+    "path": "sp_durable/John/fixup/landed1/W7_e1/fixup1_W7_rows.jsonl",
+    "sha256": "4e5c1de815a078c9ae5f4b00edfdf385c6db956396c7c4be1aac8dafc68e6af6",
+    "class": "match"
+   },
+   {
+    "at": "row23.outputs[1]",
+    "path": "sp_durable/John/fixup/landed1/W7_e1/fixup1_W7_changes.json",
+    "sha256": "0c1518c1c33ba24bc045d74616d5effe3a4f1137006a3a3fecd36e585ac09727",
+    "class": "match"
+   },
+   {
+    "at": "row24.outputs[0]",
+    "path": "sp_durable/John/fixup/landed1/W3_e1/fixup1_W3_rows.jsonl",
+    "sha256": "3342278d3f113088bcfeaf5bfd284bcdb640c6c7344d5bf736032185d32eac84",
+    "class": "match"
+   },
+   {
+    "at": "row24.outputs[1]",
+    "path": "sp_durable/John/fixup/landed1/W3_e1/fixup1_W3_changes.json",
+    "sha256": "4bd64bd1d8eed336e80cf81f39046acdc874c569791c70e960f77ddd5b5b462e",
+    "class": "match"
+   },
+   {
+    "at": "row25.brief",
+    "path": "sp_durable/John/fixup/FIXUP1_BRIEF_W2.md",
+    "sha256": "13ac1d73f8a6d2ec35ae515d612c5b35907bc7e36b8154f7c4fbf28c7156d828",
+    "class": "match"
+   },
+   {
+    "at": "row25.rows_pinned",
+    "path": "sp_durable/John/writer/draft_rows_combined.jsonl",
+    "sha256": "6ac79882d151e4f997cca29f898837bf08d15081c5387e50f7fc370b29e644b0",
+    "class": "match"
+   },
+   {
+    "at": "row26.outputs[0]",
+    "path": "sp_durable/John/fixup/landed1/W4_e2/fixup1_W4_rows.jsonl",
+    "sha256": "f02993690190b099d94d2a8fd02d8ded450d3aa050a9dc9131ebaa5d043e0c0a",
+    "class": "match"
+   },
+   {
+    "at": "row26.outputs[1]",
+    "path": "sp_durable/John/fixup/landed1/W4_e2/fixup1_W4_changes.json",
+    "sha256": "915997d83e39178eba15aff15596492669b3dbbe7eb0cd64d2dc9b6876ce2855",
+    "class": "match"
+   },
+   {
+    "at": "row27.outputs[0]",
+    "path": "sp_durable/John/fixup/landed1/W2_e1/fixup1_W2_rows.jsonl",
+    "sha256": "c84a1e88f1493c6d187a9275e90816f7eec0aedf1dfc7447b50a1b6b95b46bcf",
+    "class": "match"
+   },
+   {
+    "at": "row27.outputs[1]",
+    "path": "sp_durable/John/fixup/landed1/W2_e1/fixup1_W2_changes.json",
+    "sha256": "31b2474b1835375b94f314fe353c7519594fc9cf59b09df5bed41207757dd06c",
+    "class": "match"
+   },
+   {
+    "at": "row28.report",
+    "path": "sp_durable/John/review/cwo_john_post_fixup1_report.v1.json",
+    "sha256": "f4ebb41c2a378f7c425fbb1bc007b02dca6bd2c2e111596b0a38260191853fb7",
+    "class": "match"
+   },
+   {
+    "at": "row28.claims_flags_report",
+    "path": "sp_durable/John/review/john_claims_flags_per_part.v1.json",
+    "sha256": "295cda21a17edb321e6be990c47886930ec7ea18575f474464a9c34e5e77391f",
+    "class": "match"
+   },
+   {
+    "at": "row28.sweep_script",
+    "path": "sp_durable/John/review/cwo_sweep_john.py",
+    "sha256": "649b6c84a7eaaa909f2630e752161d9e58f7c127112c623d1bee72d7544e7b15",
+    "class": "match"
+   },
+   {
+    "at": "row28.baseline_report",
+    "path": "sp_durable/John/review/cwo_john_baseline_report.v1.json",
+    "sha256": "54acfeca5c92f19b441fd7044b6f2da4f411a69451cb1ac338ba67b885a5844f",
+    "class": "match"
+   },
+   {
+    "at": "row28.rows_file",
+    "path": "sp_durable/John/fixup/draft_rows_fixup1_applied.jsonl",
+    "sha256": "5fd13617982e7c496313a684004479efde9e8879564f7132ef14a88242ca3cc7",
+    "class": "match"
+   }
+  ],
+  "rule": "match = sha256 of the bytes on disk; crlf_form = sha256 of the CRLF form (E-73); superseded = a later extracted row records the digest now on disk; outside_sp = a scratch path S2 may not read; else drift"
+ }
+}

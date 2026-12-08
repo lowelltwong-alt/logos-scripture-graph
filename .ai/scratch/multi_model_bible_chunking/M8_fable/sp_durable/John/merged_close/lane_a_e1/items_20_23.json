@@ -1,0 +1,73 @@
+{
+ "item_20": {
+  "fit_to_accept": true,
+  "reservations": [
+   "The first boss execution's RETURN is printed at six entries with no supersession note within 40 lines; only section 2 (line 133) says the second execution superseded it.",
+   "38 quoted lines call WEB public domain, which no pinned John file supports; section 8 states the limit.",
+   "Entries are keyed by passage, not row id; tier words are replaced by plain labels ('read from the source', 'interpretive')."
+  ],
+  "findings": [
+   "All six ranges carry 'Evidence on each side' and a 'Resolution'; five print where the blind readings disagreed. Grounds are given in the passage's own Greek with source/interpretive labels (s25/s28).",
+   "A disagreeing scholar can find the evidence against: challenge readings and checker findings are quoted in full (e.g. line 13867: the rival's strongest John-internal evidence goes unstated; line 7751: confidence stronger than the entry's own evidence).",
+   "The record binds its corpus: line 21732 names rows_v1_final.jsonl and sha256 4687702e... (MEASURED)."
+  ],
+  "checks_i_ran": [
+   "gen_scholar_record.py --check: JOHN_SCHOLAR_RECORD.v1.md sha256 756e659e68dc9506da7857a5015effa6c9c65f7a4eacc317999a6751559d5ec5 bytes 1518469: IDENTICAL",
+   "check_scholar_record.py --check: PASS: no failure; record on disk IDENTICAL; 15/15 checks",
+   "s25/s28 range reads; s26/s27 licence and boss scans"
+  ]
+ },
+ "item_21": {
+  "fit_to_accept": true,
+  "reservations": [
+   "Most v9 changes prescribe controls that do not exist yet (v9's own tail: 'Untried controls'); they would not have prevented John's defects and only describe them until built.",
+   "The checker tests structure, adopted-text identity and markers. It cannot test whether the orchestrator's prose is true, or whether a prescribed control is ever built."
+  ],
+  "findings": [
+   "Copy checker on v9: plain PASS and --selftest PASS; its record is identical to the shipped method_record_check.v9.json (0 differing fields).",
+   "All five adopted_text strings are in v9 byte for byte and absent from v8. v8->v9: 82 lines added, 48 removed.",
+   "P02 (dispose every challenge by id) and P04 (OW-40 late-byte-fix reader rule) would have caught earlier the two byte-false sentences that stood through FIXUP-5/6; P01 would have caught the tier-convention hand-off gap at strategy time, once its generator exists. P03 and P05 record measurements or an open question and prevent nothing."
+  ],
+  "checks_i_ran": [
+   "gen_method_v9.py --check: regenerated 470c4b6af10c3bbf, on disk 470c4b6af10c3bbf: MATCH",
+   "work/m8copy check_method_record.py BIBLE_CHUNKING_METHOD.v9.md (plain, --selftest)",
+   "s22/s23/s29 diffs"
+  ]
+ },
+ "item_22": {
+  "fit_to_accept": true,
+  "feed_sha256": "002a5308df7f38c20645f641771785cc1257d05786ff8dcd2908a17d6cd6ca55",
+  "reservations": [
+   "why_low_confidence for M8-John-032 and M8-John-145 is a mechanically picked sentence that does not explain the low grade (the README discloses the method).",
+   "README's 'owner's act' line is stale.",
+   "Unit_type labels for mixed narration-and-speech scenes vary across linked pairs (NQ-1)."
+  ],
+  "findings": [
+   "No row carries a judgement as a measurement. Counts are MEASURED; the low-confidence sentences are labelled as extracted, which is true of the bytes, though they explain little.",
+   "README counts match the files: 35 feed rows; 153 units, 282 open questions, 387 linkages."
+  ],
+  "checks_i_ran": [
+   "gen_atlas_rows.py --check: DETERMINISTIC: MATCH",
+   "check_atlas_rows.py --out-root work\\atlas: ATLAS ROWS CHECK: PASS",
+   "--selftest: SELFTEST: PASS",
+   "s19/s20"
+  ]
+ },
+ "item_23": {
+  "fit_to_accept": true,
+  "reservations": [
+   "One adjudicator on the proposer's model family: one voice (OW-19).",
+   "Weakest ADOPTs tested: P03 (a measurement added to section 19; it prevents nothing and rests on same-family lenses) and P05 (an open question, by design untested). Both are admissible as text; their reward is low."
+  ],
+  "findings": [
+   "All five are inside the proposer brief: each has a target_section, change text, evidence from John, blast_radius, cost and a reasoned necessity estimate.",
+   "Evidence tested and holding: strategy section 10 lines 205-220 hold C1-C9 and no tier word; ledger 3772-3798 holds OW-40 and 'John already ran FIXUP-1..3, so it is past the cap'; adjudicator checks re-tested hold.",
+   "No REJECT or DEFER, so no adopted proposal depends on one.",
+   "The adjudicated file equals D5 on verdict, rating, reasons and adopted_text. adopted_text_differs_from_proposal is True for all five, which is correct (change != adopted_text). adopted_text_differs transcribes D5. grader_fallback = OW-25. Its only other difference from the candidates is landed_in_version None -> v9, which is correct."
+  ],
+  "checks_i_ran": [
+   "gen_proposals_adjudicated.py --check: method_change_proposals.John.adjudicated.jsonl b35e0e9976d014e4: MATCH",
+   "s21/s23/s29/s31"
+  ]
+ }
+}
