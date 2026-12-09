@@ -36,3 +36,7 @@ Same as earlier lane A books: checks in `check_eph_rows.py` (form, tier words F2
 ## Writer parts
 
 Two Fable writer parts in parallel, cut at a parent seam: W1 1:1-3:21, W2 4:1-6:24.
+
+## Writer model change (owner decision 2026-12-09, 18:58 UTC)
+
+The Fable writer hit its usage limit (resets 2026-12-14 14:00 UTC). The owner chose: **write with Opus (claude-opus-5-5), review and confirm with Sonnet (claude-sonnet-5-5)**. Rows keep `model_id: M8_fable` (the campaign id) and carry `writer_model: claude-opus-5-5`. The next batch audit compares these rows with the Fable-written books for drift.
