@@ -109,6 +109,9 @@ python scripts/agent/validate_handoffs.py
 
 ## M8 execution continuity (owner-directed 2026-10-06)
 
+Superseded for books started after 2026-12-09 by the lean process below.
+It still governs any book that was already in flight under it.
+
 For M8 orchestration only, read
 `.ai/scratch/multi_model_bible_chunking/M8_fable/OWNER_EXECUTION_EFFICIENCY_2026-10-06.md`
 at resume and before constructing new reviewer launches. Run its saved-state
@@ -116,3 +119,15 @@ preflight; preserve in-flight pinned inputs and all existing scholarly gates.
 This scoped owner direction grants no global, registry, publication or close authority.
 Clean reviewers receive only the neutral, pinned reviewer continuation contract,
 not orchestration history or other lanes' answers.
+
+## M8 lean per-book process (owner-approved 2026-12-09, T680)
+
+Every M8 book started after 2026-12-09 follows
+`.ai/scratch/multi_model_bible_chunking/M8_fable/LEAN_BOOK_PROCESS.v1.md`:
+raw-source check, writer, `checks/lean_quality_check.py`, one independent full-read
+review, one fix and confirm pass, then `checks/lean_close_book.py`. It supersedes the
+per-book review and close ladder (spot reviews, ruling rounds, boss audits, merged lanes,
+hash-pinned brief contracts, `_close_book.py`) for new books. Other reviews are batched
+every five books. Restore a second reviewer and owner sign-off when a second contributor joins.
+Two lanes run in parallel (A: Greek letters and Revelation; B: Minor Prophets, then
+Gospels and Acts), one book per lane at a time, per the "Two parallel lanes" section.
