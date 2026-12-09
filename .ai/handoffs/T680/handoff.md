@@ -45,12 +45,14 @@
 - Dropped per book: spot reviews, repeated ruling rounds, boss audits, merged close lanes, Fable end packet,
   hash-pinned brief contracts, execution receipts, capture index, .pre_<hash> backups, stop-and-clear cycle.
 - Heavier review returns (second blind reviewer, owner sign-off, PR review) when a second contributor joins.
+- Owner chose two parallel lanes (A: Rom..Rev letters, 21 books; B: Hos..Mal then Matt, Mark, Luke, Acts, 16 books).
+  lean_close_book.py gained --lane (gate G7) and --refresh-progress (rebuilds marathon_progress.yaml from book_chunks).
 - M9 is treated as a coarser passage-level layer, not a replacement for M8. Not changed here.
 
 ## Validation run
 
 - command: python -m pytest -q tests/test_m8_lean_process.py
-- result: 7 passed
+- result: 10 passed
 - command: python checks/lean_quality_check.py (all 28 books on main) and --book John on PR #203's tree
 - result: every book has exact ordered WEB verse coverage; 41 unflagged open sentence ends across
   Num, Deut, Josh, Judg, Ezra, Neh, Esth, Job, Ps, Prov, Eccl, Jer, Ezek; John 0, 1Cor 0, Dan 0, Isa 0
@@ -74,5 +76,5 @@
 
 ## Next agent instruction
 
-Start Romans under LEAN_BOOK_PROCESS.v1.md once PR #203 (John close) has merged. After the fifth lean book,
+Start lane A at Romans and lane B at Hosea under LEAN_BOOK_PROCESS.v1.md once PR #203 (John close) has merged. After the fifth lean book,
 run the first batch audit, starting with the open ends in checks/lean_quality_baseline_2026-12-09.json.

@@ -46,12 +46,38 @@ Measured on 2026-12-09 from the repository:
    A confirm reviewer (not the writer) checks every changed row and its neighbours on the
    final bytes and writes `sp_durable/<Book>/confirm.json`. If the confirm pass finds a
    boundary problem, repeat step 5 once; a second failure goes to the owner.
-6. **Close.** `python checks/lean_close_book.py --book <Book> --final ... --reviewed ...
+6. **Close.** `python checks/lean_close_book.py --book <Book> --lane <A|B> --final ... --reviewed ...
    --review ... [--confirm ...] --next-book <Next> --close`. Six gates, all mechanical.
    Commit the book in one commit with the chunks, the review, the confirm record and the receipt.
 
 Cosmetic rationale polish never blocks a close. A row whose wording is wrong about the
 source text is a real defect and is fixed in step 5.
+
+## Two parallel lanes (owner decision 2026-12-09)
+
+The owner chose to run two chunkers at once. The lane lists live in `checks/lean_close_book.py` (`LANES`).
+
+- **Lane A (Greek letters and Revelation):** Rom, 2Cor, Gal, Eph, Phil, Col, 1Thess, 2Thess, 1Tim, 2Tim,
+  Titus, Phlm, Heb, Jas, 1Pet, 2Pet, 1John, 2John, 3John, Jude, Rev (21 books).
+- **Lane B (Minor Prophets, then Gospels and Acts):** Hos, Joel, Amos, Obad, Jonah, Mic, Nah, Hab, Zeph, Hag,
+  Zech, Mal, then Matt, Mark, Luke, Acts (16 books). The Gospels and Acts sit in lane B so both lanes
+  finish at about the same time.
+
+Rules:
+
+1. Each lane works one book at a time, in its list order, on its own branch
+   `claude/m8-lane-<a|b>-<book>`, and opens one PR per book. A lane never edits another lane's
+   `sp_durable/<Book>/` folder.
+2. Each book still gets its own independent full-read reviewer whose model differs from that book's
+   writer. The two lanes' writers do not review their own lane's books.
+3. Both lanes use the same `BIBLE_CHUNKING_METHOD.v8.md`. A method change proposed in one lane applies to
+   both only after the next batch audit; until then, record it and keep going.
+4. The batch audit runs after every five closed books counted across both lanes, and samples both lanes.
+   It also compares the two lanes' typical chunk size and confidence spread so drift between writers shows early.
+5. `marathon_progress.yaml` is the only shared file. After merging `main` into a lane branch, run
+   `python checks/lean_close_book.py --refresh-progress`, which rebuilds it from `book_chunks/`, then commit.
+6. `lean_close_book.py --lane A|B` refuses a book (or `--next-book`) that is not in that lane.
+7. New task IDs for lane work: lane A uses T7xx, lane B uses T8xx, so the two lanes never pick the same ID.
 
 ## Batched every five books (not per book)
 
@@ -83,5 +109,6 @@ and pull-request review of each book commit. Record the switch in this file as v
 ## Expected pace (estimate, not a commitment)
 
 Large books (Matthew, Luke, Acts, Romans, Hebrews, Revelation, Mark): about one week each.
-Minor prophets and most epistles: about two to three days each. That is roughly three to
-four months for the remaining 37 books, compared with about three years at the old pace.
+Minor prophets and most epistles: about two to three days each. With one lane that is roughly
+three to four months for the remaining 37 books; with two lanes, roughly two months. The old
+pace was about three years.

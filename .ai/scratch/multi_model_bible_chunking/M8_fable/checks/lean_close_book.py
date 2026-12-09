@@ -11,10 +11,12 @@ Gates (all must be MET; a gate that cannot be evaluated is UNMET):
   G5 confirm    if the final rows differ from the reviewed rows: a confirm record bound to the final
                 rows' sha256 checked every changed row and its neighbours and says "pass".
   G6 target     book_chunks/<Book>/chunks.jsonl does not exist yet.
+  G7 lane       the book (and --next-book) belong to the --lane given (A: NT, B: Minor Prophets).
 
 Usage:
-  python lean_close_book.py --book Rom --final ROWS.jsonl --reviewed ROWS.jsonl \
-      --review REVIEW.json [--confirm CONFIRM.json] [--next-book 1Cor] [--close]
+  python lean_close_book.py --book Rom --lane A --final ROWS.jsonl --reviewed ROWS.jsonl \
+      --review REVIEW.json [--confirm CONFIRM.json] [--next-book 2Cor] [--close]
+  python lean_close_book.py --refresh-progress     # after merging main into a lane branch
 
 Without --close it only prints the gates. With --close it refuses unless every gate is MET, then writes
 book_chunks/<Book>/chunks.jsonl, receipts/<Book>_lean_close.json and updates marathon_progress.yaml.
@@ -39,6 +41,15 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import lean_quality_check as lqc  # noqa: E402
 
 GATES: list[dict] = []
+
+# Owner decision 2026-12-09: two parallel lanes (LEAN_BOOK_PROCESS.v1, "Two lanes").
+LANES = {
+    "A": ["Rom", "2Cor", "Gal", "Eph", "Phil", "Col", "1Thess", "2Thess", "1Tim", "2Tim", "Titus", "Phlm",
+          "Heb", "Jas", "1Pet", "2Pet", "1John", "2John", "3John", "Jude", "Rev"],
+    # lane B takes the Gospels and Acts after the Minor Prophets so both lanes finish close together
+    "B": ["Hos", "Joel", "Amos", "Obad", "Jonah", "Mic", "Nah", "Hab", "Zeph", "Hag", "Zech", "Mal",
+          "Matt", "Mark", "Luke", "Acts"],
+}
 
 
 def gate(name: str, ok: bool, detail: str = "") -> bool:
@@ -113,11 +124,16 @@ def evaluate(a, m8: Path) -> None:
         gate("G5 confirm: every changed row and its neighbours checked", need <= checked,
              f"changed={len(changed)} unchecked={sorted(need - checked)[:5]}")
 
+    def g7():
+        gate("G7 lane: %s is a book of lane %s" % (a.book, a.lane), a.book in LANES.get(a.lane, []))
+        if a.next_book:
+            gate("G7 lane: next book %s is in lane %s" % (a.next_book, a.lane), a.next_book in LANES.get(a.lane, []))
+
     def g6():
         gate("G6 target: book_chunks/%s/chunks.jsonl absent" % a.book,
              not (m8 / "book_chunks" / a.book / "chunks.jsonl").exists())
 
-    for name, fn in (("G1", g1), ("G2", g2), ("G3", g3), ("G4", g4), ("G5", g5), ("G6", g6)):
+    for name, fn in (("G1", g1), ("G2", g2), ("G3", g3), ("G4", g4), ("G5", g5), ("G6", g6), ("G7", g7)):
         guarded(name + ": evaluable", fn)
 
 
@@ -138,29 +154,65 @@ def close(a, m8: Path) -> None:
         "gates": GATES,
     }
     (receipts / f"{a.book}_lean_close.json").write_text(json.dumps(receipt, indent=1) + "\n", encoding="utf-8")
+    refresh_progress(m8, a.lane, a.next_book)
+
+
+def refresh_progress(m8: Path, lane: str | None = None, next_book: str | None = None) -> None:
+    """Rebuild completion in marathon_progress.yaml from the book_chunks folders on disk.
+
+    Deterministic, so after two lane PRs both touch the file, merging main and re-running
+    `--refresh-progress` gives the right result whatever order they merged in.
+    """
     prog_path = m8 / "marathon_progress.yaml"
-    if prog_path.exists():
-        import yaml
-        prog = yaml.safe_load(prog_path.read_text(encoding="utf-8")) or {}
-        books = prog.setdefault("book_completion", {})
-        books[a.book] = {"status": "complete", "process": "lean_v1"}
-        prog["books_completed"] = sum(1 for v in books.values() if (v or {}).get("status") == "complete")
-        if a.next_book:
-            prog["current_book"] = a.next_book
-        prog_path.write_text(yaml.safe_dump(prog, sort_keys=False, allow_unicode=True), encoding="utf-8")
+    if not prog_path.exists():
+        return
+    import yaml
+    prog = yaml.safe_load(prog_path.read_text(encoding="utf-8")) or {}
+    books = prog.setdefault("book_completion", {})
+    order = list(lqc.OSIS_TO_USFM)
+    for b in order:
+        if (m8 / "book_chunks" / b / "chunks.jsonl").is_file():
+            entry = books.get(b) or {}
+            entry["status"] = "complete"
+            if (m8 / "receipts" / f"{b}_lean_close.json").is_file():
+                entry["process"] = "lean_v1"
+            books[b] = entry
+    prog["book_completion"] = {b: books[b] for b in order if b in books} | {b: v for b, v in books.items() if b not in order}
+    prog["books_completed"] = sum(1 for v in prog["book_completion"].values() if (v or {}).get("status") == "complete")
+    lanes = prog.setdefault("lanes", {k: {"books": v, "current_book": None} for k, v in LANES.items()})
+    for k, v in LANES.items():
+        lanes.setdefault(k, {"books": v, "current_book": None})["books"] = v
+    if lane and next_book:
+        lanes[lane]["current_book"] = next_book
+    for k in lanes:
+        cur = lanes[k].get("current_book")
+        if cur and (m8 / "book_chunks" / cur / "chunks.jsonl").is_file():
+            lanes[k]["current_book"] = next((b for b in LANES[k] if not (m8 / "book_chunks" / b / "chunks.jsonl").is_file()), None)
+    prog["current_book"] = ", ".join(f"{k}:{v['current_book']}" for k, v in lanes.items() if v.get("current_book")) or prog.get("current_book")
+    prog_path.write_text(yaml.safe_dump(prog, sort_keys=False, allow_unicode=True), encoding="utf-8")
 
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--book", required=True)
-    ap.add_argument("--final", type=Path, required=True)
-    ap.add_argument("--reviewed", type=Path, required=True)
-    ap.add_argument("--review", type=Path, required=True)
+    ap.add_argument("--book")
+    ap.add_argument("--lane", choices=sorted(LANES))
+    ap.add_argument("--final", type=Path)
+    ap.add_argument("--reviewed", type=Path)
+    ap.add_argument("--review", type=Path)
+    ap.add_argument("--refresh-progress", action="store_true",
+                    help="only rebuild marathon_progress.yaml from book_chunks (use after merging main)")
     ap.add_argument("--confirm", type=Path)
     ap.add_argument("--next-book")
     ap.add_argument("--close", action="store_true")
     ap.add_argument("--m8-root", type=Path, default=lqc.M8)
     a = ap.parse_args(argv)
+    if a.refresh_progress:
+        refresh_progress(a.m8_root)
+        print("marathon_progress.yaml refreshed from book_chunks")
+        return 0
+    missing = [n for n in ("book", "lane", "final", "reviewed", "review") if getattr(a, n) is None]
+    if missing:
+        ap.error("required: " + ", ".join("--" + n for n in missing))
     GATES.clear()
     evaluate(a, a.m8_root)
     unmet = [g for g in GATES if g["status"] != "MET"]

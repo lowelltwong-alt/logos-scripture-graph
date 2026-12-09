@@ -55,3 +55,5 @@ review, one fix and confirm pass, then `checks/lean_close_book.py`. It supersede
 per-book review and close ladder (spot reviews, ruling rounds, boss audits, merged lanes,
 hash-pinned brief contracts, `_close_book.py`) for new books. Other reviews are batched
 every five books. Restore a second reviewer and owner sign-off when a second contributor joins.
+Two lanes run in parallel (A: Greek letters and Revelation; B: Minor Prophets, then
+Gospels and Acts), one book per lane at a time, per the "Two parallel lanes" section.

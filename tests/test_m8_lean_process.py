@@ -24,6 +24,7 @@ def _load(name: str):
 
 lqc = _load("lean_quality_check")
 lcb = _load("lean_close_book")
+lcb.LANES["T"] = ["Ruth", "1Sam"]  # test-only lane holding the fixture book
 
 pytestmark = pytest.mark.skipif(not (RUTH.is_file() and lqc.WEB_ZIP.is_file()), reason="needs Ruth chunks and WEB zip")
 
@@ -51,10 +52,14 @@ def _review(rows, reviewed: Path, **over):
 
 
 def _run(tmp_path, final, reviewed, review, confirm=None, close=False):
+    return _run_lane(tmp_path, final, reviewed, review, confirm, close)
+
+
+def _run_lane(tmp_path, final, reviewed, review, confirm=None, close=False):
     (tmp_path / "m8").mkdir(exist_ok=True)
     rp = tmp_path / "review.json"
     rp.write_text(json.dumps(review), encoding="utf-8")
-    argv = ["--book", "Ruth", "--final", str(final), "--reviewed", str(reviewed), "--review", str(rp),
+    argv = ["--book", "Ruth", "--lane", "T", "--final", str(final), "--reviewed", str(reviewed), "--review", str(rp),
             "--m8-root", str(tmp_path / "m8"), "--next-book", "1Sam"]
     if confirm is not None:
         cp = tmp_path / "confirm.json"
@@ -138,3 +143,39 @@ def test_open_end_needs_ruling(tmp_path):
     assert _run(tmp_path, p, p, rec) == 1
     rec["open_end_rulings"] = [{"span": synth[0]["span"], "ruling": "accept", "reason": "speech intro kept with its frame"}]
     assert _run(tmp_path, p, p, rec) == 0
+
+
+def test_lanes_cover_every_open_book_exactly_once():
+    real = {k: v for k, v in lcb.LANES.items() if k in ("A", "B")}
+    books = real["A"] + real["B"]
+    assert len(books) == len(set(books))
+    assert set(books) <= set(lqc.OSIS_TO_USFM)
+    assert real["A"][0] == "Rom" and real["B"][0] == "Hos"
+
+
+def test_close_refuses_book_outside_lane(tmp_path):
+    rows = _rows()
+    p = _write_rows(tmp_path / "rows.jsonl", rows)
+    rp = tmp_path / "review.json"
+    rp.write_text(json.dumps(_review(rows, p)), encoding="utf-8")
+    (tmp_path / "m8").mkdir()
+    argv = ["--book", "Ruth", "--lane", "A", "--final", str(p), "--reviewed", str(p), "--review", str(rp),
+            "--m8-root", str(tmp_path / "m8"), "--close"]
+    assert lcb.main(argv) == 1
+    assert not (tmp_path / "m8" / "book_chunks").exists()
+
+
+def test_refresh_progress_is_order_independent(tmp_path):
+    m8 = tmp_path / "m8"
+    for b in ("Ruth", "Hos"):
+        (m8 / "book_chunks" / b).mkdir(parents=True)
+        (m8 / "book_chunks" / b / "chunks.jsonl").write_text("{}\n", encoding="utf-8")
+    (m8 / "marathon_progress.yaml").write_text(
+        "model_id: M8_fable\nbooks_completed: 1\nbook_completion:\n  Ruth:\n    status: complete\ncurrent_book: Rom\n",
+        encoding="utf-8")
+    assert lcb.main(["--refresh-progress", "--m8-root", str(m8)]) == 0
+    import yaml
+    prog = yaml.safe_load((m8 / "marathon_progress.yaml").read_text(encoding="utf-8"))
+    assert prog["books_completed"] == 2
+    assert list(prog["book_completion"]) == ["Ruth", "Hos"]
+    assert prog["lanes"]["A"]["books"][0] == "Rom" and prog["lanes"]["B"]["books"][0] == "Hos"
