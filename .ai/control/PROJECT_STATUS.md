@@ -1,8 +1,58 @@
 # Project Status — Single Source of Truth
 
-**Last updated:** 2026-08-18
-**Updated by:** T610 public AI/MCP entry and PR 194 publication routing
-**Active publication task:** -> **T610 COMPLETE, PENDING MERGE** on clean `origin/main`. The generated-data baseline focus remains T477 so its transition gates stay valid. The public entry passed aggregate validation, 1,110 tests, exact-patch privacy review, and independent review. Publish and gate this exact head, then open a separate scrubbed, manifest-first M7 publication task while Fable continues M8. M7/M8 content convergence waits for M8 completion. Do not merge PR 194 as one flattened tree.
+**Last updated:** 2026-12-09
+**Updated by:** T612 status refresh and campaign loose-end triage
+**Active publication task:** -> **T612 COMPLETE, PENDING MERGE.** Status refreshed to `origin/main` at `10ec003e`. M9 is the lead research line (63/66 local candidates per `docs/architecture/M9_BOOK_INDEX.md`); M8 stands at 28/66 on main with John (29/66) waiting in PR 203. WEB licence terms confirmed by the owner 2026-12-09; John transcript census running on the orchestration workstation. The T610 line below is historical; PR 195 merged it.
+
+> **T612 status refresh and campaign loose ends (2026-12-09):** This file had not been
+> updated since 2026-08-18. Merged since then on `main`: PR 199 (M8 Daniel closed,
+> 27/66, 2026-10-14), PR 200 (M8 Greek substrate licensing and provenance, OW-35,
+> 2026-11-03), PR 202 (research CI profile split from strict promotion validation,
+> 2026-11-30), and PR 201 (M9 research documentation, 2026-12-01). PR 201 names **M9
+> the lead research line** and M8 a deferred comparison line; its book index reports
+> 63/66 reviewed local research candidates, 1,720 chunks, zero scholar-ready books, and
+> positions 13-15 (1-2 Chronicles, Ezra) open, as of 2026-11-25. Those are local,
+> reversible candidates; their bundles are private.
+>
+> **M8 on `main`:** 28/66 books closed (Genesis through Daniel, plus 1 Corinthians),
+> 4,528 whole-Bible map rows, 554 low-confidence rows, latest ledger entry E-79
+> (`refresh_campaign_status.py` against `main`). **PR 203** (John closed, 29/66, 153
+> chunks, 1,504 files) is open, conflict-reported and not yet CI-checked; T612 does not
+> touch it. After PR 203 merges, rerun `refresh_campaign_status.py` to regenerate the
+> README status block.
+>
+> **Job 193 vs 194:** not a defect. `receipts/Job_completion.json` (2026-08-12) records
+> 194 chunks for the pre-feedback corpus `14c8bac2`. The owner-authorized OW-2 repair
+> (`OWNER_REPAIR_ADVANCE_2026-09-06.md`; `receipts/OW2_repairs_Job.v1.json`) retired
+> `M8-Job-093` and re-spanned 14 rows, leaving 193 rows at `53fdcba1`, which matches the
+> chunk file and the whole-Bible map. The completion receipt is deliberately left
+> unmodified. `refresh_campaign_status.py` now reads a post-close repair receipt when
+> its `post_sha256` pins the current chunk file, so the false warning is gone while a
+> real mismatch still warns.
+>
+> **Transcript audit (OWED):** Ezekiel and John receipts record `transcript_audit:
+> OWED, NOT MET`; PR 203 reports 107 John attempts with 0 transcripts captured. Raw
+> transcripts are not committed, so this cannot be settled from the repository.
+> Learning-log entry L-0017 shows an earlier "0 transcripts" census was wrong because it
+> read the session tasks tree instead of the subagents tree. On 2026-12-09 the owner chose
+> to run a local census on the orchestration workstation; its finding lands separately.
+>
+> **WEB licence:** the terms are stated in the repository, but not in the files the John
+> close lane pinned. `data/raw/bible/eng-web/source_manifest.yaml` and
+> `M8_fable/SOURCE_TEXT_ATTRIBUTION.md` record public domain plus the eBible.org
+> trademark notice ("If modified, do not call the result World English Bible"). The
+> distributor page (ebible.org eng-web details) was re-read on 2026-12-09 and says the
+> same. **Owner confirmed these terms on 2026-12-09**
+> (`.ai/control/t612_web_licence_owner_confirmation.yaml`), which settles close-gate
+> item 20 for WEB. That record grants no publication authority on its own.
+>
+> No Scripture data, chunk output, M8 scratch file, reviewed gold, graph, retrieval, or
+> theology authority changed.
+
+> **T611 solo-maintainer merge mode (2026-12-09):** By owner decision, the maintainer
+> may self-merge once `validate` is green while they are the only human contributor;
+> code owner review is deferred (ADR-0009 amendment). The re-protection checklist is in
+> `CONTRIBUTING.md` under "Leaving solo mode". Docs only; forge settings are owner-side.
 
 > **T610 public entry and publication routing (2026-08-18):** A blind same-tier Sol/high
 > A/B architecture review converged on a small clean-main orientation PR, a separate M7
@@ -2129,3 +2179,10 @@ Malachi now meets the owner-corrected literary-only completion standard with 11 
 ## T562 M7_sol corrective rereview - Job (2026-07-30)
 
 Job now meets the owner-corrected literary-only completion standard with 93 genuine frame-narrative, lament, dialogue-speech, wisdom-poem, Elihu-speech, divine-speech, creature-tableau, response, and epilogue units and exact 1070/1070 ordered verse coverage: 87 decisions are accepted and six specific form, speaker, or retrieval seams remain held, with confidence high 41, medium 42, and medium_low 10. Three blind specialist lanes produced 200 supports and 79 genuine challenges across 279 distinct primary attempts; a fresh boss answered all 80 challenge claims, all specialists received post-ruling appeal opportunities, and three reasoned appeals remain append-only without forced consensus. Independent review caught malformed source-neutral replacement prose twice: first in 14 route marker/rationale pairs, then in 120 original-language primary mirrors including the Job 28 derived challenge. Both failures remain preserved; provenance-bound literary/source dockets and boss rulings repaired only the affected prose, with no boundary, form, state, confidence, hold, appeal, relation, or challenge-identity change. Final source, literary, and boss audits pass on current hashes with zero blockers, 120/120 primary mirrors exact, 56/56 provenance overlays valid, 162 relations, and all three appeals intact. Whole-map, corrective-depth, and exact-coverage validators pass. The generic chapter-fallback heuristic incorrectly flags the genuine whole speech/poem/speech units Job 25, Job 28, and Job 35; the final literary checker independently verifies them as real units, and global sidecar parity remains owner-declared non-gating. The archived 69,218-byte pass-one appeal ledger remains an exact prefix and exactly three T562 appeals were appended. The manifest records 22 corrected books, `current_book: Eccl`, and 1,426 unique review-packet appeal IDs. A scoped deletion of 100 verified `C:\tmp\t550-*` fixtures was authorized but blocked before action by runtime policy; none were removed and nothing else was touched. No commit, push, merge, comparison, promotion, canon, route, graph, theology, or fabricated external receipt occurred.
+## T620 cross-tool handoff and agent attribution convention (2026-12-09)
+
+Status: complete, pending merge. Every agent (Codex, Cursor, Claude, others) must
+write its handoff to `.ai/handoffs/<task_id>/handoff.md`. Agent work is marked by
+branch prefix `<agent>/<task_id>-<slug>` and `Agent:` / `Task:` commit trailers,
+because all commits are authored under the owner's GitHub identity. See `AGENTS.md`.
+Merged agent branches were inventoried for deletion in the same session.

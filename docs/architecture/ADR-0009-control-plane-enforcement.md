@@ -45,5 +45,22 @@ handoff, allowing a genuinely missing handoff to pass (fail-open).
 - [x] CP-2 structural parser
 - [x] approved_commit in lock
 - [x] CODEOWNERS entries for master + lock
-- [ ] Branch protection enabled on default branch (human, forge-side)
+- [ ] Branch protection enabled on default branch (human, forge-side).
+  Partial: `main` requires the `validate` check (non-admins). Code owner review
+  is deliberately deferred under solo mode (see below).
 - [ ] Optional: signed-commit verification in CI
+
+## Amendment 2026-12-09: solo-maintainer mode (T611)
+
+While the owner is the only human contributor, a forge-side code owner review
+cannot be satisfied (GitHub does not let an author approve their own PR), so it
+only forces an admin bypass on every merge. By owner decision, solo mode defers
+"Require review from Code Owners" and required approvals on `main`; the
+`validate` check stays required.
+
+What this means for CP-1: master context is trusted-by-convention again during
+solo mode. Agents still must not edit `MASTER_CONTEXT.md` or run
+`approve_master_context.py`, and agents must never hold an admin token, so the
+`validate` gate still applies to them. Code owner review must be re-enabled
+before any second contributor or non-owner token gets write access; the steps
+are in `CONTRIBUTING.md` under "Leaving solo mode".
