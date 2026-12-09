@@ -4,6 +4,12 @@
 **Updated by:** T612 status refresh and campaign loose-end triage
 **Active publication task:** -> **T612 COMPLETE, PENDING MERGE.** Status refreshed to `origin/main` at `10ec003e`. M9 is the lead research line (63/66 local candidates per `docs/architecture/M9_BOOK_INDEX.md`); M8 stands at 28/66 on main with John (29/66) waiting in PR 203. WEB licence terms confirmed by the owner 2026-12-09; John transcript census running on the orchestration workstation. The T610 line below is historical; PR 195 merged it.
 
+> **M8 lane B, Hosea closed (T850, 2026-12-09):** first lane B book under the lean
+> process (`LEAN_BOOK_PROCESS.v1.md`). 41 chunks tile all 197 WEB verses; writer Fable
+> (claude-fable-5-2), independent full read and confirm by claude-opus-5-5 (38 keep,
+> 1 boundary merge at 13:4-11, 2 wording fixes); `lean_close_book.py --lane B` met
+> 17/17 gates. Receipt `receipts/Hos_lean_close.json`. Lane B next book: Joel.
+
 > **T612 status refresh and campaign loose ends (2026-12-09):** This file had not been
 > updated since 2026-08-18. Merged since then on `main`: PR 199 (M8 Daniel closed,
 > 27/66, 2026-10-14), PR 200 (M8 Greek substrate licensing and provenance, OW-35,
