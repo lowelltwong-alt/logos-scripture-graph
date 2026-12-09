@@ -34,6 +34,15 @@
 > Since T612: PR 203 (John closed, 29/66), PR 208 and PR 207 (lean M8 process; lanes A
 > from Romans and B from Hosea started) merged; PR 209 is open. Record only; no data, chunk or validator change.
 
+> **T990 ontology core (2026-12-09):** Phase 1 of the taxonomy and ontology plan. One
+> non-authorizing ontology core (`config/ontology/ontology_core.yaml`: 31 node classes in six
+> layers, 31 predicates with inverse, domain and range, 13 facet axes, shared qualifier
+> lists, 24 scholarly disciplines), word-class naming rules (ADR-0012), a legacy term map
+> across the Logos repos, competency questions from 16 disciplines, and scheme adapters so
+> scholars can map their own taxonomies (a template plus a data-free Theographic adapter).
+> `scripts/validate_ontology_core.py` runs in `validate_all.py`. The predicate registry,
+> Scripture data and chunks are unchanged; proposed terms stay owner-gated.
+
 > **T900 CI fix (2026-12-09):** the required `validate` check failed on main because any
 > diff outside a research allowlist ran the strict release profile, which needs all 66
 > books in the M7 and M8 comparison lanes. Everyday CI now runs the prefinal profile

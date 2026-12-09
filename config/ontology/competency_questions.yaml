@@ -1,0 +1,102 @@
+# Competency questions for the Logos ontology (T990).
+#
+# Questions the ontology must be able to express, one or more per kind of
+# scholar. Each lists the core terms a query needs. The validator fails if any
+# named term is missing from ontology_core.yaml, so the registry cannot drift
+# away from real use. Borrowed from the law-firm taxonomy work
+# (LawFirm-os-semantic-substrate legal-taxonomy-km-review-2026-12-01), which
+# tested a taxonomy against real search questions, including questions whose
+# honest answer is "no supported match".
+#
+# expect: answer (the ontology can represent an answer) or
+#         keep_apart (two facts must stay separate nodes or edges; merging them
+#         would be an error).
+object_type: logos_competency_questions
+schema_version: logos_competency_questions.v1
+task_id: T990
+status: proposed
+non_authorizing: true
+questions:
+  - id: CQ01
+    discipline: new_testament_studies
+    question: "Which New Testament passages quote Genesis 15:6, and which only allude to it?"
+    needs: [ScriptureUnit, quotesFrom, alludesTo]
+    expect: answer
+  - id: CQ02
+    discipline: textual_criticism
+    question: "Which witnesses support each reading at a variation unit, and does any chunk depend on it?"
+    needs: [Witness, TextualVariant, Chunk]
+    expect: answer
+  - id: CQ03
+    discipline: biblical_languages
+    question: "Where does this Hebrew lexeme occur, and which participles of it appear in poetry?"
+    needs: [Lexeme, SourceLanguageToken, occursIn, word_class, textual_form]
+    expect: answer
+  - id: CQ04
+    discipline: biblical_archaeology
+    question: "Which excavated sites are proposed as Bethsaida, and which finds from them shed light on Gospel passages?"
+    needs: [ArchaeologicalSite, Place, Artifact, identifiedWith, locatedAt, illuminates]
+    expect: answer
+  - id: CQ05
+    discipline: ancient_near_east_studies
+    question: "Which inscriptions outside Scripture illuminate the reign of Hezekiah?"
+    needs: [ExtraBiblicalSource, Person, illuminates, holdsOffice, Office]
+    expect: answer
+  - id: CQ06
+    discipline: historical_geography
+    question: "Which events happen at places inside the territory of Galilee?"
+    needs: [Event, Place, locatedAt, partOf]
+    expect: answer
+  - id: CQ07
+    discipline: old_testament_studies
+    question: "Who are the descendants of Judah named in Chronicles, and in which verses?"
+    needs: [Person, childOf, mentionedIn, ScriptureUnit]
+    expect: answer
+  - id: CQ08
+    discipline: systematic_theology
+    question: "Which traditions hold each reading of Romans 13:1-7, and which method does each reading use?"
+    needs: [Interpretation, Tradition, Hermeneutic, interprets, heldBy, usesHermeneutic, tradition_scope]
+    expect: answer
+  - id: CQ09
+    discipline: patristics
+    question: "How did a named church father interpret Genesis 1:26-27?"
+    needs: [Thinker, Interpretation, interprets, ScriptureUnit]
+    expect: answer
+  - id: CQ10
+    discipline: biblical_theology
+    question: "Which passages does the New Testament present as fulfilling Isaiah 53, under which tradition scopes?"
+    needs: [fulfills, ScriptureUnit, tradition_scope, assertion_mode]
+    expect: answer
+  - id: CQ11
+    discipline: theological_anthropology
+    question: "Which passages ground the doctrine that every human bears God's image?"
+    needs: [Doctrine, groundedIn, ScriptureUnit]
+    expect: answer
+  - id: CQ12
+    discipline: ai_governance
+    question: "Which modern AI rules are constrained by the image-of-God doctrine, and are they marked prudential?"
+    needs: [Application, Doctrine, constrains]
+    expect: answer
+  - id: CQ13
+    discipline: cultural_anthropology
+    question: "Which groups in the text practise a given custom, and where?"
+    needs: [PeopleGroup, Place, memberOf, mentionedIn]
+    expect: answer
+  - id: CQ14
+    discipline: biblical_studies
+    question: "A verse names 'Mary'. Is that a fact about which Mary, or a judgment?"
+    needs: [mentionedIn, Person, assertion_mode]
+    expect: keep_apart
+    note: "Mention and identity stay separate; the identification is a candidate claim with evidence."
+  - id: CQ15
+    discipline: biblical_theology
+    question: "Is an editorial cross-reference the same as an allusion?"
+    needs: [editorial_cross_reference, alludesTo]
+    expect: keep_apart
+    note: "Editorial cross-references are never promoted to theological predicates."
+  - id: CQ16
+    discipline: church_history
+    question: "Is an event's date fact, or one chronology's claim?"
+    needs: [Event, Period, occursDuring]
+    expect: keep_apart
+    note: "Dates follow a named chronology; no chronology is the default."

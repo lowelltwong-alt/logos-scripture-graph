@@ -1,0 +1,90 @@
+# Old spelling -> one canonical term (T990). Non-authorizing.
+#
+# Records every spelling of the same idea found across the Logos-family repos on
+# 2026-12-09, and the canonical term in config/ontology/ontology_core.yaml it
+# maps to. Nothing is renamed in place: source files keep their spellings until a
+# later task migrates them. Validated by scripts/validate_ontology_core.py.
+object_type: logos_legacy_term_map
+schema_version: logos_legacy_term_map.v1
+task_id: T990
+status: proposed
+non_authorizing: true
+
+sources:
+  - {id: scripture_predicate_registry, path: "logos-scripture-graph:config/governance/predicate_registry.yaml"}
+  - {id: governance_connection_vocabulary, path: "logos-governance-architecture:docs/governance/biblical-connection-vocabulary.md"}
+  - {id: governance_classification_axis6, path: "logos-governance-architecture:docs/governance/bible-classification-taxonomy.md"}
+  - {id: governance_incoming_seed, path: "logos-governance-architecture:incoming/research/biblical-connection-vocabulary-and-hermeneutics/relationship-vocabulary.yaml"}
+  - {id: governance_scripture_ontology, path: "logos-governance-architecture:docs/governance/scripture-taxonomy-and-ontology.md"}
+  - {id: genealogy_edge_schema, path: "logos-doctrine-genealogy:schemas/doctrine_genealogy/genealogy_edge.v1.schema.json"}
+  - {id: fractal_claims, path: "logos-fractal-theological-architecture:data/claims/"}
+  - {id: t450_proposals, path: "logos-scripture-graph:.ai/control/bible_edge_taxonomy_research_program.yaml"}
+  - {id: classification_axis9, path: "logos-governance-architecture:docs/governance/bible-classification-taxonomy.md"}
+  - {id: doctrine_vocabulary, path: "logos-governance-architecture:docs/governance/doctrine-genealogy-vocabulary.md"}
+
+# kind: predicate | node_class | qualifier_value
+# match: exact (same meaning) | close (nearly; note says what differs) | split (needs a choice per use)
+terms:
+  # Quotation
+  - {legacy: quotes, source: governance_connection_vocabulary, kind: predicate, canonical: quotesFrom, match: exact}
+  - {legacy: quotes_from, source: governance_classification_axis6, kind: predicate, canonical: quotesFrom, match: exact}
+  - {legacy: cites, source: governance_incoming_seed, kind: predicate, canonical: quotesFrom, match: close, note: "Citation formula without full quotation; may need its own predicate later (T450 citesScripture)."}
+  # Allusion and echo
+  - {legacy: alludes_to, source: governance_connection_vocabulary, kind: predicate, canonical: alludesTo, match: exact}
+  - {legacy: alludes_to, source: governance_classification_axis6, kind: predicate, canonical: alludesTo, match: exact}
+  - {legacy: parallel_to, source: governance_classification_axis6, kind: predicate, canonical: parallelTo, match: exact}
+  - {legacy: parallel_pericope_to, source: governance_incoming_seed, kind: predicate, canonical: parallelTo, match: close, note: "Restricted to pericopes."}
+  # Fulfilment and typology
+  - {legacy: claims_fulfillment_of, source: governance_connection_vocabulary, kind: predicate, canonical: fulfills, match: exact, note: "The governance name stresses that fulfilment is always a claim; the registry keeps that through assertion_mode."}
+  - {legacy: hasFulfillmentCandidate, source: t450_proposals, kind: predicate, canonical: fulfills, match: close, note: "Candidate status belongs in assertion_mode, not the predicate name."}
+  - {legacy: typologically_corresponds_to, source: governance_connection_vocabulary, kind: predicate, canonical: typifies, match: exact}
+  # Grounding
+  - {legacy: grounds, source: fractal_claims, kind: predicate, canonical: groundedIn, match: exact, note: "Inverse direction: A grounds B equals B groundedIn A."}
+  - {legacy: grounds_doctrine, source: governance_connection_vocabulary, kind: predicate, canonical: groundedIn, match: close, note: "Restricted to doctrine subjects; inverse direction."}
+  - {legacy: supports_claim, source: governance_connection_vocabulary, kind: predicate, canonical: groundedIn, match: close, note: "Weaker than grounding; review each use."}
+  # Rendering and occurrence
+  - {legacy: translated_as, source: governance_connection_vocabulary, kind: predicate, canonical: renders, match: exact, note: "Inverse direction."}
+  - {legacy: renders, source: fractal_claims, kind: predicate, canonical: renders, match: exact}
+  - {legacy: has_lemma, source: governance_connection_vocabulary, kind: predicate, canonical: occursIn, match: close, note: "Token-to-lemma link; occursIn is lemma-to-passage. A token-level predicate may be needed in Phase 4."}
+  # Theology and application
+  - {legacy: constrains, source: fractal_claims, kind: predicate, canonical: constrains, match: exact}
+  - {legacy: constrains_application, source: governance_connection_vocabulary, kind: predicate, canonical: constrains, match: exact}
+  - {legacy: informs, source: fractal_claims, kind: predicate, canonical: informs, match: exact}
+  - {legacy: interpreted_by, source: governance_connection_vocabulary, kind: predicate, canonical: interprets, match: exact, note: "Inverse direction."}
+  - {legacy: interprets_passage, source: genealogy_edge_schema, kind: predicate, canonical: interprets, match: exact}
+  - {legacy: anchors, source: fractal_claims, kind: predicate, canonical: groundedIn, match: split, note: "Used for text-to-application links; decide per use between groundedIn and constrains."}
+  - {legacy: clarifies, source: fractal_claims, kind: predicate, canonical: informs, match: split, note: "Lexical term clarifies a text; review per use."}
+  - {legacy: attests, source: fractal_claims, kind: predicate, canonical: occursIn, match: split, note: "Witness attests a text; a witness-level predicate (T450 attestedByWitness) is still proposed only."}
+  # Archaeology and context
+  - {legacy: archaeologically_contextualized_by, source: governance_connection_vocabulary, kind: predicate, canonical: illuminates, match: exact, note: "Inverse direction."}
+  - {legacy: historicalBackgroundFor, source: t450_proposals, kind: predicate, canonical: illuminates, match: exact}
+  - {legacy: locatedAt, source: t450_proposals, kind: predicate, canonical: locatedAt, match: exact}
+  - {legacy: genealogicallyRelatedTo, source: t450_proposals, kind: predicate, canonical: childOf, match: split, note: "Split into childOf, siblingOf and spouseOf."}
+  - {legacy: officeHeldBy, source: t450_proposals, kind: predicate, canonical: holdsOffice, match: exact, note: "Inverse direction."}
+  # Vertical relations in governance docs
+  - {legacy: derived_from, source: governance_scripture_ontology, kind: predicate, canonical: groundedIn, match: split, note: "Generic; review each use."}
+  # Node classes
+  - {legacy: scripture_text, source: governance_scripture_ontology, kind: node_class, canonical: TextSpan, match: exact}
+  - {legacy: pericope_node, source: governance_scripture_ontology, kind: node_class, canonical: ScripturePassage, match: close, note: "A pericope is an interpretive unit; a passage record may not follow pericope bounds."}
+  - {legacy: interpretation_node, source: governance_scripture_ontology, kind: node_class, canonical: Interpretation, match: exact}
+  - {legacy: hermeneutic_node, source: governance_scripture_ontology, kind: node_class, canonical: Hermeneutic, match: exact}
+  - {legacy: biblical_theme_node, source: governance_scripture_ontology, kind: node_class, canonical: Theme, match: exact}
+  - {legacy: doctrine_node, source: governance_scripture_ontology, kind: node_class, canonical: Doctrine, match: exact}
+  - {legacy: concept_node, source: governance_scripture_ontology, kind: node_class, canonical: Concept, match: exact}
+  - {legacy: canon_thinker, source: governance_scripture_ontology, kind: node_class, canonical: Thinker, match: exact}
+  - {legacy: application_node, source: governance_scripture_ontology, kind: node_class, canonical: Application, match: exact}
+  # Qualifier values: confidence
+  - {legacy: "0.0-1.0 number", source: scripture_predicate_registry, kind: qualifier_value, qualifier: confidence, canonical: unknown, match: split, note: "relationship_object uses a number; Phase 3 maps bands to high, medium, low."}
+  # Qualifier values: tradition scope (Axis 9 CamelCase -> snake_case)
+  - {legacy: JewishRabbinic, source: classification_axis9, kind: qualifier_value, qualifier: tradition_scope, canonical: jewish_rabbinic, match: exact}
+  - {legacy: Protestant, source: classification_axis9, kind: qualifier_value, qualifier: tradition_scope, canonical: protestant, match: exact}
+  - {legacy: RomanCatholic, source: classification_axis9, kind: qualifier_value, qualifier: tradition_scope, canonical: roman_catholic, match: exact}
+  - {legacy: EasternOrthodox, source: classification_axis9, kind: qualifier_value, qualifier: tradition_scope, canonical: eastern_orthodox, match: exact}
+  - {legacy: OrientalOrthodox, source: classification_axis9, kind: qualifier_value, qualifier: tradition_scope, canonical: oriental_orthodox, match: exact}
+  - {legacy: EthiopianOrthodox, source: classification_axis9, kind: qualifier_value, qualifier: tradition_scope, canonical: ethiopian_orthodox, match: exact}
+  - {legacy: Anglican, source: classification_axis9, kind: qualifier_value, qualifier: tradition_scope, canonical: anglican, match: exact}
+  - {legacy: Lutheran, source: classification_axis9, kind: qualifier_value, qualifier: tradition_scope, canonical: lutheran, match: exact}
+  - {legacy: Reformed, source: classification_axis9, kind: qualifier_value, qualifier: tradition_scope, canonical: reformed, match: exact}
+  - {legacy: Evangelical, source: classification_axis9, kind: qualifier_value, qualifier: tradition_scope, canonical: evangelical, match: exact}
+  - {legacy: AcademicBiblicalStudies, source: classification_axis9, kind: qualifier_value, qualifier: tradition_scope, canonical: academic_biblical_studies, match: exact}
+  - {legacy: ChristianCanonical, source: classification_axis9, kind: qualifier_value, qualifier: tradition_scope, canonical: christian_canonical, match: exact}
