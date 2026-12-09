@@ -6,6 +6,13 @@
 > **M8 lane A (2026-12-09):** Romans (T735, PR 211, 66 chunks), 2 Corinthians (T736, PR 213, 46 chunks) and Galatians (T737, 22 chunks) closed under LEAN_BOOK_PROCESS.v1 (Fable writer, Opus full read and confirm; 17/17 lean gates each). Lane A next: Ephesians.
 **Active publication task:** -> **T612 COMPLETE, PENDING MERGE.** Status refreshed to `origin/main` at `10ec003e`. M9 is the lead research line (63/66 local candidates per `docs/architecture/M9_BOOK_INDEX.md`); M8 stands at 28/66 on main with John (29/66) waiting in PR 203. WEB licence terms confirmed by the owner 2026-12-09; John transcript census running on the orchestration workstation. The T610 line below is historical; PR 195 merged it.
 
+> **M8 batch audit 1 (T690, 2026-12-09):** five lean books (Rom, 2Cor, Gal, Hos, Joel) sampled
+> 37/189 rows with 0 boundary defects. The 41 earlier mid-sentence ends are settled: 30 flagged
+> as continuations, 7 boundaries moved, 4 rows merged (Josh 158->157, Prov 559->556; M8 total
+> 4866 chunks), plus Job 29:6 flagged; `lean_quality_check.py` now reports 0 unflagged open
+> ends. Hosea 8 and 12 splits kept. Lane sizes match the earlier books; lean books rate
+> themselves more confident. Opus-writer watch list: `sp_durable/campaign/batch_audit_2026-12-09/AUDIT_REPORT.md`.
+
 > **M8 lane B, Joel closed (T851, 2026-12-09):** 14 chunks tile all 73 WEB verses; Fable
 > writer, Opus full read (12 keep, no boundary change, 2 factual fixes) and confirm;
 > 17/17 lean gates. Receipt `receipts/Joel_lean_close.json`. Lane B next book: Amos.
