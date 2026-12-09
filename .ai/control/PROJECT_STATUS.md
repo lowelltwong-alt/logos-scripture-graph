@@ -2230,4 +2230,4 @@ gold, release or registry; `data/canonical/`; `eval/chunking_gold/`). All other 
 push diffs run the prefinal (research) profile, which runs every validator and reports
 the unfinished 66-book comparison prerequisites as promotion blockers. Manual workflow
 runs and `--require-generated-data` stay strict. M8 `model_manifest.yaml` now matches
-`marathon_progress.yaml` (32/66 after 2 Corinthians and Hosea), and `lean_close_book.py --refresh-progress` syncs it.
+`marathon_progress.yaml` (35/66 after the 2 Corinthians, Hosea, Galatians, Joel and Amos closes), and `lean_close_book.py --refresh-progress` syncs it.

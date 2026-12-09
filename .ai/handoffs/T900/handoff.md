@@ -29,7 +29,7 @@
 - tests/test_research_ci_profiles.py: profile-selection cases updated and extended
 - M8_fable/checks/lean_close_book.py: `refresh_progress` also syncs model_manifest books_completed
 - tests/test_m8_lean_process.py: regression test for the sync
-- M8_fable/model_manifest.yaml: books_completed 29 -> 32 (matches marathon_progress after Romans, 2 Corinthians and Hosea)
+- M8_fable/model_manifest.yaml: books_completed 29 -> 35 (matches marathon_progress after the Romans to Amos closes)
 - docs/architecture/RESEARCH_CI_AND_PROMOTION.md, ROADMAP_STATE.yaml, PROJECT_STATUS.md, roadmap_events.jsonl, T900 task
 
 ## Decisions made
