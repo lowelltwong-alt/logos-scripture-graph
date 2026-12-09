@@ -157,9 +157,10 @@ def fetch(args) -> int:
         changed = False
         for row in rows:
             asset = row.get("asset") or {}
-            path = BASE / tier / asset.get("local_path", "")
-            if not asset.get("local_path") or path.exists():
+            local = asset.get("local_path")
+            if not local or not asset.get("fetch_url") or (BASE / tier / local).exists():
                 continue
+            path = BASE / tier / local
             url = asset["fetch_url"]
             try:
                 status, ctype, body = get(url, accept="image/jpeg, image/*")
