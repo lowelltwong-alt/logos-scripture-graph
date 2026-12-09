@@ -3,7 +3,7 @@
 **Last updated:** 2026-12-09
 **Updated by:** T612 status refresh and campaign loose-end triage
 
-> **M8 lane A (T735, 2026-12-09):** Romans closed under LEAN_BOOK_PROCESS.v1 (66 chunks; Fable writer, Opus full read and confirm; 17/17 lean gates). Lane A next: 2 Corinthians.
+> **M8 lane A (2026-12-09):** Romans (T735, PR 211, 66 chunks) and 2 Corinthians (T736, 46 chunks) closed under LEAN_BOOK_PROCESS.v1 (Fable writer, Opus full read and confirm; 17/17 lean gates each). Lane A next: Galatians.
 **Active publication task:** -> **T612 COMPLETE, PENDING MERGE.** Status refreshed to `origin/main` at `10ec003e`. M9 is the lead research line (63/66 local candidates per `docs/architecture/M9_BOOK_INDEX.md`); M8 stands at 28/66 on main with John (29/66) waiting in PR 203. WEB licence terms confirmed by the owner 2026-12-09; John transcript census running on the orchestration workstation. The T610 line below is historical; PR 195 merged it.
 
 > **T720 owner decision record (2026-12-09):** every owner decision and merged change of
@@ -2215,5 +2215,5 @@ the strict release profile only for promotion-sensitive diffs (paths naming prom
 gold, release or registry; `data/canonical/`; `eval/chunking_gold/`). All other PR and
 push diffs run the prefinal (research) profile, which runs every validator and reports
 the unfinished 66-book comparison prerequisites as promotion blockers. Manual workflow
-runs and `--require-generated-data` stay strict. M8 `model_manifest.yaml` now says
-30/66 like `marathon_progress.yaml`, and `lean_close_book.py --refresh-progress` syncs it.
+runs and `--require-generated-data` stay strict. M8 `model_manifest.yaml` now matches
+`marathon_progress.yaml` (31/66 after 2 Corinthians), and `lean_close_book.py --refresh-progress` syncs it.
