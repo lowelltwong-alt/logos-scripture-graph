@@ -52,11 +52,11 @@ Recorded in `data/candidate/manuscript_images/OWNER_RIGHTS_DECISION.yaml`.
 
 ## Validation run
 
-- command: `python scripts/validate_manuscript_image_registry.py` — OK (14 open, 6 noncommercial, 3 link_only)
+- command: `python scripts/validate_manuscript_image_registry.py` — OK (24 open, 6 noncommercial, 3 link_only)
 - command: `python -m pytest -q tests/test_manuscript_image_registry.py` — 8 passed
 - command: `python scripts/validate_all.py` — fails only on `validate_t464_multi_model_decision_docket.py` and `validate_whole_bible_candidate_workflow.py`, which also fail on unchanged `main` (see PR 214)
 - command: `python -m pytest -q` (full) — 265 failed / 15 errors, none in T940 files; they come from missing local scratch files and Windows-measurement suites and are unrelated to this change
-- GitHub Actions `manuscript-images` workflow fetched 16 files and re-validated green
+- GitHub Actions `manuscript-images` workflow fetched 26 files (20 open, 6 non-commercial) and re-validated green
 
 ## Known risks
 
@@ -65,7 +65,7 @@ Recorded in `data/candidate/manuscript_images/OWNER_RIGHTS_DECISION.yaml`.
 
 ## Open questions
 
-- None for this task. Possible next photos: Chester Beatty P46 (BP II) leaves, more P45/P47 leaves, Leipzig Sinaiticus pages, Michigan P46/P53 by manual download.
+- None for this task. Possible next photos: more Chester Beatty P46 leaves (BP_II_f_11, 39, 41, 61-63 exist), the Chester Beatty part of Rahlfs 967 (BP IX and X: Ezekiel, Daniel, Esther), Leipzig Sinaiticus pages, Michigan P46/P53 by manual download.
 
 ## Next agent instruction
 

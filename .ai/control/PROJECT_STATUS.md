@@ -8,8 +8,9 @@
 
 > **T940 manuscript image registry (2026-12-09):** `data/candidate/manuscript_images/`
 > holds image-level records of photos of original biblical manuscripts in three tiers:
-> `open/` (14 records, 10 files: Chester Beatty P45, P47 and Septuagint Genesis/Numbers-Deuteronomy
-> papyri; Princeton Scheide M 97 (Rahlfs 967, Ezekiel); Dresden Codex Boernerianus), `noncommercial/`
+> `open/` (24 records, 20 files: Chester Beatty P45 (Mark, Luke, Acts), P46 (1 Corinthians),
+> P47 (Revelation) and Septuagint Genesis, Numbers-Deuteronomy, Isaiah and Psalms papyri;
+> Princeton Scheide M 97 (Rahlfs 967, Ezekiel); Dresden Codex Boernerianus), `noncommercial/`
 > (6 records and files, CC BY-NC: Manchester P52, Cambridge Nash Papyrus and Codex Bezae,
 > St Gallen Cod. Sang. 48, segregated with a licence notice) and `link_only/` (3: Vaticanus,
 > Freer Gospels, Great Isaiah Scroll). Owner rights decision `OWNER-IMG-20261209-001`.

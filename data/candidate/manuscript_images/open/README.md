@@ -4,7 +4,7 @@
 
 Public domain, No Copyright, No Known Copyright, CC0, CC BY or CC BY-SA. Reuse with the attribution shown.
 
-14 records. The full record for each image is in [`registry.jsonl`](registry.jsonl).
+24 records. The full record for each image is in [`registry.jsonl`](registry.jsonl).
 
 ### Papyrus 45 (Chester Beatty Biblical Papyrus I): Four Gospels and Acts
 
@@ -141,3 +141,103 @@ Public domain, No Copyright, No Known Copyright, CC0, CC BY or CC BY-SA. Reuse w
 - **Licence:** `PDM-1.0` ([terms](https://creativecommons.org/publicdomain/mark/1.0/)), checked 2026-07-15
 - **Attribution:** Leipzig University Library, Cod. gr. 1 (Codex Sinaiticus, Leipzig portion), Public Domain Mark 1.0. Source: https://digital.ub.uni-leipzig.de/object/viewid/0000061851
 - **File:** not copied here (link only or not yet fetchable); see `notes` in the registry
+
+### Papyrus 45 (Chester Beatty Biblical Papyrus I): Four Gospels and Acts
+
+<img src="images/cbl-bp-i-ff-3-4-a.jpg" alt="Papyrus 45 (Chester Beatty Biblical Papyrus I): Four Gospels and Acts, BP I ff.3-4, side a. The Library's record for this object covers Mark 4:36-40 and Mark 5:15-26 and Mark 5:38-6:3 and Mark 6:16-25 across both sides; which side carries which range is not stated." width="320">
+
+- **What it shows:** Papyrus 45 (Chester Beatty Biblical Papyrus I): Four Gospels and Acts, BP I ff.3-4, side a. The Library's record for this object covers Mark 4:36-40 and Mark 5:15-26 and Mark 5:38-6:3 and Mark 6:16-25 across both sides; which side carries which range is not stated.
+- **Held by:** Chester Beatty Library, Dublin, BP I ff.3-4 (P45, GA P45; 3rd century AD)
+- **Source:** [https://viewer.cbl.ie/viewer/ppnresolver?id=BP_I_ff_3-4](https://viewer.cbl.ie/viewer/ppnresolver?id=BP_I_ff_3-4) · [IIIF manifest](https://viewer.cbl.ie/viewer/api/v1/records/BP_I_ff_3-4/manifest/)
+- **Licence:** `public-domain-institution-statement` ([terms](https://chesterbeatty.ie/)), checked 2026-12-09
+- **Attribution:** Chester Beatty Library, Dublin, BP I ff.3-4. Image credit: Chester Beatty Library. Marked "Out of Copyright" by the Library. Source: https://viewer.cbl.ie/viewer/ppnresolver?id=BP_I_ff_3-4 (DOI 10.82276/BP_I_ff_3-4).
+
+### Papyrus 45 (Chester Beatty Biblical Papyrus I): Four Gospels and Acts
+
+<img src="images/cbl-bp-i-f-6-a.jpg" alt="Papyrus 45 (Chester Beatty Biblical Papyrus I): Four Gospels and Acts, BP I f.6, side a. The Library's record for this object covers Mark 7:25-8:1 and Mark 8:10-26 across both sides; which side carries which range is not stated." width="320">
+
+- **What it shows:** Papyrus 45 (Chester Beatty Biblical Papyrus I): Four Gospels and Acts, BP I f.6, side a. The Library's record for this object covers Mark 7:25-8:1 and Mark 8:10-26 across both sides; which side carries which range is not stated.
+- **Held by:** Chester Beatty Library, Dublin, BP I f.6 (P45, GA P45; 3rd century AD)
+- **Source:** [https://viewer.cbl.ie/viewer/ppnresolver?id=BP_I_f_6](https://viewer.cbl.ie/viewer/ppnresolver?id=BP_I_f_6) · [IIIF manifest](https://viewer.cbl.ie/viewer/api/v1/records/BP_I_f_6/manifest/)
+- **Licence:** `public-domain-institution-statement` ([terms](https://chesterbeatty.ie/)), checked 2026-12-09
+- **Attribution:** Chester Beatty Library, Dublin, BP I f.6. Image credit: Chester Beatty Library. Marked "Out of Copyright" by the Library. Source: https://viewer.cbl.ie/viewer/ppnresolver?id=BP_I_f_6 (DOI 10.82276/BP_I_f_6).
+
+### Papyrus 45 (Chester Beatty Biblical Papyrus I): Four Gospels and Acts
+
+<img src="images/cbl-bp-i-f-7-a.jpg" alt="Papyrus 45 (Chester Beatty Biblical Papyrus I): Four Gospels and Acts, BP I f.7, side a. The Library's record for this object covers Mark 8:34-9:8 and Mark 9:18-31 across both sides; which side carries which range is not stated." width="320">
+
+- **What it shows:** Papyrus 45 (Chester Beatty Biblical Papyrus I): Four Gospels and Acts, BP I f.7, side a. The Library's record for this object covers Mark 8:34-9:8 and Mark 9:18-31 across both sides; which side carries which range is not stated.
+- **Held by:** Chester Beatty Library, Dublin, BP I f.7 (P45, GA P45; 3rd century AD)
+- **Source:** [https://viewer.cbl.ie/viewer/ppnresolver?id=BP_I_f_7](https://viewer.cbl.ie/viewer/ppnresolver?id=BP_I_f_7) · [IIIF manifest](https://viewer.cbl.ie/viewer/api/v1/records/BP_I_f_7/manifest/)
+- **Licence:** `public-domain-institution-statement` ([terms](https://chesterbeatty.ie/)), checked 2026-12-09
+- **Attribution:** Chester Beatty Library, Dublin, BP I f.7. Image credit: Chester Beatty Library. Marked "Out of Copyright" by the Library. Source: https://viewer.cbl.ie/viewer/ppnresolver?id=BP_I_f_7 (DOI 10.82276/BP_I_f_7).
+
+### Papyrus 45 (Chester Beatty Biblical Papyrus I): Four Gospels and Acts
+
+<img src="images/cbl-bp-i-f-23-a.jpg" alt="Papyrus 45 (Chester Beatty Biblical Papyrus I): Four Gospels and Acts, BP I f.23, side a. The Library's record for this object covers Acts 9:35-10:2 and Acts 10:10-23 across both sides; which side carries which range is not stated." width="320">
+
+- **What it shows:** Papyrus 45 (Chester Beatty Biblical Papyrus I): Four Gospels and Acts, BP I f.23, side a. The Library's record for this object covers Acts 9:35-10:2 and Acts 10:10-23 across both sides; which side carries which range is not stated.
+- **Held by:** Chester Beatty Library, Dublin, BP I f.23 (P45, GA P45; 3rd century AD)
+- **Source:** [https://viewer.cbl.ie/viewer/ppnresolver?id=BP_I_f_23](https://viewer.cbl.ie/viewer/ppnresolver?id=BP_I_f_23) · [IIIF manifest](https://viewer.cbl.ie/viewer/api/v1/records/BP_I_f_23/manifest/)
+- **Licence:** `public-domain-institution-statement` ([terms](https://chesterbeatty.ie/)), checked 2026-12-09
+- **Attribution:** Chester Beatty Library, Dublin, BP I f.23. Image credit: Chester Beatty Library. Marked "Out of Copyright" by the Library. Source: https://viewer.cbl.ie/viewer/ppnresolver?id=BP_I_f_23 (DOI 10.82276/BP_I_f_23).
+
+### Papyrus 45 (Chester Beatty Biblical Papyrus I): Four Gospels and Acts
+
+<img src="images/cbl-bp-i-f-27-a.jpg" alt="Papyrus 45 (Chester Beatty Biblical Papyrus I): Four Gospels and Acts, BP I f.27, side a. The Library's record for this object covers Acts 13:46-14:3 and Acts 14:15-23 across both sides; which side carries which range is not stated." width="320">
+
+- **What it shows:** Papyrus 45 (Chester Beatty Biblical Papyrus I): Four Gospels and Acts, BP I f.27, side a. The Library's record for this object covers Acts 13:46-14:3 and Acts 14:15-23 across both sides; which side carries which range is not stated.
+- **Held by:** Chester Beatty Library, Dublin, BP I f.27 (P45, GA P45; 3rd century AD)
+- **Source:** [https://viewer.cbl.ie/viewer/ppnresolver?id=BP_I_f_27](https://viewer.cbl.ie/viewer/ppnresolver?id=BP_I_f_27) · [IIIF manifest](https://viewer.cbl.ie/viewer/api/v1/records/BP_I_f_27/manifest/)
+- **Licence:** `public-domain-institution-statement` ([terms](https://chesterbeatty.ie/)), checked 2026-12-09
+- **Attribution:** Chester Beatty Library, Dublin, BP I f.27. Image credit: Chester Beatty Library. Marked "Out of Copyright" by the Library. Source: https://viewer.cbl.ie/viewer/ppnresolver?id=BP_I_f_27 (DOI 10.82276/BP_I_f_27).
+
+### Papyrus 46 (Chester Beatty Biblical Papyrus II): Pauline Epistles
+
+<img src="images/cbl-bp-ii-f-50-a.jpg" alt="Papyrus 46 (Chester Beatty Biblical Papyrus II): Pauline Epistles, BP II f.50, side a. The Library's record for this object covers 1 Corinthians 10:11-20 and 1 Corinthians 10:21-30 across both sides; which side carries which range is not stated." width="320">
+
+- **What it shows:** Papyrus 46 (Chester Beatty Biblical Papyrus II): Pauline Epistles, BP II f.50, side a. The Library's record for this object covers 1 Corinthians 10:11-20 and 1 Corinthians 10:21-30 across both sides; which side carries which range is not stated.
+- **Held by:** Chester Beatty Library, Dublin, BP II f.50 (P46, GA P46; 3rd century AD)
+- **Source:** [https://viewer.cbl.ie/viewer/ppnresolver?id=BP_II_f_50](https://viewer.cbl.ie/viewer/ppnresolver?id=BP_II_f_50) · [IIIF manifest](https://viewer.cbl.ie/viewer/api/v1/records/BP_II_f_50/manifest/)
+- **Licence:** `public-domain-institution-statement` ([terms](https://chesterbeatty.ie/)), checked 2026-12-09
+- **Attribution:** Chester Beatty Library, Dublin, BP II f.50. Image credit: Chester Beatty Library. Marked "Out of Copyright" by the Library. Source: https://viewer.cbl.ie/viewer/ppnresolver?id=BP_II_f_50 (DOI 10.82276/BP_II_f_50).
+
+### Papyrus 46 (Chester Beatty Biblical Papyrus II): Pauline Epistles
+
+<img src="images/cbl-bp-ii-f-50-b.jpg" alt="Papyrus 46 (Chester Beatty Biblical Papyrus II): Pauline Epistles, BP II f.50, side b. The Library's record for this object covers 1 Corinthians 10:11-20 and 1 Corinthians 10:21-30 across both sides; which side carries which range is not stated." width="320">
+
+- **What it shows:** Papyrus 46 (Chester Beatty Biblical Papyrus II): Pauline Epistles, BP II f.50, side b. The Library's record for this object covers 1 Corinthians 10:11-20 and 1 Corinthians 10:21-30 across both sides; which side carries which range is not stated.
+- **Held by:** Chester Beatty Library, Dublin, BP II f.50 (P46, GA P46; 3rd century AD)
+- **Source:** [https://viewer.cbl.ie/viewer/ppnresolver?id=BP_II_f_50](https://viewer.cbl.ie/viewer/ppnresolver?id=BP_II_f_50) · [IIIF manifest](https://viewer.cbl.ie/viewer/api/v1/records/BP_II_f_50/manifest/)
+- **Licence:** `public-domain-institution-statement` ([terms](https://chesterbeatty.ie/)), checked 2026-12-09
+- **Attribution:** Chester Beatty Library, Dublin, BP II f.50. Image credit: Chester Beatty Library. Marked "Out of Copyright" by the Library. Source: https://viewer.cbl.ie/viewer/ppnresolver?id=BP_II_f_50 (DOI 10.82276/BP_II_f_50).
+
+### Chester Beatty Biblical Papyrus VII: Isaiah (Septuagint)
+
+<img src="images/cbl-bp-vii-ff-25-88-a.jpg" alt="Chester Beatty Biblical Papyrus VII: Isaiah (Septuagint), BP VII ff.25 and 88, side a. The Library's record for this object covers Isaiah 56:11-57:3 and Isaiah 16:12-17:3 and Isaiah 16:7-10 and Isaiah 56:6-7 across both sides; which side carries which range is not stated." width="320">
+
+- **What it shows:** Chester Beatty Biblical Papyrus VII: Isaiah (Septuagint), BP VII ff.25 and 88, side a. The Library's record for this object covers Isaiah 56:11-57:3 and Isaiah 16:12-17:3 and Isaiah 16:7-10 and Isaiah 56:6-7 across both sides; which side carries which range is not stated.
+- **Held by:** Chester Beatty Library, Dublin, BP VII ff.25 and 88 (Rahlfs 965; 3rd century AD)
+- **Source:** [https://viewer.cbl.ie/viewer/ppnresolver?id=BP_VII_ff_25_88](https://viewer.cbl.ie/viewer/ppnresolver?id=BP_VII_ff_25_88) · [IIIF manifest](https://viewer.cbl.ie/viewer/api/v1/records/BP_VII_ff_25_88/manifest/)
+- **Licence:** `public-domain-institution-statement` ([terms](https://chesterbeatty.ie/)), checked 2026-12-09
+- **Attribution:** Chester Beatty Library, Dublin, BP VII ff.25 and 88. Image credit: Chester Beatty Library. Marked "Out of Copyright" by the Library. Source: https://viewer.cbl.ie/viewer/ppnresolver?id=BP_VII_ff_25_88 (DOI 10.82276/BP_VII_ff_25_88).
+
+### Chester Beatty Biblical Papyrus VII: Isaiah (Septuagint)
+
+<img src="images/cbl-bp-vii-f-66-a.jpg" alt="Chester Beatty Biblical Papyrus VII: Isaiah (Septuagint), BP VII f.66, side a. The Library's record for this object covers Isaiah 43:10-13 and Isaiah 43:17-20 across both sides; which side carries which range is not stated." width="320">
+
+- **What it shows:** Chester Beatty Biblical Papyrus VII: Isaiah (Septuagint), BP VII f.66, side a. The Library's record for this object covers Isaiah 43:10-13 and Isaiah 43:17-20 across both sides; which side carries which range is not stated.
+- **Held by:** Chester Beatty Library, Dublin, BP VII f.66 (Rahlfs 965; 3rd century AD)
+- **Source:** [https://viewer.cbl.ie/viewer/ppnresolver?id=BP_VII_f_66](https://viewer.cbl.ie/viewer/ppnresolver?id=BP_VII_f_66) · [IIIF manifest](https://viewer.cbl.ie/viewer/api/v1/records/BP_VII_f_66/manifest/)
+- **Licence:** `public-domain-institution-statement` ([terms](https://chesterbeatty.ie/)), checked 2026-12-09
+- **Attribution:** Chester Beatty Library, Dublin, BP VII f.66. Image credit: Chester Beatty Library. Marked "Out of Copyright" by the Library. Source: https://viewer.cbl.ie/viewer/ppnresolver?id=BP_VII_f_66 (DOI 10.82276/BP_VII_f_66).
+
+### Chester Beatty Biblical Papyrus XIV: Psalms (Septuagint)
+
+<img src="images/cbl-bp-xiv-a.jpg" alt="Chester Beatty Biblical Papyrus XIV: Psalms (Septuagint), BP XIV, side a. The Library's record for this object covers Psalms 31:8-11 and Psalms 26:1-6 and Psalms 26:8-14 and Psalms 2:1-8 across both sides; which side carries which range is not stated." width="320">
+
+- **What it shows:** Chester Beatty Biblical Papyrus XIV: Psalms (Septuagint), BP XIV, side a. The Library's record for this object covers Psalms 31:8-11 and Psalms 26:1-6 and Psalms 26:8-14 and Psalms 2:1-8 across both sides; which side carries which range is not stated.
+- **Held by:** Chester Beatty Library, Dublin, BP XIV (Rahlfs 2150; 300-400 AD)
+- **Source:** [https://viewer.cbl.ie/viewer/ppnresolver?id=BP_XIV](https://viewer.cbl.ie/viewer/ppnresolver?id=BP_XIV) · [IIIF manifest](https://viewer.cbl.ie/viewer/api/v1/records/BP_XIV/manifest/)
+- **Licence:** `public-domain-institution-statement` ([terms](https://chesterbeatty.ie/)), checked 2026-12-09
+- **Attribution:** Chester Beatty Library, Dublin, BP XIV. Image credit: Chester Beatty Library. Marked "Out of Copyright" by the Library. Source: https://viewer.cbl.ie/viewer/ppnresolver?id=BP_XIV (DOI 10.82276/BP_XIV).
