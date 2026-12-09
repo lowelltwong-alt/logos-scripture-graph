@@ -344,6 +344,11 @@ RESEARCH_CI_PATHS = {
     "docs/architecture/M9_BIBLE_CHUNKING_RESEARCH.md",
     "docs/architecture/M9_BOOK_INDEX.md",
     "docs/architecture/RESEARCH_CI_AND_PROMOTION.md",
+    ".ai/tasks/TASK-SCOPE-FALLBACK.task.yaml",
+    ".ai/handoffs/TASK-SCOPE-FALLBACK/handoff.md",
+    ".ai/tasks/M8-CAMPAIGN.task.yaml",
+    ".ai/handoffs/M8-CAMPAIGN/handoff.md",
+    "tests/test_validate_all_task_scope_selection.py",
 }
 RESEARCH_LANE_ARTIFACT = re.compile(
     r"\.ai/scratch/multi_model_bible_chunking/(?:M7_sol|M8_fable)/"
