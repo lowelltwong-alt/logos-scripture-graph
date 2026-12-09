@@ -1,0 +1,42 @@
+id: T900
+phase: phase_0
+title: Make main CI green by running 66-book release gates as prefinal checks in everyday CI
+mode: implement
+status: in_progress
+owner: claude
+branch: claude/project-thread-gkm07q
+base_ref: origin/main
+summary: >-
+  The required validate check failed on main because validate_all chose the strict
+  release profile for any diff outside a research allowlist, and strict mode requires
+  all 66 books in the M7 and M8 comparison lanes. Everyday CI now runs the prefinal
+  (research) profile unless a diff touches a promotion-sensitive path; strict stays for
+  manual workflow runs and --require-generated-data. Also fix M8 model_manifest
+  books_completed drift (29 vs 30) and make lean_close_book.py keep it in step.
+scope:
+  allowed_paths:
+    - scripts/validate_all.py
+    - tests/test_research_ci_profiles.py
+    - tests/test_m8_lean_process.py
+    - .ai/scratch/multi_model_bible_chunking/M8_fable/checks/lean_close_book.py
+    - .ai/scratch/multi_model_bible_chunking/M8_fable/model_manifest.yaml
+    - docs/architecture/RESEARCH_CI_AND_PROMOTION.md
+    - .github/workflows/validate.yml
+    - ROADMAP_STATE.yaml
+    - .ai/control/PROJECT_STATUS.md
+    - .ai/control/roadmap_events.jsonl
+    - .ai/control/handoff_ledger.jsonl
+    - .ai/tasks/T900.task.yaml
+    - .ai/handoffs/T900/
+  forbidden_paths:
+    - data/raw/
+    - .ai/control/MASTER_CONTEXT.md
+    - .ai/scratch/multi_model_bible_chunking/M8_fable/book_chunks/
+acceptance_criteria:
+  - "validate_all.py --ci-from <base> selects the prefinal profile for book-close and control-plane diffs and exits 0"
+  - "promotion, gold, release, registry and canonical-output diffs still select the strict profile"
+  - "manual workflow runs and --require-generated-data stay strict"
+  - "M8 model_manifest and marathon_progress agree on books_completed, and lean_close_book.py keeps them in step"
+required_handoff: .ai/handoffs/T900/handoff.md
+created_at: "2026-12-09"
+updated_at: "2026-12-09"
