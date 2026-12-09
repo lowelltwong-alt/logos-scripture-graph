@@ -69,6 +69,10 @@ Update the handoff at the end (files changed, decisions, validation, next step),
 update `ROADMAP_STATE.yaml` + `.ai/control/PROJECT_STATUS.md` + append to
 `.ai/control/roadmap_events.jsonl` if status changed. Task IDs must match `^T\d{3,}$`.
 
+AI agents: name branches `<agent>/<task_id>-<slug>` (for example `codex/t620-...`),
+end each commit message with `Agent: <agent>` and `Task: <task_id>` trailers, and
+write the handoff to `.ai/handoffs/<task_id>/handoff.md`. See `AGENTS.md`.
+
 ## 5. Data is regenerated, not committed
 
 Canonical/processed data is gitignored (regenerable; see `DATA_MAP.md` + ADR-0007).

@@ -44,6 +44,34 @@ Each handoff must include:
 - unresolved questions
 - exact next action for the next agent
 
+## Cross-tool handoff (all agents, including Codex and Cursor)
+
+Write your handoff to `.ai/handoffs/<task_id>/handoff.md` in this repo, never
+only to a chat, a tool-specific scratch folder, or a PR description. Any agent
+in any tool must be able to resume your work from that file alone. If you have
+no task id, create one from `.ai/tasks/_TEMPLATE.task.yaml` before you start.
+
+## Marking which agent made a change
+
+Every commit is authored under the owner's GitHub identity, so the author field
+cannot tell agents apart. Mark the agent in two places:
+
+1. **Branch name:** `<agent>/<task_id>-<short-slug>`, lower case, for example
+   `codex/t620-handoff-convention`, `claude/t620-...`, `cursor/t620-...`.
+   Human-only work keeps the plain `feat/`, `fix/`, `docs/`, `chore/` prefixes.
+2. **Commit trailer:** end every agent commit message with
+   `Agent: <agent>` (and the model when known), plus `Task: <task_id>`:
+
+   ```text
+   Add T620 handoff convention
+
+   Agent: codex (gpt-5-codex)
+   Task: T620
+   ```
+
+Find an agent's commits with `git log --grep='^Agent: codex'`.
+Delete your branch once its PR is merged.
+
 ## Validation gates (required)
 
 ```bash
