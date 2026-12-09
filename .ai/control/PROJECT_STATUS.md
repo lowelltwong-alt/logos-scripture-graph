@@ -2239,3 +2239,11 @@ push diffs run the prefinal (research) profile, which runs every validator and r
 the unfinished 66-book comparison prerequisites as promotion blockers. Manual workflow
 runs and `--require-generated-data` stay strict. M8 `model_manifest.yaml` now matches
 `marathon_progress.yaml` (35/66 after the 2 Corinthians, Hosea, Galatians, Joel and Amos closes), and `lean_close_book.py --refresh-progress` syncs it.
+## T901 plain pytest passes on a fresh clone; README overview and quickstart (2026-12-09)
+
+Status: complete, pending merge. A direct `python -m pytest` run now quarantines exactly the
+tests whose prerequisites `scripts/run_profiled_pytest.py` already reports as unavailable
+(uncommitted historical Hosea helpers, byte-bound archived M7 inputs, native-Windows suites)
+and says so in the report header. The strict release profile still runs every test.
+`README.md` opens with an overview, a quickstart and a layout table. No data, chunk or
+validator changed.

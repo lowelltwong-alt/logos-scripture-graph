@@ -15,6 +15,9 @@ except ModuleNotFoundError:  # Direct script execution.
 
 
 ROOT = Path(__file__).resolve().parent.parent
+# Set whenever this runner owns the profile. conftest.py then leaves quarantine to
+# this runner, so the strict profile still runs every test and fails on a blocker.
+PROFILE_MANAGED_ENV = "LOGOS_PYTEST_PROFILE_MANAGED"
 M7_ROOT = Path(".ai/scratch/multi_model_bible_chunking/M7_sol")
 HOSEA_DIR = M7_ROOT / "reviews/Hos"
 HOSEA_SOURCE_MANIFEST = HOSEA_DIR / (
@@ -122,6 +125,20 @@ def research_test_blockers(root: Path, *, windows: bool) -> dict[str, str]:
     return blockers
 
 
+def direct_run_blockers(root: Path, *, windows: bool) -> dict[str, str]:
+    """Tests a plain ``python -m pytest`` cannot run in this checkout.
+
+    conftest.py quarantines these on a direct run so a fresh clone is green. They
+    are the same exact prerequisites the research profile reports: historical
+    helper scripts that were never committed, byte-bound archived M7 inputs, and
+    suites that need native Windows. When this runner owns the profile it sets
+    PROFILE_MANAGED_ENV, so the strict release profile still runs every test.
+    """
+    if os.environ.get(PROFILE_MANAGED_ENV) == "1":
+        return {}
+    return research_test_blockers(root, windows=windows)
+
+
 def test_command(research_ci: bool, root: Path, *, windows: bool) -> tuple[list[str], dict[str, str]]:
     blockers = research_test_blockers(root, windows=windows) if research_ci else {}
     args = [sys.executable, "-m", "pytest", "-q"]
@@ -176,6 +193,7 @@ def main() -> int:
     argv, blockers = test_command(research_ci, ROOT, windows=os.name == "nt")
     for path, reason in blockers.items():
         print(f"PROMOTION BLOCKER: research CI deferred {path} ({reason}).", flush=True)
+    os.environ[PROFILE_MANAGED_ENV] = "1"
     if not research_ci:
         return subprocess.run(argv, cwd=ROOT).returncode
 
