@@ -3,7 +3,7 @@
 **Last updated:** 2026-12-09
 **Updated by:** T612 status refresh and campaign loose-end triage
 
-> **M8 lane A (T735, 2026-12-09):** Romans closed under LEAN_BOOK_PROCESS.v1 (66 chunks; Fable writer, Opus full read and confirm; 17/17 lean gates). Lane A next: 2 Corinthians.
+> **M8 lane A (2026-12-09):** Romans (T735, PR 211, 66 chunks), 2 Corinthians (T736, PR 213, 46 chunks) and Galatians (T737, 22 chunks) closed under LEAN_BOOK_PROCESS.v1 (Fable writer, Opus full read and confirm; 17/17 lean gates each). Lane A next: Ephesians.
 **Active publication task:** -> **T612 COMPLETE, PENDING MERGE.** Status refreshed to `origin/main` at `10ec003e`. M9 is the lead research line (63/66 local candidates per `docs/architecture/M9_BOOK_INDEX.md`); M8 stands at 28/66 on main with John (29/66) waiting in PR 203. WEB licence terms confirmed by the owner 2026-12-09; John transcript census running on the orchestration workstation. The T610 line below is historical; PR 195 merged it.
 
 > **T940 manuscript image registry (2026-12-09):** `data/candidate/manuscript_images/`
@@ -15,6 +15,20 @@
 > Freer Gospels, Great Isaiah Scroll). Owner rights decision `OWNER-IMG-20261209-001`.
 > P66 Cologne, Michigan P46/P53 and Leipzig Sinaiticus are open-licence rows still without a
 > file (bot protection or timeouts). Display evidence only; no readings or textual claims.
+
+> **M8 lane B, Amos closed (T852, 2026-12-09):** 40 chunks tile all 146 WEB verses; Fable
+> writer, Opus full read (37 keep, no boundary change, 3 factual fixes) and confirm;
+> 17/17 lean gates. Receipt `receipts/Amos_lean_close.json`. Lane B next book: Obadiah.
+
+> **M8 lane B, Joel closed (T851, 2026-12-09):** 14 chunks tile all 73 WEB verses; Fable
+> writer, Opus full read (12 keep, no boundary change, 2 factual fixes) and confirm;
+> 17/17 lean gates. Receipt `receipts/Joel_lean_close.json`. Lane B next book: Amos.
+
+> **M8 lane B, Hosea closed (T850, 2026-12-09):** first lane B book (M8 31/66 with Romans) under the lean
+> process (`LEAN_BOOK_PROCESS.v1.md`). 41 chunks tile all 197 WEB verses; writer Fable
+> (claude-fable-5-2), independent full read and confirm by claude-opus-5-5 (38 keep,
+> 1 boundary merge at 13:4-11, 2 wording fixes); `lean_close_book.py --lane B` met
+> 17/17 gates. Receipt `receipts/Hos_lean_close.json`. Lane B next book: Joel.
 
 > **T720 owner decision record (2026-12-09):** every owner decision and merged change of
 > 2026-12-09 is recorded in `docs/decisions/OWNER_DECISIONS_2026-12-09.md` (the same file

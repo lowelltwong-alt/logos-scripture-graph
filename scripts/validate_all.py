@@ -199,7 +199,7 @@ def task_scope_gates() -> list[tuple[str, list[str]]]:
                 [PY, str(ROOT / "scripts" / "validate_task_scope.py"), "--task-id", "T423"],
             )
         ]
-    if set(task_ids) <= {"T417", "T420"}:
+    if task_ids and set(task_ids) <= {"T417", "T420"}:
         return [
             (
                 "validate_task_scope.py --task-id T417",
@@ -267,7 +267,7 @@ def parallel_execution_safety_gates() -> list[tuple[str, list[str]]]:
                 ],
             )
         ]
-    if set(task_ids) <= {"T417", "T420"}:
+    if task_ids and set(task_ids) <= {"T417", "T420"}:
         return [
             (
                 "validate_parallel_execution_safety.py --task-id T420",
@@ -355,6 +355,9 @@ RESEARCH_CI_PATHS = {
     ".ai/tasks/T650.task.yaml",
     ".ai/handoffs/T650/handoff.md",
     ".ai/tasks/T423.task.yaml",
+    ".ai/tasks/TASK-SCOPE-FALLBACK.task.yaml",
+    ".ai/handoffs/TASK-SCOPE-FALLBACK/handoff.md",
+    "tests/test_validate_all_task_scope_selection.py",
 }
 RESEARCH_LANE_ARTIFACT = re.compile(
     r"\.ai/scratch/multi_model_bible_chunking/(?:M7_sol|M8_fable)/"
