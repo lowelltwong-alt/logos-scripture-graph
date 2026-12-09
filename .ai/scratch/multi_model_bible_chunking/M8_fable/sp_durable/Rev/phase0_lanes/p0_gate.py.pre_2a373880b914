@@ -1,0 +1,60 @@
+#!/usr/bin/env python3
+"""Run the E-62 prelaunch gate on one Revelation Phase 0 launch message, and print the prompt to send IN FULL.
+
+Why (2026-12-09, TA2): the orchestrator ran the gate, printed only its GATE line and a 16-character digest prefix, then
+typed the launch prompt from an earlier one and made up the rest of the brief digest. The lane hard-stopped on the
+mismatch, as its brief requires. This wrapper makes the whole prompt the only thing the gate step prints, so the prompt
+is copied, never composed:
+  - it runs 1Cor/review/tools/prelaunch_gate.py --book Rev --message PATH (the gate stays the last check);
+  - on FAIL it prints the gate's output and exits 1, printing no prompt;
+  - on PASS it checks that the gate's prompt block equals the message file byte for byte, and that every BRIEF line's
+    digest equals the brief file's sha256 on disk, then prints the clock (date -u form), the GATE line and the prompt
+    between =====SEND===== and =====END SEND=====.
+Run it as the LAST command before the Agent call and paste the text between the markers exactly.
+
+usage: p0_gate.py --message PATH
+"""
+import argparse
+import hashlib
+import re
+import subprocess
+import sys
+from datetime import datetime, timezone
+from pathlib import Path
+
+sys.stdout.reconfigure(encoding="utf-8")
+SP = Path(__file__).resolve().parent.parent.parent
+GATE = SP / "1Cor" / "review" / "tools" / "prelaunch_gate.py"
+BRIEF = re.compile(r"^BRIEF: (.+?) sha256 ([0-9a-f]{64})\s*$", re.M)
+
+ap = argparse.ArgumentParser()
+ap.add_argument("--message", required=True)
+a = ap.parse_args()
+msg = Path(a.message)
+raw = msg.read_bytes()
+if b"\r" in raw:
+    raise SystemExit("REFUSED: the message file carries CR bytes")
+p = subprocess.run([sys.executable, "-B", str(GATE), "--book", "Rev", "--message", str(msg)], cwd=str(SP),
+                   capture_output=True, text=True, encoding="utf-8")
+out = p.stdout
+gate = [ln for ln in out.splitlines() if ln.startswith("GATE:")]
+if p.returncode != 0 or not gate or not gate[0].startswith("GATE: PASS"):
+    sys.stdout.write(out + p.stderr)
+    raise SystemExit("REFUSED: the gate did not pass; no prompt is printed")
+m = re.search(r"=====BEGIN PROMPT=====\n(.*?)\n?=====END PROMPT=====", out, re.S)
+if not m:
+    raise SystemExit("REFUSED: the gate printed no prompt block")
+block = m.group(1)
+if block.rstrip("\n") != raw.decode("utf-8").rstrip("\n"):
+    raise SystemExit("REFUSED: the gate's prompt block differs from the message file")
+briefs = BRIEF.findall(block)
+if not briefs:
+    raise SystemExit("REFUSED: the prompt names no brief")
+for path, digest in briefs:
+    if hashlib.sha256(Path(path).read_bytes()).hexdigest() != digest:
+        raise SystemExit("REFUSED: brief digest in the prompt differs from the file on disk: %s" % path)
+print(datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"))
+print(gate[0])
+print("=====SEND=====")
+print(block.rstrip("\n"))
+print("=====END SEND=====")

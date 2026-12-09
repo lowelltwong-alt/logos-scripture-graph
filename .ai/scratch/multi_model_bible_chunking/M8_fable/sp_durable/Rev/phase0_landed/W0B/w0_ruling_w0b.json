@@ -1,0 +1,791 @@
+{
+ "schema": "m8_boss_ruling.v1",
+ "lane": "W0B",
+ "attempt_id": "rev_writer_tooling_w0b_a1",
+ "execution_id": "rev_writer_tooling_w0b_a1#e1",
+ "model": "claude-fable-5-2 (as the launch stated; not measured)",
+ "ruling": "ACCEPT_WITH_CORRECTIONS",
+ "reason": "Every defect either lane raised in W0's files has an exact correction that I applied to copies and ran: the extended harness is 157 cases, 0 failed, where 12 of its 14 new cases failed on the validator as landed. The ten dry runs are clean on the corrected builder and template. No fix-up lane is needed for W0, so OW-40's last round is not spent by this ruling. One blocker stands outside W0's files (ngram7, item W0A1-D8): no writer lane launches until it is cured.",
+ "counts": {
+  "items": 23,
+  "upheld": 19,
+  "dismissed": 2,
+  "kb_routed_faults_carried": 2,
+  "routed": {
+   "tool_amendment_gate": [
+    "W0A1-D8"
+   ],
+   "fable_end_review": [
+    "W0A1-D7",
+    "W0A2-D4"
+   ]
+  },
+  "corrections": 33
+ },
+ "lane_disagreements": [
+  "No direct conflict: the lanes were blind and worked by different methods. Where both saw one fault (C5 clause slice; C6 span endpoints) their corrections agree in effect.",
+  "FXB-F02: W0A1 asked for one false RED to be cured, W0A2 for the predicate to be redrawn. Ruled for W0A1's correction; W0A2's redesign dismissed and routed.",
+  "T3B binding 1: W0 said it needs no arm; W0A2 disagreed. Ruled for W0A2 (K13-K16).",
+  "T1B W2: W0 said it is not testable by form; W0A2 said a same-sentence test is possible. Not ruled as a defect: named below as a gap not closed."
+ ],
+ "items": [
+  {
+   "id": "W0A1-D1a",
+   "source": "W0A1 (= W0A2-D5)",
+   "finding": "C5(d), Greek: an onset warrant quoting only clause words that RP's remainder of 13:1 also holds passes.",
+   "ruling": "UPHELD",
+   "reason": "§10 C5 names this must-fail; the arm did not fail on it.",
+   "evidence": "case W0B_C5_onset_quotes_clause_slice_greek: GREEN on the landed validator, RED (C5) on the corrected one.",
+   "measured_by_me": "MEASURED by me: harness run 1 (the extended harness on the validator as landed) and run 2 (on the corrected one)",
+   "exact_correction": [
+    "K01",
+    "K23"
+   ]
+  },
+  {
+   "id": "W0A1-D1b",
+   "source": "W0A1",
+   "finding": "C5(d), English: the same hole on the WEB side.",
+   "ruling": "UPHELD",
+   "reason": "Same clause of §10 C5.",
+   "evidence": "case W0B_C5_onset_quotes_clause_slice_english: GREEN landed, RED (C5) corrected.",
+   "measured_by_me": "MEASURED by me: harness run 1 (the extended harness on the validator as landed) and run 2 (on the corrected one)",
+   "exact_correction": [
+    "K02",
+    "K23"
+   ]
+  },
+  {
+   "id": "W0A1-D2",
+   "source": "W0A1 (= W0A2-D2)",
+   "finding": "C6(a) cannot fail for a row's first or last verse: the span field lists them.",
+   "ruling": "UPHELD",
+   "reason": "An arm that cannot fail. Both lanes' correction (skip structural fields) closes the last verse only: the first verse stays listed by the onset entry's own rp:Rev.C.V token, which the template requires. I therefore rule the wider form under W0A1-D2b.",
+   "evidence": "cases W0B_C6_first_verse_sign_unlisted and W0B_C6_last_verse_sign_unlisted: both GREEN landed, both RED (C6) corrected.",
+   "measured_by_me": "MEASURED by me: harness run 1 (the extended harness on the validator as landed) and run 2 (on the corrected one)",
+   "exact_correction": [
+    "K03",
+    "K04",
+    "K05",
+    "K20"
+   ]
+  },
+  {
+   "id": "W0A1-D2b",
+   "source": "W0A1 (judgement)",
+   "finding": "Any mention of a verse anywhere in the row counts as listing it as a sign verse.",
+   "ruling": "UPHELD",
+   "reason": "W0A1's option 2, in a form small enough to be an exact correction: a sign verse is listed only by a prose sentence that names SBL or SBLGNT and the word sign. §8 rule 10 says 'List every SBLGNT sign verse'; 264 of 404 verses are sign verses, so an omitted one is the likeliest C6 failure and the landed arm could not see it at any verse the row cites for another reason. The form is the harness baseline's own sentence; the template now states it.",
+   "evidence": "the same two cases; all ten baselines stay GREEN in run 2; the suite's hard status on the W2 and W10 baseline fixtures is GREEN and GREEN.",
+   "measured_by_me": "MEASURED by me: harness run 1 (the extended harness on the validator as landed) and run 2 (on the corrected one); suite run on two fixtures in my mirror",
+   "exact_correction": [
+    "K03",
+    "K04",
+    "K05",
+    "K20"
+   ]
+  },
+  {
+   "id": "W0A1-D3",
+   "source": "W0A1",
+   "finding": "C3: any later RP quotation in device_notes counts as the speaker's signal.",
+   "ruling": "UPHELD",
+   "reason": "§10 C3 asks for a quotation in the speaker warrant.",
+   "evidence": "case W0B_C3_signal_empty_later_greek: GREEN landed, RED (C3) corrected.",
+   "measured_by_me": "MEASURED by me: harness run 1 (the extended harness on the validator as landed) and run 2 (on the corrected one)",
+   "exact_correction": [
+    "K06",
+    "K22"
+   ]
+  },
+  {
+   "id": "W0A1-D4",
+   "source": "W0A1",
+   "finding": "FXB-F02 reads C11's required words 'extent not measured' as a denial: a false RED on a compliant sentence.",
+   "ruling": "UPHELD",
+   "reason": "Two bindings the writer must both meet could not both be met with a chapter:verse.",
+   "evidence": "case W0B_C11_compliant_sentence_with_chapter_verse_ok: RED (FXB-F02) landed, GREEN corrected; the control W0B_F02_denial_with_other_book_still_red is RED on both.",
+   "measured_by_me": "MEASURED by me: harness run 1 (the extended harness on the validator as landed) and run 2 (on the corrected one)",
+   "exact_correction": [
+    "K07",
+    "K24"
+   ]
+  },
+  {
+   "id": "W0A1-D5",
+   "source": "W0A1",
+   "finding": "T3B-4 matches 'mid-verse' and 'inside' case-sensitively.",
+   "ruling": "UPHELD",
+   "reason": "A false RED at a sentence head.",
+   "evidence": "case W0B_C8_mid_verse_called_Inside_capital_ok: RED landed, GREEN corrected.",
+   "measured_by_me": "MEASURED by me: harness run 1 (the extended harness on the validator as landed) and run 2 (on the corrected one)",
+   "exact_correction": [
+    "K08"
+   ]
+  },
+  {
+   "id": "W0A1-D6",
+   "source": "W0A1",
+   "finding": "A single-quoted WEB run passes C13 and needs no English attribution line.",
+   "ruling": "UPHELD",
+   "reason": "§8 rule 2: the attribution lines travel with any quotation; C13 already treats the single-quoted run as a quotation.",
+   "evidence": "case W0B_ATTR_single_quoted_web_run_no_line: GREEN landed, RED (ATTR) corrected.",
+   "measured_by_me": "MEASURED by me: harness run 1 (the extended harness on the validator as landed) and run 2 (on the corrected one)",
+   "exact_correction": [
+    "K10",
+    "K11",
+    "K25"
+   ]
+  },
+  {
+   "id": "W0A1-D7",
+   "source": "W0A1 (judgement)",
+   "finding": "C12 passes on the word rival and the row's own first verse.",
+   "ruling": "DISMISSED",
+   "reason": "Routed to Fable's end review, as W0 listed it (ASSUMED). W0A1's one-line fix (drop the parent's own first verse from the rival set) refuses a correct naming where §5's 'against' cell states a rival by that verse alone (P27: '15:1 heads chapter 16'; P37: 'the epilogue opens at 22:6 and runs on'), and it leaves the mirror case open (the row before the seam naming its own last verse, e.g. 15:8 for P28). Whether the rival is truly named is a reading; the Fable row-review lanes read every high row at a C-graded seam.",
+   "evidence": "§5 table, the ten [C] rows (strategy lines 171-194).",
+   "measured_by_me": "READ by me (the ten rows printed from the mirror copy); not run"
+  },
+  {
+   "id": "W0A1-D8",
+   "source": "W0A1 (judgement); W0's own BLOCKER",
+   "finding": "ngram7 goes RED once ten rows carry §3's attribution lines, which ATTR requires verbatim.",
+   "ruling": "UPHELD",
+   "reason": "A blocker for the wave, outside W0's files: ngram7 strips only two licence strings (its LICENCE_STRINGS), and what is left of each §3 line is a run of 8 and 11 words.",
+   "evidence": "ngram7 on the 38 pooled baseline rows of run 2, with and without §3's two lines added to every row: 31 offending 7-grams without (the fixtures' own boilerplate; only 7 of the 38 rows carry a line), 46 with; of the 16 new grams 12 hold the word attribution or travel (words of the two lines only), each in 38 of 38 rows.",
+   "measured_by_me": "MEASURED by me (ngram7 on two pooled fixtures in my mirror: tmp/suite/ngram_pooled.out and tmp/suite/ngram_attr.out); LICENCE_STRINGS READ at ngram7.py line 73",
+   "rework": "NOT in W0's files and not a fix-up of lane W0. Before any writer brief is built, tools/ngram7.py must stop seeing the two §3 attribution lines: read attribution.greek and attribution.english from rev_device_inventory.json at run time (fail closed if either is absent), and treat each exact, case-sensitive occurrence as a segment break, as it already treats its two licence strings. Fixtures: 14 rows that share only the two lines -> GREEN; 10 rows that share one authored 7-gram -> still RED. TOOLKIT.md's ngram7 line is regenerated, and the writer briefs are built only after the new digests are installed (the builder reads each pin's digest at build time). My reading of OW-40: this is a measured tool fault, cured by an orchestrator guarded edit and ONE blind Fable confirm lane, and it spends no fix-up round; that accounting is the orchestrator's to confirm with the owner if it reads OW-40 otherwise. Until it lands, NO writer lane launches: a part with ten or more Greek-carrying rows cannot be validator GREEN and suite HARD GREEN together, and the template (rightly) still says to cure every HARD failure."
+  },
+  {
+   "id": "W0A2-D1",
+   "source": "W0A2",
+   "finding": "C3's closed-list speaker 'the Spirit and the bride' trips C13's English arm at 22:17: a correct row cannot be GREEN.",
+   "ruling": "UPHELD",
+   "reason": "W0A2 measured a replica; I measured the validator itself.",
+   "evidence": "case W0B_C3_spirit_and_bride_at_22_17_ok: RED (C13, 'spirit and the bride') landed, GREEN corrected.",
+   "measured_by_me": "MEASURED by me: harness run 1 (the extended harness on the validator as landed) and run 2 (on the corrected one)",
+   "exact_correction": [
+    "K12"
+   ]
+  },
+  {
+   "id": "W0A2-D2",
+   "source": "W0A2",
+   "finding": "C6(a): the span field's endpoints count as listed.",
+   "ruling": "UPHELD",
+   "reason": "Same as W0A1-D2; ruled there.",
+   "evidence": "see W0A1-D2.",
+   "measured_by_me": "MEASURED by me: harness run 1 (the extended harness on the validator as landed) and run 2 (on the corrected one)",
+   "exact_correction": [
+    "K03",
+    "K04",
+    "K05",
+    "K20"
+   ]
+  },
+  {
+   "id": "W0A2-D3",
+   "source": "W0A2",
+   "finding": "A pilcrow denial outside T3B binding 1's forms is read as an affirmative claim; binding 1 has no arm.",
+   "ruling": "UPHELD",
+   "reason": "W0's reason for no arm ('a definition') does not hold: nothing refused a denial outside the definition, and at a verse with a pilcrow the false denial counted as its disclosure. I did not take W0A2's regex: read against 'RP does not print a pilcrow at C:V' it does not match (INFERRED from the pattern, not run). My form is W0A2's stated alternative, a T3B-1 arm: a negation before the verse in a pilcrow sentence, outside the binding's forms, is a problem and is read neither as a claim nor as a denial. It fails closed and the message gives the form.",
+   "evidence": "cases W0B_T3B1_denial_outside_forms_where_present (GREEN landed) and ..._where_absent (RED landed, mis-tagged off-by-one): both RED (T3B-1) corrected.",
+   "measured_by_me": "MEASURED by me: harness run 1 (the extended harness on the validator as landed) and run 2 (on the corrected one)",
+   "exact_correction": [
+    "K13",
+    "K14",
+    "K15",
+    "K16",
+    "K21"
+   ]
+  },
+  {
+   "id": "W0A2-D4",
+   "source": "W0A2 (judgement)",
+   "finding": "The FXB-F02 arm is not F02's predicate: it splits at semicolons, misses a following parenthetical, and fires on any no/not.",
+   "ruling": "DISMISSED",
+   "reason": "W0A2's option 2 with W0A1-D4's correction: the arm stays a fail-closed pre-check, wider than F02 on the trigger and narrower on the clause; the absence parser F02 was written for is the suite's (check_marks), which the writer also runs. A rewrite on period-delimited clauses is design work that K07 makes unnecessary for the one collision measured. Routed to Fable's end review. The template now tells the writer what the arm reads (K24).",
+   "evidence": "FXB writer_brief_bindings 1 and 2 (READ); validator lines 727-734 (READ).",
+   "measured_by_me": "READ; the collision itself MEASURED under W0A1-D4"
+  },
+  {
+   "id": "W0A2-D5",
+   "source": "W0A2",
+   "finding": "C5(d) passes a clause slice that RP's remainder also holds.",
+   "ruling": "UPHELD",
+   "reason": "Same as W0A1-D1a.",
+   "evidence": "see W0A1-D1a.",
+   "measured_by_me": "MEASURED by me: harness run 1 (the extended harness on the validator as landed) and run 2 (on the corrected one)",
+   "exact_correction": [
+    "K01",
+    "K23"
+   ]
+  },
+  {
+   "id": "W0A2-D6",
+   "source": "W0A2",
+   "finding": "C11's lexicon misses Numbers and a one-chapter reference (Jude 9).",
+   "ruling": "UPHELD",
+   "reason": "Low; the lexicon stays ASSUMED and incomplete (deuterocanonical names are for Fable's end review).",
+   "evidence": "validator lines 192-200 (READ); the corrected pattern compiles and all 157 cases pass with it.",
+   "measured_by_me": "READ; the new pattern's own matches were not run by me",
+   "exact_correction": [
+    "K17"
+   ]
+  },
+  {
+   "id": "W0A2-D7",
+   "source": "W0A2",
+   "finding": "Where one verse carries both a verse-start and a mid-verse RP pilcrow, one mid-verse sentence satisfies both.",
+   "ruling": "UPHELD",
+   "reason": "T3B binding 5 (I01) names both kinds. I did not take W0A2's arm, which refuses one sentence that names both marks; mine asks for a sentence that does not say mid-verse, or one that says verse-start.",
+   "evidence": "case W0B_C8_verse_start_unnamed_beside_mid_verse: GREEN landed, RED corrected; W0B_C8_both_pilcrows_in_one_sentence_ok: GREEN on both.",
+   "measured_by_me": "MEASURED by me: harness run 1 (the extended harness on the validator as landed) and run 2 (on the corrected one)",
+   "exact_correction": [
+    "K09",
+    "K21"
+   ]
+  },
+  {
+   "id": "W0A2-D8a",
+   "source": "W0A2",
+   "finding": "§9 requires the adjoining parent as read-only context; the builder gives one verse.",
+   "ruling": "UPHELD",
+   "reason": "Strategy §9, last paragraph (line 308).",
+   "evidence": "real W5 brief built in my mirror: 'Read-only context ...: P15 (8:1-8:5) and P20 (11:15-11:19).'.",
+   "measured_by_me": "MEASURED by me (builder run in the mirror)",
+   "exact_correction": [
+    "K28"
+   ]
+  },
+  {
+   "id": "W0A2-D8b",
+   "source": "W0A2",
+   "finding": "The template repeats D8a.",
+   "ruling": "UPHELD",
+   "reason": "Same clause of §9.",
+   "evidence": "template lines 140-141 (READ); the rendered W5 brief carries the corrected sentence.",
+   "measured_by_me": "MEASURED by me",
+   "exact_correction": [
+    "K19"
+   ]
+  },
+  {
+   "id": "W0A2-D9",
+   "source": "W0A2 (judgement)",
+   "finding": "E-67: the two receipt scripts name neither the .lock nor the .tmp sibling they write.",
+   "ruling": "UPHELD",
+   "reason": "W0's brief (line 105-106) asks every write site in the docstring. Both docstrings and the generator are corrected together, so the generator still writes the scripts as corrected.",
+   "evidence": "the corrected generator's edit lists applied to Romans' two scripts (read-only, never run) give the corrected scripts byte for byte (17 and 8 counted replacements); each corrected script equals the landed one apart from its docstring (ast).",
+   "measured_by_me": "MEASURED by me (apply_corrections.py)",
+   "exact_correction": [
+    "K29",
+    "K30",
+    "K31",
+    "K32",
+    "K33"
+   ]
+  },
+  {
+   "id": "W0A2-D10",
+   "source": "W0A2 (judgement)",
+   "finding": "W0's report says the 22:6 fact is 'asserted at start-up'; the validator holds no such assertion.",
+   "ruling": "UPHELD",
+   "reason": "A false sentence in report.json only. The validator's own docstring (lines 43-44) is accurate, and the 22:6 exception in the code needs no assertion: if a later head predicate did fire at 22:6 the exception would apply. No file is corrected; this ruling is the correction of record, and no one should cite that sentence.",
+   "evidence": "validator lines 412-418 and 748 (READ).",
+   "measured_by_me": "READ"
+  },
+  {
+   "id": "KB-R3",
+   "source": "Fable KB ruling, routed tool fault R3",
+   "finding": "citation_sweep reads no 12:18 written without 'Rev.'; the token NU is in no list.",
+   "ruling": "CARRIED",
+   "reason": "Carried into fact 2 of the template: write SBLGNT's verse as sbl:Rev.12.18 in any sentence; the NU reading is the review lanes' duty and is listed in unresolved_uncertainty when named.",
+   "evidence": "the rendered W5 brief holds the sentence.",
+   "measured_by_me": "MEASURED by me (string present in the built brief)",
+   "exact_correction": [
+    "K26"
+   ]
+  },
+  {
+   "id": "KB-R5",
+   "source": "Fable KB ruling, routed tool fault R5",
+   "finding": "check_role_tokens' :interior gate is lexical.",
+   "ruling": "CARRIED",
+   "reason": "Carried as a bullet after C15: an :interior entry names its device by the inventory family name in Latin letters (T1B W4, which the validator already tests); the tool's GREEN proves nothing about the entry.",
+   "evidence": "the rendered W5 brief holds the bullet.",
+   "measured_by_me": "MEASURED by me",
+   "exact_correction": [
+    "K27"
+   ]
+  }
+ ],
+ "corrections_in_order": [
+  {
+   "id": "K01",
+   "file": "_validate_writer_part_rev.py",
+   "find": "if greek_letters(q) >= 2 and q in REMAINDER_RP]",
+   "replace": "if greek_letters(q) >= 2 and q in REMAINDER_RP and q not in CLAUSE_RP]"
+  },
+  {
+   "id": "K02",
+   "file": "_validate_writer_part_rev.py",
+   "find": "if R.norm_english(d_[1:-1]) and R.norm_english(d_[1:-1]) in R.norm_english(REMAINDER_WEB)]",
+   "replace": "if R.norm_english(d_[1:-1]) and R.norm_english(d_[1:-1]) in R.norm_english(REMAINDER_WEB)\n                          and R.norm_english(d_[1:-1]) not in R.norm_english(CLAUSE_WEB)]"
+  },
+  {
+   "id": "K03",
+   "file": "_validate_writer_part_rev.py",
+   "find": "            listed = set()\n            for _, t in strings(r):\n                for _, x, y, _ in ref_spans(t):\n                    listed |= {x, y}\n",
+   "replace": "            listed = set()\n            for _, t in mprose:\n                for sen in sentences(t):\n                    if SBL_WORD.search(sen) and re.search(r\"\\bsigns?\\b\", sen, re.I):\n                        for _, x, y, _ in ref_spans(sen):\n                            listed |= {x, y}\n"
+  },
+  {
+   "id": "K04",
+   "file": "_validate_writer_part_rev.py",
+   "find": "sign verse(s) %s of the span are not listed as bare locations (C6)\"",
+   "replace": "sign verse(s) %s of the span are not listed as bare locations in a sentence naming SBLGNT \"\n                                \"and the word sign (C6)\""
+  },
+  {
+   "id": "K05",
+   "file": "_validate_writer_part_rev.py",
+   "find": "(a) Literal: every sign verse of the span (pmarks sbl_variant_sites) is\n          named in the row as a bare location (C:V, or a Rev.C.V token or range end).",
+   "replace": "(a) every sign verse of the span (pmarks sbl_variant_sites) is\n          named as a bare location (C:V, or a Rev.C.V token or range end) in a prose sentence that names SBL or\n          SBLGNT and the word sign (Fable W0B ruling: the span field, a refs token or another sentence lists none)."
+  },
+  {
+   "id": "K06",
+   "file": "_validate_writer_part_rev.py",
+   "find": "R.GREEK_RUN.findall(seg.split(\"Signal:\", 1)[1]))",
+   "replace": "R.GREEK_RUN.findall((sentences(seg.split(\"Signal:\", 1)[1]) or [\"\"])[0]))"
+  },
+  {
+   "id": "K07",
+   "file": "_validate_writer_part_rev.py",
+   "find": "if (DENIAL.search(sen) or NEG.search(sen)) and ((h and",
+   "replace": "if (DENIAL.search(sen) or NEG.search(sen.replace(\"extent not measured\", \" \"))) and ((h and"
+  },
+  {
+   "id": "K08",
+   "file": "_validate_writer_part_rev.py",
+   "find": "re.search(r\"mid-verse|inside\", sen) for sen in good",
+   "replace": "re.search(r\"mid-verse|inside\", sen, re.I) for sen in good"
+  },
+  {
+   "id": "K09",
+   "file": "_validate_writer_part_rev.py",
+   "find": "not called mid-verse or inside (C8; T3B-4)\"\n                                    % (did, *x))\n",
+   "replace": "not called mid-verse or inside (C8; T3B-4)\"\n                                    % (did, *x))\n                elif x in mid_in and x in starts and not any(\n                        re.search(r\"verse[- ]start\", sen, re.I) or not re.search(r\"mid-verse|inside\", sen, re.I)\n                        for sen in good):\n                    problems.append(\"%s: the verse-start RP pilcrow at %d:%d is not named apart from its mid-verse one; \"\n                                    \"give it a sentence of its own or say verse-start (C8; T3B-5 I01)\" % (did, *x))\n"
+  },
+  {
+   "id": "K10",
+   "file": "_validate_writer_part_rev.py",
+   "find": "for _, s in strings(r) for dq in DQUOTED.findall(masked(s)))",
+   "replace": "for _, s in strings(r) for dq in DQUOTED.findall(masked(s)) + SQUOTED.findall(masked(s)))"
+  },
+  {
+   "id": "K11",
+   "file": "_validate_writer_part_rev.py",
+   "find": "a double-quoted segment of 3+ words found in the WEB",
+   "replace": "a double- or single-quoted segment of 3+ words found in the WEB"
+  },
+  {
+   "id": "K12",
+   "file": "_validate_writer_part_rev.py",
+   "find": "bare = SQUOTED.sub(\" \", DQUOTED.sub(\" \", R.norm_english(R.GREEK_RUN.sub(\" \", masked(s)))))",
+   "replace": "bare = SQUOTED.sub(\" \", DQUOTED.sub(\" \", R.norm_english(R.GREEK_RUN.sub(\" \", re.sub(r\"Speaker: (?:contested \\((?:%s) or (?:%s)\\)|(?:%s))(?= \\(|[.;]|$)\" % ((\"|\".join(re.escape(x_) for x_ in NAMED),) * 3), \"Speaker: \", masked(s))))))"
+  },
+  {
+   "id": "K13",
+   "file": "_validate_writer_part_rev.py",
+   "find": "NEG = re.compile(r\"\\bno\\b|\\bnot\\b|\\bnone\\b|\\babsent\\b|\\babsence\\b|\\blacks?\\b\", re.I)\n",
+   "replace": "NEG = re.compile(r\"\\bno\\b|\\bnot\\b|\\bnone\\b|\\babsent\\b|\\babsence\\b|\\blacks?\\b\", re.I)\nNEGX = re.compile(r\"\\bno\\b|\\bnot\\b|n't\\b|\\bnone\\b|\\bnever\\b|\\bwithout\\b|\\babsent\\b|\\babsence\\b|\\blacks?\\b\", re.I)\n"
+  },
+  {
+   "id": "K14",
+   "file": "_validate_writer_part_rev.py",
+   "find": "        elif PILCROW.search(lead):\n            pol = \"aff\"\n",
+   "replace": "        elif PILCROW.search(lead):\n            pol = \"odd\" if NEGX.search(lead) else \"aff\"   # T3B-1: a negation outside DENIAL's forms\n"
+  },
+  {
+   "id": "K15",
+   "file": "_validate_writer_part_rev.py",
+   "find": "                    if p_ == \"deny\" and (z in starts or z in mids):\n",
+   "replace": "                    if p_ == \"odd\":\n                        problems.append(\"%s: a negation before %d:%d in a pilcrow sentence is not one of T3B binding 1's \"\n                                        \"denial forms; write 'no RP pilcrow at C:V' (C8; T3B-1)\" % (did, *z))\n                    if p_ == \"deny\" and (z in starts or z in mids):\n"
+  },
+  {
+   "id": "K16",
+   "file": "_validate_writer_part_rev.py",
+   "find": "          ASSUMED claim reader: a verse is claimed when",
+   "replace": "          T3B-1 arm (Fable W0B ruling): a negation (no, not, n't, none, never, without, absent, absence, lacks) that\n          stands before the verse in a pilcrow sentence and is not one of T3B binding 1's forms is a problem; it is\n          read neither as a claim nor as a denial.\n          ASSUMED claim reader: a verse is claimed when"
+  },
+  {
+   "id": "K17",
+   "file": "_validate_writer_part_rev.py",
+   "find": "\\b(?:Mark|Acts|James|Jude) \\d+:\\d+",
+   "replace": "\\b(?:Mark|Acts|James|Jude|Numbers) \\d+(?::\\d+)?"
+  },
+  {
+   "id": "K18",
+   "file": "_test_validate_writer_part_rev.py",
+   "find": "(OUT / \"harness_results.json\").write_bytes(",
+   "replace": "# ---- cases added by the Fable BOSS ruling W0B (rev_writer_tooling_w0b_a1): each must-fail case below was GREEN, and\n# ---- each must-pass case RED, on the validator as lane W0 landed it (measured in the BOSS lane's mirror) ----\n_c2g = \" \".join(CLAUSE_G.split()[-2:]).strip(STRIP)\nassert RP[(13, 1)].count(_c2g) >= 2, _c2g\nexpect(\"W6\", mut(\"W6\", lambda r: upd(p22(r), boundary_evidence_refs=[\n    \"rp:Rev.13.1 [WARRANT-onset:near] the clause “%s” (EXTRACTED)\" % _c2g])), \"W0B_C5_onset_quotes_clause_slice_greek\",\n       \"RED\", \"(C5)\")\n_cw = WEB[(13, 1)][:WEB[(13, 1)].find(\". \")]\n_c2e = \" \".join(_cw.split()[-2:])\nassert R.norm_english(_c2e) in R.norm_english(WEB[(13, 1)][len(_cw) + 2:]), _c2e\nexpect(\"W6\", mut(\"W6\", lambda r: upd(p22(r), boundary_evidence_refs=[\n    \"rp:Rev.13.1 [WARRANT-onset:near] the clause ends “%s” (EXTRACTED)\" % _c2e])),\n       \"W0B_C5_onset_quotes_clause_slice_english\", \"RED\", \"(C5)\")\n_SIGN_RX = r\"SBLGNT sign verses in this span: ([^.]*) \\(EXTRACTED\\)\\. \"\n\n\ndef _unlist(part, n, x):\n    def fn(r):\n        dn = r[n][\"device_notes\"]\n        m_ = re.search(_SIGN_RX, dn)\n        keep = [t for t in m_.group(1).split(\", \") if cv(t) != x]\n        upd(r[n], device_notes=dn.replace(m_.group(0), (\"SBLGNT sign verses in this span: %s (EXTRACTED). \"\n                                                        % \", \".join(keep)) if keep else \"\"))\n    return mut(part, fn)\n\n\n_ALLP = [\"W%d\" % i for i in range(1, 11)]\n_p6, _n6, _x6 = next((p, n, s) for p in _ALLP for n, (s, e, pid, u) in enumerate(base_spans(p))\n                     if s in SIGNS and s != e and pid != \"P22\")\nexpect(_p6, _unlist(_p6, _n6, _x6), \"W0B_C6_first_verse_sign_unlisted\", \"RED\", \"(C6)\")\n_p7, _n7, _x7 = next((p, n, e) for p in _ALLP for n, (s, e, pid, u) in enumerate(base_spans(p))\n                     if e in SIGNS and s != e and pid != \"P22\")\nexpect(_p7, _unlist(_p7, _n7, _x7), \"W0B_C6_last_verse_sign_unlisted\", \"RED\", \"(C6)\")\n_x3, _q3 = safe_slice(ORDER[POS[(22, 6)]:POS[(22, 9)] + 1])\nexpect(\"W10\", build(\"W10\", kw={i37: {\"signal\": False, \"extra\": \"RP reads “%s” at %s (EXTRACTED).\" % (_q3, fmt(_x3))}}),\n       \"W0B_C3_signal_empty_later_greek\", \"RED\", \"(C3)\")\nexpect(\"W1\", mut(\"W1\", lambda r: add_note(r[0], \"The figure recalls Dan 7:13 (REPORTED), extent not measured.\")),\n       \"W0B_C11_compliant_sentence_with_chapter_verse_ok\", \"GREEN\", arm=\"FXB-F02\")\nexpect(\"W1\", mut(\"W1\", lambda r: add_note(r[0], \"There is no hymn here like Dan 7:13 (REPORTED), extent not measured.\")),\n       \"W0B_F02_denial_with_other_book_still_red\", \"RED\", \"FXB-F02\")\nexpect(\"W2\", build(\"W2\", kw={1: {\"mid_word\": \"Inside\"}}), \"W0B_C8_mid_verse_called_Inside_capital_ok\", \"GREEN\", arm=\"T3B-4\")\n_w4 = \" \".join(re.findall(r\"[A-Za-z]+\", WEB[(1, 1)])[:4])\nassert R.norm_english(_w4) in R.norm_english(WEB[(1, 1)]), _w4\nexpect(\"W1\", mut(\"W1\", lambda r: add_note(r[0], \"The WEB has '%s' at 1:1 (EXTRACTED).\" % _w4)),\n       \"W0B_ATTR_single_quoted_web_run_no_line\", \"RED\", \"(ATTR)\")\nexpect(\"W10\", build(\"W10\", kw={3: {\"speaker\": \"the Spirit and the bride\"}}), \"W0B_C3_spirit_and_bride_at_22_17_ok\",\n       \"GREEN\", arm=\"C3\")\nexpect(\"W5\", mut(\"W5\", lambda r: add_note(holding(r, X8), \"There is not an RP pilcrow at %s (EXTRACTED).\" % fmt(X8))),\n       \"W0B_T3B1_denial_outside_forms_where_present\", \"RED\", \"T3B-1\")\nexpect(\"W5\", mut(\"W5\", lambda r: add_note(holding(r, Y8), \"RP does not print a pilcrow at %s (EXTRACTED).\" % fmt(Y8))),\n       \"W0B_T3B1_denial_outside_forms_where_absent\", \"RED\", \"T3B-1\")\n_b8 = next(x for x in ORDER if x in STARTS and x in MIDS)\n_pb = next(p[\"id\"] for p in plan[\"parts\"] if POS[cv(p[\"start\"])] <= POS[_b8] <= POS[cv(p[\"end\"])])\n_S8, _M8 = \"RP pilcrow at %s (EXTRACTED). \" % fmt(_b8), \"RP pilcrow mid-verse at %s (EXTRACTED).\" % fmt(_b8)\nassert _S8 in holding(build(_pb), _b8)[\"device_notes\"] and _M8 in holding(build(_pb), _b8)[\"device_notes\"]\nexpect(_pb, mut(_pb, lambda r: upd(holding(r, _b8), device_notes=holding(r, _b8)[\"device_notes\"].replace(_S8, \"\", 1))),\n       \"W0B_C8_verse_start_unnamed_beside_mid_verse\", \"RED\", \"apart from its mid-verse\")\nexpect(_pb, mut(_pb, lambda r: upd(holding(r, _b8), device_notes=holding(r, _b8)[\"device_notes\"].replace(_S8, \"\", 1).replace(\n    _M8, \"RP has a verse-start pilcrow and a mid-verse pilcrow at %s (EXTRACTED).\" % fmt(_b8), 1))),\n       \"W0B_C8_both_pilcrows_in_one_sentence_ok\", \"GREEN\", arm=\"C8\")\n(OUT / \"harness_results.json\").write_bytes("
+  },
+  {
+   "id": "K19",
+   "file": "BRIEF_W.template.md",
+   "find": "Read the verse on either side of your\n  part as read-only context.",
+   "replace": "Read the adjoining parent on either side of\n  your part (named under YOUR PART; strategy §9) as read-only context."
+  },
+  {
+   "id": "K20",
+   "file": "BRIEF_W.template.md",
+   "find": "  - C6 witness disclosure: list every sign verse of your span as a bare location (C:V); an RP quotation at a\n",
+   "replace": "  - C6 witness disclosure: list every sign verse of your span as a bare location (C:V) in one sentence that names\n    SBLGNT and the word sign, in the form \"SBLGNT sign verses in this span: C:V, C:V (EXTRACTED).\"; a verse named only\n    in the span field, in a refs token or in another sentence is not listed. An RP quotation at a\n"
+  },
+  {
+   "id": "K21",
+   "file": "BRIEF_W.template.md",
+   "find": "    mid-verse at 2:1 (EXTRACTED).\"; never claim one where pmarks has none, never deny one where it has one.\n",
+   "replace": "    mid-verse at 2:1 (EXTRACTED).\"; never claim one where pmarks has none, never deny one where it has one.\n    Where one verse carries both a verse-start and a mid-verse pilcrow, name both: a sentence for each, or one\n    sentence that says verse-start and mid-verse. Write a denial only in T3B binding 1's forms (\"no RP pilcrow at\n    C:V\"); any other negation before the verse in a pilcrow sentence is refused.\n"
+  },
+  {
+   "id": "K22",
+   "file": "BRIEF_W.template.md",
+   "find": "(TIER).` followed by `Signal: “<RP slice>” (rp:Rev.C.V) (TIER).`\n",
+   "replace": "(TIER).` followed by `Signal: “<RP slice>” (rp:Rev.C.V) (TIER).`\n    The RP slice stands in the Signal sentence itself; a quotation later in `device_notes` is not the signal.\n"
+  },
+  {
+   "id": "K23",
+   "file": "BRIEF_W.template.md",
+   "find": "  - C5 standing clause: fact 2 above.\n",
+   "replace": "  - C5 standing clause: fact 2 above. The onset entry of the 13:1 row quotes words of 13:1 that stand outside the\n    clause; a slice that the clause also holds does not count.\n"
+  },
+  {
+   "id": "K24",
+   "file": "BRIEF_W.template.md",
+   "find": "  - C10, C11: facts 1 and 7 above.\n",
+   "replace": "  - C10, C11: facts 1 and 7 above. A C11 sentence may give the other book's chapter and verse; it then carries no\n    no, not, none, absent or lacks beyond the words \"extent not measured\" (the FXB F02 arm reads those as a denial).\n"
+  },
+  {
+   "id": "K25",
+   "file": "BRIEF_W.template.md",
+   "find": "    run: tag every quotation, and treat a GREEN as form, never as compliance.\n",
+   "replace": "    run: tag every quotation, and treat a GREEN as form, never as compliance. Quote WEB words in double quotes; a\n    single-quoted WEB run of three or more words is a quotation too and needs §3's English attribution line.\n"
+  },
+  {
+   "id": "K26",
+   "file": "BRIEF_W.template.md",
+   "find": "   `sbl:Rev.12.18` and discloses that SBLGNT prints one more verse before 13:1. Whether the clause closes the dragon\n",
+   "replace": "   `sbl:Rev.12.18` and discloses that SBLGNT prints one more verse before 13:1. Wherever you name SBLGNT's verse,\n   in any sentence, write `sbl:Rev.12.18`: the citation tool reads no 12:18 that is written without `Rev.` (Fable KB\n   ruling, routed tool fault R3). No tool reads the token NU either: never weigh the WEB footnote's NU reading at\n   13:1 (a footnote is never evidence); if a sentence of yours names it, tier it (REPORTED) and list it in\n   `unresolved_uncertainty`, because checking it is the review lanes' duty. Whether the clause closes the dragon\n"
+  },
+  {
+   "id": "K27",
+   "file": "BRIEF_W.template.md",
+   "find": "  - C15: unit_type from §6's list.\n",
+   "replace": "  - C15: unit_type from §6's list.\n  - Role tokens: an `:interior` entry names its device by its inventory family name, in Latin letters (T1B W4),\n    never by a Greek slice alone. The role-token tool's gate for `:interior` is lexical: an ordinary word (letter,\n    hearing, vision, sealed, victory) meets it and a device named only in Greek does not, so its GREEN proves\n    nothing about the entry (Fable KB ruling, routed tool fault R5); the review lanes read each such entry.\n"
+  },
+  {
+   "id": "K28",
+   "file": "build_writer_launch.py",
+   "find": "    ro = [cv(*x) for x in ro if x]",
+   "replace": "    ro = [\"%s (%s-%s)\" % (q[\"id\"], q[\"start\"], q[\"end\"]) for x in ro if x for q in plan[\"parents\"]\n          if tuple(int(n) for n in q[\"start\"].split(\":\")) <= x <= tuple(int(n) for n in q[\"end\"].split(\":\"))]"
+  },
+  {
+   "id": "K29",
+   "file": "append_launch_row.py",
+   "find": "It appends under an exclusive lock with an atomic replace and a post-write check.\n",
+   "replace": "It appends under an exclusive lock with an atomic replace and a post-write check.\nWRITE SITES (E-67): the receipts file, and beside it <receipts file>.lock (created exclusively, removed at exit) and\n<receipts file>.tmp (written, then replaced into the receipts file). It writes no other file itself.\n"
+  },
+  {
+   "id": "K30",
+   "file": "append_landing_row.py",
+   "find": "It stamps recorded_at, then appends under an exclusive lock with an atomic replace and a post-write check.\n",
+   "replace": "It stamps recorded_at, then appends under an exclusive lock with an atomic replace and a post-write check.\nWRITE SITES (E-67): the receipts file, and beside it <receipts file>.lock (created exclusively, removed at exit) and\n<receipts file>.tmp (written, then replaced into the receipts file). It writes no other file itself.\n"
+  },
+  {
+   "id": "K31",
+   "file": "gen_receipt_scripts.py",
+   "find": "LAUNCH_GUARD_CHECK = '''",
+   "replace": "WRITE_SITES = (\"WRITE SITES (E-67): the receipts file, and beside it <receipts file>.lock (created exclusively, \"\n               \"removed at exit) and\\n<receipts file>.tmp (written, then replaced into the receipts file). It writes \"\n               \"no other file itself.\\n\")\nLAUNCH_GUARD_CHECK = '''"
+  },
+  {
+   "id": "K32",
+   "file": "gen_receipt_scripts.py",
+   "find": "        (\"`_launch_message_check.py --book Rom`\", \"`_launch_message_check.py --book Rev`\", 1),\n",
+   "replace": "        (\"`_launch_message_check.py --book Rom`\", \"`_launch_message_check.py --book Rev`\", 1),\n        (\"It appends under an exclusive lock with an atomic replace and a post-write check.\\n\",\n         \"It appends under an exclusive lock with an atomic replace and a post-write check.\\n\" + WRITE_SITES, 1),\n"
+  },
+  {
+   "id": "K33",
+   "file": "gen_receipt_scripts.py",
+   "find": "    ('\"book\": \"Rom\"}', '\"book\": \"Rev\"}', 1),\n",
+   "replace": "    ('\"book\": \"Rom\"}', '\"book\": \"Rev\"}', 1),\n    (\"It stamps recorded_at, then appends under an exclusive lock with an atomic replace and a post-write check.\\n\",\n     \"It stamps recorded_at, then appends under an exclusive lock with an atomic replace and a post-write check.\\n\"\n     + WRITE_SITES, 1),\n"
+  }
+ ],
+ "corrections_note": "Apply in order, each find exactly once in the file as it stands at that step (K08 before K09: K09's text holds K08's pattern). Byte-verify each file against expected_sha256. Files are LF only. The corrected copies are in OUT\\corrected\\. append_launch_row.py and append_landing_row.py may instead be regenerated by the corrected gen_receipt_scripts.py: it gives the same bytes.",
+ "landed_sha256": {
+  "_validate_writer_part_rev.py": "c174f5ab2c7fc0e17f7b02d970c241b0d3dcafb4dfda2c108a3a15190bb58932",
+  "_test_validate_writer_part_rev.py": "c8ec41e1d3818e5b9a156f9f1c64241874ba4f989553e0315a1df24fca3b793b",
+  "BRIEF_W.template.md": "755dc011e1eb686793c3e9edd704aee371db43672d576d95cbdd29da4192bc80",
+  "build_writer_launch.py": "78cf8a8ed891040709de4ba47c051235b204b33cdded5be532671991dd0a8a0a",
+  "append_launch_row.py": "09eb1a24e32eb064ea30b273fb8edfbc43f976c601a528fdcc9f0b4e01bfd7dc",
+  "append_landing_row.py": "67f54df2ed831adda1b7367c27105bc14bcd275ab8bc2d132b6d67982e6b1728",
+  "gen_receipt_scripts.py": "8c1a64505170cc4031846f311754b525b223c5c747c2df1ea0fd0c59ca6c3979"
+ },
+ "expected_sha256": {
+  "_validate_writer_part_rev.py": "dc3b3004ccb0f15a44ae2c3acf1ca6a574c83ea461f2e4e21ac70349a4b37395",
+  "_test_validate_writer_part_rev.py": "ca6321fa4b279d93385d9ad65671ef9d43417d8cc314b7d214e24be3e869af11",
+  "BRIEF_W.template.md": "4a8afaf8730a68b58a691f32efe25a361c81589839c0e96f0a597dc0ef03fa2b",
+  "build_writer_launch.py": "942cecbfb46ff369ac332f8d06546ba6ff91a3b017d66fbe055436090ff413c4",
+  "append_launch_row.py": "7ff046c7f9dd0411add2639bbf9c2bd77d6026b9869838476a7943caec218d1b",
+  "append_landing_row.py": "b08f0e93c0ca757e32c5558d365fba808a03f4e055f1a2426551b52f35292b9a",
+  "gen_receipt_scripts.py": "af80d312e146da97c02f46ea2ec8c527c5583b5ee0eb1f68808670a473097ba8"
+ },
+ "expected_harness": {
+  "cases": 157,
+  "failed": 0,
+  "must_fail": 117,
+  "must_pass": 40,
+  "verdict": "GREEN",
+  "was_as_landed": "143 cases (107 must-fail, 36 must-pass), 0 failed",
+  "new_cases": 14,
+  "new_cases_failing_on_the_landed_validator": [
+   "W0B_C5_onset_quotes_clause_slice_greek",
+   "W0B_C5_onset_quotes_clause_slice_english",
+   "W0B_C6_first_verse_sign_unlisted",
+   "W0B_C6_last_verse_sign_unlisted",
+   "W0B_C3_signal_empty_later_greek",
+   "W0B_C11_compliant_sentence_with_chapter_verse_ok",
+   "W0B_C8_mid_verse_called_Inside_capital_ok",
+   "W0B_ATTR_single_quoted_web_run_no_line",
+   "W0B_C3_spirit_and_bride_at_22_17_ok",
+   "W0B_T3B1_denial_outside_forms_where_present",
+   "W0B_T3B1_denial_outside_forms_where_absent",
+   "W0B_C8_verse_start_unnamed_beside_mid_verse"
+  ]
+ },
+ "expected_dry_runs": {
+  "note": "measured in my mirror; a real-SP render differs only if a pinned file differs",
+  "per_part": {
+   "W1": {
+    "placeholders": 0,
+    "pins": 34,
+    "missing": [],
+    "pin_mismatch": [],
+    "bindings": 19,
+    "departures_ok": true,
+    "n_dep": 0,
+    "sha256": "f646327765745f361054806c05954190b63f2a49a344acb0ece5d006e451abf6"
+   },
+   "W2": {
+    "placeholders": 0,
+    "pins": 34,
+    "missing": [],
+    "pin_mismatch": [],
+    "bindings": 19,
+    "departures_ok": true,
+    "n_dep": 1,
+    "sha256": "e9031c9f0b78258b27c7a51c432ab5b4aabc4874229209cbcc2a6423def08b3e"
+   },
+   "W3": {
+    "placeholders": 0,
+    "pins": 34,
+    "missing": [],
+    "pin_mismatch": [],
+    "bindings": 19,
+    "departures_ok": true,
+    "n_dep": 1,
+    "sha256": "b3243ed84f415705b6d4d9d5974a0952b8eae0c9c40ec0d1612ca17c0c04444d"
+   },
+   "W4": {
+    "placeholders": 0,
+    "pins": 34,
+    "missing": [],
+    "pin_mismatch": [],
+    "bindings": 19,
+    "departures_ok": true,
+    "n_dep": 1,
+    "sha256": "cc159d2e0e9dbbccb296dd043898b6255899e8aaaac7d7054e41cbdbd14158a4"
+   },
+   "W5": {
+    "placeholders": 0,
+    "pins": 34,
+    "missing": [],
+    "pin_mismatch": [],
+    "bindings": 19,
+    "departures_ok": true,
+    "n_dep": 1,
+    "sha256": "898194d5a7e980ca30aa5b8efc95eb791d81579f8248cea3b83edaf950ed2350"
+   },
+   "W6": {
+    "placeholders": 0,
+    "pins": 34,
+    "missing": [],
+    "pin_mismatch": [],
+    "bindings": 19,
+    "departures_ok": true,
+    "n_dep": 2,
+    "sha256": "b8196790342efa495765b99a6b54a71f1a9b86825728bc7eed29482461d92f49"
+   },
+   "W7": {
+    "placeholders": 0,
+    "pins": 34,
+    "missing": [],
+    "pin_mismatch": [],
+    "bindings": 19,
+    "departures_ok": true,
+    "n_dep": 1,
+    "sha256": "873a9f3440418e49bf898bf812cd470617e5c238731af5ba14eb84ed85987077"
+   },
+   "W8": {
+    "placeholders": 0,
+    "pins": 34,
+    "missing": [],
+    "pin_mismatch": [],
+    "bindings": 19,
+    "departures_ok": true,
+    "n_dep": 0,
+    "sha256": "701dee0877d13a92d82e2f93b3d50b29a9ff99aa09bbdc572871bd31a9728e2a"
+   },
+   "W9": {
+    "placeholders": 0,
+    "pins": 34,
+    "missing": [],
+    "pin_mismatch": [],
+    "bindings": 19,
+    "departures_ok": true,
+    "n_dep": 2,
+    "sha256": "005e2164ab380a5bd08fd073ba1696273b4e4de8071db3e194d02a38ced60010"
+   },
+   "W10": {
+    "placeholders": 0,
+    "pins": 34,
+    "missing": [],
+    "pin_mismatch": [],
+    "bindings": 19,
+    "departures_ok": true,
+    "n_dep": 0,
+    "sha256": "2b8dc8dea235a2c99315706427e2b40e4e4652cd9c96028e57f306dd4a42ec45"
+   }
+  },
+  "all_clean": true,
+  "departure_entries_total": 9
+ },
+ "real_brief_W5_in_mirror": {
+  "brief_sha256": "898194d5a7e980ca30aa5b8efc95eb791d81579f8248cea3b83edaf950ed2350",
+  "brief_pin_check": "MATCH",
+  "launch_message_check": "REFUSED",
+  "launch_message_gaps": [
+   "ledger path to verify"
+  ],
+  "pins": 34,
+  "equals_dry_run": true,
+  "crlf": 0,
+  "read_only_line": [
+   "- **Read-only context** (read it to weigh your outer edges; never tile it): P15 (8:1-8:5) and P20 (11:15-11:19)."
+  ],
+  "has": {
+   "routed tool fault R3": true,
+   "routed tool fault R5": true,
+   "SBLGNT sign verses in this span: C:V": true,
+   "Read the adjoining parent on either side": true,
+   "is not the signal": true,
+   "single-quoted WEB run": true,
+   "T3B binding 1's forms": true,
+   "a slice that the clause also holds": true
+  }
+ },
+ "launch_gates": [
+  "ngram7 amendment installed and confirmed by one blind Fable lane (item W0A1-D8), TOOLKIT.md regenerated",
+  "the seven corrected files installed at SP\\Rev\\writer_lanes\\ at expected_sha256, the harness re-run on the real inputs: 157 cases, 0 failed",
+  "SP\\Rev\\toolkit_candidate\\_toolkit_selfcheck.py kept in place until the last writer brief is built: build_launch.py reads it at import, and the writer builder fails closed without it (W0 and W0A1 both reported this)",
+  "the writer OUT root in build_writer_launch.py (SCR) confirmed by the orchestrator, as W0 asked"
+ ],
+ "lane_quality": {
+  "W0A1": {
+   "did_what_brief_asked": true,
+   "note": "Ran the harness, 225 row files of its own, ten dry runs, a real brief for a part W0 did not build and the receipt scripts. Every finding I re-measured holds.",
+   "gaps": [
+    "its D2 correction leaves the first verse listed by the onset entry's token (it named the wider question as D2b)",
+    "no row used the speaker value 'the Spirit and the bride', so it missed W0A2-D1",
+    "no row at a verse with both kinds of pilcrow",
+    "it did not run its corrections (its use line forbade it)"
+   ]
+  },
+  "W0A2": {
+   "did_what_brief_asked": true,
+   "note": "Clause by clause, with line cites; its high finding D1 holds on the validator itself.",
+   "gaps": [
+    "its D7 arm refuses one sentence that names both marks",
+    "its D3 regex leaves 'does not print a pilcrow' read as a claim (INFERRED by me from the pattern)",
+    "it ran neither the harness nor the builder (its brief allowed one run of each, did not require it)",
+    "Romans' files were compared by targeted reads, not whole (its own disclosure)"
+   ]
+  }
+ },
+ "gaps_closed_by_me": [
+  "No lane ran a corrected file: I ran all of them (harness 157/0; ten dry runs; one real brief, pin check MATCH).",
+  "C6(a) through the onset entry's own token: closed by K03.",
+  "Whether the sentence forms the harness and the template teach pass the suite's hard members: hard_status GREEN on the W2 and W10 baseline fixtures.",
+  "KB's routed faults R3 and R5, raised after W0 launched: carried by K26 and K27."
+ ],
+ "gaps_named_not_closed": [
+  "T1B W2 (another book's reference parted from a quoted Greek formula) has no validator arm. The binding is rendered verbatim in every brief; the review lanes read for it.",
+  "ngram7 (launch gate above).",
+  "The validator's arms are tested on fixtures, not on writer prose: the T3B-1 and C6 forms will produce some false REDs that a writer cures by rephrasing (fail closed)."
+ ],
+ "fixup_required": false,
+ "fixup_scope": "none for lane W0. The ngram7 amendment is tool work outside W0's files (item W0A1-D8, rework).",
+ "for_fable_end_review": [
+  "C12's rival predicate (W0A1-D7).",
+  "The FXB-F02 arm against F02's own predicate (W0A2-D4).",
+  "ATTR's three-word threshold (W0A1's observation).",
+  "C11's lexicon beyond the canonical names (W0A2-D6).",
+  "C1: the head predicate never puts TRUE_WORDS at the head of 22:6 or 21:5; an onset claim that names no family token is not read (W0A2).",
+  "C3: one Signal per row serves several speakers (W0A2).",
+  "C7: the -ism forms of four schools do not match; rule 5 has no referent list (W0A2).",
+  "C8: §8 rule 9's recorded offsets are not tested; pmarks' mid-verse offsets stand one character past Tade in five commission verses (W0, W0A2).",
+  "C10: a dual with an unprefixed left side and a token with an unknown prefix pass (W0A2).",
+  "C15: §6's '(in Pnn)' notes on five unit types are not tested (W0A2).",
+  "E-65: which closed books the builder refuses (W0A2).",
+  "T1B W2 has no arm."
+ ],
+ "what_i_could_not_verify": [
+  "Romans' validator, harness, template, builder and strategy: not read. The port-against-Romans claims (23 fields, the arms removed) rest on W0A2's probe (REPORTED). I read Romans' two receipt scripts by script only, to regenerate.",
+  "BRIEF_W0, BRIEF_W0A1 and BRIEF_W0A2 were read in part (the task sections; W0's by one search for its E-67 line), and the strategy in §8 to §10 and §5's ten C rows, not whole; W0's report.json only through the lanes' citations. I judged the budget better spent on running.",
+  "W0A1's 225 row files were not re-run on the corrected validator: they are not pinned to me.",
+  "An install into SP, a real-SP build and a real-SP launch-message check. In the mirror the message check is REFUSED on 'ledger path to verify' only, as both W0 and W0A1 found.",
+  "The receipt scripts were not re-run after the docstring edit (they equal the landed ones apart from the docstring, by ast).",
+  "The suite was run on two baseline fixtures only (W2, W10).",
+  "The ngram7 amendment is specified, not written or tested.",
+  "The model that ran this lane is as the launch stated; I cannot measure it."
+ ],
+ "deviations": [
+  "As W0 and W0A1: the ledger, the continuation contract and the SB ruling were copied into the mirror byte-exact though not marked to copy (the builder pins or reads them), and a mirror-only stub of four empty lists stands at Rev\\toolkit_candidate\\_toolkit_selfcheck.py.",
+  "After harness run 1 the mirror's Rev\\writer_lanes\\ copies were replaced by the corrected files; the real W5 build wrote BRIEF_W5.md and launch_message_W5.txt there.",
+  "ngram7.py and run_validator_suite.py were run on fixtures in the mirror (their use lines allow it)."
+ ],
+ "runs": {
+  "harness": 2,
+  "harness_limit": 3,
+  "builder": 2,
+  "builder_limit": 3,
+  "builder_detail": "--part ALL --dry-run; --part W5 (real, in the mirror)"
+ },
+ "inputs": {
+  "brief_sha256": "8bc65ab1a889a77d28f0551467c383cf6122a216c5ede591bfc54df7abb28cbb",
+  "brief_match": true,
+  "contract_sha256": "4577a87363a9dc378bf07d0055b85eac70a3139f9cec97f7bfb22cbdb9ab9d66",
+  "contract_match": true,
+  "pinned_inputs": 62,
+  "mismatches": 0,
+  "mirrored_byte_exact": 42,
+  "record": "pin_manifest.json"
+ },
+ "authority_check": "OW-36 (ledger lines 3412-3434) and OW-42 (3974-4012) read; this lane wrote only in OUT, ran no git, wrote no receipt and touched no registry.",
+ "e19_selfreport": "I ran no listing and no glob, no recursive search and no existence check of my own. Every path was opened by its exact name; searches were greps inside one named file. The pinned tools I ran keep their own exists() calls and the pin guard its rglob; my scripts call mkdir(exist_ok=True) inside OUT only.",
+ "tool_calls_used": 40,
+ "limit": "A ruling on tooling by evidence: it proves the corrected files behave as stated on the fixtures named, not that any row a writer drafts is right. A deterministic pass is not semantic verification.",
+ "continuation": {
+  "status": "complete",
+  "next_cursor": null
+ }
+}

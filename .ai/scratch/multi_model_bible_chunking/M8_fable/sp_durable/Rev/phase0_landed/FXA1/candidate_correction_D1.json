@@ -1,0 +1,16 @@
+{
+ "applies_to": "SP/Rev/phase0_landed/FX/spec_t3.py 517cf5f2...",
+ "corrections": [
+  {
+   "find": "                n_own_ = len(named_)   # Rev FX (T3B I11)",
+   "replace": "                # Rev FXA1 candidate (T3B I11): the written end of a range is a named number too; the WEB-order\\n                # expansion drops an end past the chapter (12:17-18, 22:20-22), which then passed unread\\n                sblr_ = set()\\n                w_lo_, w_hi_ = clause_bounds(text, am.start(), am.end(), NUM_CLAUSE_END)\\n                wins_ = [(w_lo_, w_hi_)]\\n                pa_ = PAREN_AFTER.match(text, w_hi_)\\n                pc_ = text.find(\")\", pa_.end(), field_bounds(text, am.start(), am.end())[1]) if pa_ else -1\\n                if pc_ != -1:\\n                    wins_.append((pa_.end(), pc_))\\n                for wa_, wb_ in wins_:\\n                    for rm_ in RANGE_NUM.finditer(text, wa_, wb_):\\n                        if rm_.group(4):\\n                            e_ = (int(rm_.group(3) or rm_.group(1)), int(rm_.group(4)))\\n                            if text[:rm_.start()].endswith(\"sbl:Rev.\"):\\n                                sblr_.add(e_)\\n                            if e_ not in named_:\\n                                named_.append(e_)\\n                n_own_ = len(named_)   # Rev FX (T3B I11)",
+   "count_in_file": 1
+  },
+  {
+   "find": "sbl_face_ = (c0, v0) in sbl_named_ if own_ else (c0, v0) in SBL_ONLY",
+   "replace": "sbl_face_ = ((c0, v0) in sbl_named_ or (c0, v0) in sblr_) if own_ else (c0, v0) in SBL_ONLY",
+   "count_in_file": 1
+  }
+ ],
+ "candidate_spec_sha256": "1e74e4e2b717be4f722737d9b787cf868bf137449035a7c6b1a0f960ca1ed4a4"
+}

@@ -56,6 +56,10 @@ OW36 = [
     ("OW-36 authority heading", "AUTHORITY (OW-36"),
     ("OW-36 owner's answer", "Your six-book queue (Recommended)"),
     ("OW-36 authorization_ref", "lowell_chat_2026-10-14_m8_opus_orchestration_six_book_queue"),
+    # Owner answer (b), 2026-12-09 (ledger OW-43, E-93): the exact six-name list. WHY: a port's book-name swap rewrote
+    # the list in Revelation's message to "1 Corinthians, Rom, Revelation, Revelation, ..."; every string above still
+    # matched, and only the Revelation prelaunch gate caught it. A damaged authority line must not MATCH.
+    ("OW-36 six-book list, verbatim", "1 Corinthians, John, Romans, Revelation, Hebrews and Matthew"),
 ]
 # book -> (grant, the grant's own strings, the receipt whose existence ends the grant for that book)
 AUTHORITY = {"Ezek": ("OW-11", OW11, "receipts/Dan_completion.json"),
@@ -131,7 +135,14 @@ def selftest():
                   ("1Cor on the OW-11 message", good, "1Cor", 1),
                   ("Dan on the OW-36 message", good_nt, "Dan", 1),
                   ("1Cor NT shape with the Hebrew Bible preamble",
-                   good_nt.replace(OW36[0][1], OW11[0][1]), "1Cor", 1)]
+                   good_nt.replace(OW36[0][1], OW11[0][1]), "1Cor", 1),
+                  # owner answer (b), 2026-12-09: the damaged list of the Revelation near-miss is refused, a list with
+                  # a book dropped is refused, and the exact list is accepted
+                  ("Rev NT message with the exact OW-36 list", good_nt, "Rev", 0),
+                  ("Rev NT message with the damaged OW-36 list (2026-12-09 near-miss)",
+                   good_nt.replace("1 Corinthians, John, Romans, Revelation, Hebrews and Matthew", "1 Corinthians, Rom, Revelation, Revelation, Hebrews and Matthew"), "Rev", 1),
+                  ("Rev NT message with a book dropped from the OW-36 list",
+                   good_nt.replace("1 Corinthians, John, Romans, Revelation, Hebrews and Matthew", "1 Corinthians, Romans, Revelation, Hebrews and Matthew"), "Rev", 1)]
         for name, s in COMMON + OW36:
             cases.append(("1Cor without " + name, good_nt.replace(s, ""), "1Cor", 1))
         fails = []

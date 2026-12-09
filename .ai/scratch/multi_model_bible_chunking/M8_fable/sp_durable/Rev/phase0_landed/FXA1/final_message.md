@@ -1,0 +1,15 @@
+# Lane FXA1 (rev_p0_seam_fixup_fxa1_a1#e1): blind check of lane FX by running
+- Verdict: **not_fit** by the brief's rule (1 DEFECT stands). Everything FX claims reproduces; the one defect is a residual of I11 that the BOSS may rule in or out of scope.
+- Pins: 53 of 53 match. Re-stage of FX's spec (run 1 of 2): residual 0, all four staged files byte-identical to FX's (check_marks 0f99e4af, test d34789a8).
+- check_role_tokens.py edited by FX's 9 replacements, each found once: sha256 6e2108d5...fe626, equal to FX's copy. Amended base spec 696ccd7a, as FX said.
+- Tests in the mirror (FX / installed): marks3d selftest 32/32 / 32/32; marks test 1057/1057, 870 vectors / 1020, 855; role-token selftest 20 cases, 0 failed, 6 planted / 17, 0, 6.
+- Cross runs: FX's test on the installed check_marks fails 31 checks (the flipped and new I11 checks, so they are not vacuous); the installed test on FX's check_marks fails exactly the 3 flipped vectors.
+- The four T3B rows: A and B flagged false_mark_absence_claim 'no verse on its face'; C flagged 'no verse on any face' (plus 2 rule-2 flags the installed tool also raises); D no check_marks flag. 4 rows, 5 flags.
+- Adversarial rows: 135 (84 marks, 18 range, 33 role-token). Unexpected: 1, and it is my own wrong expectation (R09: the pair 12.18/13.1 already passed on the installed tool), not an FX fault.
+- DEFECT count: 1. D1: a number written as the END of a range is never read. 'No SBL sign stands at 12:17-18.' and 'No SBL sign stands at sbl:Rev.12.17-18.' (a false denial: SBLGNT's 12:18 carries a sign) pass check_marks and every suite member; '22:20-22' likewise. Cause: _range_items expands on the WEB order and drops the end.
+- D1 carries an exact correction (2 find-and-replace edits in FX's spec_t3.py, each unique), staged and tested (run 2 of 2): residual 0, 32/32, FX's test 1057/1057, and among my 102 marks rows only the range rows change. It adds no test vector. Options for the BOSS are in D1.judgement.
+- I06: no defect. Three of TB's four fixtures flip from flagged to pass; controls are unchanged.
+- For the end review (8 items): the I11 criterion now flags other-book numbers and decimals in an absence clause (Ezek 38:2, Dan 7:28, 0.75) on true rows; sbl:Rev.13.1 / sbl:Rev.12.17 keep the WEB order; an sbl:Rev.12.18 :merge can never pass.
+- Not verified: FX's spec not read whole; the orchestrator's real base-spec re-stage; installed role-token selftest not re-run; strategy lines not read.
+- fx_check_fxa1.json sha256: 7b587c84ab380071d537f32d8141b3c20f456c931ce323caf604b2d208487215
+- I ran no listing and no glob (and no existence check, no git, no receipt, no --install; I wrote only in OUT).

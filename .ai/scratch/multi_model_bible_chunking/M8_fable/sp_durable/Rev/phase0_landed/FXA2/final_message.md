@@ -1,0 +1,13 @@
+# Lane FXA2 (rev_p0_seam_fixup_fxa2_a1#e1): blind check of lane FX, by the code
+- Verdict: not_fit. Two DEFECTs stand; both need the BOSS's ruling on scope. Every form T3B and TB enumerated is met.
+- Contract clauses: 13 met, 1 not met (of 14). DEFECT count: 2.
+- D1 (I11, judgement): a no-verse number written as a range end still passes. 'No SBL sign stands at 12:17-18.' draws no flag from check_marks, and the mirrored suite is GREEN on it (citation_sweep and mark_symmetry GREEN). Cause: _range_items drops the end-point before FX's test sees it.
+- D2 (I11, judgement): a true absence at a real verse is now flagged when its clause also cites another book's number that is no Revelation verse ('No pilcrow stands at 12:14, unlike the break at Dan 7:28.'). Installed passed it. It fails closed.
+- The four rows after FX: A and B false_mark_absence_claim 'no verse on its face'; C false_mark_absence_claim 'no verse on any face' plus the 2 symmetry flags the installed tool also raises; D no check_marks flag (no absence phrase). Installed: A and B unflagged.
+- FX's claims reproduced: residual 0 and all four staged digests (my one stage run); marks3d 32/32; marks test 1057/1057, 870 vectors; role selftest 20 cases, 0 failed, 6 planted; the amendment's old is unique and yields 6e2108d5...fe626 by simulation.
+- Tests are not vacuous: 31 of the 37 added or changed marks checks fail on the installed check_marks. Weaker spots are listed for the end review (I06's 12.18/13.1 fixture and its planted case pass without the fix).
+- No weakened arm of the flagged-then-passing kind. Untouched tools equal the installed copies.
+- For the BOSS beyond the DEFECTs: 'sbl:Rev.12.17 [WARRANT-rival:far] 12.17/12.18' is still flagged not adjacent (TB's scope is the entry at 12:18, so I06 is met to the letter).
+- Not verified: the orchestrator's re-stage of the amended base spec; the installed role-token tool on fixtures (use line); my sketched corrections (untested).
+- fx_check_fxa2.json sha256: 6c1cc73bca62a5ca08c6105fc2a6aa490448f73044c99f7569776ef8624eb6e9
+- E-19: I ran no listing and no glob, and no recursive search or existence check.

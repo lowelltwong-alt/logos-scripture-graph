@@ -3900,3 +3900,264 @@ Still OWED from E-80 and E-81: the carrier check that compares the last receipts
 **Prevention.**
 - A shared registry is written only after `--write` and `--check` pass on a scratch copy of it. When the tool cannot target a copy, the pre copy is made first and the check runs before anything reads the file. This entry records the second form, used here.
 - `land_merged_lanes.py`'s mirror rows should carry a marker that every reader honours: routed to the fold, not adopted here.
+
+## E-90 (2026-12-09) - ROMANS PHASE 0: CYCLE_STATE HEADING TIMES WERE TYPED ESTIMATES, RUNNING UP TO 3 HOURS AHEAD OF THE CLOCK; STATUS-REPORT HOURS WERE ESTIMATED TOO
+
+**What happened (MEASURED).**
+- The Romans orchestrator typed a time into each `Rom/freeze/CYCLE_STATE.md` section heading instead of reading the clock.
+  From the eighth section on, the typed times ran ahead of the clock, and the drift grew with each section: from 15 to 180
+  minutes. The parent session found it with `date -u`: at 03:54Z the newest headings read 05:35Z, 06:20Z and 06:55Z.
+- The receipts were right throughout: their stamps come from `date -u` and from the recorder.
+- The same habit produced the "active hours on Romans" figures in the orchestrator's status reports (2.7, 3.3, 3.8, 4.0).
+  MEASURED: the session began at 01:58:01Z (first transcript timestamp), so at 03:54:58Z it had run 1.95 h. The reports
+  overstated the hours about twofold.
+
+**Containment (MEASURED).** CYCLE_STATE is append-only, so the wrong headings stay as written. A correction section
+supersedes them; it was appended at 2026-12-09T03:58:20Z by the new clock-stamped appender. Its table gives each heading's
+measured lower and upper bounds, read by `Rom/p0_scripts/heading_clock_audit.py` from receipt rows and file ctimes:
+12 headings, 8 ahead, the worst by 180 minutes. A scan of the session's other dated literals found no other drift. Tools
+wrote the stamps in the readiness file and the verse inventory, and the other literals are dates with no time.
+
+**Root cause (orchestrator's own).** E-68 requires every dated literal to be anchored, and OW-18 forbids presenting an
+estimate as a measurement. The orchestrator anchored the receipts by code but wrote headings and hour figures as prose, so
+no tool held them to the clock. Each estimate was extrapolated from the one before, which is why the drift compounded.
+
+**Severity.** The observed impact was low: only humans and later sessions read the headings, and nothing gated on them. The
+counterfactual is higher. A cursor or carrier that orders work by heading time would have mis-sequenced landings, and the
+owner's time-to-completion forecast (OW, book-close status) is built from hours per book. That forecast would have been
+about twofold wrong for Romans. A safety control did not limit the harm; the parent session's check caught it.
+
+**Corrective (MEASURED).**
+- `Rom/p0_scripts/append_cycle_state.py` stamps every heading from the system clock as `<ISO>Z (clock)`. It refuses:
+  - a title that carries a time literal;
+  - an E-81 count mismatch, or a body without its covers claim;
+  - a CRLF target;
+  - a previous clock heading that is later than the clock.
+  Its sandboxed selftest passes 7/7.
+- Hour figures in reports now come from the transcript's first timestamp and `date -u`.
+
+**Prevention.**
+- Never type a time of day into a record. Take it from `date -u`, a receipt row or a file stat, or write the date alone.
+- Port the clock-stamped appender to each later book's CYCLE_STATE. A campaign-level form of it is a candidate, routed and
+  not adopted here.
+- Whether a global prevention skill for typed timestamps should be created is the owner's question (global AI-mistake
+  policy).
+- DAD learning-loop candidate: a near-miss whose counterfactual blast radius is higher than its observed impact.
+
+## OWNER DIRECTIVE OW-41 (2026-12-09) - PARK ROMANS AFTER W4-W6 LAND; REVELATION IS THE NEXT BOOK, IN ITS OWN SESSION
+
+**Owner's words (verbatim, relayed by the M8 parent session local_f077ec81 on 2026-12-09).**
+- Next-book question: "Revelation (Recommended)".
+- Romans question: "Park after landing (Recommended)".
+- The park option the owner selected read, as the parent relayed it: let W4-W6 land and be recorded, launch nothing
+  more, and write the resume point.
+
+**Context (MEASURED from receipts at the order).**
+- Romans was in its writer wave. Phase 0 had closed on receipts line 22. Writer receipts: W1-W3 landed GREEN and
+  re-verified on the real tree; W4-W6 were in flight; W7-W9 had not been launched.
+
+**Rule (binding from 2026-12-09).**
+1. Romans: W4, W5 and W6 land and are checked and recorded as usual. Nothing more launches: not W7-W9 and not reviews.
+2. The park point is a clock-stamped Rom CYCLE_STATE section. Its cursor is ROM_PARKED_WRITER_WAVE_W7_NEXT, and it
+   names what is landed, the exact next step and the receipts line counts.
+3. Revelation is the live book and starts in its own session. CURRENT_STATE.v1.json and RESUME_PROMPT_CURRENT.md name
+   Revelation as live and Romans as parked, with its resume point.
+4. The park is not a book close: no commit, no push and no PR. The six-book permission of OW-36 stands; Romans' grant
+   ends only at receipts/Rom_completion.json.
+5. One session writes the shared carriers at a time. The Romans session writes the park and messages the parent; only
+   then does the Revelation session touch them.
+
+**Resume.** A later Romans session starts from the park section: it builds and launches W7-W9 with
+Rom/writer_lanes/build_writer_launch.py (at most 3 lanes, prelaunch gate last), then continues with the review rounds
+(at most 2 fix-ups, OW-40) and the close (OW-37).
+
+## OWNER DIRECTIVE OW-42 (2026-12-09) - REVELATION RUNS ON A FABLE MESH: FABLE IS ARCHITECT, CHECKER AND BOSS
+
+**Owner's words (verbatim, relayed by the M8 parent session local_f077ec81 on 2026-12-09).**
+"use Fable subagents in Revelation to check it and check the subagents you use in a mesh architecture where Fable is
+the architect and boss. Its subagents are important because it's a tough chapter and book."
+
+**Scope.** Revelation only. For this book it supersedes OW-25 (every role on claude-opus-5-5) and restores the OW-13
+split. Every other book stays under its own orders.
+
+**Rule (binding for Revelation from 2026-12-09, as the parent relayed it).**
+1. Fable subagents (Agent tool, model "fable", claude-fable-5-2 per the parent):
+   - ARCHITECT: they draft the book strategy and any method change.
+   - CHECKER: every check lane is a Fable lane: the C1/C2 strategy checks, the K1/K2 toolkit reviews, the writer-part
+     reviews, the lenses and the merged close lanes. Fable also checks the Opus subagents' work.
+   - BOSS: a Fable lane rules on every reconciliation, on every accept or reject of a strategy, toolkit or writer part,
+     and on any finding disputed between lanes. Each ruling is recorded with its receipt.
+2. Opus 5.5 subagents do bounded build and writer work (staging builders, tool ports, writer parts), always checked by
+   Fable.
+3. The orchestrator session runs the mesh: it writes briefs, launches, lands, re-runs builders on the real inputs and
+   keeps receipts. It never stands in for a Fable ruling.
+4. Gates that still hold: OW-19 (two blind lanes per check at least; two blind Fable lanes, or one Fable and one Opus
+   lane for decorrelation; Fable adjudicates the reconciliation; a third lane only if decorrelated); OW-40 (at most 2
+   fix-up rounds); E-62, E-81 and E-89; at most 3 lanes in flight.
+5. Before relying on Fable, probe once and record it. If a probe fails, Opus is never substituted into a Fable role:
+   the orchestrator reports the exact error to the parent and waits.
+6. Every round report gives the Fable weekly-usage percentage when it can be read. If it would pass 80% before the
+   close, the owner is asked (through the parent) before going on.
+
+**Context (MEASURED at the order).**
+- Probe: one dispatch at 2026-12-09T06:38:38Z with model "fable" answered "FABLE_PROBE_OK rev 2026-12-09" (0 tool
+  uses, 942 ms, no 429). Receipt: sp_durable/Rev/fable_probe_receipts.jsonl line 1. The completion block names no model,
+  so the model that ran is UNAVAILABLE beyond what the dispatch requested.
+- Plan card (get_usage, 2026-12-09T06:39Z): Ultra; Weekly · Fable 17% used; Weekly · all models 23%; both reset
+  2026-12-14T14:00Z. The parent read Fable at 11% earlier the same day.
+- In flight at the order: Revelation Phase 0 lanes D (device inventory) and T2 (tool port), both Opus build lanes,
+  which the rule keeps as Opus work; Fable checks them.
+
+**Supersedes for Revelation.** OW-25's all-Opus rule, and the "No Fable call" line of the Revelation session's brief.
+The Fable-hold rules of OW-30 and the campaign-end Fable review of OW-28 are unchanged.
+
+## E-91 (2026-12-09) - REVELATION PHASE 0: THE IN-FLIGHT PIN GUARD PRINTED CLEAR FOR EVERY FOLDER TARGET; THE ORCHESTRATOR HAD BEEN PASSING FOLDERS
+
+**What happened (MEASURED).** `campaign/_inflight_pin_guard.py` matched exact file paths only. The Revelation orchestrator
+passed folders as `--target` (`Rev/phase0_lanes`, `Rev/tools`, `Rev/tool_specs`, `Rev`, `Rev/phase0_landed`) before
+in-place replacements. A folder can never equal a pinned file path, so every such run printed CLEAR whatever was pinned
+inside it. Found at about 09:44Z while staging a builder retrofit: lane W0 was in flight with
+`Rev/phase0_lanes/build_launch.py` pinned; `--target Rev/phase0_lanes` said CLEAR and the exact file said PINNED. The
+retrofit was held until W0 landed.
+
+**Impact.** Observed: none. A sibling audit of every in-place replacement since receipts line 28 (each against the
+in-flight set and each in-flight brief's pins) found no pinned file changed under a running lane. Events before line 28
+were not audited. Counterfactual: a builder or tool replaced under a running lane breaks that lane's binding to its
+launch bytes (OW-11-i), for every lane in flight. Scored on that, not on the luck of the timing.
+
+**Root cause.** A guard that cannot see an input class answered for it anyway: it treated a target it could not match as
+a target nobody pinned. The orchestrator's habit of naming folders came from shell convenience, and nothing refused it.
+
+**Corrective (MEASURED).**
+- The guard: a folder target is PINNED when any in-flight execution pins a file under it (`pinned_files` named).
+  e38183f6cde0 -> a8bba5353b28 -> b22b8b71caad. The blind Fable confirm lane NC found the first fix still CLEAR for a
+  folder outside SP (`../` pins dropped); its exact correction was applied and its 33 vectors reproduced (0 wrong).
+  Selftest 29 -> 33 vectors, GREEN.
+- Until the fix landed, every guard run named each file to be replaced as its own target.
+
+**Prevention.** Pass exact file targets; a guard must refuse or fail closed on any input class it cannot match. A verdict
+about a path that cannot match a pin must never read as a verdict on the files inside it.
+
+## E-92 (2026-12-09) - REVELATION PHASE 0: SIX ORCHESTRATOR SLIPS IN PORTING, COMPOSING AND RECORDING, EACH CAUGHT BY A GATE OR A LANE
+
+**What happened (MEASURED; details in SP/Rev/freeze/CYCLE_STATE.md at the times given).**
+1. 06:27Z, the OW-36 list. The port's book swap (Romans -> Revelation, then John -> Romans) also rewrote the one line
+   where those names were a list, so the authority line read "1 Corinthians, Rom, Revelation, Revelation, ...". Caught
+   by the prelaunch gate before any lane was sent.
+2. 07:02Z, a typed digest. The TA2 #e1 prompt was composed by hand from another lane's prompt, with a brief digest the
+   orchestrator completed from a 16-character prefix. The lane verified the digest, stopped, and wrote nothing: one
+   wasted Fable dispatch.
+3. C1's brief carried a Romans bullet and Romans counts left by the template port. The lane flagged them rather than
+   acting on them.
+4. 08:22Z, a wrong attempt id. A recorder block derived by one ordered sed recorded T3A1's launch under T1A1's attempt
+   id (receipts line 35). The completion row amends the right execution; append-only rows were not rewritten.
+5. An E-73 slip: T3A1's four evidence files were CRLF, and line 38 recorded their digests on CRLF bytes before
+   `_eol_digest_audit.py --check` ran. Corrected in `eol_digest_corrections.v1.jsonl`.
+6. 09:29Z, overwrite before look. The installed K1/K2 templates were replaced on the assumption that they were the
+   scratch drafts; the `.pre_` copies show they differed only by the OW-42 role relabel the new texts carry.
+
+**Impact.** Observed: one wasted dispatch and one mis-keyed receipt row; nothing landed or was installed under a wrong
+text. Counterfactual: false authority text in every lane's message (1), a lane working to another brief (2), Romans
+claims read as Revelation findings (3), a close that cannot join launches to landings (4), digests that never reproduce
+(5), a lost revision of a brief (6).
+
+**Root cause.** Text derived by global or ordered substitution, or composed from memory, instead of generated whole and
+checked by code; and writes made before looking at the target.
+
+**Corrective and prevention (MEASURED).**
+- `Rev/phase0_lanes/p0_gate.py` prints the prompt in full only on PASS, between SEND markers, and refuses unreal verse
+  references in any brief the prompt names. Prompts are copied whole from that block.
+- The builder refuses at load unless OW-36's six names are verbatim; the recorder refuses at load unless every attempt id
+  equals the builder's.
+- Briefs and blocks are generated whole by generators with count-asserted, anchored replacements; never sed-derived.
+- `_eol_digest_audit.py --check` runs before every landing row.
+- Before any in-place replacement, diff the installed target against its known source.
+
+## OWNER DIRECTIVE OW-43 (2026-12-09) - PREVENTION AFTER REVELATION'S COMPOSITION NEAR-MISSES: COPY FROM TOOL OUTPUT, AN EXACT OW-36 LIST, NO SWAP OVER AUTHORITY TEXT
+
+**Owner's words (verbatim choices, relayed by the M8 parent session local_f077ec81 on 2026-12-09).**
+(a) "M8 rule only (Recommended)". (b) "Yes, tighten (Recommended)". (c) "Yes, add rule (Recommended)".
+The parent's relay states what each choice means, and the parent's instruction was to record the three together as one
+OW entry.
+
+**Rule (binding for M8 from 2026-12-09).**
+1. (a) Launch prompts and every digest are copied from tool output, and never composed or completed by hand. This is an
+   M8 rule only; no global prevention skill.
+2. (b) The shared `campaign/_launch_message_check.py` requires the exact OW-36 six-name list,
+   "1 Corinthians, John, Romans, Revelation, Hebrews and Matthew", in every message for an OW-36 book. A damaged list
+   is refused.
+3. (c) A book-name swap never runs over quoted authority text: owner words, OW lists, grant names and authorization
+   references are copied verbatim, never passed through a book-name substitution.
+
+**Implemented for (b) (MEASURED, 2026-12-09).**
+- Done under E-89: a scratch copy first, then `_replace_inplace` with an exact-file pin guard (CLEAR, nothing in
+  flight) and the pre copy kept: dad4b7520078 -> e0cfb4402b61 (`.pre_dad4b7520078` beside it).
+- Selftest 33 -> 37 cases, PASS (both MEASURED): the damaged list of the near-miss is refused, a list with a book
+  dropped is refused, the exact list is accepted, and a 1Cor message without the list is refused.
+- In place on a real Revelation message with the list damaged: REFUSED, naming "OW-36 six-book list, verbatim".
+- Old check vs new on every stored launch message (Revelation 38, Romans 6, 1 Corinthians 12): no new gap on any.
+- The pending writer message template (`Rev/writer_lanes`) carries the list exactly once, and the new check adds no gap
+  to it.
+- Nothing in flight pins the old digest. Only landed briefs pin it (Rev K2, KB, W0, W0A1, W0A2, W0B; Rom K2, W0;
+  John K2; 1Cor K2), and those stay as sent.
+
+**Ledger link.** E-93 (the near-miss and its controls); E-92 items 1 and 2.
+
+## E-93 (2026-12-09) - REVELATION PHASE 0 NEAR-MISS: AUTHORITY TEXT DAMAGED BY A BOOK-NAME SWAP, AND A DIGEST COMPLETED BY HAND; CONTROLS ADOPTED (OW-43)
+
+**What happened (MEASURED; E-92 items 1 and 2; SP/Rev/freeze/CYCLE_STATE.md at 06:27Z and 07:02Z).**
+1. The port's book-name swap ran over Revelation's launch-message authority line. The OW-36 list came out as
+   "1 Corinthians, Rom, Revelation, Revelation, Hebrews and Matthew". `campaign/_launch_message_check.py` still
+   returned MATCH: it checked the OW-36 heading, the answer and the authorization reference, not the list. Only the
+   Revelation prelaunch gate's own read caught it before any lane was sent.
+2. A TA2 prompt was composed by hand, with a brief digest completed from a 16-character prefix. The lane verified it,
+   stopped, and wrote nothing.
+
+**Impact.** Observed: one wasted Fable dispatch; no lane worked under a damaged authority line. Counterfactual: every
+lane of the book sent with false owner-authority text, and a shared check that would have passed it for any OW-36
+book. Scored on that.
+
+**Root cause.** Authority text was treated as ordinary template text and passed through substitution. Prompts and
+digests were treated as text to write rather than output to copy. The shared check did not test the one
+authority string a swap could damage.
+
+**Controls (owner-adopted as OW-43; MEASURED where implemented).**
+- M8 rule (a): copy every prompt and digest from tool output. It is enforced for Revelation by
+  `Rev/phase0_lanes/p0_gate.py`, which prints the prompt in full only on PASS, between SEND markers.
+- (b): the shared check requires the exact six-name list, dad4b7520078 -> e0cfb4402b61, with adversarial selftest
+  cases (damaged refused, dropped refused, exact accepted). It refuses a real damaged Revelation message.
+- (c): no book-name swap over quoted authority text. It is backed by the builder's load-time refusal unless OW-36's six
+  names are verbatim, and now by (b) for every OW-36 book.
+
+## OWNER DIRECTIVE OW-44 (2026-12-09) - AMENDS OW-42 FOR REVELATION: ONE FABLE AND ONE OPUS BLIND LANE PER CHECK, FABLE STILL RULES, NO FABLE LAUNCH PAST 80%
+
+**Owner's words (verbatim choice, relayed by the M8 parent session local_f077ec81 on 2026-12-09).** Asked "How should
+Revelation use Fable from here?", Lowell chose: "Pair Fable + Opus (Recommended)". The option as he saw it read: "Each
+writing part gets one Fable and one Opus blind reviewer, and Fable still makes every final call. That's about 25 Fable
+jobs instead of 65 (estimate, roughly 72% at the end), and Fable launches stop at 80%."
+
+**Rule (binding for Revelation from 2026-12-09; it amends OW-42 point 1's CHECKER role and keeps its ARCHITECT and
+BOSS roles).**
+1. Every check from here has two blind lanes, ONE Fable and ONE Opus. The two are decorrelated, so OW-19 is met.
+2. A Fable BOSS lane rules on each reconciliation and on each accept or reject.
+3. No Fable lane is launched if its projected cost would take Fable weekly usage past 80%. If that point comes before
+   the close, Fable launches stop and the orchestrator messages the M8 parent. Opus build and writer work continues.
+4. Usage is measured at each landing where it can be read (get_usage); where it cannot, the record says so.
+
+**Follow-up (2026-12-09, same amendment; relayed verbatim by the M8 parent).** Lowell: "just want to make sure fable
+sees this too for the harder parts and check of this". As relayed, within the pairing and the 80% cap:
+5. The baseline stays: one Fable and one Opus blind lane per check and a Fable boss on every reconciliation and every
+   accept or reject, so Fable sees every part.
+6. The hardest writer parts, chosen by evidence (the accepted strategy's scrutiny and stress lists, plus any part
+   where the review lanes disagree), get TWO blind Fable lanes and a Fable boss. The chosen parts and the reason for
+   each are named in SP/Rev/freeze/CYCLE_STATE.md.
+7. Before each upgrade, the Fable cost is projected against the 80% cap at the measured rate of about 1 point per
+   Fable lane. If the upgrades would cross 80% before the close, the lowest-ranked ones are dropped first. The Fable
+   boss and the one Fable reviewer per check are never dropped.
+8. Each round report gives the Fable weekly % and which parts got double-Fable review.
+
+**Not changed.** OW-40's fix-up cap and its ONE blind confirm lane; the orchestrator never stands in for a Fable
+ruling; a failed Fable probe is never replaced by Opus.
+
+**Usage at the answer (MEASURED, get_usage).** Fable weekly 47%, all models 43-44%, about 12:10-12:16Z; both reset
+2026-12-14T14:00Z.

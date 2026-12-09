@@ -1,0 +1,87 @@
+[
+ {
+  "id": "K1_tiling_prefix",
+  "find": "m = re.match(r\"^Rev\\\\.(\\\\d+)",
+  "replace": "m = re.match(r\"^(?:(?:web|rp|sbl):)?Rev\\\\.(\\\\d+)"
+ },
+ {
+  "id": "K1b_tiling_message",
+  "find": "names a verse WEB does not print (12:18 is SBLGNT\\'s alone)\")",
+  "replace": "names a verse WEB does not print (past its chapter\\'s last WEB verse; 12:18 is SBLGNT\\'s alone)\")"
+ },
+ {
+  "id": "K2_tiling_range",
+  "find": "    ],\n    'check_placeholders.py': [\n        ('\\n\"\"\"Unfilled-template",
+  "replace": "        ('\\n    if not want:\\n',\n         '\\n    if not want or any(not 1 <= v <= LAST_VERSE.get(c, 0) for c, v in _span_ends(args.rng.replace(\"web:\", \"\"))):   # Rev TB ruling (TA1 D2): a --range end that names no WEB verse is refused, not clamped\\n', 1),\n    ],\n    'check_placeholders.py': [\n        ('\\n\"\"\"Unfilled-template"
+ },
+ {
+  "id": "K3_refs_label",
+  "find": "(\"sbl:\" if lo in SBL_ONLY else \"\")",
+  "replace": "(\"sbl:\" if c[\"verses\"] & SBL_ONLY else \"\")"
+ },
+ {
+  "id": "K4_refs_window",
+  "find": "rlab[\"far_side\"]] == [\"sbl:Rev.12.18\"]))\\n', 1),\n    ],",
+  "replace": "rlab[\"far_side\"]] == [\"sbl:Rev.12.18\"]))\\n    cases.append((\"Rev TB ruling (TA1 D4): an unmirrored sbl:Rev.12.18 is a worklist item on the row that ends at 12:17\",\\n                  len(rlab[\"items\"]) == 1 and not rlab[\"far_side\"]))\\n    row_m = {\"decision_id\": \"FIXTURE-SM\", \"span\": \"Rev.13.1-Rev.13.4\", \"boundary_evidence_refs\": [\"web:Rev.13.1\"],\\n             \"rationale\": \"the standing clause, read on its own face at sbl:Rev.12.18\"}\\n    rm_ = analyze_row(row_m, \"fixture\")\\n    cases.append((\"Rev TB ruling (TA1 D4): and on the row that opens at 13:1\",\\n                  len(rm_[\"items\"]) == 1 and not rm_[\"far_side\"]))\\n    rf_ = analyze_row(dict(row_m, decision_id=\"FIXTURE-SF\", span=\"Rev.13.5-Rev.13.10\", boundary_evidence_refs=[\"web:Rev.13.5\"]), \"fixture\")\\n    cases.append((\"Rev TB ruling (TA1 D4): a row that touches neither 12:17 nor 13:1 keeps it far side\",\\n                  not rf_[\"items\"] and len(rf_[\"far_side\"]) == 1))\\n    rh_ = analyze_row(dict(row_s, decision_id=\"FIXTURE-SH\", boundary_evidence_refs=[\"web:Rev.12.17\"], rationale=\"the hinge Rev.12.17-13.1\"), \"fixture\")\\n    cases.append((\"Rev TB ruling (TA1 D3): the end of a short-form range is not read again as a dotted list member\",\\n                  rh_[\"citations_read\"] == 1 and not rh_[\"items\"]))\\n', 1),\n        ('\\n        before = s[:m.start()]\\n        toks = list(OSIS_EARLIER.finditer(before))\\n        if not toks:\\n            continue\\n',\n         '\\n        before = s[:m.start()]\\n        toks = list(OSIS_EARLIER.finditer(before))\\n        if not toks:\\n            continue\\n        if re.search(r\"Rev\\\\.\\\\d+\\\\.\\\\d+\\\\s*[-–]\\\\s*$\", before):   # Rev TB ruling (TA1 D3): the end of a short-form range (Rev.C.V-C.V) is that range\\'s own verse, read once\\n            continue\\n', 2),\n        ('\\n    if lo is None or hi is None:\\n        diag[\"boundary_at_the_book_edge\"] = True\\n',\n         '\\n    # Rev TB ruling (TA1 D4): a verse SBLGNT alone prints stands between two WEB verses; it is in the window when\\n    # either of them is, so a citation of it is mirror-checked at that seam like any other seam verse\\n    win |= {p for p in SBL_ONLY if (p[0], p[1] - 1) in win or (p[0] + 1, 1) in win}\\n    if lo is None or hi is None:\\n        diag[\"boundary_at_the_book_edge\"] = True\\n', 1),\n    ],"
+ },
+ {
+  "id": "K5_role_tokens_keyerror",
+  "find": "\"sbl:Rev.12.19\", \"web:Rev.22.22\"])))\\n', 1),\n    ],",
+  "replace": "\"sbl:Rev.12.19\", \"web:Rev.22.22\"])))\\n', 1),\n        ('\\n    return (c, v + 1) if v < CH[c] else ((c + 1, 1) if c + 1 in CH else None)\\n',\n         '\\n    return (c, v + 1) if v < CH.get(c, 0) else ((c + 1, 1) if c + 1 in CH else None)   # Rev TB ruling (TA1 D6): a chapter the book lacks is flagged, not a KeyError\\n', 1),\n    ],"
+ },
+ {
+  "id": "K6_atomic_span_forms",
+  "find": "\\nSP/Rev/review_scope.json is written ONLY when run against the full\\n', 1),\n    ],",
+  "replace": "\\nSP/Rev/review_scope.json is written ONLY when run against the full\\n', 1),\n        ('\\n        m = SPAN.match(r[\"span\"])\\n',\n         '\\n        _sp = str(r[\"span\"]).replace(\"web:\", \"\").strip()   # Rev TB ruling (TA1 D7): a single-verse or web: span is read, as check_tiling reads it\\n        m = SPAN.match(_sp) or SPAN.match(_sp + \"-\" + _sp)\\n', 1),\n    ],"
+ },
+ {
+  "id": "K7_sweep_web_fold",
+  "find": "# Rev: the second map is RP\\n', 1),\n    ],",
+  "replace": "# Rev: the second map is RP\\n', 1),\n        ('needle in d[\"clean\"].lower()',\n         'needle in norm_english(d[\"clean\"]).lower()', 1),   # Rev TB ruling (TA1 D8): the haystack is folded as the query is\n        ('web[r][\"clean\"].lower().count(needle)',\n         'norm_english(web[r][\"clean\"]).lower().count(needle)', 1),\n    ],"
+ },
+ {
+  "id": "K8a_ngram7_docstring",
+  "find": "bare Ps.C.V tokens (lineage; a bare Rev.C.V is not stripped) and",
+  "replace": "bare Rev.C.V tokens (and bare Ps.C.V, lineage) and"
+ },
+ {
+  "id": "K8b_ngram7_comment",
+  "find": "bare Ps.C.V tokens (a bare Rev.C.V is not stripped), MT/WEB",
+  "replace": "bare Rev.C.V tokens (and bare Ps.C.V, lineage), MT/WEB"
+ },
+ {
+  "id": "K8c_ngram7_keep_key",
+  "find": "('a bare Rev.C.V is not stripped), MT/WEB',",
+  "replace": "('(and bare Ps.C.V, lineage), MT/WEB',"
+ },
+ {
+  "id": "K8d_ngram7_bare_ref_strip",
+  "find": "excluded the same way) — they chained into\\n', 1),\n    ],",
+  "replace": "excluded the same way) — they chained into\\n', 1),\n        ('r\"|\\\\bPs\\\\.\\\\d+\\\\.\\\\d+(?:',\n         'r\"|\\\\b(?:Rev|Ps)\\\\.\\\\d+\\\\.\\\\d+(?:', 1),   # Rev TB ruling (TA1 D9): a bare Rev.C.V is citation apparatus too\n    ],"
+ },
+ {
+  "id": "K9_universals_nfc",
+  "find": "closes at 11:19\"], 0),\\n', 1),\n    ],",
+  "replace": "closes at 11:19\"], 0),\\n', 1),\n        ('r\"\\\\b(?:byte|nfd|accent',\n         'r\"\\\\b(?:byte|nfc|nfd|accent', 1),   # Rev TB ruling (TA1 D10): nfc is a tier rev_lib.collate returns\n    ],"
+ },
+ {
+  "id": "K10a_device_word_keep_reason",
+  "find": "        ('DEVICE_WORD = re.compile(r\"samekh|petuchah|setumah',\n         \"Hebrew-device vocabulary inherited through the campaign's shared clause-6/register vocabulary; inert on Greek rows (no Revelation row can carry it truthfully); kept for parity with the other books' members\"),",
+  "replace": "        ('DEVICE_WORD = re.compile(r\"samekh|petuchah|setumah',\n         \"the earlier books' device vocabulary, carried unchanged (TB ruling on TA2 D3): the Hebrew-device words on this line are inert on Greek rows, but messenger, utterance, recognition and refrain are ordinary English words a Revelation annotation can carry, so the :interior device gate is lexical here as in every earlier book; Revelation's own device words replace this list by a spec extension once rev_device_inventory.json is accepted\"),"
+ },
+ {
+  "id": "K10b_device_word_keep_reason",
+  "find": "        ('r\"dateline|son of man|transport|paseq|ketiv|qere',\n         \"Hebrew-device vocabulary inherited through the campaign's shared clause-6/register vocabulary; inert on Greek rows (no Revelation row can carry it truthfully); kept for parity with the other books' members\"),",
+  "replace": "        ('r\"dateline|son of man|transport|paseq|ketiv|qere',\n         \"the earlier books' device vocabulary, carried unchanged (TB ruling on TA2 D3): paseq, ketiv, qere, K/Q and qinah are inert on Greek rows, but 'son of man' (WEB 1:13, 14:14), hand, oath, formula and mark are live words in Revelation's text, so the :interior device gate is met by an annotation that merely quotes them; Revelation's own device words replace this list by a spec extension once rev_device_inventory.json is accepted\"),"
+ },
+ {
+  "id": "K11a_zone_wording",
+  "find": "; its one numbering \"",
+  "replace": "; its two declared \""
+ },
+ {
+  "id": "K11b_zone_wording",
+  "find": "\"zone is SBLGNT\\'s 12:18 (a verse",
+  "replace": "\"zones are one seam, SBLGNT\\'s 12:18 (a verse"
+ }
+]

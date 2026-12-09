@@ -1,0 +1,401 @@
+{
+ "verdict": "not_fit",
+ "attempt_id": "rev_p0_t3_accept_t3a2_a1",
+ "execution_id": "rev_p0_t3_accept_t3a2_a1#e1",
+ "role": "blind Fable CHECKER under OW-42 (method: the code against its contract and its source)",
+ "evidence_tier": "MEASURED by my scripts in OUT (s03_measure.py, s04_follow.py, s05_runs.py) on a digest-verified mirror",
+ "clauses": [
+  {
+   "id": "C01",
+   "text": "Extra spec with TOOLS, SUBS, KEEP, RENAME as module literals; the adapter accepts it",
+   "met": true,
+   "evidence": "adapter --stage with a byte copy of the landed spec (sha c7a7b9fe3ee28762) ran without refusal; TOOLS 4, RENAME {_test_marks_tools_rev.py: _test_marks_tools_rom.py}"
+  },
+  {
+   "id": "C02",
+   "text": "residual_count 0 and all four staged files compile",
+   "met": true,
+   "evidence": "my own stage run: residual [] / residual_count 0; py_compile inside the adapter raised nothing; all four staged files byte-equal to the landed stage (sha16 fdd509962183ae57, 0f4badd98db624cb, d3c6a7db5e46a091, a477122910e0de13)"
+  },
+  {
+   "id": "C03",
+   "text": "Every change, including logic and new vectors, is a substitution in the spec",
+   "met": true,
+   "evidence": "landed stage == fresh adaptation from the pinned Romans sources plus the landed spec, byte for byte (4 of 4)"
+  },
+  {
+   "id": "C04",
+   "text": "Each KEEP stands with a reason; a KEEP inherited from Romans is re-justified for Revelation",
+   "met": "partial",
+   "evidence": "112 KEEPs read (60/1/7/44). Reason classes: Hebrew-device vocabulary over empty site sets (TRUE: 0 Hebrew code points, 0 device words in the three witnesses), MT-key vocabulary = RP face (TRUE: rev_lib.MT_LAST_VERSE == LAST_VERSE == my own count from Rev_rp.txt), lineage (TRUE), the offset-map key (TRUE). Two KEEPs carry one reason whose first half is false (defect D3)"
+  },
+  {
+   "id": "L1",
+   "text": "check_marks claim arm: three mark types never conflated; mid-verse rule re-measured on the 15 pilcrows; sbl:Rev.12.18 real and checked on SBLGNT's sites; bare/web:/rp: 12:18 RED; past 22:21 RED; double-bracket arm kept or disabled with the measurement; clause binding, W1, nearest-match diagnostic kept; each pattern tested positive and negative",
+   "met": "partial",
+   "evidence": "1212 exhaustive claim rows (RP, WEB, SBL at each of 404 verses) against expectations I derived independently from pmarks_Rev.json: 0 mismatches, 613 flagged. 12:18: sbl: SBL claim passes (a sign stands there), bare/web:/rp: SBL and every RP/WEB form flagged with the no-verse note; 22:22, sbl:Rev.22.22 and 1:21 flagged. Mid-verse: 2:1 met at its verse, 'after 1:20' not met, 2:8 (start and mid) met from 2:7. No double bracket in any witness. Partial only because a NAMED ABSENCE at a no-verse number passes (defect J1)"
+  },
+  {
+   "id": "L2",
+   "text": "check_marks symmetry: RP rule as item 1 decides; each 'no rule' re-justified from Revelation's own notes; no invented duty",
+   "met": true,
+   "evidence": "pmarks web_paragraph_note and sbl_variant_note read by code and quoted truly in the staged comment; row 1:9-1:20 owes nothing for 2:1, row 2:1-2:7 owes Rev.2.1 (interior) and Rev.2.8 (close seam); the duty is narrowed at 2:1 and 3:1 only, never widened"
+  },
+  {
+   "id": "L3",
+   "text": "check_marks absence claims on three types, clause binding unchanged; the meaning of an SBL absence at sbl:Rev.12.18 stated and tested",
+   "met": true,
+   "evidence": "'No SBL sign stands at sbl:Rev.12.18.' is flagged false_mark_absence_claim (a sign stands in SBLGNT 12:18); span-scoped and named arms unchanged in binding. See J1 for the bare form"
+  },
+  {
+   "id": "L4",
+   "text": "Hebrew-only arms stay fabrication classes with empty site sets; positive RED, denial passes; the K/Q footnote rule re-measured on the 49 footnote verses",
+   "met": true,
+   "evidence": "9 classes, positive and denial each: 18 of 18 as required (selah, inverted nun, large letter, small nun, puncta, petuchah, setumah, ketiv/qere, paseq). 49 footnote verses, 55 [fn] markers, no note text in Rev_web_clean.txt; kq_note_keys empty"
+  },
+  {
+   "id": "L5",
+   "text": "check_marks crosswalk: readings() decided for 12:18 and 13:1; zone statements rewritten; exhaustive test over 404 and 405; equalities re-measured",
+   "met": true,
+   "evidence": "readings() is [(c,v)] at 404 verses, [] at 12:18 and 22:22, [(13,1)] at 13:1; claim_readings reads 12:18 only for an SBL claim written sbl:; --marks3d-selftest 32/32; test checks pass; rev_lib.web_to_mt(12,18) is None; sbl_prints true at 405"
+  },
+  {
+   "id": "L6",
+   "text": "Normalizer: witness per tier stated; one-witness rule; standing clause binds to RP 13:1 or SBLGNT 12:18, never across; SBLGNT 12:18 with no RP counterpart; doxology prose removed or kept with measurement; refuses the three witness paths; E-01 unweakened",
+   "met": "partial",
+   "evidence": "code identical to Romans but for the book token (diff: 7 hunks, prose and names). RP form ok/rp, SBLGNT form ok/sbl, NFD of each fixed from its own witness, a hybrid is a defect; SBLGNT's run is not bounded in RP. Every RP verse (405 runs) and every SBLGNT verse (931 runs) classifies ok with 0 defects; NFD copies are all fixed and restore the witness bytes except SBLGNT 15:4. 9 argument forms: 7 witness forms refused, 2 non-witness accepted. Suite: fixed=1 gives nfd_hard_e01 true. Partial for one false sentence in the substituted docstring (defect D2)"
+  },
+  {
+   "id": "L7",
+   "text": "Suite: member list ported; each member named with its supplier; dead members HARD, per-file normalizer runs, role_tokens and placeholders kept; language_zones decision measured; check_brief_vs_suite --selftest run",
+   "met": true,
+   "evidence": "suite diff is 4 prose hunks, the code is Romans' unchanged; 11 members, 8 present from T2, 2 from T3, citation_sweep pending and reported dead (hard RED) in both my runs; check_brief_vs_suite --selftest PASS 6/6; language_of is Greek at 404 verses and None at 12:18"
+  },
+  {
+   "id": "N1",
+   "text": "Not an install; nothing written in SP",
+   "met": true,
+   "evidence": "T3 report limit and e19 statements (REPORTED); I cannot measure another lane's writes"
+  },
+  {
+   "id": "N2",
+   "text": "Not a redesign: behaviour ported; a check with no Revelation meaning kept with lineage or disabled with a reason",
+   "met": true,
+   "evidence": "12 disabled vectors, each with a measured reason (no double bracket, no K/Q layer); the SBLGNT print-gap note arm is kept as parity and is unreachable in Revelation"
+  },
+  {
+   "id": "N3",
+   "text": "Provenance: ported vs created labels",
+   "met": true,
+   "evidence": "852 vectors, 757 ported, 95 created; reproduced in my mirror run"
+  },
+  {
+   "id": "N4",
+   "text": "No repair of another tool; no check weakened",
+   "met": true,
+   "evidence": "the T2 members are byte-equal to their pins in my mirror; E-01, dead-member and HARD arms unchanged from Romans"
+  },
+  {
+   "id": "N5",
+   "text": "Class questions named in for_fable_end_review",
+   "met": true,
+   "evidence": "7 items, among them the bare-12:18 absence, the chapter scope and the SBL span duty"
+  },
+  {
+   "id": "N6",
+   "text": "model and grader_role recorded",
+   "met": true,
+   "evidence": "claude-opus-5-5 / Opus build lane under OW-42 (Fable checks it)"
+  },
+  {
+   "id": "T1",
+   "text": "Stage at most 6 times; adapter_report.json saved with LF",
+   "met": true,
+   "evidence": "REPORTED 3 runs; adapter_report.json has 0 CRLF and residual_count 0, sha16s equal the stage"
+  },
+  {
+   "id": "T2a",
+   "text": "Every Romans fixture re-pointed to Revelation text sliced by code; the listed vector coverage",
+   "met": "partial",
+   "evidence": "all listed coverage items found in the staged test; no Greek is typed except one inherited non-word (line 484, NEITHER, the in-neither-witness vector). One Romans vector was dropped with no Revelation vector: the span-scoped SBL absence (defect D1)"
+  },
+  {
+   "id": "T2b",
+   "text": "Every rev_lib name a staged tool uses exists; none uses SBL_ABSENT or WEB_EMPTY",
+   "met": true,
+   "evidence": "my AST scan: 8, 7, 0 and 17 names, 0 missing, 0 zone names; the only text hits are the test's own guard lines"
+  },
+  {
+   "id": "T3",
+   "text": "Mirror tests: selftests, the test whole, brief_vs_suite, the suite on a synthetic file",
+   "met": true,
+   "evidence": "reproduced in my mirror: 32/32, 1016/1016 with 852 vectors, PASS, suite RED only through the dead citation_sweep member"
+  },
+  {
+   "id": "O1",
+   "text": "report.json carries every required key; final_message at most 25 lines; LF; output_sha256",
+   "met": true,
+   "evidence": "all listed keys present; final_message.md is 19 lines; its sha256 equals report.output_sha256; 0 CRLF in the three landed text outputs I hashed"
+  }
+ ],
+ "clause_counts": {
+  "met": 18,
+  "partial": 4,
+  "not_met": 0
+ },
+ "tools": {
+  "check_marks.py": {
+   "class_agreed": true,
+   "subs_checked": 29,
+   "subs_wrong": [],
+   "keeps_checked": 60,
+   "keeps_unjustified": [],
+   "logic_change_ok": true,
+   "note": "All 8 reported logic changes verified by reading the code and by 1259 rows of my own. SBL_ABSENT and WEB_EMPTY unused. One open judgement (J1). Observations, not defects: (a) puncta_negated passes 'No doubt a selah closes the unit.' (the adjacent-negation reader of the puncta and paseq arms, now shared by four more arms; the change is required by item 4 and is predecessor-wide); (b) an sbl: number and a bare 12:18 in one clause are both read on SBLGNT's face; (c) SBL_FACED reads sbl:Rev.C.V only, so a range written sbl:Rev.12.17-18 does not face its end; (d) a KEPT comment carries the predecessor example 'no paseq at 8:27', which is no Revelation verse and drives nothing."
+  },
+  "normalize_greek_in_json.py": {
+   "class_agreed": true,
+   "subs_checked": 5,
+   "subs_wrong": [
+    "D2: the letters_nfc docstring sentence"
+   ],
+   "keeps_checked": 1,
+   "keeps_unjustified": [],
+   "logic_change_ok": true,
+   "note": "No logic change, and none is needed: each witness is indexed in its own verse order, so the standing clause binds by bytes. --write supplies nfc(run), which equals the bytes of whichever witness carries it."
+  },
+  "run_validator_suite.py": {
+   "class_agreed": true,
+   "subs_checked": 3,
+   "subs_wrong": [],
+   "keeps_checked": 7,
+   "keeps_unjustified": [],
+   "logic_change_ok": true,
+   "note": "Prose only. The member list and every HARD arm are Romans' code unchanged."
+  },
+  "_test_marks_tools_rev.py": {
+   "class_agreed": true,
+   "subs_checked": 30,
+   "subs_wrong": [
+    "D1: one Romans vector dropped with no Revelation vector"
+   ],
+   "keeps_checked": 44,
+   "keeps_unjustified": [
+    "D3: two KEEPs, reason half false (the KEEPs stand)"
+   ],
+   "logic_change_ok": true,
+   "note": "Fixtures are chosen and sliced by code at run time. The offset check was loosened from '<= body length' to '< body length + 3' because the pmarks offsets count a start pilcrow (2:1 offset 41 = the index of the opening word; 2:8 offset 47 = index 46 + 1): a data question, used by no tool."
+  }
+ },
+ "predecessor_facts": {
+  "drives_logic": [],
+  "method": "the staged files equal a fresh adaptation; I read every diff hunk (96, 7, 4, 69) and every KEEP; the adapter's residual scan is 0; my AST scan finds no rom_lib, john_lib, cor_lib or dan_lib import (the test names cor_lib and dan_lib only inside its own guard regex and check)",
+  "in_comments_only": [
+   "check_marks.py: 'no paseq at 8:27' (a predecessor example in a kept comment)",
+   "rule ids selah_claim_in_jer, puncta_claim_in_ezek and ruling ids (lineage)",
+   "the test's PRED_TOTALS {357, 437, 879, 878, 433, 430}: a guard list"
+  ]
+ },
+ "fixture_slices": {
+  "greek_literals_typed": {
+   "check_marks.py": 0,
+   "normalize_greek_in_json.py": 0,
+   "run_validator_suite.py": 0,
+   "_test_marks_tools_rev.py": "1 line (484, NEITHER: a non-word for the in-neither-witness vector, unchanged from Romans)"
+  },
+  "how_resliced": "the test slices every Greek run at run time from the mirror witnesses, whose digests equal the pins; its own checks that each run stands where it says passed (1016/1016). Independently I sliced the standing clause from Rev_rp.txt 13:1 and Rev_sbl.txt 12:18, a cross-verse run on each face, the 15:4 run, and ran every verse of both witnesses through the normalizer",
+  "site_fixtures": [
+   "Rev.2.1",
+   "Rev.2.12",
+   "Rev.2.18",
+   "Rev.2.8",
+   "Rev.3.1",
+   "Rev.3.14",
+   "Rev.3.7",
+   "Rev.7.5",
+   "Rev.7.6",
+   "Rev.7.7",
+   "Rev.7.8"
+  ],
+  "exhaustive": {
+   "rows": 1212,
+   "expected_flagged": 613,
+   "mismatch": 0,
+   "first": [],
+   "rules": {
+    "paragraph_mark_claim": 613
+   }
+  },
+  "zone_vectors": {
+   "n": 47,
+   "mismatch": [],
+   "observe": {
+    "z12": false,
+    "z13": false,
+    "z20": true,
+    "h10": false
+   }
+  },
+  "measured_facts": {
+   "rp_sbl_counts": [
+    404,
+    405,
+    [
+     [
+      12,
+      18
+     ]
+    ],
+    []
+   ],
+   "chapters": 22,
+   "RPS": 65,
+   "RPS_on_ch1": [],
+   "RPM_minus_RPS": [
+    "Rev.2.1",
+    "Rev.3.1"
+   ],
+   "offs_total": 15,
+   "WEBS": 128,
+   "WEBM_entries": 13,
+   "WEBM_verses": 12,
+   "WEBM_minus_WEBS": [
+    "Rev.1.17",
+    "Rev.22.20"
+   ],
+   "SBL_sites": 264,
+   "SBL_12_18_site": true,
+   "signs": {
+    "U+2E00": 339,
+    "U+2E01": 1,
+    "U+2E02": 101,
+    "U+2E03": 101,
+    "U+2E04": 0,
+    "U+2E05": 0
+   },
+   "diffs": 262,
+   "fn": [
+    49,
+    55,
+    55
+   ],
+   "hebrew": [],
+   "dblbr": [],
+   "device_words": [],
+   "u037e": [
+    [
+     "sbl",
+     "15:4"
+    ]
+   ],
+   "om": [
+    false,
+    true,
+    [
+     [
+      "sbl_only_verse",
+      0
+     ],
+     [
+      "sbl_split_remainder",
+      0
+     ]
+    ]
+   ]
+  }
+ },
+ "suite_judgement": {
+  "fit": true,
+  "members": {
+   "citation_sweep.py": "the citation_sweep lane; absent, so dead and HARD RED (measured in both my runs)",
+   "normalize_greek_in_json.py": "T3",
+   "check_marks.py": "T3",
+   "check_web_quotes.py, check_refs_mirror.py, check_universals.py, ngram7.py, cap_sweep.py, check_register.py, check_role_tokens.py, check_placeholders.py": "T2, pinned, present and run"
+  },
+  "amendments": "dead members HARD, per-file normalizer runs (run_each), role_tokens HARD on FLAGS or ERROR, placeholders HARD on RED, E-01 on fixed > 0: all Romans' code, unchanged, and E-01 and the dead member measured live",
+  "language_zones": "out of scope, measured: language_of is Greek at all 404 WEB verses and None at 12:18; check_brief_vs_suite.py declares it out of scope for Rev and its selftest passes 6/6 against the staged suite"
+ },
+ "defects": [
+  {
+   "id": "D1",
+   "tool": "_test_marks_tools_rev.py",
+   "severity": "low (test coverage; the behaviour itself works)",
+   "finding": "A Romans behaviour was dropped without a Revelation vector. Romans' test carried the span-scoped SBL absence vector 'No SBL sign stands in this span.' (its doxology section). The Revelation test removes that section and re-points its other vectors, but no span-scoped SBL absence vector remains.",
+   "evidence": "count of 'SBL sign stands in this span' is 1 in Rom/tools/_test_marks_tools_rom.py and 0 in the staged test; every staged 'in this span' line is RP, WEB or a Hebrew class. My own vectors show the arm works: span 12:13-12:18 flagged, 7:5-7:8 as its sites predict. With the correction applied to a copy of the spec the adapter stages with residual_count 0 and the test passes 1017/1017 with 853 vectors.",
+   "exact_correction": {
+    "file": "SP\\Rev\\phase0_landed\\T3\\spec_t3.py",
+    "find": "span=\"%s-%s\" % (key(*TRIBES[0]), key(*TRIBES[0])))\\n# WEB mid-verse paragraphs at no WEB start",
+    "replace": "span=\"%s-%s\" % (key(*TRIBES[0]), key(*TRIBES[0])))\\ncmv(\"typed absence\", RC + \" (re-pointed: the span-scoped SBL absence, from the zone span of the test this one is ported from to 7:5-8)\", \"No SBL sign stands in this span.\", {\"false_mark_absence_claim\": any(key(*p) in SBL for p in TRIBES)}, span=SP7)\\n# WEB mid-verse paragraphs at no WEB start"
+   }
+  },
+  {
+   "id": "D2",
+   "tool": "normalize_greek_in_json.py",
+   "severity": "low (a false sentence; the behaviour fails closed)",
+   "finding": "The substituted letters_nfc docstring states a false fact about Revelation: 'Runs are letters, so it never sits inside one' (of U+037E). In SBLGNT 15:4 a GREEK_RUN run spans the U+037E. So a quote across it that carries U+003B instead (what NFC or NFD turns it into) is a HARD defect, labelled accent_mismatch by fix_string, and is never 'fixed'.",
+   "evidence": "GREEK_RUN over Rev_sbl.txt 15:4: 4 runs, 1 containing U+037E. A three-word slice across the mark: as printed ok/sbl; its NFC and NFD copies a defect. NFD of every SBLGNT verse: 930 fixed and 1 defect, at 15:4. The behaviour is Romans' own (unchanged code) and never passes a wrong byte; only the sentence is false. Whether such a copy should instead be a fixed case is a design question for the BOSS lane, outside a port.",
+   "exact_correction": {
+    "file": "SP\\Rev\\phase0_landed\\T3\\spec_t3.py",
+    "find": "in Revelation it stands in one SBLGNT verse, 15:4, which the T3 test lists). Runs are letters, so it never sits inside one.",
+    "replace": "in Revelation it stands in one SBLGNT verse, 15:4, which the T3 test lists). A run may span it (GREEK_RUN takes Greek punctuation), so a copy that carries the ASCII semicolon there is not the bytes of the witness: a defect, never fixed."
+   }
+  },
+  {
+   "id": "D3",
+   "tool": "_test_marks_tools_rev.py",
+   "severity": "minimal (KEEP reason text; no staged byte changes)",
+   "finding": "Two KEEPs share a reason whose first half is false: 'it asserts that rev_lib's empty SBL_ABSENT and WEB_EMPTY stay empty'. The staged test never reads those names; it only asserts that no staged tool uses them. T3's own adapter_run note says the data check that read them was removed at stage run 2, so the reason is stale. The KEEPs themselves are justified.",
+   "evidence": "SBL_ABSENT/WEB_EMPTY occur 6 times in the staged test, all on the two guard lines (832-833); rev_lib_parity for the test lists neither name. I measured both sets empty myself.",
+   "exact_correction": [
+    {
+     "file": "SP\\Rev\\phase0_landed\\T3\\spec_t3.py",
+     "find": "('uses neither SBL_ABSENT nor WEB_EMPTY',\n         \"the test's own guard: it asserts that rev_lib's empty SBL_ABSENT and WEB_EMPTY stay empty and that no staged tool uses them (brief Task 2)\"",
+     "replace": "('uses neither SBL_ABSENT nor WEB_EMPTY',\n         \"the test's own guard: it asserts that no staged tool uses rev_lib's SBL_ABSENT or WEB_EMPTY (brief Task 2); the test does not itself read them\""
+    },
+    {
+     "file": "SP\\Rev\\phase0_landed\\T3\\spec_t3.py",
+     "find": "('not used & {\"SBL_ABSENT\", \"WEB_EMPTY\"}',\n         \"the test's own guard: it asserts that rev_lib's empty SBL_ABSENT and WEB_EMPTY stay empty and that no staged tool uses them (brief Task 2)\"",
+     "replace": "('not used & {\"SBL_ABSENT\", \"WEB_EMPTY\"}',\n         \"the test's own guard: it asserts that no staged tool uses rev_lib's SBL_ABSENT or WEB_EMPTY (brief Task 2); the test does not itself read them\""
+    }
+   ]
+  },
+  {
+   "id": "J1",
+   "tool": "check_marks.py",
+   "severity": "for the BOSS lane (T3 disclosed it for the end review)",
+   "finding": "A named ABSENCE claim at a number that names no verse on its face passes silently. 'No SBL sign stands at 12:18.' (bare, web: or rp:) is not flagged although SBLGNT's 12:18 carries a sign, and 'No pilcrow stands at 22:22.' is not flagged. The staged test asserts the pass (three vectors expect false_mark_absence_claim False). Contract item 1 says a bare, web: or rp: claim at 12:18 is RED, 'never a pass'; item 3 asks only what the sbl: absence means. A chapter-scoped absence ('in chapter 12') also never reaches SBLGNT's 12:18.",
+   "evidence": "my vectors z12 and z13: no flag; z11 (sbl: form) flagged. The Romans tool behaved the same at its no-verse number (readings() empty, so nothing to find). A positive claim at the same numbers is flagged with its own note.",
+   "judgement": {
+    "options": [
+     "accept as ported behaviour: the bare ref is no verse, the refs and citation members own a bad ref, and the question is already named for the Fable end review",
+     "require a substitution: a named absence whose number has no reading on its face is flagged with the no-verse note (and the three test vectors flip), so that no claim at a bare 12:18 passes",
+     "accept now and require the chapter-scope and bare-absence cases as one fix-up item before the first writer wave"
+    ]
+   }
+  }
+ ],
+ "defect_count": {
+  "with_exact_correction": 3,
+  "judgement": 1,
+  "total": 4
+ },
+ "corrections_tested": "the four find strings each occur exactly once in the landed spec (counted on its raw bytes). Applied to a copy (sha256 c4fe471a6ad41005f1a819a8b21f5bb5b0dbbe0be97ac40e37e3890999d85d69) the adapter stages with residual_count 0; check_marks.py and run_validator_suite.py are unchanged; the test passes 1017/1017 with 853 vectors; selftest 32/32; brief_vs_suite PASS. The find and replace strings are raw file text: inside the spec's single-quoted literals a line break is the two characters backslash and n.",
+ "what_i_could_not_verify": [
+  "what lane T3 wrote or did not write outside its OUT (REPORTED only)",
+  "citation_sweep.py and a GREEN suite run (the member is not installed)",
+  "the T2 members' own correctness (run, not reviewed)",
+  "real campaign rows (none exist yet)",
+  "the spec was read through its effect (every diff hunk of the four staged files against their Romans sources) and through every KEEP with its reason, not as raw text line by line; the staged test and check_marks were read in the changed ranges and the diff, not every unchanged line",
+  "rev_lib's selftest (forbidden) and the unchanged puncta/clause helpers beyond their behaviour on my vectors"
+ ],
+ "state_of_my_out": "OUT\\spec_t3.py and OUT\\stage now hold the CORRECTED copy and its stage, and the mirror's Rev\\tools holds those corrected staged files; the landed files in SP were only read",
+ "e19_selfreport": {
+  "listing": false,
+  "glob": false,
+  "recursive_search": false,
+  "existence_check": false,
+  "detail": "every path opened by its exact name from the brief or my own OUT; Grep was used once on one named file; directories created inside OUT only"
+ },
+ "tool_calls_used": "about 43 of about 50; adapter stage runs: 2 (landed copy, corrected copy)",
+ "limit": "no git, no receipt, no registry, no write outside OUT, no pinned file run in place except the adapter in its allowed form; the other check lane was neither sought nor seen"
+}

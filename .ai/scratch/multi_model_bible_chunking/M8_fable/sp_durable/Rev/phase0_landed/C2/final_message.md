@@ -1,0 +1,14 @@
+# Lane C2 final message (rev_strategy_check_c2_a1#e1; Fable CHECKER, OW-42)
+- c2_independent_reading.json sha256, recorded before Stage B: 9e5952fcfd15d8abb310415d844fda9d2a28b0518944514f5f8b1d62a92ac338
+- Verdict: not_fit (by the brief's rule: a DEFECT stands). No defect is against the spine.
+- Seams: 37 parent seams graded; SUPPORTED 22, ARGUABLE 15, UNSUPPORTED 0. All 37 are seams of my Stage A reading; all my major seams are parent seams.
+- DEFECT count: 9. By kind: evidence 1; consistency_of_conventions 3; pre_decided_rows 1; voice_extent_and_speaker 2; reception_wording 1; witness_disclosure 1.
+- Exact corrections: D4, D5, D6. Judgement: D1, D2, D3, D7, D8, D9.
+- D1: no chapter's first verse has an RP verse-start pilcrow (0 of 22), yet the md counts 'no pilcrow' there against seams.
+- D2: §7 ties 19:21/20:1 to the §6 rule, which binds C seams; the seam is graded B and has no recorded rival.
+- D3: one row per septet member pre-decides rows. D4: rule 6 'first of these signals' misreads 12:12.
+- D5: 'the sealed multitude'. D6: speaker of 19:9-19:10 settled by a title. D7: §8 points to §3, §5, §6.
+- D8: C1 refuses rows the md requires (3:14, 11:15, 11:14, 22:21). D9: RP and WEB differ in person at 5:10; undisclosed.
+- strategy_check_c2.json sha256: 6082759ae24273136839c49ef9a39408ef43849464ed091fd80c6aa273b49ed1
+- Status: complete; next cursor: none. I ran no listing and no glob.
+- I wrote only in OUT; I ran no git, wrote no receipt and touched no registry.

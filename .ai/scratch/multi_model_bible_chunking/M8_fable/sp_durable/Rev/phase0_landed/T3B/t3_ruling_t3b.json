@@ -1,0 +1,377 @@
+{
+ "schema": "t3_ruling_t3b.v1",
+ "attempt_id": "rev_p0_t3_ruling_t3b_a1",
+ "execution_id": "rev_p0_t3_ruling_t3b_a1#e1",
+ "role": "Fable BOSS (OW-42)",
+ "model": "claude-fable-5-2 (as the environment reports it)",
+ "ruling": "ACCEPT_WITH_CORRECTIONS",
+ "reason": "The port is faithful and its logic changes are right: both blind lanes reproduced the stage byte for byte, the self-tests and the test pass, and no substitution lets a wrong verdict through. Five exact corrections precede install: three small ones from T3A2 (a dropped vector, a false docstring sentence, a stale KEEP reason in two places) and one logic correction of mine for T3A1's false GREEN in rule 2, with two regression vectors. All five apply as unique find-and-replace edits to the landed spec; my copy stages with residual 0, selftest 32/32, test 1020/1020, brief_vs_suite PASS. No fix-up round is needed for install. One conditional rework (I11) is tied to citation_sweep's landing and must close before the first writer wave.",
+ "items": [
+  {
+   "id": "I01",
+   "source": "T3A1",
+   "finding": "T3A1 D1: rule 2 (symmetry) false GREEN. The row's own span string counts as the verse number that discloses an RP pilcrow, so any RP claim within 160 characters of the span field discloses the span's first and last verse.",
+   "ruling": "UPHELD",
+   "reason": "Measured on the landed tool: K05 and S9 pass GREEN with the onset and interior RP starts named nowhere in prose. Fail-open on the common case (most Revelation rows open at an RP start). Inherited unchanged from the Romans source, so it is not lane T3's error, but it is a wrong verdict in the tool to be installed and an exact, tested correction exists. I also found the same leak through the refs tail (text = prose + refs): row REFS on the landed tool is flagged only for 1:9, so 1:4 and 1:8 were disclosed by the refs alone. Correction C5 closes both: a verse number discloses only when it stands in prose outside the span string and before the refs tail.",
+   "evidence": {
+    "landed": {
+     "K05": [
+      "GREEN"
+     ],
+     "K05ctl": [
+      "GREEN"
+     ],
+     "S9": [
+      "GREEN"
+     ],
+     "REFS": [
+      "mark_symmetry_gap:Rev.1.9"
+     ],
+     "REFSctl": [
+      "GREEN"
+     ],
+     "LONG": [
+      "mark_symmetry_gap:Rev.1.4",
+      "mark_symmetry_gap:Rev.1.8"
+     ]
+    },
+    "corrected": {
+     "K05": [
+      "mark_symmetry_gap:Rev.1.4",
+      "mark_symmetry_gap:Rev.1.8"
+     ],
+     "K05ctl": [
+      "GREEN"
+     ],
+     "S9": [
+      "mark_symmetry_gap:Rev.2.8"
+     ],
+     "REFS": [
+      "mark_symmetry_gap:Rev.1.4",
+      "mark_symmetry_gap:Rev.1.8",
+      "mark_symmetry_gap:Rev.1.9"
+     ],
+     "REFSctl": [
+      "GREEN"
+     ],
+     "LONG": [
+      "mark_symmetry_gap:Rev.1.4",
+      "mark_symmetry_gap:Rev.1.8"
+     ]
+    },
+    "regression_vectors": "two vectors added by C1 (span opening at an RP start with a numberless RP claim: gap True; the control naming the verse: gap False); test 1020/1020 with them"
+   },
+   "measured_by_me": true,
+   "exact_correction": {
+    "file": "SP\\Rev\\phase0_landed\\T3\\spec_t3.py",
+    "find": "                want_dir.setdefault(k_, td_)\\n            rp_claims = [mm for t, mm in claims if t == \"RP\"]\\n            for ref, (types, direction) in want_dir.items():\\n                _, c, v = ref.split(\".\")\\n                near = re.compile(rf\"{re.escape(ref)}|\\\\b{c}[:.]{v}\\\\b\")\\n                disclosed = any(n_.start() - 160 <= r_.start() and r_.end() <= n_.end() + 160\\n                                for n_ in near.finditer(text) for r_ in rp_claims)",
+    "replace": "                want_dir.setdefault(k_, td_)\\n            rp_claims = [mm for t, mm in claims if t == \"RP\"]\\n            # Rev T3B (BOSS ruling on T3A1 D1; a logic change): the span field and the refs tail of a row name its seam verses on\\n            # every row, so a verse number standing there discloses nothing. Only a number in the prose, outside the span string, counts\\n            t3b_span = row.get(\"span\") if isinstance(row.get(\"span\"), str) else \"\"\\n            t3b_own = [(i_.start(), i_.end()) for i_ in re.finditer(re.escape(t3b_span), text)] if t3b_span else []\\n            t3b_own.append((len(prose_of(row)), len(text)))\\n            for ref, (types, direction) in want_dir.items():\\n                _, c, v = ref.split(\".\")\\n                near = re.compile(rf\"{re.escape(ref)}|\\\\b{c}[:.]{v}\\\\b\")\\n                disclosed = any(n_.start() - 160 <= r_.start() and r_.end() <= n_.end() + 160\\n                                for n_ in near.finditer(text) for r_ in rp_claims\\n                                if not any(a_ <= n_.start() and n_.end() <= b_ for a_, b_ in t3b_own))"
+   },
+   "note": "C5 is a logic change written by this BOSS lane and checked by this lane alone (stage, selftest 32/32, test 1020/1020, 13 dispute rows). OW-19: the K1/K2 toolkit review lanes must take C5 as a named target, against the real row schema."
+  },
+  {
+   "id": "I02",
+   "source": "T3A1",
+   "finding": "T3A1 D2: 'majuscule' and 'minuscule' are flagged as Hebrew special-letter claims (large_letter_claim_in_jer, small_letter_claim_in_jer); in a Greek book they name manuscript classes.",
+   "ruling": "ROUTED_TO_END_REVIEW",
+   "reason": "True behaviour (measured: row D2 flags on landed and corrected). It fails safe (a false RED, cured by rewording), it is inherited by every Greek book of the queue (class question, OW-30 P2), and the special-letter arm itself is contract item 4. No pinned witness supports a row's statement about a named majuscule or minuscule, so the flag also stops an unsourced claim. Not a ground to hold the install. writer-brief binding (orchestrator): do not use the words majuscule or minuscule.",
+   "evidence": {
+    "landed": [
+     "large_letter_claim_in_jer:"
+    ],
+    "corrected": [
+     "large_letter_claim_in_jer:"
+    ]
+   },
+   "measured_by_me": true
+  },
+  {
+   "id": "I03",
+   "source": "T3A1",
+   "finding": "T3A1 D3: the absence vocabulary (_MW, ABSENCE) is narrower than the claim vocabulary (MARK_CLAIM), so a true denial worded 'no WEB section break', 'no SBL variant site', 'no Robinson-Pierpont pilcrow' or 'does not print a pilcrow' is flagged as a positive claim.",
+   "ruling": "ROUTED_TO_END_REVIEW",
+   "reason": "True behaviour (measured: row D3 flags). Fails safe, inherited, class-level. writer-brief binding (orchestrator): write a denial only as 'no pilcrow', 'no RP pilcrow', 'no WEB paragraph', 'no SBL sign', 'no critical sign' or '<mark> is absent'.",
+   "evidence": {
+    "landed": [
+     "paragraph_mark_claim:Rev.1.5"
+    ],
+    "corrected": [
+     "paragraph_mark_claim:Rev.1.5"
+    ]
+   },
+   "measured_by_me": true
+  },
+  {
+   "id": "I04",
+   "source": "T3A1",
+   "finding": "T3A1 D4: a decimal such as '3.5' is read as verse 3:5 (RANGE_NUM, PUNCTA_NUM): a false RED on a claim, and an absence phrase scoped to 3:5 instead of the span (fail-open).",
+   "ruling": "ROUTED_TO_END_REVIEW",
+   "reason": "True behaviour (measured on the landed tool: row D4, a false denial of the RP start at 11:14, passes GREEN; the same row with the duration in words is flagged). After C5 the RP case no longer passes: the row is flagged mark_symmetry_gap at 11:14. A WEB or SBL absence phrase with a decimal in its clause can still be scoped away from its span; that needs a decimal in a row, and tightening the number pattern would touch every ported vector (a redesign, not a port). writer-brief binding (orchestrator): never write a decimal number in a row; durations in words ('three and a half days') or as counted in the text (1,260 days, 42 months). Orchestrator gate named: before each merge, scan row prose for a dotted digit pair not preceded by 'Rev.' and hand-inspect any hit.",
+   "evidence": {
+    "landed": {
+     "D4": [
+      "GREEN"
+     ],
+     "D4words": [
+      "false_mark_absence_claim:span_interior"
+     ]
+    },
+    "corrected": {
+     "D4": [
+      "mark_symmetry_gap:Rev.11.14"
+     ],
+     "D4words": [
+      "false_mark_absence_claim:span_interior",
+      "mark_symmetry_gap:Rev.11.14"
+     ]
+    }
+   },
+   "measured_by_me": true
+  },
+  {
+   "id": "I05",
+   "source": "T3A1",
+   "finding": "T3A1 O1: the normalizer's mention tier keeps breathings (strip_accents removes tone marks only), so a bare lemma typed without its breathing is a HARD defect.",
+   "ruling": "DISMISSED",
+   "reason": "Not a defect: it is the substrate's reading, fails closed, and T3A2's diff shows no logic change in the normalizer. writer-brief binding (orchestrator): never type Greek; slice it from the witness.",
+   "evidence": "T3A1 normalizer run 16; T3A2 normalize_greek_in_json.py: code identical to Romans but for the book token",
+   "measured_by_me": false
+  },
+  {
+   "id": "I06",
+   "source": "T3A1",
+   "finding": "T3A1 O2: a span that names 12:18 or a number past a chapter's end is trimmed to WEB verses without a flag by check_marks (T3's crash guard).",
+   "ruling": "DISMISSED",
+   "reason": "The contract asks 'never a crash'; a span that names no verse is a citation-face fault that the refs and citation members own. Whether one of them flags it is unverified until citation_sweep lands: it is the fourth row of the deferred check (see deferred_selftests), and falls under I11's conditional rework if nothing flags it.",
+   "evidence": "T3A1 rows F11, F12, H05, H06, M04",
+   "measured_by_me": false
+  },
+  {
+   "id": "I07",
+   "source": "T3A1",
+   "finding": "T3A1 O3: a claim that a paragraph BEGINS at 2:1 or 3:1 cannot be told from a claim of the mid-verse pilcrow inside it.",
+   "ruling": "ROUTED_TO_END_REVIEW",
+   "reason": "A limit of mark typing by number, stated in the contract's mid-verse rule; it belongs with T3's own end-review item on mid-verse keying. writer-brief binding (orchestrator): at a letter opening say 'mid-verse' or 'inside' when the pilcrow before Tade legei is meant.",
+   "evidence": "T3A1 O3; T3 for_fable_end_review item 7",
+   "measured_by_me": false
+  },
+  {
+   "id": "I08",
+   "source": "T3A2",
+   "finding": "T3A2 D1: the Romans test's span-scoped SBL absence vector was dropped with no Revelation vector.",
+   "ruling": "UPHELD",
+   "reason": "Contract Task 2 (every Romans fixture re-pointed). T3A2's correction, applied in my copy, stages with residual 0 and the vector passes. C1 is T3A2's find with its replace extended by my two regression vectors for I01, at the same insertion point.",
+   "evidence": "my stage: test 1020/1020, 855 vectors, 758 ported (landed: 1016, 852, 757)",
+   "measured_by_me": true,
+   "exact_correction": {
+    "file": "SP\\Rev\\phase0_landed\\T3\\spec_t3.py",
+    "find": "span=\"%s-%s\" % (key(*TRIBES[0]), key(*TRIBES[0])))\\n# WEB mid-verse paragraphs at no WEB start",
+    "replace": "span=\"%s-%s\" % (key(*TRIBES[0]), key(*TRIBES[0])))\\ncmv(\"typed absence\", RC + \" (re-pointed: the span-scoped SBL absence, from the zone span of the test this one is ported from to 7:5-8)\", \"No SBL sign stands in this span.\", {\"false_mark_absence_claim\": any(key(*p) in SBL for p in TRIBES)}, span=SP7)\\ncmv(\"symmetry\", C + \" (T3B ruling on T3A1 D1: the span field of a row discloses nothing by itself)\", \"A pilcrow opens the next unit.\", {\"mark_symmetry_gap\": True}, span=\"%s-%s\" % (key(*rp_int), key(rp_int[0], rp_int[1] + 2)))\\ncmv(\"symmetry\", C + \" (T3B ruling on T3A1 D1: the control, the onset start named in prose)\", \"RP pilcrow at %s opens the unit.\" % cv(rp_int), {\"mark_symmetry_gap\": False, \"paragraph_mark_claim\": False}, span=\"%s-%s\" % (key(*rp_int), key(rp_int[0], rp_int[1] + 2)))\\n# WEB mid-verse paragraphs at no WEB start"
+   }
+  },
+  {
+   "id": "I09",
+   "source": "T3A2",
+   "finding": "T3A2 D2: the substituted letters_nfc docstring says 'Runs are letters, so it never sits inside one' of U+037E; false at SBLGNT 15:4.",
+   "ruling": "UPHELD",
+   "reason": "A substitution must state a true Revelation fact. U+037E stands in 1 SBLGNT verse(s): [('Rev.15.4', 1)] (verse, GREEK_RUN runs that span it). The behaviour is unchanged and fails closed; only the sentence changes. Whether an ASCII-semicolon copy should instead count as 'fixed' is a design question, routed to the end review by name.",
+   "evidence": "U+037E stands in 1 SBLGNT verse(s): [('Rev.15.4', 1)] (verse, GREEK_RUN runs that span it)",
+   "measured_by_me": true,
+   "exact_correction": {
+    "file": "SP\\Rev\\phase0_landed\\T3\\spec_t3.py",
+    "find": "in Revelation it stands in one SBLGNT verse, 15:4, which the T3 test lists). Runs are letters, so it never sits inside one.",
+    "replace": "in Revelation it stands in one SBLGNT verse, 15:4, which the T3 test lists). A run may span it (GREEK_RUN takes Greek punctuation), so a copy that carries the ASCII semicolon there is not the bytes of the witness: a defect, never fixed."
+   }
+  },
+  {
+   "id": "I10",
+   "source": "T3A2",
+   "finding": "T3A2 D3: two KEEPs give a reason whose first half is false (the test does not read SBL_ABSENT or WEB_EMPTY; it asserts only that no staged tool uses them).",
+   "ruling": "UPHELD",
+   "reason": "A KEEP reason must be true (contract: a KEEP is re-justified, never carried). No staged byte changes: the staged test differs from the landed one only by C1.",
+   "evidence": "T3A2 D3 (6 occurrences, all on the two guard lines); my stage shows run_validator_suite.py unchanged and residual 0 with the corrected reasons",
+   "measured_by_me": false,
+   "exact_correction": [
+    {
+     "file": "SP\\Rev\\phase0_landed\\T3\\spec_t3.py",
+     "find": "('uses neither SBL_ABSENT nor WEB_EMPTY',\n         \"the test's own guard: it asserts that rev_lib's empty SBL_ABSENT and WEB_EMPTY stay empty and that no staged tool uses them (brief Task 2)\"",
+     "replace": "('uses neither SBL_ABSENT nor WEB_EMPTY',\n         \"the test's own guard: it asserts that no staged tool uses rev_lib's SBL_ABSENT or WEB_EMPTY (brief Task 2); the test does not itself read them\""
+    },
+    {
+     "file": "SP\\Rev\\phase0_landed\\T3\\spec_t3.py",
+     "find": "('not used & {\"SBL_ABSENT\", \"WEB_EMPTY\"}',\n         \"the test's own guard: it asserts that rev_lib's empty SBL_ABSENT and WEB_EMPTY stay empty and that no staged tool uses them (brief Task 2)\"",
+     "replace": "('not used & {\"SBL_ABSENT\", \"WEB_EMPTY\"}',\n         \"the test's own guard: it asserts that no staged tool uses rev_lib's SBL_ABSENT or WEB_EMPTY (brief Task 2); the test does not itself read them\""
+    }
+   ]
+  },
+  {
+   "id": "I11",
+   "source": "both",
+   "finding": "T3A2 J1, T3A1 O4, T3 end-review items 2 and 3: a named absence at a number that names no verse on its face ('No SBL sign stands at 12:18.' bare, web: or rp:; 'No pilcrow stands at 22:22.') passes silently, and the staged test asserts the pass; a chapter-scoped absence never reaches SBLGNT's 12:18.",
+   "ruling": "UPHELD",
+   "reason": "Measured: rows J1bare and J1past pass and J1sbl is flagged, on landed and corrected tools alike. Measured further (neither lane did): in the staged suite on two rows citing a bare 12:18 in prose, none of the 10 members present flags it (refs_mirror GREEN, universals GREEN, register GREEN); citation_sweep is pending and could not be run. The contract's letter is met (item 1 binds the claim arm; item 3 asks only what the sbl: absence means), so this is not lane T3's defect and does not hold the install. But at the one seam where this book is hardest, a false denial about SBLGNT's 12:18 can pass every member I could run. It is not left to the campaign's end.",
+   "evidence": {
+    "check_marks": {
+     "J1bare": [
+      "GREEN"
+     ],
+     "J1sbl": [
+      "false_mark_absence_claim:named_interior"
+     ],
+     "J1past": [
+      "GREEN"
+     ]
+    },
+    "suite_on_bare_12_18": "per_check: refs_mirror GREEN, universals GREEN, register GREEN, mark_symmetry FLAGS (only the onset seam 12:13, by C5), citation_sweep ERROR (absent)"
+   },
+   "measured_by_me": true,
+   "rework": "CONDITIONAL, and before the first writer wave, not before install. When citation_sweep lands, the orchestrator runs the full suite on OUT\\suite\\j1_deferred_rows.jsonl (4 rows). If citation_sweep (or any member) flags every one of the four rows for its no-verse number, I11 and I06 are closed with that receipt and no fix-up round is spent. If any row passes, one fix-up item is required (OW-40 round 1 of 2), an Opus build lane checked by two blind Fable lanes: in check_marks' named-absence arm, a named number with no reading on the claim's face (claim_readings empty) is flagged with the no-verse note, the three test vectors that assert the pass (staged test lines 267 and 290, three faces) flip, and a chapter-scoped SBL absence over chapter 12 reads SBLGNT's 12:18. Until closed: writer-brief binding (orchestrator): any statement about SBLGNT's 12:18 is written sbl:Rev.12.18, never bare."
+  },
+  {
+   "id": "I12",
+   "source": "dispute",
+   "finding": "T3A2 says nothing but J1 lets a wrong mark claim pass; T3A1's D1 is a false GREEN.",
+   "ruling": "UPHELD",
+   "reason": "Settled for T3A1 by measurement (I01). T3A2's method compares the port with its Romans source, so a defect inherited unchanged is invisible to it; its sentence overreached its method. No further remedy beyond C5.",
+   "evidence": "I01",
+   "measured_by_me": true,
+   "exact_correction": {
+    "file": "SP\\Rev\\phase0_landed\\T3\\spec_t3.py",
+    "find": "                want_dir.setdefault(k_, td_)\\n            rp_claims = [mm for t, mm in claims if t == \"RP\"]\\n            for ref, (types, direction) in want_dir.items():\\n                _, c, v = ref.split(\".\")\\n                near = re.compile(rf\"{re.escape(ref)}|\\\\b{c}[:.]{v}\\\\b\")\\n                disclosed = any(n_.start() - 160 <= r_.start() and r_.end() <= n_.end() + 160\\n                                for n_ in near.finditer(text) for r_ in rp_claims)",
+    "replace": "                want_dir.setdefault(k_, td_)\\n            rp_claims = [mm for t, mm in claims if t == \"RP\"]\\n            # Rev T3B (BOSS ruling on T3A1 D1; a logic change): the span field and the refs tail of a row name its seam verses on\\n            # every row, so a verse number standing there discloses nothing. Only a number in the prose, outside the span string, counts\\n            t3b_span = row.get(\"span\") if isinstance(row.get(\"span\"), str) else \"\"\\n            t3b_own = [(i_.start(), i_.end()) for i_ in re.finditer(re.escape(t3b_span), text)] if t3b_span else []\\n            t3b_own.append((len(prose_of(row)), len(text)))\\n            for ref, (types, direction) in want_dir.items():\\n                _, c, v = ref.split(\".\")\\n                near = re.compile(rf\"{re.escape(ref)}|\\\\b{c}[:.]{v}\\\\b\")\\n                disclosed = any(n_.start() - 160 <= r_.start() and r_.end() <= n_.end() + 160\\n                                for n_ in near.finditer(text) for r_ in rp_claims\\n                                if not any(a_ <= n_.start() and n_.end() <= b_ for a_, b_ in t3b_own))"
+   }
+  },
+  {
+   "id": "I13",
+   "source": "dispute",
+   "finding": "T3A1 says a Hebrew-lineage fact still drives logic (majuscule, minuscule); T3A2 reports no predecessor fact driving logic and 60 KEEPs justified.",
+   "ruling": "DISMISSED",
+   "reason": "Dismissed as a ground against the port: the special-letter arm with an empty site set is what contract item 4 orders, and T3A2's KEEP judgement stands. The over-reach of two words in that arm's vocabulary is real and is routed under I02.",
+   "evidence": "I02; BRIEF_T3.md item 4",
+   "measured_by_me": true
+  },
+  {
+   "id": "I14",
+   "source": "T3A1",
+   "finding": "T3A1's unexpected verdicts H05/S4, J10 and L00/S5 (its own expectation errors, self-declared).",
+   "ruling": "DISMISSED",
+   "reason": "The tool is right on each: a span trimmed to 22:21 and the span 1:1-1:3 each hold an undisclosed RP start duty, and L00 is D4 seen through rule 2. The lane declared them as its own row errors.",
+   "evidence": "T3A1 adversarial_summary: unexpected_my_row_errors 3",
+   "measured_by_me": false
+  },
+  {
+   "id": "I15",
+   "source": "T3",
+   "finding": "T3's remaining end-review items: the SBL span-scoped disclosure duty is not carried; the denial fix for selah, special letters and fabricated segs is predecessor-wide; ngram7's Revelation inventory is unmeasured by T3; pmarks mid-verse offsets counting the start pilcrow is INFERRED; mid-verse keying is a new rule for this book.",
+   "ruling": "ROUTED_TO_END_REVIEW",
+   "reason": "Each is a class or grade question (OW-28) and none is a contract breach: the contract forbids inventing a disclosure duty Romans' tool does not carry, both lanes found the logic changes right (T3A2: 1212 exhaustive claim rows and 47 zone rows, 0 mismatches; T3A1: mid-verse rows as contracted), and the offsets drive no tool logic (only one test check reads them).",
+   "evidence": "T3 report for_fable_end_review; T3A2 clauses L1-L6",
+   "measured_by_me": false
+  }
+ ],
+ "counts": {
+  "UPHELD": 6,
+  "DISMISSED": 4,
+  "ROUTED_TO_END_REVIEW": 5
+ },
+ "corrections_apply_order": [
+  "C1",
+  "C2",
+  "C3a",
+  "C3b",
+  "C5"
+ ],
+ "corrections_note": "Apply to the landed spec (sha256 c7a7b9fe3ee28762a9849c5f960dc7e5adb901c05c071f5996dffa0b28e72452) in this order; each find occurs exactly once in the landed raw bytes and exactly once at its turn. The strings are raw file text: inside the spec's single-quoted literals a line break is the two characters backslash and n. The same list, machine-readable, is OUT\\corrections.json; the corrected copy is OUT\\spec_t3.py.",
+ "expected_corrected_spec_sha256": "ad4355aa4ab04a4d4e0ee5a07d45a831866a523beae7ec1969dc3d651e32c09c",
+ "expected_staged_sha256": {
+  "check_marks.py": "e9733871068020daa023eb6b4ab88bd1a8f8d1a0b2cee9b69511bac580506537",
+  "normalize_greek_in_json.py": "c77b97343afc07f801e37c714ab5e2bced983505f0240e457f411157a20c151e",
+  "run_validator_suite.py": "d3c6a7db5e46a0917cd28805b01e1173530781146c1d9bfa98ba4acfdd2ceb62",
+  "_test_marks_tools_rev.py": "ac61092ac44e9f67e19bdf41965b280416c5d3614331757c8fbb46b9b907c392"
+ },
+ "expected_after_restage": {
+  "residual_count": 0,
+  "check_marks --marks3d-selftest": "32/32",
+  "_test_marks_tools_rev.py": "1020/1020 checks, 855 vectors, 758 ported",
+  "check_brief_vs_suite --selftest": "PASS, 6 cases"
+ },
+ "suite_member_list": {
+  "ruling": "FIT",
+  "members": 11,
+  "detail": "8 from T2 (present, pinned), check_marks.py and normalize_greek_in_json.py from T3, citation_sweep.py pending its lane and therefore a dead member and HARD RED (measured in my run too). Romans' amendments are unweakened (T3A2: the runner's code is Romans' unchanged; my stage leaves its sha256 at the landed d3c6a7db...). language_zones out of scope, measured by T3A2 and declared by check_brief_vs_suite (selftest PASS in my mirror)."
+ },
+ "deferred_selftests": [
+  "run_validator_suite.py on a clean row: a GREEN run is impossible until citation_sweep.py lands (dead member, HARD RED); re-run when it lands. This does not block acceptance.",
+  "check_brief_vs_suite.py --selftest in the real tree after install (it passes 6/6 in my mirror against the corrected staged suite).",
+  "I11/I06 deferred check: the full suite on OUT\\suite\\j1_deferred_rows.jsonl once citation_sweep lands; every row must be flagged for its no-verse number."
+ ],
+ "lane_quality": {
+  "T3A1": {
+   "did_what_brief_asked": true,
+   "gaps": [
+    "did not test T3's own bare-12:18 absence item with a row (declared as O4)",
+    "3 of its 17 unexpected verdicts were its own expectation errors (declared)",
+    "gave no exact correction for D1 although a unique find exists (the new rule-2 text is unique from 'want_dir.setdefault' on)",
+    "did not notice that the refs tail leaks into rule 2 as the span field does"
+   ]
+  },
+  "T3A2": {
+   "did_what_brief_asked": true,
+   "gaps": [
+    "its summary sentence that only J1 lets a wrong mark claim pass overreached a method that cannot see inherited defects (I12)",
+    "read the spec through its diffs and KEEPs, not whole as raw text (declared)",
+    "did not ask whether another suite member covers J1",
+    "left its OUT holding the corrected copy (declared; the landed files in SP are untouched)"
+   ]
+  }
+ },
+ "gaps_closed_by_me": [
+  "the refs-tail leak in rule 2, the same defect as T3A1 D1 by another door (measured on the landed tool, closed by C5)",
+  "whether any present suite member flags a bare 12:18 (measured: none of 10)",
+  "a unique exact correction for T3A1 D1, staged and tested",
+  "T3A2's four corrections re-applied and re-staged independently of T3A2's own copy",
+  "T3A2's 15:4 fact re-measured"
+ ],
+ "gaps_named_not_closed": [
+  "other proximity doors into rule 2: any other field of the real row that names a seam verse (a title or id carrying '1:4') still discloses; the real row schema is not pinned, so K1/K2 take this with C5",
+  "_audit_book_token_transform.py was run by no lane (the orchestrator's)",
+  "citation_sweep and a GREEN suite run",
+  "my regression vector's failure on the LANDED tool is INFERRED from rows K05 and S9 (same mechanism), not run as a vector"
+ ],
+ "fixup_required": false,
+ "fixup_scope": "None for install. Conditional only: the I11 item, if the deferred check after citation_sweep lands shows a row passing.",
+ "writer_brief_bindings": [
+  "do not use the words majuscule or minuscule.",
+  "write a denial only as 'no pilcrow', 'no RP pilcrow', 'no WEB paragraph', 'no SBL sign', 'no critical sign' or '<mark> is absent'.",
+  "never write a decimal number in a row; durations in words ('three and a half days') or as counted in the text (1,260 days, 42 months). Orchestrator gate named: before each merge, scan row prose for a dotted digit pair not preceded by 'Rev.' and hand-inspect any hit.",
+  "never type Greek; slice it from the witness.",
+  "at a letter opening say 'mid-verse' or 'inside' when the pilcrow before Tade legei is meant.",
+  "I01: every RP start at a row's onset seam, interior or close seam, and every mid-verse pilcrow in the span, is named by its verse number in prose next to an RP claim; the span field no longer discloses it",
+  "I11: any statement about SBLGNT's 12:18 is written sbl:Rev.12.18, never bare"
+ ],
+ "what_i_could_not_verify": [
+  "spec_t3.py lines 87-391 (the suite and test SUBS and the KEEP table) were not read as raw text: the file is about 67 thousand tokens and my reader stops at 25 thousand a page. I read lines 1-86 whole (every check_marks and normalizer substitution), the three suite substitutions through a script, and the rest through its effect (stage, test) and T3A2's findings",
+  "T3A2's judgement that each of 112 KEEP reasons is true, beyond D3 (REPORTED)",
+  "citation_sweep.py; a GREEN suite; real campaign rows and their field layout",
+  "the unchanged Romans lines of check_marks beyond the ranges I read (84-110, 432-446, 690-716, 738-790, 900-972)",
+  "the landed staged copies were never run in place; the landed bytes were run only as digest-verified copies in my mirror",
+  "the model that ran this lane beyond what the environment states"
+ ],
+ "inputs": {
+  "brief_sha256": "9204f3fe206e18701aaa404974b2ad872786692ce383a226c4ffdac1f2a28d1c",
+  "pinned_inputs_checked": 47,
+  "pinned_mismatches": 0,
+  "pins_file": "pins_verified.json"
+ },
+ "authority_check": "OW-36 (ledger lines 3412-3434) and OW-42 (lines 3974-4012) read and found as the launch message states",
+ "stage_runs": {
+  "used": 1,
+  "allowed": 2,
+  "command": "python -B Rev\\tools\\_adapt_tools_rev.py --stage OUT\\stage --extra-spec OUT\\spec_t3.py (cwd SP), run once as its own command, never with --install"
+ },
+ "e19_selfreport": "I ran no listing and no glob, no recursive search and no existence check. Every path was opened by its exact name. grep and sed were used only on single named files inside my mirror.",
+ "tool_calls_used": "about 30 of about 40",
+ "limit": "A ruling on the evidence of two check lanes and my own 13 dispute rows, 2 suite rows and one stage. No git, no receipt, no registry, no write outside OUT, no --install. C5 is a logic change checked by this lane alone until K1/K2 take it.",
+ "next_cursor": null,
+ "status": "complete"
+}

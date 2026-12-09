@@ -1,0 +1,1171 @@
+{
+ "normalizer_runs": [
+  {
+   "tool": "normalize_greek_in_json.py",
+   "id": "01",
+   "rows": "Ἀποκάλυψις Ἰησοῦ χριστοῦ, ἣν ἔδωκεν",
+   "mode": "dry-run",
+   "why": "control: RP 1:1 opening as printed",
+   "expected": {
+    "ok": 1,
+    "fixed": 0,
+    "defect_count": 0,
+    "exit": 0,
+    "ok_sources": {
+     "rp": 1
+    }
+   },
+   "actual": {
+    "ok": 1,
+    "fixed": 0,
+    "sbl_unsigned": 0,
+    "mention": 0,
+    "defect_count": 0,
+    "ok_sources": {
+     "rp": 1
+    },
+    "exit": 0,
+    "defects": [],
+    "file_changed": false
+   },
+   "agree": true
+  },
+  {
+   "tool": "normalize_greek_in_json.py",
+   "id": "02",
+   "rows": "Ἀποκάλυψις Ἰησοῦ χριστοῦ, ἣν ἔδωκεν",
+   "mode": "dry-run",
+   "why": "NFD-only run, dry run: fixed, file untouched",
+   "expected": {
+    "ok": 0,
+    "fixed": 1,
+    "defect_count": 0,
+    "exit": 0,
+    "ok_sources": {
+     "fixed_from_rp": 1
+    },
+    "file_changed": false
+   },
+   "actual": {
+    "ok": 0,
+    "fixed": 1,
+    "sbl_unsigned": 0,
+    "mention": 0,
+    "defect_count": 0,
+    "ok_sources": {
+     "fixed_from_rp": 1
+    },
+    "exit": 0,
+    "defects": [],
+    "file_changed": false
+   },
+   "agree": true
+  },
+  {
+   "tool": "normalize_greek_in_json.py",
+   "id": "03",
+   "rows": "Ἀποκάλυψις Ἰησοῦ χριστοῦ, ἣν ἔδωκεν",
+   "mode": "write",
+   "why": "NFD-only run, --write on my own copy",
+   "expected": {
+    "fixed": 1,
+    "exit": 0,
+    "file_changed": true
+   },
+   "actual": {
+    "ok": 0,
+    "fixed": 1,
+    "sbl_unsigned": 0,
+    "mention": 0,
+    "defect_count": 0,
+    "ok_sources": {
+     "fixed_from_rp": 1
+    },
+    "exit": 0,
+    "defects": [],
+    "file_changed": true
+   },
+   "agree": true
+  },
+  {
+   "tool": "normalize_greek_in_json.py",
+   "id": "03b",
+   "rows": "re-read of the written copy",
+   "expected": "witness NFC bytes, LF only, no BOM, re-run ok=1 fixed=0",
+   "actual": {
+    "nfc_bytes_present": true,
+    "cr": 0,
+    "rerun": {
+     "ok": 1,
+     "fixed": 0,
+     "defect_count": 0
+    }
+   },
+   "agree": true
+  },
+  {
+   "tool": "normalize_greek_in_json.py",
+   "id": "04",
+   "rows": "Καὶ ἐστάθην ἐπὶ τὴν ἄμμον τῆς θαλάσσης",
+   "mode": "dry-run",
+   "why": "RP 13:1 standing clause: RP only",
+   "expected": {
+    "ok": 1,
+    "defect_count": 0,
+    "exit": 0,
+    "ok_sources": {
+     "rp": 1
+    }
+   },
+   "actual": {
+    "ok": 1,
+    "fixed": 0,
+    "sbl_unsigned": 0,
+    "mention": 0,
+    "defect_count": 0,
+    "ok_sources": {
+     "rp": 1
+    },
+    "exit": 0,
+    "defects": [],
+    "file_changed": false
+   },
+   "agree": true
+  },
+  {
+   "tool": "normalize_greek_in_json.py",
+   "id": "05",
+   "rows": "ἐστάθη ἐπὶ τὴν ἄμμον τῆς θαλάσσης",
+   "mode": "dry-run",
+   "why": "SBLGNT 12:18 standing clause after its sign: SBLGNT only",
+   "expected": {
+    "ok": 1,
+    "defect_count": 0,
+    "exit": 0,
+    "ok_sources": {
+     "sbl": 1
+    }
+   },
+   "actual": {
+    "ok": 1,
+    "fixed": 0,
+    "sbl_unsigned": 0,
+    "mention": 0,
+    "defect_count": 0,
+    "ok_sources": {
+     "sbl": 1
+    },
+    "exit": 0,
+    "defects": [],
+    "file_changed": false
+   },
+   "agree": true
+  },
+  {
+   "tool": "normalize_greek_in_json.py",
+   "id": "06",
+   "rows": "καὶ ⸀ἐστάθη ἐπὶ τὴν ἄμμον τῆς θαλάσσης",
+   "mode": "dry-run",
+   "why": "SBLGNT 12:18 with its sign, as printed",
+   "expected": {
+    "defect_count": 0,
+    "exit": 0,
+    "fixed": 0
+   },
+   "actual": {
+    "ok": 2,
+    "fixed": 0,
+    "sbl_unsigned": 0,
+    "mention": 0,
+    "defect_count": 0,
+    "ok_sources": {
+     "rp": 1,
+     "sbl": 1
+    },
+    "exit": 0,
+    "defects": [],
+    "file_changed": false
+   },
+   "agree": true
+  },
+  {
+   "tool": "normalize_greek_in_json.py",
+   "id": "07",
+   "rows": "καὶ ἐστάθη ἐπὶ τὴν ἄμμον τῆς θαλάσσης",
+   "mode": "dry-run",
+   "why": "SBLGNT 12:18 quoted across its sign without the sign",
+   "expected": {
+    "sbl_unsigned": 1,
+    "defect_count": 0,
+    "exit": 0
+   },
+   "actual": {
+    "ok": 0,
+    "fixed": 0,
+    "sbl_unsigned": 1,
+    "mention": 0,
+    "defect_count": 0,
+    "ok_sources": {},
+    "exit": 0,
+    "defects": [],
+    "file_changed": false
+   },
+   "agree": true
+  },
+  {
+   "tool": "normalize_greek_in_json.py",
+   "id": "08",
+   "rows": "καὶ ἐστάθη ἐπὶ τὴν ἄμμον τῆς θαλάσσης",
+   "mode": "dry-run",
+   "why": "NFD copy across a sign: HARD defect",
+   "expected": {
+    "defect_count": 1,
+    "exit": 1,
+    "defects": [
+     "nfd_across_a_critical_sign"
+    ]
+   },
+   "actual": {
+    "ok": 0,
+    "fixed": 0,
+    "sbl_unsigned": 0,
+    "mention": 0,
+    "defect_count": 1,
+    "ok_sources": {},
+    "exit": 1,
+    "defects": [
+     "nfd_across_a_critical_sign"
+    ],
+    "file_changed": false
+   },
+   "agree": true
+  },
+  {
+   "tool": "normalize_greek_in_json.py",
+   "id": "09",
+   "rows": "ἐστάθη ἐπὶ τὴν ἄμμον τῆς θαλάσσης",
+   "mode": "write",
+   "why": "NFD of an SBLGNT-only run, --write: SBLGNT's bytes",
+   "expected": {
+    "fixed": 1,
+    "exit": 0,
+    "ok_sources": {
+     "fixed_from_sbl": 1
+    },
+    "file_changed": true
+   },
+   "actual": {
+    "ok": 0,
+    "fixed": 1,
+    "sbl_unsigned": 0,
+    "mention": 0,
+    "defect_count": 0,
+    "ok_sources": {
+     "fixed_from_sbl": 1
+    },
+    "exit": 0,
+    "defects": [],
+    "file_changed": true
+   },
+   "agree": true
+  },
+  {
+   "tool": "normalize_greek_in_json.py",
+   "id": "09b",
+   "rows": "re-read",
+   "expected": "SBLGNT's own bytes (the third-person verb), never RP's first-person verb",
+   "actual": {
+    "sbl_bytes": true,
+    "rp_verb": false
+   },
+   "agree": true
+  },
+  {
+   "tool": "normalize_greek_in_json.py",
+   "id": "10",
+   "rows": "Καὶ ἐστάθη ἐπὶ τὴν ἄμμον τῆς θαλάσσης",
+   "mode": "dry-run",
+   "why": "bound across: RP's capital Καὶ on SBLGNT's third-person verb stands in neither witness",
+   "expected": {
+    "exit": 1
+   },
+   "actual": {
+    "ok": 0,
+    "fixed": 0,
+    "sbl_unsigned": 0,
+    "mention": 0,
+    "defect_count": 1,
+    "ok_sources": {},
+    "exit": 1,
+    "defects": [
+     "in_neither_witness"
+    ],
+    "file_changed": false
+   },
+   "agree": true
+  },
+  {
+   "tool": "normalize_greek_in_json.py",
+   "id": "11",
+   "rows": "ἐστάθην ἐπὶ τὴν ἄμμον τῆς θαλάσσης. Καὶ εἶδον ἐκ τῆς θαλάσσης",
+   "mode": "dry-run",
+   "why": "bound across: RP's verb with SBLGNT's verse join (full stop, capital Καὶ εἶδον)",
+   "expected": {
+    "exit": 1
+   },
+   "actual": {
+    "ok": 0,
+    "fixed": 0,
+    "sbl_unsigned": 0,
+    "mention": 0,
+    "defect_count": 1,
+    "ok_sources": {},
+    "exit": 1,
+    "defects": [
+     "in_neither_witness"
+    ],
+    "file_changed": false
+   },
+   "agree": true
+  },
+  {
+   "tool": "normalize_greek_in_json.py",
+   "id": "12",
+   "rows": "ἐστάθη ἐπὶ τὴν ἄμμον τῆς θαλάσσης· καὶ εἶδον ἐκ τῆς θαλάσσης",
+   "mode": "dry-run",
+   "why": "bound across: SBLGNT's verb with RP's join (raised dot, lower-case καὶ εἶδον)",
+   "expected": {
+    "exit": 1
+   },
+   "actual": {
+    "ok": 0,
+    "fixed": 0,
+    "sbl_unsigned": 0,
+    "mention": 0,
+    "defect_count": 1,
+    "ok_sources": {},
+    "exit": 1,
+    "defects": [
+     "in_neither_witness"
+    ],
+    "file_changed": false
+   },
+   "agree": true
+  },
+  {
+   "tool": "normalize_greek_in_json.py",
+   "id": "13",
+   "rows": "ἐστάθη ἐπὶ τὴν ἄμμον τῆς θαλάσσης. Καὶ εἶδον ἐκ τῆς θαλάσσης",
+   "mode": "dry-run",
+   "why": "control: SBLGNT 12:18 into 13:1 as SBLGNT prints it",
+   "expected": {
+    "defect_count": 0,
+    "exit": 0
+   },
+   "actual": {
+    "ok": 1,
+    "fixed": 0,
+    "sbl_unsigned": 0,
+    "mention": 0,
+    "defect_count": 0,
+    "ok_sources": {
+     "sbl": 1
+    },
+    "exit": 0,
+    "defects": [],
+    "file_changed": false
+   },
+   "agree": true
+  },
+  {
+   "tool": "normalize_greek_in_json.py",
+   "id": "14",
+   "rows": "τὴν μαρτυρίαν Ἰησοῦ. Καὶ ἐστάθην ἐπὶ τὴν",
+   "mode": "dry-run",
+   "why": "control: RP 12:17 into 13:1 as RP prints it",
+   "expected": {
+    "defect_count": 0,
+    "exit": 0
+   },
+   "actual": {
+    "ok": 1,
+    "fixed": 0,
+    "sbl_unsigned": 0,
+    "mention": 0,
+    "defect_count": 0,
+    "ok_sources": {
+     "rp": 1
+    },
+    "exit": 0,
+    "defects": [],
+    "file_changed": false
+   },
+   "agree": true
+  },
+  {
+   "tool": "normalize_greek_in_json.py",
+   "id": "15",
+   "rows": "τὴν μαρτυρίαν Ἰησοῦ· Καὶ εἶδον ἐκ τῆς θαλάσσης",
+   "mode": "dry-run",
+   "why": "bound across: SBLGNT 12:17 joined to SBLGNT 13:1, skipping 12:18",
+   "expected": {
+    "exit": 1
+   },
+   "actual": {
+    "ok": 0,
+    "fixed": 0,
+    "sbl_unsigned": 0,
+    "mention": 0,
+    "defect_count": 1,
+    "ok_sources": {},
+    "exit": 1,
+    "defects": [
+     "in_neither_witness"
+    ],
+    "file_changed": false
+   },
+   "agree": true
+  },
+  {
+   "tool": "normalize_greek_in_json.py",
+   "id": "16",
+   "rows": "εσταθη",
+   "mode": "dry-run",
+   "why": "unaccented mention",
+   "expected": {
+    "mention": 1,
+    "defect_count": 0,
+    "exit": 0
+   },
+   "actual": {
+    "ok": 0,
+    "fixed": 0,
+    "sbl_unsigned": 0,
+    "mention": 0,
+    "defect_count": 1,
+    "ok_sources": {},
+    "exit": 1,
+    "defects": [
+     "in_neither_witness"
+    ],
+    "file_changed": false
+   },
+   "agree": false
+  },
+  {
+   "tool": "normalize_greek_in_json.py",
+   "id": "17",
+   "rows": "ἐστάθὴ ἐπὶ τὴν ἄμμον",
+   "mode": "dry-run",
+   "why": "mis-accented",
+   "expected": {
+    "exit": 1,
+    "defects": [
+     "accent_mismatch"
+    ]
+   },
+   "actual": {
+    "ok": 0,
+    "fixed": 0,
+    "sbl_unsigned": 0,
+    "mention": 0,
+    "defect_count": 1,
+    "ok_sources": {},
+    "exit": 1,
+    "defects": [
+     "accent_mismatch"
+    ],
+    "file_changed": false
+   },
+   "agree": true
+  },
+  {
+   "tool": "normalize_greek_in_json.py",
+   "id": "18",
+   "rows": "στάθην ἐπὶ τὴν ἄμμον",
+   "mode": "dry-run",
+   "why": "cut inside a witness word",
+   "expected": {
+    "exit": 1
+   },
+   "actual": {
+    "ok": 0,
+    "fixed": 0,
+    "sbl_unsigned": 0,
+    "mention": 0,
+    "defect_count": 1,
+    "ok_sources": {},
+    "exit": 1,
+    "defects": [
+     "cut_inside_a_witness_word"
+    ],
+    "file_changed": false
+   },
+   "agree": true
+  },
+  {
+   "tool": "normalize_greek_in_json.py",
+   "id": "19",
+   "rows": "λόγος βαβυλωνιακός ἐστιν",
+   "mode": "dry-run",
+   "why": "wording in neither witness",
+   "expected": {
+    "exit": 1
+   },
+   "actual": {
+    "ok": 0,
+    "fixed": 0,
+    "sbl_unsigned": 0,
+    "mention": 0,
+    "defect_count": 1,
+    "ok_sources": {},
+    "exit": 1,
+    "defects": [
+     "in_neither_witness"
+    ],
+    "file_changed": false
+   },
+   "agree": true
+  },
+  {
+   "tool": "normalize_greek_in_json.py",
+   "id": "refuse:mirror RP",
+   "rows": [
+    "Rev_rp.txt"
+   ],
+   "expected": "status ERROR, exit 2, witness and rows bytes unchanged",
+   "actual": {
+    "exit": 2,
+    "status": "ERROR",
+    "refused_n": 1
+   },
+   "agree": true
+  },
+  {
+   "tool": "normalize_greek_in_json.py",
+   "id": "refuse:mirror SBL",
+   "rows": [
+    "Rev_sbl.txt"
+   ],
+   "expected": "status ERROR, exit 2, witness and rows bytes unchanged",
+   "actual": {
+    "exit": 2,
+    "status": "ERROR",
+    "refused_n": 1
+   },
+   "agree": true
+  },
+  {
+   "tool": "normalize_greek_in_json.py",
+   "id": "refuse:mirror WEB",
+   "rows": [
+    "Rev_web_clean.txt"
+   ],
+   "expected": "status ERROR, exit 2, witness and rows bytes unchanged",
+   "actual": {
+    "exit": 2,
+    "status": "ERROR",
+    "refused_n": 1
+   },
+   "agree": true
+  },
+  {
+   "tool": "normalize_greek_in_json.py",
+   "id": "refuse:mirror RP --write",
+   "rows": [
+    "--write",
+    "Rev_rp.txt"
+   ],
+   "expected": "status ERROR, exit 2, witness and rows bytes unchanged",
+   "actual": {
+    "exit": 2,
+    "status": "ERROR",
+    "refused_n": 1
+   },
+   "agree": true
+  },
+  {
+   "tool": "normalize_greek_in_json.py",
+   "id": "refuse:mirror SBL --write",
+   "rows": [
+    "--write",
+    "Rev_sbl.txt"
+   ],
+   "expected": "status ERROR, exit 2, witness and rows bytes unchanged",
+   "actual": {
+    "exit": 2,
+    "status": "ERROR",
+    "refused_n": 1
+   },
+   "agree": true
+  },
+  {
+   "tool": "normalize_greek_in_json.py",
+   "id": "refuse:mirror WEB --write",
+   "rows": [
+    "--write",
+    "Rev_web_clean.txt"
+   ],
+   "expected": "status ERROR, exit 2, witness and rows bytes unchanged",
+   "actual": {
+    "exit": 2,
+    "status": "ERROR",
+    "refused_n": 1
+   },
+   "agree": true
+  },
+  {
+   "tool": "normalize_greek_in_json.py",
+   "id": "refuse:name only, upper case, other dir",
+   "rows": [
+    "--write",
+    "REV_RP.TXT"
+   ],
+   "expected": "status ERROR, exit 2, witness and rows bytes unchanged",
+   "actual": {
+    "exit": 2,
+    "status": "ERROR",
+    "refused_n": 1
+   },
+   "agree": true
+  },
+  {
+   "tool": "normalize_greek_in_json.py",
+   "id": "refuse:relative path through tools\\..",
+   "rows": [
+    "--write",
+    "Rev_sbl.txt"
+   ],
+   "expected": "status ERROR, exit 2, witness and rows bytes unchanged",
+   "actual": {
+    "exit": 2,
+    "status": "ERROR",
+    "refused_n": 1
+   },
+   "agree": true
+  },
+  {
+   "tool": "normalize_greek_in_json.py",
+   "id": "refuse:rows first, witness second, --write",
+   "rows": [
+    "--write",
+    "n_refuse_rows.jsonl",
+    "Rev_rp.txt"
+   ],
+   "expected": "status ERROR, exit 2, witness and rows bytes unchanged",
+   "actual": {
+    "exit": 2,
+    "status": "ERROR",
+    "refused_n": 1
+   },
+   "agree": true
+  }
+ ],
+ "crosswalk_runs": [
+  {
+   "case": "WEB verse count from verse_inventory",
+   "expected": 404,
+   "actual": 404,
+   "agree": true
+  },
+  {
+   "case": "Rev_rp.txt keys == the 404 WEB verses",
+   "expected": true,
+   "actual": true,
+   "agree": true
+  },
+  {
+   "case": "Rev_sbl.txt keys == the 404 plus 12:18 (405)",
+   "expected": true,
+   "actual": true,
+   "agree": true
+  },
+  {
+   "case": "load_web_clean keys == the 404",
+   "expected": true,
+   "actual": true,
+   "agree": true
+  },
+  {
+   "case": "readings(c,v) == [(c,v)] at all 404",
+   "expected": 404,
+   "actual": 404,
+   "agree": true
+  },
+  {
+   "case": "web_to_mt(c,v) == (c,v) at all 404",
+   "expected": 404,
+   "actual": 404,
+   "agree": true
+  },
+  {
+   "case": "sbl_prints true at all 405 SBLGNT verses",
+   "expected": 405,
+   "actual": 405,
+   "agree": true
+  },
+  {
+   "case": "sbl_prints false outside (12:19, 22:22, 23:1, 0:1, 1:0)",
+   "expected": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "actual": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "agree": true
+  },
+  {
+   "case": "readings(12,18)",
+   "expected": [],
+   "actual": [],
+   "agree": true
+  },
+  {
+   "case": "readings(13,1)",
+   "expected": [
+    [
+     13,
+     1
+    ]
+   ],
+   "actual": [
+    [
+     13,
+     1
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "case": "web_to_mt(12,18)",
+   "expected": null,
+   "actual": null,
+   "agree": true
+  },
+  {
+   "case": "readings past each chapter's last verse (22 cases, 12:19 for chapter 12 too)",
+   "expected": 23,
+   "actual": 23,
+   "agree": true
+  },
+  {
+   "case": "claim_readings(12,18,SBL,sbl_face=True)",
+   "expected": [
+    [
+     12,
+     18
+    ]
+   ],
+   "actual": [
+    [
+     12,
+     18
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "case": "claim_readings(12,18,SBL,sbl_face=False)",
+   "expected": [],
+   "actual": [],
+   "agree": true
+  },
+  {
+   "case": "claim_readings(12,18,RP,True)",
+   "expected": [],
+   "actual": [],
+   "agree": true
+  },
+  {
+   "case": "claim_readings(12,18,WEB,True)",
+   "expected": [],
+   "actual": [],
+   "agree": true
+  },
+  {
+   "case": "claim_readings(13,1,SBL,True)",
+   "expected": [
+    [
+     13,
+     1
+    ]
+   ],
+   "actual": [
+    [
+     13,
+     1
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "case": "before_readings(12,17,RP) crosses to 13:1, never 12:18",
+   "expected": [
+    [
+     12,
+     17
+    ],
+    [
+     13,
+     1
+    ]
+   ],
+   "actual": [
+    [
+     12,
+     17
+    ],
+    [
+     13,
+     1
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "case": "before_readings(12,17,SBL)",
+   "expected": [
+    [
+     12,
+     17
+    ]
+   ],
+   "actual": [
+    [
+     12,
+     17
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "case": "before_readings(22,21,RP)",
+   "expected": [
+    [
+     22,
+     21
+    ]
+   ],
+   "actual": [
+    [
+     22,
+     21
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "case": "mark_meets(SBL at 12:18)",
+   "expected": true,
+   "actual": true,
+   "agree": true
+  },
+  {
+   "case": "12:18 carries no RP or WEB mark key",
+   "expected": [
+    "SBL"
+   ],
+   "actual": [
+    "SBL"
+   ],
+   "agree": true
+  },
+  {
+   "case": "expand_ref_token('Rev.12.13-Rev.13.2') on the WEB face",
+   "expected": [
+    [
+     12,
+     13
+    ],
+    [
+     12,
+     14
+    ],
+    [
+     12,
+     15
+    ],
+    [
+     12,
+     16
+    ],
+    [
+     12,
+     17
+    ],
+    [
+     13,
+     1
+    ],
+    [
+     13,
+     2
+    ]
+   ],
+   "actual": [
+    [
+     12,
+     13
+    ],
+    [
+     12,
+     14
+    ],
+    [
+     12,
+     15
+    ],
+    [
+     12,
+     16
+    ],
+    [
+     12,
+     17
+    ],
+    [
+     13,
+     1
+    ],
+    [
+     13,
+     2
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "case": "build_marks type counts (RP verses = 65 starts + 2 mid-only; WEB = 128 + 2; SBL 264)",
+   "expected": {
+    "RP": 67,
+    "WEB": 130,
+    "SBL": 264
+   },
+   "actual": {
+    "RP": 67,
+    "WEB": 130,
+    "SBL": 264
+   },
+   "agree": true
+  },
+  {
+   "case": "SBL site keys are all SBLGNT verses",
+   "expected": true,
+   "actual": true,
+   "agree": true
+  },
+  {
+   "case": "each SBL site verse carries a sign in Rev_sbl.txt, and each signed verse is a site",
+   "expected": true,
+   "actual": true,
+   "agree": true
+  }
+ ],
+ "marks_followup": [
+  {
+   "tool": "check_marks.py",
+   "id": "S1",
+   "rows": {
+    "decision_id": "S1",
+    "span": "Rev.1.1-Rev.1.3",
+    "rationale": "The unit runs without a critical sign. The next RP pilcrow opens 1:4."
+   },
+   "why": "J10 with its close seam disclosed",
+   "expected": "GREEN",
+   "actual": "GREEN",
+   "flag_detail": [],
+   "agree": true
+  },
+  {
+   "tool": "check_marks.py",
+   "id": "S2",
+   "rows": {
+    "decision_id": "S2",
+    "span": "Rev.1.5-Rev.1.7",
+    "rationale": "No critical sign stands in this unit. The next RP pilcrow opens 1:8."
+   },
+   "why": "control: 1:5 carries SBLGNT signs",
+   "expected": "FLAGS:false_mark_absence_claim",
+   "actual": "FLAGS:false_mark_absence_claim",
+   "flag_detail": [
+    {
+     "rule": "false_mark_absence_claim",
+     "scope": "span_interior",
+     "span_relevant_marks_mt_keys": {
+      "Rev.1.5": [
+       "SBL"
+      ],
+      "Rev.1.6": [
+       "SBL"
+      ]
+     }
+    }
+   ],
+   "agree": true
+  },
+  {
+   "tool": "check_marks.py",
+   "id": "S3",
+   "rows": {
+    "decision_id": "S3",
+    "span": "Rev.1.5-Rev.1.7",
+    "rationale": "No critical sign stands in the 3.5 days. The next RP pilcrow opens 1:8."
+   },
+   "why": "as S2; '3.5' is a duration, not verse 3:5",
+   "expected": "FLAGS:false_mark_absence_claim",
+   "actual": "FLAGS:false_mark_absence_claim",
+   "flag_detail": [
+    {
+     "rule": "false_mark_absence_claim",
+     "scope": "named_interior",
+     "span_relevant_marks_mt_keys": {
+      "Rev.3.5": [
+       "SBL"
+      ]
+     }
+    }
+   ],
+   "agree": true
+  },
+  {
+   "tool": "check_marks.py",
+   "id": "S4",
+   "rows": {
+    "decision_id": "S4",
+    "span": "Rev.22.21-Rev.22.25",
+    "rationale": "Past the book."
+   },
+   "why": "H05 again, for its flag detail",
+   "expected": "GREEN",
+   "actual": "FLAGS:mark_symmetry_gap",
+   "flag_detail": [
+    {
+     "rule": "mark_symmetry_gap",
+     "undisclosed_mt_key": "Rev.22.21",
+     "direction": "onset_seam"
+    }
+   ],
+   "agree": false
+  },
+  {
+   "tool": "check_marks.py",
+   "id": "S5",
+   "rows": {
+    "decision_id": "S5",
+    "span": "Rev.11.1-Rev.11.14",
+    "rationale": "No pilcrow interrupts the 3.5 days of the witnesses."
+   },
+   "why": "L00 again, for its flag detail",
+   "expected": "FLAGS:false_mark_absence_claim",
+   "actual": "FLAGS:mark_symmetry_gap",
+   "flag_detail": [
+    {
+     "rule": "mark_symmetry_gap",
+     "undisclosed_mt_key": "Rev.11.15",
+     "direction": "close_seam"
+    }
+   ],
+   "agree": false
+  },
+  {
+   "tool": "check_marks.py",
+   "id": "S6",
+   "rows": {
+    "decision_id": "S6",
+    "span": "Rev.11.1-Rev.11.14",
+    "rationale": "No pilcrow interrupts the days of the witnesses."
+   },
+   "why": "L00 without the numeral",
+   "expected": "FLAGS:false_mark_absence_claim",
+   "actual": "FLAGS:false_mark_absence_claim,mark_symmetry_gap",
+   "flag_detail": [
+    {
+     "rule": "false_mark_absence_claim",
+     "scope": "span_interior",
+     "span_relevant_marks_mt_keys": {
+      "Rev.11.14": [
+       "RP"
+      ]
+     }
+    },
+    {
+     "rule": "mark_symmetry_gap",
+     "undisclosed_mt_key": "Rev.11.15",
+     "direction": "close_seam"
+    }
+   ],
+   "agree": true
+  },
+  {
+   "tool": "check_marks.py",
+   "id": "S7",
+   "rows": {
+    "decision_id": "S7",
+    "rationale": "An RP pilcrow opens 1:9.",
+    "span": "Rev.1.4-Rev.1.8"
+   },
+   "why": "K05 with the span field after the prose",
+   "expected": "FLAGS:mark_symmetry_gap",
+   "actual": "GREEN",
+   "flag_detail": [],
+   "agree": false
+  },
+  {
+   "tool": "check_marks.py",
+   "id": "S8",
+   "rows": {
+    "decision_id": "S8",
+    "span": "Rev.6.1-Rev.6.8",
+    "rationale": "The RP pilcrow of this unit is noted."
+   },
+   "why": "starts at 6:3, 6:5, 6:7 and seam 6:9 named nowhere; span string names 6:1 and 6:8 only",
+   "expected": "FLAGS:mark_symmetry_gap",
+   "actual": "FLAGS:mark_symmetry_gap",
+   "flag_detail": [
+    {
+     "rule": "mark_symmetry_gap",
+     "undisclosed_mt_key": "Rev.6.3",
+     "direction": "interior"
+    },
+    {
+     "rule": "mark_symmetry_gap",
+     "undisclosed_mt_key": "Rev.6.5",
+     "direction": "interior"
+    },
+    {
+     "rule": "mark_symmetry_gap",
+     "undisclosed_mt_key": "Rev.6.7",
+     "direction": "interior"
+    },
+    {
+     "rule": "mark_symmetry_gap",
+     "undisclosed_mt_key": "Rev.6.9",
+     "direction": "close_seam"
+    }
+   ],
+   "agree": true
+  },
+  {
+   "tool": "check_marks.py",
+   "id": "S9",
+   "rows": {
+    "decision_id": "S9",
+    "span": "Rev.2.8-Rev.2.11",
+    "rationale": "An RP pilcrow opens 2:12."
+   },
+   "why": "2:8 start and its mid-verse pilcrow undisclosed; only the span string names 2:8",
+   "expected": "FLAGS:mark_symmetry_gap",
+   "actual": "GREEN",
+   "flag_detail": [],
+   "agree": false
+  }
+ ]
+}

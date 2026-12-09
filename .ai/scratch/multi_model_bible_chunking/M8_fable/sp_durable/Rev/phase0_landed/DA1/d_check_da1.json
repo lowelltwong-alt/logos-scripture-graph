@@ -1,0 +1,783 @@
+{
+ "verdict": "not_fit",
+ "rerun": {
+  "command": "python -B SP\\Rev\\phase0_landed\\D\\_build_device_inventory_rev.py --root SP\\Rev --out OUT\\rerun\\rev_device_inventory.json",
+  "sha256": "d8bd8e1851f79e443727aee1b608e050eed7af16abf3b4fd037542389705adf3",
+  "matches_landed": true,
+  "builder_runs_used": 2,
+  "second_run": "--root SP\\Rev --selftest, exit 0"
+ },
+ "measured": [
+  {
+   "path": "totals.verses",
+   "stated": {
+    "rp": 404,
+    "sbl": 405,
+    "web": 404
+   },
+   "measured": {
+    "rp": 404,
+    "sbl": 405,
+    "web": 404
+   },
+   "script": "m6.py",
+   "agree": true
+  },
+  {
+   "path": "totals.chapters",
+   "stated": 22,
+   "measured": 22,
+   "script": "m6.py",
+   "agree": true
+  },
+  {
+   "path": "totals.verses_per_chapter (rp, sbl, web; 22 chapters each)",
+   "stated": "3x22 counts; only chapter 12 differs (rp 17, sbl 18)",
+   "measured": "identical 3x22 counts; divergent chapters [12]",
+   "script": "m6.py, m11.py",
+   "agree": true
+  },
+  {
+   "path": "totals.rp_sbl_differing_verses",
+   "stated": 262,
+   "measured": 262,
+   "script": "m6.py",
+   "agree": true,
+   "note": "the measured verse list also equals pmarks_Rev.json rp_sbl_differences"
+  },
+  {
+   "path": "totals.sbl_only",
+   "stated": {
+    "count": 1,
+    "verses": [
+     "Rev.12.18"
+    ]
+   },
+   "measured": {
+    "count": 1,
+    "verses": [
+     "Rev.12.18"
+    ]
+   },
+   "script": "m6.py",
+   "agree": true
+  },
+  {
+   "path": "totals.sbl_split_remainder",
+   "stated": {
+    "count": 1,
+    "verses": [
+     "Rev.13.1"
+    ]
+   },
+   "measured": {
+    "count": 1,
+    "verses": [
+     "Rev.13.1"
+    ]
+   },
+   "script": "m3.py",
+   "agree": true,
+   "note": "SBLGNT 13:1's first 4 skeleton words equal RP 13:1's words 8-11; RP 13:1's first 7 words are the clause"
+  },
+  {
+   "path": "totals.sbl_critical_signs.chars",
+   "stated": {
+    "U+2E00": 339,
+    "U+2E01": 1,
+    "U+2E02": 101,
+    "U+2E03": 101,
+    "U+2E04": 0,
+    "U+2E05": 0
+   },
+   "measured": {
+    "U+2E00": 339,
+    "U+2E01": 1,
+    "U+2E02": 101,
+    "U+2E03": 101,
+    "U+2E04": 0,
+    "U+2E05": 0
+   },
+   "script": "m6.py",
+   "agree": true
+  },
+  {
+   "path": "totals.sbl_critical_signs.site_verses",
+   "stated": 264,
+   "measured": 264,
+   "script": "m6.py",
+   "agree": true,
+   "note": "verse list equals pmarks sbl_variant_sites keys; RP carries 0 signs in U+2E00-U+2E7F"
+  },
+  {
+   "path": "totals.sbl_hits_with_a_sign_inside_the_span",
+   "stated": {
+    "count": 18
+   },
+   "measured": {
+    "count": 18
+   },
+   "script": "m3.py, m4.py, m11.py",
+   "agree": true,
+   "note": "32 rows in 18 formulae, 18 distinct verses; verse list equal; found_if_signs_were_glued agrees on 32/32 (27 false, 5 true), measured by treating the sign as a letter glued to its word"
+  },
+  {
+   "path": "position_census",
+   "stated": {
+    "rp": {
+     "verse_end": {
+      "stop": 366,
+      "no_stop": 38
+     },
+     "verse_initial": {
+      "sentence_start": 366,
+      "verse_initial_mid_sentence": 38
+     }
+    },
+    "sbl": {
+     "verse_end": {
+      "stop": 331,
+      "no_stop": 74
+     },
+     "verse_initial": {
+      "sentence_start": 331,
+      "verse_initial_mid_sentence": 74
+     }
+    }
+   },
+   "measured": {
+    "rp": {
+     "verse_end": {
+      "stop": 366,
+      "no_stop": 38
+     },
+     "verse_initial": {
+      "sentence_start": 366,
+      "verse_initial_mid_sentence": 38
+     }
+    },
+    "sbl": {
+     "verse_end": {
+      "stop": 331,
+      "no_stop": 74
+     },
+     "verse_initial": {
+      "sentence_start": 331,
+      "verse_initial_mid_sentence": 74
+     }
+    }
+   },
+   "script": "m2.py",
+   "agree": true
+  },
+  {
+   "path": "web_format",
+   "stated": {
+    "verse_lines": 404,
+    "continuation_lines": 39,
+    "paragraph_lines": 141,
+    "chapter_banners": 22,
+    "verses": 404
+   },
+   "measured": {
+    "verse_lines": 404,
+    "continuation_lines": 39,
+    "paragraph_lines": 141,
+    "chapter_banners": 22,
+    "verses": 404
+   },
+   "script": "m6.py",
+   "agree": true
+  },
+  {
+   "path": "formulae.*.count_rp / verses_rp / count_sbl / verses_sbl (106 formulae; 105 unconstrained x 2 witnesses)",
+   "stated": "210 lists",
+   "measured": "210 of 210 lists and counts identical (agree=210)",
+   "script": "m1.py",
+   "agree": true,
+   "note": "patterns taken from the inventory (lane D's trigger phrases); '...' measured as a gap of zero or more words in one verse; per-witness hit counts are in OUT\\m1_hits.json"
+  },
+  {
+   "path": "formulae.kai_eidon_sentence_start (constraint positions=[sentence_start])",
+   "stated": {
+    "count_rp": 28,
+    "count_sbl": 32
+   },
+   "measured": {
+    "count_rp": 28,
+    "count_sbl": 32
+   },
+   "script": "m2.py",
+   "agree": true,
+   "note": "verse lists equal; depends on lane D's stop set, which my set (. ; U+037E U+00B7 U+0387 ! ?) reproduces"
+  },
+  {
+   "path": "formulae.*.positions_rp / positions_sbl",
+   "stated": "212 maps",
+   "measured": "202 word-sequence maps identical; the 10 all_of maps state 'internal' for every hit",
+   "script": "m2.py",
+   "agree": true,
+   "note": "an all_of (set) match has no start word; 'internal' there is lane D's convention, not a measurable class. Not a contradiction."
+  },
+  {
+   "path": "formulae.*.witness_disagreements",
+   "stated": "27 rows in all",
+   "measured": "27 rows; every list equals the symmetric difference of the two verse lists; rp/sbl flags right",
+   "script": "m3.py",
+   "agree": true,
+   "note": "26 'wording', 1 'position class only'"
+  },
+  {
+   "path": "formulae.*.in_split_zone",
+   "stated": "no formula hits the clause; remainder hits in kai_eidon, kai_eidon_sentence_start, eidon_any",
+   "measured": "no hit inside RP 13:1 words 1-7 nor in SBLGNT 12:18 for any of 101 word-sequence formulae; 0 straddling; remainder hits in the same 3 formulae",
+   "script": "m3.py",
+   "agree": true
+  },
+  {
+   "path": "formulae.*.sbl_only_verse_hits",
+   "stated": "all empty",
+   "measured": "no formula hits SBLGNT 12:18",
+   "script": "m1.py",
+   "agree": true
+  },
+  {
+   "path": "formulae.*.substring_reading",
+   "stated": "per formula, per witness",
+   "measured": "0 differences over 101 word-sequence formulae x 2 witnesses; 15 substring-only verse entries in all",
+   "script": "m3.py",
+   "agree": true
+  },
+  {
+   "path": "formulae.*.paragraph_overlay",
+   "stated": "4 lists per formula",
+   "measured": "0 differences over 106 formulae",
+   "script": "m6.py",
+   "agree": true
+  },
+  {
+   "path": "formulae.*.quotes_rp / quotes_sbl",
+   "stated": "1025 quotations",
+   "measured": "1025 of 1025 collate at tier byte (rev_lib.collate) in their own verse; quote keys equal the verse lists",
+   "script": "m9.py",
+   "agree": true
+  },
+  {
+   "path": "citation_sweep_constants.<FAMILY>_PAIRS (39 lists)",
+   "stated": {
+    "LETTER_COMMISSION_PAIRS": 7,
+    "LETTER_OPENING_PAIRS": 7,
+    "TADE_LEGEI_PAIRS": 7,
+    "OIDA_PAIRS": 7,
+    "ALLA_ECHO_PAIRS": 3,
+    "REPENT_PAIRS": 4,
+    "VICTOR_PAIRS": 8,
+    "HEARING_PAIRS": 8,
+    "VISION_PAIRS": 34,
+    "VISION_META_TAUTA_PAIRS": 6,
+    "AUDITION_PAIRS": 18,
+    "KAI_IDOU_PAIRS": 12,
+    "EN_PNEUMATI_PAIRS": 4,
+    "DEURO_DEIXO_PAIRS": 2,
+    "SIGN_OPHTHE_PAIRS": 2,
+    "KAI_EDOTHE_PAIRS": 14,
+    "SEAL_PAIRS": 7,
+    "SEAL_ERCHOU_PAIRS": 6,
+    "TRUMPET_PAIRS": 7,
+    "BOWL_PAIRS": 7,
+    "WOE_PAIRS": 7,
+    "WOE_DEPARTED_PAIRS": 2,
+    "HYMN_AXIOS_PAIRS": 3,
+    "TRISAGION_PAIRS": 1,
+    "ALLELUIA_PAIRS": 4,
+    "AMEN_PAIRS": 10,
+    "DOXOLOGY_PAIRS": 12,
+    "DIVINE_TITLE_HO_ON_PAIRS": 3,
+    "PANTOKRATOR_TITLE_PAIRS": 5,
+    "BEATITUDE_PAIRS": 7,
+    "THEOPHANY_CATALOGUE_PAIRS": 4,
+    "NATIONS_LIST_PAIRS": 5,
+    "ALPHA_OMEGA_PAIRS": 3,
+    "COMING_SOON_PAIRS": 6,
+    "TRUE_WORDS_PAIRS": 2,
+    "KAGO_IOANNES_PAIRS": 2,
+    "GRAPSON_PAIRS": 12,
+    "EPISTOLARY_FRAME_PAIRS": 1,
+    "GRACE_BENEDICTION_PAIRS": 1
+   },
+   "measured": "each list identical to the sorted union of its member formulae's RP hits (39 of 39)",
+   "script": "m5.py",
+   "agree": true,
+   "note": "members read from family_members; every pair exists in RP; 12:18 in none"
+  },
+  {
+   "path": "citation_sweep_constants.<FAMILY>_SBL_ONLY_PAIRS (39 lists)",
+   "stated": {
+    "VISION_SBL_ONLY_PAIRS": [
+     [
+      6,
+      2
+     ],
+     [
+      6,
+      5
+     ],
+     [
+      6,
+      8
+     ]
+    ],
+    "PANTOKRATOR_TITLE_SBL_ONLY_PAIRS": [
+     [
+      19,
+      6
+     ]
+    ]
+   },
+   "measured": {
+    "VISION_SBL_ONLY_PAIRS": [
+     [
+      6,
+      2
+     ],
+     [
+      6,
+      5
+     ],
+     [
+      6,
+      8
+     ]
+    ],
+    "PANTOKRATOR_TITLE_SBL_ONLY_PAIRS": [
+     [
+      19,
+      6
+     ]
+    ]
+   },
+   "script": "m5.py",
+   "agree": true,
+   "note": "37 other lists empty, as measured. RP-only hits (no SBLGNT hit) exist and sit in the RP pairs: AUDITION 11:12; AMEN 1:18, 5:13, 22:21; COMING_SOON 2:5"
+  },
+  {
+   "path": "citation_sweep_constants.split_zone_hits",
+   "stated": {},
+   "measured": {},
+   "script": "m3.py, m5.py",
+   "agree": true
+  },
+  {
+   "path": "citation_sweep_constants.DEVICE_NO_ONSET",
+   "stated": [],
+   "measured": [],
+   "script": "m5.py",
+   "agree": true,
+   "note": "an empty constant; that no ruling exists is the brief's statement, not a byte measurement"
+  },
+  {
+   "path": "citation_sweep_constants.face / face_equals_rp",
+   "stated": [
+    "WEB",
+    true
+   ],
+   "measured": [
+    "WEB",
+    true
+   ],
+   "script": "m6.py",
+   "agree": true,
+   "note": "WEB verse keys equal RP verse keys (404)"
+  },
+  {
+   "path": "citation_sweep_constants.claim_arm_evidence (39) and claim_arm_candidates_measured_clean (17)",
+   "stated": [
+    "LETTER_OPENING",
+    "TADE_LEGEI",
+    "OIDA",
+    "ALLA_ECHO",
+    "VICTOR",
+    "HEARING",
+    "EN_PNEUMATI",
+    "SIGN_OPHTHE",
+    "BOWL",
+    "WOE_DEPARTED",
+    "TRISAGION",
+    "ALLELUIA",
+    "BEATITUDE",
+    "ALPHA_OMEGA",
+    "KAGO_IOANNES",
+    "EPISTOLARY_FRAME",
+    "GRACE_BENEDICTION"
+   ],
+   "measured": [
+    "LETTER_OPENING",
+    "TADE_LEGEI",
+    "OIDA",
+    "ALLA_ECHO",
+    "VICTOR",
+    "HEARING",
+    "EN_PNEUMATI",
+    "SIGN_OPHTHE",
+    "BOWL",
+    "WOE_DEPARTED",
+    "TRISAGION",
+    "ALLELUIA",
+    "BEATITUDE",
+    "ALPHA_OMEGA",
+    "KAGO_IOANNES",
+    "EPISTOLARY_FRAME",
+    "GRACE_BENEDICTION"
+   ],
+   "script": "m9.py",
+   "agree": true,
+   "note": "0 differences in 39 evidence records, measured WITH lane D's web_triggers (case-sensitive substrings of rev_lib.norm_english WEB text). The clean list depends on those trigger phrases; whether they are right is a judgement, not measured."
+  },
+  {
+   "path": "citation_sweep_constants.rom_claim_families_measured_on_rev / rom_claim_families_absent_in_rev",
+   "stated": [
+    "APOSTROPHE",
+    "APPEAL",
+    "COMMENDATION",
+    "GRACE_BENEDICTION",
+    "ME_GENOITO",
+    "OU_MONON_DE",
+    "PEACE_BENEDICTION",
+    "PRESCRIPT"
+   ],
+   "measured": [
+    "APOSTROPHE",
+    "APPEAL",
+    "COMMENDATION",
+    "GRACE_BENEDICTION",
+    "ME_GENOITO",
+    "OU_MONON_DE",
+    "PEACE_BENEDICTION",
+    "PRESCRIPT"
+   ],
+   "script": "m9.py",
+   "agree": true,
+   "note": "all 8 control patterns count 0 in both witnesses; the patterns are lane D's rendering of Romans' families (Romans files are not among my inputs)"
+  },
+  {
+   "path": "paragraph_marks.rp_pilcrow.count",
+   "stated": 65,
+   "measured": 65,
+   "script": "m6.py",
+   "agree": true
+  },
+  {
+   "path": "paragraph_marks.rp_pilcrow_midverse (count, sites, without_verse_start_pilcrow)",
+   "stated": [
+    11,
+    15,
+    [
+     "Rev.2.1",
+     "Rev.3.1"
+    ]
+   ],
+   "measured": [
+    11,
+    15,
+    [
+     "Rev.2.1",
+     "Rev.3.1"
+    ]
+   ],
+   "script": "m6.py",
+   "agree": true
+  },
+  {
+   "path": "paragraph_marks.web_paragraph_start.count",
+   "stated": 128,
+   "measured": 128,
+   "script": "m6.py",
+   "agree": true,
+   "note": "my own parse of Rev_web_clean.txt gives the same 128 verses as pmarks"
+  },
+  {
+   "path": "paragraph_marks.web_paragraph_midverse",
+   "stated": {
+    "entries": 13,
+    "distinct_verses": 12,
+    "repeated": [
+     "Rev.3.1"
+    ]
+   },
+   "measured": {
+    "entries": 13,
+    "distinct_verses": 12,
+    "repeated": [
+     "Rev.3.1"
+    ]
+   },
+   "script": "m6.py",
+   "agree": true,
+   "note": "my own parse of the mid-verse paragraph lines equals parsed_entries and pmarks"
+  },
+  {
+   "path": "paragraph_marks.overlap / rp_only / web_only",
+   "stated": [
+    56,
+    9,
+    72
+   ],
+   "measured": [
+    56,
+    9,
+    72
+   ],
+   "script": "m6.py",
+   "agree": true,
+   "note": "lists equal"
+  },
+  {
+   "path": "paragraph_marks.rp_midverse_on_web_midverse",
+   "stated": 7,
+   "measured": 7,
+   "script": "m6.py",
+   "agree": true
+  },
+  {
+   "path": "reading_candidates (99 rows, 16 families)",
+   "stated": {
+    "listed_hit_both": 96,
+    "listed_not_hit": 2,
+    "unlisted_hit_rp_only": 1
+   },
+   "measured": {
+    "listed_hit_both": 96,
+    "listed_not_hit": 2,
+    "unlisted_hit_rp_only": 1
+   },
+   "script": "m8.py",
+   "agree": true,
+   "note": "all 98 verses of BRIEF_D's lists present; hit_by, class, Greek quotes agree. listed_not_hit: nations 10:11 and 17:15 (three of the four words). unlisted: erchomai_tachy 2:5 (RP only). One web_slice fails: see defect D1."
+  },
+  {
+   "path": "gaps.G2",
+   "stated": {
+    "commission_and_tade_legei_in_one_verse_rp": 7,
+    "mark_between": {
+     "offset_minus_0": 2,
+     "offset_minus_1": 7,
+     "offset_minus_2": 7,
+     "offset_minus_preceding_pilcrows": 7
+    },
+    "aligned": 7
+   },
+   "measured": {
+    "commission_and_tade_legei_in_one_verse_rp": 7,
+    "mark_between": {
+     "offset_minus_0": 2,
+     "offset_minus_1": 7,
+     "offset_minus_2": 7,
+     "offset_minus_preceding_pilcrows": 7
+    },
+    "aligned": 7
+   },
+   "script": "m7.py",
+   "agree": true,
+   "note": "per letter, per witness: commission char span, word index, Tade legei start and quotes all identical. The pre-removal offset alignment is INFERRED (lane D says so); it fits 7 of 7."
+  },
+  {
+   "path": "gaps.G3",
+   "stated": {
+    "Rev.7.5": [
+     48,
+     83
+    ],
+    "Rev.7.6": [
+     33,
+     71
+    ],
+    "Rev.7.7": [
+     35,
+     68
+    ],
+    "Rev.7.8": [
+     37,
+     71
+    ]
+   },
+   "measured": {
+    "Rev.7.5": [
+     48,
+     83
+    ],
+    "Rev.7.6": [
+     33,
+     71
+    ],
+    "Rev.7.7": [
+     35,
+     68
+    ],
+    "Rev.7.8": [
+     37,
+     71
+    ]
+   },
+   "script": "m7.py",
+   "agree": true,
+   "note": "4 verses, 8 sites, each with a verse-start pilcrow, none a WEB paragraph start, no formula hit in 7:5-8; they are the only two-site verses"
+  },
+  {
+   "path": "gaps.G6",
+   "stated": {
+    "other_editorial_sign_or_bracket_count": 0,
+    "double_brackets_U+27E6_U+27E7": 0,
+    "unclassified_characters": 0
+   },
+   "measured": {
+    "other_editorial_sign_or_bracket_count": 0,
+    "double_brackets_U+27E6_U+27E7": 0,
+    "unclassified_characters": 0
+   },
+   "script": "m7.py",
+   "agree": true,
+   "note": "my census of every non-letter, non-mark, non-space character: RP 6 characters, SBLGNT 10; counts, verse counts and categories identical to the stated census"
+  },
+  {
+   "path": "gaps.G7",
+   "stated": {
+    "formulae_hitting_the_clause": [],
+    "web_fn_marker": true
+   },
+   "measured": {
+    "formulae_hitting_the_clause": [],
+    "web_fn_marker": true
+   },
+   "script": "m3.py, m8.py",
+   "agree": true,
+   "note": "clause_rp is the byte head of RP 13:1; clause_sbl is SBLGNT 12:18 whole; the skeletons differ in one word (εσταθην / εσταθη)"
+  },
+  {
+   "path": "self_assertions quotation counts",
+   "stated": {
+    "greek": 1246,
+    "web": 106
+   },
+   "measured": {
+    "greek": 1246,
+    "web": 106
+   },
+   "script": "m10.py",
+   "agree": true,
+   "note": "1025 formula quotes + 193 candidate quotes + 28 G2 quotes; 99 candidate slices + 7 G2 WEB texts"
+  }
+ ],
+ "report_claims": [
+  {
+   "claim": "outputs: build\\_build_device_inventory_rev.py sha256 33f8941c..., build\\rev_device_inventory.json sha256 d8bd8e18...",
+   "measured": "landed files hash to the same values",
+   "agree": true
+  },
+  {
+   "claim": "runs.run2: builder exit 0, output sha256 d8bd8e18..., 23 PASS; byte_identical_across_runs true",
+   "measured": "my re-run (--root SP\\Rev --out OUT\\rerun\\rev_device_inventory.json): exit 0, 23 PASS lines seen in tail, sha256 d8bd8e1851f79e443727aee1b608e050eed7af16abf3b4fd037542389705adf3",
+   "agree": true
+  },
+  {
+   "claim": "selftest: 13/13 PASS (run2, exit 0)",
+   "measured": "my --selftest run (--root SP\\Rev): exit 0, PASS lines, no FAIL in the tail read",
+   "agree": true
+  },
+  {
+   "claim": "assertions: 23, all true",
+   "measured": "23 in report and in inventory, same texts, all true; I re-measured the content of each except 'synthetic selftest' internals",
+   "agree": true
+  },
+  {
+   "claim": "inputs_verified: 15 inputs match their pins",
+   "measured": "the 12 inputs I share with lane D match my pins; lane D's 3 Romans inputs are not mine to open",
+   "agree": true
+  },
+  {
+   "claim": "totals: 106 formulae with count_rp, count_sbl, disagreements, split_zone_hits",
+   "measured": "names and all four fields equal the inventory, which equals my measurement",
+   "agree": true
+  },
+  {
+   "claim": "candidates: 99 rows (96 listed_hit_both, 2 listed_not_hit, 1 unlisted_hit_rp_only)",
+   "measured": "equal to the inventory on the 9 shared keys; classes re-measured equal; also_measured for 10:11 and 17:15 (three_of_four hits both) is right; row 69 web_slice carries a stage marker (D1)",
+   "agree": false
+  },
+  {
+   "claim": "gaps G2, G3, G6, G7 as measured",
+   "measured": "G3 and G7 equal the inventory records; G2 letters and G6 census_summary are summaries that agree with the inventory and with my measurement",
+   "agree": true
+  },
+  {
+   "claim": "between_runs: RP 6:1 reads ὅτι, SBLGNT 8:1 ὅταν; seal_opening_any made the SEAL member",
+   "measured": "RP 6:1 οτι ηνοιξεν true (and σφραγιδων, not σφραγιδα); SBLGNT 8:1 οταν ηνοιξεν true; SEAL member is seal_opening_any, 7 pairs",
+   "agree": true
+  },
+  {
+   "claim": "logic_changes[2]: SBLGNT 12:18 has 7 skeleton words; RP 13:1's first 7 equal them except ἐστάθην/ἐστάθη; SBLGNT 13:1 opens at RP 13:1's 8th word; chapter 12 the only divergent chapter",
+   "measured": "all four measured true",
+   "agree": true
+  },
+  {
+   "claim": "logic_changes[7]: 15 mid-verse pilcrow sites in 11 verses",
+   "measured": "15 in 11",
+   "agree": true
+  },
+  {
+   "claim": "logic_changes[5]/[3]/[10]: found_if_signs_were_glued, the all_of quote span, the class vocabulary",
+   "measured": "32/32 glued flags reproduced; all_of spans (first to last matched word) reproduce the sign-inside lists; class zone_hit_sbl_12_18 is defined but no row uses it",
+   "agree": true
+  },
+  {
+   "claim": "for_fable_end_review: 4 items with their measurements",
+   "measured": "equal to the inventory list; the measurements in items 0-3 (no clause hit; 7 and 2/7/7/7; the 17 clean families; VISION and PANTOKRATOR_TITLE SBLGNT-only pairs) equal mine",
+   "agree": true
+  },
+  {
+   "claim": "what_i_did_not_check[2]: 'NU reads he stood' is not in Rev_web_clean.txt; the [fn] marker after 'Then I stood' is",
+   "measured": "'NU reads' absent from the file; WEB 13:1 opens 'Then I stood[fn] on the sand of the sea.'",
+   "agree": true
+  },
+  {
+   "claim": "model claude-opus-5-5, grader_role grader_fallback (OW-25)",
+   "measured": "grader_models.v1.json: declared_fallback_model claude-opus-5-5, fallback_in_force true. That the lane ran on that model is REPORTED, not measurable here",
+   "agree": true
+  },
+  {
+   "claim": "lf_only / e19_selfreport / tool_calls_used / outputs of lane D's own tools and final_message.md",
+   "measured": "not measurable: lane D's OUT is not among my inputs",
+   "agree": null
+  }
+ ],
+ "defects": [
+  {
+   "id": "D1",
+   "finding": "reading_candidates[69] (family nations, verse Rev.5.9) states web_slice ' |q2 out of every tribe, language, people, and nation,'. The leading ' |q2 ' is the stage file's poetry continuation marker, not WEB text. The same value stands in report.json candidates[69]. It is the only one of the 99 slices that carries a marker. No count, pair or constant depends on it. The self-assertion 'every WEB quotation (106) is found byte-exact in Rev_web_clean.txt' is literally true of the raw file, which is why the builder passed.",
+   "evidence": "m8.py/m9.py/m10.py: the slice is not a substring of rev_lib.load_web_clean()[(5,9)]; rev_lib.web_quote_found(slice, [verse]) is False; with the marker removed it is True; the slice is a substring of the raw file bytes (line ' |q2 out of every tribe, language, people, and nation,').",
+   "exact_correction": {
+    "path": "reading_candidates[69].web_slice (and report.json candidates[69].web_slice)",
+    "value": "out of every tribe, language, people, and nation,"
+   },
+   "note_for_boss": "The inventory is generated, so the correction is a builder change (slice from the folded verse text, or strip continuation markers) and a new inventory sha256. If the BOSS reads web_slice as 'a slice of the stage file' rather than 'a WEB quotation', nothing stated is contradicted and this falls to an observation; the verdict rests on this item alone."
+  }
+ ],
+ "what_i_could_not_verify": [
+  "rom_key_crosswalk and logic_changes as comparisons with Romans' builder and inventory: the Romans files are not among my inputs",
+  "report.json outputs, lf_only, e19_selfreport, tool_calls_used and run1's sha256 f548b81d...: lane D's OUT is not among my inputs",
+  "the WEB footnote wording at 13:1 (the stage file keeps [fn] markers only)",
+  "whether lane D's trigger phrases, formula set, family membership, family_role labels and web_triggers are the right ones: judgement, measured as given",
+  "the builder's code (the other lane's method); I read none of its logic, only its two runs' output",
+  "the G2 pre-removal offset alignment is an inference that fits 7 of 7; the pre-removal RP body is not among my inputs",
+  "observation, not a defect: the meta_tauta candidate family classifies with the εἶδον/ἤκουσα forms only; meta_tauta_any also hits RP verses outside the candidate rows: Rev.1.19, Rev.9.12, Rev.20.3. BRIEF_D's candidate is 'μετὰ ταῦτα (εἶδον / ἤκουσα)', so leaving them unclassified is a reading of the brief",
+  "observation, not a defect: positions for the 5 all_of formulae are 'internal' by convention"
+ ],
+ "e19_selfreport": {
+  "listed_directories": false,
+  "globbed": false,
+  "recursive_search": false,
+  "existence_checks": false,
+  "note": "every path opened by its exact name; mkdir -p created OUT subdirectories without testing them; grep ran on two named mirror files only"
+ },
+ "tool_calls_used": 33,
+ "limit": "This lane checked the landed bytes against the pinned witnesses with its own scripts, using lane D's patterns as given. It reproduces every figure, list, pair and constant the inventory states, and finds one row whose WEB slice carries a stage marker. It does not judge the builder's code, the choice of formulae or triggers, any boundary, or anything about Romans. not_fit here means exactly one DEFECT stands (D1), nothing more."
+}

@@ -1,0 +1,521 @@
+{
+ "lane": "T1B",
+ "attempt_id": "rev_p0_t1_ruling_t1b_a1",
+ "execution_id": "rev_p0_t1_ruling_t1b_a1#e1",
+ "model": "claude-fable-5-2 (as the harness names it)",
+ "role": "BOSS (OW-42)",
+ "ruling": "ACCEPT_WITH_CORRECTIONS",
+ "reason": "T1's port is sound: no lane found a wrong substitution, an unjustified KEEP or a logic error in a line T1 changed, and both re-staged it byte for byte. Seven findings are upheld, every one with an exact correction that I staged through the installed adapter and ran: two false GREENs on the book's 12:18 trap (ref-entry tails, prose refs), one false RED, one missing vector, comment and fixture residue, and one open term in the I13 amendment. No fix-up round is needed.",
+ "counts": {
+  "items": 23,
+  "UPHELD": 7,
+  "DISMISSED": 13,
+  "ROUTED_TO_END_REVIEW": 3
+ },
+ "items": [
+  {
+   "id": "I01",
+   "source": "T1A1 (D1); dispute with T1A2 (O4, which saw the same behaviour and called it an observation)",
+   "finding": "The dead reversed-nun arm fires on the bare English word 'suspended' in a ref annotation (false RED).",
+   "ruling": "UPHELD",
+   "reason": "T1A1's classification stands: a narrative book about seals and judgements uses the word in its ordinary sense, the arm guards nothing in a Greek book as a bare word, and the narrowed trigger keeps the fabrication class. The lane's own correction is exact and changes one line.",
+   "evidence": "T1A1 rows H08, F3; T1A2 O4; MEASURED by me: corrected spec staged once by the installed adapter (residual_count 0), staged files byte-equal to my simulation, _test_tools_rev.py in my mirror 531 checks, 0 failed; 34 adversarial rows of mine, 0 unexpected; my rows B01 and B03 GREEN, B02 and B04 RED.",
+   "measured_by_me": true,
+   "exact_correction": {
+    "correction_id": "C1",
+    "file": "SP/Rev/phase0_landed/T1/spec_t1.py",
+    "find": "SUBS = {\n    'citation_sweep.py': [\n",
+    "replace": "SUBS = {\n    'citation_sweep.py': [\n        ('|\\\\bsuspended\\\\b\", re.I)',\n         '|\\\\bsuspended\\\\s+(?:letter|nun|ayin)\\\\b\", re.I)', 1),\n"
+   }
+  },
+  {
+   "id": "I02",
+   "source": "T1A1 (D2)",
+   "finding": "'large letter' / 'small letter' in a ref annotation is RED; a letter is an epistle here.",
+   "ruling": "DISMISSED",
+   "reason": "Not a defect of the port. Enlarged letters are a real feature of Greek manuscripts and RP and SBLGNT carry none, so a positive claim of one on a ref is still a fabrication worth refusing; the vectors cs_large_letter and LARGE_LETTER pin the trigger; the false RED fails closed and is avoided by wording. Carried as writer rule W1.",
+   "evidence": "T1A1 rows F1, F2 (the lane's measurement); staged lines 138-141 and test lines 283, 285, 448 read by me.",
+   "measured_by_me": false
+  },
+  {
+   "id": "I03",
+   "source": "T1A1 (D3)",
+   "finding": "A chapter:verse number of another book in the same clause as an armed Greek formula is read as a Revelation verse (false RED: 'echoes Isa 6:3').",
+   "ruling": "DISMISSED",
+   "reason": "A real behaviour, but the inherited and documented CAL-1 reading, outside T1's contract, and it fails closed. No exact correction is safe here: skipping numbers after a capitalised word would also skip 'At 5:5', and a closed list of book names puts the tokens the adapter's residual guard polices into the tool, which needs a design and a blind check, not a BOSS edit. Carried as writer rule W2 and named for the K toolkit review; not acceptance of the behaviour as ideal.",
+   "evidence": "T1A1 rows O2, O3, O6 (the lane's measurement); staged lines 179 and 423-449 read by me.",
+   "measured_by_me": false
+  },
+  {
+   "id": "I04",
+   "source": "T1A1 (D4)",
+   "finding": "A ref entry is validated on its first token only: a later ref in the entry that names no verse passes when joined by an en dash, a spaced hyphen, 'to', a comma, a semicolon or 'and' (false GREEN on the book's own 12:18 trap).",
+   "ruling": "UPHELD",
+   "reason": "BRIEF_T1 requires that a bare, web: or rp: ref to 12:18 is refused and that a range end naming no verse is refused, never clamped. T1A2 did not probe it. Correction: a TAIL REF arm (every further Rev ref in the entry must name a verse on its own face, a bare one on the entry's face, through T1's own ref_pairs) and a refusal of a range joined by a dash other than the plain hyphen, with 6 vectors.",
+   "evidence": "MEASURED by me: corrected spec staged once by the installed adapter (residual_count 0), staged files byte-equal to my simulation, _test_tools_rev.py in my mirror 531 checks, 0 failed; 34 adversarial rows of mine, 0 unexpected; my rows L01-L05, L07, L09, L10, L11, L19 RED and L13-L18 GREEN. Residual left open and stated: 'web:Rev.12.13 to 12:18' (no Rev. prefix on the end) is still GREEN (row L12).",
+   "measured_by_me": true,
+   "exact_correction": {
+    "correction_id": "C3",
+    "file": "SP/Rev/phase0_landed/T1/spec_t1.py",
+    "find": "itten \"web:Rev.a.b = rp:Rev.c.d\" (or sbl:) asserts arithmetic\\n', 1),\n    ],\n    '_test_tools_rev.py': [\n",
+    "replace": "itten \"web:Rev.a.b = rp:Rev.c.d\" (or sbl:) asserts arithmetic\\n', 1),\n        ('REF_TOKEN = re.compile(r\"^(?:(web|rp|sbl):)?Rev\\\\.(\\\\d+)\\\\.(\\\\d+)(?:-(?:Rev\\\\.)?(\\\\d+)(?:\\\\.(\\\\d+))?)?$\")\\n',\n         'REF_TOKEN = re.compile(r\"^(?:(web|rp|sbl):)?Rev\\\\.(\\\\d+)\\\\.(\\\\d+)(?:-(?:Rev\\\\.)?(\\\\d+)(?:\\\\.(\\\\d+))?)?$\")\\n# the Fable T1B ruling (T1A1 D4, D5): a Rev ref token wherever it is written - the tail of a ref entry, a prose field\\nANY_REF = re.compile(r\"(?<![\\\\w.])(?:(web|rp|sbl):)?Rev\\\\.(\\\\d+)\\\\.(\\\\d+)(?:-(?:Rev\\\\.)?(\\\\d+)(?:\\\\.(\\\\d+))?)?(?!\\\\d)\")\\nTAIL_DASH = re.compile(r\"^[\\\\u2010-\\\\u2015\\\\u2212](?:Rev\\\\.)?\\\\d\")   # a range joined by a dash other than the plain hyphen\\n', 1),\n        ('agrees): in a ref entry, in a row span, and in the prose ref a Greek quote binds to. The zone predicates\\n',\n         'agrees): in a ref entry (and in every further ref written in its tail), in a row span, and in every Rev ref written\\nin a prose field, quote-bound or not (the Fable T1B ruling on T1A1 D4 and D5). The zone predicates\\n', 1),\n        ('            # SBLGNT FACE arm (lineage, defensive): the sbl: face is read on SBL_LAST_VERSE above, so every in-range\\n',\n         '            # TAIL REF arm (the Fable T1B ruling on T1A1 D4): REF_RE reads the entry\\'s first token only, so every further\\n            # Rev ref written in the entry - the far end of a range joined by anything but a plain hyphen, a list member,\\n            # a dual cite - must name a verse on its own face (a bare one on the entry\\'s own face), and a range joined\\n            # by another dash is refused; neither is clamped or read as its start alone\\n            if TAIL_DASH.match(tail):\\n                problems.append(f\"{did}: range joined by a dash other than a plain hyphen \"\\n                                f\"(write Rev.a.b-Rev.c.d): {ref!r}\")\\n            tail_bad_ = [tm_.group(0) for tm_ in ANY_REF.finditer(tail)\\n                         if not ref_pairs(tm_.group(0) if tm_.group(1) else kind + \":\" + tm_.group(0))]\\n            if tail_bad_:\\n                problems.append(f\"{did}: ref entry names no verse on its own face at \" + \", \".join(tail_bad_[:5])\\n                                + f\" (refused, never clamped): {ref!r}\")\\n\\n            # SBLGNT FACE arm (lineage, defensive): the sbl: face is read on SBL_LAST_VERSE above, so every in-range\\n', 1),\n        ('            elif isinstance(o, str):\\n                for m in PROSE_PAIR.finditer(o):\\n',\n         '            elif isinstance(o, str):\\n                # PROSE REF arm (the Fable T1B ruling on T1A1 D5): a Rev ref written in a prose field must name a verse on\\n                # its own face (a bare one on the WEB face; a range at both ends), whether or not a quote binds to it\\n                bad_ = [pm_.group(0) for pm_ in ANY_REF.finditer(o) if not ref_pairs(pm_.group(0))]\\n                if bad_:\\n                    problems.append(f\"{did}: {path} names no verse on its own face at \" + \", \".join(bad_[:5])\\n                                    + \" (a Rev ref written in prose; SBLGNT\\'s own 12:18 is written sbl:Rev.12.18)\")\\n                for m in PROSE_PAIR.finditer(o):\\n', 1),\n    ],\n    '_test_tools_rev.py': [\n"
+   },
+   "vectors_correction": {
+    "correction_id": "C4",
+    "file": "SP/Rev/phase0_landed/T1/spec_t1.py",
+    "find": "    ],\n}\n\nKEEP = {\n",
+    "replace": "        ('    (\"cs_zone_range_endpoints_ok\", [\"web:Rev.12.17-Rev.13.2\"], None),\\n',\n         '    (\"cs_zone_range_endpoints_ok\", [\"web:Rev.12.17-Rev.13.2\"], None),\\n    # L: created (the Fable T1B ruling on T1A1 D4) | the tail of a ref entry: a further ref must name a verse on its own\\n    #    face (a bare one on the entry\\'s own face), and a range is joined by a plain hyphen only\\n    (\"cs_tail_endash_end_red\", [\"web:Rev.12.13–Rev.12.18\"], \"names no verse on its own face\"),\\n    (\"cs_tail_list_member_red\", [\"web:Rev.12.16, Rev.12.17, Rev.12.18\"], \"names no verse on its own face\"),\\n    (\"cs_tail_and_rp_red\", [\"rp:Rev.12.17 and rp:Rev.12.18\"], \"names no verse on its own face\"),\\n    (\"cs_tail_endash_short_red\", [\"web:Rev.12.13–17\"], \"joined by a dash other than a plain hyphen\"),\\n    (\"cs_tail_list_ok\", [\"web:Rev.12.15, Rev.12.16, Rev.12.17\"], None),\\n    (\"cs_tail_sbl_bare_12_18_ok\", [\"sbl:Rev.12.17 and Rev.12.18\"], None),\\n', 1),\n        ('expect_rows(rep, [(\"cs_cross_prose_only_ok\", None, None)])\\n',\n         'expect_rows(rep, [(\"cs_cross_prose_only_ok\", None, None)])\\n# L: created (the Fable T1B ruling on T1A1 D5) | a Rev ref written in a prose field must name a verse on its own face,\\n#    quote-bound or not: a bare one is read on the WEB face, a range at both ends\\nPROSE_REF_ROWS = [(\"cs_prose_ref_web_12_18_red\", \"See web:Rev.12.18 for the standing clause.\", \"names no verse on its own face\"),\\n                  (\"cs_prose_ref_bare_12_18_red\", \"See Rev.12.18 for the standing clause.\", \"names no verse on its own face\"),\\n                  (\"cs_prose_ref_rp_range_end_red\", \"The unit rp:Rev.12.13-Rev.12.18 closes there.\", \"names no verse on its own face\"),\\n                  (\"cs_prose_ref_22_22_red\", \"The book ends at web:Rev.22.22.\", \"names no verse on its own face\"),\\n                  (\"cs_prose_ref_sbl_12_18_ok\", \"SBLGNT prints the standing clause as sbl:Rev.12.18.\", None),\\n                  (\"cs_prose_ref_sbl_range_ok\", \"The verses sbl:Rev.12.17-Rev.12.18 hold it in SBLGNT.\", None),\\n                  (\"cs_prose_ref_real_ok\", \"See web:Rev.12.17 and Rev.13.1, and rp:Rev.22.21.\", None)]\\nrep = sweep([{\"decision_id\": d, \"boundary_rationale\": t} for d, t, _ in PROSE_REF_ROWS], \"cs_prose_refs\")\\nexpect_rows(rep, PROSE_REF_ROWS)\\n', 1),\n        ('   # the first SBLGNT critical sign of 1:19\\n',\n         '   # the first SBLGNT critical sign of 1:13\\n', 1),\n        ('# RP 1:19 at the same word index\\n',\n         '# RP 1:13 at the same word index\\n', 1),\n        ('# SBLGNT 1:19 inside its signs\\n',\n         '# SBLGNT 1:13 inside its signs\\n', 1),\n        ('a Semitic word (Abba, Sabaoth; in Greek letters, sliced from RP)',\n         'a Semitic word (Abaddon, Harmagedon; in Greek letters, sliced from RP)', 1),\n        ('inside and outside ME_GENOITO_PAIRS;',\n         'inside and outside TADE_LEGEI_PAIRS;', 1),\n        ('the span as originally drafted ran to 7:27\"}',\n         'the span as originally drafted ran to 7:17\"}', 1),\n    ],\n}\n\nKEEP = {\n"
+   },
+   "keep_correction": {
+    "correction_id": "C5",
+    "file": "SP/Rev/phase0_landed/T1/spec_t1.py",
+    "find": "    ],\n}\n\nRENAME = {",
+    "replace": "        ('(\"cs_tail_endash_end_red\", [\"web:Rev.12.13–Rev.12.18\"], \"nam',\n         'a deliberate negative fixture (created under the Fable T1B ruling): the ref names no verse on its own face and the vector asserts it is refused, never clamped'),\n        ('(\"cs_tail_list_member_red\", [\"web:Rev.12.16, Rev.12.17, Rev.12.18\"],',\n         'a deliberate negative fixture (created under the Fable T1B ruling): the ref names no verse on its own face and the vector asserts it is refused, never clamped'),\n        ('(\"cs_tail_and_rp_red\", [\"rp:Rev.12.17 and rp:Rev.12.18\"]',\n         'a deliberate negative fixture (created under the Fable T1B ruling): the ref names no verse on its own face and the vector asserts it is refused, never clamped'),\n        ('(\"cs_tail_sbl_bare_12_18_ok\", [\"sbl:Rev.12.17 and Rev.12.18\"],',\n         \"a deliberate fixture (created under the Fable T1B ruling): the bare end stands in an sbl: entry or an sbl: range and is read on SBLGNT's face, where 12:18 is a verse; the adapter's scan reads a bare ref on the WEB face\"),\n        ('PROSE_REF_ROWS = [(\"cs_prose_ref_web_12_18_red\", \"See web:Rev.12.18 for the st',\n         'a deliberate negative fixture (created under the Fable T1B ruling): the ref names no verse on its own face and the vector asserts it is refused, never clamped'),\n        ('(\"cs_prose_ref_bare_12_18_red\", \"See Rev.12.18 for the standing cl',\n         'a deliberate negative fixture (created under the Fable T1B ruling): the ref names no verse on its own face and the vector asserts it is refused, never clamped'),\n        ('(\"cs_prose_ref_rp_range_end_red\", \"The unit rp:Rev.12.13-Rev.12.18 closes there',\n         'a deliberate negative fixture (created under the Fable T1B ruling): the ref names no verse on its own face and the vector asserts it is refused, never clamped'),\n        ('(\"cs_prose_ref_22_22_red\", \"The book ends at web:Rev.22.22',\n         'a deliberate negative fixture (created under the Fable T1B ruling): the ref names no verse on its own face and the vector asserts it is refused, never clamped'),\n        ('(\"cs_prose_ref_sbl_range_ok\", \"The verses sbl:Rev.12.17-Rev.12.18 hold',\n         \"a deliberate fixture (created under the Fable T1B ruling): the bare end stands in an sbl: entry or an sbl: range and is read on SBLGNT's face, where 12:18 is a verse; the adapter's scan reads a bare ref on the WEB face\"),\n    ],\n}\n\nRENAME = {"
+   }
+  },
+  {
+   "id": "I05",
+   "source": "T1A1 (D5, first part)",
+   "finding": "A Rev ref written in a prose field is checked only when a Greek quote binds to it: 'See web:Rev.12.18' is GREEN.",
+   "ruling": "UPHELD",
+   "reason": "The book rule is that a bare, web: or rp: citation of 12:18 names no verse; prose cites too. T1A2's clause C05 says the zone logic holds 'in ref entries and in prose', which T1A1's measurement contradicts for a ref no quote binds to. Correction: a PROSE REF arm in the existing prose walker, through ref_pairs, with 7 vectors. Consequence for writers: W6.",
+   "evidence": "MEASURED by me: corrected spec staged once by the installed adapter (residual_count 0), staged files byte-equal to my simulation, _test_tools_rev.py in my mirror 531 checks, 0 failed; 34 adversarial rows of mine, 0 unexpected; my rows P01-P03, P05, P06, P12, P13, P17 RED and P15, P16 GREEN.",
+   "measured_by_me": true,
+   "exact_correction": {
+    "correction_id": "C3",
+    "file": "SP/Rev/phase0_landed/T1/spec_t1.py",
+    "find": "itten \"web:Rev.a.b = rp:Rev.c.d\" (or sbl:) asserts arithmetic\\n', 1),\n    ],\n    '_test_tools_rev.py': [\n",
+    "replace": "itten \"web:Rev.a.b = rp:Rev.c.d\" (or sbl:) asserts arithmetic\\n', 1),\n        ('REF_TOKEN = re.compile(r\"^(?:(web|rp|sbl):)?Rev\\\\.(\\\\d+)\\\\.(\\\\d+)(?:-(?:Rev\\\\.)?(\\\\d+)(?:\\\\.(\\\\d+))?)?$\")\\n',\n         'REF_TOKEN = re.compile(r\"^(?:(web|rp|sbl):)?Rev\\\\.(\\\\d+)\\\\.(\\\\d+)(?:-(?:Rev\\\\.)?(\\\\d+)(?:\\\\.(\\\\d+))?)?$\")\\n# the Fable T1B ruling (T1A1 D4, D5): a Rev ref token wherever it is written - the tail of a ref entry, a prose field\\nANY_REF = re.compile(r\"(?<![\\\\w.])(?:(web|rp|sbl):)?Rev\\\\.(\\\\d+)\\\\.(\\\\d+)(?:-(?:Rev\\\\.)?(\\\\d+)(?:\\\\.(\\\\d+))?)?(?!\\\\d)\")\\nTAIL_DASH = re.compile(r\"^[\\\\u2010-\\\\u2015\\\\u2212](?:Rev\\\\.)?\\\\d\")   # a range joined by a dash other than the plain hyphen\\n', 1),\n        ('agrees): in a ref entry, in a row span, and in the prose ref a Greek quote binds to. The zone predicates\\n',\n         'agrees): in a ref entry (and in every further ref written in its tail), in a row span, and in every Rev ref written\\nin a prose field, quote-bound or not (the Fable T1B ruling on T1A1 D4 and D5). The zone predicates\\n', 1),\n        ('            # SBLGNT FACE arm (lineage, defensive): the sbl: face is read on SBL_LAST_VERSE above, so every in-range\\n',\n         '            # TAIL REF arm (the Fable T1B ruling on T1A1 D4): REF_RE reads the entry\\'s first token only, so every further\\n            # Rev ref written in the entry - the far end of a range joined by anything but a plain hyphen, a list member,\\n            # a dual cite - must name a verse on its own face (a bare one on the entry\\'s own face), and a range joined\\n            # by another dash is refused; neither is clamped or read as its start alone\\n            if TAIL_DASH.match(tail):\\n                problems.append(f\"{did}: range joined by a dash other than a plain hyphen \"\\n                                f\"(write Rev.a.b-Rev.c.d): {ref!r}\")\\n            tail_bad_ = [tm_.group(0) for tm_ in ANY_REF.finditer(tail)\\n                         if not ref_pairs(tm_.group(0) if tm_.group(1) else kind + \":\" + tm_.group(0))]\\n            if tail_bad_:\\n                problems.append(f\"{did}: ref entry names no verse on its own face at \" + \", \".join(tail_bad_[:5])\\n                                + f\" (refused, never clamped): {ref!r}\")\\n\\n            # SBLGNT FACE arm (lineage, defensive): the sbl: face is read on SBL_LAST_VERSE above, so every in-range\\n', 1),\n        ('            elif isinstance(o, str):\\n                for m in PROSE_PAIR.finditer(o):\\n',\n         '            elif isinstance(o, str):\\n                # PROSE REF arm (the Fable T1B ruling on T1A1 D5): a Rev ref written in a prose field must name a verse on\\n                # its own face (a bare one on the WEB face; a range at both ends), whether or not a quote binds to it\\n                bad_ = [pm_.group(0) for pm_ in ANY_REF.finditer(o) if not ref_pairs(pm_.group(0))]\\n                if bad_:\\n                    problems.append(f\"{did}: {path} names no verse on its own face at \" + \", \".join(bad_[:5])\\n                                    + \" (a Rev ref written in prose; SBLGNT\\'s own 12:18 is written sbl:Rev.12.18)\")\\n                for m in PROSE_PAIR.finditer(o):\\n', 1),\n    ],\n    '_test_tools_rev.py': [\n"
+   },
+   "vectors_correction": {
+    "correction_id": "C4",
+    "file": "SP/Rev/phase0_landed/T1/spec_t1.py",
+    "find": "    ],\n}\n\nKEEP = {\n",
+    "replace": "        ('    (\"cs_zone_range_endpoints_ok\", [\"web:Rev.12.17-Rev.13.2\"], None),\\n',\n         '    (\"cs_zone_range_endpoints_ok\", [\"web:Rev.12.17-Rev.13.2\"], None),\\n    # L: created (the Fable T1B ruling on T1A1 D4) | the tail of a ref entry: a further ref must name a verse on its own\\n    #    face (a bare one on the entry\\'s own face), and a range is joined by a plain hyphen only\\n    (\"cs_tail_endash_end_red\", [\"web:Rev.12.13–Rev.12.18\"], \"names no verse on its own face\"),\\n    (\"cs_tail_list_member_red\", [\"web:Rev.12.16, Rev.12.17, Rev.12.18\"], \"names no verse on its own face\"),\\n    (\"cs_tail_and_rp_red\", [\"rp:Rev.12.17 and rp:Rev.12.18\"], \"names no verse on its own face\"),\\n    (\"cs_tail_endash_short_red\", [\"web:Rev.12.13–17\"], \"joined by a dash other than a plain hyphen\"),\\n    (\"cs_tail_list_ok\", [\"web:Rev.12.15, Rev.12.16, Rev.12.17\"], None),\\n    (\"cs_tail_sbl_bare_12_18_ok\", [\"sbl:Rev.12.17 and Rev.12.18\"], None),\\n', 1),\n        ('expect_rows(rep, [(\"cs_cross_prose_only_ok\", None, None)])\\n',\n         'expect_rows(rep, [(\"cs_cross_prose_only_ok\", None, None)])\\n# L: created (the Fable T1B ruling on T1A1 D5) | a Rev ref written in a prose field must name a verse on its own face,\\n#    quote-bound or not: a bare one is read on the WEB face, a range at both ends\\nPROSE_REF_ROWS = [(\"cs_prose_ref_web_12_18_red\", \"See web:Rev.12.18 for the standing clause.\", \"names no verse on its own face\"),\\n                  (\"cs_prose_ref_bare_12_18_red\", \"See Rev.12.18 for the standing clause.\", \"names no verse on its own face\"),\\n                  (\"cs_prose_ref_rp_range_end_red\", \"The unit rp:Rev.12.13-Rev.12.18 closes there.\", \"names no verse on its own face\"),\\n                  (\"cs_prose_ref_22_22_red\", \"The book ends at web:Rev.22.22.\", \"names no verse on its own face\"),\\n                  (\"cs_prose_ref_sbl_12_18_ok\", \"SBLGNT prints the standing clause as sbl:Rev.12.18.\", None),\\n                  (\"cs_prose_ref_sbl_range_ok\", \"The verses sbl:Rev.12.17-Rev.12.18 hold it in SBLGNT.\", None),\\n                  (\"cs_prose_ref_real_ok\", \"See web:Rev.12.17 and Rev.13.1, and rp:Rev.22.21.\", None)]\\nrep = sweep([{\"decision_id\": d, \"boundary_rationale\": t} for d, t, _ in PROSE_REF_ROWS], \"cs_prose_refs\")\\nexpect_rows(rep, PROSE_REF_ROWS)\\n', 1),\n        ('   # the first SBLGNT critical sign of 1:19\\n',\n         '   # the first SBLGNT critical sign of 1:13\\n', 1),\n        ('# RP 1:19 at the same word index\\n',\n         '# RP 1:13 at the same word index\\n', 1),\n        ('# SBLGNT 1:19 inside its signs\\n',\n         '# SBLGNT 1:13 inside its signs\\n', 1),\n        ('a Semitic word (Abba, Sabaoth; in Greek letters, sliced from RP)',\n         'a Semitic word (Abaddon, Harmagedon; in Greek letters, sliced from RP)', 1),\n        ('inside and outside ME_GENOITO_PAIRS;',\n         'inside and outside TADE_LEGEI_PAIRS;', 1),\n        ('the span as originally drafted ran to 7:27\"}',\n         'the span as originally drafted ran to 7:17\"}', 1),\n    ],\n}\n\nKEEP = {\n"
+   },
+   "keep_correction": {
+    "correction_id": "C5",
+    "file": "SP/Rev/phase0_landed/T1/spec_t1.py",
+    "find": "    ],\n}\n\nRENAME = {",
+    "replace": "        ('(\"cs_tail_endash_end_red\", [\"web:Rev.12.13–Rev.12.18\"], \"nam',\n         'a deliberate negative fixture (created under the Fable T1B ruling): the ref names no verse on its own face and the vector asserts it is refused, never clamped'),\n        ('(\"cs_tail_list_member_red\", [\"web:Rev.12.16, Rev.12.17, Rev.12.18\"],',\n         'a deliberate negative fixture (created under the Fable T1B ruling): the ref names no verse on its own face and the vector asserts it is refused, never clamped'),\n        ('(\"cs_tail_and_rp_red\", [\"rp:Rev.12.17 and rp:Rev.12.18\"]',\n         'a deliberate negative fixture (created under the Fable T1B ruling): the ref names no verse on its own face and the vector asserts it is refused, never clamped'),\n        ('(\"cs_tail_sbl_bare_12_18_ok\", [\"sbl:Rev.12.17 and Rev.12.18\"],',\n         \"a deliberate fixture (created under the Fable T1B ruling): the bare end stands in an sbl: entry or an sbl: range and is read on SBLGNT's face, where 12:18 is a verse; the adapter's scan reads a bare ref on the WEB face\"),\n        ('PROSE_REF_ROWS = [(\"cs_prose_ref_web_12_18_red\", \"See web:Rev.12.18 for the st',\n         'a deliberate negative fixture (created under the Fable T1B ruling): the ref names no verse on its own face and the vector asserts it is refused, never clamped'),\n        ('(\"cs_prose_ref_bare_12_18_red\", \"See Rev.12.18 for the standing cl',\n         'a deliberate negative fixture (created under the Fable T1B ruling): the ref names no verse on its own face and the vector asserts it is refused, never clamped'),\n        ('(\"cs_prose_ref_rp_range_end_red\", \"The unit rp:Rev.12.13-Rev.12.18 closes there',\n         'a deliberate negative fixture (created under the Fable T1B ruling): the ref names no verse on its own face and the vector asserts it is refused, never clamped'),\n        ('(\"cs_prose_ref_22_22_red\", \"The book ends at web:Rev.22.22',\n         'a deliberate negative fixture (created under the Fable T1B ruling): the ref names no verse on its own face and the vector asserts it is refused, never clamped'),\n        ('(\"cs_prose_ref_sbl_range_ok\", \"The verses sbl:Rev.12.17-Rev.12.18 hold',\n         \"a deliberate fixture (created under the Fable T1B ruling): the bare end stands in an sbl: entry or an sbl: range and is read on SBLGNT's face, where 12:18 is a verse; the adapter's scan reads a bare ref on the WEB face\"),\n    ],\n}\n\nRENAME = {"
+   }
+  },
+  {
+   "id": "I06",
+   "source": "T1A1 (D5, second part)",
+   "finding": "A wrong prose dual cite is counted under prose_pair_problems but leaves status GREEN and exit code 0.",
+   "ruling": "ROUTED_TO_END_REVIEW",
+   "reason": "Inherited design (reported apart). I do not make it RED: 'web:Rev.13.1 = sbl:Rev.12.18' in prose can be a true statement about the standing clause, while the verse-level crosswalk calls it wrong, so whether a prose pair is an error here turns on the accepted strategy (as I06 of the T2 ruling does). Until then the orchestrator reads prose_pair_problem_count at every landing and at close; the end review rules on the list. Routing is not acceptance.",
+   "evidence": "T1A1 rows on prose pairs; my row P14: status of that row GREEN, prose_pair_problem_count 1.",
+   "measured_by_me": true
+  },
+  {
+   "id": "I07",
+   "source": "T1A1 (D6)",
+   "finding": "The claim arm reads a verse number only in the formula's own clause, a parenthetical after it or a list running on.",
+   "ruling": "DISMISSED",
+   "reason": "The documented reach of the inherited rule; the arm is a floor, not a proof. No contract clause is breached.",
+   "evidence": "T1A1's rows (one per family and shape); staged lines 423-449 read by me.",
+   "measured_by_me": false
+  },
+  {
+   "id": "I08",
+   "source": "T1A1 (D7)",
+   "finding": "A null boundary_evidence_refs or a non-string entry ends the run with a traceback and no JSON.",
+   "ruling": "DISMISSED",
+   "reason": "Schema-invalid input; the run fails closed (exit 1). The orchestrator treats a non-JSON exit as RED. Named for the K toolkit review as a hardening, not a blocker.",
+   "evidence": "T1A1 rows X1-X3 (the lane's measurement).",
+   "measured_by_me": false
+  },
+  {
+   "id": "I09",
+   "source": "T1A1 (D8); T1A2 amendment notes_for_boss",
+   "finding": "The amended DEVICE_WORD has no closing boundary, so 'amen' passes 'amendment' and 'amended'.",
+   "ruling": "UPHELD",
+   "reason": "Of the 47 terms only 'amen' is a prefix of unrelated ordinary words (seal/sealed, victor/victory, repent/repentance are the same device). A closing boundary on that one term keeps every plural the open ending was for.",
+   "evidence": "T1A1 row D09 and its third mirror copy; MEASURED by me: the landed amendment applied to the installed tool reproduces ff669433...; with the correction one line differs, --selftest rc 0 with 17 cases and 0 failed, DEVICE_WORD refuses 'an amendment of the reading stands here' and 'amended text' and accepts 'the amen device', 'Amen,', 'trumpets', 'letters'.",
+   "measured_by_me": true,
+   "exact_correction": {
+    "file": "T1 report.json base_spec_amendments[0].new",
+    "find": "|amen|audition|",
+    "replace": "|amen\\\\b|audition|"
+   }
+  },
+  {
+   "id": "I10",
+   "source": "T1A2 (D1, clause C10 partial)",
+   "finding": "The source's vector for a range that crosses the zone with both ends outside it has no Revelation vector and no disabled note.",
+   "ruling": "UPHELD",
+   "reason": "BRIEF_T1 Task 2: every fixture is re-pointed. The lane's own correction is exact; it was only simulated by the lane, and I staged it.",
+   "evidence": "MEASURED by me: corrected spec staged once by the installed adapter (residual_count 0), staged files byte-equal to my simulation, _test_tools_rev.py in my mirror 531 checks, 0 failed; 34 adversarial rows of mine, 0 unexpected; cs_zone_range_endpoints_ok passes and is not listed.",
+   "measured_by_me": true,
+   "exact_correction": {
+    "correction_id": "C2",
+    "file": "SP/Rev/phase0_landed/T1/spec_t1.py",
+    "find": "well inside its verse\\n', 1),\n    ],\n}",
+    "replace": "well inside its verse\\n', 1),\n        ('    (\"cs_13_2_web_ok\", [\"web:Rev.13.2\"], None),\\n',\n         '    (\"cs_13_2_web_ok\", [\"web:Rev.13.2\"], None),\\n    # L: ported=cs_dox_range_endpoints_ok | re-pointed: a range that crosses the zone with both endpoints outside it\\n    #    (12:17 and 13:2) is not listed: the zone predicates read a ref\\'s start and end only\\n    (\"cs_zone_range_endpoints_ok\", [\"web:Rev.12.17-Rev.13.2\"], None),\\n', 1),\n        ('(\"cs_no_zone_bare_web_4_5_ok\", False)]',\n         '(\"cs_no_zone_bare_web_4_5_ok\", False),\\n             (\"cs_zone_range_endpoints_ok\", False)]', 1),\n    ],\n}"
+   }
+  },
+  {
+   "id": "I11",
+   "source": "T1A2 (predecessor_facts: test lines 131-133, 456, 794)",
+   "finding": "Five comments state a source-book fact as a Revelation fact ('1:19' three times for a fixture at 1:13; 'Abba, Sabaoth'; 'ME_GENOITO_PAIRS').",
+   "ruling": "UPHELD",
+   "reason": "False statements in the installed test's comments (OW-18). T1A2's own tuples are in a file not pinned to me, so the five substitutions are mine, written from the staged lines.",
+   "evidence": "MEASURED by me: corrected spec staged once by the installed adapter (residual_count 0), staged files byte-equal to my simulation, _test_tools_rev.py in my mirror 531 checks, 0 failed; 34 adversarial rows of mine, 0 unexpected; lines read by me.",
+   "measured_by_me": true,
+   "exact_correction": {
+    "correction_id": "C4",
+    "file": "SP/Rev/phase0_landed/T1/spec_t1.py",
+    "find": "    ],\n}\n\nKEEP = {\n",
+    "replace": "        ('    (\"cs_zone_range_endpoints_ok\", [\"web:Rev.12.17-Rev.13.2\"], None),\\n',\n         '    (\"cs_zone_range_endpoints_ok\", [\"web:Rev.12.17-Rev.13.2\"], None),\\n    # L: created (the Fable T1B ruling on T1A1 D4) | the tail of a ref entry: a further ref must name a verse on its own\\n    #    face (a bare one on the entry\\'s own face), and a range is joined by a plain hyphen only\\n    (\"cs_tail_endash_end_red\", [\"web:Rev.12.13–Rev.12.18\"], \"names no verse on its own face\"),\\n    (\"cs_tail_list_member_red\", [\"web:Rev.12.16, Rev.12.17, Rev.12.18\"], \"names no verse on its own face\"),\\n    (\"cs_tail_and_rp_red\", [\"rp:Rev.12.17 and rp:Rev.12.18\"], \"names no verse on its own face\"),\\n    (\"cs_tail_endash_short_red\", [\"web:Rev.12.13–17\"], \"joined by a dash other than a plain hyphen\"),\\n    (\"cs_tail_list_ok\", [\"web:Rev.12.15, Rev.12.16, Rev.12.17\"], None),\\n    (\"cs_tail_sbl_bare_12_18_ok\", [\"sbl:Rev.12.17 and Rev.12.18\"], None),\\n', 1),\n        ('expect_rows(rep, [(\"cs_cross_prose_only_ok\", None, None)])\\n',\n         'expect_rows(rep, [(\"cs_cross_prose_only_ok\", None, None)])\\n# L: created (the Fable T1B ruling on T1A1 D5) | a Rev ref written in a prose field must name a verse on its own face,\\n#    quote-bound or not: a bare one is read on the WEB face, a range at both ends\\nPROSE_REF_ROWS = [(\"cs_prose_ref_web_12_18_red\", \"See web:Rev.12.18 for the standing clause.\", \"names no verse on its own face\"),\\n                  (\"cs_prose_ref_bare_12_18_red\", \"See Rev.12.18 for the standing clause.\", \"names no verse on its own face\"),\\n                  (\"cs_prose_ref_rp_range_end_red\", \"The unit rp:Rev.12.13-Rev.12.18 closes there.\", \"names no verse on its own face\"),\\n                  (\"cs_prose_ref_22_22_red\", \"The book ends at web:Rev.22.22.\", \"names no verse on its own face\"),\\n                  (\"cs_prose_ref_sbl_12_18_ok\", \"SBLGNT prints the standing clause as sbl:Rev.12.18.\", None),\\n                  (\"cs_prose_ref_sbl_range_ok\", \"The verses sbl:Rev.12.17-Rev.12.18 hold it in SBLGNT.\", None),\\n                  (\"cs_prose_ref_real_ok\", \"See web:Rev.12.17 and Rev.13.1, and rp:Rev.22.21.\", None)]\\nrep = sweep([{\"decision_id\": d, \"boundary_rationale\": t} for d, t, _ in PROSE_REF_ROWS], \"cs_prose_refs\")\\nexpect_rows(rep, PROSE_REF_ROWS)\\n', 1),\n        ('   # the first SBLGNT critical sign of 1:19\\n',\n         '   # the first SBLGNT critical sign of 1:13\\n', 1),\n        ('# RP 1:19 at the same word index\\n',\n         '# RP 1:13 at the same word index\\n', 1),\n        ('# SBLGNT 1:19 inside its signs\\n',\n         '# SBLGNT 1:13 inside its signs\\n', 1),\n        ('a Semitic word (Abba, Sabaoth; in Greek letters, sliced from RP)',\n         'a Semitic word (Abaddon, Harmagedon; in Greek letters, sliced from RP)', 1),\n        ('inside and outside ME_GENOITO_PAIRS;',\n         'inside and outside TADE_LEGEI_PAIRS;', 1),\n        ('the span as originally drafted ran to 7:27\"}',\n         'the span as originally drafted ran to 7:17\"}', 1),\n    ],\n}\n\nKEEP = {\n"
+   }
+  },
+  {
+   "id": "I12",
+   "source": "T1A2 (predecessor_facts: test line 923)",
+   "finding": "The register fixture says a span 'ran to 7:27'; Revelation 7 has 17 verses.",
+   "ruling": "UPHELD",
+   "reason": "A fixture that names a verse the book lacks; check_register is number-blind, so 7:17 changes no verdict.",
+   "evidence": "MEASURED by me: corrected spec staged once by the installed adapter (residual_count 0), staged files byte-equal to my simulation, _test_tools_rev.py in my mirror 531 checks, 0 failed; 34 adversarial rows of mine, 0 unexpected.",
+   "measured_by_me": true,
+   "exact_correction": {
+    "correction_id": "C4",
+    "file": "SP/Rev/phase0_landed/T1/spec_t1.py",
+    "find": "    ],\n}\n\nKEEP = {\n",
+    "replace": "        ('    (\"cs_zone_range_endpoints_ok\", [\"web:Rev.12.17-Rev.13.2\"], None),\\n',\n         '    (\"cs_zone_range_endpoints_ok\", [\"web:Rev.12.17-Rev.13.2\"], None),\\n    # L: created (the Fable T1B ruling on T1A1 D4) | the tail of a ref entry: a further ref must name a verse on its own\\n    #    face (a bare one on the entry\\'s own face), and a range is joined by a plain hyphen only\\n    (\"cs_tail_endash_end_red\", [\"web:Rev.12.13–Rev.12.18\"], \"names no verse on its own face\"),\\n    (\"cs_tail_list_member_red\", [\"web:Rev.12.16, Rev.12.17, Rev.12.18\"], \"names no verse on its own face\"),\\n    (\"cs_tail_and_rp_red\", [\"rp:Rev.12.17 and rp:Rev.12.18\"], \"names no verse on its own face\"),\\n    (\"cs_tail_endash_short_red\", [\"web:Rev.12.13–17\"], \"joined by a dash other than a plain hyphen\"),\\n    (\"cs_tail_list_ok\", [\"web:Rev.12.15, Rev.12.16, Rev.12.17\"], None),\\n    (\"cs_tail_sbl_bare_12_18_ok\", [\"sbl:Rev.12.17 and Rev.12.18\"], None),\\n', 1),\n        ('expect_rows(rep, [(\"cs_cross_prose_only_ok\", None, None)])\\n',\n         'expect_rows(rep, [(\"cs_cross_prose_only_ok\", None, None)])\\n# L: created (the Fable T1B ruling on T1A1 D5) | a Rev ref written in a prose field must name a verse on its own face,\\n#    quote-bound or not: a bare one is read on the WEB face, a range at both ends\\nPROSE_REF_ROWS = [(\"cs_prose_ref_web_12_18_red\", \"See web:Rev.12.18 for the standing clause.\", \"names no verse on its own face\"),\\n                  (\"cs_prose_ref_bare_12_18_red\", \"See Rev.12.18 for the standing clause.\", \"names no verse on its own face\"),\\n                  (\"cs_prose_ref_rp_range_end_red\", \"The unit rp:Rev.12.13-Rev.12.18 closes there.\", \"names no verse on its own face\"),\\n                  (\"cs_prose_ref_22_22_red\", \"The book ends at web:Rev.22.22.\", \"names no verse on its own face\"),\\n                  (\"cs_prose_ref_sbl_12_18_ok\", \"SBLGNT prints the standing clause as sbl:Rev.12.18.\", None),\\n                  (\"cs_prose_ref_sbl_range_ok\", \"The verses sbl:Rev.12.17-Rev.12.18 hold it in SBLGNT.\", None),\\n                  (\"cs_prose_ref_real_ok\", \"See web:Rev.12.17 and Rev.13.1, and rp:Rev.22.21.\", None)]\\nrep = sweep([{\"decision_id\": d, \"boundary_rationale\": t} for d, t, _ in PROSE_REF_ROWS], \"cs_prose_refs\")\\nexpect_rows(rep, PROSE_REF_ROWS)\\n', 1),\n        ('   # the first SBLGNT critical sign of 1:19\\n',\n         '   # the first SBLGNT critical sign of 1:13\\n', 1),\n        ('# RP 1:19 at the same word index\\n',\n         '# RP 1:13 at the same word index\\n', 1),\n        ('# SBLGNT 1:19 inside its signs\\n',\n         '# SBLGNT 1:13 inside its signs\\n', 1),\n        ('a Semitic word (Abba, Sabaoth; in Greek letters, sliced from RP)',\n         'a Semitic word (Abaddon, Harmagedon; in Greek letters, sliced from RP)', 1),\n        ('inside and outside ME_GENOITO_PAIRS;',\n         'inside and outside TADE_LEGEI_PAIRS;', 1),\n        ('the span as originally drafted ran to 7:27\"}',\n         'the span as originally drafted ran to 7:17\"}', 1),\n    ],\n}\n\nKEEP = {\n"
+   }
+  },
+  {
+   "id": "I13",
+   "source": "T1A2 (O1)",
+   "finding": "A byte-true quotation of an armed formula beside its own RANGE ref is RED: every number in the clause counts as a claimed verse.",
+   "ruling": "DISMISSED",
+   "reason": "The same inherited rule as I03, failing closed. Exempting the bound ref's numbers is a change of the claim arm's logic for a build lane with a blind check. Carried as writer rule W3 and named for the K toolkit review.",
+   "evidence": "T1A2's three measured rows.",
+   "measured_by_me": false
+  },
+  {
+   "id": "I14",
+   "source": "T1A2 (O2)",
+   "finding": "A range that only crosses the zone is not listed under zone_ref_warns.",
+   "ruling": "DISMISSED",
+   "reason": "By design and in the docstring: the predicates read a ref's start and end. I10 now pins it.",
+   "evidence": "T1A2's probe; my staged vector.",
+   "measured_by_me": true
+  },
+  {
+   "id": "I15",
+   "source": "T1A2 (O3)",
+   "finding": "split_zone_hits is read and exposed, but the tool disarms no family on it.",
+   "ruling": "DISMISSED",
+   "reason": "It is {} today and the test asserts it; a non-empty value is the inventory lane's change and would fail the test.",
+   "evidence": "T1A2 C08.",
+   "measured_by_me": false
+  },
+  {
+   "id": "I16",
+   "source": "T1A2 (O5)",
+   "finding": "The Revelation manuscripts added to CROSS come from the lane's own knowledge, not a pinned source.",
+   "ruling": "ROUTED_TO_END_REVIEW",
+   "reason": "A provenance tier, not a behaviour: the list only refuses, and fires on 0 of 1213 verse texts. To my own knowledge P18, P24, P43, P47, P85, P98, P115 and 046, 051, 052, 0163, 0169, 0207, 0229 are witnesses of Revelation; that is the same tier (own knowledge), not a measurement.",
+   "evidence": "T1A2 O5; test check 'CROSS never fires'.",
+   "measured_by_me": false
+  },
+  {
+   "id": "I17",
+   "source": "T1A2 (O6)",
+   "finding": "An nfc-tier quote is listed (nfd_degraded), not RED, where the substrate's model makes it RED.",
+   "ruling": "DISMISSED",
+   "reason": "Unchanged from the source and stated in the docstring's tier rule; an NFD copy is the same text and is listed. The orchestrator reads nfd_degraded_count at each landing.",
+   "evidence": "T1A2 O6; staged docstring lines 39-40 read by me. I did not read the substrate's sweep.",
+   "measured_by_me": false
+  },
+  {
+   "id": "I18",
+   "source": "T1A1 (observation)",
+   "finding": "A dual cite at 13:1 that names RP or WEB ('web:Rev.13.1 = rp:Rev.13.1') silences the zone WARN though it discloses nothing about SBLGNT's split.",
+   "ruling": "ROUTED_TO_END_REVIEW",
+   "reason": "WARN-level only, and what counts as disclosure of the standing clause is the accepted strategy's question. Named so the end review reads zone_ref_warns with this in mind.",
+   "evidence": "T1A1 rows A08-A10; staged lines 659-700 read by me.",
+   "measured_by_me": false
+  },
+  {
+   "id": "I19",
+   "source": "both (T1A1 observation, T1A2 notes_for_boss, T1 disclosure)",
+   "finding": "The amended device gate is lexical: 'son of man', 'refrain', 'formula', 'Hallelujah' and a device named only in Greek are flagged; ordinary words such as 'letter' or 'hearing' pass.",
+   "ruling": "DISMISSED",
+   "reason": "The amendment does what I13 asked: the vocabulary is the inventory's 39 family names and formula families and nothing else. Carried as writer rule W4.",
+   "evidence": "T1A2 amendment_judgement; T1A1 device_word_summary (117 of 117 family-name rows pass).",
+   "measured_by_me": false
+  },
+  {
+   "id": "I20",
+   "source": "both (T1A1 S20, T1A2 C07)",
+   "finding": "The sweep refuses a single-verse span 'Rev.12.17' that check_tiling.py accepts.",
+   "ruling": "DISMISSED",
+   "reason": "The inherited X-X span rule; stricter, fails closed, and outside the agreement the T2 ruling requires (spans whose end names no verse: 33 of 33 agree).",
+   "evidence": "T1A1 range_refusal_agreement.",
+   "measured_by_me": false
+  },
+  {
+   "id": "I21",
+   "source": "both",
+   "finding": "_PA_PAIRS and source-lineage fixture names (RP118, ABBA, SABAOTH, AMEN_GK) remain.",
+   "ruling": "DISMISSED",
+   "reason": "Names only and inert; the test asserts the companion set is empty.",
+   "evidence": "T1A1 predecessor_fact_scan; T1A2 predecessor_facts.",
+   "measured_by_me": false
+  },
+  {
+   "id": "I22",
+   "source": "T1A2 (C04 note)",
+   "finding": "One shared KEEP reason is imprecise for span_sbl_face_red.",
+   "ruling": "DISMISSED",
+   "reason": "The bare end of that span does name no verse on the face the adapter reads it on; the reason is loose, not false, and a KEEP reason changes no staged byte.",
+   "evidence": "spec tail read by me.",
+   "measured_by_me": false
+  },
+  {
+   "id": "I23",
+   "source": "gap found by me (T1A1 named it untested)",
+   "finding": "A continuous Greek quotation that runs across a verse boundary of its own range ref is RED: the verses are joined with ' | ' before collation.",
+   "ruling": "DISMISSED",
+   "reason": "Inherited, fails closed. Carried as writer rule W5.",
+   "evidence": "MEASURED by me: row X02 RED ('does not collate ... at byte tier'), row X01 (the same range, quote inside one verse) GREEN.",
+   "measured_by_me": true
+  }
+ ],
+ "corrections_in_order": [
+  {
+   "id": "C1",
+   "why": "T1A1-D1",
+   "file": "SP/Rev/phase0_landed/T1/spec_t1.py",
+   "find": "SUBS = {\n    'citation_sweep.py': [\n",
+   "replace": "SUBS = {\n    'citation_sweep.py': [\n        ('|\\\\bsuspended\\\\b\", re.I)',\n         '|\\\\bsuspended\\\\s+(?:letter|nun|ayin)\\\\b\", re.I)', 1),\n"
+  },
+  {
+   "id": "C2",
+   "why": "T1A2-D1",
+   "file": "SP/Rev/phase0_landed/T1/spec_t1.py",
+   "find": "well inside its verse\\n', 1),\n    ],\n}",
+   "replace": "well inside its verse\\n', 1),\n        ('    (\"cs_13_2_web_ok\", [\"web:Rev.13.2\"], None),\\n',\n         '    (\"cs_13_2_web_ok\", [\"web:Rev.13.2\"], None),\\n    # L: ported=cs_dox_range_endpoints_ok | re-pointed: a range that crosses the zone with both endpoints outside it\\n    #    (12:17 and 13:2) is not listed: the zone predicates read a ref\\'s start and end only\\n    (\"cs_zone_range_endpoints_ok\", [\"web:Rev.12.17-Rev.13.2\"], None),\\n', 1),\n        ('(\"cs_no_zone_bare_web_4_5_ok\", False)]',\n         '(\"cs_no_zone_bare_web_4_5_ok\", False),\\n             (\"cs_zone_range_endpoints_ok\", False)]', 1),\n    ],\n}"
+  },
+  {
+   "id": "C3",
+   "why": "T1A1-D4 + T1A1-D5 (ref-existence part): two arms appended to SUBS['citation_sweep.py']",
+   "file": "SP/Rev/phase0_landed/T1/spec_t1.py",
+   "find": "itten \"web:Rev.a.b = rp:Rev.c.d\" (or sbl:) asserts arithmetic\\n', 1),\n    ],\n    '_test_tools_rev.py': [\n",
+   "replace": "itten \"web:Rev.a.b = rp:Rev.c.d\" (or sbl:) asserts arithmetic\\n', 1),\n        ('REF_TOKEN = re.compile(r\"^(?:(web|rp|sbl):)?Rev\\\\.(\\\\d+)\\\\.(\\\\d+)(?:-(?:Rev\\\\.)?(\\\\d+)(?:\\\\.(\\\\d+))?)?$\")\\n',\n         'REF_TOKEN = re.compile(r\"^(?:(web|rp|sbl):)?Rev\\\\.(\\\\d+)\\\\.(\\\\d+)(?:-(?:Rev\\\\.)?(\\\\d+)(?:\\\\.(\\\\d+))?)?$\")\\n# the Fable T1B ruling (T1A1 D4, D5): a Rev ref token wherever it is written - the tail of a ref entry, a prose field\\nANY_REF = re.compile(r\"(?<![\\\\w.])(?:(web|rp|sbl):)?Rev\\\\.(\\\\d+)\\\\.(\\\\d+)(?:-(?:Rev\\\\.)?(\\\\d+)(?:\\\\.(\\\\d+))?)?(?!\\\\d)\")\\nTAIL_DASH = re.compile(r\"^[\\\\u2010-\\\\u2015\\\\u2212](?:Rev\\\\.)?\\\\d\")   # a range joined by a dash other than the plain hyphen\\n', 1),\n        ('agrees): in a ref entry, in a row span, and in the prose ref a Greek quote binds to. The zone predicates\\n',\n         'agrees): in a ref entry (and in every further ref written in its tail), in a row span, and in every Rev ref written\\nin a prose field, quote-bound or not (the Fable T1B ruling on T1A1 D4 and D5). The zone predicates\\n', 1),\n        ('            # SBLGNT FACE arm (lineage, defensive): the sbl: face is read on SBL_LAST_VERSE above, so every in-range\\n',\n         '            # TAIL REF arm (the Fable T1B ruling on T1A1 D4): REF_RE reads the entry\\'s first token only, so every further\\n            # Rev ref written in the entry - the far end of a range joined by anything but a plain hyphen, a list member,\\n            # a dual cite - must name a verse on its own face (a bare one on the entry\\'s own face), and a range joined\\n            # by another dash is refused; neither is clamped or read as its start alone\\n            if TAIL_DASH.match(tail):\\n                problems.append(f\"{did}: range joined by a dash other than a plain hyphen \"\\n                                f\"(write Rev.a.b-Rev.c.d): {ref!r}\")\\n            tail_bad_ = [tm_.group(0) for tm_ in ANY_REF.finditer(tail)\\n                         if not ref_pairs(tm_.group(0) if tm_.group(1) else kind + \":\" + tm_.group(0))]\\n            if tail_bad_:\\n                problems.append(f\"{did}: ref entry names no verse on its own face at \" + \", \".join(tail_bad_[:5])\\n                                + f\" (refused, never clamped): {ref!r}\")\\n\\n            # SBLGNT FACE arm (lineage, defensive): the sbl: face is read on SBL_LAST_VERSE above, so every in-range\\n', 1),\n        ('            elif isinstance(o, str):\\n                for m in PROSE_PAIR.finditer(o):\\n',\n         '            elif isinstance(o, str):\\n                # PROSE REF arm (the Fable T1B ruling on T1A1 D5): a Rev ref written in a prose field must name a verse on\\n                # its own face (a bare one on the WEB face; a range at both ends), whether or not a quote binds to it\\n                bad_ = [pm_.group(0) for pm_ in ANY_REF.finditer(o) if not ref_pairs(pm_.group(0))]\\n                if bad_:\\n                    problems.append(f\"{did}: {path} names no verse on its own face at \" + \", \".join(bad_[:5])\\n                                    + \" (a Rev ref written in prose; SBLGNT\\'s own 12:18 is written sbl:Rev.12.18)\")\\n                for m in PROSE_PAIR.finditer(o):\\n', 1),\n    ],\n    '_test_tools_rev.py': [\n"
+  },
+  {
+   "id": "C4",
+   "why": "vectors for C3; comment residue and the 7:27 fixture (T1A2 predecessor_facts)",
+   "file": "SP/Rev/phase0_landed/T1/spec_t1.py",
+   "find": "    ],\n}\n\nKEEP = {\n",
+   "replace": "        ('    (\"cs_zone_range_endpoints_ok\", [\"web:Rev.12.17-Rev.13.2\"], None),\\n',\n         '    (\"cs_zone_range_endpoints_ok\", [\"web:Rev.12.17-Rev.13.2\"], None),\\n    # L: created (the Fable T1B ruling on T1A1 D4) | the tail of a ref entry: a further ref must name a verse on its own\\n    #    face (a bare one on the entry\\'s own face), and a range is joined by a plain hyphen only\\n    (\"cs_tail_endash_end_red\", [\"web:Rev.12.13–Rev.12.18\"], \"names no verse on its own face\"),\\n    (\"cs_tail_list_member_red\", [\"web:Rev.12.16, Rev.12.17, Rev.12.18\"], \"names no verse on its own face\"),\\n    (\"cs_tail_and_rp_red\", [\"rp:Rev.12.17 and rp:Rev.12.18\"], \"names no verse on its own face\"),\\n    (\"cs_tail_endash_short_red\", [\"web:Rev.12.13–17\"], \"joined by a dash other than a plain hyphen\"),\\n    (\"cs_tail_list_ok\", [\"web:Rev.12.15, Rev.12.16, Rev.12.17\"], None),\\n    (\"cs_tail_sbl_bare_12_18_ok\", [\"sbl:Rev.12.17 and Rev.12.18\"], None),\\n', 1),\n        ('expect_rows(rep, [(\"cs_cross_prose_only_ok\", None, None)])\\n',\n         'expect_rows(rep, [(\"cs_cross_prose_only_ok\", None, None)])\\n# L: created (the Fable T1B ruling on T1A1 D5) | a Rev ref written in a prose field must name a verse on its own face,\\n#    quote-bound or not: a bare one is read on the WEB face, a range at both ends\\nPROSE_REF_ROWS = [(\"cs_prose_ref_web_12_18_red\", \"See web:Rev.12.18 for the standing clause.\", \"names no verse on its own face\"),\\n                  (\"cs_prose_ref_bare_12_18_red\", \"See Rev.12.18 for the standing clause.\", \"names no verse on its own face\"),\\n                  (\"cs_prose_ref_rp_range_end_red\", \"The unit rp:Rev.12.13-Rev.12.18 closes there.\", \"names no verse on its own face\"),\\n                  (\"cs_prose_ref_22_22_red\", \"The book ends at web:Rev.22.22.\", \"names no verse on its own face\"),\\n                  (\"cs_prose_ref_sbl_12_18_ok\", \"SBLGNT prints the standing clause as sbl:Rev.12.18.\", None),\\n                  (\"cs_prose_ref_sbl_range_ok\", \"The verses sbl:Rev.12.17-Rev.12.18 hold it in SBLGNT.\", None),\\n                  (\"cs_prose_ref_real_ok\", \"See web:Rev.12.17 and Rev.13.1, and rp:Rev.22.21.\", None)]\\nrep = sweep([{\"decision_id\": d, \"boundary_rationale\": t} for d, t, _ in PROSE_REF_ROWS], \"cs_prose_refs\")\\nexpect_rows(rep, PROSE_REF_ROWS)\\n', 1),\n        ('   # the first SBLGNT critical sign of 1:19\\n',\n         '   # the first SBLGNT critical sign of 1:13\\n', 1),\n        ('# RP 1:19 at the same word index\\n',\n         '# RP 1:13 at the same word index\\n', 1),\n        ('# SBLGNT 1:19 inside its signs\\n',\n         '# SBLGNT 1:13 inside its signs\\n', 1),\n        ('a Semitic word (Abba, Sabaoth; in Greek letters, sliced from RP)',\n         'a Semitic word (Abaddon, Harmagedon; in Greek letters, sliced from RP)', 1),\n        ('inside and outside ME_GENOITO_PAIRS;',\n         'inside and outside TADE_LEGEI_PAIRS;', 1),\n        ('the span as originally drafted ran to 7:27\"}',\n         'the span as originally drafted ran to 7:17\"}', 1),\n    ],\n}\n\nKEEP = {\n"
+  },
+  {
+   "id": "C5",
+   "why": "KEEP entries for the deliberate fixtures of C4",
+   "file": "SP/Rev/phase0_landed/T1/spec_t1.py",
+   "find": "    ],\n}\n\nRENAME = {",
+   "replace": "        ('(\"cs_tail_endash_end_red\", [\"web:Rev.12.13–Rev.12.18\"], \"nam',\n         'a deliberate negative fixture (created under the Fable T1B ruling): the ref names no verse on its own face and the vector asserts it is refused, never clamped'),\n        ('(\"cs_tail_list_member_red\", [\"web:Rev.12.16, Rev.12.17, Rev.12.18\"],',\n         'a deliberate negative fixture (created under the Fable T1B ruling): the ref names no verse on its own face and the vector asserts it is refused, never clamped'),\n        ('(\"cs_tail_and_rp_red\", [\"rp:Rev.12.17 and rp:Rev.12.18\"]',\n         'a deliberate negative fixture (created under the Fable T1B ruling): the ref names no verse on its own face and the vector asserts it is refused, never clamped'),\n        ('(\"cs_tail_sbl_bare_12_18_ok\", [\"sbl:Rev.12.17 and Rev.12.18\"],',\n         \"a deliberate fixture (created under the Fable T1B ruling): the bare end stands in an sbl: entry or an sbl: range and is read on SBLGNT's face, where 12:18 is a verse; the adapter's scan reads a bare ref on the WEB face\"),\n        ('PROSE_REF_ROWS = [(\"cs_prose_ref_web_12_18_red\", \"See web:Rev.12.18 for the st',\n         'a deliberate negative fixture (created under the Fable T1B ruling): the ref names no verse on its own face and the vector asserts it is refused, never clamped'),\n        ('(\"cs_prose_ref_bare_12_18_red\", \"See Rev.12.18 for the standing cl',\n         'a deliberate negative fixture (created under the Fable T1B ruling): the ref names no verse on its own face and the vector asserts it is refused, never clamped'),\n        ('(\"cs_prose_ref_rp_range_end_red\", \"The unit rp:Rev.12.13-Rev.12.18 closes there',\n         'a deliberate negative fixture (created under the Fable T1B ruling): the ref names no verse on its own face and the vector asserts it is refused, never clamped'),\n        ('(\"cs_prose_ref_22_22_red\", \"The book ends at web:Rev.22.22',\n         'a deliberate negative fixture (created under the Fable T1B ruling): the ref names no verse on its own face and the vector asserts it is refused, never clamped'),\n        ('(\"cs_prose_ref_sbl_range_ok\", \"The verses sbl:Rev.12.17-Rev.12.18 hold',\n         \"a deliberate fixture (created under the Fable T1B ruling): the bare end stands in an sbl: entry or an sbl: range and is read on SBLGNT's face, where 12:18 is a verse; the adapter's scan reads a bare ref on the WEB face\"),\n    ],\n}\n\nRENAME = {"
+  }
+ ],
+ "how_to_apply": "Apply C1..C5 to SP/Rev/phase0_landed/T1/spec_t1.py in that order; each find occurs exactly once when its turn comes. The result must have sha256 e05c98f2b26addc3332d509c930be058bc0c5e968f94bd29555356cf35a19d82 (my OUT\\spec_t1.py is that file, LF only). Re-stage with --extra-spec: residual_count 0 and the two digests of expected_staged_sha256. _test_tools_rev.py then gives 531 checks, 0 failed. Apply the base-spec amendment as amendment_ruling.amendments gives it.",
+ "amendment_ruling": {
+  "ruling": "ACCEPT_WITH_CORRECTION (I09)",
+  "amendments": [
+   [
+    "         '\\n    return (c, v + 1) if v < CH.get(c, 0) else ((c + 1, 1) if c + 1 in CH else None)   # Rev TB ruling (TA1 D6): a chapter the book lacks is flagged, not a KeyError\\n', 1),\n    ],\n    'check_tiling.py': [\n",
+    "         '\\n    return (c, v + 1) if v < CH.get(c, 0) else ((c + 1, 1) if c + 1 in CH else None)   # Rev TB ruling (TA1 D6): a chapter the book lacks is flagged, not a KeyError\\n', 1),\n        ('\\nDEVICE_WORD = re.compile(r\"samekh|petuchah|setumah|\\\\bpe\\\\b|messenger|utterance|recognition|refrain|word[- ]event|\"\\n                         r\"dateline|son of man|transport|paseq|ketiv|qere|K/Q|qinah|colophon|hand|oath|formula|mark\",\\n                         re.I)\\n',\n         '\\n# Rev T1 (the Fable ruling on T2, item I13): Revelation\\'s device vocabulary - the 39 family names and the formula\\n# families of rev_device_inventory.json, word-initial; the predecessors\\' Hebrew-device words are dropped\\nDEVICE_WORD = re.compile(r\"\\\\b(?:alla[ _-]echo|alleluia|alpha[ _-]omega|amen\\\\b|audition|beatitude|bowl|catalogue|closure|\"\\n                         r\"coming[ _-]soon|deuro[ _-]deixo|divine[ _-]title[ _-]ho[ _-]on|doxology|en[ _-]pneumati|\"\\n                         r\"epistolary[ _-]frame|grace[ _-]benediction|grapson|hearing|hymn|hymn[ _-]axios|\"\\n                         r\"kago[ _-]ioannes|kai[ _-]edothe|kai[ _-]idou|letter|letter[ _-]commission|\"\\n                         r\"letter[ _-]opening|nations[ _-]list|oida|pantokrator[ _-]title|repent|seal|\"\\n                         r\"seal[ _-]erchou|septet[ _-]bowl|septet[ _-]seal|septet[ _-]trumpet|septet[ _-]woe|\"\\n                         r\"sign[ _-]ophthe|tade[ _-]legei|theophany[ _-]catalogue|trisagion|true[ _-]words|trumpet|\"\\n                         r\"victor|vision|vision[ _-]meta[ _-]tauta|woe|woe[ _-]departed)\", re.I)\\n', 1),\n        ('\\n    g_flags, g_counts = check_rows([row], \"pre\")\\n',\n         '\\n    # Rev T1 (I13) fixture: an :interior close naming a Revelation device (the inventory vocabulary) passes the\\n    # device gate; one naming only a predecessor-book device word does not\\n    dev_rev = dict(row, boundary_evidence_refs=[\"rp:Rev.9.15 [WARRANT-close:interior] the trumpet device stands at this verse\"])\\n    dev_old = dict(row, boundary_evidence_refs=[\"rp:Rev.9.15 [WARRANT-close:interior] a dateline stands at this verse\"])\\n    g_flags, g_counts = check_rows([row], \"pre\")\\n    dr_flags, _ = check_rows([dev_rev], \"pre\")\\n    do_flags, _ = check_rows([dev_old], \"pre\")\\n', 1),\n        ('\\n             (\"the denominator is nonzero\", g_counts[\"entries_read\"] == 9)] + merge_cases + zone_cases\\n',\n         '\\n             (\"the denominator is nonzero\", g_counts[\"entries_read\"] == 9),\\n             (\"I13: an :interior entry naming a Revelation device raises no device flag\",\\n              not [x for x in dr_flags if \"device\" in x[\"problem\"]]),\\n             (\"I13: an :interior entry naming only a predecessor-book device word is flagged\",\\n              len([x for x in do_flags if \"device\" in x[\"problem\"]]) == 1)] + merge_cases + zone_cases\\n', 1),\n    ],\n    'check_tiling.py': [\n",
+    1
+   ],
+   [
+    "        ('DEVICE_WORD = re.compile(r\"samekh|petuchah|setumah',\n         \"the earlier books' device vocabulary, carried unchanged (TB ruling on TA2 D3): the Hebrew-device words on this line are inert on Greek rows, but messenger, utterance, recognition and refrain are ordinary English words a Revelation annotation can carry, so the :interior device gate is lexical here as in every earlier book; Revelation's own device words replace this list by a spec extension once rev_device_inventory.json is accepted\"),\n        ('r\"dateline|son of man|transport|paseq|ketiv|qere',\n         \"the earlier books' device vocabulary, carried unchanged (TB ruling on TA2 D3): paseq, ketiv, qere, K/Q and qinah are inert on Greek rows, but 'son of man' (WEB 1:13, 14:14), hand, oath, formula and mark are live words in Revelation's text, so the :interior device gate is met by an annotation that merely quotes them; Revelation's own device words replace this list by a spec extension once rev_device_inventory.json is accepted\"),\n",
+    "        ('doxology|',\n         \"Revelation's own DOXOLOGY device family (rev_device_inventory.json), named in the I13 device vocabulary; not the source port's closing passage\"),\n",
+    1
+   ]
+  ],
+  "correction": {
+   "file": "T1 report.json base_spec_amendments[0].new",
+   "find": "|amen|audition|",
+   "replace": "|amen\\\\b|audition|"
+  },
+  "expected_check_role_tokens_sha256": "90a6340bc47926e74ed417929270a56f011f626248893f72e3322b76e3a2e32c",
+  "landed_digest_superseded": "ff669433eeef95da077dc413b6ac3a13315521ae84a65b58a2e53784a028f5ab",
+  "selftest": "17 cases, 0 failed (my mirror copy)",
+  "tier": "the digest is the 3 amended tuples applied to the installed check_role_tokens.py (the method that reproduces the landed ff669433...); the orchestrator's re-stage of the amended base spec must give it"
+ },
+ "expected_staged_sha256": {
+  "citation_sweep.py": "59ab96b7b21ffacedd6d73318b230753cd577ab07c35019199ddfe473e62041b",
+  "_test_tools_rev.py": "4064b92eaaa5b68e6e92e55c02afa9c2a2256a63042396e28072b596fba85084"
+ },
+ "expected_corrected_spec_sha256": "e05c98f2b26addc3332d509c930be058bc0c5e968f94bd29555356cf35a19d82",
+ "expected_test_run": {
+  "checks": 531,
+  "failed": 0
+ },
+ "staged_changes_vs_landed": {
+  "citation_sweep.py": [
+   [
+    "replace",
+    16,
+    16,
+    16,
+    17
+   ],
+   [
+    "replace",
+    135,
+    135,
+    136,
+    136
+   ],
+   [
+    "insert",
+    494,
+    493,
+    495,
+    497
+   ],
+   [
+    "insert",
+    650,
+    649,
+    654,
+    666
+   ],
+   [
+    "insert",
+    819,
+    818,
+    836,
+    841
+   ]
+  ],
+  "_test_tools_rev.py": [
+   [
+    "replace",
+    131,
+    133,
+    131,
+    133
+   ],
+   [
+    "insert",
+    362,
+    361,
+    362,
+    372
+   ],
+   [
+    "replace",
+    373,
+    373,
+    384,
+    385
+   ],
+   [
+    "insert",
+    416,
+    415,
+    428,
+    438
+   ],
+   [
+    "replace",
+    456,
+    456,
+    479,
+    479
+   ],
+   [
+    "replace",
+    794,
+    794,
+    817,
+    817
+   ],
+   [
+    "replace",
+    923,
+    923,
+    946,
+    946
+   ]
+  ]
+ },
+ "deferred_selftests": [
+  "_test_tools_rev.py deferred_to_marks_lane: its 10 vector groups (CM_VECTORS, PUNCTA2_CM, T1_CM, T2_CM, R4II_CM, T4_CM, E4_CM, S10B_CM, S10C_CM, normalize_greek_in_json.py vectors): re-run the test when the marks lane's tools land",
+  "citation_sweep.py with no argument reads SP/freeze/frozen_rows_final.jsonl, which a later lane writes: run it then"
+ ],
+ "writer_brief_rules": {
+  "W1": "In a ref annotation call a letter long or short, never large or small.",
+  "W2": "Part another book's reference from a quoted Greek formula with a semicolon or a sentence break (I03).",
+  "W3": "Quote an armed formula beside the single verse it stands in, not beside a range ref (I13).",
+  "W4": "In an :interior entry name the device by its inventory family name (I19).",
+  "W5": "A Greek quotation stays inside one verse (I23).",
+  "W6": "Every Rev.C.V written anywhere in a row must name a verse on its face; write SBLGNT's own verse as sbl:Rev.12.18, and 'no 12:18 in WEB' without the Rev. prefix (I05).",
+  "W7": "Join a range with a plain hyphen (I04)."
+ },
+ "orchestrator_reads_at_each_landing": [
+  "prose_pair_problem_count (I06)",
+  "nfd_degraded_count (I17)",
+  "a non-JSON exit of the sweep is RED (I08)"
+ ],
+ "for_k_toolkit_review": [
+  "the two arms I added (TAIL REF, PROSE REF) have my check and the orchestrator's re-run only: OW-19's two blind lanes have not seen them",
+  "I03 and I13 (claim-arm number reading)",
+  "I08 (row-shape guard)",
+  "L12: a range end written without Rev. after 'to' is not read",
+  "Rev TOOLKIT.md should name the two new arms"
+ ],
+ "lane_quality": {
+  "T1A1": {
+   "did_what_brief_asked": true,
+   "gaps": [
+    "by its brief it judged no substitution and did not read the spec",
+    "its D8 correction was tested at tool level only",
+    "it could not tell whether another gate reads ref tails or prose refs (E-19); C3 makes that moot",
+    "one of its 3 stage runs was lost to its own quoting error (disclosed)"
+   ],
+   "note": "Its findings carried the ruling: both false GREENs are its. Calling inherited behaviours DEFECTs was fair; I dismissed four of the eight as not blocking."
+  },
+  "T1A2": {
+   "did_what_brief_asked": true,
+   "gaps": [
+    "its exact correction and comment tuples were simulated on staged bytes, never staged (I staged C2: it applies)",
+    "it saw the 'suspended' false RED (O4) and did not rule it a defect",
+    "its clause C05 says the zone logic holds 'in ref entries and in prose' on 27 rows; it probed no ref-entry tail and no prose ref without a quote, where T1A1 measured false GREENs",
+    "the 128 zone_resolutions were not read one by one (disclosed)"
+   ],
+   "note": "Its code reading is what lets me accept the 62 substitutions and 44 KEEPs without re-judging each."
+  }
+ },
+ "gaps_closed_by_me": [
+  "the corrections of both lanes and mine together, through the installed adapter: one stage run, residual 0, both files byte-equal to my simulation, 531 checks and 0 failed",
+  "a continuous Greek quotation across a verse boundary (I23)",
+  "the D8 correction's digest and selftest"
+ ],
+ "gaps_named_not_closed": [
+  "neither lane nor I may stage the amended BASE spec: the orchestrator measures 90a6340b...",
+  "T1's own 36-row synthetic file is not pinned; the lanes' rows and mine stand in its place",
+  "the new arms have had one checker (see for_k_toolkit_review)"
+ ],
+ "fixup_required": false,
+ "fixup_scope": [],
+ "what_i_could_not_verify": [
+  "I did not read spec_t1.py whole (143 KB): I worked on its anchors by script and rely on T1A2's judgement of the 62 substitutions and 44 KEEPs, which no evidence disputes",
+  "not re-measured by me: I02, I03, I07, I08, I13, I15-I22 rest on the lanes' measured rows",
+  "not opened: the Romans sources, rom_lib.py, TOOLKIT.md, rom_device_inventory.json, the substrate's citation_sweep.py and collate.py, greek_lib.py, grader_models.v1.json, check_tiling.py's text (copied to the mirror, not run)",
+  "the amended check_role_tokens.py digest is simulated, as stated",
+  "which model ran me beyond what the harness names",
+  "every expectation in my 34 rows is mine, written before the run"
+ ],
+ "e19_selfreport": "I ran no listing and no glob, and tested no path for existence. Every path came from the brief or was created by me in OUT. One tool-result overflow file written by the harness was read by the exact path the harness printed.",
+ "stage_runs_used": "1 of 2",
+ "tool_calls_used": 32,
+ "limit": "about 40 tool calls, at most 2 stage runs"
+}

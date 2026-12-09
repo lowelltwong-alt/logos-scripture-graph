@@ -1,0 +1,18 @@
+# Lane FXB (rev_p0_seam_fixup_fxb_a1#e1): the BOSS ruling on lane FX
+- Ruling: **ACCEPT_WITH_CORRECTIONS**. No fix-up round is spent; OW-40 round 2 of 2 stays unused. fixup_required: false.
+- Items: 1 UPHELD, 13 DISMISSED; 10 of the dismissed are routed to the fable_end_review; 5 writer-brief bindings given.
+- UPHELD (F01, both lanes' D1): a no-verse number written as the END of a range (12:17-18, sbl:Rev.12.17-18, 22:20-22) passed.
+- C1: in the named-absence arm the written range end joins named_ before n_own_ (FXA1's tested logic; comment reworded).
+- C2: an end written in an sbl: range is read on SBLGNT's face.  C3: one docstring sentence.
+- C4: 9 vectors and 2 POST predicates (20 checks) for the range forms, with a real quiet range as control.
+- DISMISSED, disputed (F02, FXA2 D2): a foreign book's number or a decimal in an absence clause is newly flagged; fail-closed, the installed arm already read such numbers as Revelation's (measured); bound in the writer brief.
+- I06: no correction. FX's one base-spec amendment is final as landed; edited check_role_tokens.py sha256 6e2108d55c143381e4dc1d02e046e540727398647034b3231dffbfffb56fe626.
+- Expected: spec 228ea4d5c4c22ca0e907f880a66b0bd939e0e34945abe9a14ba57cc20009f58e; check_marks 7a00a749c010751ebe18b0b679e1e736ba9ebcf541c2fa9949b9df32d542f8be; test c36d63901b39f1a927138c18368dc8a65e7c4fff633e5a41b2311dd1fe71b12a; normalizer and suite runner equal to installed.
+- Measured by me (2 stage runs, both residual 0): corrected tools 32/32 and 1077/1077 (879 vectors); 16 of the 20 new checks fail on FX's check_marks; 1,332 real-range rows identical on installed, FX and corrected; role selftest 20/0/6; 22 role probes, 0 unexpected.
+- I11 closed: yes, once the corrected spec is installed and verified. In my mirrored suite all four T3B rows are flagged for their no-verse number: A, B, C by check_marks, B and D by citation_sweep (row D has no absence phrase, so 3 of 4 by check_marks alone).
+- I06 closed: yes, once the amendment is applied and the digest verifies; TB's K1/K2 gate on it then lifts.
+- Check lanes: both did what their briefs asked. Gaps: no vectors and no broad regression for the D1 cure (closed by me); the unedited role-token tool on fixtures was forbidden to every lane (named, not closed).
+- Not verified: the orchestrator's re-stage of the amended base spec (digest by simulation, three lanes agree); C1-C4 have no blind lane behind them beyond FXA1's test of the C1/C2 logic.
+- Disclosure: one os.path.isfile call in my own script tested a file that script writes in OUT (a slip against E-19's letter; no SP path, no effect).
+- fx_ruling_fxb.json sha256: 659596a8e0a7f0c854e8d8e1ec23c5a431eff303a65264cd357aa4f9881b2324
+- I ran no listing and no glob (no recursive search, no git, no receipt, no --install; I wrote only in OUT).

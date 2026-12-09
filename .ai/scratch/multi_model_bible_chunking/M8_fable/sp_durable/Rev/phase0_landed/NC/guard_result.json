@@ -1,0 +1,576 @@
+{
+ "selftests": {
+  "fixed": {
+   "exit": 0,
+   "vectors": null,
+   "failed": null,
+   "stdout_len": 93,
+   "stdout_head": "{\n \"selftest\": \"m8_inflight_pin_guard\",\n \"vectors\": 32,\n \"failed\": [],\n \"verdict\": \"GREEN\"\n}\n",
+   "stderr_tail": ""
+  },
+  "pre_fix": {
+   "exit": 0,
+   "vectors": null,
+   "failed": null,
+   "stdout_len": 93,
+   "stdout_head": "{\n \"selftest\": \"m8_inflight_pin_guard\",\n \"vectors\": 29,\n \"failed\": [],\n \"verdict\": \"GREEN\"\n}\n",
+   "stderr_tail": ""
+  },
+  "patched": {
+   "exit": 0,
+   "vectors": null,
+   "failed": null,
+   "stdout_len": 93,
+   "stdout_head": "{\n \"selftest\": \"m8_inflight_pin_guard\",\n \"vectors\": 32,\n \"failed\": [],\n \"verdict\": \"GREEN\"\n}\n",
+   "stderr_tail": ""
+  }
+ },
+ "vectors": [
+  {
+   "name": "A01 folder with a pinned file nested inside (Book/data)",
+   "target": "Book/data",
+   "want_fixed": "PINNED",
+   "fixed": "PINNED",
+   "want_pre_fix": "CLEAR",
+   "pre_fix": "CLEAR",
+   "patched": "PINNED",
+   "patched_ok": true,
+   "extra_ok": true,
+   "ok": true,
+   "fixed_pinned_files": [
+    [
+     "Book/data/inner/rows.json"
+    ],
+    [
+     "Book/data/other.json"
+    ]
+   ]
+  },
+  {
+   "name": "A02 nested folder (Book/data/inner)",
+   "target": "Book/data/inner",
+   "want_fixed": "PINNED",
+   "fixed": "PINNED",
+   "want_pre_fix": "CLEAR",
+   "pre_fix": "CLEAR",
+   "patched": "PINNED",
+   "patched_ok": true,
+   "extra_ok": true,
+   "ok": true,
+   "fixed_pinned_files": [
+    [
+     "Book/data/inner/rows.json"
+    ]
+   ]
+  },
+  {
+   "name": "A03 folder with no pinned file (Book/empty)",
+   "target": "Book/empty",
+   "want_fixed": "CLEAR",
+   "fixed": "CLEAR",
+   "want_pre_fix": "CLEAR",
+   "pre_fix": "CLEAR",
+   "patched": "CLEAR",
+   "patched_ok": true,
+   "extra_ok": null,
+   "ok": true,
+   "fixed_pinned_files": []
+  },
+  {
+   "name": "A04 prefix-sibling folder, unpinned (Book/dat)",
+   "target": "Book/dat",
+   "want_fixed": "CLEAR",
+   "fixed": "CLEAR",
+   "want_pre_fix": "CLEAR",
+   "pre_fix": "CLEAR",
+   "patched": "CLEAR",
+   "patched_ok": true,
+   "extra_ok": null,
+   "ok": true,
+   "fixed_pinned_files": []
+  },
+  {
+   "name": "A05 file target, pinned",
+   "target": "Book/data/inner/rows.json",
+   "want_fixed": "PINNED",
+   "fixed": "PINNED",
+   "want_pre_fix": "PINNED",
+   "pre_fix": "PINNED",
+   "patched": "PINNED",
+   "patched_ok": true,
+   "extra_ok": null,
+   "ok": true,
+   "fixed_pinned_files": [
+    null
+   ]
+  },
+  {
+   "name": "A06 file target, unpinned",
+   "target": "Book/dat/free.json",
+   "want_fixed": "CLEAR",
+   "fixed": "CLEAR",
+   "want_pre_fix": "CLEAR",
+   "pre_fix": "CLEAR",
+   "patched": "CLEAR",
+   "patched_ok": true,
+   "extra_ok": null,
+   "ok": true,
+   "fixed_pinned_files": []
+  },
+  {
+   "name": "A07 the book folder itself",
+   "target": "Book",
+   "want_fixed": "PINNED",
+   "fixed": "PINNED",
+   "want_pre_fix": "CLEAR",
+   "pre_fix": "CLEAR",
+   "patched": "PINNED",
+   "patched_ok": true,
+   "extra_ok": null,
+   "ok": true,
+   "fixed_pinned_files": [
+    [
+     "Book/data/inner/rows.json",
+     "Book/lanes/BRIEF_E.md",
+     "Book/tools/t.py"
+    ],
+    [
+     "Book/data/other.json",
+     "Book/lanes2/BRIEF_F.md"
+    ]
+   ]
+  },
+  {
+   "name": "A08 folder holding only an execution's own brief (Book/lanes)",
+   "target": "Book/lanes",
+   "want_fixed": "PINNED",
+   "fixed": "PINNED",
+   "want_pre_fix": "CLEAR",
+   "pre_fix": "CLEAR",
+   "patched": "PINNED",
+   "patched_ok": true,
+   "extra_ok": null,
+   "ok": true,
+   "fixed_pinned_files": [
+    [
+     "Book/lanes/BRIEF_E.md"
+    ]
+   ]
+  },
+  {
+   "name": "A09 SP root, absolute",
+   "target": "<tree>\\M8\\sp_durable",
+   "want_fixed": "PINNED",
+   "fixed": "PINNED",
+   "want_pre_fix": "CLEAR",
+   "pre_fix": "CLEAR",
+   "patched": "PINNED",
+   "patched_ok": true,
+   "extra_ok": true,
+   "ok": true,
+   "fixed_pinned_files": [
+    [
+     "Book/data/inner/rows.json",
+     "Book/lanes/BRIEF_E.md",
+     "Book/tools/t.py",
+     "Other/o.json",
+     "campaign/c.py"
+    ],
+    [
+     "Book/data/other.json",
+     "Book/lanes2/BRIEF_F.md"
+    ]
+   ]
+  },
+  {
+   "name": "A10 another book's folder holding a pinned file (Other)",
+   "target": "Other",
+   "want_fixed": "PINNED",
+   "fixed": "PINNED",
+   "want_pre_fix": "CLEAR",
+   "pre_fix": "CLEAR",
+   "patched": "PINNED",
+   "patched_ok": true,
+   "extra_ok": null,
+   "ok": true,
+   "fixed_pinned_files": [
+    [
+     "Other/o.json"
+    ]
+   ]
+  },
+  {
+   "name": "A11 folder by absolute path (Book/tools)",
+   "target": "<tree>\\M8\\sp_durable\\Book\\tools",
+   "want_fixed": "PINNED",
+   "fixed": "PINNED",
+   "want_pre_fix": "CLEAR",
+   "pre_fix": "CLEAR",
+   "patched": "PINNED",
+   "patched_ok": true,
+   "extra_ok": null,
+   "ok": true,
+   "fixed_pinned_files": [
+    [
+     "Book/tools/t.py"
+    ]
+   ]
+  },
+  {
+   "name": "A12 folder, backslash spelling",
+   "target": "Book\\data",
+   "want_fixed": "PINNED",
+   "fixed": "PINNED",
+   "want_pre_fix": "CLEAR",
+   "pre_fix": "CLEAR",
+   "patched": "PINNED",
+   "patched_ok": true,
+   "extra_ok": null,
+   "ok": true,
+   "fixed_pinned_files": [
+    [
+     "Book/data/inner/rows.json"
+    ],
+    [
+     "Book/data/other.json"
+    ]
+   ]
+  },
+  {
+   "name": "A13 folder, sp_durable/ prefix",
+   "target": "sp_durable/Book/data",
+   "want_fixed": "PINNED",
+   "fixed": "PINNED",
+   "want_pre_fix": "CLEAR",
+   "pre_fix": "CLEAR",
+   "patched": "PINNED",
+   "patched_ok": true,
+   "extra_ok": null,
+   "ok": true,
+   "fixed_pinned_files": [
+    [
+     "Book/data/inner/rows.json"
+    ],
+    [
+     "Book/data/other.json"
+    ]
+   ]
+  },
+  {
+   "name": "A14 folder, trailing slash",
+   "target": "Book/data/",
+   "want_fixed": "PINNED",
+   "fixed": "PINNED",
+   "want_pre_fix": "CLEAR",
+   "pre_fix": "CLEAR",
+   "patched": "PINNED",
+   "patched_ok": true,
+   "extra_ok": null,
+   "ok": true,
+   "fixed_pinned_files": [
+    [
+     "Book/data/inner/rows.json"
+    ],
+    [
+     "Book/data/other.json"
+    ]
+   ]
+  },
+  {
+   "name": "A15 folder, other letter case (Windows)",
+   "target": "book/DATA",
+   "want_fixed": "PINNED",
+   "fixed": "PINNED",
+   "want_pre_fix": "CLEAR",
+   "pre_fix": "CLEAR",
+   "patched": "PINNED",
+   "patched_ok": true,
+   "extra_ok": null,
+   "ok": true,
+   "fixed_pinned_files": [
+    [
+     "Book/data/inner/rows.json"
+    ],
+    [
+     "Book/data/other.json"
+    ]
+   ]
+  },
+  {
+   "name": "A16 campaign folder holding a pinned file",
+   "target": "campaign",
+   "want_fixed": "PINNED",
+   "fixed": "PINNED",
+   "want_pre_fix": "CLEAR",
+   "pre_fix": "CLEAR",
+   "patched": "PINNED",
+   "patched_ok": true,
+   "extra_ok": null,
+   "ok": true,
+   "fixed_pinned_files": [
+    [
+     "campaign/c.py"
+    ]
+   ]
+  },
+  {
+   "name": "A17 folder under SP with no pin (Quiet)",
+   "target": "Quiet",
+   "want_fixed": "CLEAR",
+   "fixed": "CLEAR",
+   "want_pre_fix": "CLEAR",
+   "pre_fix": "CLEAR",
+   "patched": "CLEAR",
+   "patched_ok": true,
+   "extra_ok": null,
+   "ok": true,
+   "fixed_pinned_files": []
+  },
+  {
+   "name": "A18 destination file not yet written, in a folder",
+   "target": "Book/data/new.json",
+   "want_fixed": "CLEAR",
+   "fixed": "CLEAR",
+   "want_pre_fix": "CLEAR",
+   "pre_fix": "CLEAR",
+   "patched": "CLEAR",
+   "patched_ok": true,
+   "extra_ok": null,
+   "ok": true,
+   "fixed_pinned_files": []
+  },
+  {
+   "name": "A19 file outside SP, pinned (the ledger), absolute",
+   "target": "<tree>\\M8\\LEDGER.v1.md",
+   "want_fixed": "PINNED",
+   "fixed": "PINNED",
+   "want_pre_fix": "PINNED",
+   "pre_fix": "PINNED",
+   "patched": "PINNED",
+   "patched_ok": true,
+   "extra_ok": null,
+   "ok": true,
+   "fixed_pinned_files": [
+    null
+   ]
+  },
+  {
+   "name": "A20 FOLDER OUTSIDE SP holding a pinned file (M8/substrate/tools)",
+   "target": "<tree>\\M8\\substrate\\tools",
+   "want_fixed": "PINNED",
+   "fixed": "CLEAR",
+   "want_pre_fix": "CLEAR",
+   "pre_fix": "CLEAR",
+   "patched": "PINNED",
+   "patched_ok": true,
+   "extra_ok": null,
+   "ok": false,
+   "fixed_pinned_files": []
+  },
+  {
+   "name": "A21 FOLDER OUTSIDE SP holding pinned files (M8 itself)",
+   "target": "<tree>\\M8",
+   "want_fixed": "PINNED",
+   "fixed": "CLEAR",
+   "want_pre_fix": "CLEAR",
+   "pre_fix": "CLEAR",
+   "patched": "PINNED",
+   "patched_ok": true,
+   "extra_ok": null,
+   "ok": false,
+   "fixed_pinned_files": []
+  },
+  {
+   "name": "A22 folder outside SP with no pin (M8/elsewhere)",
+   "target": "<tree>\\M8\\elsewhere",
+   "want_fixed": "CLEAR",
+   "fixed": "CLEAR",
+   "want_pre_fix": "CLEAR",
+   "pre_fix": "CLEAR",
+   "patched": "CLEAR",
+   "patched_ok": true,
+   "extra_ok": null,
+   "ok": true,
+   "fixed_pinned_files": []
+  },
+  {
+   "name": "A23 folder outside SP, relative spelling (../substrate)",
+   "target": "../substrate",
+   "want_fixed": "PINNED",
+   "fixed": "CLEAR",
+   "want_pre_fix": "CLEAR",
+   "pre_fix": "CLEAR",
+   "patched": "PINNED",
+   "patched_ok": true,
+   "extra_ok": null,
+   "ok": false,
+   "fixed_pinned_files": []
+  },
+  {
+   "name": "B01 after e lands: Book/data still pinned by f only",
+   "target": "Book/data",
+   "want_fixed": "PINNED",
+   "fixed": "PINNED",
+   "want_pre_fix": "CLEAR",
+   "pre_fix": "CLEAR",
+   "patched": "PINNED",
+   "patched_ok": true,
+   "extra_ok": true,
+   "ok": true,
+   "fixed_pinned_files": [
+    [
+     "Book/data/other.json"
+    ]
+   ]
+  },
+  {
+   "name": "B02 after e lands: Book/data/inner",
+   "target": "Book/data/inner",
+   "want_fixed": "CLEAR",
+   "fixed": "CLEAR",
+   "want_pre_fix": "CLEAR",
+   "pre_fix": "CLEAR",
+   "patched": "CLEAR",
+   "patched_ok": true,
+   "extra_ok": null,
+   "ok": true,
+   "fixed_pinned_files": []
+  },
+  {
+   "name": "B03 after e lands: file rows.json",
+   "target": "Book/data/inner/rows.json",
+   "want_fixed": "CLEAR",
+   "fixed": "CLEAR",
+   "want_pre_fix": "CLEAR",
+   "pre_fix": "CLEAR",
+   "patched": "CLEAR",
+   "patched_ok": true,
+   "extra_ok": null,
+   "ok": true,
+   "fixed_pinned_files": []
+  },
+  {
+   "name": "B04 after e lands: M8/substrate/tools",
+   "target": "<tree>\\M8\\substrate\\tools",
+   "want_fixed": "CLEAR",
+   "fixed": "CLEAR",
+   "want_pre_fix": "CLEAR",
+   "pre_fix": "CLEAR",
+   "patched": "CLEAR",
+   "patched_ok": true,
+   "extra_ok": null,
+   "ok": true,
+   "fixed_pinned_files": []
+  },
+  {
+   "name": "B05 outcome-less amendment of f: Book/data stays pinned",
+   "target": "Book/data",
+   "want_fixed": "PINNED",
+   "fixed": "PINNED",
+   "want_pre_fix": "CLEAR",
+   "pre_fix": "CLEAR",
+   "patched": "PINNED",
+   "patched_ok": true,
+   "extra_ok": null,
+   "ok": true,
+   "fixed_pinned_files": [
+    [
+     "Book/data/other.json"
+    ]
+   ]
+  },
+  {
+   "name": "C01 after both land: Book",
+   "target": "Book",
+   "want_fixed": "CLEAR",
+   "fixed": "CLEAR",
+   "want_pre_fix": "CLEAR",
+   "pre_fix": "CLEAR",
+   "patched": "CLEAR",
+   "patched_ok": true,
+   "extra_ok": null,
+   "ok": true,
+   "fixed_pinned_files": []
+  },
+  {
+   "name": "C02 after both land: Book/data",
+   "target": "Book/data",
+   "want_fixed": "CLEAR",
+   "fixed": "CLEAR",
+   "want_pre_fix": "CLEAR",
+   "pre_fix": "CLEAR",
+   "patched": "CLEAR",
+   "patched_ok": true,
+   "extra_ok": null,
+   "ok": true,
+   "fixed_pinned_files": []
+  },
+  {
+   "name": "C03 after both land: SP root",
+   "target": "<tree>\\M8\\sp_durable",
+   "want_fixed": "CLEAR",
+   "fixed": "CLEAR",
+   "want_pre_fix": "CLEAR",
+   "pre_fix": "CLEAR",
+   "patched": "CLEAR",
+   "patched_ok": true,
+   "extra_ok": null,
+   "ok": true,
+   "fixed_pinned_files": []
+  },
+  {
+   "name": "C04 after both land: file",
+   "target": "Book/data/inner/rows.json",
+   "want_fixed": "CLEAR",
+   "fixed": "CLEAR",
+   "want_pre_fix": "CLEAR",
+   "pre_fix": "CLEAR",
+   "patched": "CLEAR",
+   "patched_ok": true,
+   "extra_ok": null,
+   "ok": true,
+   "fixed_pinned_files": []
+  },
+  {
+   "name": "C05 after both land: M8",
+   "target": "<tree>\\M8",
+   "want_fixed": "CLEAR",
+   "fixed": "CLEAR",
+   "want_pre_fix": "CLEAR",
+   "pre_fix": "CLEAR",
+   "patched": "CLEAR",
+   "patched_ok": true,
+   "extra_ok": null,
+   "ok": true,
+   "fixed_pinned_files": []
+  }
+ ],
+ "counts": {
+  "vectors": 33,
+  "wrong": 3,
+  "patched_wrong": []
+ },
+ "guard_correction": {
+  "find": "under = sorted(k for k in pins if k.startswith(pre) and not k.startswith(\"../\"))",
+  "replace": "under = sorted(k for k in pins if Path(a).resolve() in (sp / k).resolve().parents)",
+  "find_count": 1,
+  "patched_sha256": "eb72ae37a32c47ac753fe07088335a9b07e595979c4234daa88190e069189b95"
+ },
+ "need_check": {
+  "gen_find_count": 1,
+  "current_need_on_cured": true,
+  "current_need_on_pre_cure": false,
+  "current_need_on_mutant_case_insensitive": true,
+  "current_need_on_mutant_fail_open": true,
+  "current_need_on_mutant_no_escape": true,
+  "new_need_on_cured": true,
+  "new_need_on_pre_cure": false,
+  "new_need_on_mutant_case_insensitive": false,
+  "new_need_on_mutant_fail_open": false,
+  "new_need_on_mutant_no_escape": false,
+  "replacement_line_count_delta": 0,
+  "find": "     and \"attribution_strings() + LICENCE_STRINGS\" in ng_src,\n",
+  "replace": "     and '+ \"|\".join(re.escape(s) for s in attribution_strings() + LICENCE_STRINGS))' in ng_src and '.get(\"attribution\")' in ng_src and 'raise SystemExit(f\"ngram7: attribution.greek or attribution.english missing' in ng_src and \"re.I\" not in ng_src.split(\"def device_key_pattern():\")[1].split(\"def rows_from\")[0],\n",
+  "replacement_parses": true
+ }
+}

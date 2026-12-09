@@ -1,0 +1,22 @@
+"""Build one Revelation Phase 0 lane's brief and launch message from its template, with the pin table MEASURED from disk.
+
+Ported 2026-12-09 from Rom/phase0_lanes/build_launch.py (its current state, digest recorded in the Revelation log; itself
+from John's, 1Cor's and Daniel's) by Rev/p0_scripts/port_build_launch.py. What changed, beyond the book constants:
+  - the exception set: SBLGNT alone prints 12:18 (the standing clause, third person), which WEB and RP print at the
+    head of 13:1 in the first person, so SBLGNT's 13:1 lacks that clause (web_greek_offset_map.json, 2 zones:
+    sbl_only_verse and sbl_split_remainder). Romans' doxology zone and empty WEB marker do not exist in Revelation;
+  - every lane (D, T2, S, T1, T3, C1, C2, T4, W0, K1, K2) is defined at once; a lane is built only when its template
+    exists;
+  - the zone sentences ({{ZONES}}, {{SPLIT}}, {{PMARKS}}) are derived at build time from web_greek_offset_map.json
+    and pmarks_Rev.json (John's corrective for describing a measured set by its range, kept);
+  - the sources and models are Romans' (Greek-bound, carrying John's and Romans' review-round amendments);
+  - SCR is this session's scratchpad.
+The launch message, the efficiency worker block, the EFFICIENCY-OUT line, the pin-row shape, the write-once rule, the
+relaunch rule and both checkers are Romans', unchanged; the message check runs as `--book Rev`.
+
+The brief's pin rows are the two-column shape `_brief_pin_check.py` parses: | `SP\\<path>` | `<64 hex>` |. The use line
+for each input sits in a separate list that carries no digest. The script is not the last command before a launch: the
+prelaunch gate is (E-69).
+
+usage: build_launch.py --lane D|T2|S|T1|T3|C1|C2|T4|W0|K1|K2 [--execution N]
+"""

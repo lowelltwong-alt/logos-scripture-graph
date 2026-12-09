@@ -1,0 +1,44 @@
+[
+ {
+  "id": "E1",
+  "file": "SP\\Rev\\phase0_landed\\D\\_build_device_inventory_rev.py",
+  "find": "        for seg in segments:\n            i = seg.find(kw)",
+  "replace": "        for seg in segments:\n            seg = seg.strip()\n            for mark in (\"|q1\", \"|q2\", \"|nb\", \"|m\", \"\\u00b6\"):\n                if seg.startswith(mark):\n                    seg = seg[len(mark):].strip()\n            i = seg.find(kw)"
+ },
+ {
+  "id": "E2",
+  "file": "SP\\Rev\\phase0_landed\\D\\_build_device_inventory_rev.py",
+  "find": "    wq = [c[\"web_slice\"] for c in cands if \"web_slice\" in c] + [r_[\"web_text_before_mark\"] for r_ in g2rows\n                                                                 if \"web_text_before_mark\" in r_]\n    chk(\"every WEB quotation (%d) is found byte-exact in Rev_web_clean.txt\" % len(wq), all(q in wtext for q in wq))",
+  "replace": "    wq = [(c[\"verse\"], c[\"web_slice\"]) for c in cands if \"web_slice\" in c] + [\n        (r_[\"verse\"], r_[\"web_text_before_mark\"]) for r_ in g2rows if \"web_text_before_mark\" in r_]\n    chk(\"every WEB quotation (%d) is found byte-exact in Rev_web_clean.txt\" % len(wq),\n        all(q in wtext and q in webf[vk(r)] and G.web_quote_found(q, [webf[vk(r)]]) for r, q in wq))"
+ },
+ {
+  "id": "E3",
+  "file": "SP\\Rev\\phase0_landed\\D\\_build_device_inventory_rev.py",
+  "find": "        all(e[\"count_rp\"] == len(e[\"verses_rp\"]) and e[\"count_sbl\"] == len(e[\"verses_sbl\"]) for e in f.values()))",
+  "replace": "        all(e[\"count_rp\"] == len(e[\"verses_rp\"]) and e[\"count_sbl\"] == len(e[\"verses_sbl\"]) for e in f.values())\n        and all(e[\"count_\" + w] == e[\"substring_reading\"][w][\"word_bounded_unconstrained_count\"]\n                for e in f.values() for w in (\"rp\", \"sbl\")\n                if e[\"pattern_kind\"] == \"word sequence\" and not e[\"constraints\"]\n                and not any(\" ... \" in a for a in e[\"pattern\"])))"
+ },
+ {
+  "id": "E4",
+  "file": "SP\\Rev\\phase0_landed\\D\\_build_device_inventory_rev.py",
+  "find": "STOPS = {\".\": \"full_stop\", \";\": \"question\", \"\u037e\": \"question\", \"\u00b7\": \"ano_teleia\",\n         \"\u0387\": \"ano_teleia\", \"!\": \"exclamation\"}",
+  "replace": "STOPS = {\"\\u002e\": \"full_stop\", \"\\u003b\": \"question\", \"\\u037e\": \"question\", \"\\u00b7\": \"ano_teleia\",\n         \"\\u0387\": \"ano_teleia\", \"\\u0021\": \"exclamation\"}"
+ },
+ {
+  "id": "E5",
+  "file": "SP\\Rev\\phase0_landed\\D\\_build_device_inventory_rev.py",
+  "find": "GLUE = \"\ue000\"",
+  "replace": "GLUE = \"\\ue000\""
+ },
+ {
+  "id": "E6",
+  "file": "SP\\Rev\\phase0_landed\\D\\_build_device_inventory_rev.py",
+  "find": "    out[\"self_assertions\"] = [{\"assertion\": n, \"result\": ok} for n, ok in A_]",
+  "replace": "    inv_ = (\"every _PAIRS list is\", \"DEVICE_NO_ONSET is empty\", \"every paragraph-mark count equals\",\n            \"every totals count equals\", \"SBLGNT critical signs never break\", \"each input's sha256 is recorded\")\n    out[\"self_assertions\"] = [{\"assertion\": n, \"result\": ok,\n                               \"kind\": \"construction_invariant\" if n.startswith(inv_) else \"test\"} for n, ok in A_]"
+ },
+ {
+  "id": "E7",
+  "file": "SP\\Rev\\phase0_landed\\D\\_build_device_inventory_rev.py",
+  "find": "               \"statement\": \"a recorded downgrade, not an equivalence: this lane ran on claude-opus-5-5 under OW-25\"}",
+  "replace": "               \"statement\": \"a recorded downgrade, not an equivalence: this lane ran on claude-opus-5-5 under OW-25\",\n               \"corrected_by\": \"rev_p0_d_ruling_db_a1#e1 (Fable BOSS ruling, OW-42): web_slice strips the stage \"\n                               \"file's continuation markers; the count and WEB-quotation assertions made tests; \"\n                               \"self_assertions carry kind; STOPS and GLUE written as escapes\"}"
+ }
+]

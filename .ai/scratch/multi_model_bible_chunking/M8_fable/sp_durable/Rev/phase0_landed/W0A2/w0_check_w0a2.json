@@ -1,0 +1,634 @@
+{
+ "attempt": "rev_writer_tooling_w0a2_a1",
+ "execution": "rev_writer_tooling_w0a2_a1#e1",
+ "role": "blind Fable CHECKER (OW-42), by the strategy text and the rulings against the code",
+ "verdict": "not_fit",
+ "counts": {
+  "clauses": 42,
+  "met": 35,
+  "not_met": 6,
+  "not_verifiable": 1,
+  "defects": 11
+ },
+ "conventions": {
+  "C1": {
+   "clauses": [
+    {
+     "clause": "a row that claims an onset device has its first verse in cal_no_onset verses_web",
+     "met": true,
+     "lines": "validator 662-671; start-up 376-393",
+     "note": "The claim is a refs entry tagged [WARRANT-onset:near] naming an inventory family; the ten rule families plus LETTER_COMMISSION and TADE_LEGEI (same pairs as LETTER_OPENING). The EN_PNEUMATI/BEATITUDE refusal is labelled ASSUMED (docstring 39). A claim that names no family token is not read (limit)."
+    },
+    {
+     "clause": "a row of more than one verse never opens with a closing-family formula at the head of its first verse",
+     "met": true,
+     "lines": "validator 398-418, 748-750",
+     "note": "Head predicate labelled ASSUMED (docstring 41-43). probe3.py: 11 head verses (the 8 HEARING, 9:12, 11:14, 22:21). It uses the inventory's six closing families; the plan rule lists five (TRUE_WORDS is the sixth)."
+    },
+    {
+     "clause": "except 22:6",
+     "met": true,
+     "lines": "validator 356, 361, 748",
+     "note": "A literal from §10. probe3.py: 22:6 is not in head_close under the predicate, so the exception never engages. W0 reports this, but says it is 'asserted at start-up'; no such assertion is in the code (see D10)."
+    },
+    {
+     "clause": "3:14, 11:15, 1:7, 22:20 are not barred",
+     "met": true,
+     "lines": "validator 357, 362, 414-416",
+     "note": "Parsed from §10 and asserted at start-up, fail closed."
+    },
+    {
+     "clause": "a one-verse row at 11:14 or 22:21 is tested as a close",
+     "met": true,
+     "lines": "validator 748 (len(vs) > 1); harness 272-274",
+     "note": "Read as SB item 18's 'is its own close': never barred. No further test is applied to it."
+    },
+    {
+     "clause": "must fail on a row of more than one verse opening at a hearing or woe-notice verse",
+     "met": true,
+     "lines": "harness 268-271",
+     "note": "13:9 (hearing) and 9:12 (woe notice)."
+    },
+    {
+     "clause": "must pass on a first row of P10 at 3:14 and a septet_member row at 11:15",
+     "met": true,
+     "lines": "harness 266-267; UT table 63-66",
+     "note": ""
+    }
+   ]
+  },
+  "C2": {
+   "clauses": [
+    {
+     "clause": "a hymn row begins at a verse with a speech-introducing form (the legein list of §2)",
+     "met": true,
+     "lines": "validator 419-423, 752-755; harness 306-310",
+     "note": "probe3.py: the predicate yields 63 verses, §2's count; §2's own sentence includes the finite form, as the code does."
+    },
+    {
+     "clause": "its end sentence names one of the three end signals",
+     "met": true,
+     "lines": "validator 173-174, 756-757; harness 311",
+     "note": "Lexicon labelled ASSUMED. It cannot tell a denial ('no narrative verb follows') from a claim (limit)."
+    }
+   ]
+  },
+  "C3": {
+   "clauses": [
+    {
+     "clause": "every row inside the named spans has a speaker from the closed list",
+     "met": false,
+     "lines": "validator 474-483, 759-770; C13 English arm 915-922",
+     "note": "The membership test is sound, but the closed-list value 'the Spirit and the bride' cannot be written where it applies: see D1. The binding to device_notes is labelled ASSUMED (docstring 23-26)."
+    },
+    {
+     "clause": "a quotation in the speaker warrant that collates to RP",
+     "met": true,
+     "lines": "validator 771-775; harness 318",
+     "note": "One signal per row is enough even when the row names several speakers (limit)."
+    }
+   ]
+  },
+  "C4": {
+   "clauses": [
+    {
+     "clause": "a septet_member row's first verse is in the SEAL, TRUMPET or BOWL pairs",
+     "met": true,
+     "lines": "validator 439-445, 777-780; harness 322, 325",
+     "note": "Register lines asserted equal to the inventory pairs at start-up."
+    },
+    {
+     "clause": "and cites the register",
+     "met": true,
+     "lines": "validator 175, 781-785; harness 323-324",
+     "note": "The phrase 'series register' and the wider §8 rule 12 arm are labelled ASSUMED."
+    }
+   ]
+  },
+  "C5": {
+   "clauses": [
+    {
+     "clause": "the row holding 13:1 contains an RP slice of the clause",
+     "met": true,
+     "lines": "validator 497-505, 788-789; harness 336-338",
+     "note": "Clause computed from the witnesses (7 words)."
+    },
+    {
+     "clause": "the token sbl:Rev.12.18",
+     "met": true,
+     "lines": "validator 790-791; harness 339-340",
+     "note": "An sbl: range that expands over 12:18 would also satisfy it (limit)."
+    },
+    {
+     "clause": "no web: or rp: token at 12:18",
+     "met": true,
+     "lines": "validator 626-639; harness 341-342, 404-407",
+     "note": "Applied to every row."
+    },
+    {
+     "clause": "must fail on a row whose onset warrant quotes only the clause",
+     "met": false,
+     "lines": "validator 792-799; harness 343-345",
+     "note": "Fails on the whole clause, as the fixture shows, but passes on a clause slice that also stands in RP's remainder: see D5. The reading is labelled ASSUMED."
+    }
+   ]
+  },
+  "C6": {
+   "clauses": [
+    {
+     "clause": "sign verses in span listed as bare locations",
+     "met": false,
+     "lines": "validator 804-811",
+     "note": "The span field's own endpoints count as listed: see D2."
+    },
+    {
+     "clause": "an RP quotation at a difference verse carries the SBLGNT wording when it meets a sign or is not contiguous in SBLGNT",
+     "met": true,
+     "lines": "validator 528-546, 812-823; harness 350-369",
+     "note": "Predicate labelled ASSUMED; fields named in the docstring. A quotation is tested only at the first verse of the span that holds it (line 823 break), and no fixture exercises the 'meets a sign' branch alone (limits)."
+    }
+   ]
+  },
+  "C7": {
+   "clauses": [
+    {
+     "clause": "rule 4's banned words absent outside attributed metadata sentences",
+     "met": true,
+     "lines": "validator 463-473, 713-717; harness 372-373",
+     "note": "Parsed from rule 4."
+    },
+    {
+     "clause": "rule 5's school names absent",
+     "met": true,
+     "lines": "validator 464, 468, 713-717; harness 374-380",
+     "note": "Stems labelled ASSUMED. probe3.py: the -ism forms of four schools (preterism, futurism, historicism, idealism) do not match (limit, for Fable's end review)."
+    },
+    {
+     "clause": "rule 5's referent names",
+     "met": true,
+     "lines": "validator docstring 73-74; report not_an_arm[0]",
+     "note": "No arm, with a stated reason I judge sound: rule 5 lists no referent names, and inventing a lexicon would be strategy writing."
+    },
+    {
+     "clause": "a must-fail fixture for each list",
+     "met": true,
+     "lines": "harness 372-375",
+     "note": "Two lists exist; each has one."
+    },
+    {
+     "clause": "a hit is cleared only by attribution",
+     "met": true,
+     "lines": "validator 715; harness 376-380",
+     "note": "Cleared by (REPORTED) in the sentence; never cleared in refs."
+    }
+   ]
+  },
+  "C8": {
+   "clauses": [
+    {
+     "clause": "disclosure set complete against pmarks_Rev.json",
+     "met": false,
+     "lines": "validator 825-838",
+     "note": "At the nine verses that carry both a verse-start and a mid-verse pilcrow, one mid-verse sentence satisfies both members: see D7."
+    },
+    {
+     "clause": "direction first-verse, with the off-by-one arm",
+     "met": true,
+     "lines": "validator 839-842; harness 388-389, 392-393",
+     "note": ""
+    },
+    {
+     "clause": "mid-verse sites named",
+     "met": true,
+     "lines": "validator 836-838; harness 394",
+     "note": "§8 rule 9 also asks for the recorded offsets; §10 does not, and no arm tests them."
+    },
+    {
+     "clause": "the absence arm",
+     "met": false,
+     "lines": "validator 249-273, 843-845; harness 390-391",
+     "note": "It catches T3B's denial forms only. A denial in another form is read as an affirmative claim: see D3."
+    }
+   ]
+  },
+  "C9": {
+   "clauses": [
+    {
+     "clause": "every sentence that states a count, a mark, a device hit, a reading or a denial carries one tier word",
+     "met": true,
+     "lines": "validator 683-708; harness 397-401",
+     "note": "Claim lexicon labelled ASSUMED. It also binds every refs entry (each holds a digit); the template's example entry carries a tier word."
+    },
+    {
+     "clause": "in the campaign's one annotation form",
+     "met": true,
+     "lines": "validator 168; Romans' validator 140",
+     "note": "probe6.py: the two TIER patterns are equal."
+    }
+   ]
+  },
+  "C10": {
+   "clauses": [
+    {
+     "clause": "spans as rule 1 states",
+     "met": true,
+     "lines": "validator 158, 599-617; harness 404; template 178-179",
+     "note": "The span field takes Rev.C.V-Rev.C.V and the template says so beside §8's C:V-C:V."
+    },
+    {
+     "clause": "tokens as rule 1 states",
+     "met": true,
+     "lines": "validator 161-166, 618-639, 876-882; harness 405-416",
+     "note": "Limits (probe3.py): a dual whose left side has no prefix is not caught; a token with an unknown prefix (byz:Rev.1.1) is read as a bare WEB token; DASH_RANGE misses U+2010 and U+2212."
+    },
+    {
+     "clause": "the token and span arms of the strategy validator, applied to rows",
+     "met": null,
+     "lines": "",
+     "note": "The strategy validator is not pinned to this lane. Not verifiable here."
+    }
+   ]
+  },
+  "C11": {
+   "clauses": [
+    {
+     "clause": "another book's name stands only in a metadata sentence with REPORTED or INFERRED and 'extent not measured'; never in refs",
+     "met": true,
+     "lines": "validator 718-724; harness 419-424",
+     "note": ""
+    },
+    {
+     "clause": "book-name lexicon against warrant fields",
+     "met": false,
+     "lines": "validator 190-200",
+     "note": "The lexicon is labelled ASSUMED, but it misses Numbers (the book behind 2:14's Balaam) and a one-chapter reference such as Jude 9: see D6."
+    }
+   ]
+  },
+  "C12": {
+   "clauses": [
+    {
+     "clause": "a row on a C-graded parent seam is not above medium without the rival named",
+     "met": true,
+     "lines": "validator 433-437, 847-854; harness 430-435",
+     "note": "Rival predicate labelled ASSUMED; both the opening and the closing side are tested."
+    },
+    {
+     "clause": "row confidence against the grade column of §5",
+     "met": true,
+     "lines": "validator 424-432",
+     "note": "Grades parsed from §5, asserted against the plan and against A 10, B 17, C 10."
+    }
+   ]
+  },
+  "C13": {
+   "clauses": [
+    {
+     "clause": "the predicate is stated from the tool's constants by the port",
+     "met": true,
+     "lines": "validator docstring 101-106, 306-312",
+     "note": "Run length 4 from Romans' validator 216-222 (probe6.py: grams and egrams at n=4 there)."
+    },
+    {
+     "clause": "no run of consecutive witness words stands unquoted",
+     "met": true,
+     "lines": "validator 893-922; harness 438-457",
+     "note": "The arm tests what the text says. Its collision with C3's closed list is recorded under C3 and D1."
+    }
+   ]
+  },
+  "C14": {
+   "clauses": [
+    {
+     "clause": "each of P04 to P10 has a first row opening at its commission verse",
+     "met": true,
+     "lines": "validator 363-366, 513-516, 931-939",
+     "note": ""
+    },
+    {
+     "clause": "and a last row ending at its hearing verse",
+     "met": true,
+     "lines": "validator 940-941; harness 462-466",
+     "note": "The victor arm (855-860) is labelled ASSUMED."
+    }
+   ]
+  },
+  "C15": {
+   "clauses": [
+    {
+     "clause": "unit_type is in the list of §6",
+     "met": true,
+     "lines": "validator 446-451, 588-590; harness 469-470",
+     "note": "14 values parsed from §6. Only 'title' carries a place rule (862-863); §6's other '(in Pnn)' notes are not tested."
+    }
+   ]
+  }
+ },
+ "sb_obligations": {
+  "item_2": {
+   "met": true,
+   "where": "builder 202-224 (slices by section, each matched exactly once), 353; template 90-102 and 182",
+   "note": "§3's two lines are checked equal to the inventory's attribution."
+  },
+  "item_4": {
+   "C1_as_corrected": {
+    "met": true,
+    "where": "validator 355-362, 398-418, 662-681, 748-750"
+   },
+   "must_pass_3_14_and_11_15": {
+    "met": true,
+    "where": "harness 266-267"
+   },
+   "one_verse_11_14_and_22_21": {
+    "met": true,
+    "where": "harness 272-274"
+   },
+   "fn_tolerant_collation": {
+    "met": true,
+    "where": "validator 677-681 (rev_lib.web_quote_found); harness 285-303, with and without the token"
+   },
+   "onset_arm_reads_the_claim": {
+    "met": true,
+    "where": "validator 662-671; harness 275-281"
+   }
+  }
+ },
+ "bindings": {
+  "builder": {
+   "reads_rulings_not_retyped": true,
+   "where": "builder 75-77, 265-281 (count and type checked, 19 in all); departures 284-294 from rev_web_departures.v1.json",
+   "note": "The template restates some bindings in its own words (C8, C10 lines); the verbatim block is separate and complete."
+  },
+  "validator_arms": {
+   "T1B": {
+    "W1": "arm 645-646",
+    "W2": "no arm; W0's reason is arguable (see report_claims)",
+    "W3": "arm 647-651",
+    "W4": "arm 652-653",
+    "W5": "arm 903-905",
+    "W6": "arm 626-637",
+    "W7": "arm 623-625"
+   },
+   "T3B": {
+    "0": "arm 725-726",
+    "1": "no arm; see D3",
+    "2": "arm 727-730",
+    "3": "E-01 and C13, 896-914",
+    "4": "arm 836-838",
+    "5": "arm 825-835; see D7",
+    "6": "arm 735-737"
+   },
+   "FXB": {
+    "I11": "arms 638-639, 735-737",
+    "F02": "arm 731-734; see D4",
+    "F03/F05": "arm 654-656 (the pair's place; which row carries which side is not tested)",
+    "F04": "arm 657-658",
+    "F06": "arm 659-660"
+   },
+   "departures": "WRB arm 869-871; harness 474"
+  }
+ },
+ "port": {
+  "removed": "Eight Romans arms, each with a reason in report.json rom_arms_removed; probe6.py lists the Romans-only constants (THESIS, C4_CATENAE, C6_VERSES, C7_VERSE, UNDER_SPLIT, HINT_NO_CLOSE, E65 and others). I judge the reasons sound. Romans' sign-listing lines were kept as they were (see D2).",
+  "fields": "None added, none dropped (MEASURED equal by ast). C3 and C4 bind to row text, labelled ASSUMED.",
+  "imports": "MESSAGE, write_once, sha, LEDGER, COMMON, STOPS, lands, M8, worker_block: the same names Romans' builder imports (its line 44). All nine exist in the build_launch.py pinned to me (e108a423...), which is not the file W0 was pinned to (a4d59e48... in BRIEF_W0.md); MESSAGE still takes model_line, and COMMON still holds the three keys the builder asserts. build_launch.py reads Rev/toolkit_candidate/_toolkit_selfcheck.py at import, so the writer builder depends on that file staying in place.",
+  "other_book": "Builder 68-69, 363-370: refuses Rom, Romans, Dan, Daniel, Ezek, Ezekiel, 1Cor, 1 Cor, Corinthians, Gospel of John, John's Gospel, Jn, outside the seven verbatim blocks. Romans' list applied to the whole body and held bare John. The exemption is sound: those blocks are copied from Revelation's pinned files, and FXB F02 names Daniel, Ezekiel and Isaiah. BRIEF_W0 asked for 'Rom and the other closed books'; the list is Romans' list plus Rom, and other closed books (Lamentations, Job and the rest) are not named. W0 disclosed this. For the BOSS.",
+  "write_sites": "Validator: none, stated; its child check_tiling.py has no write call. Harness: under --out only, stated. Builder: two create-only files and write_once's mkdir, stated; a dry run writes nothing. Generator: two files, stated. Receipt scripts: not stated (D9).",
+  "model_sentence": "Builder 62-63 (MODEL_LINE, passed to MESSAGE at 412-413), template 4-5, launch row 45 and 118: claude-opus-5-5 as bounded build work checked by Fable under OW-42. Correct."
+ },
+ "report_claims": [
+  {
+   "claim": "Romans' 23 fields, none added or dropped",
+   "checked_by": "probe6.py (FIELDS, STRUCTURAL, CONFIDENCE, REQ_PROSE equal by ast)",
+   "agree": true
+  },
+  {
+   "claim": "TIER form and run length 4 are Romans'",
+   "checked_by": "probe6.py; Romans' validator 140, 216-222",
+   "agree": true
+  },
+  {
+   "claim": "19 bindings: T1B 7, T3B 7, FXB 5, rendered from the rulings",
+   "checked_by": "probe2.py counts; builder 75-77, 265-281",
+   "agree": true
+  },
+  {
+   "claim": "34 pins per writer brief",
+   "checked_by": "counted from builder 78-114",
+   "agree": true
+  },
+  {
+   "claim": "SB item 2: §3, §5 and §6 copied by section beside §8",
+   "checked_by": "builder 202-224, 353; template 90-102, 182",
+   "agree": true
+  },
+  {
+   "claim": "SB item 4 cases exist in the harness",
+   "checked_by": "harness 266-303",
+   "agree": true
+  },
+  {
+   "claim": "22:6 never fires under the head predicate",
+   "checked_by": "probe3.py F1",
+   "agree": true
+  },
+  {
+   "claim": "that fact is asserted at start-up",
+   "checked_by": "validator 414-418; make_final.py",
+   "agree": false
+  },
+  {
+   "claim": "T3B binding 1 needs no arm because it is the grammar the absence arm parses",
+   "checked_by": "validator 249-273; probe3.py F14",
+   "agree": false
+  },
+  {
+   "claim": "T1B W2 is not testable by form",
+   "checked_by": "reading",
+   "agree": null,
+   "note": "A same-sentence test (another book's chapter:verse beside a Greek run) is possible; for the BOSS."
+  },
+  {
+   "claim": "write sites: validator none; harness under --out; builder two create-only files",
+   "checked_by": "the three docstrings and code; grep of check_tiling.py and the three campaign children for write calls (the children write only in their selftests, INFERRED from the line numbers)",
+   "agree": true
+  },
+  {
+   "claim": "the receipt scripts refuse a recorder whose ids, parts or OUT root differ from the builder's",
+   "checked_by": "append_launch_row.py 50-62; append_landing_row.py 35-44, 56-57",
+   "agree": true
+  },
+  {
+   "claim": "harness 143 cases, 0 failed; ten dry runs clean; E-65 refusal; receipt proofs; ngram7 RED on attribution lines",
+   "checked_by": "not re-run (the other lane runs)",
+   "agree": null
+  },
+  {
+   "claim": "grader_models.v1.json dropped from the writer pins",
+   "checked_by": "builder 71-74, 114; build_launch COMMON read by grep",
+   "agree": true
+  },
+  {
+   "claim": "build_launch.py reads Rev/toolkit_candidate/_toolkit_selfcheck.py at import",
+   "checked_by": "grep of build_launch.py 718-720",
+   "agree": true
+  }
+ ],
+ "defects": [
+  {
+   "id": "D1",
+   "severity": "high",
+   "finding": "C3 and C13 cannot both pass at 22:17. §8 rule 7's closed list holds the value 'the Spirit and the bride', and the template tells the writer to write 'Speaker: <value> (TIER).' in device_notes, unquoted. WEB 22:17 opens with those words, so the C13 English arm flags the sentence in any row whose context holds 22:17 (the span, one verse either side, or a cited verse). Quoting the value fails C3's closed-list match. The harness has no fixture with this value (its only named-speaker case is Jesus).",
+   "evidence": "probe3.py F2 (MEASURED on a replica of the arm's predicate, lines 310-312 and 915-922; the validator itself was not run on this row): the sentence shares the 4-gram spirit/and/the/bride with WEB 22:17, and no other closed-list value collides anywhere in the book. Validator 761-768 (C3 match), 915-922 (C13 English); template 151-152; harness 315-319.",
+   "exact_correction": {
+    "file": "_validate_writer_part_rev.py",
+    "find": "bare = SQUOTED.sub(\" \", DQUOTED.sub(\" \", R.norm_english(R.GREEK_RUN.sub(\" \", masked(s)))))",
+    "replace": "bare = SQUOTED.sub(\" \", DQUOTED.sub(\" \", R.norm_english(R.GREEK_RUN.sub(\" \", re.sub(r\"Speaker: (?:contested \\((?:%s) or (?:%s)\\)|(?:%s))(?= \\(|[.;]|$)\" % ((\"|\".join(re.escape(x_) for x_ in NAMED),) * 3), \"Speaker: \", masked(s))))))"
+   },
+   "note": "The replace masks a closed-list speaker value after 'Speaker: ' before the English n-gram test. Pattern tested in make_final.py; the corrected file compiles; the harness was not re-run on it. A must-pass fixture for this value at 22:17 should be added to the harness. Alternative for the BOSS: rule that the speaker value is quoted there, and change C3's match instead."
+  },
+  {
+   "id": "D2",
+   "severity": "medium",
+   "finding": "C6(a) cannot fail for a row's first or last verse. 'listed' is gathered from every string of the row, the span field included, so the span's two endpoints are always listed. The docstring calls the arm literal; §8 rule 10 asks the writer to list the sign verses, and T3B I01 says of marks that 'the span field no longer discloses it'. Romans' validator has the same lines (455-459), so this is inherited, not introduced.",
+   "evidence": "Validator 804-811; strings() at 208-216 yields the span path; REF_TOK (161) matches Rev.C.V-Rev.C.V. probe3.py F4: 264 sign verses; 48 of the 76 parent endpoints are sign verses (MEASURED). The harness's must-fail (361-363) removes the list from a row with interior sign verses, so it does not reach the endpoint case.",
+   "exact_correction": {
+    "file": "_validate_writer_part_rev.py",
+    "find": "            listed = set()\n            for _, t in strings(r):\n                for _, x, y, _ in ref_spans(t):\n                    listed |= {x, y}",
+    "replace": "            listed = set()\n            for p_l, t in strings(r):\n                if top(p_l) in STRUCTURAL:\n                    continue\n                for _, x, y, _ in ref_spans(t):\n                    listed |= {x, y}"
+   },
+   "note": "The harness baseline lists every sign verse in device_notes (126), so it should stay GREEN (INFERRED; not re-run). Wider question for the BOSS: any mention of the verse anywhere in the row still counts as listing it."
+  },
+  {
+   "id": "D3",
+   "severity": "medium",
+   "finding": "C8's claim reader takes a denial that is not in T3B binding 1's forms as an affirmative claim. 'There is not an RP pilcrow at X' has the word pilcrow in its lead and no DENIAL match, so line 259-260 sets 'aff'. Where X carries a pilcrow, the false denial passes the absence arm and also counts as X's disclosure (831-832). T3B binding 1 has no arm; W0's stated reason ('a definition') does not hold, because nothing refuses a denial outside the definition.",
+   "evidence": "Validator 177 (DENIAL), 249-273, 829-845. probe3.py F14: DENIAL is False on 'There is not a pilcrow at 9:13', \"there isn't any pilcrow at\" and 'without a pilcrow at' (MEASURED on the pattern read by ast; the function was traced by reading, INFERRED). Report not_an_arm[4].",
+   "exact_correction": {
+    "file": "_validate_writer_part_rev.py",
+    "find": "        elif PILCROW.search(lead):\n            pol = \"aff\"",
+    "replace": "        elif PILCROW.search(lead):\n            pol = \"deny\" if re.search(r\"(?:\\bnot|n't|\\bnever|\\bwithout|\\blacks?)\\s+(?:an?\\s+|any\\s+|the\\s+)?(?:RP\\s+)?(?:verse-start\\s+|mid-verse\\s+)?pilcrow\", lead, re.I) else \"aff\""
+   },
+   "note": "Pattern tested in make_final.py on six leads, including 'No conclusion is drawn from the RP pilcrow at', which stays affirmative. The harness was not re-run. Alternative for the BOSS: a T3B-1 arm that refuses any pilcrow denial outside the listed forms."
+  },
+  {
+   "id": "D4",
+   "severity": "low",
+   "finding": "The FXB-F02 arm is not F02's predicate. F02's absence clause runs to the period and takes in a parenthetical that opens right after it. The arm works on sentences split at a period or a semicolon, so 'no RP pilcrow at 1:5; Dan 7:9 ...' and '... at 1:5. (Dan 7:13 ...)' both pass. It is also wider than F02: any sentence with no, not, none, absent or lacks triggers it, in refs entries too, so an sbl:Rev.12.18 entry that carries the pair 12.17/12.18 (which F03 requires there) and a negation is RED under F02, while T3B-2 makes a refs decimal a warning only.",
+   "evidence": "Validator 169 (CLAUSE), 179 (NEG), 727-734; FXB writer_brief_bindings 1 and 2 (probe2.py); probe3.py F7 shows the split.",
+   "judgement": {
+    "options": [
+     "Rewrite the F02 arm on period-delimited clauses with the following parenthetical, triggered by DENIAL only, and exempt refs entries that F03 governs.",
+     "Leave the arm as a pre-check and rely on the suite's own absence parser; say so in the docstring and the template.",
+     "Accept as is and send to Fable's end review."
+    ]
+   }
+  },
+  {
+   "id": "D5",
+   "severity": "low",
+   "finding": "C5(d) passes an onset warrant that quotes only a slice of the standing clause when that slice also stands in RP's remainder of 13:1. Two words of the clause do.",
+   "evidence": "Validator 792-797. probe3.py F3 (MEASURED): the clause's last two words also stand in the remainder (after 'ek'); so does 'epi'.",
+   "exact_correction": {
+    "file": "_validate_writer_part_rev.py",
+    "find": "if greek_letters(q) >= 2 and q in REMAINDER_RP]",
+    "replace": "if greek_letters(q) >= 2 and q in REMAINDER_RP and q not in CLAUSE_RP]"
+   },
+   "note": "The harness's remainder slice (115) is not in the clause, so its fixtures are unaffected (INFERRED)."
+  },
+  {
+   "id": "D6",
+   "severity": "low",
+   "finding": "C11's lexicon misses Numbers, the book behind 2:14, and a one-chapter reference such as Jude 9. Numbers appears only as the abbreviation Num.",
+   "evidence": "Validator 192-200. probe3.py F6 (MEASURED on the pattern read by ast): 'Numbers 25:1', 'Numbers 24:17' and 'Jude 9' do not match.",
+   "exact_correction": {
+    "file": "_validate_writer_part_rev.py",
+    "find": "\\b(?:Mark|Acts|James|Jude) \\d+:\\d+",
+    "replace": "\\b(?:Mark|Acts|James|Jude|Numbers) \\d+(?::\\d+)?"
+   },
+   "note": "Deuterocanonical and other names (Wisdom, Sirach, Enoch) also do not match; whether they belong is Fable's question."
+  },
+  {
+   "id": "D7",
+   "severity": "medium",
+   "finding": "C8's disclosure set collapses at the nine verses that carry both a verse-start and a mid-verse RP pilcrow (2:8, 2:12, 2:18, 3:7, 3:14, 7:5, 7:6, 7:7, 7:8). The set is de-duplicated by verse, and one sentence that says mid-verse satisfies the verse. The verse-start pilcrow, which at five of them is a proclamation's onset mark, need not be disclosed.",
+   "evidence": "Validator 825-838 (dict.fromkeys(dset); one 'good' sentence is enough). probe3.py F8 lists the nine verses (MEASURED). T3B binding 5 (I01) names both kinds. No harness case omits only the verse-start sentence at such a verse.",
+   "exact_correction": {
+    "file": "_validate_writer_part_rev.py",
+    "find": "not called mid-verse or inside (C8; T3B-4)\"\n                                    % (did, *x))",
+    "replace": "not called mid-verse or inside (C8; T3B-4)\"\n                                    % (did, *x))\n                elif x in mid_in and x in starts and all(re.search(r\"mid-verse|inside\", sen) for sen in good):\n                    problems.append(\"%s: the verse-start RP pilcrow at %d:%d is not named apart from its mid-verse one \"\n                                    \"(C8; T3B-5 I01)\" % (did, *x))"
+   },
+   "note": "The added arm asks for one affirmative sentence that does not say mid-verse or inside. The harness baseline writes both sentences (130-135), so it should stay GREEN (INFERRED; not re-run). A single sentence that names both marks would be refused; the BOSS may prefer a different form."
+  },
+  {
+   "id": "D8a",
+   "severity": "medium",
+   "finding": "§9 requires that 'each part's brief carries the adjoining parent as read-only context'. The builder renders one adjoining verse on each side instead (for W5: 8:5 and 11:15).",
+   "evidence": "Strategy §9, last paragraph (line 308). Builder 135-142, 176-179.",
+   "exact_correction": {
+    "file": "build_writer_launch.py",
+    "find": "    ro = [cv(*x) for x in ro if x]",
+    "replace": "    ro = [\"%s (%s-%s)\" % (q[\"id\"], q[\"start\"], q[\"end\"]) for x in ro if x for q in plan[\"parents\"]\n          if tuple(int(n) for n in q[\"start\"].split(\":\")) <= x <= tuple(int(n) for n in q[\"end\"].split(\":\"))]"
+   },
+   "note": "The replace names the parent that holds each adjoining verse, with its span. The corrected file compiles; the builder was not re-run."
+  },
+  {
+   "id": "D8b",
+   "severity": "medium",
+   "finding": "The template repeats D8a: 'Read the verse on either side of your part as read-only context.'",
+   "evidence": "Template 140-141; strategy §9.",
+   "exact_correction": {
+    "file": "BRIEF_W.template.md",
+    "find": "Read the verse on either side of your\n  part as read-only context.",
+    "replace": "Read the adjoining parent on either side of\n  your part (named under YOUR PART; strategy §9) as read-only context."
+   }
+  },
+  {
+   "id": "D9",
+   "severity": "low",
+   "finding": "E-67: the two receipt scripts state no write sites. Each writes the receipts file, a sibling .lock file (created and removed) and a sibling .tmp file (replaced into the receipts file). The docstrings name the receipts file and speak of a lock and an atomic replace, but name neither sibling.",
+   "evidence": "append_launch_row.py 129-142; append_landing_row.py 74-87; make_final.py: neither file holds 'WRITE SITES', and neither docstring names .lock or .tmp (MEASURED).",
+   "judgement": {
+    "options": [
+     "Add a WRITE SITES line to both docstrings through two more counted edits in gen_receipt_scripts.py, and regenerate.",
+     "Accept Romans' wording as stating the sites well enough."
+    ]
+   }
+  },
+  {
+   "id": "D10",
+   "severity": "low",
+   "finding": "W0's report says of C1's 22:6 exception that 'under the ASSUMED head predicate 22:6 never fires, asserted at start-up'. The first half is true; the validator holds no such assertion.",
+   "evidence": "report.json not_an_arm[7]; validator 414-418 assert only the not-barred list and the HEARING and WOE_DEPARTED pairs; make_final.py finds no test of C1_EXCEPT against head_close; probe3.py F1: 22:6 is not in head_close.",
+   "judgement": {
+    "options": [
+     "Correct the report sentence.",
+     "Add the start-up assertion, so that a later predicate change that makes 22:6 fire is noticed."
+    ]
+   }
+  }
+ ],
+ "for_fable_end_review": [
+  "C1: the head predicate uses the inventory's six closing families; the plan's rule lists five. TRUE_WORDS at 22:6 and 21:5 never stands at the head under it.",
+  "C1: an onset claim that names no family token is not read.",
+  "C3: one Signal per row is enough for several speakers.",
+  "C6(b): a quotation is tested at the first span verse that holds it; a sign verse counts as listed when it is named anywhere in the row.",
+  "C7: the -ism forms of four schools do not match; rule 5 has no referent list.",
+  "C8: §8 rule 9's recorded offsets are not tested; W0 found the pmarks offsets one character past Tade in five verses.",
+  "C10: a dual with an unprefixed left side, and tokens with an unknown prefix, pass.",
+  "C15: §6's '(in Pnn)' notes on five unit types are not tested.",
+  "E-65: which closed books the builder should refuse.",
+  "W0's BLOCKER stands outside this check: ngram7 against the verbatim attribution lines."
+ ],
+ "what_i_could_not_verify": [
+  "W0's run results (harness count, dry runs, E-65 refusal, receipt proofs, ngram7): I ran neither the harness nor the builder; no finding of mine needed a run of W0's files as landed.",
+  "That the corrected validator still passes W0's harness: each replace was pattern-tested or compile-checked only.",
+  "D1 on the validator itself: measured on a replica of the predicate.",
+  "C10's 'arms of the strategy validator': that file is not pinned to me.",
+  "Whether the suite's members accept a tier word inside a refs entry, which C9 requires.",
+  "Romans' harness, template and builder were compared by targeted reads and greps, not read whole; Romans' strategy was not opened."
+ ],
+ "e19_selfreport": "I ran no listing and no glob, no recursive search and no existence check. Every path was opened by its exact name; searches were inside single named files.",
+ "tool_calls_used": 38,
+ "limit": "A check by the strategy text against the code. It proves that the cited lines say what is reported, not that the tooling behaves so at run time; the other lane runs. Not chain of thought and not independent proof."
+}

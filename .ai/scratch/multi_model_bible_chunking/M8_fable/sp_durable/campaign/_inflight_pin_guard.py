@@ -40,6 +40,13 @@ no outcome. Written while that execution was running, it would have landed it he
 MEASURED before the change, over every book directory under SP: 0 executions were landed only by rows without an
 outcome, so no verdict moved.
 
+AND a FOLDER target fails closed (2026-12-09). A --target that is a folder is PINNED when any in-flight execution pins a
+file under it; the verdict names those files (`pinned_files`). WHY (Revelation Phase 0, 2026-12-09): the orchestrator
+passed folders (Rev/phase0_lanes, Rev/tools) as targets. Pins are file paths, so a folder could never match one and every
+such run printed CLEAR, while lane W0 was in flight with Rev/phase0_lanes/build_launch.py pinned. Caught before an
+install; an audit found no pinned file changed under a running lane. A verdict on a path that cannot match a pin must not
+read as a verdict on the files inside it.
+
 Usage: _inflight_pin_guard.py --book Ezek --target <path> [--target <path> ...]
        _inflight_pin_guard.py --selftest
 Exit 0 CLEAR, 1 PINNED, 2 usage or input error. Read-only."""
@@ -216,13 +223,25 @@ def check(sp, book, targets):
     own = own_briefs(sp, book)
     out = {"book": book, "in_flight": flight, "targets": {}}
     for t in targets:
-        r = rel(anchored(t, sp), sp)
+        a = anchored(t, sp)
+        r = rel(a, sp)
+        folder = Path(a).is_dir()
+        pre = "" if r in (".", "") else r.rstrip("/") + "/"
         by = []
         for xid in flight:
-            hit = pins_for(sp, book, xid, own.get(xid)).get(r)
+            pins = pins_for(sp, book, xid, own.get(xid))
+            if folder:   # fail closed: any pinned file under the folder pins the folder
+                under = sorted(k for k in pins if Path(a).resolve() in (sp / k).resolve().parents)
+                if under:
+                    by.append({"execution_id": xid, "pinned_in": sorted({f for k in under for f in pins[k]}),
+                               "pinned_files": under})
+                continue
+            hit = pins.get(r)
             if hit:
                 by.append({"execution_id": xid, "pinned_in": sorted(hit)})
         out["targets"][r] = {"verdict": "PINNED" if by else "CLEAR", "pinned_by": by}
+        if folder:
+            out["targets"][r]["target_kind"] = "folder"
     out["verdict"] = "PINNED" if any(v["verdict"] == "PINNED" for v in out["targets"].values()) else "CLEAR"
     return out
 
@@ -328,10 +347,13 @@ def selftest():
         outside.write_text("x", encoding="utf-8")
         try:
             got = check(sp, "Book", [os.path.relpath(outside)])["targets"]["../LEDGER.md"]["verdict"]
+            gotf = check(sp, "Book", [sp.parent])["targets"][".."]["verdict"]   # NC-D1: a folder outside SP
         finally:
             outside.unlink()
         results.append({"vector": "a file outside SP given relative to the working directory", "want": "PINNED", "got": got,
                         "ok": got == "PINNED"})
+        results.append({"vector": "a folder outside SP holding a pinned file is PINNED (Rev NC-D1, 2026-12-09)",
+                        "want": "PINNED", "got": gotf, "ok": gotf == "PINNED"})
         ml_own = sorted(own_briefs(sp, "Book").get("ml_a1#e1", {}))
         results.append({"vector": "a prose `orders` value on a launch receipt is not taken as a brief path",
                         "want": "['Book/BRIEF_ML.md']", "got": str(ml_own), "ok": ml_own == ["Book/BRIEF_ML.md"]})
@@ -339,6 +361,12 @@ def selftest():
         ids = sorted(x["execution_id"] for x in shared["pinned_by"])
         results.append({"vector": "every reader of one shared brief is named, not just the first",
                         "want": "['n1_a1#e1', 'n2_a1#e1']", "got": str(ids), "ok": ids == ["n1_a1#e1", "n2_a1#e1"]})
+        got = check(sp, "Book", ["Book"])["targets"]["Book"]["verdict"]
+        results.append({"vector": "a folder target holding a pinned file is PINNED, never a false CLEAR (2026-12-09)",
+                        "want": "PINNED", "got": got, "ok": got == "PINNED"})
+        got = check(sp, "Book", [sp / "Book" / "receipts"])["targets"]["Book/receipts"]["verdict"]
+        results.append({"vector": "a folder target holding no pinned file stays CLEAR", "want": "CLEAR", "got": got,
+                        "ok": got == "CLEAR"})
         with (b / "receipts" / "r_attempt_receipts.jsonl").open("a", encoding="utf-8") as fh:
             fh.write(json.dumps({"execution_id": "x_a1#e2", "outcome": "COMPLETED"}) + "\n")
             fh.write(json.dumps({"execution_id": "n1_a1#e1", "outcome": "FAILED_BY_RUNTIME_WATCHDOG"}) + "\n")
@@ -350,6 +378,11 @@ def selftest():
             got = after[tgt]["verdict"]
             results.append({"vector": "own-brief pin released when both readers land: %s" % tgt, "want": "CLEAR",
                             "got": got, "ok": got == "CLEAR"})
+        fin = check(sp, "Book", ["Book"])
+        left = sorted(x["execution_id"] for x in fin["targets"]["Book"]["pinned_by"])
+        results.append({"vector": "a folder target names only executions still in flight",
+                        "want": "no landed execution", "got": str(left),
+                        "ok": not ({"x_a1#e2", "n1_a1#e1", "n2_a1#e1"} & set(left))})
     failed = [r for r in results if not r["ok"]]
     print(json.dumps({"selftest": "m8_inflight_pin_guard", "vectors": len(results), "failed": failed,
                       "verdict": "GREEN" if not failed else "RED"}, indent=1))

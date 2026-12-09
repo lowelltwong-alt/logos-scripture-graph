@@ -1,0 +1,312 @@
+{
+ "attempt_id": "rev_p0_seam_fixup_fx_a1",
+ "execution_id": "rev_p0_seam_fixup_fx_a1#e1",
+ "model": "claude-opus-5-5",
+ "grader_role": "Opus build lane under OW-42 (Fable checks it)",
+ "book": "Revelation",
+ "inputs_verified": {
+  "count": 43,
+  "all_match": true,
+  "mirror_copies": 25,
+  "mirror_copies_match": true,
+  "detail_file": "C:\\Users\\lowel\\AppData\\Local\\Temp\\claude\\s\\436798171448\\scratchpad\\rev_p0\\lane_FX\\inputs_verified.json",
+  "brief_sha256": "56cda26ee749cd435c775a7ba9973a7d9f087987c504412de550e21f5b3a7574 (MEASURED, matched)",
+  "contract_sha256": "4577a87363a9dc378bf07d0055b85eac70a3139f9cec97f7bfb22cbdb9ab9d66 (MEASURED, matched)"
+ },
+ "requirements": {
+  "I11": "T3B (UPHELD, OW-40 fix-up round 1, now required because the receipt left rows 1 and 3 unflagged for their no-verse number): (a) in check_marks' named-absence arm, a number written on the claim's own face whose claim_readings is empty (a bare, web: or rp: 12:18; 22:22) must be flagged with the no-verse note instead of passing; (b) the three test vectors that assert that pass (bare; web: and rp:) flip to assert the flag; (c) a chapter-scoped SBLGNT absence over chapter 12 must read SBLGNT's own 12:18, which WEB-face chapter expansion never reached.",
+  "I06": "TB (UPHELD, carry-forward, not a fix-up round): check_role_tokens derives onset/close polarity and rival-pair adjacency on the WEB = RP order, so sbl:Rev.12.18 can never be WARRANT-onset/close and 12.17/12.18 is 'not adjacent'. For an sbl: entry at an SBL_ONLY verse those three derivations must use SBLGNT's own order (12:17, 12:18, 13:1), with fixtures: close:far on the row ending 12:17, onset:far on the row opening 13:1, and the pairs 12.17/12.18 and 12.18/13.1. Strategy section 3 (lines 102-118): 12:18 lies between P21 (ending 12:17) and P22 (opening 13:1); whether the clause closes or opens is not decided (Fable); no span starts or ends at 12:18; no sbl:Rev.13.1 token is cited.",
+  "order_note": "Stated here after the work: report.json was first written at the end, not early (a deviation from the brief's E-29 write-early line); the reasons in spec_changes were written in the generator before any stage or test ran."
+ },
+ "spec_changes": {
+  "file": "C:\\Users\\lowel\\AppData\\Local\\Temp\\claude\\s\\436798171448\\scratchpad\\rev_p0\\lane_FX\\spec_t3.py",
+  "sha256": "517cf5f2b486b40caa6fa7c97b85476a27942e8400f97bd35644edfaa1d4af8c",
+  "prefix_is_accepted_spec_bytes": true,
+  "form": "appended statements SUBS['check_marks.py'] += [...] and SUBS['_test_marks_tools_rev.py'] += [...]; no T3 or T3B substitution edited; no KEEP added (residual 0 without one)",
+  "substitutions": [
+   {
+    "tool": "check_marks.py",
+    "old": "     its clause names (an sbl: number on SBLGNT's face) or else to the span interior under the type's keying, a\n     mid-verse mark counting wherever its verse stands in that scope.\n",
+    "new": "     its clause names (an sbl: number on SBLGNT's face) or else to the span interior under the type's keying, a\n     mid-verse mark counting wherever its verse stands in that scope. Rev FX (the Fable ruling T3B, item I11): a\n     named number with no reading on the claim's own face (claim_readings is empty: a bare, web: or rp: 12:18, or a\n     number past a chapter's last verse such as 22:22) is flagged with the no-verse note; a chapter scope reads\n     SBLGNT's own chapter for an SBL absence, so an SBL absence over chapter 12 reads SBLGNT's 12:18.\n",
+    "count": 1,
+    "reason": "docstring rule 3 states the I11 behaviour (no Revelation fact changed)"
+   },
+   {
+    "tool": "check_marks.py",
+    "old": "                named_ = [p for pairs in puncta_claim_numbers(text, am.start(), am.end()) for p in pairs]\n                c_lo_, c_hi_ = clause_bounds(text, am.start(), am.end(), NUM_CLAUSE_END)\n                for chm_ in CHAPTER_NAMED.finditer(text, c_lo_, c_hi_):\n                    ch_ = int(chm_.group(1))\n                    named_ += [(ch_, vv_) for vv_ in range(1, MT_LAST_VERSE.get(ch_, 0) + 1)]\n",
+    "new": "                named_ = [p for pairs in puncta_claim_numbers(text, am.start(), am.end()) for p in pairs]\n                n_own_ = len(named_)   # Rev FX (T3B I11): the numbers written on the claim's own face come first\n                nov_ = []              # Rev FX (T3B I11): (c, v, type, face) of each own number with no reading\n                c_lo_, c_hi_ = clause_bounds(text, am.start(), am.end(), NUM_CLAUSE_END)\n                for chm_ in CHAPTER_NAMED.finditer(text, c_lo_, c_hi_):\n                    ch_ = int(chm_.group(1))\n                    named_ += [(ch_, vv_) for vv_ in range(1, MT_LAST_VERSE.get(ch_, 0) + 1)]\n                    # Rev FX (T3B I11): a chapter scope reads SBLGNT's own chapter for an SBL absence, so SBLGNT's 12:18\n                    # (rev_lib.SBL_ONLY) stands inside chapter 12; it is read on SBLGNT's face for the SBL type only\n                    if \"SBL\" in types_:\n                        named_ += [p for p in sorted(SBL_ONLY) if p[0] == ch_]\n",
+    "count": 1,
+    "reason": "I11: own numbers are told apart from chapter-scope numbers; a chapter scope adds SBLGNT's 12:18 for an SBL absence"
+   },
+   {
+    "tool": "check_marks.py",
+    "old": "                    sbl_named_ = sbl_faced_pairs(text, am.start(), am.end())   # Rev T3: SBLGNT's own 12:18\n                    for c0, v0 in named_:\n                        for t_ in sorted(types_):\n                            cand_ = list(claim_readings(c0, v0, t_, (c0, v0) in sbl_named_) if t_ == \"SBL\"\n                                         else readings(c0, v0))\n",
+    "new": "                    sbl_named_ = sbl_faced_pairs(text, am.start(), am.end())   # Rev T3: SBLGNT's own 12:18\n                    for i_, (c0, v0) in enumerate(named_):\n                        own_ = i_ < n_own_   # Rev FX (T3B I11): written on the claim's face, not added by a chapter scope\n                        sbl_face_ = (c0, v0) in sbl_named_ if own_ else (c0, v0) in SBL_ONLY\n                        for t_ in sorted(types_):\n                            # Rev FX (T3B I11): a named number with no reading on the claim's own face names no verse\n                            if own_ and not claim_readings(c0, v0, t_, sbl_face_):\n                                if (c0, v0, t_, sbl_face_) not in nov_:\n                                    nov_.append((c0, v0, t_, sbl_face_))\n                                continue\n                            cand_ = list(claim_readings(c0, v0, t_, sbl_face_) if t_ == \"SBL\"\n                                         else readings(c0, v0))\n",
+    "count": 1,
+    "reason": "I11: the named-absence arm records an own number with empty claim_readings; chapter-scope 12:18 is read on SBLGNT's face"
+   },
+   {
+    "tool": "check_marks.py",
+    "old": "                if have:\n                    flags.append({\"decision_id\": did, \"rule\": \"false_mark_absence_claim\", \"scope\": scope_,\n                                  \"absence_types\": sorted(types_),\n                                  \"claim_context\": text[max(0, am.start() - 60):am.start() + 80],\n                                  \"span_relevant_marks_mt_keys\": have})\n                    break\n",
+    "new": "                if have or nov_:\n                    fl_ = {\"decision_id\": did, \"rule\": \"false_mark_absence_claim\", \"scope\": scope_,\n                           \"absence_types\": sorted(types_),\n                           \"claim_context\": text[max(0, am.start() - 60):am.start() + 80],\n                           \"span_relevant_marks_mt_keys\": have}\n                    if nov_:\n                        # Rev FX (T3B I11): the no-verse note, worded as rule 1's (SBLGNT alone prints 12:18)\n                        notes_ = []\n                        z_ = [p for p in nov_ if (p[0], p[1]) in SBL_ONLY]\n                        if z_:\n                            notes_.append(\"no verse on its face: WEB and RP end chapter %d at %d:%d, and only an SBL sign \"\n                                          \"absence written on SBLGNT's own face (sbl:) names SBLGNT's %d:%d \"\n                                          \"(rev_lib.SBL_ONLY); an absence claim here names no verse\"\n                                          % (z_[0][0], z_[0][0], MT_LAST_VERSE[z_[0][0]], z_[0][0], z_[0][1]))\n                        if len(z_) < len(nov_):\n                            notes_.append(\"no verse on any face: the cited number names no verse of Revelation; an \"\n                                          \"absence claim there names no verse\")\n                        fl_[\"note\"] = \"; \".join(notes_)\n                        fl_[\"no_verse_numbers\"] = [{\"verse_cited\": (\"sbl:\" if f2_ else \"\") + \"Rev.%d.%d\" % (c2_, v2_),\n                                                    \"type\": t2_} for c2_, v2_, t2_, f2_ in nov_]\n                    flags.append(fl_)\n                    break\n",
+    "count": 1,
+    "reason": "I11: one false_mark_absence_claim flag per row as before; it now also fires on a no-verse number, with the no-verse note"
+   },
+   {
+    "tool": "_test_marks_tools_rev.py",
+    "old": "cmv(\"12:18 on a face that does not print it\", JL(242, C) + RE_Z, \"No SBL sign stands at %s.\" % cv(Z18),\n    {\"false_mark_absence_claim\": False}, ref=key(*Z18))\n",
+    "new": "# Rev FX (the Fable ruling T3B, item I11): flipped - a bare 12:18 names no verse on its face, so the named absence is\n# flagged with the no-verse note (it asserted the pass)\ncmv(\"12:18 on a face that does not print it\", JL(242, C) + RE_Z, \"No SBL sign stands at %s.\" % cv(Z18),\n    {\"false_mark_absence_claim\": True, \"note~no verse on its face\": True}, ref=key(*Z18))\n",
+    "count": 1,
+    "reason": "I11: flips the bare-face vector that asserted the pass (T3B names it)"
+   },
+   {
+    "tool": "_test_marks_tools_rev.py",
+    "old": "    cmv(Z, NEW, \"No SBL sign stands at %sRev.%s.\" % (face_, z18d), {\"false_mark_absence_claim\": False}, ref=face_ + key(*Z18))\n",
+    "new": "    # Rev FX (T3B I11): flipped - a web: or rp: 12:18 names no verse on its face, so the named absence is flagged\n    cmv(Z, NEW, \"No SBL sign stands at %sRev.%s.\" % (face_, z18d),\n        {\"false_mark_absence_claim\": True, \"note~no verse on its face\": True}, ref=face_ + key(*Z18))\n",
+    "count": 1,
+    "reason": "I11: flips the web: and rp: vectors that asserted the pass (T3B names them; one line, two faces)"
+   },
+   {
+    "tool": "_test_marks_tools_rev.py",
+    "old": "# a chapter's first verse: no RP verse-start pilcrow stands on one; a claim there is met only by a mid-verse pilcrow in\n",
+    "new": "# Rev FX (the Fable ruling T3B, item I11): a named absence at a number with no reading on the claim's own face is\n# flagged with the no-verse note; an sbl: absence is read at SBLGNT's own 12:18; a chapter-scoped SBLGNT absence over\n# chapter 12 reads SBLGNT's 12:18, and a chapter scope never makes 12:18 a no-verse number (fixtures chosen by code)\nFX = \"Rev FX: named absences at the seam and past the book (T3B I11)\"\nfor face_ in (\"\", \"web:\", \"rp:\", \"sbl:\"):\n    w_ = (\"%sRev.%s\" % (face_, z18d)) if face_ else cv(Z18)\n    for s_ in (\"No pilcrow stands at %s.\", \"No WEB paragraph stands at %s.\"):\n        cmv(FX, NEW, s_ % w_, {\"false_mark_absence_claim\": True, \"note~no verse on its face\": True},\n            ref=face_ + key(*Z18))\nfor s_ in (\"No pilcrow stands at %s.\", \"No WEB paragraph stands at %s.\", \"No SBL sign stands at %s.\",\n           \"No SBL sign stands at sbl:Rev.%s.\"):\n    cmv(FX, NEW, s_ % (cvd(PAST) if \"sbl:\" in s_ else cv(PAST)),\n        {\"false_mark_absence_claim\": True, \"note~no verse on any face\": True}, ref=key(*PAST))\ncheck(\"fixture: SBLGNT's own %s carries a critical sign (pmarks_Rev.json sbl_variant_sites)\" % cv(Z18),\n      key(*Z18) in SBL, sorted(SBL)[:3])\nfx_sbl = cmv(FX, NEW, \"No SBL sign stands at sbl:Rev.%s.\" % z18d,\n             {\"false_mark_absence_claim\": key(*Z18) in SBL, \"note~no verse\": False}, ref=SZ)\nPOST.append((fx_sbl, \"the sbl: absence is read at SBLGNT's own %s, not as a no-verse number\" % cv(Z18),\n             lambda fl: any(key(*Z18) in (f.get(\"span_relevant_marks_mt_keys\") or {}) and not f.get(\"no_verse_numbers\")\n                            for f in fl) == (key(*Z18) in SBL)))\nCH_Z = \"chapter %d\" % Z18[0]\nCH_SBL = any(int(k.split(\".\")[1]) == Z18[0] for k in SBL)\nfx_ch = cmv(FX, NEW, \"No SBL sign stands in %s.\" % CH_Z, {\"false_mark_absence_claim\": CH_SBL, \"note~no verse\": False})\nPOST.append((fx_ch, \"a chapter-scoped SBLGNT absence over %s reads SBLGNT's %s\" % (CH_Z, cv(Z18)),\n             lambda fl: any(key(*Z18) in (f.get(\"span_relevant_marks_mt_keys\") or {}) for f in fl) == (key(*Z18) in SBL)))\nCH_RP = any(int(k.split(\".\")[1]) == Z18[0] for k in RP)\nfx_chr = cmv(FX, NEW, \"No pilcrow stands in %s.\" % CH_Z, {\"false_mark_absence_claim\": CH_RP, \"note~no verse\": False})\nPOST.append((fx_chr, \"a chapter-scoped RP absence over %s never reads %s (SBLGNT's alone) and names no no-verse number\"\n             % (CH_Z, cv(Z18)),\n             lambda fl: not any(key(*Z18) in (f.get(\"span_relevant_marks_mt_keys\") or {}) or f.get(\"no_verse_numbers\")\n                                for f in fl)))\n# a chapter's first verse: no RP verse-start pilcrow stands on one; a claim there is met only by a mid-verse pilcrow in\n",
+    "count": 1,
+    "reason": "I11: adds the required vectors (bare/web:/rp:/sbl: absences at 12:18 by RP and WEB type, 22:22 on four forms, the sbl: absence at SBLGNT's 12:18, the chapter-12 SBLGNT absence and an RP chapter control) before the chapter-first-verse block"
+   }
+  ],
+  "keeps_added": []
+ },
+ "base_spec_amendments": [
+  {
+   "old": "    ],\n    'check_tiling.py': [\n        (",
+   "new": "        # Rev FX (rev_p0_seam_fixup_fx_a1#e1; the Fable ruling TB, item I06): docstring states the I06 behaviour\n        (\"face's last verse (12:18 on either) names no verse and is flagged (T2 logic carried from the predecessor port).\\n\",\n         \"face's last verse (12:18 on either) names no verse and is flagged (T2 logic carried from the predecessor port).\\nRev FX (the Fable ruling TB, item I06): an sbl: entry at SBLGNT's 12:18 (rev_lib.SBL_ONLY) derives its onset/close\\npolarity and its seam-pair adjacency on SBLGNT's own verse order (12:17, 12:18, 13:1); every other entry keeps the\\nWEB = RP order, and the row's own seams stay on the row's WEB = RP span.\\n\", 1),\n        # Rev FX (rev_p0_seam_fixup_fx_a1#e1; the Fable ruling TB, item I06): I06: SBLGNT's verse counts and the SBL_ONLY zone come from rev_lib, never typed\n        ('from rev_lib import LAST_VERSE, MT_LAST_VERSE, mt_to_web, sbl_prints, web_to_mt  # noqa: E402\\n',\n         'from rev_lib import LAST_VERSE, MT_LAST_VERSE, SBL_LAST_VERSE, SBL_ONLY, mt_to_web, sbl_prints, web_to_mt  # noqa: E402\\n', 1),\n        # Rev FX (rev_p0_seam_fixup_fx_a1#e1; the Fable ruling TB, item I06): I06: previous/next verse on SBLGNT's own order\n        ('def next_v(c, v):\\n    return (c, v + 1) if v < CH.get(c, 0) else ((c + 1, 1) if c + 1 in CH else None)   # Rev TB ruling (TA1 D6): a chapter the book lacks is flagged, not a KeyError\\n',\n         \"def next_v(c, v):\\n    return (c, v + 1) if v < CH.get(c, 0) else ((c + 1, 1) if c + 1 in CH else None)   # Rev TB ruling (TA1 D6): a chapter the book lacks is flagged, not a KeyError\\n\\n\\n# Rev FX (the Fable ruling TB, item I06): SBLGNT's own verse order, which prints 12:18 between 12:17 and 13:1\\n# (rev_lib.SBL_LAST_VERSE). Only an sbl: entry at SBLGNT's 12:18 (rev_lib.SBL_ONLY) is read on it.\\ndef sbl_prev_v(c, v):\\n    return (c, v - 1) if v > 1 else ((c - 1, SBL_LAST_VERSE[c - 1]) if c - 1 in SBL_LAST_VERSE else None)\\n\\n\\ndef sbl_next_v(c, v):\\n    return (c, v + 1) if v < SBL_LAST_VERSE.get(c, 0) else ((c + 1, 1) if c + 1 in SBL_LAST_VERSE else None)\\n\", 1),\n        # Rev FX (rev_p0_seam_fixup_fx_a1#e1; the Fable ruling TB, item I06): I06: choose the verse order per entry\n        ('            face = g[0]\\n            cv = (int(g[1]), int(g[2]))\\n',\n         '            face = g[0]\\n            cv = (int(g[1]), int(g[2]))\\n            # Rev FX (TB I06): an sbl: entry at SBLGNT\\'s 12:18 (rev_lib.SBL_ONLY) is read on SBLGNT\\'s own verse order\\n            # (12:17, 12:18, 13:1); the row\\'s own seams (own_onset, own_close below) stay on its WEB = RP span\\n            pv_, nv_ = (sbl_prev_v, sbl_next_v) if face == \"sbl\" and cv in SBL_ONLY else (prev_v, next_v)\\n', 1),\n        # Rev FX (rev_p0_seam_fixup_fx_a1#e1; the Fable ruling TB, item I06): I06: onset polarity on the entry's verse order\n        ('                    derived = \"near\" if cv == first else (\"far\" if cv == prev_v(*first) else\\n',\n         '                    derived = \"near\" if cv == first else (\"far\" if cv == pv_(*first) else\\n', 1),\n        # Rev FX (rev_p0_seam_fixup_fx_a1#e1; the Fable ruling TB, item I06): I06: close polarity on the entry's verse order\n        ('                    derived = \"near\" if cv == last else (\"far\" if cv == next_v(*last) else\\n',\n         '                    derived = \"near\" if cv == last else (\"far\" if cv == nv_(*last) else\\n', 1),\n        # Rev FX (rev_p0_seam_fixup_fx_a1#e1; the Fable ruling TB, item I06): I06: seam-pair adjacency on the entry's verse order\n        ('                if next_v(*a) != b:\\n',\n         '                if nv_(*a) != b:\\n', 1),\n        # Rev FX (rev_p0_seam_fixup_fx_a1#e1; the Fable ruling TB, item I06): I06: the four required fixtures (close:far on the row ending 12:17, onset:far on the row opening 13:1, the pairs 12.17/12.18 and 12.18/13.1), WEB/RP controls and four planted defects, as selftest cases\n        ('    merge_cases = [(\"#e16: a forward :merge on the row\\'s own close seam PASSES\", not check_rows([fwd], \"post\")[0]),\\n',\n         '    # Rev FX (the Fable ruling TB, item I06): an sbl: entry at SBLGNT\\'s 12:18 derives polarity and seam-pair adjacency\\n    # on SBLGNT\\'s own verse order (12:17, 12:18, 13:1); a WEB or RP entry keeps the WEB = RP order (the controls)\\n    fx_close = {\"decision_id\": \"FX-C\", \"span\": \"Rev.12.13-Rev.12.17\", \"boundary_evidence_refs\": [\\n        \"sbl:Rev.12.18 [WARRANT-close:far] fixture: SBLGNT\\'s next verse after the close\",\\n        \"sbl:Rev.12.18 [WARRANT-rival:far] 12.18/13.1 fixture: the verse behind a rival onset at 13:1, on SBLGNT\\'s order\",\\n        \"rp:Rev.13.1 [WARRANT-close:far] control: the WEB = RP verse after the close is unchanged\"]}\\n    fx_onset = {\"decision_id\": \"FX-O\", \"span\": \"Rev.13.1-Rev.13.4\", \"boundary_evidence_refs\": [\\n        \"sbl:Rev.12.18 [WARRANT-onset:far] fixture: SBLGNT\\'s verse behind the onset\",\\n        \"sbl:Rev.12.18 [WARRANT-rival:near] 12.17/12.18 fixture: a rival onset at SBLGNT\\'s 12:18\",\\n        \"web:Rev.12.17 [WARRANT-onset:far] control: the WEB = RP verse behind the onset is unchanged\"]}\\n    fx_bad = dict(fx_onset, boundary_evidence_refs=[\\n        \"sbl:Rev.12.18 [WARRANT-onset:near] planted: SBLGNT\\'s 12:18 is the far face of an onset at 13:1\",\\n        \"sbl:Rev.12.18 [WARRANT-rival:far] 12.17/12.18 planted: the wrong side of the pair\",\\n        \"sbl:Rev.12.18 [WARRANT-rival:near] 12.16/12.18 planted: not adjacent on SBLGNT\\'s order\",\\n        \"rp:Rev.12.17 [WARRANT-rival:far] 12.17/12.18 planted control: on the WEB = RP order the pair is not adjacent\"])\\n    fxc_flags, _ = check_rows([fx_close], \"post\")\\n    fxo_flags, _ = check_rows([fx_onset], \"post\")\\n    fxb_flags, _ = check_rows([fx_bad], \"post\")\\n    fx_cases = [(\"FX (TB I06): sbl 12:18 is the close:far face of the row ending 12:17; the pair 12.18/13.1 is adjacent \"\\n                 \"on SBLGNT\\'s order; an rp: close:far at 13:1 is unchanged\", not fxc_flags),\\n                (\"FX (TB I06): sbl 12:18 is the onset:far face of the row opening 13:1; the pair 12.17/12.18 is adjacent \"\\n                 \"on SBLGNT\\'s order; a web: onset:far at 12:17 is unchanged\", not fxo_flags),\\n                (\"FX (TB I06): a mislabelled sbl onset, a wrong-side rival and a pair not adjacent on SBLGNT\\'s order are \"\\n                 \"flagged, and an rp: pair 12.17/12.18 stays not adjacent on the WEB = RP order\",\\n                 len(fxb_flags) == 4)]\\n    merge_cases = [(\"#e16: a forward :merge on the row\\'s own close seam PASSES\", not check_rows([fwd], \"post\")[0]),\\n', 1),\n        # Rev FX (rev_p0_seam_fixup_fx_a1#e1; the Fable ruling TB, item I06): I06: the selftest counts the FX cases\n        ('              len([x for x in do_flags if \"device\" in x[\"problem\"]]) == 1)] + merge_cases + zone_cases\\n',\n         '              len([x for x in do_flags if \"device\" in x[\"problem\"]]) == 1)] + merge_cases + zone_cases + fx_cases\\n', 1),\n    ],\n    'check_tiling.py': [\n        (",
+   "count": 1,
+   "reason": "TB I06: appends 9 substitutions to the END of SUBS['check_role_tokens.py'] (after every T2/T1B entry, none of which changes); each applies to the installed check_role_tokens.py text"
+  }
+ ],
+ "base_spec_amendment_effect": {
+  "amended_base_spec_sha256 (as I applied it in OUT/work)": "696ccd7aca8f169e09068a72cdb20105481b1e4fe04e908f3113ac3938b28ab3",
+  "verified": "TOOLS, KEEP and every other tool's SUBS unchanged; SUBS['check_role_tokens.py'] = the installed list + the 9 substitutions below, in order",
+  "substitutions_appended": [
+   {
+    "old": "face's last verse (12:18 on either) names no verse and is flagged (T2 logic carried from the predecessor port).\n",
+    "new": "face's last verse (12:18 on either) names no verse and is flagged (T2 logic carried from the predecessor port).\nRev FX (the Fable ruling TB, item I06): an sbl: entry at SBLGNT's 12:18 (rev_lib.SBL_ONLY) derives its onset/close\npolarity and its seam-pair adjacency on SBLGNT's own verse order (12:17, 12:18, 13:1); every other entry keeps the\nWEB = RP order, and the row's own seams stay on the row's WEB = RP span.\n",
+    "count": 1,
+    "reason": "docstring states the I06 behaviour"
+   },
+   {
+    "old": "from rev_lib import LAST_VERSE, MT_LAST_VERSE, mt_to_web, sbl_prints, web_to_mt  # noqa: E402\n",
+    "new": "from rev_lib import LAST_VERSE, MT_LAST_VERSE, SBL_LAST_VERSE, SBL_ONLY, mt_to_web, sbl_prints, web_to_mt  # noqa: E402\n",
+    "count": 1,
+    "reason": "I06: SBLGNT's verse counts and the SBL_ONLY zone come from rev_lib, never typed"
+   },
+   {
+    "old": "def next_v(c, v):\n    return (c, v + 1) if v < CH.get(c, 0) else ((c + 1, 1) if c + 1 in CH else None)   # Rev TB ruling (TA1 D6): a chapter the book lacks is flagged, not a KeyError\n",
+    "new": "def next_v(c, v):\n    return (c, v + 1) if v < CH.get(c, 0) else ((c + 1, 1) if c + 1 in CH else None)   # Rev TB ruling (TA1 D6): a chapter the book lacks is flagged, not a KeyError\n\n\n# Rev FX (the Fable ruling TB, item I06): SBLGNT's own verse order, which prints 12:18 between 12:17 and 13:1\n# (rev_lib.SBL_LAST_VERSE). Only an sbl: entry at SBLGNT's 12:18 (rev_lib.SBL_ONLY) is read on it.\ndef sbl_prev_v(c, v):\n    return (c, v - 1) if v > 1 else ((c - 1, SBL_LAST_VERSE[c - 1]) if c - 1 in SBL_LAST_VERSE else None)\n\n\ndef sbl_next_v(c, v):\n    return (c, v + 1) if v < SBL_LAST_VERSE.get(c, 0) else ((c + 1, 1) if c + 1 in SBL_LAST_VERSE else None)\n",
+    "count": 1,
+    "reason": "I06: previous/next verse on SBLGNT's own order"
+   },
+   {
+    "old": "            face = g[0]\n            cv = (int(g[1]), int(g[2]))\n",
+    "new": "            face = g[0]\n            cv = (int(g[1]), int(g[2]))\n            # Rev FX (TB I06): an sbl: entry at SBLGNT's 12:18 (rev_lib.SBL_ONLY) is read on SBLGNT's own verse order\n            # (12:17, 12:18, 13:1); the row's own seams (own_onset, own_close below) stay on its WEB = RP span\n            pv_, nv_ = (sbl_prev_v, sbl_next_v) if face == \"sbl\" and cv in SBL_ONLY else (prev_v, next_v)\n",
+    "count": 1,
+    "reason": "I06: choose the verse order per entry"
+   },
+   {
+    "old": "                    derived = \"near\" if cv == first else (\"far\" if cv == prev_v(*first) else\n",
+    "new": "                    derived = \"near\" if cv == first else (\"far\" if cv == pv_(*first) else\n",
+    "count": 1,
+    "reason": "I06: onset polarity on the entry's verse order"
+   },
+   {
+    "old": "                    derived = \"near\" if cv == last else (\"far\" if cv == next_v(*last) else\n",
+    "new": "                    derived = \"near\" if cv == last else (\"far\" if cv == nv_(*last) else\n",
+    "count": 1,
+    "reason": "I06: close polarity on the entry's verse order"
+   },
+   {
+    "old": "                if next_v(*a) != b:\n",
+    "new": "                if nv_(*a) != b:\n",
+    "count": 1,
+    "reason": "I06: seam-pair adjacency on the entry's verse order"
+   },
+   {
+    "old": "    merge_cases = [(\"#e16: a forward :merge on the row's own close seam PASSES\", not check_rows([fwd], \"post\")[0]),\n",
+    "new": "    # Rev FX (the Fable ruling TB, item I06): an sbl: entry at SBLGNT's 12:18 derives polarity and seam-pair adjacency\n    # on SBLGNT's own verse order (12:17, 12:18, 13:1); a WEB or RP entry keeps the WEB = RP order (the controls)\n    fx_close = {\"decision_id\": \"FX-C\", \"span\": \"Rev.12.13-Rev.12.17\", \"boundary_evidence_refs\": [\n        \"sbl:Rev.12.18 [WARRANT-close:far] fixture: SBLGNT's next verse after the close\",\n        \"sbl:Rev.12.18 [WARRANT-rival:far] 12.18/13.1 fixture: the verse behind a rival onset at 13:1, on SBLGNT's order\",\n        \"rp:Rev.13.1 [WARRANT-close:far] control: the WEB = RP verse after the close is unchanged\"]}\n    fx_onset = {\"decision_id\": \"FX-O\", \"span\": \"Rev.13.1-Rev.13.4\", \"boundary_evidence_refs\": [\n        \"sbl:Rev.12.18 [WARRANT-onset:far] fixture: SBLGNT's verse behind the onset\",\n        \"sbl:Rev.12.18 [WARRANT-rival:near] 12.17/12.18 fixture: a rival onset at SBLGNT's 12:18\",\n        \"web:Rev.12.17 [WARRANT-onset:far] control: the WEB = RP verse behind the onset is unchanged\"]}\n    fx_bad = dict(fx_onset, boundary_evidence_refs=[\n        \"sbl:Rev.12.18 [WARRANT-onset:near] planted: SBLGNT's 12:18 is the far face of an onset at 13:1\",\n        \"sbl:Rev.12.18 [WARRANT-rival:far] 12.17/12.18 planted: the wrong side of the pair\",\n        \"sbl:Rev.12.18 [WARRANT-rival:near] 12.16/12.18 planted: not adjacent on SBLGNT's order\",\n        \"rp:Rev.12.17 [WARRANT-rival:far] 12.17/12.18 planted control: on the WEB = RP order the pair is not adjacent\"])\n    fxc_flags, _ = check_rows([fx_close], \"post\")\n    fxo_flags, _ = check_rows([fx_onset], \"post\")\n    fxb_flags, _ = check_rows([fx_bad], \"post\")\n    fx_cases = [(\"FX (TB I06): sbl 12:18 is the close:far face of the row ending 12:17; the pair 12.18/13.1 is adjacent \"\n                 \"on SBLGNT's order; an rp: close:far at 13:1 is unchanged\", not fxc_flags),\n                (\"FX (TB I06): sbl 12:18 is the onset:far face of the row opening 13:1; the pair 12.17/12.18 is adjacent \"\n                 \"on SBLGNT's order; a web: onset:far at 12:17 is unchanged\", not fxo_flags),\n                (\"FX (TB I06): a mislabelled sbl onset, a wrong-side rival and a pair not adjacent on SBLGNT's order are \"\n                 \"flagged, and an rp: pair 12.17/12.18 stays not adjacent on the WEB = RP order\",\n                 len(fxb_flags) == 4)]\n    merge_cases = [(\"#e16: a forward :merge on the row's own close seam PASSES\", not check_rows([fwd], \"post\")[0]),\n",
+    "count": 1,
+    "reason": "I06: the four required fixtures (close:far on the row ending 12:17, onset:far on the row opening 13:1, the pairs 12.17/12.18 and 12.18/13.1), WEB/RP controls and four planted defects, as selftest cases"
+   },
+   {
+    "old": "              len([x for x in do_flags if \"device\" in x[\"problem\"]]) == 1)] + merge_cases + zone_cases\n",
+    "new": "              len([x for x in do_flags if \"device\" in x[\"problem\"]]) == 1)] + merge_cases + zone_cases + fx_cases\n",
+    "count": 1,
+    "reason": "I06: the selftest counts the FX cases"
+   }
+  ]
+ },
+ "mirror_edited_check_role_tokens_sha256": "6e2108d55c143381e4dc1d02e046e540727398647034b3231dffbfffb56fe626",
+ "staged_sha256": {
+  "check_marks.py": "0f99e4afce790336387502c77562249d9a48f7dfccd85b8c283505779a4c41bb",
+  "normalize_greek_in_json.py": "c77b97343afc07f801e37c714ab5e2bced983505f0240e457f411157a20c151e",
+  "run_validator_suite.py": "d3c6a7db5e46a0917cd28805b01e1173530781146c1d9bfa98ba4acfdd2ceb62",
+  "_test_marks_tools_rev.py": "d34789a8f85fc4a8d46db111f51d0fe91e80a2fe827fc0fe97ad7f3773aaf27f"
+ },
+ "residual_count": 0,
+ "residual_precheck_role_tokens": {
+  "check_role_tokens.py (edited, amended KEEP)": [],
+  "check_marks.py (expected stage)": [],
+  "_test_marks_tools_rev.py (expected stage)": []
+ },
+ "tests": [
+  {
+   "cmd": "python -B C:\\Users\\lowel\\AppData\\Local\\Temp\\claude\\s\\436798171448\\scratchpad\\rev_p0\\lane_FX\\mirror\\M8\\sp_durable\\Rev\\tools\\check_marks.py --marks3d-selftest",
+   "result": "MARKS-3D selftest: 32/32 passed",
+   "installed": "32/32"
+  },
+  {
+   "cmd": "python -B C:\\Users\\lowel\\AppData\\Local\\Temp\\claude\\s\\436798171448\\scratchpad\\rev_p0\\lane_FX\\mirror\\M8\\sp_durable\\Rev\\tools\\_test_marks_tools_rev.py",
+   "result": "1057/1057 passed, 0 failed, vectors 870",
+   "installed": "1020/1020"
+  },
+  {
+   "cmd": "python -B C:\\Users\\lowel\\AppData\\Local\\Temp\\claude\\s\\436798171448\\scratchpad\\rev_p0\\lane_FX\\mirror\\M8\\sp_durable\\Rev\\tools\\check_role_tokens.py --selftest",
+   "result": "20 cases, 0 failed, 6 planted defects flagged",
+   "installed": "17 cases, 0 failed, 6 planted defects"
+  },
+  {
+   "cmd": "python -B C:\\Users\\lowel\\AppData\\Local\\Temp\\claude\\s\\436798171448\\scratchpad\\rev_p0\\lane_FX\\mirror\\M8\\sp_durable\\Rev\\tools\\check_role_tokens.py C:\\Users\\lowel\\AppData\\Local\\Temp\\claude\\s\\436798171448\\scratchpad\\rev_p0\\lane_FX\\runs\\fx_role_rows.jsonl --phase post",
+   "result": "counts {\"tokened_entries\": 10, \"qualified\": 10, \"unqualified_warrants\": 0, \"rivals\": 3, \"zone_entries_not_derived\": 0, \"entries_read\": 10}; flags 3 (all on FX-B, planted)",
+   "installed": "not run (use line: suite or test only)"
+  },
+  {
+   "cmd": "python -B C:\\Users\\lowel\\AppData\\Local\\Temp\\claude\\s\\436798171448\\scratchpad\\rev_p0\\lane_FX\\mirror\\M8\\sp_durable\\Rev\\tools\\check_marks.py C:\\Users\\lowel\\AppData\\Local\\Temp\\claude\\s\\436798171448\\scratchpad\\rev_p0\\lane_FX\\mirror\\M8\\sp_durable\\Rev\\phase0_landed\\T3B\\suite\\j1_deferred_rows.jsonl",
+   "result": "{\"rows_checked\": 4, \"flag_count\": 5, \"status\": \"FLAGS\"}",
+   "installed": "orchestrator receipt (REPORTED): rows 1 and 3 not flagged for the no-verse number"
+  },
+  {
+   "cmd": "python -B C:\\Users\\lowel\\AppData\\Local\\Temp\\claude\\s\\436798171448\\scratchpad\\rev_p0\\lane_FX\\mirror\\M8\\sp_durable\\Rev\\tools\\run_validator_suite.py C:\\Users\\lowel\\AppData\\Local\\Temp\\claude\\s\\436798171448\\scratchpad\\rev_p0\\lane_FX\\mirror\\M8\\sp_durable\\Rev\\phase0_landed\\T3B\\suite\\j1_deferred_rows.jsonl",
+   "result": "\"per_check\": {\n  \"citation_sweep\": \"RED\",\n  \"greek_normalize_dryrun\": \"ok=0 fixed=0 defects=0\",\n  \"web_quotes\": \"GREEN\",\n  \"refs_mirror\": \"GREEN\",\n  \"mark_symmetry\": \"FLAGS\",\n  \"universals\": \"GREEN\",\n  \"ngram7\": \"GREEN\",\n  \"cap_sweep\": \"GREEN\",\n  \"register\": \"GREEN\",\n  \"role_tokens\": \"GREEN\",\n  \"placeholders\": \"GREEN\"\n }\n}",
+   "installed": "not compared"
+  }
+ ],
+ "j1_rows": {
+  "REV-J1-A (bare 'No SBL sign stands at 12:18.')": [
+   {
+    "rule": "false_mark_absence_claim",
+    "scope": "named_interior",
+    "absence_types": [
+     "SBL"
+    ],
+    "no_verse_numbers": [
+     {
+      "verse_cited": "Rev.12.18",
+      "type": "SBL"
+     }
+    ],
+    "note_head": "no verse on its face: WEB and RP end chapter 12 at 12:17, an"
+   }
+  ],
+  "REV-J1-B ('... at rp:Rev.12.18.')": [
+   {
+    "rule": "false_mark_absence_claim",
+    "scope": "named_interior",
+    "absence_types": [
+     "SBL"
+    ],
+    "no_verse_numbers": [
+     {
+      "verse_cited": "Rev.12.18",
+      "type": "SBL"
+     }
+    ],
+    "note_head": "no verse on its face: WEB and RP end chapter 12 at 12:17, an"
+   }
+  ],
+  "REV-J1-C ('No pilcrow stands at 22:22.')": [
+   {
+    "rule": "false_mark_absence_claim",
+    "scope": "named_interior",
+    "absence_types": [
+     "RP"
+    ],
+    "no_verse_numbers": [
+     {
+      "verse_cited": "Rev.22.22",
+      "type": "RP"
+     }
+    ],
+    "note_head": "no verse on any face: the cited number names no verse of Rev"
+   },
+   {
+    "rule": "mark_symmetry_gap",
+    "undisclosed_mt_key": "Rev.22.20",
+    "direction": "onset_seam"
+   },
+   {
+    "rule": "mark_symmetry_gap",
+    "undisclosed_mt_key": "Rev.22.21",
+    "direction": "interior"
+   }
+  ],
+  "REV-J1-D (span ending Rev.12.18; no absence phrase)": "no check_marks flag (MEASURED): it names no absence, and span_pairs drops 12:18 by design; its span fault is citation_sweep's (the orchestrator's receipt, REPORTED; the mirror suite run shows citation_sweep RED overall)",
+  "check_marks totals": {
+   "rows_checked": 4,
+   "flag_count": 5,
+   "warn_count": 0,
+   "status": "FLAGS"
+  },
+  "suite (staged tools, mirror) per_check on the four rows": "\"per_check\": {\n  \"citation_sweep\": \"RED\",\n  \"greek_normalize_dryrun\": \"ok=0 fixed=0 defects=0\",\n  \"web_quotes\": \"GREEN\",\n  \"refs_mirror\": \"GREEN\",\n  \"mark_symmetry\": \"FLAGS\",\n  \"universals\": \"GREEN\",\n  \"ngram7\": \"GREEN\",\n  \"cap_sweep\": \"GREEN\",\n  \"register\": \"GREEN\",\n  \"role_tokens\": \"GREEN\",\n  \"placeholders\": \"GREEN\"\n }\n}",
+  "note": "the two mark_symmetry_gap flags on REV-J1-C come from rule 2 (symmetry), which this lane did not touch"
+ },
+ "fixtures": {
+  "I11 (marks test; expected = actual, the test passes all 1057 checks)": [
+   "flipped: bare 'No SBL sign stands at 12:18.' -> false_mark_absence_claim fires + note 'no verse on its face'",
+   "flipped: web: and rp: 'No SBL sign stands at <face>Rev.12.18.' -> same",
+   "new: 'No pilcrow / No WEB paragraph stands at X' for X in bare, web:, rp:, sbl: at 12:18 (8) -> fires + 'no verse on its face'",
+   "new: 22:22 as pilcrow, WEB paragraph, SBL sign, and SBL sign at sbl:Rev.22.22 (4) -> fires + 'no verse on any face'",
+   "new: check 'SBLGNT's own 12:18 carries a critical sign' -> True",
+   "new: 'No SBL sign stands at sbl:Rev.12.18.' -> fires (sign present), no no-verse note; POST: Rev.12.18 in its marks keys and no no_verse_numbers",
+   "new: 'No SBL sign stands in chapter 12.' -> fires, no no-verse note; POST: Rev.12.18 among the marks it reads",
+   "new control: 'No pilcrow stands in chapter 12.' -> fires iff an RP mark stands in chapter 12; POST: never reads 12:18, no no_verse_numbers"
+  ],
+  "I06 (selftest cases added, all pass)": [
+   "FX-C span 12.13-12.17: sbl:Rev.12.18 close:far (pass), sbl:Rev.12.18 rival:far 12.18/13.1 (pass), control rp:Rev.13.1 close:far (pass)",
+   "FX-O span 13.1-13.4: sbl:Rev.12.18 onset:far (pass), sbl:Rev.12.18 rival:near 12.17/12.18 (pass), control web:Rev.12.17 onset:far (pass)",
+   "planted (4 flags expected, 4 actual): sbl 12.18 onset:near; rival:far on 12.17/12.18 (wrong side); pair 12.16/12.18 (not adjacent on SBLGNT's order); control rp:Rev.12.17 rival 12.17/12.18 (not adjacent on WEB = RP order, unchanged)"
+  ],
+  "I06 (CLI rows, --phase post)": "FX-C 0 flags; FX-O 0 flags (adds control sbl:Rev.13.1 onset:near, off the zone, WEB order, pass); FX-B 3 flags: sbl 12.18 onset:near -> derives :far; sbl 12.18 close:far on a row opening 13:1 -> no face derives; rp 12.17 pair 12.17/12.18 -> not adjacent"
+ },
+ "for_fable_end_review": [
+  "I06 scope: the row's own seams (own_onset/own_close, the :merge test) stay on the row's WEB = RP span. So an sbl:Rev.12.18 rival on 12.17/12.18 (row opening 13:1) or 12.18/13.1 (row ending 12:17) is a plain rival, not a merge. Reading own seams on SBLGNT's order would force :merge there and so decide the strategy's open question (does the clause close or open?), which strategy section 3 leaves to Fable.",
+  "Unchanged gap, out of scope: next_v on the WEB = RP order rolls a verse past CH[c] into the next chapter. So an rp: or web: rival on the pair 12.18/13.1 passes adjacency, though 12.18 names no WEB or RP verse.",
+  "An sbl: entry off the zone (e.g. sbl:Rev.13.1) keeps the WEB = RP order, per TB's 'at an SBL_ONLY verse'. On SBLGNT's own order 12:18 lies between 12:17 and 13:1. Strategy section 3 says no sbl:Rev.13.1 token is cited.",
+  "I11: an sbl:-faced RP or WEB absence at 12:18 ('No pilcrow stands at sbl:Rev.12.18.') is flagged no-verse under T3B's criterion (claim_readings empty). This mirrors rule 1's presence arm, which flags 'RP pilcrow at sbl:Rev.12.18.'. A reviewer may weigh whether this true-but-vacuous denial should be flagged.",
+  "I11: the no-verse flag keeps the rule id false_mark_absence_claim and the one-flag-per-row break. When a phrase has both a no-verse number and a met mark, one flag carries both span_relevant_marks_mt_keys and no_verse_numbers.",
+  "spec_t3.py's header calls SUBS a plain literal; my additions are appended '+=' statements after it, so the accepted bytes stay a verifiable prefix."
+ ],
+ "e19_selfreport": "I ran no listing, no glob, no recursive search and no existence check. I opened every file by the exact path written in the brief or by a path I created in OUT. Directory creation in OUT used makedirs(exist_ok=True).",
+ "tool_calls_used": 38,
+ "what_i_did_not_check": [
+  "spec_t3.py (147 KB) was not read whole: I read its header, lines 1-14 and its top-level layout. The installed tools it produces were read in the ranges I changed. Exact-count staging (residual 0, staged digests equal to my simulation) guards the append.",
+  "_adapt_tools_rev_spec.py was read in ranges (1-26, 171-198, 384-401), not whole.",
+  "The Romans sources, Rom TOOLKIT.md, pmarks_Rom.json, spec_t1.py, the ledger ranges and grader_models.v1.json were not opened: none was needed for these two items.",
+  "The installed, unedited check_role_tokens.py was not run on my fixtures (its use line allows suite/test runs only). Its failure on them is INFERRED from the code and REPORTED by TB.",
+  "The new I11 vectors were not run against the installed check_marks, so the fact that they fail before the fix is INFERRED from the code.",
+  "The orchestrator's re-stage with the amended base spec was not run (the --stage form allowed to me takes only the extra spec). The amended module was loaded from OUT/work and its SUBS compared. The residual for the edited check_role_tokens was pre-checked with the adapter's own regexes (read by ast, not run): 0."
+ ],
+ "limit": "Opus build lane: Fable checks it. No git, no receipt, no registry, no --install. Writes only under OUT. Raw runs are in OUT/runs. The generator is OUT/scripts/gen_fx.py.",
+ "continuity": {
+  "status": "ready_for_final_check",
+  "accepted": false,
+  "completed_units": [
+   "inputs+mirror",
+   "I11 spec+stage",
+   "I06 amendments+mirror edit",
+   "tests",
+   "j1 rows",
+   "report"
+  ],
+  "next_cursor": null
+ },
+ "output_sha256": "48fc3dda7195f63ca2d4ebb2127e1435f4a551ecc39cbe9d269b8b29bce13373"
+}

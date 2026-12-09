@@ -1,0 +1,821 @@
+{
+ "schema": "rev_toolkit_ruling_kb.v1",
+ "lane": "KB (Fable BOSS, OW-42)",
+ "attempt_id": "rev_toolkit_ruling_kb_a1",
+ "execution_id": "rev_toolkit_ruling_kb_a1#e1",
+ "model": "claude-fable-5-2 as the session states; not measurable from inside the lane",
+ "ruling": "ACCEPT_WITH_CORRECTIONS",
+ "reason": "No figure of the book is wrong, and none of the seven selfcheck failures is an E-65 breach. Twelve items are upheld against the generator's wording or the selfcheck's guards, and every one has an exact correction. With the 22 corrections applied in a second byte-exact mirror the generator wrote the toolkit and the selfcheck was GREEN 137 of 137 on all 38 predecessor files, with no input declared unread and all 32 exemptions used. No fix-up lane is needed, so OW-40's last round for Revelation is not spent.",
+ "counts": {
+  "items": 20,
+  "upheld": 12,
+  "dismissed": 8,
+  "e65_failures": 7,
+  "e65_false_hits": 7,
+  "e65_breaches": 0,
+  "routed_tool_faults": 6,
+  "corrections": 22,
+  "corrections_by_file": {
+   "gen_toolkit_rev.py": 18,
+   "_toolkit_selfcheck.py": 4
+  }
+ },
+ "items": [
+  {
+   "id": "I01",
+   "source": "K1 D1",
+   "finding": "TOOLKIT.md line 32 credits the offset map's obligation_on_consumers with a rule on ref_offset_zero_throughout that the map does not state.",
+   "ruling": "UPHELD",
+   "reason": "The map's sentence names only identity_throughout and the zones. The toolkit's duty is sound but its attribution is stronger than its source (OW-18).",
+   "evidence": "m1.py: web_greek_offset_map.json obligation_on_consumers = 'a consumer that maps WEB to Greek refs must assert identity_throughout is true and fail closed otherwise, or handle every zone here explicitly; never assume identity for another book.'; identity_throughout false, ref_offset_zero_throughout true. Find occurs once (gen line 553).",
+   "measured_by_me": true,
+   "exact_correction": [
+    {
+     "id": "K1-D1",
+     "file": "gen_toolkit_rev.py",
+     "find": "A consumer asserts both flags, fails closed if `ref_offset_zero_throughout` is false,",
+     "replace": "A consumer asserts both flags and fails closed if `ref_offset_zero_throughout` is false (this file's rule; the map does not state it),"
+    }
+   ]
+  },
+  {
+   "id": "I02",
+   "source": "K1 D2",
+   "finding": "TOOLKIT.md line 198 labels all 76 U+2019 as apostrophes.",
+   "ruling": "UPHELD",
+   "reason": "9 of the 76 close a single quotation; the figure counts a code point. The correction keeps the generated figure and names both uses.",
+   "evidence": "m1.py on Rev_web_clean.txt: U+2019 76, U+2018 9, U+0027 0; 64 stand between two letters, 3 are plural possessives, 9 close a quotation (each printed with its context).",
+   "measured_by_me": true,
+   "exact_correction": [
+    {
+     "id": "K1-D2",
+     "file": "gen_toolkit_rev.py",
+     "find": "Apostrophes are U+2019 (%d of",
+     "replace": "U+2019 serves as the apostrophe and as the closing single quotation mark (%d of"
+    }
+   ]
+  },
+  {
+   "id": "I03",
+   "source": "K1 D3 (judgement) and K2 D4 (judgement): the same finding",
+   "finding": "The TOOLKIT.md floor pin never reads E65_EXEMPT; its two hits (155, 174) are write-site line numbers of Revelation tools, which move with every amendment, so table entries cannot bring the selfcheck to GREEN and stay GREEN.",
+   "ruling": "UPHELD",
+   "reason": "Selfcheck lines 363-364 read NUM over the whole text; floor_hits (555-566) is the only reader of E65_EXEMPT. Both lanes prefer the same remedy and I rule it on its merits: a '(line N, ...)' list is a code position the generator reads from tool bytes, not a book figure, and an exemption per line number would die at each amendment (the corrected files already move the generator's own site to line 999 and the selfcheck's to line 665). The mask is narrow (the literal form '(line ' digits and comma-separated digits ')') and the toolkit now says so. Cost accepted and stated: a figure written inside such a list is unseen.",
+   "evidence": "selfcheck_on_sp.json failure 7; candidate TOOLKIT.md lines 218 and 223; corrected run: GREEN 137/137 with the mask (apply_result_r2.json).",
+   "measured_by_me": true,
+   "exact_correction": [
+    {
+     "id": "K2-C2",
+     "file": "_toolkit_selfcheck.py",
+     "find": "CODEPOINT = re.compile(r\"U\\+[0-9A-Fa-f]{4,6}\")",
+     "replace": "CODEPOINT = re.compile(r\"U\\+[0-9A-Fa-f]{4,6}\")\nLINE_LIST = re.compile(r\"\\(line \\d+(?:, \\d+)*\\)\")   # a source-line list the generator prints after a site count: no figure"
+    },
+    {
+     "id": "K2-C3",
+     "file": "_toolkit_selfcheck.py",
+     "find": "     lambda d: not [t for t in NUM.findall(d[\"text\"]) if int(t.replace(\",\", \"\")) in d[\"want\"]]),",
+     "replace": "     lambda d: not [t for t in NUM.findall(LINE_LIST.sub(\" \", d[\"text\"])) if int(t.replace(\",\", \"\")) in d[\"want\"]]),"
+    },
+    {
+     "id": "K2-C4",
+     "file": "gen_toolkit_rev.py",
+     "find": "  old side of a SUBS entry in an adapter spec (`_adapt_tools_rev_spec.py`, `spec_t1.py`, `spec_t3.py`). Every other",
+     "replace": "  old side of a SUBS entry in an adapter spec (`_adapt_tools_rev_spec.py`, `spec_t1.py`, `spec_t3.py`), or, in this\n  file only, a source line number inside a `(line N, ...)` list after a site count (the table is not consulted for\n  this file). Every other"
+    }
+   ],
+   "options_not_taken": "K1 option B (two TOOLKIT.md entries in E65_EXEMPT, with the pin made to read the table) and K1 option C / K2's third option (hide or drop the line numbers): B is brittle, C loses E-67's pointer to each site."
+  },
+  {
+   "id": "I04",
+   "source": "K2 D1",
+   "finding": "The selfcheck's 'TOOLKIT.md has no CR byte (E-73)' check cannot fail: it tests text that read_text has already translated.",
+   "ruling": "UPHELD",
+   "reason": "A guard that does not guard what it says. Line 586 reads with universal newlines; line 591 tests that string.",
+   "evidence": "Read of selfcheck 584-591. MEASURED by me: the corrected selfcheck on a CRLF copy of the corrected toolkit gives 137 checks, 136 passed, the one failure 'TOOLKIT.md has no CR byte (E-73)' (selfcheck_r1_crlf.json); on the LF toolkit it passes. K2 could not run this for want of a selfcheck run; closed here.",
+   "measured_by_me": true,
+   "exact_correction": [
+    {
+     "id": "K2-C1",
+     "file": "_toolkit_selfcheck.py",
+     "find": "        ck(\"TOOLKIT.md has no CR byte (E-73)\", \"\\r\" not in text)",
+     "replace": "        ck(\"TOOLKIT.md has no CR byte (E-73)\", bool(text) and b\"\\r\" not in tk.read_bytes())"
+    }
+   ]
+  },
+  {
+   "id": "I05",
+   "source": "K2 D2",
+   "finding": "The E-67 paragraph says 'Every other scanned file has no write site' although the two fixture tests carry 4 and 10 and are exempt from the count check.",
+   "ruling": "UPHELD",
+   "reason": "The sentence contradicts the table row above it and the generator's own COMPUTED_ONLY exemption (gen 447-456).",
+   "evidence": "Candidate TOOLKIT.md lines 230 and 234; gen 431-456 read by me; gen_on_sp.json write_sites.",
+   "measured_by_me": true,
+   "exact_correction": [
+    {
+     "id": "K2-C6",
+     "file": "gen_toolkit_rev.py",
+     "find": "what follows. %s. Every other scanned file has no\"",
+     "replace": "what follows. %s. The two fixture tests (`_test_tools_rev.py`,\"\n  \" `_test_marks_tools_rev.py`) are held to no count: their sites stand in their table row as the scan found them.\"\n  \" Every other scanned file has no\""
+    }
+   ]
+  },
+  {
+   "id": "I06",
+   "source": "K2 D3",
+   "finding": "The toolkit does not describe four changes that reached the tools under Fable rulings: T1B's TAIL REF and PROSE REF arms of citation_sweep, T3B's C5 in check_marks rule 2, TB's I13 device gate in check_role_tokens and TB's I09 in sweep.py.",
+   "ruling": "UPHELD",
+   "reason": "T1B's ruling says in for_k_toolkit_review that Revelation's TOOLKIT.md should name the two new arms; K2's brief item 2 requires the toolkit to describe each change as the code now is. An undescribed RED arm reaches every writer lane as a surprise. I checked each new sentence against the code before accepting it: TAIL REF (citation_sweep 655-666, TAIL_DASH 497), PROSE REF (836-841; the walk at 827-835 skips only boundary_evidence_refs), rule 2 and C5 (check_marks 1000-1029, relevant_by_direction 542-560, prose_of 706-720, text built at 774, the loop over sys.argv[1:] at 768 and the status line at 1115), the :interior gate (check_role_tokens 49-56 with re.I, 152-164; ZONE_WEB and ZONE_MT are empty at offset zero by the tool's own selftest lines 235-237), and sweep.py 46-47 with rev_lib.norm_english 269-277, which removes [fn] marks. Every anchor C9, C11, C13 and C15 adds stands in the pinned tool: the corrected generator ran without refusing.",
+   "evidence": "code1.txt, code2.txt (my extracts); t1_ruling_t1b.json for_k_toolkit_review[4]; K2 named_targets (its fixtures E, E2, F, F2, N, and four C5 rows, REPORTED by K2).",
+   "measured_by_me": true,
+   "exact_correction": [
+    {
+     "id": "K2-C7",
+     "file": "gen_toolkit_rev.py",
+     "find": "   \" no verse (never clamped), the dual arithmetic and the zone-disclosure arm (a ref that starts or ends at %s on any\"",
+     "replace": "   \" no verse (never clamped), the TAIL REF arm (the T1B ruling: every further Rev ref written in an entry's tail must\"\n   \" name a verse on its own face, a bare one on the entry's face, and a range joined by a dash other than a plain\"\n   \" hyphen is refused), the dual arithmetic and the zone-disclosure arm (a ref that starts or ends at %s on any\""
+    },
+    {
+     "id": "K2-C8",
+     "file": "gen_toolkit_rev.py",
+     "find": "   \" dual-pair arithmetic, reported apart. `_test_tools_rev.py` asserts its arms\" % (",
+     "replace": "   \" dual-pair arithmetic, which is listed under `prose_pair_problems` and changes neither the status nor the exit\"\n   \" code; and the PROSE REF arm (the T1B ruling), RED: a Rev ref written in any prose field, quote-bound or not, must\"\n   \" name a verse on its own face (a bare dotted ref on the WEB face), so a `web:`, `rp:` or bare dotted ref to the\"\n   \" SBLGNT-only verse is RED in prose too, while a number written chapter:verse without `Rev.` is not read.\"\n   \" `_test_tools_rev.py` asserts its arms\" % ("
+    },
+    {
+     "id": "K2-C9",
+     "file": "gen_toolkit_rev.py",
+     "find": "\"Complutensian\", \"Marcion's text (a Pauline witness)\", \"PROSE dual-pair arithmetic\"):",
+     "replace": "\"Complutensian\", \"Marcion's text (a Pauline witness)\", \"PROSE dual-pair arithmetic\",\n               \"# TAIL REF arm (\", \"# PROSE REF arm (\", '\"status\": \"GREEN\" if not problems else \"RED\"'):"
+    },
+    {
+     "id": "K2-C10",
+     "file": "gen_toolkit_rev.py",
+     "find": "   \"RP pilcrows, WEB paragraphs and SBLGNT critical signs kept apart as three claim types; its handling of the %s / %s\"",
+     "replace": "   \"RP pilcrows, WEB paragraphs and SBLGNT critical signs kept apart as three claim types. Rule 2 (symmetry, RP only):\"\n   \" an RP start at the row's onset seam, interior or close seam, or an RP mid-verse pilcrow in a span verse, is flagged\"\n   \" unless an RP claim stands near that verse's number (the window is a constant of its code); under the T3B ruling (C5)\"\n   \" a number inside the row's own span string or in `boundary_evidence_refs` discloses nothing, while a number in any\"\n   \" other string field of the row still does. With no file argument it reads no row and prints GREEN. Its handling of\"\n   \" the %s / %s\""
+    },
+    {
+     "id": "K2-C11",
+     "file": "gen_toolkit_rev.py",
+     "find": "need('\"status\": \"GREEN\" if not flags else \"FLAGS\"' in cm_src and '\"status\": \"RED\"' not in cm_src, \"check_marks status\")",
+     "replace": "need('\"status\": \"GREEN\" if not flags else \"FLAGS\"' in cm_src and '\"status\": \"RED\"' not in cm_src, \"check_marks status\")\nneed(\"t3b_own.append((len(prose_of(row)), len(text)))\" in cm_src\n     and \"if not any(a_ <= n_.start() and n_.end() <= b_ for a_, b_ in t3b_own))\" in cm_src\n     and \"for f in sys.argv[1:]:\" in cm_src, \"check_marks rule 2 under the T3B ruling (C5)\")"
+    },
+    {
+     "id": "K2-C12",
+     "file": "gen_toolkit_rev.py",
+     "find": "   \" unreadable phase file means post. It refuses a file with zero refs entries (E-36), which is intended; its seam\"",
+     "replace": "   \" unreadable phase file means post. It refuses a file with zero refs entries (E-36), which is intended. An\"\n   \" `:interior` qualifier on WARRANT-onset or WARRANT-close passes only when the entry's annotation carries a word of\"\n   \" `DEVICE_WORD`, Revelation's device vocabulary under the TB ruling (I13): a lexical, word-initial test on Latin\"\n   \" letters, so an ordinary word such as \\\"letter\\\", \\\"hearing\\\" or \\\"vision\\\" meets it and a device named only in Greek\"\n   \" does not. Its seam\""
+    },
+    {
+     "id": "K2-C13",
+     "file": "gen_toolkit_rev.py",
+     "find": "need('\"role_tokens_phase.json\"' in rt_src, \"role_tokens phase file\")",
+     "replace": "need('\"role_tokens_phase.json\"' in rt_src and \"elif qual == \\\"interior\\\" and not DEVICE_WORD.search(note):\" in rt_src,\n     \"role_tokens phase file and the :interior device gate\")"
+    },
+    {
+     "id": "K2-C14",
+     "file": "gen_toolkit_rev.py",
+     "find": "  \" usage lines, as read: %s.\" % (\", \".join(\"`%s`\" % x for x in others),",
+     "replace": "  \" usage lines, as read: %s. `sweep.py --web` folds the WEB text as it folds the query (`rev_lib.norm_english`; the TB\"\n  \" ruling, I09), so a phrase that crosses a `[fn]` mark is found.\" % (\", \".join(\"`%s`\" % x for x in others),"
+    },
+    {
+     "id": "K2-C15",
+     "file": "gen_toolkit_rev.py",
+     "find": "ph_src = src(\"check_placeholders.py\")",
+     "replace": "ph_src = src(\"check_placeholders.py\")\nneed('needle in norm_english(d[\"clean\"]).lower()' in src(\"sweep.py\"), \"sweep.py folds the WEB haystack (TB I09)\")"
+    }
+   ],
+   "tier_note": "I read the code; I ran no tool (no use line allows it). 'With no file argument it reads no row and prints GREEN' rests on my reading of check_marks 743-768 and 1112-1117 and on K2's one run, REPORTED."
+  },
+  {
+   "id": "I07",
+   "source": "K2 D5",
+   "finding": "'subprocess sites: 12' for run_validator_suite.py counts calls by name: one subprocess.run and eleven calls of the local run() wrapper.",
+   "ruling": "UPHELD",
+   "reason": "SPAWN_FUNCS holds the bare names run and Popen (gen 409-410), so the figure is a count of calls by name, and the label said more than that (OW-18). The correction renames the label and states the rule; the figure stays computed.",
+   "evidence": "code2.txt: run_validator_suite.py has subprocess.run at line 65 and run( calls at 78, 116, 118-124, 127, 129 (11); run_each at 117 is not counted.",
+   "measured_by_me": true,
+   "exact_correction": [
+    {
+     "id": "K2-C16",
+     "file": "gen_toolkit_rev.py",
+     "find": "        bits.append(\"subprocess sites: %d (line %s)\" % (len(s_), \", \".join(map(str, s_))))",
+     "replace": "        bits.append(\"spawn or wrapper calls, by name: %d (line %s)\" % (len(s_), \", \".join(map(str, s_))))"
+    },
+    {
+     "id": "K2-C17",
+     "file": "gen_toolkit_rev.py",
+     "find": "  \" sites (they run other tools, whose own write sites apply): %s.\\n\" % (",
+     "replace": "  \" and wrapper-call sites (calls of `subprocess.*`, `os.system`, `os.popen` or of any function named `run` or `Popen`,\"\n  \" counted by name in the syntax tree: neither the number of spawn statements nor of processes started; they run other\"\n  \" tools, whose own write sites apply): %s.\\n\" % ("
+    }
+   ]
+  },
+  {
+   "id": "I08",
+   "source": "K2 D6",
+   "finding": "The citation_sweep row lists the prose dual-pair arithmetic among 'Arms (RED unless WARN)'; a wrong prose pair leaves status GREEN and exit 0.",
+   "ruling": "UPHELD",
+   "reason": "citation_sweep 856 appends to prose_pair_problems; 962-963 derive status and exit code from problems alone. A writer lane reading the row would take a wrong prose pair for a RED.",
+   "evidence": "code1.txt lines 853-859 and 951-963; K2's fixture O (REPORTED).",
+   "measured_by_me": true,
+   "exact_correction": [
+    {
+     "id": "K2-C8",
+     "file": "gen_toolkit_rev.py",
+     "find": "   \" dual-pair arithmetic, reported apart. `_test_tools_rev.py` asserts its arms\" % (",
+     "replace": "   \" dual-pair arithmetic, which is listed under `prose_pair_problems` and changes neither the status nor the exit\"\n   \" code; and the PROSE REF arm (the T1B ruling), RED: a Rev ref written in any prose field, quote-bound or not, must\"\n   \" name a verse on its own face (a bare dotted ref on the WEB face), so a `web:`, `rp:` or bare dotted ref to the\"\n   \" SBLGNT-only verse is RED in prose too, while a number written chapter:verse without `Rev.` is not read.\"\n   \" `_test_tools_rev.py` asserts its arms\" % ("
+    }
+   ]
+  },
+  {
+   "id": "I09",
+   "source": "K2 generator_and_selfcheck.overstated (raised, not ranked as a DEFECT)",
+   "finding": "The toolkit's header says 'The tool facts in \"Staged tools\" are read from the installed tools' bytes'. The contract sentences of that table are typed prose held only by substring anchors.",
+   "ruling": "UPHELD",
+   "reason": "Implication is assertion (OW-18): a lane reads that sentence as covering the contract wording, and I06, I07 and I08 show typed wording that was wrong or incomplete. The correction says what is read from bytes and what is written by hand.",
+   "evidence": "gen 535-538, 736-751, 756-797 read by me; candidate TOOLKIT.md lines 19-22.",
+   "measured_by_me": true,
+   "exact_correction": [
+    {
+     "id": "KB-1",
+     "file": "gen_toolkit_rev.py",
+     "find": "The tool facts in \"Staged tools\"\nare read from the installed tools' bytes by the same script.",
+     "replace": "In \"Staged tools\" the bracketed facts\nof each row and the seam quotations are read from the installed tools' bytes by the same script, and so are the figures\nand name lists it formats into a row from a tool's code; the wording of each contract sentence is written by hand, and\nthe script holds some of it to the tool's code by text anchors, refusing to write when one is missing, which is a weaker\nhold than a test of the tool."
+    }
+   ]
+  },
+  {
+   "id": "I10",
+   "source": "K2 generator_and_selfcheck.typed_and_unguarded",
+   "finding": "'two each in 7:5, 7:6, 7:7, 7:8' is typed: two_site means 'more than one offset' and is never asserted to be exactly two.",
+   "ruling": "UPHELD",
+   "reason": "The generator's own rule is that no figure in these sections is typed. True today; one need() makes it asserted.",
+   "evidence": "gen 208 and 641-647; the corrected generator ran with the new need() and did not refuse, so every multi-pilcrow verse holds exactly two on the pinned pmarks_Rev.json.",
+   "measured_by_me": true,
+   "exact_correction": [
+    {
+     "id": "KB-2",
+     "file": "gen_toolkit_rev.py",
+     "find": "two_site = sorted((k for k, v in offs.items() if len(v) > 1), key=key)",
+     "replace": "two_site = sorted((k for k, v in offs.items() if len(v) > 1), key=key)\nneed(all(len(offs[k]) == 2 for k in two_site), \"every verse with more than one mid-verse pilcrow holds exactly two\")"
+    }
+   ]
+  },
+  {
+   "id": "I11",
+   "source": "K1 PV8 (observation, left to the BOSS)",
+   "finding": "The toolkit calls gen_toolkit_rev.py 'the orchestrator's script'; lane T4 (an Opus build lane) wrote it and the orchestrator ran it.",
+   "ruling": "UPHELD",
+   "reason": "The document names the model and role behind the device inventory but credits its own generator to the orchestrator: an attribution stronger than the fact (OW-18). The title's 'built in Phase 0 by the orchestrator' is true of the run and stays.",
+   "evidence": "T4 final_message.md line 1; gen 2-4 and 535; candidate TOOLKIT.md lines 1 and 19.",
+   "measured_by_me": true,
+   "exact_correction": [
+    {
+     "id": "KB-3",
+     "file": "gen_toolkit_rev.py",
+     "find": "are GENERATED by the orchestrator's script (`gen_toolkit_rev.py`)",
+     "replace": "are GENERATED by a script the orchestrator runs (`gen_toolkit_rev.py`,\nwritten by the Opus build lane T4 and corrected under a Fable ruling, OW-42)"
+    }
+   ]
+  },
+  {
+   "id": "I12",
+   "source": "disagreement K1 / K2: the E65_EXEMPT entries (K1 27, K2 25)",
+   "finding": "K1 gives 27 entries with a short context per number, two of them for TOOLKIT.md; K2 gives 25 with the regex tail as context and none for TOOLKIT.md.",
+   "ruling": "UPHELD",
+   "reason": "The two lanes agree on every file and number of the six Python-file failures (25 each). I adopt K2's 25 as one correction because its contexts are the longer and they were run: 32 exemptions, all still used, GREEN. K1's two TOOLKIT.md entries are DISMISSED: the pin does not read the table (I03). Not ruled by count.",
+   "evidence": "m1.py section D (K1's 27 listed); m2.txt (every hit line printed); apply_result_r2.json declared.e65_exempt = 32 and the check 'every E-65 exemption is still used' passed.",
+   "measured_by_me": true,
+   "exact_correction": [
+    {
+     "id": "K2-C5",
+     "file": "_toolkit_selfcheck.py",
+     "find": "    (\"spec_t3.py\", \"430\", \"PRED_TOTALS = {357, 437, 879, 878, 433, 430}\",\n     \"the predecessor verse totals the emitted test asserts no string carries: lineage\"),\n]",
+     "replace": "    (\"spec_t3.py\", \"430\", \"PRED_TOTALS = {357, 437, 879, 878, 433, 430}\",\n     \"the predecessor verse totals the emitted test asserts no string carries: lineage\"),\n    (\"citation_sweep.py\", \"107\", \"|106|107|108|109|113|115|118|119|120|121|122)\",\n     \"the papyrus P107 in the cross-tradition regex, not a count\"),\n    (\"citation_sweep.py\", \"113\", \"|106|107|108|109|113|115|118|119|120|121|122)\",\n     \"the papyrus P113 in the cross-tradition regex, not a count\"),\n    (\"citation_sweep.py\", \"115\", \"|106|107|108|109|113|115|118|119|120|121|122)\",\n     \"the papyrus P115 in the cross-tradition regex, not a count\"),\n    (\"citation_sweep.py\", \"118\", \"|106|107|108|109|113|115|118|119|120|121|122)\",\n     \"the papyrus P118 in the cross-tradition regex, not a count\"),\n    (\"citation_sweep.py\", \"121\", \"|106|107|108|109|113|115|118|119|120|121|122)\",\n     \"the papyrus P121 in the cross-tradition regex, not a count\"),\n    (\"citation_sweep.py\", \"122\", \"|106|107|108|109|113|115|118|119|120|121|122)\",\n     \"the papyrus P122 in the cross-tradition regex, not a count\"),\n    (\"citation_sweep.py\", \"209\", \"|209|210|219|220|221|229|233|250|260|285|290)\",\n     \"the uncial 0209 in the cross-tradition regex (its digits after the leading 0), not a count\"),\n    (\"citation_sweep.py\", \"220\", \"|209|210|219|220|221|229|233|250|260|285|290)\",\n     \"the uncial 0220 in the cross-tradition regex (its digits after the leading 0), not a count\"),\n    (\"citation_sweep.py\", \"233\", \"|209|210|219|220|221|229|233|250|260|285|290)\",\n     \"the uncial 0233 in the cross-tradition regex (its digits after the leading 0), not a count\"),\n    (\"spec_t1.py\", \"107\", \"|106|107|108|109|113|115|118|119|120|121|122)\",\n     \"the same papyrus, in the spec that writes the regex\"),\n    (\"spec_t1.py\", \"113\", \"|106|107|108|109|113|115|118|119|120|121|122)\",\n     \"the same papyrus, in the spec that writes the regex\"),\n    (\"spec_t1.py\", \"115\", \"|106|107|108|109|113|115|118|119|120|121|122)\",\n     \"the same papyrus, in the spec that writes the regex\"),\n    (\"spec_t1.py\", \"118\", \"|106|107|108|109|113|115|118|119|120|121|122)\",\n     \"the same papyrus, in the spec that writes the regex\"),\n    (\"spec_t1.py\", \"121\", \"|106|107|108|109|113|115|118|119|120|121|122)\",\n     \"the same papyrus, in the spec that writes the regex\"),\n    (\"spec_t1.py\", \"122\", \"|106|107|108|109|113|115|118|119|120|121|122)\",\n     \"the same papyrus, in the spec that writes the regex\"),\n    (\"spec_t1.py\", \"209\", \"|209|210|219|220|221|229|233|250|260|285|290)\",\n     \"the same uncial, in the spec that writes the regex\"),\n    (\"spec_t1.py\", \"220\", \"|209|210|219|220|221|229|233|250|260|285|290)\",\n     \"the same uncial, in the spec that writes the regex\"),\n    (\"spec_t1.py\", \"233\", \"|209|210|219|220|221|229|233|250|260|285|290)\",\n     \"the same uncial, in the spec that writes the regex\"),\n    (\"spec_t1.py\", \"115\", \"per RP 115\",\n     \"the CROSS control fixture beside the papyrus P115, in the spec that writes the test\"),\n    (\"_test_tools_rev.py\", \"115\", \"per RP 115\",\n     \"the CROSS control fixture beside the papyrus P115: a must-pass string, not a count\"),\n    (\"_test_marks_tools_rev.py\", \"318\", \"lines 318-330 (t1_02)\",\n     \"a line range of the predecessor test this vector was ported from: a lineage pointer, not a count\"),\n    (\"_adapt_tools_rev.py\", \"879\", \"(879/878, 21 chapters\",\n     \"John's verse total named as a fact the residual scan must not leave behind: lineage\"),\n    (\"_adapt_tools_rev.py\", \"437\", \"(1Cor, 437)\",\n     \"1 Corinthians' verse total named as a fact the residual scan must not leave behind: lineage\"),\n    (\"spec_t3.py\", \"879\", \"John 879/878, Romans 433/430\",\n     \"the predecessor verse totals the emitted test asserts no string carries: lineage\"),\n    (\"spec_t3.py\", \"310\", \"JL(371, PD(310))\",\n     \"a line number of the predecessor test in a lineage pointer of the emitted test, not a count\"),\n]"
+    }
+   ]
+  },
+  {
+   "id": "I13",
+   "source": "K1 PV7 (observation)",
+   "finding": "Line 35 says 12:18 'stands in sbl_only_verses and in sbl_variant_sites'; it also stands in the offset map, the verse check, the device inventory, the stage report and the plan.",
+   "ruling": "DISMISSED",
+   "reason": "The sentence cites pmarks_Rev.json's numbering note and names where 12:18 stands in that file; it does not say 'only'. Not false. Carried to the end review with T4's F1 (pmarks' own 'Every ref is WEB.').",
+   "evidence": "candidate TOOLKIT.md line 35; K1 facts N15, N18 (REPORTED).",
+   "measured_by_me": false
+  },
+  {
+   "id": "I14",
+   "source": "K1 for_fable_end_review",
+   "finding": "'1 verses (15:4)' at lines 196 and 313: the generator does not inflect the plural.",
+   "ruling": "DISMISSED",
+   "reason": "Cosmetic; the figure and the verse are right. Not worth a correction that touches a pinned sentence.",
+   "evidence": "m2.txt.",
+   "measured_by_me": true
+  },
+  {
+   "id": "I15",
+   "source": "K2 generator_and_selfcheck.tool_facts_have_no_later_guard",
+   "finding": "Nothing re-checks the tool facts after generation: the toolkit records no tool digest, so an E-44 amendment without a regeneration leaves the toolkit stale and the selfcheck GREEN.",
+   "ruling": "DISMISSED",
+   "reason": "True, and not a fault of this candidate against today's tools: the generator asserts every tool fact when it runs, and it ran on the pinned tools. It is a design gap that an exact one-line correction cannot close (a digest table needs a generator section and a pin, with a blind check). I bind the orchestrator instead (see orchestrator_bindings) and route the design to the end review.",
+   "evidence": "gen 413-456 and selfcheck 583-607 read by me.",
+   "measured_by_me": true
+  },
+  {
+   "id": "I16",
+   "source": "K2 generator_and_selfcheck.docstring_section",
+   "finding": "The section that quotes each tool's own docstring is skipped by the chapter:verse check and passes on stale tool prose: run_validator_suite's quoted note still says citation_sweep is 'absent until it lands, so it is a dead member'.",
+   "ruling": "DISMISSED",
+   "reason": "The toolkit marks those lines as the tool's claim, not its own, and its own row says the suite runs 11 members with citation_sweep first. The stale sentence is the tool's docstring: an installed-tool fault, routed (routed_tool_faults R1). The narrowing itself is needed: check_marks' own sentence names a number that is no verse.",
+   "evidence": "candidate TOOLKIT.md lines 218 and 242 (m2.txt); gen 880-882.",
+   "measured_by_me": true
+  },
+  {
+   "id": "I17",
+   "source": "K2 named_targets[0] and for_fable_end_review: C5's open door",
+   "finding": "A verse number in another string field of a row (chunk_id, a title) still discloses an RP pilcrow under check_marks rule 2.",
+   "ruling": "DISMISSED",
+   "reason": "A fault of an installed tool that T3B already named, not of the toolkit; with C10 the toolkit now states it truly. Routed (R2). T3B asked that C5 be reviewed against the real row schema, which is not pinned to any lane yet: that part stays open and is named.",
+   "evidence": "check_marks 706-720, 774, 1012-1022 read by me; K2's four C5 rows (REPORTED); t3_ruling_t3b.json items[0].note.",
+   "measured_by_me": true
+  },
+  {
+   "id": "I18",
+   "source": "K2 e65_guard.blind_spots (the five marked FURTHER) and K1 for_fable_end_review[3]",
+   "finding": "The floor is blind to: an exemption context anywhere in the same string constant; a number followed by a comma; Python comments and integer literals; book_strategy_Rev.md; and the toolkit pin takes no exemption.",
+   "ruling": "DISMISSED",
+   "reason": "The selfcheck calls itself a floor and the toolkit lists these limits (candidate lines 355-363); the last is now stated by C4. None is a false statement or a breach. The two cheapest hardenings (context within a window; comma-followed numbers) change the floor's verdicts on files already ruled and need a blind check, so they go to the end review, not into this ruling.",
+   "evidence": "selfcheck 132 and 555-566; m2.txt shows spec_t3.py's 357 and 437 standing before commas, unseen.",
+   "measured_by_me": true
+  },
+  {
+   "id": "I19",
+   "source": "K2 invocation_and_encoding[1]",
+   "finding": "'Run everything ... from this directory' sits beside 'work in your own scratch'.",
+   "ruling": "DISMISSED",
+   "reason": "K2 confirmed every tool resolves its paths from its own file; the instruction is harmless and inherited. Recorded only.",
+   "evidence": "K2 (REPORTED); candidate TOOLKIT.md lines 3-8.",
+   "measured_by_me": false
+  },
+  {
+   "id": "I20",
+   "source": "TB ruling (carry_forward: the K review may not accept the toolkit while I06, I13 and I19 are open)",
+   "finding": "Gate on acceptance.",
+   "ruling": "DISMISSED",
+   "reason": "The gate is met, so it does not block: I13's gate stands in the code (check_role_tokens 49-56 and 163, read by me, no predecessor word left per K2), I19's range-end refusal stands (citation_sweep 641-666, read in part by me; K2's fixtures L and M RED, REPORTED), and FXB records i06_closed true on conditions the brief says the orchestrator met when it installed FX.",
+   "evidence": "t2_ruling_tb.json carry_forward[0..2]; fx_ruling_fxb.json i06_closed and i11_closed (value true, each on an install condition); K2 named_targets 8 of 8 code_does_what_ruling_says.",
+   "measured_by_me": false
+  }
+ ],
+ "e65_rulings": [
+  {
+   "failure": "citation_sweep.py (107, 113, 115, 118, 121, 122, 209, 220, 233)",
+   "ruling": "FALSE_HIT",
+   "breach": false,
+   "what": "papyrus numbers (line 97) and uncial numbers after their leading 0 (line 103) in the CROSS arm's closed regex of manuscript sigla; none is a count",
+   "remedy": "9 E65_EXEMPT entries in K2-C5",
+   "measured_by_me": true
+  },
+  {
+   "failure": "_test_tools_rev.py (115)",
+   "ruling": "FALSE_HIT",
+   "breach": false,
+   "what": "line 440, the CROSS control fixture 'per RP 115' beside 'per P115': a must-pass string",
+   "remedy": "1 entry in K2-C5",
+   "measured_by_me": true
+  },
+  {
+   "failure": "_test_marks_tools_rev.py (318)",
+   "ruling": "FALSE_HIT",
+   "breach": false,
+   "what": "line 211, 'lines 318-330 (t1_02)': a line range of the predecessor test in a lineage pointer",
+   "remedy": "1 entry in K2-C5",
+   "measured_by_me": true
+  },
+  {
+   "failure": "_adapt_tools_rev.py (437, 879)",
+   "ruling": "FALSE_HIT",
+   "breach": false,
+   "what": "docstring lines 24-25: John's and 1 Corinthians' verse totals named as facts the adapter's residual scan must not leave behind; labelled lineage",
+   "remedy": "2 entries in K2-C5",
+   "measured_by_me": true
+  },
+  {
+   "failure": "spec_t1.py (107, 113, 115, 118, 121, 122, 209, 220, 233)",
+   "ruling": "FALSE_HIT",
+   "breach": false,
+   "what": "the same regex in the spec that writes it (line 20, the new side) and the same fixture (line 104)",
+   "remedy": "10 entries in K2-C5",
+   "measured_by_me": true
+  },
+  {
+   "failure": "spec_t3.py (310, 879)",
+   "ruling": "FALSE_HIT",
+   "breach": false,
+   "what": "line 135, 'John 879/878, Romans 433/430' in a comment the emitted test carries as lineage; line 373, 'JL(371, PD(310))', a line pointer into the predecessor test",
+   "remedy": "2 entries in K2-C5",
+   "measured_by_me": true
+  },
+  {
+   "failure": "TOOLKIT.md (155, 174)",
+   "ruling": "FALSE_HIT",
+   "breach": false,
+   "what": "write-site line numbers of run_validator_suite.py and check_brief_vs_suite.py, read from the tools' bytes by the generator; each is seen only because it ends its list",
+   "remedy": "the '(line N, ...)' mask, K2-C2 and K2-C3, stated in the toolkit by K2-C4 (item I03)",
+   "measured_by_me": true
+  }
+ ],
+ "corrections_in_order": [
+  {
+   "id": "K2-C1",
+   "file": "_toolkit_selfcheck.py",
+   "find": "        ck(\"TOOLKIT.md has no CR byte (E-73)\", \"\\r\" not in text)",
+   "replace": "        ck(\"TOOLKIT.md has no CR byte (E-73)\", bool(text) and b\"\\r\" not in tk.read_bytes())"
+  },
+  {
+   "id": "K2-C2",
+   "file": "_toolkit_selfcheck.py",
+   "find": "CODEPOINT = re.compile(r\"U\\+[0-9A-Fa-f]{4,6}\")",
+   "replace": "CODEPOINT = re.compile(r\"U\\+[0-9A-Fa-f]{4,6}\")\nLINE_LIST = re.compile(r\"\\(line \\d+(?:, \\d+)*\\)\")   # a source-line list the generator prints after a site count: no figure"
+  },
+  {
+   "id": "K2-C3",
+   "file": "_toolkit_selfcheck.py",
+   "find": "     lambda d: not [t for t in NUM.findall(d[\"text\"]) if int(t.replace(\",\", \"\")) in d[\"want\"]]),",
+   "replace": "     lambda d: not [t for t in NUM.findall(LINE_LIST.sub(\" \", d[\"text\"])) if int(t.replace(\",\", \"\")) in d[\"want\"]]),"
+  },
+  {
+   "id": "K2-C4",
+   "file": "gen_toolkit_rev.py",
+   "find": "  old side of a SUBS entry in an adapter spec (`_adapt_tools_rev_spec.py`, `spec_t1.py`, `spec_t3.py`). Every other",
+   "replace": "  old side of a SUBS entry in an adapter spec (`_adapt_tools_rev_spec.py`, `spec_t1.py`, `spec_t3.py`), or, in this\n  file only, a source line number inside a `(line N, ...)` list after a site count (the table is not consulted for\n  this file). Every other"
+  },
+  {
+   "id": "K2-C5",
+   "file": "_toolkit_selfcheck.py",
+   "find": "    (\"spec_t3.py\", \"430\", \"PRED_TOTALS = {357, 437, 879, 878, 433, 430}\",\n     \"the predecessor verse totals the emitted test asserts no string carries: lineage\"),\n]",
+   "replace": "    (\"spec_t3.py\", \"430\", \"PRED_TOTALS = {357, 437, 879, 878, 433, 430}\",\n     \"the predecessor verse totals the emitted test asserts no string carries: lineage\"),\n    (\"citation_sweep.py\", \"107\", \"|106|107|108|109|113|115|118|119|120|121|122)\",\n     \"the papyrus P107 in the cross-tradition regex, not a count\"),\n    (\"citation_sweep.py\", \"113\", \"|106|107|108|109|113|115|118|119|120|121|122)\",\n     \"the papyrus P113 in the cross-tradition regex, not a count\"),\n    (\"citation_sweep.py\", \"115\", \"|106|107|108|109|113|115|118|119|120|121|122)\",\n     \"the papyrus P115 in the cross-tradition regex, not a count\"),\n    (\"citation_sweep.py\", \"118\", \"|106|107|108|109|113|115|118|119|120|121|122)\",\n     \"the papyrus P118 in the cross-tradition regex, not a count\"),\n    (\"citation_sweep.py\", \"121\", \"|106|107|108|109|113|115|118|119|120|121|122)\",\n     \"the papyrus P121 in the cross-tradition regex, not a count\"),\n    (\"citation_sweep.py\", \"122\", \"|106|107|108|109|113|115|118|119|120|121|122)\",\n     \"the papyrus P122 in the cross-tradition regex, not a count\"),\n    (\"citation_sweep.py\", \"209\", \"|209|210|219|220|221|229|233|250|260|285|290)\",\n     \"the uncial 0209 in the cross-tradition regex (its digits after the leading 0), not a count\"),\n    (\"citation_sweep.py\", \"220\", \"|209|210|219|220|221|229|233|250|260|285|290)\",\n     \"the uncial 0220 in the cross-tradition regex (its digits after the leading 0), not a count\"),\n    (\"citation_sweep.py\", \"233\", \"|209|210|219|220|221|229|233|250|260|285|290)\",\n     \"the uncial 0233 in the cross-tradition regex (its digits after the leading 0), not a count\"),\n    (\"spec_t1.py\", \"107\", \"|106|107|108|109|113|115|118|119|120|121|122)\",\n     \"the same papyrus, in the spec that writes the regex\"),\n    (\"spec_t1.py\", \"113\", \"|106|107|108|109|113|115|118|119|120|121|122)\",\n     \"the same papyrus, in the spec that writes the regex\"),\n    (\"spec_t1.py\", \"115\", \"|106|107|108|109|113|115|118|119|120|121|122)\",\n     \"the same papyrus, in the spec that writes the regex\"),\n    (\"spec_t1.py\", \"118\", \"|106|107|108|109|113|115|118|119|120|121|122)\",\n     \"the same papyrus, in the spec that writes the regex\"),\n    (\"spec_t1.py\", \"121\", \"|106|107|108|109|113|115|118|119|120|121|122)\",\n     \"the same papyrus, in the spec that writes the regex\"),\n    (\"spec_t1.py\", \"122\", \"|106|107|108|109|113|115|118|119|120|121|122)\",\n     \"the same papyrus, in the spec that writes the regex\"),\n    (\"spec_t1.py\", \"209\", \"|209|210|219|220|221|229|233|250|260|285|290)\",\n     \"the same uncial, in the spec that writes the regex\"),\n    (\"spec_t1.py\", \"220\", \"|209|210|219|220|221|229|233|250|260|285|290)\",\n     \"the same uncial, in the spec that writes the regex\"),\n    (\"spec_t1.py\", \"233\", \"|209|210|219|220|221|229|233|250|260|285|290)\",\n     \"the same uncial, in the spec that writes the regex\"),\n    (\"spec_t1.py\", \"115\", \"per RP 115\",\n     \"the CROSS control fixture beside the papyrus P115, in the spec that writes the test\"),\n    (\"_test_tools_rev.py\", \"115\", \"per RP 115\",\n     \"the CROSS control fixture beside the papyrus P115: a must-pass string, not a count\"),\n    (\"_test_marks_tools_rev.py\", \"318\", \"lines 318-330 (t1_02)\",\n     \"a line range of the predecessor test this vector was ported from: a lineage pointer, not a count\"),\n    (\"_adapt_tools_rev.py\", \"879\", \"(879/878, 21 chapters\",\n     \"John's verse total named as a fact the residual scan must not leave behind: lineage\"),\n    (\"_adapt_tools_rev.py\", \"437\", \"(1Cor, 437)\",\n     \"1 Corinthians' verse total named as a fact the residual scan must not leave behind: lineage\"),\n    (\"spec_t3.py\", \"879\", \"John 879/878, Romans 433/430\",\n     \"the predecessor verse totals the emitted test asserts no string carries: lineage\"),\n    (\"spec_t3.py\", \"310\", \"JL(371, PD(310))\",\n     \"a line number of the predecessor test in a lineage pointer of the emitted test, not a count\"),\n]"
+  },
+  {
+   "id": "K2-C6",
+   "file": "gen_toolkit_rev.py",
+   "find": "what follows. %s. Every other scanned file has no\"",
+   "replace": "what follows. %s. The two fixture tests (`_test_tools_rev.py`,\"\n  \" `_test_marks_tools_rev.py`) are held to no count: their sites stand in their table row as the scan found them.\"\n  \" Every other scanned file has no\""
+  },
+  {
+   "id": "K2-C7",
+   "file": "gen_toolkit_rev.py",
+   "find": "   \" no verse (never clamped), the dual arithmetic and the zone-disclosure arm (a ref that starts or ends at %s on any\"",
+   "replace": "   \" no verse (never clamped), the TAIL REF arm (the T1B ruling: every further Rev ref written in an entry's tail must\"\n   \" name a verse on its own face, a bare one on the entry's face, and a range joined by a dash other than a plain\"\n   \" hyphen is refused), the dual arithmetic and the zone-disclosure arm (a ref that starts or ends at %s on any\""
+  },
+  {
+   "id": "K2-C8",
+   "file": "gen_toolkit_rev.py",
+   "find": "   \" dual-pair arithmetic, reported apart. `_test_tools_rev.py` asserts its arms\" % (",
+   "replace": "   \" dual-pair arithmetic, which is listed under `prose_pair_problems` and changes neither the status nor the exit\"\n   \" code; and the PROSE REF arm (the T1B ruling), RED: a Rev ref written in any prose field, quote-bound or not, must\"\n   \" name a verse on its own face (a bare dotted ref on the WEB face), so a `web:`, `rp:` or bare dotted ref to the\"\n   \" SBLGNT-only verse is RED in prose too, while a number written chapter:verse without `Rev.` is not read.\"\n   \" `_test_tools_rev.py` asserts its arms\" % ("
+  },
+  {
+   "id": "K2-C9",
+   "file": "gen_toolkit_rev.py",
+   "find": "\"Complutensian\", \"Marcion's text (a Pauline witness)\", \"PROSE dual-pair arithmetic\"):",
+   "replace": "\"Complutensian\", \"Marcion's text (a Pauline witness)\", \"PROSE dual-pair arithmetic\",\n               \"# TAIL REF arm (\", \"# PROSE REF arm (\", '\"status\": \"GREEN\" if not problems else \"RED\"'):"
+  },
+  {
+   "id": "K2-C10",
+   "file": "gen_toolkit_rev.py",
+   "find": "   \"RP pilcrows, WEB paragraphs and SBLGNT critical signs kept apart as three claim types; its handling of the %s / %s\"",
+   "replace": "   \"RP pilcrows, WEB paragraphs and SBLGNT critical signs kept apart as three claim types. Rule 2 (symmetry, RP only):\"\n   \" an RP start at the row's onset seam, interior or close seam, or an RP mid-verse pilcrow in a span verse, is flagged\"\n   \" unless an RP claim stands near that verse's number (the window is a constant of its code); under the T3B ruling (C5)\"\n   \" a number inside the row's own span string or in `boundary_evidence_refs` discloses nothing, while a number in any\"\n   \" other string field of the row still does. With no file argument it reads no row and prints GREEN. Its handling of\"\n   \" the %s / %s\""
+  },
+  {
+   "id": "K2-C11",
+   "file": "gen_toolkit_rev.py",
+   "find": "need('\"status\": \"GREEN\" if not flags else \"FLAGS\"' in cm_src and '\"status\": \"RED\"' not in cm_src, \"check_marks status\")",
+   "replace": "need('\"status\": \"GREEN\" if not flags else \"FLAGS\"' in cm_src and '\"status\": \"RED\"' not in cm_src, \"check_marks status\")\nneed(\"t3b_own.append((len(prose_of(row)), len(text)))\" in cm_src\n     and \"if not any(a_ <= n_.start() and n_.end() <= b_ for a_, b_ in t3b_own))\" in cm_src\n     and \"for f in sys.argv[1:]:\" in cm_src, \"check_marks rule 2 under the T3B ruling (C5)\")"
+  },
+  {
+   "id": "K2-C12",
+   "file": "gen_toolkit_rev.py",
+   "find": "   \" unreadable phase file means post. It refuses a file with zero refs entries (E-36), which is intended; its seam\"",
+   "replace": "   \" unreadable phase file means post. It refuses a file with zero refs entries (E-36), which is intended. An\"\n   \" `:interior` qualifier on WARRANT-onset or WARRANT-close passes only when the entry's annotation carries a word of\"\n   \" `DEVICE_WORD`, Revelation's device vocabulary under the TB ruling (I13): a lexical, word-initial test on Latin\"\n   \" letters, so an ordinary word such as \\\"letter\\\", \\\"hearing\\\" or \\\"vision\\\" meets it and a device named only in Greek\"\n   \" does not. Its seam\""
+  },
+  {
+   "id": "K2-C13",
+   "file": "gen_toolkit_rev.py",
+   "find": "need('\"role_tokens_phase.json\"' in rt_src, \"role_tokens phase file\")",
+   "replace": "need('\"role_tokens_phase.json\"' in rt_src and \"elif qual == \\\"interior\\\" and not DEVICE_WORD.search(note):\" in rt_src,\n     \"role_tokens phase file and the :interior device gate\")"
+  },
+  {
+   "id": "K2-C14",
+   "file": "gen_toolkit_rev.py",
+   "find": "  \" usage lines, as read: %s.\" % (\", \".join(\"`%s`\" % x for x in others),",
+   "replace": "  \" usage lines, as read: %s. `sweep.py --web` folds the WEB text as it folds the query (`rev_lib.norm_english`; the TB\"\n  \" ruling, I09), so a phrase that crosses a `[fn]` mark is found.\" % (\", \".join(\"`%s`\" % x for x in others),"
+  },
+  {
+   "id": "K2-C15",
+   "file": "gen_toolkit_rev.py",
+   "find": "ph_src = src(\"check_placeholders.py\")",
+   "replace": "ph_src = src(\"check_placeholders.py\")\nneed('needle in norm_english(d[\"clean\"]).lower()' in src(\"sweep.py\"), \"sweep.py folds the WEB haystack (TB I09)\")"
+  },
+  {
+   "id": "K2-C16",
+   "file": "gen_toolkit_rev.py",
+   "find": "        bits.append(\"subprocess sites: %d (line %s)\" % (len(s_), \", \".join(map(str, s_))))",
+   "replace": "        bits.append(\"spawn or wrapper calls, by name: %d (line %s)\" % (len(s_), \", \".join(map(str, s_))))"
+  },
+  {
+   "id": "K2-C17",
+   "file": "gen_toolkit_rev.py",
+   "find": "  \" sites (they run other tools, whose own write sites apply): %s.\\n\" % (",
+   "replace": "  \" and wrapper-call sites (calls of `subprocess.*`, `os.system`, `os.popen` or of any function named `run` or `Popen`,\"\n  \" counted by name in the syntax tree: neither the number of spawn statements nor of processes started; they run other\"\n  \" tools, whose own write sites apply): %s.\\n\" % ("
+  },
+  {
+   "id": "K1-D1",
+   "file": "gen_toolkit_rev.py",
+   "find": "A consumer asserts both flags, fails closed if `ref_offset_zero_throughout` is false,",
+   "replace": "A consumer asserts both flags and fails closed if `ref_offset_zero_throughout` is false (this file's rule; the map does not state it),"
+  },
+  {
+   "id": "K1-D2",
+   "file": "gen_toolkit_rev.py",
+   "find": "Apostrophes are U+2019 (%d of",
+   "replace": "U+2019 serves as the apostrophe and as the closing single quotation mark (%d of"
+  },
+  {
+   "id": "KB-1",
+   "file": "gen_toolkit_rev.py",
+   "find": "The tool facts in \"Staged tools\"\nare read from the installed tools' bytes by the same script.",
+   "replace": "In \"Staged tools\" the bracketed facts\nof each row and the seam quotations are read from the installed tools' bytes by the same script, and so are the figures\nand name lists it formats into a row from a tool's code; the wording of each contract sentence is written by hand, and\nthe script holds some of it to the tool's code by text anchors, refusing to write when one is missing, which is a weaker\nhold than a test of the tool."
+  },
+  {
+   "id": "KB-2",
+   "file": "gen_toolkit_rev.py",
+   "find": "two_site = sorted((k for k, v in offs.items() if len(v) > 1), key=key)",
+   "replace": "two_site = sorted((k for k, v in offs.items() if len(v) > 1), key=key)\nneed(all(len(offs[k]) == 2 for k in two_site), \"every verse with more than one mid-verse pilcrow holds exactly two\")"
+  },
+  {
+   "id": "KB-3",
+   "file": "gen_toolkit_rev.py",
+   "find": "are GENERATED by the orchestrator's script (`gen_toolkit_rev.py`)",
+   "replace": "are GENERATED by a script the orchestrator runs (`gen_toolkit_rev.py`,\nwritten by the Opus build lane T4 and corrected under a Fable ruling, OW-42)"
+  }
+ ],
+ "corrections_note": "Apply in this order to byte copies of the two pinned candidate files; each find occurs exactly once in its file when its turn comes (asserted by apply.py). K2-C1..C17 are K2's as landed (after those 17 my digests equal K2's own: generator 1d7af355..., selfcheck 2953e24f...); K1-D1 and K1-D2 are K1's; KB-1, KB-2 and KB-3 are mine.",
+ "expected_gen_sha256": "74facff1e93287f54c57dd3c73524e76cd3ce5a6a1f3a7c8d14a02a75a1d2d40",
+ "expected_selfcheck_sha256": "2953e24fb3686c9041e7aedc282d245a170652f9566b3805d4ad9bfd0c64d3c7",
+ "expected_toolkit_sha256": "6cfcc144f2f2bc753a485a0b538d9e164f2327d5127092f5bf439d09751fa80b",
+ "expected_selfcheck_result": {
+  "checks": 137,
+  "passed": 137,
+  "failed": [],
+  "scope": "full",
+  "verdict": "GREEN",
+  "declared_unread": [],
+  "e65_sources_read": 38,
+  "e65_exempt": 32
+ },
+ "expected_toolkit": {
+  "lines": 375,
+  "cr_bytes": 0,
+  "diff_vs_candidate": [
+   {
+    "op": "replace",
+    "old_lines": [
+     19,
+     21
+    ],
+    "new_lines": [
+     19,
+     25
+    ]
+   },
+   {
+    "op": "replace",
+    "old_lines": [
+     32,
+     32
+    ],
+    "new_lines": [
+     36,
+     36
+    ]
+   },
+   {
+    "op": "replace",
+    "old_lines": [
+     198,
+     198
+    ],
+    "new_lines": [
+     202,
+     202
+    ]
+   },
+   {
+    "op": "replace",
+    "old_lines": [
+     218,
+     219
+    ],
+    "new_lines": [
+     222,
+     223
+    ]
+   },
+   {
+    "op": "replace",
+    "old_lines": [
+     221,
+     223
+    ],
+    "new_lines": [
+     225,
+     227
+    ]
+   },
+   {
+    "op": "replace",
+    "old_lines": [
+     228,
+     229
+    ],
+    "new_lines": [
+     232,
+     233
+    ]
+   },
+   {
+    "op": "replace",
+    "old_lines": [
+     232,
+     232
+    ],
+    "new_lines": [
+     236,
+     236
+    ]
+   },
+   {
+    "op": "replace",
+    "old_lines": [
+     234,
+     234
+    ],
+    "new_lines": [
+     238,
+     238
+    ]
+   },
+   {
+    "op": "replace",
+    "old_lines": [
+     361,
+     361
+    ],
+    "new_lines": [
+     365,
+     367
+    ]
+   }
+  ]
+ },
+ "also_measured": {
+  "corrected_selfcheck_on_a_crlf_copy_of_the_toolkit": {
+   "checks": 137,
+   "passed": 136,
+   "failed": [
+    "TOOLKIT.md has no CR byte (E-73)"
+   ],
+   "verdict": "RED"
+  },
+  "note": "run on the first corrected toolkit (before KB-3, which touches only the generator); the selfcheck's bytes are the same in both runs"
+ },
+ "orchestrator_bindings": [
+  "Apply corrections_in_order to copies; verify expected_gen_sha256 and expected_selfcheck_sha256 before anything else.",
+  "The toolkit prints the generator's and the selfcheck's own site lines (999 and 665), so the corrected generator and selfcheck must both stand in the tools directory when the generator runs. Run it to a new path, verify expected_toolkit_sha256, then run the selfcheck in full on the real inputs: GREEN 137 of 137 with declared_unread empty, or stop and report; never adjust a file to make a digest match.",
+  "From now on, after ANY amendment of a file the generator scans (an E-44 tool change included), regenerate TOOLKIT.md and re-run the selfcheck before a lane reads it: nothing else re-checks the tool facts (item I15).",
+  "Carry R3 and R5 into the writer brief; carry R1, R2, R4 and R6 to the writer wave's gate."
+ ],
+ "routed_tool_faults": [
+  {
+   "id": "R1",
+   "tool": "run_validator_suite.py",
+   "fault": "its docstring's port note still says citation_sweep is 'absent until it lands, so it is a dead member and RED under D1'; citation_sweep.py is installed and is member 1. The toolkit quotes the note as the tool's own words.",
+   "evidence": "corrected TOOLKIT.md seam section (candidate line 242); K2 docstring_section.",
+   "route": "writer wave's gate: an E-44 docstring amendment, then regenerate TOOLKIT.md",
+   "tier": "MEASURED in the toolkit text; the tool's docstring itself REPORTED by K2"
+  },
+  {
+   "id": "R2",
+   "tool": "check_marks.py",
+   "fault": "rule 2 after C5: a verse number in any other string field of the row (chunk_id, title) still discloses an RP pilcrow; and with no file argument it reads no row and prints GREEN.",
+   "evidence": "check_marks 706-720, 768, 774, 1012-1022, 1112-1117; K2 named_targets[0].",
+   "route": "writer wave's gate once the real row schema is pinned (T3B's condition); else fable_end_review (OW-28)",
+   "tier": "code READ by me; behaviour REPORTED by K2"
+  },
+  {
+   "id": "R3",
+   "tool": "citation_sweep.py",
+   "fault": "a number written 12:18 in prose with no 'Rev.' is read by no arm of it (only check_marks' absence arm sees that form); the token NU is absent from CROSS (T4 F3); with no argument it takes a silent default path.",
+   "evidence": "citation_sweep 496 (ANY_REF) and 836-841; K2 fixture N GREEN and t4_findings.",
+   "route": "writer brief (write SBLGNT's verse as sbl:Rev.12.18; name the NU reading as a review-lane duty); fable_end_review",
+   "tier": "regex READ by me; fixtures REPORTED by K2"
+  },
+  {
+   "id": "R4",
+   "tool": "run_validator_suite.py, check_atomic_isolation.py",
+   "fault": "they write their reports with write_text and no newline argument, so on Windows the reports carry CR bytes (E-73).",
+   "evidence": "K2 for_fable_end_review[2].",
+   "route": "writer wave's gate: never digest those reports before normalising, or amend under E-44",
+   "tier": "REPORTED by K2; not read by me"
+  },
+  {
+   "id": "R5",
+   "tool": "check_role_tokens.py",
+   "fault": "the :interior device gate is lexical: an ordinary word (letter, hearing, vision, sealed, victory) meets it, a device named only in Greek does not; the 8 control families of the inventory are not in DEVICE_WORD though the comment says 'the 39 family names and the formula families'.",
+   "evidence": "check_role_tokens 47-56, 163; K2 named_targets[5].measured.",
+   "route": "writer brief (name the device in Latin letters in an :interior annotation); fable_end_review",
+   "tier": "regex READ by me; family comparison REPORTED by K2"
+  },
+  {
+   "id": "R6",
+   "tool": "rev_lib.py",
+   "fault": "its docstring still allows a skeleton-level SBLGNT quote that citation_sweep makes RED (T4 F2), and says 'every ref WEB = RP numbering' against pmarks' two lists that carry Rev.12.18 (T4 F1).",
+   "evidence": "T4 report findings F1, F2; K2 t4_findings.",
+   "route": "E-44 docstring amendment at the writer wave's gate; fable_end_review",
+   "tier": "REPORTED by T4 and K2"
+  }
+ ],
+ "lane_quality": {
+  "K1": {
+   "did_what_brief_asked": true,
+   "gaps": [
+    "No strategy-validator verdict: its one run stopped on Rev/rev_start_readiness.v1.json, which its brief did not pin (the brief's gap, not the lane's); it checked the strategy statements against the plan instead and said so.",
+    "PV7 and PV8 were left as observations though its item 6 makes a word stronger than its evidence a DEFECT; I upheld PV8 (I11) and dismissed PV7 (I13).",
+    "Three of its own early test errors (A3, A10, S8) were superseded and disclosed; 48 tool calls of about 55."
+   ]
+  },
+  "K2": {
+   "did_what_brief_asked": true,
+   "gaps": [
+    "It found the overstated header and the typed 'two each' but did not rank them as DEFECTs; I upheld both (I09, I10).",
+    "It could not run its corrected CR check on a CRLF file; I ran it (I04).",
+    "TAIL_DASH and the DEVICE arm were read, not run; seven tools were checked only for write sites and usage lines, as its brief's budget line told it.",
+    "Its 17 corrections live in OUT/k2_corrections.json, which is not pinned; all 17 are also in the pinned JSON and I rebuilt its two digests from them."
+   ]
+  },
+  "agreement": "Both said not_fit; both called all seven floor failures false hits; both preferred the mask for the TOOLKIT.md pin. Their defects do not overlap except K1 D3 = K2 D4, as two methods should give."
+ },
+ "gaps_closed_by_me": [
+  "The corrected CR check was run against a CRLF copy and fails as it should (K2 could not).",
+  "The header's claim about tool facts (KB-1), the typed 'two each' (KB-2) and the script's authorship (KB-3) are corrected and were in the run that is GREEN.",
+  "Each sentence K2's corrections add about a tool was read against that tool's code before I accepted it.",
+  "The corrected toolkit was diffed against the candidate: 9 changed regions, each one a correction's; nothing else moved."
+ ],
+ "gaps_named_not_closed": [
+  "Neither lane has a strategy-validator verdict and I did not run it: the same input is not pinned to me. The orchestrator should run _validate_strategy_rev.py on SP itself before the writer wave.",
+  "C5 against the real row schema (T3B's condition) is still open: no row schema is pinned yet (R2).",
+  "No lane could read the ledger entries the toolkit cites (OW-28, OW-31, OW-35, E-23 and the rest): each lane may read OW-36 and OW-42 only.",
+  "The contracts of check_web_quotes, check_refs_mirror, check_universals, check_register, check_tiling, _punct_boundary_sweep and _audit_book_token_transform are deferred by the toolkit to their own docstrings and were reviewed by nobody beyond write sites and usage lines."
+ ],
+ "fixup_required": false,
+ "fixup_scope": null,
+ "for_fable_end_review": [
+  "A tool-digest table in the toolkit with a selfcheck pin, so a tool amended without a regeneration turns the selfcheck RED (I15).",
+  "E-65 floor hardening: require an exemption's context near the number; read comma-followed numbers; scan book_strategy_Rev.md (I18).",
+  "PV7 and T4 F1: pmarks_Rev.json's 'Every ref is WEB.' against its two lists that carry Rev.12.18 (I13).",
+  "The seam-quote splitter: the suite's whole port note arrives as one sentence, and stale tool prose is quoted as the tool's claim (I16, R1).",
+  "The cosmetic plural '1 verses' (I14).",
+  "The generator's own docstring still says 'Every tool fact is read from the installed tool's bytes'; the reader-facing header is corrected (KB-1), the docstring is not.",
+  "R2 to R6 where the writer wave's gate does not close them."
+ ],
+ "what_i_could_not_verify": [
+  "Which model ran this lane.",
+  "That the corrected generator writes the same bytes in SP as in my mirror: INFERRED from the orchestrator's and both lanes' byte-equal reproductions of the candidate in three different directories; the expected digest is the test.",
+  "Tool behaviour: I ran no tool; every statement about a tool rests on my reading of its code or on K2's runs, as marked.",
+  "The FXB install conditions (i06_closed, i11_closed): taken from the brief's statement that FX was installed under FXB.",
+  "K1's per-fact evidence (121 facts, 288 numbers): I re-measured D1, D2 and the seven floor failures, not the rest.",
+  "BRIEF_K1, BRIEF_K2 and BRIEF_T4 were read through a filter that dropped their pin-table and use-line rows; T1B, T3B and TB were read only where they mention the toolkit or the K review; greek_lib.py, _cure_verification.py and _launch_message_check.py were digest-verified and not opened."
+ ],
+ "inputs": {
+  "pins_verified": 99,
+  "pins_matching": 99,
+  "mirror_copies": 80,
+  "record": "mirror_record.json"
+ },
+ "authority_check": "OW-36 read at ledger lines 3412-3434 and OW-42 at 3974-4012; the brief's sha256 matched the launch message before it was read.",
+ "process_disclosure": [
+  "My first mirror script matched no pin row (a regex against CR line ends) and copied nothing; a sed repair then mangled my own script, which I rewrote with the file tool. Nothing was written outside OUT.",
+  "The harness saved oversized command outputs to its own tool-results folder; I read two of them by the exact path it printed.",
+  "A guard of mine stopped the first attempt at KB-3 on the word GENERATED in a selfcheck comment; I read the line (no pin) and went on.",
+  "On exact files inside OUT I used sha256sum, wc -c, grep -c and sed -n; none lists a directory."
+ ],
+ "runs": {
+  "generator": 2,
+  "selfcheck": 3,
+  "detail": "generator: corrected copy twice (before and after KB-3), each to a new path; selfcheck: corrected on the first corrected toolkit, on its CRLF copy, and on the final corrected toolkit"
+ },
+ "e19_selfreport": "I ran no listing and no glob, no recursive search and no existence check; every file was opened by its exact path. Directory creation inside OUT only.",
+ "tool_calls_used": 37,
+ "limit": "A BOSS ruling on the pinned candidate and the two landed reviews, tested in my own mirror. I wrote only in OUT; no git, no receipt, no registry, no --install, nothing in SP. The orchestrator applies and byte-verifies; a digest that differs from an expected one voids this ruling for that file.",
+ "next_cursor": null,
+ "status": "complete"
+}

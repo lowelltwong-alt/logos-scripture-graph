@@ -1,0 +1,12 @@
+# Lane FX (rev_p0_seam_fixup_fx_a1#e1): result
+- I11 (check_marks, extra spec): 4 substitutions appended to OUT/spec_t3.py (its first 147035 bytes are the accepted spec, byte-identical). In the named-absence arm, a number written on the claim's own face with empty claim_readings fires false_mark_absence_claim with the no-verse note ("no verse on its face" at 12:18, "no verse on any face" past a chapter's end) and a no_verse_numbers list; a chapter scope adds SBLGNT's 12:18 for an SBL absence only, read on SBLGNT's face. The test: 3 asserting vectors flipped (bare at old line 266, web:/rp: at old line 290) plus new vectors and 3 POST predicates.
+- I06 (check_role_tokens, base spec): 9 substitutions, delivered as ONE base-spec amendment that appends them to SUBS['check_role_tokens.py'] (old = the unique anchor "    ],\n    'check_tiling.py': [\n        ("). An sbl: entry at SBL_ONLY (12:18) derives onset/close polarity and rival-pair adjacency on SBLGNT's order (sbl_prev_v/sbl_next_v from SBL_LAST_VERSE); every other entry, and the row's own seams, keep the WEB = RP order.
+- Residual (staged): 0. Stage runs: 1 of 6. Staged check_marks.py 0f99e4afce790336, _test_marks_tools_rev.py d34789a8f85fc4a8 (normalizer and suite runner byte-equal to installed).
+- check_marks --marks3d-selftest: 32/32 passed (installed 32/32).
+- _test_marks_tools_rev.py: 1057/1057 (installed 1020/1020), vectors 870.
+- check_role_tokens --selftest (mirror-edited): 20/20 cases, 0 failed, 6 planted defects (installed 17/0, 6).
+- I06 fixtures via the CLI (--phase post): FX-C and FX-O 0 flags (close:far, onset:far, pairs 12.17/12.18 and 12.18/13.1, WEB/RP controls); FX-B 3 flags, all planted.
+- The four T3B rows on the staged check_marks: A and B flagged false_mark_absence_claim "no verse on its face"; C flagged false_mark_absence_claim "no verse on any face" (plus 2 unchanged rule-2 symmetry flags); D no check_marks flag (no absence phrase; its span fault is citation_sweep's).
+- Edited check_role_tokens.py sha256: 6e2108d55c143381e4dc1d02e046e540727398647034b3231dffbfffb56fe626
+- Not done or not checked: spec_t3.py and the base spec read by structure and ranges, not whole; no re-run of the installed (unedited) role-token tool on my fixtures (its use line allows only suite/test runs); the ledger and grader-model carrier not read; Fable end-review points are in report.json.
+- E-19: I ran no listing, glob, recursive search or existence check.

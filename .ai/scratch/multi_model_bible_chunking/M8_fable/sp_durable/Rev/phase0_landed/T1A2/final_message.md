@@ -1,0 +1,14 @@
+# Revelation Phase 0, lane T1A2 (rev_p0_t1_accept_t1a2_a1#e1): check of lane T1 by the code
+- Verdict: not_fit, on 1 low-severity DEFECT with an exact correction. No logic defect found.
+- Inputs: 34/34 pinned digests match. Re-stage of the landed spec through the installed adapter: residual 0, both staged files byte-equal to the landed ones.
+- Contract clauses: 18 met, 1 partial (C10), 0 not met, of 19.
+- citation_sweep.py: class agreed; 0 of 19 substitutions and 0 of 14 KEEPs to change. Zone logic, range-end refusal (agrees with check_tiling.py on 17 spans), device arm and claim-arm choice verified by 73 rows of mine.
+- _test_tools_rev.py: class agreed; 0 of 43 substitutions wrong and 0 of 30 KEEPs to change; 2 substitutions to ADD (D1), 5 more offered for comment residue. Mirror run: 516 checks, 0 failed. 20 fixtures and 28 arm slices byte-true to the raw witnesses.
+- D1: Romans' vector cs_dox_range_endpoints_ok (a range crossing the zone, ends outside: not listed) has no Revelation vector and no disabled note. The sweep behaves rightly; only the pin is missing. With the correction: 518 checks, 0 failed (simulated).
+- Base-spec amendment (I13): fit. Both olds occur once; applied to the installed tool it gives ff669433..., the landed digest; 47 terms, all from the inventory; selftest rc 0. The gate stays lexical (note for the BOSS lane).
+- Crosswalk and rev_lib parity: T1's report confirmed (22/22, 57/57, 3/3, 27/28; 0 missing names).
+- For the BOSS lane, not defects: a true quote of an armed formula beside its own range ref is RED (rp:Rev.2.1-Rev.2.7 with the tade legei or the hearing formula); inherited from Romans, likelier here. Details in tools.citation_sweep.py.note.
+- Not verified: T1's run counts and its own synthetic file (reported only); the correction and the amendment through the adapter itself (simulated).
+- DEFECT count: 1.
+- t1_check_t1a2.json sha256: 50f6b076578da1de6a349cb2827ae2dfd614400cb1c54bae62b0dfc24fbe2815
+- E-19: I ran no listing and no glob, and tested no path for existence.

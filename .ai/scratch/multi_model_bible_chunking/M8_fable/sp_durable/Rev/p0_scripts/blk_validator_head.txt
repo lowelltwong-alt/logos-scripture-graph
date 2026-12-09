@@ -1,0 +1,18 @@
+"""Validate a Revelation book strategy (book_strategy_Rev.md plus strategy_plan_Rev.json) against the staged inventories.
+
+Ported 2026-12-09 by the orchestrator from Rom/_validate_strategy_rom.py (sha256 %s, MEASURED; itself from John's),
+BEFORE the strategy lane launched, so the author runs a check it cannot edit. Like that validator, it reads parents and
+parts from the plan and re-sums them from verse_inventory.json, independent of the author's arithmetic. What changed:
+  - Revelation's zones are not Romans'. web_greek_offset_map.json (MEASURED at staging) declares identity_throughout
+    false and ref_offset_zero_throughout true, with zones of two kinds: sbl_only_verse (SBLGNT prints Rev.12.18, the
+    standing clause in the third person, which WEB and RP do not number) and sbl_split_remainder (SBLGNT's Rev.13.1
+    lacks that clause, which WEB and RP print at its head in the first person). Every zone has offset 0. Romans'
+    absent_in_sbl and web_empty_marker kinds, and John's rp_alternate_file_differs kind, are now refused.
+  - The readiness record is SP/Rev/rev_start_readiness.v1.json; its numbering lists (sbl_only_verse and
+    sbl_split_remainder) must equal the offset map's.
+  - The token arm inverts Romans' exception: a web:/rp: token must name an inventory verse (the WEB face, so
+    web:Rev.12.18 and rp:Rev.12.18 are unreal), and an sbl: token is real on an inventory verse or on the sbl_only_verse
+    zone (sbl:Rev.12.18 is real). A bare Rev.C.V mention is not checked, as in Romans (a zone disposition may name
+    Rev.12.18 in prose). Parent and part spans stay on the WEB face, so a span that starts or ends at 12:18 is refused.
+  - The coverage arm dispositions both zone refs exactly once. predecessor_mentions counts Romans and drops the bare
+    word John, which in Revelation names the seer (1:1, 1:4, 1:9, 22:8); "Gospel of John" and "John's Gospel" count.

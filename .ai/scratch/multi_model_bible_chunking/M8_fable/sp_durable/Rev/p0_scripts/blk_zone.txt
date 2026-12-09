@@ -1,0 +1,65 @@
+def _zone_text():
+    """Every zone sentence of the briefs and pins, MEASURED from web_greek_offset_map.json and pmarks_Rev.json."""
+    om = json.loads((SP / "Rev" / "web_greek_offset_map.json").read_text(encoding="utf-8"))
+    pm = json.loads((SP / "Rev" / "pmarks_Rev.json").read_text(encoding="utf-8"))
+    kinds = {}
+    for z in om["zones"]:
+        assert z["offset"] == 0, z
+        kinds.setdefault(z["kind"], []).append(z["ref"])
+    assert set(kinds) == {"sbl_only_verse", "sbl_split_remainder"}, sorted(kinds)
+    only, rem = kinds["sbl_only_verse"], kinds["sbl_split_remainder"]
+    assert sorted(only) == sorted(pm["sbl_only_verses"]) and sorted(rem) == sorted(pm["sbl_split_remainder"])
+    o_runs, r_runs = _runs(only), _runs(rem)
+    assert o_runs == ["12:18"] and r_runs == ["13:1"], (o_runs, r_runs)
+    zones = ("Numbering is at offset zero in every WEB verse, but it is NOT identity: `web_greek_offset_map.json` "
+             "declares `identity_throughout: %s` and `ref_offset_zero_throughout: %s`, with %d zones. %d is "
+             "`sbl_only_verse` (%s: SBLGNT prints a verse there that WEB and RP do not number). %d is "
+             "`sbl_split_remainder` (%s: SBLGNT's verse lacks the clause that WEB and RP print at its head). A WEB ref is "
+             "the RP ref, and the SBLGNT ref for every WEB verse. A bare, web: or rp: citation of %s names no verse; an "
+             "sbl: citation of %s is real. No dual is written anywhere."
+             % (str(om["identity_throughout"]).lower(), str(om["ref_offset_zero_throughout"]).lower(), len(om["zones"]),
+                len(only), o_runs[0], len(rem), r_runs[0], o_runs[0], o_runs[0]))
+    split = ("The 12:18 / 13:1 split: SBLGNT's %s reads the standing clause in the third person (kai estathe, 'and he "
+             "stood on the sand of the sea'). WEB and RP print that clause at the head of %s in the first person (RP "
+             "estathen; WEB 'Then I stood', whose footnote reads 'NU reads he stood'). SBLGNT's %s therefore opens at "
+             "kai eidon. Whether the clause closes the dragon narrative or opens the beast vision is a strategy "
+             "question, not a staging fact." % (o_runs[0], r_runs[0], r_runs[0]))
+    t = pm["tally"]
+    pmarks = ("`pmarks_Rev.json` carries:\n"
+              "  - %d RP verse-start pilcrows, plus %d mid-verse pilcrows in %d verses (one before 'Tade legei' in each "
+              "of the seven letters, two in each of 7:5-8; 2:1 and 3:1 carry no verse-start pilcrow);\n"
+              "  - %d WEB paragraph starts, plus %d mid-verse starts;\n"
+              "  - SBLGNT critical-sign sites at %d verses;\n"
+              "  - %d verses where RP and SBLGNT differ after skeletonisation;\n"
+              "  - %d WEB footnote verses."
+              % (t["rp_paragraph_starts"], t["rp_paragraph_midverse_sites"], t["rp_paragraph_midverse"],
+                 t["web_paragraph_starts"], t["web_paragraph_midverse"], t["sbl_variant_site_verses"],
+                 t["rp_sbl_difference_verses"], t["web_footnote_verses"]))
+    return {"{{ZONES}}": zones, "{{SPLIT}}": split, "{{PMARKS}}": pmarks}
+
+
+ZONE_TEXT = _zone_text()
+REV_FACE = [
+    ("Rev/Rev_rp.txt", MIRROR, "the primary Greek witness: Byzantine RP, one verse per line `Rev.C.V<TAB>text`, 404 "
+     "verses (no 12:18; its 13:1 opens with the standing clause); pilcrows removed and recorded in pmarks_Rev.json"),
+    ("Rev/Rev_sbl.txt", MIRROR, "the secondary Greek witness: SBLGNT, one verse per line, 405 verses (it alone prints "
+     "12:18); its inline critical signs U+2E00-U+2E03 are kept"),
+    ("Rev/Rev_web_clean.txt", MIRROR, "the WEB text, cleaned from Rev_web.usfm by _stage_phase0_rev.py: chapter "
+     "banners, `[v] N` verse lines, `¶` paragraph lines and poetry continuation lines (no empty verse marker)"),
+    ("Rev/pmarks_Rev.json", MIRROR, "the mark evidence: RP pilcrows (verse-start and mid-verse), WEB paragraph starts, "
+     "SBLGNT sign sites, RP/SBL skeleton differences, WEB footnote verses, the SBLGNT-only 12:18 and its split "
+     "remainder 13:1"),
+    ("Rev/web_greek_offset_map.json", MIRROR, "the WEB/Greek crosswalk: ref offset zero throughout but NOT identity; "
+     "its zones are 12:18, printed by SBLGNT alone, and 13:1, SBLGNT's split remainder"),
+    ("Rev/verse_inventory.json", MIRROR, "the verse counts per chapter, declared on the WEB face (404 in 22 chapters)"),
+    ("Rev/web_greek_verse_check.json", MIRROR, "per-chapter WEB, RP and SBL counts"),
+]
+LIBS = [
+    ("Rev/tools/rev_lib.py", MIRROR + "; your code imports the mirror copy, running python -B; never run its "
+     "selftest (the orchestrator ran it: 30/30 GREEN)",
+     "the Revelation library: verse order, faces, refs, the 12:18 and 13:1 zones, witness loaders, collation and the "
+     "Greek skeleton"),
+    ("../greek_substrate/tools/greek_lib.py", MIRROR + " (that is, OUT\\mirror\\M8\\greek_substrate\\tools); READ in "
+     "ranges; never call its load_* functions", "the Greek substrate library rev_lib re-exports: nfc, strip_accents, "
+     "skeleton, bounded_find, collate_greek"),
+]

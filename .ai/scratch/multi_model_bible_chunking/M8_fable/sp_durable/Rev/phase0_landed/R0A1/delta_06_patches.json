@@ -1,0 +1,315 @@
+{
+ "seam_move_unpatched": {
+  "rc": 0,
+  "out": {
+   "verdict": "ACCEPTED",
+   "part": "W1",
+   "lane": "PB",
+   "ruling_verdict": "ACCEPT_WITH_CORRECTIONS",
+   "corrections_applied": [
+    {
+     "n": 1,
+     "row_id": "W1-005",
+     "field": "span",
+     "matches": 1
+    },
+    {
+     "n": 2,
+     "row_id": "W1-006",
+     "field": "span",
+     "matches": 1
+    }
+   ],
+   "written": "Rev/review/accepted/W1_rows.jsonl",
+   "sha256": "860629b55893ab2449a7247b44c57f3e53563e0dc03e00186f98ec5838a41fa1",
+   "validator": "GREEN"
+  },
+  "accepted_spans": [
+   "Rev.1.1-Rev.1.3",
+   "Rev.1.4-Rev.1.6",
+   "Rev.1.7-Rev.1.7",
+   "Rev.1.8-Rev.1.8",
+   "Rev.1.9-Rev.1.10",
+   "Rev.1.11-Rev.1.16",
+   "Rev.1.17-Rev.1.20"
+  ],
+  "landed_spans": [
+   "Rev.1.1-Rev.1.3",
+   "Rev.1.4-Rev.1.6",
+   "Rev.1.7-Rev.1.7",
+   "Rev.1.8-Rev.1.8",
+   "Rev.1.9-Rev.1.11",
+   "Rev.1.12-Rev.1.16",
+   "Rev.1.17-Rev.1.20"
+  ]
+ },
+ "patches": {
+  "D1": {
+   "file": "SP\\Rev\\phase0_landed\\R0\\review\\_test_review_tooling_rev.py",
+   "find": "4a2595cdef1a7be91b36d4817a620864e5e9b2d17694aa870767f1fed66bc0f1",
+   "replace": "262e446fc66b836438dc7bc1bb020b02367742a3c3b6669559969d0c49585643",
+   "find_count_before": 1,
+   "find_count_in_cumulative_before": 1,
+   "sha256_before": "baddeaf74ed5d1b51bbc70ee6b03326fba62b81215368c3074f9531e93cfdfb1",
+   "sha256_after_this_edit_alone": "1ffc8a10c8b1c8428be70ab3a53029cbcbbef1c14ca64757df06aeaa6528815e",
+   "compiles": true,
+   "sha256_after_all_edits_to_this_file": "1ffc8a10c8b1c8428be70ab3a53029cbcbbef1c14ca64757df06aeaa6528815e"
+  },
+  "D2": {
+   "file": "SP\\Rev\\phase0_landed\\R0\\review\\build_review_launch.py",
+   "find": "    lines = [x for x in b.decode(\"utf-8\").split(\"\\n\") if x.strip()]",
+   "replace": "    if b\"\\r\" in b:\n        raise SystemExit(\"REFUSED: CR bytes in %s\" % rel)\n    lines = [x for x in b.decode(\"utf-8\").split(\"\\n\") if x.strip()]",
+   "find_count_before": 1,
+   "find_count_in_cumulative_before": 1,
+   "sha256_before": "6d0ce8a242b3763a32de42df236ecdc71eb72e0068bb12f0944b36de39ed12aa",
+   "sha256_after_this_edit_alone": "a9f2a9f612c8a5639ac59ceef858db4353b79d5f9a75ceb93e48b224e97e4451",
+   "compiles": true,
+   "sha256_after_all_edits_to_this_file": "fd7d14e927047a113ee377b0db05dfee4ce2d78d8ab9d89c31bc114c7617c7ff"
+  },
+  "D3": {
+   "file": "SP\\Rev\\phase0_landed\\R0\\review\\build_review_launch.py",
+   "find": "                        r\"|\\bGospel of John\\b|\\bJohn's Gospel\\b|\\bJn\\b\")",
+   "replace": "                        r\"|\\bGospel of John\\b|\\bJohn's Gospel\\b|\\bJn\\b|\\bFourth Gospel\\b|\\bJohannine\\b\"\n                        r\"|\\b(Genesis|Exodus|Leviticus|Deuteronomy|Isaiah|Jeremiah|Lamentations|Zechariah|Psalms?|Galatians)\\b\")",
+   "find_count_before": 1,
+   "find_count_in_cumulative_before": 1,
+   "sha256_before": "6d0ce8a242b3763a32de42df236ecdc71eb72e0068bb12f0944b36de39ed12aa",
+   "sha256_after_this_edit_alone": "ef7db28dafcca6a8576ddac9fa651dd40180949699930b0427db108c7a349e7c",
+   "compiles": true,
+   "sha256_after_all_edits_to_this_file": "fd7d14e927047a113ee377b0db05dfee4ce2d78d8ab9d89c31bc114c7617c7ff"
+  },
+  "D4": {
+   "file": "SP\\Rev\\phase0_landed\\R0\\review\\build_review_launch.py",
+   "find": "r\"(?![A-Za-z0-9])\"), body)]",
+   "replace": "r\"(?![A-Za-z0-9])\"), body, re.I)]",
+   "find_count_before": 1,
+   "find_count_in_cumulative_before": 1,
+   "sha256_before": "6d0ce8a242b3763a32de42df236ecdc71eb72e0068bb12f0944b36de39ed12aa",
+   "sha256_after_this_edit_alone": "30f39bc491c125e07c6950ca0e920e149d02e45913164ea3c0e6326253680b00",
+   "compiles": true,
+   "sha256_after_all_edits_to_this_file": "fd7d14e927047a113ee377b0db05dfee4ce2d78d8ab9d89c31bc114c7617c7ff"
+  },
+  "D5": {
+   "file": "SP\\Rev\\phase0_landed\\R0\\review\\apply_part_ruling.py",
+   "find": "            r[c[\"field\"]] = v.replace(c[\"old\"], c[\"new\"], 1)",
+   "replace": "            if not isinstance(c[\"new\"], str):\n                refuse(\"match\", \"correction %d: new is not a string for the string field %s.%s\" % (i + 1, c[\"row_id\"],\n                       c[\"field\"]), correction=i + 1, count=n)\n            r[c[\"field\"]] = v.replace(c[\"old\"], c[\"new\"], 1)",
+   "find_count_before": 1,
+   "find_count_in_cumulative_before": 1,
+   "sha256_before": "7b451946b935d283b66af1366d00d6eb184e1e6a5f90a2ab3fabdaa7b9c5e5d8",
+   "sha256_after_this_edit_alone": "b0cf2445d5198143bf903c7e8e21ea60028f0f1922e47ddebf9982c757e436e4",
+   "compiles": true,
+   "sha256_after_all_edits_to_this_file": "57105b4f03ced1e69e75042683416d29d075ab4ef249a2cd9533e75f0b8b40d6"
+  },
+  "D6": {
+   "file": "SP\\Rev\\phase0_landed\\R0\\review\\apply_part_ruling.py",
+   "find": "        if c[\"field\"] not in r:",
+   "replace": "        if c[\"field\"] == \"span\":\n            refuse(\"match\", \"correction %d: a correction never moves a seam; a span change needs a FIXUP order or goes to \"\n                   \"for_fable_end_review\" % (i + 1), correction=i + 1, count=0)\n        if c[\"field\"] not in r:",
+   "find_count_before": 1,
+   "find_count_in_cumulative_before": 1,
+   "sha256_before": "7b451946b935d283b66af1366d00d6eb184e1e6a5f90a2ab3fabdaa7b9c5e5d8",
+   "sha256_after_this_edit_alone": "0a56b3d359111b0e7aa1bee7da79b67da4a89f8798be87c3bb46e9c2940244f8",
+   "compiles": true,
+   "sha256_after_all_edits_to_this_file": "57105b4f03ced1e69e75042683416d29d075ab4ef249a2cd9533e75f0b8b40d6"
+  }
+ },
+ "harness_on_patched": {
+  "rc": 0,
+  "all_ok": true,
+  "not_ok": []
+ },
+ "fixtures_changed_by_patches": [
+  {
+   "arm": "A2",
+   "fixture": "W5 rows with CRLF line ends (real render of L2 W4)",
+   "landed": "PASS",
+   "patched": "REF",
+   "tb": [
+    false,
+    false
+   ],
+   "patched_tail": "REFUSED: CR bytes in Rev/writer_landed/W5/W5_rows.jsonl"
+  },
+  {
+   "arm": "A4",
+   "fixture": "prose line naming Isaiah",
+   "landed": "PASS",
+   "patched": "REF",
+   "tb": [
+    false,
+    false
+   ],
+   "patched_tail": "REFUSED: the brief names another book outside a verbatim block, 'Isaiah' (E-65)"
+  },
+  {
+   "arm": "A4",
+   "fixture": "prose line naming Zechariah",
+   "landed": "PASS",
+   "patched": "REF",
+   "tb": [
+    false,
+    false
+   ],
+   "patched_tail": "REFUSED: the brief names another book outside a verbatim block, 'Zechariah' (E-65)"
+  },
+  {
+   "arm": "A4",
+   "fixture": "prose line naming Exodus",
+   "landed": "PASS",
+   "patched": "REF",
+   "tb": [
+    false,
+    false
+   ],
+   "patched_tail": "REFUSED: the brief names another book outside a verbatim block, 'Exodus' (E-65)"
+  },
+  {
+   "arm": "A4",
+   "fixture": "prose line naming Psalms",
+   "landed": "PASS",
+   "patched": "REF",
+   "tb": [
+    false,
+    false
+   ],
+   "patched_tail": "REFUSED: the brief names another book outside a verbatim block, 'Psalms' (E-65)"
+  },
+  {
+   "arm": "A4",
+   "fixture": "prose line naming Jeremiah",
+   "landed": "PASS",
+   "patched": "REF",
+   "tb": [
+    false,
+    false
+   ],
+   "patched_tail": "REFUSED: the brief names another book outside a verbatim block, 'Jeremiah' (E-65)"
+  },
+  {
+   "arm": "A4",
+   "fixture": "prose line naming Lamentations",
+   "landed": "PASS",
+   "patched": "REF",
+   "tb": [
+    false,
+    false
+   ],
+   "patched_tail": "REFUSED: the brief names another book outside a verbatim block, 'Lamentations' (E-65)"
+  },
+  {
+   "arm": "A4",
+   "fixture": "prose line naming Genesis",
+   "landed": "PASS",
+   "patched": "REF",
+   "tb": [
+    false,
+    false
+   ],
+   "patched_tail": "REFUSED: the brief names another book outside a verbatim block, 'Genesis' (E-65)"
+  },
+  {
+   "arm": "A4",
+   "fixture": "prose line naming Galatians",
+   "landed": "PASS",
+   "patched": "REF",
+   "tb": [
+    false,
+    false
+   ],
+   "patched_tail": "REFUSED: the brief names another book outside a verbatim block, 'Galatians' (E-65)"
+  },
+  {
+   "arm": "A4",
+   "fixture": "prose line naming the Fourth Gospel",
+   "landed": "PASS",
+   "patched": "REF",
+   "tb": [
+    false,
+    false
+   ],
+   "patched_tail": "REFUSED: the brief names another book outside a verbatim block, 'Fourth Gospel' (E-65)"
+  },
+  {
+   "arm": "A5",
+   "fixture": "L1 W4 brief naming LENS_L2_W4.JSON",
+   "landed": "PASS",
+   "patched": "REF",
+   "tb": [
+    false,
+    false
+   ],
+   "patched_tail": "REFUSED: the brief carries ['lens_L2_W4.json'] (blindness)"
+  },
+  {
+   "arm": "A5",
+   "fixture": "L1 W4 brief naming Lens_L2_w4.json",
+   "landed": "PASS",
+   "patched": "REF",
+   "tb": [
+    false,
+    false
+   ],
+   "patched_tail": "REFUSED: the brief carries ['lens_L2_W4.json'] (blindness)"
+  },
+  {
+   "arm": "A12",
+   "fixture": "new is null for a string field",
+   "landed": "REF",
+   "patched": "REF",
+   "tb": [
+    true,
+    false
+   ],
+   "patched_tail": "{\"verdict\": \"REFUSED\", \"stage\": \"match\", \"reason\": \"correction 1: new is not a string for the string field W2-001.boundary_rationale\", \"correction\": 1"
+  },
+  {
+   "arm": "A12",
+   "fixture": "correction rewriting span (a seam move by correction)",
+   "landed": "PASS",
+   "patched": "REF",
+   "tb": [
+    false,
+    false
+   ],
+   "patched_tail": "{\"verdict\": \"REFUSED\", \"stage\": \"match\", \"reason\": \"correction 1: a correction never moves a seam; a span change needs a FIXUP order or goes to for_fa"
+  }
+ ],
+ "fixtures_still_not_refused_on_patched": [
+  "prose line naming Job",
+  "prose line naming Acts",
+  "prose line naming 1 John",
+  "prose line naming daniel",
+  "L1 W4 brief naming BRIEF_L2_W4.md",
+  "L1 W4 brief naming review\\landed\\"
+ ],
+ "renders_on_patched": {
+  "n": 29,
+  "refused": [],
+  "not_match": []
+ },
+ "applier_on_patched": {
+  "ACCEPT": "ACCEPTED",
+  "CORR": "ACCEPTED",
+  "CORR_equals_mine": true,
+  "RED": {
+   "verdict": "REFUSED",
+   "stage": "match",
+   "reason": "correction 1: a correction never moves a seam; a span change needs a FIXUP order or goes to for_fable_end_review",
+   "correction": 1,
+   "count": 0
+  },
+  "FIXUP": {
+   "verdict": "REFUSED",
+   "stage": "verdict",
+   "reason": "a FIXUP ruling is applied by the part's writer re-execution, never here (OW-40)"
+  }
+ },
+ "seam_move_patched": {
+  "rc": 1,
+  "out": {
+   "verdict": "REFUSED",
+   "stage": "match",
+   "reason": "correction 1: a correction never moves a seam; a span change needs a FIXUP order or goes to for_fable_end_review",
+   "correction": 1,
+   "count": 0
+  }
+ }
+}

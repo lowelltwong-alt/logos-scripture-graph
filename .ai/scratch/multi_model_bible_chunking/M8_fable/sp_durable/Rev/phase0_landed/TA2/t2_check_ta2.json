@@ -1,0 +1,421 @@
+{
+ "attempt_id": "rev_p0_t2_accept_ta2_a1",
+ "execution_id": "rev_p0_t2_accept_ta2_a1#e2",
+ "role": "blind CHECKER (OW-42), method: the code against its contract and its source",
+ "verdict": "not_fit",
+ "verdict_note": "Three low DEFECTs stand, so the brief's rule gives not_fit. None is a wrong Revelation fact in a fixture, none leaves a Romans zone in the logic, and two close with a one-line spec edit each (D1, D2); D3 needs a ruling. Everything else I could measure agrees with T2's report.",
+ "clauses": [
+  {
+   "id": "C01",
+   "text": "The spec defines TOOLS, SUBS and KEEP as plain module-level literals, one entry per tool, so an extension is an append",
+   "met": true,
+   "evidence": "MEASURED: ast.literal_eval reads all three; TOOLS 14, SUBS 105 entries, KEEP 83 entries; no key outside TOOLS (specdump.py)."
+  },
+  {
+   "id": "C02",
+   "text": "Each of the fourteen candidates is classified with evidence from its code, and every portable one is ported",
+   "met": true,
+   "evidence": "report.json classification: 9 token-portable, 5 portable with a logic change; all 14 staged. I agree with all 14 classes (check_register is borderline: its one behaviour change is a token pass 1 cannot reach behind a regex \\b; either class is defensible)."
+  },
+  {
+   "id": "C03",
+   "text": "One classification per member of Romans' suite that is not a candidate",
+   "met": true,
+   "evidence": "run_validator_suite.py lines 114-127 name 11 members; the non-candidates are citation_sweep.py, normalize_greek_in_json.py and check_marks.py, and T2 also classifies run_validator_suite.py itself: 4 entries, all Greek-bound beyond this lane."
+  },
+  {
+   "id": "C04",
+   "text": "Stage from the mirror with -B; residual_count 0; every staged file compiles; at most 6 stage runs",
+   "met": true,
+   "evidence": "MEASURED: my re-implementation of the adapter's pass 1 (its regexes read from its own text) plus the landed SUBS reproduces each of the 14 staged files byte for byte; every SUBS count matches; residual 0 under the adapter's own rules; all 14 parse (ast). REPORTED: 4 stage runs."
+  },
+  {
+   "id": "C05",
+   "text": "adapter_report.json is the adapter's printed JSON",
+   "met": true,
+   "evidence": "MEASURED: its residual_count is 0 and each tool's sha256[:16] equals the digest of the landed staged file."
+  },
+  {
+   "id": "C06",
+   "text": "The protected adapter is not changed; a defect in it is reported with the exact change",
+   "met": true,
+   "evidence": "Adapter digest equals the pin; report.json adapter_findings carries one finding with an exact one-line change and two observations."
+  },
+  {
+   "id": "C07",
+   "text": "Verify the measured book facts (22 chapters, 404/404/405 verses, offset zero but not identity, zones 12:18 and 13:1)",
+   "met": true,
+   "evidence": "MEASURED by me from verse_inventory.json, web_greek_verse_check.json and the witnesses: 22 chapters, WEB 404, RP 404, SBLGNT 405, chapter 12 is 17 against 18; the landed prose states the same."
+  },
+  {
+   "id": "C08",
+   "text": "No Romans zone is carried silently: each line on 14:24-26, 16:25, the doxology, SBL_ABSENT, WEB_EMPTY, or a John or 1 Corinthians zone, is a logic change, corrected prose or a KEEP with a reason true for Revelation",
+   "met": true,
+   "evidence": "MEASURED: empty-spec residual 215 (per-tool counts equal BRIEF_T2's), final residual 0; no staged tool imports SBL_ABSENT or WEB_EMPTY; no code token names Rom/John/1Cor outside the audit tool's predecessor lines; report.json zone_resolutions has 84 entries (24 corrected prose, 13 re-pointed fixture, 24 KEEP, 23 logic change)."
+  },
+  {
+   "id": "C09",
+   "text": "A check that resolves a ref refuses Rev.12.18, web:Rev.12.18 and rp:Rev.12.18, accepts sbl:Rev.12.18, refuses Rev.22.22 and sbl:Rev.12.19 on every face, and accepts Rev.13.1 on every face; each shown with a fixture",
+   "met": "partial",
+   "evidence": "By reading the code: check_refs_mirror.token_pairs_web and check_role_tokens' face tests do exactly this, and the fixtures exist (refs_mirror NOT_VERSES, FIXTURE-S/T/R/Q/SC/SD/SL; role_tokens sbl_row; web_quotes web:Rev.12.18). Two gaps: check_tiling does not refuse an rp:-prefixed range that ends at 12:18 (D1), and check_refs_mirror labels a range that ends at SBLGNT's 12:18 with a bare Rev.12.18 (D2)."
+  },
+  {
+   "id": "C10",
+   "text": "Revelation.1.1 and xRev.1.1 are not read as refs, shown with a fixture",
+   "met": true,
+   "evidence": "check_refs_mirror FIXTURE-J and FIXTURE-K; RANGE, PREFIXED, OSIS_EARLIER and ENTRY_SCAN each carry (?<![\\w.]) before Rev."
+  },
+  {
+   "id": "C11",
+   "text": "State which source each WEB check reads (WJ_SPACE_VERSES is empty)",
+   "met": true,
+   "evidence": "check_web_quotes REV NOTE names rev_lib.load_verse_maps() and ../Rev_web_clean.txt; report.json files_read_by_tool lists every tool."
+  },
+  {
+   "id": "C12",
+   "text": "Every KEEP, including the lineage lines, is re-justified for Revelation or replaced; none inherited unread",
+   "met": "partial",
+   "evidence": "All 83 KEEP entries carry a reason and each matches at least one flagged line (0 dead). I read all 83: 82 reasons are true as far as the pinned files show; the check_role_tokens KEEP on the DEVICE_WORD line is false in part (D3). I did not compare them entry by entry with Romans' spec."
+  },
+  {
+   "id": "C13",
+   "text": "Not an install: nothing written in SP by the lane",
+   "met": true,
+   "evidence": "REPORTED by T2; not measurable from the pinned files (the landed copies under phase0_landed are the orchestrator's)."
+  },
+  {
+   "id": "C14",
+   "text": "Not a redesign: behaviour is ported and no check is deleted silently",
+   "met": true,
+   "evidence": "MEASURED from the 14 diffs: no check is removed; Romans' zone fixtures are replaced by Revelation zone fixtures; every behaviour change is listed in logic_changes."
+  },
+  {
+   "id": "C15",
+   "text": "Provenance: a re-pointed fixture is 'ported', a new one 'created'; nothing is called NEW for Revelation",
+   "met": true,
+   "evidence": "check_web_quotes and check_placeholders label each fixture ported or created; report.json fixtures has 47 entries with a lineage field."
+  },
+  {
+   "id": "C16",
+   "text": "model claude-opus-5-5 and grader_role grader_fallback (OW-25) recorded",
+   "met": true,
+   "evidence": "report.json identity fields, MEASURED."
+  },
+  {
+   "id": "C17",
+   "text": "Every Romans fixture is re-pointed to Revelation text sliced byte-exact, and the fixtures cover the seven named verse kinds",
+   "met": true,
+   "evidence": "MEASURED by my own loaders: the A6 text equals WEB 1:13 (inside the paragraph that opens at 1:12); the WEB quotes at 2:1 (second paragraph of the verse), 13:1, 7:5 (a |q1 line) and 22:21 are found; RP 1:1, SBLGNT 1:4 (with its sign), SBLGNT 12:18 (whole verse), RP 13:1 (head) and RP 7:5 (whole verse) match byte for byte; no Greek literal in any staged tool is absent from both witnesses; every Rev ref in every staged tool exists on its face except the deliberate negatives."
+  },
+  {
+   "id": "C18",
+   "text": "Every rev_lib name a staged tool uses exists (AST scan); no name without a live Revelation meaning is used",
+   "met": true,
+   "evidence": "MEASURED by my own AST scan: 0 missing names over 14 tools; none uses SBL_ABSENT or WEB_EMPTY."
+  },
+  {
+   "id": "C19",
+   "text": "Each tool's files are stated by path; ngram7 is tested on a synthetic inventory with Romans' keys",
+   "met": true,
+   "evidence": "files_read_by_tool (15 entries); ngram7 INVENTORY is ../rev_device_inventory.json; the synthetic inventory is REPORTED."
+  },
+  {
+   "id": "C20",
+   "text": "Run each staged tool's self-tests and synthetic rows, including sbl:Rev.12.18, Rev.12.18, rp:Rev.12.18, Rev.22.22 and Revelation.1.1",
+   "met": "partial",
+   "evidence": "REPORTED by T2 (not re-run in this lane, whose method is the code): seven self-tests PASS; check_brief_vs_suite --selftest FAILS 2 of 6 because Rev/tools/run_validator_suite.py does not exist yet (disclosed; rerun after that port); 57 synthetic runs with 0 unmet."
+  },
+  {
+   "id": "C21",
+   "text": "Do not run _audit_book_token_transform.py; port it, compile it and state what it compares",
+   "met": true,
+   "evidence": "not_run states the directory, the exclusions and the predecessor; the staged code agrees (SRC_TOOLS Rom/tools; SKIP rev_lib.py and itself; AUTHORED _toolkit_selfcheck.py)."
+  },
+  {
+   "id": "C22",
+   "text": "Budget: about 60 tool calls, at most 6 stage runs and 4 verification runs",
+   "met": true,
+   "evidence": "REPORTED: about 60, 4 and 2."
+  },
+  {
+   "id": "C23",
+   "text": "report.json carries every required key, and output_sha256 is final_message.md's digest",
+   "met": true,
+   "evidence": "MEASURED: all 23 required key groups present; output_sha256 equals the pinned digest of final_message.md."
+  },
+  {
+   "id": "C24",
+   "text": "final_message.md at most 25 lines with the required content",
+   "met": true,
+   "evidence": "MEASURED: 20 lines."
+  },
+  {
+   "id": "C25",
+   "text": "LF line endings only (E-73)",
+   "met": true,
+   "evidence": "MEASURED: 0 CR in the spec, report.json, final_message.md, adapter_report.json and all 14 staged tools."
+  },
+  {
+   "id": "C26",
+   "text": "Never list, glob or search directories (E-19)",
+   "met": "partial",
+   "evidence": "T2 discloses one os.path.exists check on an exact path inside its OUT and makedirs(exist_ok=True) calls. No listing or glob is reported. Whether the existence check is a breach is the BOSS lane's to rule."
+  },
+  {
+   "id": "C27",
+   "text": "logic_changes lists every substitution that changes behaviour rather than prose",
+   "met": true,
+   "evidence": "15 entries; I found no behaviour-changing substitution that is missing. Two of the listed changes are incomplete in effect (D1, D2)."
+  },
+  {
+   "id": "C28",
+   "text": "for_greek_lane and for_fable_end_review are given",
+   "met": true,
+   "evidence": "4 and 7 entries. One omission, not a contract breach: check_role_tokens' onset/close polarity is computed in WEB space, so an sbl:Rev.12.18 entry tokened WARRANT-onset or WARRANT-close at the 12:17/13:1 seam is always flagged 'no face derives'; that belongs on the Fable list beside the FAR_SIDE question."
+  }
+ ],
+ "clause_counts": {
+  "met": 24,
+  "partial": 4,
+  "not_met": 0
+ },
+ "tools": {
+  "check_web_quotes.py": {
+   "class_agreed": true,
+   "subs_checked": 14,
+   "subs_wrong": [],
+   "keeps_checked": 7,
+   "keeps_unjustified": [],
+   "logic_change_ok": null,
+   "note": "Token-portable agreed: _web_pairs' range test is already true for 12:18. Every new fixture text is in WEB at its ref (MEASURED). The REV NOTE's facts are true."
+  },
+  "check_refs_mirror.py": {
+   "class_agreed": true,
+   "subs_checked": 39,
+   "subs_wrong": [
+    "_fmt_cit label (D2)"
+   ],
+   "keeps_checked": 13,
+   "keeps_unjustified": [],
+   "logic_change_ok": "partial",
+   "note": "The resolver is right: an sbl: token expands and clamps on SBL_LAST_VERSE, is filtered by sbl_prints, and 12:18 keeps its own key, which no bare, web: or rp: token can produce (a single rp:Rev.12.18 survives expand_ref_token as written and is then dropped by mt_to_web_all). The dotted-continuation arms call the same resolver with the same face. Gap: _fmt_cit prefixes sbl: only when the LOW endpoint is 12:18 (D2). Unflagged stale prose, not logic: lines 27-28, 322-323 (psalm), 404 (chs 3-6 divergence zones, a Daniel fact), 607 (title pseudo-verses)."
+  },
+  "check_universals.py": {
+   "class_agreed": true,
+   "subs_checked": 6,
+   "subs_wrong": [],
+   "keeps_checked": 4,
+   "keeps_unjustified": [],
+   "logic_change_ok": null,
+   "note": "Fixture refs exist (10:11 is chapter 10's last verse; RP pilcrows do stand at 1:4 and 1:8, MEASURED in pmarks_Rev.json)."
+  },
+  "cap_sweep.py": {
+   "class_agreed": true,
+   "subs_checked": 2,
+   "subs_wrong": [],
+   "keeps_checked": 0,
+   "keeps_unjustified": [],
+   "logic_change_ok": true,
+   "note": "22 chapters and 404 verses are the WEB face rev_lib.LAST_VERSE carries (MEASURED). A whole chapter 12 is Rev.12.1-Rev.12.17."
+  },
+  "check_register.py": {
+   "class_agreed": true,
+   "subs_checked": 3,
+   "subs_wrong": [],
+   "keeps_checked": 17,
+   "keeps_unjustified": [],
+   "logic_change_ok": true,
+   "note": "Rev_rp, Rev_sbl and Rev_web are the staged witness stems; the class the regex belongs to is staged_file_stem (T2's report calls it the artifact-referent arm: a naming slip only). Unflagged and undisclosed in the report: selftest lines 274-303 keep John's ruling vectors verbatim (Peter, the disciples, the festival; colon cites 19:23, 25:5 and 1:29 name no Revelation verse). The file's own comment at line 273 says they are verbatim ruling vectors, so this is lineage, not a defect."
+  },
+  "check_role_tokens.py": {
+   "class_agreed": true,
+   "subs_checked": 9,
+   "subs_wrong": [],
+   "keeps_checked": 9,
+   "keeps_unjustified": [
+    "r\"dateline|son of man|transport|paseq|ketiv|qere (D3)"
+   ],
+   "logic_change_ok": null,
+   "note": "The face tests are right for 12:18, 12:19, 13:1 and 22:22 (sbl_prints; LAST_VERSE and MT_LAST_VERSE). No path crashes on sbl:Rev.12.18. The re-pointed merge fixtures keep their meaning (11.4/11.5 is adjacent and not the row's own seam)."
+  },
+  "check_tiling.py": {
+   "class_agreed": true,
+   "subs_checked": 4,
+   "subs_wrong": [
+    "_span_ends regex (D1)"
+   ],
+   "keeps_checked": 0,
+   "keeps_unjustified": [],
+   "logic_change_ok": "partial",
+   "note": "Right for bare and web: spans (Rev.12.13-Rev.12.18, Rev.22.22, an out-of-range chapter, an invalid start). Not reached for an rp: or sbl: prefixed span (D1). --range is still clamped silently (operator input, unchanged from Romans)."
+  },
+  "check_placeholders.py": {
+   "class_agreed": true,
+   "subs_checked": 2,
+   "subs_wrong": [],
+   "keeps_checked": 3,
+   "keeps_unjustified": [],
+   "logic_change_ok": null,
+   "note": "All five Greek fixtures match their witnesses byte for byte (MEASURED). The Daniel W6-001 vector is selftest-only."
+  },
+  "check_brief_vs_suite.py": {
+   "class_agreed": true,
+   "subs_checked": 4,
+   "subs_wrong": [],
+   "keeps_checked": 11,
+   "keeps_unjustified": [],
+   "logic_change_ok": null,
+   "note": "Observation, not counted: the out_of_scope reason says 'its one numbering zone is SBLGNT's 12:18', where web_greek_offset_map.json declares 2 zones (12:18 and the split remainder 13:1). The sentence does name 13:1 and only 12:18 differs in numbering, so I do not call it false."
+  },
+  "ngram7.py": {
+   "class_agreed": true,
+   "subs_checked": 8,
+   "subs_wrong": [],
+   "keeps_checked": 12,
+   "keeps_unjustified": [],
+   "logic_change_ok": null,
+   "note": "The corrected prose is true to the code: REF_TOKENS strips prefixed refs and bare Ps.C.V, not bare Rev.C.V (Romans' docstring was false on this). LICENCE_STRINGS are the two witness licence strings; that Revelation's strategy mandates them is ASSUMED and disclosed."
+  },
+  "_punct_boundary_sweep.py": {
+   "class_agreed": true,
+   "subs_checked": 1,
+   "subs_wrong": [],
+   "keeps_checked": 1,
+   "keeps_unjustified": [],
+   "logic_change_ok": null,
+   "note": "Docstring and import only."
+  },
+  "check_atomic_isolation.py": {
+   "class_agreed": true,
+   "subs_checked": 3,
+   "subs_wrong": [],
+   "keeps_checked": 1,
+   "keeps_unjustified": [],
+   "logic_change_ok": null,
+   "note": "Neighbours come from LAST_VERSE, so 12:17's next is 13:1; RP is the only Greek read (lines 70-82). The new note is true."
+  },
+  "sweep.py": {
+   "class_agreed": true,
+   "subs_checked": 3,
+   "subs_wrong": [],
+   "keeps_checked": 0,
+   "keeps_unjustified": [],
+   "logic_change_ok": null,
+   "note": "load_verse_maps returns WEB and RP only, so 'SBLGNT is not searched' is true."
+  },
+  "_audit_book_token_transform.py": {
+   "class_agreed": true,
+   "subs_checked": 7,
+   "subs_wrong": [],
+   "keeps_checked": 5,
+   "keeps_unjustified": [],
+   "logic_change_ok": true,
+   "note": "Predecessor Rom/tools, Romans tokens and the _rev. to _rom. filename transform are right (it pairs _adapt_tools_rev.py and _adapt_tools_rev_spec.py with Romans' files). Observation, not counted: REV_TOKEN's \\brev\\b and \\bREV\\b also match the campaign word rev-round (review round); MEASURED over the 14 staged tools, 16 lines pair a Rev token with a lineage word and 2 of them do so only through that homograph (check_universals line 23, ngram7 line 116). The tool is report-only. Its report keys still say cor_ (1 Corinthians lineage)."
+  }
+ },
+ "five_logic_changes": {
+  "check_refs_mirror sbl: on SBLGNT's own face": "right (resolver, both dotted arms, the refs side and the prose side); the label is incomplete (D2)",
+  "check_tiling refusal of a span end that names no WEB verse": "right for bare and web: spans; not reached for rp:/sbl: prefixed spans (D1)",
+  "cap_sweep 22 chapters and 404 verses": "right",
+  "check_register witness file-name pattern": "right",
+  "_audit_book_token_transform predecessor and token pattern": "right; the rev-round homograph adds 2 false signature lines over these 14 tools (observation)"
+ },
+ "predecessor_facts": {
+  "romans_john_1cor_zone_logic_remaining": "none found: no SBL_ABSENT or WEB_EMPTY use, no 14:24-26 or 16:25 line, no Rom/John/1Cor token in code outside the audit tool's predecessor lines (MEASURED by token scan and by the adapter's own residual rules)",
+  "older_predecessor_facts_that_still_drive_logic": [
+   "check_role_tokens DEVICE_WORD: Ezekiel/Jeremiah device words, some of them Revelation content words (D3)",
+   "ngram7 LICENCE_STRINGS: the two strings 1 Corinthians' strategy rule 14 mandates; inert unless a Revelation row carries them verbatim (disclosed by T2, ASSUMED)",
+   "ngram7 REF_TOKENS: the bare-token arm still names Ps., so a bare Rev.C.V is not stripped (disclosed by T2; true in Romans too)",
+   "check_refs_mirror: the MT n:m qualifier arms, the paseq|selah count guard and the single-'psalm' verse-word arm (book-neutral or inert)",
+   "check_register: the CWO-EZ and CWO-JOHN predicates (book-neutral register rules); check_placeholders: the Daniel W6-001 vector (selftest only)",
+   "_audit_book_token_transform: report keys cor_lines_naming_src and cor_token_with_lineage_word (naming only)"
+  ],
+  "stale_prose_not_logic": "check_refs_mirror lines 27-28, 47, 322-323, 404, 607; the adapter's FACT pattern has no arm for 'psalm', 'divergence zone' or upper-case NON-IDENTITY, so none was flagged"
+ },
+ "adapter_finding_judgement": {
+  "real": true,
+  "why": "residual_of exempts a NO SUCH VERSE ref when its text is a substring of ANY KEEP key of the tool (m.group(0) in k), with no test that the KEEP matches the line. One deliberate negative fixture therefore hides the same stale ref on every other line of that tool; the match is also face-blind (a bare Rev.22.22 is exempted by a KEEP that names web:Rev.22.22). It fails open. Romans' adapter has the same line (its line 156), so this is inherited, not new.",
+  "proposed_fix_right": true,
+  "exact_correction_for_the_boss": {
+   "file": "C:\\wt\\logos-t423-m8-fable\\.ai\\scratch\\multi_model_bible_chunking\\M8_fable\\sp_durable\\Rev\\tools\\_adapt_tools_rev.py",
+   "find": "and not any(m.group(0) in k for k, _why in keeps)",
+   "replace": "and not any(m.group(0) in k and k in line for k, _why in keeps)"
+  },
+  "measured_effect": "find occurs once in the adapter. Under the line-local rule the landed spec still gives residual 0 on all 14 tools (0 exemptions are non-local today). The fix only tightens. The adapter's docstring lines 31-32 should then say 'on that line'. It changes the protected adapter's digest and binds the later extra-spec lanes.",
+  "t2_two_observations": "Both true: REVREF reads the end of sbl:Rev.12.17-Rev.12.18 as a bare token (fail-closed false alarm); the NOT ON THE SBLGNT FACE branch cannot be reached because the range test before it is sbl_prints.",
+  "severity": "low; ruling is the BOSS lane's"
+ },
+ "suite_notes": {
+  "classification": "agreed: citation_sweep.py, normalize_greek_in_json.py, check_marks.py and run_validator_suite.py are beyond this lane",
+  "for_greek_lane_checked_against": "TOOLKIT.md lines 210-242, run_validator_suite.py's member list and rev_lib.py",
+  "misleading_notes_found": 0,
+  "remarks": [
+   "check_marks: the note says a WEB or RP mark claim at 12:18 names no verse; the porter should also keep an SBLGNT sign claim at 12:18 valid (that verse carries a sign, MEASURED) and key WEB's 13 mid-verse breaks.",
+   "citation_sweep: 'a split-remainder disclosure for 13:1' is a strategy question in BRIEF_T2, so the porter should take the WARN's wording from the strategy, not from this note.",
+   "citation_sweep: the count and names of Romans' device families (8, ME_GENOITO..PEACE_BENEDICTION) could not be checked: citation_sweep.py is not pinned to this lane."
+  ]
+ },
+ "defects": [
+  {
+   "id": "D1",
+   "severity": "low",
+   "tool": "check_tiling.py",
+   "finding": "The new refusal reads the span's written ends with a pattern that takes no witness prefix. The tool strips only web:, and rev_lib.expand_ref_token accepts rp: and sbl:. So _span_ends returns [] for a prefixed span and the refusal is skipped: rp:Rev.12.13-Rev.12.18 is clamped and tiles silently to 12:17, which is the hazard the change exists to close. (sbl:Rev.12.13-Rev.12.18 expands on SBLGNT's face and goes RED only as outside_range: Rev.12.18.)",
+   "evidence": "Staged check_tiling.py lines 25, 61-65; rev_lib.py lines 194-197. T2's logic_changes entry says a span whose written start or end names no WEB verse is a problem, not clamped; that is false for a prefixed span.",
+   "exact_correction": {
+    "file": "C:\\wt\\logos-t423-m8-fable\\.ai\\scratch\\multi_model_bible_chunking\\M8_fable\\sp_durable\\Rev\\phase0_landed\\T2\\_adapt_tools_rev_spec.py",
+    "find": "m = re.match(r\"^Rev\\\\.(\\\\d+)",
+    "replace": "m = re.match(r\"^(?:(?:rp|sbl):)?Rev\\\\.(\\\\d+)"
+   },
+   "correction_note": "find occurs once in the spec (MEASURED). After it, a prefixed span is judged on the WEB face like a bare one. Restage and rerun the tiling rows."
+  },
+  {
+   "id": "D2",
+   "severity": "low",
+   "tool": "check_refs_mirror.py",
+   "finding": "_fmt_cit names a citation on SBLGNT's face only when its LOW endpoint is 12:18. An unmirrored sbl:Rev.12.16-12.18 (or sbl:Rev.12.17-12.18) has endpoints (12,16)..(12,18) and is labelled Rev.12.16-Rev.12.18: a bare ref that names no verse, in the worklist output. A range across the zone (sbl:Rev.12.17-13.1) is labelled bare too.",
+   "evidence": "Staged check_refs_mirror.py lines 406-416. T2's selftest case 'an unmirrored SBLGNT 12:18 is reported on its own face, never as a WEB verse' tests the single verse only.",
+   "exact_correction": {
+    "file": "C:\\wt\\logos-t423-m8-fable\\.ai\\scratch\\multi_model_bible_chunking\\M8_fable\\sp_durable\\Rev\\phase0_landed\\T2\\_adapt_tools_rev_spec.py",
+    "find": "(\"sbl:\" if lo in SBL_ONLY else \"\")",
+    "replace": "(\"sbl:\" if c[\"verses\"] & SBL_ONLY else \"\")"
+   },
+   "correction_note": "find occurs once in the spec (MEASURED). c['verses'] is the frozenset _cite builds, so the label is sbl: whenever the citation holds 12:18. No existing selftest expectation changes (the single case still prints sbl:Rev.12.18)."
+  },
+  {
+   "id": "D3",
+   "severity": "low",
+   "tool": "check_role_tokens.py",
+   "finding": "The KEEP on the DEVICE_WORD line says its vocabulary is inert on Greek rows because no Revelation row can carry it truthfully. The kept substring itself holds 'son of man', and the same regex holds 'hand', 'mark', 'oath' and 'formula'. DEVICE_WORD is the only test of ':interior is permitted only when the annotation names the device' (line 140, re.I). In Revelation these are content words, so the gate is met by an annotation that merely quotes the text. An Ezekiel/Jeremiah device vocabulary still drives logic here, and the KEEP reason is false in part.",
+   "evidence": "Staged check_role_tokens.py lines 44-46 and 140; spec KEEP entry 'r\"dateline|son of man|transport|paseq|ketiv|qere'. MEASURED in Rev_web_clean.txt: 'son of man' in 2 verses (1:13, 14:14), 'mark' in 7 (13:16, 13:17, 14:9, 14:11, 16:2, 19:20 and one more), 'hand' in 24. The reason is true for the Hebrew words the adapter flagged (paseq, ketiv, qere, K/Q).",
+   "judgement": {
+    "options": [
+     "Amend the KEEP reason to say which words are live in Revelation and put the gate on the Fable end-review list; change no code now (behaviour stays Romans').",
+     "Replace DEVICE_WORD's predecessor words with Revelation's device vocabulary when rev_device_inventory.json lands (the Greek lane or the strategy decides the words).",
+     "Accept as landed: the gate was lexical in every earlier book and Romans carried the same line."
+    ]
+   }
+  }
+ ],
+ "observations_not_counted": [
+  "check_brief_vs_suite: 'its one numbering zone' against the offset map's 2 declared zones (wording).",
+  "_audit_book_token_transform: REV_TOKEN matches rev-round; 2 false signature lines over the 14 tools.",
+  "check_register: John's verbatim ruling vectors kept in the selftest without a line in report.json's fixtures.",
+  "check_role_tokens: sbl:Rev.12.18 can never carry WARRANT-onset or WARRANT-close at the 12:17/13:1 seam; missing from for_fable_end_review.",
+  "T2's report calls check_register's staged_file_stem class the artifact-referent arm.",
+  "E-19: T2's self-disclosed os.path.exists on an exact path in its OUT."
+ ],
+ "what_i_could_not_verify": [
+  "T2's selftest and synthetic-run results: this lane reads code and runs none of the tools (the other lane does).",
+  "That the spec was generated by gen_spec.py and never retyped; I measured the result instead (every fixture text equals its witness bytes).",
+  "That T2 wrote nowhere outside its OUT, and its counts of tool calls, stage runs and verification runs.",
+  "for_greek_lane details that depend on citation_sweep.py, check_marks.py or normalize_greek_in_json.py, which are not pinned here.",
+  "Romans' spec KEEP list against Revelation's, entry by entry; rom_lib.py, greek_lib.py and _adapt_tools_rom_spec.py were not read (not needed for a finding).",
+  "The 413-character Daniel vector and the rulings the lineage KEEPs cite.",
+  "check_atomic_isolation's STOP list definition (the KEEP says it is empty; not read)."
+ ],
+ "e19_selfreport": "I ran no listing, no glob and no recursive search, and tested no path for existence. Every file was opened by its exact path. I created my OUT directory with mkdir -p and wrote only inside it. One note: grep and sed were run on exact file paths only (a search inside named files, not of a directory).",
+ "method_note": "No pinned file was run. My scripts read the adapter's five regex assignments out of its source text and compiled those regexes; pass 1 and the residual rules were re-implemented in my own script. I did not use the Agent tool, git, a receipt or the registry.",
+ "tool_calls_used": 39,
+ "limit": "A blind check by code reading. Findings are input to the BOSS lane; nothing here accepts or rejects lane T2, and partial output is not acceptance. Evidence tiers are marked MEASURED (my scripts on pinned bytes) or REPORTED (T2's claim, not re-run)."
+}

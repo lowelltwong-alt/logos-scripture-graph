@@ -1,0 +1,16 @@
+# T1A1 (rev_p0_t1_accept_t1a1_a1#e1) - blind check of lane T1 by running the tools
+- Verdict: **not_fit** - 8 DEFECTs stand (5 medium, 3 low). None is in a line T1 changed; 7 sit in lines inherited unchanged from Romans, 1 in the amended DEVICE_WORD.
+- Inputs: 34/34 pinned digests match; 13/13 mirror copies byte-exact.
+- Stage: 2 of 2 staged files byte-identical to the landed ones; residual_count 0 (T1: 0). Stage runs used: 3 of 3 (one refused on my own quoting error, one to validate a correction).
+- Self-tests: _test_tools_rev.py rc 0, 516 checks, 0 failed (10 groups deferred to the marks lane); check_role_tokens --selftest installed 15/0 failed, T1's edited copy 17/0 failed; citation_sweep.py defines no self-test flag.
+- Adversarial rows: 731 sweep rows run, 53 with an unexpected verdict; 136 role-token rows through both copies, 1 unexpected.
+- As specified (0 unexpected): sbl:12:18 accepted, bare/web:/rp: refused; 13:1 on every face; the standing clause bound to RP 13:1 and SBLGNT 12:18 and refused across; ranges and spans whose end names no verse; all 22 chapter ends on 3 faces; SBLGNT signs; the 7 letter openings; 7:5-8; VISION at 6:2; all 14 claim families in their documented shapes.
+- D1 false RED: 'suspended' in a ref annotation (exact correction given, validated by a stage run: 516/516, one line changes).
+- D2 false RED: 'large letter' / 'small letter' (a letter is an epistle here). D3 false RED: an Old Testament number beside a Greek formula ('echoes Isa 6:3' -> 'claims a trisagion at 6:3').
+- D4 false GREEN: a range or list in a ref entry joined by an en dash, 'to', a comma or 'and' is not read (web:Rev.12.13-en-dash-Rev.12.18 passes).
+- D5 false GREEN: refs in prose are not checked unless a Greek quote binds to them (web:Rev.12.18 in prose passes); a wrong prose dual cite is counted but leaves status GREEN.
+- D6 (low) claim-arm reach; D7 (low) traceback on a null or non-string ref entry; D8 (low) DEVICE_WORD 'amen' passes 'amendment' (exact correction given).
+- check_tiling.py agreement: 66 spans; the two tools agree on every span whose end names no verse (33 of 33); 1 difference elsewhere (a single-verse span).
+- Predecessor facts: none drives logic in either staged file (_PA_PAIRS is inert lineage).
+- t1_check_t1a1.json sha256: 4099b9c66e057d5564ef2917fb6604b36cc4f6297f508ea01fcbf81da733e9d8
+- E-19: I ran no listing and no glob, and tested no path for existence.

@@ -1,0 +1,587 @@
+#!/usr/bin/env python3
+"""Build one Revelation Phase 0 lane's brief and launch message from its template, with the pin table MEASURED from disk.
+
+Ported 2026-12-09 from Rom/phase0_lanes/build_launch.py (its current state, digest recorded in the Revelation log; itself
+from John's, 1Cor's and Daniel's) by Rev/p0_scripts/port_build_launch.py. What changed, beyond the book constants:
+  - the exception set: SBLGNT alone prints 12:18 (the standing clause, third person), which WEB and RP print at the
+    head of 13:1 in the first person, so SBLGNT's 13:1 lacks that clause (web_greek_offset_map.json, 2 zones:
+    sbl_only_verse and sbl_split_remainder). Romans' doxology zone and empty WEB marker do not exist in Revelation;
+  - every lane (D, T2, S, T1, T3, C1, C2, T4, W0, K1, K2) is defined at once; a lane is built only when its template
+    exists;
+  - the zone sentences ({{ZONES}}, {{SPLIT}}, {{PMARKS}}) are derived at build time from web_greek_offset_map.json
+    and pmarks_Rev.json (John's corrective for describing a measured set by its range, kept);
+  - the sources and models are Romans' (Greek-bound, carrying John's and Romans' review-round amendments);
+  - SCR is this session's scratchpad.
+The launch message, the efficiency worker block, the EFFICIENCY-OUT line, the pin-row shape, the write-once rule, the
+relaunch rule and both checkers are Romans', unchanged; the message check runs as `--book Rev`.
+
+The brief's pin rows are the two-column shape `_brief_pin_check.py` parses: | `SP\\<path>` | `<64 hex>` |. The use line
+for each input sits in a separate list that carries no digest. The script is not the last command before a launch: the
+prelaunch gate is (E-69).
+
+usage: build_launch.py --lane D|T2|S|T1|T3|C1|C2|T4|W0|K1|K2 [--execution N]
+"""
+import argparse
+import hashlib
+import json
+import os
+import subprocess
+import sys
+from pathlib import Path
+
+sys.stdout.reconfigure(encoding="utf-8")
+HERE = Path(__file__).resolve().parent
+SP = HERE.parents[1]
+M8 = SP.parent
+sys.dont_write_bytecode = True
+sys.path.insert(0, str(SP / "campaign"))
+from _inflight_pin_guard import lands  # noqa: E402  one landing rule, shared with the pin guard
+from m8_execution_efficiency import worker_block  # noqa: E402  the efficiency launch contract
+LEDGER = M8 / "ERROR_PATTERN_LEDGER.v1.md"
+REC = SP / "Rev" / "rev_phase0_attempt_receipts.jsonl"
+STOPS = {"FAILED_BY_RUNTIME_WATCHDOG": "stopped by the runtime watchdog",
+         "FAILED_BY_API_SESSION_LIMIT": "stopped by the account's API session limit",
+         "FAILED_BY_API_WEEKLY_LIMIT": "stopped by the account's API weekly limit"}
+SCR = Path(r"C:\Users\lowel\AppData\Local\Temp\claude\s\436798171448\scratchpad\rev_p0")
+MIRROR = "READ; copy byte-exact to the same relative path under OUT\\mirror\\M8\\sp_durable"
+
+
+def _runs(refs):
+    """Compress Rev.C.V refs into C:V and C:V-V runs of consecutive verses within one chapter."""
+    out = []
+    for c, v in sorted(tuple(int(x) for x in r.split(".")[1:]) for r in refs):
+        if out and c == out[-1][2] and v == out[-1][3] + 1:
+            out[-1][2:] = [c, v]
+        else:
+            out.append([c, v, c, v])
+    return [("%d:%d" % (a, b)) if (a, b) == (c, d) else ("%d:%d-%d" % (a, b, d)) if a == c else
+            ("%d:%d-%d:%d" % (a, b, c, d)) for a, b, c, d in out]
+
+
+def _zone_text():
+    """Every zone sentence of the briefs and pins, MEASURED from web_greek_offset_map.json and pmarks_Rev.json."""
+    om = json.loads((SP / "Rev" / "web_greek_offset_map.json").read_text(encoding="utf-8"))
+    pm = json.loads((SP / "Rev" / "pmarks_Rev.json").read_text(encoding="utf-8"))
+    kinds = {}
+    for z in om["zones"]:
+        assert z["offset"] == 0, z
+        kinds.setdefault(z["kind"], []).append(z["ref"])
+    assert set(kinds) == {"sbl_only_verse", "sbl_split_remainder"}, sorted(kinds)
+    only, rem = kinds["sbl_only_verse"], kinds["sbl_split_remainder"]
+    assert sorted(only) == sorted(pm["sbl_only_verses"]) and sorted(rem) == sorted(pm["sbl_split_remainder"])
+    o_runs, r_runs = _runs(only), _runs(rem)
+    assert o_runs == ["12:18"] and r_runs == ["13:1"], (o_runs, r_runs)
+    zones = ("Numbering is at offset zero in every WEB verse, but it is NOT identity: `web_greek_offset_map.json` "
+             "declares `identity_throughout: %s` and `ref_offset_zero_throughout: %s`, with %d zones. %d is "
+             "`sbl_only_verse` (%s: SBLGNT prints a verse there that WEB and RP do not number). %d is "
+             "`sbl_split_remainder` (%s: SBLGNT's verse lacks the clause that WEB and RP print at its head). A WEB ref is "
+             "the RP ref, and the SBLGNT ref for every WEB verse. A bare, web: or rp: citation of %s names no verse; an "
+             "sbl: citation of %s is real. No dual is written anywhere."
+             % (str(om["identity_throughout"]).lower(), str(om["ref_offset_zero_throughout"]).lower(), len(om["zones"]),
+                len(only), o_runs[0], len(rem), r_runs[0], o_runs[0], o_runs[0]))
+    split = ("The 12:18 / 13:1 split: SBLGNT's %s reads the standing clause in the third person (kai estathe, 'and he "
+             "stood on the sand of the sea'). WEB and RP print that clause at the head of %s in the first person (RP "
+             "estathen; WEB 'Then I stood', whose footnote reads 'NU reads he stood'). SBLGNT's %s therefore opens at "
+             "kai eidon. Whether the clause closes the dragon narrative or opens the beast vision is a strategy "
+             "question, not a staging fact." % (o_runs[0], r_runs[0], r_runs[0]))
+    t = pm["tally"]
+    pmarks = ("`pmarks_Rev.json` carries:\n"
+              "  - %d RP verse-start pilcrows, plus %d mid-verse pilcrows in %d verses (one before 'Tade legei' in each "
+              "of the seven letters, two in each of 7:5-8; 2:1 and 3:1 carry no verse-start pilcrow);\n"
+              "  - %d WEB paragraph starts, plus %d mid-verse starts;\n"
+              "  - SBLGNT critical-sign sites at %d verses;\n"
+              "  - %d verses where RP and SBLGNT differ after skeletonisation;\n"
+              "  - %d WEB footnote verses."
+              % (t["rp_paragraph_starts"], t["rp_paragraph_midverse_sites"], t["rp_paragraph_midverse"],
+                 t["web_paragraph_starts"], t["web_paragraph_midverse"], t["sbl_variant_site_verses"],
+                 t["rp_sbl_difference_verses"], t["web_footnote_verses"]))
+    return {"{{ZONES}}": zones, "{{SPLIT}}": split, "{{PMARKS}}": pmarks}
+
+
+ZONE_TEXT = _zone_text()
+REV_FACE = [
+    ("Rev/Rev_rp.txt", MIRROR, "the primary Greek witness: Byzantine RP, one verse per line `Rev.C.V<TAB>text`, 404 "
+     "verses (no 12:18; its 13:1 opens with the standing clause); pilcrows removed and recorded in pmarks_Rev.json"),
+    ("Rev/Rev_sbl.txt", MIRROR, "the secondary Greek witness: SBLGNT, one verse per line, 405 verses (it alone prints "
+     "12:18); its inline critical signs U+2E00-U+2E03 are kept"),
+    ("Rev/Rev_web_clean.txt", MIRROR, "the WEB text, cleaned from Rev_web.usfm by _stage_phase0_rev.py: chapter "
+     "banners, `[v] N` verse lines, `¶` paragraph lines and poetry continuation lines (no empty verse marker)"),
+    ("Rev/pmarks_Rev.json", MIRROR, "the mark evidence: RP pilcrows (verse-start and mid-verse), WEB paragraph starts, "
+     "SBLGNT sign sites, RP/SBL skeleton differences, WEB footnote verses, the SBLGNT-only 12:18 and its split "
+     "remainder 13:1"),
+    ("Rev/web_greek_offset_map.json", MIRROR, "the WEB/Greek crosswalk: ref offset zero throughout but NOT identity; "
+     "its zones are 12:18, printed by SBLGNT alone, and 13:1, SBLGNT's split remainder"),
+    ("Rev/verse_inventory.json", MIRROR, "the verse counts per chapter, declared on the WEB face (404 in 22 chapters)"),
+    ("Rev/web_greek_verse_check.json", MIRROR, "per-chapter WEB, RP and SBL counts"),
+]
+LIBS = [
+    ("Rev/tools/rev_lib.py", MIRROR + "; your code imports the mirror copy, running python -B; never run its "
+     "selftest (the orchestrator ran it: 30/30 GREEN)",
+     "the Revelation library: verse order, faces, refs, the 12:18 and 13:1 zones, witness loaders, collation and the "
+     "Greek skeleton"),
+    ("../greek_substrate/tools/greek_lib.py", MIRROR + " (that is, OUT\\mirror\\M8\\greek_substrate\\tools); READ in "
+     "ranges; never call its load_* functions", "the Greek substrate library rev_lib re-exports: nfc, strip_accents, "
+     "skeleton, bounded_find, collate_greek"),
+]
+SOURCE = "READ ONLY - NEVER RUN; " + MIRROR[len("READ; "):] + " (your adapter reads the copy)"
+PORT_CANDIDATES = ["check_web_quotes.py", "check_refs_mirror.py", "check_universals.py", "cap_sweep.py",
+                   "check_register.py", "check_role_tokens.py", "check_tiling.py", "check_placeholders.py",
+                   "check_brief_vs_suite.py", "ngram7.py", "_punct_boundary_sweep.py", "check_atomic_isolation.py",
+                   "sweep.py", "_audit_book_token_transform.py"]
+COMMON = [
+    ("campaign/grader_models.v1.json", "READ", "the grader carrier: the OW-25 fallback model and its statement"),
+    ("campaign/REVIEWER_CONTINUATION_CONTRACT.v1.md", "READ whole", "the continuation contract the efficiency block "
+     "names"),
+    ("../ERROR_PATTERN_LEDGER.v1.md", "READ lines 3412-3434 only", "the M8 ledger: OW-36, the owner's grant for this book"),
+]
+K2_TOOLS = [  # every tool TOOLKIT.md's "Staged tools" section names, with the adapter and its specs
+    ("run_validator_suite.py", "the suite runner"), ("citation_sweep.py", "the citation sweep"),
+    ("normalize_greek_in_json.py", "the Greek normalizer"), ("check_marks.py", "the mark checker"),
+    ("check_role_tokens.py", "the role-token member"), ("check_brief_vs_suite.py", "the brief-versus-suite checker"),
+    ("check_placeholders.py", "the placeholder member"), ("ngram7.py", "the 7-gram member"),
+    ("cap_sweep.py", "the whole-chapter cap sweep"), ("rev_lib.py", "the shared library"),
+    ("_toolkit_selfcheck.py", "the toolkit selfcheck"), ("_test_tools_rev.py", "the T1 fixture test"),
+    ("_test_marks_tools_rev.py", "the T3 fixture test"), ("check_web_quotes.py", "a suite member"),
+    ("check_refs_mirror.py", "a suite member"), ("check_universals.py", "a suite member"),
+    ("check_register.py", "a suite member"), ("check_tiling.py", "a tool named in the toolkit"),
+    ("sweep.py", "a tool named in the toolkit"), ("check_atomic_isolation.py", "a tool named in the toolkit"),
+    ("_punct_boundary_sweep.py", "a tool named in the toolkit"),
+    ("_audit_book_token_transform.py", "a tool named in the toolkit"),
+    ("_adapt_tools_rev.py", "the adapter that ported the tools"), ("_adapt_tools_rev_spec.py", "its base spec"),
+    ("_adapt_tools_rev_spec_t1.py", "lane T1's extra spec"), ("_adapt_tools_rev_spec_t3.py", "lane T3's extra spec"),
+]
+REVLIB_USE = ("READ; you may import it in place, running python -B; never run its selftest", "the Revelation library: verse "
+              "order, faces, refs, the 12:18 and 13:1 zones, witness loaders and the Greek skeleton")
+GREEK_READ = ("../greek_substrate/tools/greek_lib.py", "READ in ranges; rev_lib loads it at import time; never call its "
+              "load_* functions", "the Greek substrate library")
+LANES = {
+    "D": {
+        "attempt": "rev_p0_device_inventory_a1",
+        "pins": [
+            ("Rom/_build_device_inventory_rom.py", "READ ONLY - NEVER RUN; in ranges",
+             "Romans' builder: the model of form, not of content"),
+            ("Rom/rom_device_inventory.json", "READ, through a script of yours",
+             "the Romans inventory it wrote: the model of the key set"),
+            ("Rom/tools/citation_sweep.py", "READ ONLY - NEVER RUN; lines 44-55, 320-420, 565-580, 735-760 and 795-820 only",
+             "the device arm that consumes the inventory's constants"),
+        ] + REV_FACE + LIBS + COMMON,
+    },
+    "T2": {
+        "attempt": "rev_p0_toolport_t2_a1",
+        "pins": [
+            ("Rev/tools/_adapt_tools_rev.py", MIRROR + "; PROTECTED: never modify it; RUN only the mirror copy, as "
+             "`python -B OUT\\mirror\\M8\\sp_durable\\Rev\\tools\\_adapt_tools_rev.py --stage OUT\\stage`, never "
+             "with --install", "the orchestrator's Revelation adapter: it imports your spec from beside itself and reads its "
+             "sources from the mirror's Rom\\tools"),
+            ("Rom/tools/_adapt_tools_rom.py", "READ ONLY - NEVER RUN", "Romans' adapter: the predecessor of the one you "
+             "are given"),
+            ("Rom/tools/_adapt_tools_rom_spec.py", "READ ONLY - NEVER RUN; in ranges", "Romans' base spec: the model of "
+             "shape for yours"),
+            ("Rom/tools/rom_lib.py", "READ ONLY - NEVER RUN; in ranges", "the Romans library the candidates import"),
+            ("Rom/tools/TOOLKIT.md", "READ lines 210-242 only", "Romans' toolkit's own account of its tools"),
+            ("Rom/tools/run_validator_suite.py", "READ ONLY - NEVER RUN", "Romans' suite: its member list, which a "
+             "later lane ports; you only classify its members"),
+            ("Rom/rom_device_inventory.json", "READ, through a script of yours", "the Romans device inventory: the key "
+             "set for ngram7's synthetic inventory"),
+        ] + [("Rom/tools/" + t, SOURCE, "a candidate to port") for t in PORT_CANDIDATES] + REV_FACE + LIBS + COMMON,
+    },
+    "S": {
+        "attempt": "rev_strategy_a1",
+        "work": "writing the book strategy, the planning record every later Revelation writer and checker reads",
+        "pins": [
+            ("Rom/book_strategy_Rom.md", "READ lines 1-108; lines 109-253 only as needed", "Romans' final strategy: the "
+             "model of form only, never of content (E-65)"),
+            ("../BIBLE_CHUNKING_METHOD.v9.md", "READ lines 157-352, 562-689 and 690-997 only", "the cross-generation "
+             "method record (that is, M8\\BIBLE_CHUNKING_METHOD.v9.md)"),
+            ("Rev/rev_start_readiness.v1.json", "READ whole", "the Revelation readiness record: track, authority, "
+             "numbering, lens kinds and the prepared scrutiny targets"),
+            ("campaign/hardness_batch_04.json", "READ lines 258-290 only", "the hardness scorer's Revelation entry"),
+            ("Rev/_validate_strategy_rev.py", "READ; RUN only as `python -B SP\\Rev\\_validate_strategy_rev.py "
+             "--md OUT\\book_strategy_Rev.md --plan OUT\\strategy_plan_Rev.json` (it writes nothing)",
+             "the strategy validator"),
+            ("Rev/rev_device_inventory.json", "READ, through scripts of yours", "the Revelation device inventory, with "
+             "its for_fable_end_review items"),
+        ] + [(r, "READ, through scripts of yours that print counts and short slices", w) for r, _u, w in REV_FACE] + [
+            ("Rev/tools/rev_lib.py", "READ in ranges; your scripts may import it in place, running python -B; never "
+             "run its selftest", REVLIB_USE[1]),
+            ("../greek_substrate/tools/greek_lib.py", "READ in ranges; rev_lib loads it at import time; never call "
+             "its load_* functions", "the Greek substrate library: nfc, strip_accents, skeleton, bounded_find"),
+        ] + COMMON,
+    },
+    "T1": {
+        "attempt": "rev_p0_toolport_t1_a1",
+        "pins": [
+            ("Rom/tools/citation_sweep.py", "READ ONLY - NEVER RUN; in ranges; the installed adapter reads it in place",
+             "the Romans source of citation_sweep.py"),
+            ("Rom/tools/_test_tools_rom.py", "READ ONLY - NEVER RUN; in ranges; the installed adapter reads it in "
+             "place (RENAME)", "the Romans source of _test_tools_rev.py"),
+            ("Rom/tools/rom_lib.py", "READ ONLY - NEVER RUN; in ranges", "the Romans library both sources import"),
+            ("Rom/tools/TOOLKIT.md", "READ lines 45-109 only", "Romans' fabrication classes, disclosure inventories and "
+             "device spine"),
+            ("Rom/rom_device_inventory.json", "READ, through a script of yours", "the Romans inventory the device arm "
+             "reads: the model of the key set"),
+            ("Rev/tools/_adapt_tools_rev.py", "READ whole; RUN only as `python -B SP\\Rev\\tools\\_adapt_tools_rev.py "
+             "--stage OUT\\stage --extra-spec OUT\\spec_t1.py` from cwd SP, never with --install", "the installed "
+             "adapter, the orchestrator's"),
+            ("Rev/tools/_adapt_tools_rev_spec.py", "READ whole; the adapter imports it", "the base spec: the model of "
+             "shape for yours"),
+            ("Rev/tools/check_web_quotes.py", MIRROR + "; run only by the test", "an installed Revelation tool the ported "
+             "test runs"),
+            ("Rev/tools/check_register.py", MIRROR + "; run only by the test", "an installed Revelation tool the ported "
+             "test runs"),
+            ("Rev/rev_device_inventory.json", MIRROR + "; the only source of the device constants",
+             "the Revelation device inventory (WEB face, equal to RP verse for verse; SBLGNT also prints 12:18)"),
+            ("../greek_substrate/tools/citation_sweep.py", "READ ONLY - NEVER RUN", "the substrate's Greek citation "
+             "sweep: the model for the quote binding and its tier-overclaim rule"),
+            ("../greek_substrate/tools/collate.py", "READ ONLY - NEVER RUN", "the substrate's collation front end"),
+        ] + REV_FACE + LIBS + COMMON,
+    },
+    "T3": {
+        "attempt": "rev_p0_toolport_t3_a1",
+        "pins": [
+            ("Rom/tools/check_marks.py", "READ ONLY - NEVER RUN; in ranges; the installed adapter reads it in place",
+             "the Romans source of check_marks.py"),
+            ("Rom/tools/normalize_greek_in_json.py", "READ ONLY - NEVER RUN; in ranges; the installed adapter reads "
+             "it in place", "the Romans source of the Greek normalizer"),
+            ("Rom/tools/run_validator_suite.py", "READ ONLY - NEVER RUN; in ranges; the installed adapter reads it in "
+             "place", "the Romans source of the suite runner"),
+            ("Rom/tools/_test_marks_tools_rom.py", "READ ONLY - NEVER RUN; in ranges; the installed adapter reads it "
+             "in place (RENAME)", "the Romans source of _test_marks_tools_rev.py"),
+            ("Rom/tools/rom_lib.py", "READ ONLY - NEVER RUN; in ranges", "the Romans library the sources import"),
+            ("Rom/tools/TOOLKIT.md", "READ lines 25-109 and 243-257 only", "Romans' book facts, numbering, witnesses, "
+             "fabrication classes, and encoding notes"),
+            ("Rom/pmarks_Rom.json", "READ, through a script of yours", "the Romans mark inventory: the model of the key "
+             "set check_marks reads"),
+            ("Rev/tools/_adapt_tools_rev.py", "READ whole; RUN only as `python -B SP\\Rev\\tools\\_adapt_tools_rev.py "
+             "--stage OUT\\stage --extra-spec OUT\\spec_t3.py` from cwd SP, never with --install", "the installed "
+             "adapter, the orchestrator's"),
+            ("Rev/tools/_adapt_tools_rev_spec.py", "READ whole; the adapter imports it", "the base spec: the model of "
+             "shape for yours"),
+        ] + [("Rev/tools/" + t, MIRROR + "; run only by the suite or the test", w) for t, w in (
+            ("check_web_quotes.py", "a suite member (installed by T2)"),
+            ("check_refs_mirror.py", "a suite member (installed by T2)"),
+            ("check_universals.py", "a suite member (installed by T2)"),
+            ("ngram7.py", "a suite member (installed by T2)"),
+            ("cap_sweep.py", "a suite member (installed by T2)"),
+            ("check_register.py", "a suite member (installed by T2)"),
+            ("check_role_tokens.py", "a suite member (installed by T2); with no role_tokens_phase.json it takes the "
+             "post phase"),
+            ("check_placeholders.py", "a suite member (installed by T2)"))] + [
+            ("Rev/tools/check_brief_vs_suite.py", MIRROR + "; run only as --selftest against your staged suite",
+             "the brief-versus-suite checker (installed by T2)"),
+            ("Rev/rev_device_inventory.json", MIRROR + "; ngram7 reads it", "the Revelation device inventory"),
+            ("../greek_substrate/tools/normalize_greek_in_json.py", "READ ONLY - NEVER RUN", "the substrate's Greek "
+             "normalizer: the model for yours"),
+        ] + REV_FACE + LIBS + COMMON,
+    },
+    # the two blind strategy checks (OW-19); built only after S lands and its candidate is copied, byte-exact, to
+    # Rev/strategy_candidate/
+    "C1": {
+        "attempt": "rev_strategy_check_c1_a1",
+        "work": "checking, against the book's own bytes, a plan for how it divides into units for later annotation",
+        "pins": [
+            ("Rev/strategy_candidate/book_strategy_Rev.a1.md", "READ, through scripts of yours", "the candidate strategy"),
+            ("Rev/strategy_candidate/strategy_plan_Rev.a1.json", "READ", "the candidate's plan"),
+            ("Rev/_validate_strategy_rev.py", "RUN only as `python -B SP\\Rev\\_validate_strategy_rev.py --md "
+             "SP\\Rev\\strategy_candidate\\book_strategy_Rev.a1.md --plan "
+             "SP\\Rev\\strategy_candidate\\strategy_plan_Rev.a1.json` (it writes nothing); READ",
+             "the strategy validator"),
+            ("Rev/rev_device_inventory.json", "READ, through scripts of yours", "the Revelation device inventory, with "
+             "its for_fable_end_review items"),
+        ] + [(r, "READ, through scripts of yours", w) for r, _u, w in REV_FACE] + [
+            ("Rev/tools/rev_lib.py",) + REVLIB_USE, GREEK_READ,
+            ("Rev/rev_start_readiness.v1.json", "READ whole", "the prepared scrutiny targets and lens kinds"),
+            ("campaign/hardness_batch_04.json", "READ lines 258-290 only", "the Revelation hardness entry and its "
+             "boundary risks"),
+        ] + COMMON,
+    },
+    "C2": {
+        "attempt": "rev_strategy_check_c2_a1",
+        "work": "checking, against a first-hand reading of the book's text, a plan for how it divides into units for "
+                "later annotation",
+        "pins": [(r, "READ, through scripts of yours, in Stage A", w) for r, _u, w in REV_FACE[:4]] + [
+            (r, "READ", w) for r, _u, w in REV_FACE[4:6]] + [
+            ("Rev/tools/rev_lib.py",) + REVLIB_USE, GREEK_READ,
+            ("Rev/strategy_candidate/book_strategy_Rev.a1.md", "READ in Stage B only, through scripts of yours",
+             "the candidate strategy"),
+            ("Rev/strategy_candidate/strategy_plan_Rev.a1.json", "READ in Stage B only", "the candidate's plan"),
+            ("campaign/hardness_batch_04.json", "READ lines 258-290 only, in Stage B only",
+             "the Revelation hardness entry, with its contested readings"),
+            ("Rev/rev_start_readiness.v1.json", "READ whole, in Stage B only", "the prepared scrutiny targets"),
+        ] + COMMON,
+    },
+    # the two blind toolkit reviews (OW-19): K1 checks figures against the bytes, K2 contracts against the source
+    "T4": {
+        "attempt": "rev_p0_toolkit_t4_a1",
+        "work": "porting a verification toolkit's generator and selfcheck onto the book's own bytes",
+        "pins": [
+            ("Rom/tools/gen_toolkit_rom.py", "READ ONLY - NEVER RUN; read whole once", "the Romans toolkit generator"),
+            ("Rom/tools/_toolkit_selfcheck.py", "READ ONLY - NEVER RUN; read whole once", "the Romans toolkit selfcheck"),
+            ("Rom/tools/TOOLKIT.md", "READ, in ranges", "the Romans toolkit the generator wrote: the model of output"),
+        ] + [(r, MIRROR + "; read through scripts of yours that print counts and short slices", w)
+             for r, _u, w in REV_FACE] + [
+            ("Rev/rev_stage_report.json", MIRROR, "the staging report"),
+            ("Rev/rev_device_inventory.json", MIRROR, "the Revelation device inventory (WEB face; offset zero, not "
+             "identity)"),
+            ("Rev/book_strategy_Rev.md", MIRROR, "the reconciled, accepted strategy"),
+            ("Rev/strategy_plan_Rev.json", MIRROR, "the reconciled, accepted strategy's plan"),
+            ("Rev/_validate_strategy_rev.py", MIRROR + "; never run", "the strategy validator"),
+        ] + [("Rev/tools/" + t, MIRROR + "; read in ranges; run only by your selfcheck if its Rom model runs it",
+              "an installed Revelation tool the toolkit describes") for t in (
+            "run_validator_suite.py", "citation_sweep.py", "normalize_greek_in_json.py", "check_marks.py",
+            "check_web_quotes.py", "check_refs_mirror.py", "check_universals.py", "cap_sweep.py", "check_register.py",
+            "check_role_tokens.py", "check_tiling.py", "check_placeholders.py", "check_brief_vs_suite.py", "ngram7.py",
+            "_punct_boundary_sweep.py", "check_atomic_isolation.py", "sweep.py", "_audit_book_token_transform.py",
+            "_test_tools_rev.py", "_test_marks_tools_rev.py", "_adapt_tools_rev.py", "_adapt_tools_rev_spec.py",
+            "_adapt_tools_rev_spec_t1.py", "_adapt_tools_rev_spec_t3.py")] + [
+            ("Rev/tools/rev_lib.py", MIRROR + "; your scripts may import it in place, running python -B; never run "
+             "its selftest", REVLIB_USE[1]),
+            ("../greek_substrate/tools/greek_lib.py", "READ in ranges; copy byte-exact to "
+             "OUT\\mirror\\M8\\greek_substrate\\tools\\greek_lib.py; never call its load_* functions",
+             "the Greek substrate library: nfc, strip_accents, skeleton"),
+        ] + COMMON,
+    },
+    "W0": {
+        "attempt": "rev_writer_tooling_w0_a1",
+        "work": "porting a part validator, its must-fail harness, a writer brief builder and receipt scripts onto the "
+                "book's own strategy and bytes",
+        "pins": [
+            ("Rom/writer_lanes/" + f, "READ ONLY - NEVER RUN; read whole once", w) for f, w in (
+                ("_validate_writer_part_rom.py", "the Romans part validator"),
+                ("_test_validate_writer_part_rom.py", "its must-fail harness"),
+                ("BRIEF_W.template.md", "the Romans writer brief template"),
+                ("build_writer_launch.py", "the Romans writer brief builder"),
+                ("append_launch_row.py", "the Romans writer launch-receipt script"),
+                ("append_landing_row.py", "the Romans writer landing-receipt script"))
+        ] + [
+            ("Rom/book_strategy_Rom.md", "READ the §6, §9 and §10 ranges only", "Romans' strategy: the model the "
+             "Rom validator implements"),
+        ] + [(r, MIRROR + "; read through scripts of yours that print counts and short slices", w)
+             for r, _u, w in REV_FACE] + [
+            ("Rev/rev_device_inventory.json", MIRROR, "the Revelation device inventory (WEB face; offset zero, not "
+             "identity)"),
+            ("Rev/tools/TOOLKIT.md", MIRROR + "; read in ranges", "the Revelation verification toolkit (selfcheck GREEN)"),
+            ("Rev/book_strategy_Rev.md", MIRROR + "; read whole once", "the BINDING Revelation strategy (accepted): §6 unit "
+             "types, §9 parts, §10 self-checks C1-C10"),
+            ("Rev/strategy_plan_Rev.json", MIRROR, "the Revelation strategy plan (accepted): parts, cal_no_onset, zones"),
+            ("Rev/phase0_lanes/build_launch.py", MIRROR + "; never run; your builder imports the mirror copy",
+             "the Revelation Phase 0 builder: MESSAGE, write_once, sha, LEDGER, COMMON, STOPS, M8 and the imports"),
+        ] + [("campaign/" + f, MIRROR + "; run only on mirror paths", w) for f, w in (
+            ("_inflight_pin_guard.py", "the in-flight pin guard (the builder imports lands from it)"),
+            ("m8_execution_efficiency.py", "the efficiency launch contract (worker_block)"),
+            ("_brief_pin_check.py", "the brief pin check"),
+            ("_launch_message_check.py", "the E-62 launch-message check"))
+        ] + [("Rev/tools/" + t, MIRROR + "; read in ranges; run only on fixtures in the mirror",
+              "an installed Revelation tool the writer tooling calls or pins") for t in (
+            "run_validator_suite.py", "check_tiling.py", "citation_sweep.py", "normalize_greek_in_json.py",
+            "check_web_quotes.py", "check_refs_mirror.py", "check_marks.py", "check_universals.py", "ngram7.py",
+            "cap_sweep.py", "check_register.py", "check_role_tokens.py", "check_placeholders.py")] + [
+            ("Rev/tools/rev_lib.py", MIRROR + "; your code imports the mirror copy, running python -B; never run its "
+             "selftest", "the Revelation library"),
+            ("../greek_substrate/tools/greek_lib.py", "READ in ranges; copy byte-exact to "
+             "OUT\\mirror\\M8\\greek_substrate\\tools\\greek_lib.py; never call its load_* functions",
+             "the Greek substrate library rev_lib loads"),
+        ] + COMMON,
+    },
+    "K1": {
+        "attempt": "rev_toolkit_review_k1_a1",
+        "work": "checking, against the book's own bytes, the figures and rules of a verification toolkit",
+        "pins": [
+            ("Rev/tools/TOOLKIT.md", "READ, through scripts of yours that print counts and short slices",
+             "the toolkit under review"),
+        ] + [(r, "READ, through scripts of yours that print counts and short slices", w) for r, _u, w in REV_FACE] + [
+            ("Rev/Rev_web.usfm", "READ, through scripts of yours", "the WEB source the clean extract was cut from"),
+            ("Rev/rev_stage_report.json", "READ", "the staging report the Data files table cites"),
+            ("Rev/rev_device_inventory.json", "READ, through scripts of yours", "the Revelation device inventory "
+             "(WEB face; ref offset zero, not identity)"),
+            ("Rev/book_strategy_Rev.md", "READ, through scripts of yours", "the reconciled strategy"),
+            ("Rev/strategy_plan_Rev.json", "READ", "the reconciled strategy's plan"),
+            ("Rev/_validate_strategy_rev.py", "READ; RUN only as `python -B SP\\Rev\\_validate_strategy_rev.py "
+             "--md SP\\Rev\\book_strategy_Rev.md --plan SP\\Rev\\strategy_plan_Rev.json` (it writes nothing)",
+             "the strategy validator"),
+            ("Rev/tools/rev_lib.py", "READ; your scripts may import it in place, running python -B; never run its "
+             "selftest", REVLIB_USE[1]),
+            ("../greek_substrate/tools/greek_lib.py", "READ in ranges; rev_lib loads it by exact path; never call its "
+             "load_* functions and never run it", "the Greek substrate library: nfc, strip_accents, skeleton"),
+        ] + COMMON,
+    },
+    "K2": {
+        "attempt": "rev_toolkit_review_k2_a1",
+        "work": "checking, against the tools' source code, the contracts a verification toolkit states for its tools",
+        "pins": [
+            ("Rev/tools/TOOLKIT.md", "READ in ranges", "the toolkit under review"),
+        ] + [("Rev/tools/" + t, "READ ONLY - NEVER RUN; in ranges", w) for t, w in K2_TOOLS] + [
+            ("../greek_substrate/tools/greek_lib.py", "READ ONLY - NEVER RUN; in ranges", "the Greek substrate library "
+             "rev_lib loads by exact path: nfc, strip_accents, skeleton, collate_greek"),
+            ("Rev/rev_device_inventory.json", "READ, through scripts of yours", "the device inventory ngram7.py "
+             "reads its keys from"),
+            ("campaign/_cure_verification.py", "READ ONLY - NEVER RUN; in ranges", "the tool a standing rule names"),
+            ("campaign/_launch_message_check.py", "READ ONLY - NEVER RUN; in ranges", "the tool a standing rule names"),
+        ] + COMMON,
+    },
+}
+# OW-42 (2026-12-09): Revelation runs on a Fable mesh. Fable lanes architect, check and rule; Opus lanes build and are
+# checked by Fable. The MESSAGE's model sentence is per lane: model_line, defaulting to OPUS_LINE.
+OPUS_LINE = ("This lane runs on claude-opus-5-5 as bounded build work; under OW-42 (Revelation's Fable mesh, ledger "
+             "line 3974 onward) a Fable lane checks it.")
+FABLE_CHECK_LINE = ("Under OW-42 (Revelation's Fable mesh, superseding OW-25 for this book; ledger line 3974 onward) "
+                    "this lane runs on Fable as a blind CHECKER; a Fable BOSS lane rules on its findings.")
+D_LANDED = [
+    ("Rev/phase0_landed/D/_build_device_inventory_rev.py", "READ whole; RUN only as `python -B` on it with `--root "
+     "SP\\Rev --out OUT\\rerun\\rev_device_inventory.json`, or `--root SP\\Rev --selftest`; it reads SP\\Rev and writes "
+     "only the --out file", "lane D's builder, as landed (byte copy of its OUT file)"),
+    ("Rev/phase0_landed/D/rev_device_inventory.json", "READ, through scripts of yours that print counts and short "
+     "slices", "lane D's inventory, as landed"),
+    ("Rev/phase0_landed/D/report.json", "READ, through scripts of yours", "lane D's own report: the claims to test"),
+    ("Rev/phase0_lanes/BRIEF_D.md", "READ whole", "the contract lane D worked to"),
+]
+DA_WORK = "checking a landed device inventory and its builder against their contract and the bytes"
+LANES["DA1"] = {"attempt": "rev_p0_d_accept_da1_a1", "work": DA_WORK, "model": "fable", "model_line": FABLE_CHECK_LINE,
+                "pins": D_LANDED + REV_FACE + LIBS + COMMON}
+LANES["DA2"] = {"attempt": "rev_p0_d_accept_da2_a1", "work": DA_WORK, "model": "fable", "model_line": FABLE_CHECK_LINE,
+                "pins": D_LANDED + REV_FACE + LIBS + COMMON}
+# OW-42 BOSS lanes: a Fable lane rules on a pair of blind check lanes. Their outputs are installed as landed copies
+# under Rev/phase0_landed/<lane>/ before the boss brief is built.
+FABLE_BOSS_LINE = ("Under OW-42 (Revelation's Fable mesh, superseding OW-25 for this book; ledger line 3974 onward) "
+                   "this lane runs on Fable as the BOSS: it rules, and the orchestrator applies and byte-verifies.")
+DB_WORK = "ruling on two blind checks of a landed device inventory and its builder"
+LANES["DB"] = {"attempt": "rev_p0_d_ruling_db_a1", "work": DB_WORK, "model": "fable", "model_line": FABLE_BOSS_LINE,
+               "pins": D_LANDED + [
+                   ("Rev/phase0_landed/DA1/d_check_da1.json", "READ, through scripts of yours",
+                    "check lane DA1's findings (by the bytes), as landed"),
+                   ("Rev/phase0_landed/DA1/final_message.md", "READ whole", "check lane DA1's final message"),
+                   ("Rev/phase0_landed/DA2/d_check_da2.json", "READ, through scripts of yours",
+                    "check lane DA2's findings (by the code), as landed"),
+                   ("Rev/phase0_landed/DA2/final_message.md", "READ whole", "check lane DA2's final message"),
+                   ("Rev/phase0_lanes/BRIEF_DA1.md", "READ whole", "the brief DA1 worked to"),
+                   ("Rev/phase0_lanes/BRIEF_DA2.md", "READ whole", "the brief DA2 worked to"),
+               ] + REV_FACE + LIBS + COMMON}
+# OW-42: the two blind Fable check lanes on lane T2. Their pins are T2's landed outputs plus every input T2 was given.
+T2_TOOLS = ("_audit_book_token_transform.py", "_punct_boundary_sweep.py", "cap_sweep.py", "check_atomic_isolation.py",
+            "check_brief_vs_suite.py", "check_placeholders.py", "check_refs_mirror.py", "check_register.py",
+            "check_role_tokens.py", "check_tiling.py", "check_universals.py", "check_web_quotes.py", "ngram7.py",
+            "sweep.py")
+T2_LANDED = [
+    ("Rev/phase0_landed/T2/_adapt_tools_rev_spec.py", "READ whole; where your brief builds a mirror, copy byte-exact to "
+     "OUT\\mirror\\M8\\sp_durable\\Rev\\tools\\_adapt_tools_rev_spec.py", "lane T2's spec, as landed"),
+] + [("Rev/phase0_landed/T2/stage/" + t, "READ; never run this copy", "lane T2's staged " + t + ", as landed")
+     for t in T2_TOOLS] + [
+    ("Rev/phase0_landed/T2/adapter_report.json", "READ, through scripts of yours", "the adapter's report on T2's final "
+     "stage, as landed (stored LF-normalized: the raw stdout capture carried CRLF)"),
+    ("Rev/phase0_landed/T2/report.json", "READ, through scripts of yours", "lane T2's own report: the claims to test"),
+    ("Rev/phase0_landed/T2/final_message.md", "READ whole", "lane T2's final message"),
+    ("Rev/phase0_lanes/BRIEF_T2.md", "READ whole", "the contract lane T2 worked to"),
+]
+TA_WORK = "checking a landed tool-adapter spec and fourteen ported checking tools against their contract and sources"
+LANES["TA1"] = {"attempt": "rev_p0_t2_accept_ta1_a1", "work": TA_WORK, "model": "fable", "model_line": FABLE_CHECK_LINE,
+                "pins": T2_LANDED + [
+                    ("Rev/phase0_landed/D/rev_device_inventory.json", "READ; copy byte-exact to OUT\\mirror\\M8\\"
+                     "sp_durable\\Rev\\rev_device_inventory.json for ngram7 (lane D's inventory is not yet accepted)",
+                     "lane D's device inventory, as landed"),
+                ] + LANES["T2"]["pins"]}
+LANES["TA2"] = {"attempt": "rev_p0_t2_accept_ta2_a1", "work": TA_WORK, "model": "fable", "model_line": FABLE_CHECK_LINE,
+                "pins": T2_LANDED + LANES["T2"]["pins"]}
+MESSAGE = """RESEARCH CONTEXT (E-13 preamble): this is scholarly text-structure research on the Greek New Testament (the Apocalypse, \
+the book of Revelation, in Greek with a public-domain English translation) for a study corpus: {work}. \
+Quotations are short, sliced from public witnesses (Robinson-Pierpont Byzantine text, Unlicense; SBLGNT, CC BY 4.0; \
+World English Bible, public domain), and carry their attribution.
+
+AUTHORITY (OW-36; it travels in this message, per OW-11-h). The owner authorized this Opus orchestration and its \
+subagents for six books: 1 Corinthians, John, Romans, Revelation, Hebrews and Matthew. The owner's answer, verbatim: \
+"Your six-book queue (Recommended)". authorization_ref: lowell_chat_2026-10-14_m8_opus_orchestration_six_book_queue. \
+You may verify this in the ledger {ledger} (OW-36, lines 3412-3434; read that range only). {model_line} Within that grant this subagent writes only in its own OUT \
+directory. It never runs git, never writes a receipt and never touches the registry.
+
+BRIEF: {brief} sha256 {sha}
+First verify that the brief's sha256 equals the digest above. A mismatch is a hard stop: report it and stop. Then read \
+the brief whole and execute it. The brief is binding on scope, inputs, budget and outputs.
+
+{efficiency}EFFICIENCY-OUT: {out}
+
+E-19: Never run any existence check, listing, glob or recursive search, whether on SP, on OUT or anywhere else. Every \
+path you need is written in the brief; open each by that exact path. State in your final message that you ran no \
+listing and no glob.
+"""
+# The six names are the owner's option text (ledger OW-36), never book-swapped: a port swap once turned them into
+# "1 Corinthians, Rom, Revelation, Revelation" and the launch message check did not catch it (2026-12-09, unlaunched).
+if "six books: 1 Corinthians, John, Romans, Revelation, Hebrews and Matthew." not in MESSAGE:
+    raise SystemExit("REFUSED: the OW-36 book list in MESSAGE is damaged")
+WORK = "counting the book's structural signals and porting deterministic checking tools"
+
+
+def sha(b):
+    return hashlib.sha256(b).hexdigest()
+
+
+def write_once(p, data):
+    if p.exists() and p.read_bytes() != data:
+        raise SystemExit("REFUSED: %s exists and differs" % p)
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_bytes(data)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--lane", required=True, choices=sorted(LANES))
+    ap.add_argument("--execution", type=int, default=1,
+                    help="N > 1 writes BRIEF_<L>_e<N>.md and launch_message_<L>_e<N>.txt naming execution #e<N>")
+    args = ap.parse_args()
+    L, N = args.lane, args.execution
+    if N < 1:
+        raise SystemExit("REFUSED: --execution must be >= 1")
+    spec = LANES[L]
+    tag = "" if N == 1 else "_e%d" % N
+    out = SCR / ("lane_" + L + tag)
+    rows = ["| input | sha256 |", "|---|---|"]
+    uses = ["", "How you may use each input:", ""]
+    for rel, use, what in spec["pins"]:
+        p = (SP / rel).resolve()
+        win = "SP\\" + rel.replace("/", "\\")
+        rows.append("| `%s` | `%s` |" % (win, sha(p.read_bytes())))
+        uses.append("- `%s`: %s. %s." % (win, use, what[0].upper() + what[1:]))
+    eff = worker_block(M8)
+    tpl = (HERE / ("BRIEF_%s.template.md" % L)).read_text(encoding="utf-8")
+    for k, v in ZONE_TEXT.items():
+        tpl = tpl.replace(k, v)
+    body = (tpl.replace("{{SP}}", str(SP)).replace("{{M8}}", str(M8)).replace("{{OUT}}", str(out))
+            .replace("{{PINS}}", "\n".join(rows + uses))
+            .replace("{{EFFICIENCY}}", eff + "EFFICIENCY-OUT: %s\n" % out))
+    if "{{" in body:
+        raise SystemExit("REFUSED: an unfilled placeholder remains")
+    if N > 1:
+        e1 = "execution `%s#e1`." % spec["attempt"]
+        if body.count(e1) != 1 or body.count("#e1") != 1:
+            raise SystemExit("REFUSED: the template must name %s#e1 exactly once" % spec["attempt"])
+        prev = "%s#e%d" % (spec["attempt"], N - 1)
+        recs = [json.loads(x) for x in REC.read_text(encoding="utf-8").splitlines() if x.strip()]
+        land = [r for r in recs if lands(r) and prev in (r.get("execution_id"), r.get("amends_execution_id"))]
+        why = [v for k, v in STOPS.items() if len(land) == 1 and str(land[0].get("outcome") or "").startswith(k + " ")]
+        if len(why) != 1:
+            raise SystemExit("REFUSED: %s needs exactly one landing row whose outcome opens with one of: %s"
+                             % (prev, ", ".join(STOPS)))
+        body = body.replace(e1, "execution `%s#e%d`. This is a relaunch: execution #e%d was %s and landed no "
+                                "deliverable, so OUT starts empty and nothing of #e%d's is yours to use."
+                            % (spec["attempt"], N, N - 1, why[0], N - 1))
+    brief = HERE / ("BRIEF_%s%s.md" % (L, tag))
+    write_once(brief, body.encode("utf-8"))
+    bsha = sha(brief.read_bytes())
+    msg = MESSAGE.format(ledger=str(LEDGER), brief=str(brief), sha=bsha, work=spec.get("work", WORK),
+                         efficiency=eff, out=str(out), model_line=spec.get("model_line", OPUS_LINE))
+    mfile = SCR / ("launch_message_%s%s.txt" % (L, tag))
+    write_once(mfile, msg.encode("utf-8"))
+    out.mkdir(parents=True, exist_ok=True)
+    env = dict(os.environ, PYTHONUTF8="1")
+    run = lambda *a: subprocess.run([sys.executable, "-B", *a], cwd=str(SP), capture_output=True, text=True,  # noqa: E731
+                                    encoding="utf-8", env=env)
+    pc = run("campaign/_brief_pin_check.py", "--brief", str(brief))
+    lm = run("campaign/_launch_message_check.py", "--book", "Rev", "--message", str(mfile))
+    print(json.dumps({"lane": L, "attempt": spec["attempt"], "execution": N, "brief": str(brief), "brief_sha256": bsha,
+                      "pins": len(spec["pins"]), "message": str(mfile), "message_sha256": sha(mfile.read_bytes()),
+                      "brief_pin_check": json.loads(pc.stdout)["verdict"],
+                      "launch_message_check": json.loads(lm.stdout)["verdict"],
+                      "launch_message_gaps": json.loads(lm.stdout)["gaps"]}, ensure_ascii=False, indent=1))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

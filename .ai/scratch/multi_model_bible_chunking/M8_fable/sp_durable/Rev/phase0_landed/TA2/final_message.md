@@ -1,0 +1,17 @@
+# Rev Phase 0 lane TA2 (rev_p0_t2_accept_ta2_a1#e2): blind check of lane T2 by the code
+- Verdict: not_fit. 3 DEFECTs stand, all low; D1 and D2 close with a one-line spec edit each, D3 needs a ruling.
+- Contract clauses: 24 met, 4 partial (C09, C12, C20, C26), 0 not met.
+- Measured: 52/52 pins equal; all 14 staged files reproduce byte for byte from Romans + pass 1 + the landed SUBS; residual 0 (empty spec 215); 0 rev_lib names missing; every fixture text equals its witness bytes.
+- check_web_quotes: class agreed; 0 SUBS, 0 KEEP to change. check_universals: agreed; 0, 0. cap_sweep: agreed; 0, 0 (22/404 right).
+- check_refs_mirror: class agreed; 1 SUB to change (D2: a range ending at SBLGNT's 12:18 is labelled with a bare Rev.12.18), 0 KEEP. The sbl: resolver itself is right.
+- check_tiling: class agreed; 1 SUB to change (D1: the new refusal skips rp:/sbl: prefixed spans, so rp:Rev.12.13-Rev.12.18 still tiles silently), 0 KEEP.
+- check_role_tokens: class agreed; 0 SUBS, 1 KEEP unjustified (D3: DEVICE_WORD holds 'son of man', 'hand', 'mark', live words in Revelation; the KEEP calls the line inert).
+- check_register: agreed (borderline class); 0, 0; the stem pattern is right. _audit_book_token_transform: agreed; 0, 0; predecessor and tokens right (rev-round homograph: 2 false lines, observation).
+- check_placeholders, check_brief_vs_suite, ngram7, _punct_boundary_sweep, check_atomic_isolation, sweep: class agreed; 0 SUBS, 0 KEEP to change.
+- Romans, John or 1 Corinthians zone logic remaining: none found. Older predecessor facts that still drive logic are listed in the JSON (DEVICE_WORD, ngram7's licence strings and Ps. arm).
+- Adapter finding: real (a NO SUCH VERSE exemption is tool-wide and face-blind; inherited from Romans' adapter). T2's one-line fix is right; under it the landed spec still gives residual 0. The ruling is the BOSS lane's.
+- Suite notes: classification agreed; no misleading for_greek_lane note found; three remarks for the porter in the JSON.
+- For the BOSS beyond the defects: T2's disclosed os.path.exists (E-19); role_tokens' polarity for sbl:Rev.12.18 is missing from the Fable list.
+- Not verified: T2's selftest and synthetic-run results (not re-run here), its generator, and notes that depend on tools not pinned to this lane.
+- DEFECT count: 3. t2_check_ta2.json sha256: 4341647410543edcdeb7b97cd68474dbb318fdc6d4770e9a1384cc3d3348c6e9
+- E-19: I ran no listing and no glob, and tested no path for existence; every file was opened by its exact path. Tool calls used: 39.

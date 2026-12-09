@@ -1,0 +1,19 @@
+# Rev Phase 0 lane T2 (rev_p0_toolport_t2_a1#e1): base spec, 14 tools ported from Romans
+- claude-opus-5-5, grader_fallback (OW-25). Inputs: 33/33 pinned digests equal; 24 mirror copies verified.
+- Classification: 9 token-portable, 5 portable with a logic change, 0 Greek-bound among the 14; the suite members outside them (citation_sweep, normalize_greek_in_json, check_marks, run_validator_suite) are Greek-bound beyond this lane.
+- Adapter: 4 stage runs of 6. Empty spec: 215 residual lines (equals the orchestrator's count). Final: residual_count 0, all 14 staged files compile; spec 105 SUBS, 83 KEEP.
+- Logic: check_refs_mirror reads an sbl: token on SBLGNT's face; sbl:Rev.12.18 resolves to its own key (12, 18), mirrored only by an sbl: entry (it was silently dropped like Rev.12.18); dotted lists share the resolver; labels print sbl:Rev.12.18.
+- Logic: check_tiling refuses a span whose written end names no WEB verse (Rev.12.13-Rev.12.18, Rev.22.22); expand_ref_token clamped it silently.
+- Logic: cap_sweep asserts 22 chapters / 404 verses (was 16 / 433).
+- Logic: check_register's artifact-referent stems Rom_rp/Rom_sbl/Rom_web -> Rev_* (pass 1 cannot swap a token behind a regex \b).
+- Logic: _audit_book_token_transform's predecessor is Rom/tools with Romans tokens (was John); REV_TOKEN fixed; filename transform _rev. -> _rom.
+- Selftests (verification run 1 of 4; run 2 re-ran check_atomic_isolation only): PASS for web_quotes --selftest and --a6-selftest (7/7), refs_mirror --a4-selftest (62/62), universals, register, role_tokens (15/15), placeholders.
+- check_brief_vs_suite --selftest FAILS 2 of 6 cases, only because Rev/tools/run_validator_suite.py does not exist yet (a later lane ports it); rerun after that port.
+- Synthetic rows: 57 runs, 0 expected verdicts unmet; plus 14 direct check_refs_mirror zone cases, all met.
+- Verdicts: sbl:Rev.12.18 accepted; Rev.12.18, web:/rp:Rev.12.18, sbl:Rev.12.19 and Rev.22.22 refused; Rev.13.1 accepted on every face; Revelation.1.1 and xRev.1.1 not read as refs.
+- check_atomic_isolation (run 2; run 1 crashed on my rows, which lacked writer_decision_id): exit 0, scope written beside input: True, machine_clean rows: 0 (all 3 model_review). sweep: 3 runs exit 0.
+- rev_lib parity: every name a staged tool uses exists; none uses SBL_ABSENT or WEB_EMPTY. ngram7 ran on a synthetic inventory with Romans' keys; the real rev_device_inventory.json does not exist yet.
+- Adapter finding (low): a NO SUCH VERSE exemption applies tool-wide, not to its own line; exact one-line change in report.json. My generator checked line-locally (0 non-local exemptions).
+- For Fable: sbl:Rev.12.18 is always FAR_SIDE in the WEB-space A4 window; the language_zones out-of-scope reason; NEIGHBOR-ONLY inert at the 12:18/13:1 seam; licence strings and TOP_LEVEL_KEYS unmeasured; the new tiling refusal.
+- Not run: _audit_book_token_transform.py (it globs a directory, E-19); compiled only. Not done: brief_vs_suite end to end (no suite yet); ngram7 on the real inventory.
+- E-19: no listing, glob or recursive search. Disclosed: the harness made one os.path.exists check on an exact path in OUT, and makedirs(exist_ok=True) in OUT.
