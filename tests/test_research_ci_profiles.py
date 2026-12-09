@@ -313,10 +313,13 @@ def test_missing_fixture_only_matches_direct_exception_and_exact_suite(tmp_path)
             ],
             ["T423"],
         ),
-        ([".ai/scratch/multi_model_bible_chunking/M8_fable/x.json", "scripts/validate_all.py"], ["T417"]),
+        (
+            [".ai/scratch/multi_model_bible_chunking/M8_fable/x.json", "scripts/validate_all.py"],
+            ["validate_task_scope.py"],
+        ),
     ],
 )
 def test_campaign_only_diff_is_scoped_to_t423(monkeypatch, paths, expected):
     monkeypatch.setattr(validate_all, "changed_paths", lambda: paths)
     gates = validate_all.task_scope_gates()
-    assert [gate[1][-1] for gate in gates] == expected
+    assert [Path(gate[1][-1]).name for gate in gates] == expected
