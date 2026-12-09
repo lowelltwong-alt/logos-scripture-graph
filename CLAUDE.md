@@ -10,6 +10,7 @@ This repo is the Bible semantic substrate. Start with `AI_FRONT_DOOR.md` before 
 - Never overwrite canonical source text while chunking.
 - Chunks are derived retrieval objects, not canonical truth.
 - Every task needs a deterministic handoff under `.ai/handoffs/<task_id>/handoff.md`.
+- Mark agent work: branch `claude/<task_id>-<slug>` where the session allows, and end commits with `Agent: claude` and `Task: <task_id>` trailers (see `AGENTS.md`).
 - Update `PROJECT_STATUS.md` and roadmap state through `ROADMAP_STATE.yaml` and `.ai/control/roadmap_events.jsonl`, not loose notes.
 - Run `python scripts/validate_all.py` before stopping.
 - Prefer small, reviewable changes with explicit provenance.
