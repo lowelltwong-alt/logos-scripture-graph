@@ -1,0 +1,2186 @@
+{
+ "schema": "m8_s4_receipt_extract.v1",
+ "book": "John",
+ "source": {
+  "path": "sp_durable/John/review/john_review_attempt_receipts.jsonl",
+  "sha256": "26992526a5ae4287d795e835a0b9c587a785673771c2abbfe71bbadbcdd22f97",
+  "rows": 84
+ },
+ "whitelist": {
+  "whole_rows_except": {
+   "rows": [
+    66,
+    67,
+    68,
+    69,
+    84
+   ],
+   "dropped": [
+    "parent_agent_id",
+    "agent_id",
+    "launch_message",
+    "launch_message_sha256",
+    "note",
+    "output_dir"
+   ]
+  },
+  "launch_fields": [
+   "record_kind",
+   "attempt_id",
+   "execution_id",
+   "execution_ordinal",
+   "previous_execution_id",
+   "retry_reason",
+   "lane",
+   "ordered_by",
+   "orders",
+   "brief",
+   "brief_sha256",
+   "rows_under_repair",
+   "rows_pinned",
+   "allowed_change_map",
+   "launched_at"
+  ],
+  "completion_fields": [
+   "record_kind",
+   "attempt_id",
+   "amends_execution_id",
+   "outcome",
+   "outputs",
+   "lander_checks",
+   "orchestrator_verification",
+   "recorded_at"
+  ],
+  "left_out": "agent ids, launch messages and sent prompts, completion notes, token fields, output dirs, the S1, S2 and S3 rows, the controlling rows, and every lane's final message (S4 is blind to lane prose beyond the change records)"
+ },
+ "built_at": "2026-11-17T16:51:46Z",
+ "built_by": "orchestrator (claude-opus-5-5, OW-25)",
+ "rows": [
+  {
+   "receipt_row": 66,
+   "schema": "m8_attempt_receipt.v1",
+   "record_kind": "tool_fix_install",
+   "book": "John",
+   "rulings_file": {
+    "path": "sp_durable/John/review/john_controlling_agent_rulings_r3_e1.v1.json",
+    "sha256": "2fe08a21fb0002e6b34f359f287bf248df8113827e19f6219a74e9b2275c6fe2"
+   },
+   "rows_tested": {
+    "path": "sp_durable/John/fixup/draft_rows_fixup2_applied.jsonl",
+    "sha256": "9a4dcd728f3dfdeedd78ec6db45608e89e89a19b0e048ea8ade4f534cdae23a4",
+    "note": "read-only; the sweep ran on the pinned file from the installed location under the scratch write guard (john_r/tf7)"
+   },
+   "tests": {
+    "selftest": {
+     "path": "sp_durable/John/review/tool_fixes/cwo_sweep_tf7_selftest.result.json",
+     "sha256": "b3b701681e14c268951e4ad8e63ffcaea2d7aa3ff4758665bf42201c0d4f11ed",
+     "verdict": "GREEN",
+     "vectors": 40,
+     "label": "cwo_sweep_john TF-5+TF-7",
+     "note": "run from the installed location; the pre-image gives 18 vectors GREEN"
+    },
+    "regression": "the 31 non-input keys of the CWO-JOHN-01..06 and cor output on the FIXUP-2 applied rows are identical between the old tool (5754bf2e) and the installed tool (MEASURED)"
+   },
+   "installer": "scratch john_w/install_tf7.py (install_tf2.py contract, derived by three sed edits: source john_w/s3/src_tf7, allowed target review/cwo_sweep_john.py only): CR refused before the destination is touched (OW-39), digests pinned before and after, create-only .pre_ copy, temp file then os.replace, post-check; pin guard CLEAR first; staged from john_w/s3/gen_tf7.py by five counted replacements on the pinned installed bytes",
+   "tools": {
+    "cwo_sweep_john.py": {
+     "path": "sp_durable/John/review/cwo_sweep_john.py",
+     "before_sha256": "5754bf2e528b5d27841b53f23c73270b56a9b539e20afcab5bff5a5a94d9e98d",
+     "after_sha256": "9dc65f189010b508a3986e11ccc7015dc21e93d62a83ab50f7642151c823780e",
+     "pre_copy": "sp_durable/John/review/cwo_sweep_john.py.pre_5754bf2e528b"
+    }
+   },
+   "ordered_by": "john_controlling_rulings_r3_a1#e1 gate.tool_fixes_before_fixup item 1 (TF-7), corpus_wide_orders CWO-JOHN-07 (S3-02) and CWO-JOHN-08 arms e-h (S3-03)",
+   "tool_fix_id": "TF-7",
+   "outcome": "INSTALLED - cwo_sweep_john.py gains CWO-JOHN-07 (the SBLGNT splice) and CWO-JOHN-08 arms e, f, g and h, each on the four prose fields whole and never on observed_substrate_signals or boundary_evidence_refs. Predicates are copied verbatim from the r3 corpus_wide_orders; arm f drops exactly the seven tier words and SBLGNT. Adds, narrows none: the 01-06 and cor output on the FIXUP-2 applied rows is identical before and after (MEASURED, 31 keys). Selftest 40 vectors GREEN from the installed location (MEASURED): the 18 TF-5 vectors plus 22 new ones, namely the S3-02 positive (W4-007 form), the negatives for a terminal (sbl) [MEASURED]. and a W7-015-style stand-alone difference, the must-hit tag-then-comma vector classed by hand, one positive per -08 arm plus one in literature_type_guess, negatives showing that the seven tier words, SBLGNT, WEB, RP and PA do not hit arm f, and oss and refs elements that do not hit. Counts on the applied rows (MEASURED): 07 15 hits in 11 rows; 08e 21/17; 08f 28/21; 08g 4/4; 08h 2/2. These equal the controller's dry run. The classification is in the TF-7 coverage report.",
+   "recorded_at": "2026-11-17T15:57:17Z"
+  },
+  {
+   "receipt_row": 67,
+   "schema": "m8_attempt_receipt.v1",
+   "record_kind": "cwo_coverage_report",
+   "book": "John",
+   "ordered_by": "john_controlling_rulings_r3_a1#e1 gate.tool_fixes_before_fixup item 2 (TF-7 run, with hand-classified coverage reports for -07 and -08 that list the exact spans given to FIXUP-3)",
+   "rows_file": {
+    "path": "sp_durable/John/fixup/draft_rows_fixup2_applied.jsonl",
+    "sha256": "9a4dcd728f3dfdeedd78ec6db45608e89e89a19b0e048ea8ade4f534cdae23a4"
+   },
+   "sweep_script": {
+    "path": "sp_durable/John/review/cwo_sweep_john.py",
+    "sha256": "9dc65f189010b508a3986e11ccc7015dc21e93d62a83ab50f7642151c823780e"
+   },
+   "report": {
+    "path": "sp_durable/John/review/cwo_john_tf7_sweep_report.v2.json",
+    "sha256": "a02e1bca97e02e547932a06253b1d8b3541b55169fedf249a0d7d913ae7013d3",
+    "installer": "campaign/_create_only_install.py (pin guard CLEAR)",
+    "generator": "scratch john_w/s3/gen_tf7_report.py over john_r/tf7 installed_fx2, old_fx2 and installed_selftest, digested on their LF copies (*.lf.json)"
+   },
+   "superseded_unreceipted": {
+    "path": "sp_durable/John/review/cwo_john_tf7_sweep_report.v1.json",
+    "sha256": "52463f700d60f7920887cca3e2c094be843485c9e0bad99da003f63f3ca8d852",
+    "why": "v1 recorded three digests over CRLF scratch bytes (the guard's stdout on Windows writes CRLF), against E-73. It was installed create-only and never receipted; v2 is the report of record, with the same hits, classes and spans (MEASURED: bodies equal apart from inputs, selftest_installed, version and supersedes)."
+   },
+   "summary": {
+    "CWO-JOHN-01..06_and_cor": "unchanged from cwo_john_post_fixup2_report.v1.json (72fa65d8): same hits, same hand classes; open_row_defect 0",
+    "CWO-JOHN-07": "15 hits in 11 rows: 13 defect hits forming 12 span instances in 10 W4 rows (W4-017 has two hits in one sentence), 2 not_defect (W3-001 a witness-state report; W4-013 8:12 tag-then-comma)",
+    "CWO-JOHN-08": "55 hits in 37 rows, all defect (generator or plan vocabulary; no false positive): e 21/17, f 28/21 (TRANSITION 19 in 13 rows, FESTIVAL 6, FULFILMENT 3), g 4, h 2",
+    "fixup3_spans_by_part": {
+     "W2": 6,
+     "W4": 20,
+     "W5": 1,
+     "W6": 20,
+     "W7": 11,
+     "W8": 9
+    },
+    "discrepancy_D-1": "W8-018 BR carries one arm-f TRANSITION hit. The controller's count (19 hits in 13 rows) includes it, and the S3-03 decision orders each hit replaced, but the author_fixup:W8 row list omits it. Orchestrator reading (INFERRED): licensed to FIXUP-3 W8 under the S3-03 decision and the CWO-JOHN-08 remedy. Checked by S4 and routed to fable_end_review."
+   },
+   "outcome": "WRITTEN - TF-7 run coverage report v2 installed; both -07 and -08 hits reproduce the controller's dry run, and every hit is classed by hand with its exact span",
+   "recorded_at": "2026-11-17T15:57:18Z"
+  },
+  {
+   "receipt_row": 68,
+   "schema": "m8_attempt_receipt.v1",
+   "record_kind": "tool_fix_install",
+   "book": "John",
+   "rulings_file": {
+    "path": "sp_durable/John/review/john_controlling_agent_rulings_r3_e1.v1.json",
+    "sha256": "2fe08a21fb0002e6b34f359f287bf248df8113827e19f6219a74e9b2275c6fe2"
+   },
+   "rows_tested": {
+    "path": "sp_durable/John/fixup/draft_rows_fixup2_applied.jsonl",
+    "sha256": "9a4dcd728f3dfdeedd78ec6db45608e89e89a19b0e048ea8ade4f534cdae23a4",
+    "note": "read-only; the fixtures ran from the installed location on the pinned file under the scratch write guard (john_r/fx3fix_inst)"
+   },
+   "tests": {
+    "fixtures": {
+     "path": "sp_durable/John/fixup/fx3/fixtures_fx3.result.json",
+     "sha256": "afcfbd5b40701104556a3d75b0ebd35291cb674b7fec1d6fe4dc8552b1a115ae",
+     "verdict": "ALL_PASS",
+     "vectors": 42,
+     "label": "fixtures_fx3 (licence, check, diff_part TF-8 digests, s307, battery, TF-6 scope)",
+     "note": "run from the installed location; the same 42 vectors also passed from scratch before install (MEASURED). The part-validator stdout digests differ between the two runs only by the scratch work path (MEASURED on W1 and W6 after path normalisation; the battery rows are byte-identical)"
+    },
+    "battery_on_pinned": "suite GREEN, role_tokens GREEN, ngram7 GREEN, tiling rc 0, all nine part validators rc 0, no triage rise; the sweep opens exactly the 68 baseline row_defect hits (07 13, 08e 21, 08f 28, 08g 4, 08h 2; no cor) and keeps 48 (MEASURED)"
+   },
+   "installer": "campaign/_create_only_install.py --manifest (CR and BOM refused before any destination is touched, source digests pinned); pin guard CLEAR on John/fixup and John/fixup/fx3 first; fx3 is a new folder",
+   "tools": {
+    "fx3_licence.py": {
+     "path": "sp_durable/John/fixup/fx3/fx3_licence.py",
+     "sha256": "e5b86fb51e1fb595af6bec1d142775675d75b95612ca8860daf828d93c6d7899"
+    },
+    "make_baseline3.py": {
+     "path": "sp_durable/John/fixup/fx3/make_baseline3.py",
+     "sha256": "87229c8de572fcb19c820bfa0c9c8ef12dbff1db73bc7be0a5cce5344d62fe1a"
+    },
+    "triage_baseline_fixup2_applied.v1.json": {
+     "path": "sp_durable/John/fixup/fx3/triage_baseline_fixup2_applied.v1.json",
+     "sha256": "57aeb20f5fbb600cf213e13852f3fb41a9252bd241926e8bc3c1609bc81e5ddf"
+    },
+    "land_fixup3.py": {
+     "path": "sp_durable/John/fixup/fx3/land_fixup3.py",
+     "sha256": "9c9d56b461f6d2ba094a8c627ea1936b89060a77a598931a4760976c57650ac4"
+    },
+    "build_fixup3.py": {
+     "path": "sp_durable/John/fixup/fx3/build_fixup3.py",
+     "sha256": "0d5f13361d481910bd239d7eaeeb0867faaa1d541188c2e58b870d0b3fcf7914"
+    },
+    "fixtures_fx3.py": {
+     "path": "sp_durable/John/fixup/fx3/fixtures_fx3.py",
+     "sha256": "99de42a27a907ce1fcd9ec47979552895036ddedcbafb53ea9840e2f12e71762"
+    },
+    "fixtures_fx3.result.json": {
+     "path": "sp_durable/John/fixup/fx3/fixtures_fx3.result.json",
+     "sha256": "afcfbd5b40701104556a3d75b0ebd35291cb674b7fec1d6fe4dc8552b1a115ae"
+    }
+   },
+   "ordered_by": "john_controlling_rulings_r3_a1#e1 gate.tool_fixes_before_fixup item 3 (TF-8: field-level sha256 before and after in changes.json, plus the manifest digest pairs in the orchestrator digest list, S3-11)",
+   "tool_fix_id": "TF-8",
+   "outcome": "INSTALLED - the FIXUP-3 toolset in fixup/fx3. fx3_licence.py: 64 licensed (row, field) pairs (spans 52, spans_tags 2, retag 3, tags 7; W2 13, W4 14, W5 1, W6 17, W7 11, W8 8) with exact spans from the TF-7 coverage report v2 and the r3 orders; field_digest(v) = sha256 of json.dumps(v, ensure_ascii=False) in UTF-8. land_fixup3.py: every changes.json entry must carry field_sha256_before and field_sha256_after equal to the digests the lander computes from the bytes, exactly one entry per changed (row, field), and an entry for a field that did not change is refused; the lander writes its own field-digest table per part beside the deliverables (the s2_conditions proof that bytes outside the spans are unchanged); Greek runs are compared in order; MEASURED may not rise in tags or spans_tags fields; the W2 S3-07 record (s3_07_tagged_sentences, s3_07_noops) is checked by s307(); the apply manifest records source_rows and applied sha256 (S3-11). make_baseline3.py froze the triage baseline on the pinned rows (57aeb20f): row_defect 68, not_defect 13, not_defect_recorded 17, kept 17, kept_context_moved 1. build_fixup3.py prints the same licence the lander reads; a dry run built all six briefs in scratch with per-part pair counts equal to the licence (MEASURED).",
+   "disclosures": [
+    "Span reading (INFERRED): a CWO-JOHN-07/-08 hit licenses its whole sentence; the S3-01, S3-04 and S3-09 spans are exactly the quoted words. A span that ends its field may be rewritten into longer text, so words added after it are a rewrite of that span (fixture vector set accordingly).",
+    "D-1 (INFERRED): W8-018 boundary_rationale is licensed to W8 under the S3-03 decision and the CWO-JOHN-08 remedy although the author_fixup:W8 row list omits it; checked at S4 and routed to fable_end_review.",
+    "Generators port_lander.py and port_builder.py (scratch john_w/fx3src) produced land_fixup3.py and build_fixup3.py by counted replacements on the installed fx2 bytes; they are provenance only and not installed."
+   ],
+   "recorded_at": "2026-11-17T16:17:00Z"
+  },
+  {
+   "receipt_row": 69,
+   "schema": "m8_attempt_receipt.v1",
+   "record_kind": "gate_flip",
+   "book": "John",
+   "ordered_by": "john_controlling_rulings_r3_a1#e1 gate.fixup_may_launch_flips_when (\"The orchestrator records by receipt that TF-7 and TF-8 are installed, the TF-7 selftest passes, and the -07 and -08 coverage reports are written. No further controller ruling is needed.\")",
+   "gate": "fixup_may_launch",
+   "from": false,
+   "to": true,
+   "basis": [
+    "tool_fix_install TF-7, receipts line 66: cwo_sweep_john 5754bf2e -> 9dc65f18, selftest cwo_sweep_tf7_selftest.result.json b3b70168 GREEN, 40 vectors",
+    "cwo_coverage_report, receipts line 67: sp_durable/John/review/cwo_john_tf7_sweep_report.v2.json sha a02e1bca, every -07 and -08 hit classified by hand with its exact span",
+    "tool_fix_install TF-8, receipts line 68: fixup/fx3 toolset, fixtures_fx3.result.json afcfbd5b ALL_PASS, 42 vectors"
+   ],
+   "scope": "FIXUP-3 on W2, W4, W5, W6, W7, W8 (r3 gate.fixup_parts), 64 licensed pairs in fx3_licence.py with exact spans and the orders S3-01, S3-02, S3-03, S3-04, S3-07 and S3-09 and the D-1 reading; at most three lanes in flight, each launch behind E-62; the apply manifest records a validator run for all nine parts and the source and applied sha256 (S3-11); primaries_may_launch stays false until S4 and its own flip receipt.",
+   "recorded_at": "2026-11-17T16:17:07Z"
+  },
+  {
+   "receipt_row": 70,
+   "record_kind": "launch",
+   "attempt_id": "john_fixup3_W4_a1",
+   "execution_id": "john_fixup3_W4_a1#e1",
+   "execution_ordinal": 1,
+   "previous_execution_id": null,
+   "retry_reason": null,
+   "lane": "fixup3:W4",
+   "orders": "launch message file (E-62): verify the brief sha, read it whole, execute; OW-36 grant; E-13 (NT preamble); E-19; M8-EFFICIENCY-V1",
+   "brief": "sp_durable/John/fixup/FIXUP3_BRIEF_W4.md",
+   "brief_sha256": "102ce15237d3f1d54d9b77d3c9c49225634909c240af3232331ff24c7f4e3298",
+   "rows_under_repair": [
+    "W4-001",
+    "W4-002",
+    "W4-003",
+    "W4-005",
+    "W4-007",
+    "W4-012",
+    "W4-013",
+    "W4-014",
+    "W4-015",
+    "W4-016",
+    "W4-017",
+    "W4-019"
+   ],
+   "rows_pinned": {
+    "path": "sp_durable/John/fixup/draft_rows_fixup2_applied.jsonl",
+    "sha256": "9a4dcd728f3dfdeedd78ec6db45608e89e89a19b0e048ea8ade4f534cdae23a4"
+   },
+   "allowed_change_map": [
+    {
+     "row": "W4-001",
+     "field": "boundary_rationale",
+     "kind": "spans",
+     "orders": [
+      "S3-02",
+      "S3-03 author_fixup:W4",
+      "S3-01"
+     ]
+    },
+    {
+     "row": "W4-001",
+     "field": "device_notes",
+     "kind": "spans",
+     "orders": [
+      "S3-03 author_fixup:W4"
+     ]
+    },
+    {
+     "row": "W4-002",
+     "field": "boundary_rationale",
+     "kind": "spans",
+     "orders": [
+      "S3-02"
+     ]
+    },
+    {
+     "row": "W4-003",
+     "field": "boundary_rationale",
+     "kind": "spans",
+     "orders": [
+      "S3-02"
+     ]
+    },
+    {
+     "row": "W4-005",
+     "field": "boundary_rationale",
+     "kind": "spans",
+     "orders": [
+      "S3-02"
+     ]
+    },
+    {
+     "row": "W4-007",
+     "field": "boundary_rationale",
+     "kind": "spans",
+     "orders": [
+      "S3-02"
+     ]
+    },
+    {
+     "row": "W4-012",
+     "field": "boundary_rationale",
+     "kind": "spans",
+     "orders": [
+      "S3-02"
+     ]
+    },
+    {
+     "row": "W4-013",
+     "field": "boundary_rationale",
+     "kind": "spans",
+     "orders": [
+      "S3-03 author_fixup:W4",
+      "S3-02"
+     ]
+    },
+    {
+     "row": "W4-013",
+     "field": "device_notes",
+     "kind": "spans",
+     "orders": [
+      "S3-03 author_fixup:W4"
+     ]
+    },
+    {
+     "row": "W4-014",
+     "field": "boundary_rationale",
+     "kind": "spans",
+     "orders": [
+      "S3-02",
+      "S3-01"
+     ]
+    },
+    {
+     "row": "W4-015",
+     "field": "boundary_rationale",
+     "kind": "spans",
+     "orders": [
+      "S3-02"
+     ]
+    },
+    {
+     "row": "W4-016",
+     "field": "boundary_rationale",
+     "kind": "retag",
+     "orders": [
+      "S3-01"
+     ]
+    },
+    {
+     "row": "W4-017",
+     "field": "boundary_rationale",
+     "kind": "spans",
+     "orders": [
+      "S3-02"
+     ]
+    },
+    {
+     "row": "W4-019",
+     "field": "boundary_rationale",
+     "kind": "retag",
+     "orders": [
+      "S3-01"
+     ]
+    }
+   ],
+   "launched_at": "2026-11-17T16:20:59Z"
+  },
+  {
+   "receipt_row": 71,
+   "record_kind": "launch",
+   "attempt_id": "john_fixup3_W6_a1",
+   "execution_id": "john_fixup3_W6_a1#e1",
+   "execution_ordinal": 1,
+   "previous_execution_id": null,
+   "retry_reason": null,
+   "lane": "fixup3:W6",
+   "orders": "launch message file (E-62): verify the brief sha, read it whole, execute; OW-36 grant; E-13 (NT preamble); E-19; M8-EFFICIENCY-V1",
+   "brief": "sp_durable/John/fixup/FIXUP3_BRIEF_W6.md",
+   "brief_sha256": "fbe63f0bb47e198ef9481f3bac75e8873a8012b180e8de77ab2a333be3e2a093",
+   "rows_under_repair": [
+    "W6-001",
+    "W6-002",
+    "W6-003",
+    "W6-005",
+    "W6-008",
+    "W6-011",
+    "W6-012",
+    "W6-013",
+    "W6-014",
+    "W6-015",
+    "W6-018",
+    "W6-020",
+    "W6-021",
+    "W6-022"
+   ],
+   "rows_pinned": {
+    "path": "sp_durable/John/fixup/draft_rows_fixup2_applied.jsonl",
+    "sha256": "9a4dcd728f3dfdeedd78ec6db45608e89e89a19b0e048ea8ade4f534cdae23a4"
+   },
+   "allowed_change_map": [
+    {
+     "row": "W6-001",
+     "field": "boundary_rationale",
+     "kind": "spans",
+     "orders": [
+      "S3-03 author_fixup:W6"
+     ]
+    },
+    {
+     "row": "W6-001",
+     "field": "strongest_rejected_alternative",
+     "kind": "spans",
+     "orders": [
+      "S3-03 author_fixup:W6"
+     ]
+    },
+    {
+     "row": "W6-002",
+     "field": "boundary_rationale",
+     "kind": "spans",
+     "orders": [
+      "S3-03 author_fixup:W6"
+     ]
+    },
+    {
+     "row": "W6-002",
+     "field": "strongest_rejected_alternative",
+     "kind": "spans",
+     "orders": [
+      "S3-03 author_fixup:W6"
+     ]
+    },
+    {
+     "row": "W6-003",
+     "field": "boundary_rationale",
+     "kind": "spans",
+     "orders": [
+      "S3-03 author_fixup:W6"
+     ]
+    },
+    {
+     "row": "W6-005",
+     "field": "boundary_rationale",
+     "kind": "spans",
+     "orders": [
+      "S3-03 author_fixup:W6"
+     ]
+    },
+    {
+     "row": "W6-008",
+     "field": "boundary_rationale",
+     "kind": "spans",
+     "orders": [
+      "S3-03 author_fixup:W6"
+     ]
+    },
+    {
+     "row": "W6-011",
+     "field": "boundary_rationale",
+     "kind": "spans",
+     "orders": [
+      "S3-03 author_fixup:W6"
+     ]
+    },
+    {
+     "row": "W6-012",
+     "field": "boundary_rationale",
+     "kind": "spans",
+     "orders": [
+      "S3-03 author_fixup:W6",
+      "S3-04"
+     ]
+    },
+    {
+     "row": "W6-013",
+     "field": "boundary_rationale",
+     "kind": "spans",
+     "orders": [
+      "S3-03 author_fixup:W6"
+     ]
+    },
+    {
+     "row": "W6-014",
+     "field": "boundary_rationale",
+     "kind": "spans",
+     "orders": [
+      "S3-03 author_fixup:W6"
+     ]
+    },
+    {
+     "row": "W6-015",
+     "field": "boundary_rationale",
+     "kind": "spans",
+     "orders": [
+      "S3-03 author_fixup:W6"
+     ]
+    },
+    {
+     "row": "W6-018",
+     "field": "boundary_rationale",
+     "kind": "spans",
+     "orders": [
+      "S3-03 author_fixup:W6"
+     ]
+    },
+    {
+     "row": "W6-020",
+     "field": "boundary_rationale",
+     "kind": "spans",
+     "orders": [
+      "S3-03 author_fixup:W6"
+     ]
+    },
+    {
+     "row": "W6-021",
+     "field": "boundary_rationale",
+     "kind": "spans",
+     "orders": [
+      "S3-03 author_fixup:W6"
+     ]
+    },
+    {
+     "row": "W6-022",
+     "field": "boundary_rationale",
+     "kind": "spans",
+     "orders": [
+      "S3-03 author_fixup:W6"
+     ]
+    },
+    {
+     "row": "W6-022",
+     "field": "strongest_rejected_alternative",
+     "kind": "retag",
+     "orders": [
+      "S3-01"
+     ]
+    }
+   ],
+   "launched_at": "2026-11-17T16:21:36Z"
+  },
+  {
+   "receipt_row": 72,
+   "record_kind": "launch",
+   "attempt_id": "john_fixup3_W7_a1",
+   "execution_id": "john_fixup3_W7_a1#e1",
+   "execution_ordinal": 1,
+   "previous_execution_id": null,
+   "retry_reason": null,
+   "lane": "fixup3:W7",
+   "orders": "launch message file (E-62): verify the brief sha, read it whole, execute; OW-36 grant; E-13 (NT preamble); E-19; M8-EFFICIENCY-V1",
+   "brief": "sp_durable/John/fixup/FIXUP3_BRIEF_W7.md",
+   "brief_sha256": "bc21af47bb7e435e2d798f925baeec7597e0465daccc7a9a3a456b10c381cb1c",
+   "rows_under_repair": [
+    "W7-001",
+    "W7-002",
+    "W7-005",
+    "W7-011",
+    "W7-012",
+    "W7-013",
+    "W7-015",
+    "W7-016",
+    "W7-017",
+    "W7-022",
+    "W7-023"
+   ],
+   "rows_pinned": {
+    "path": "sp_durable/John/fixup/draft_rows_fixup2_applied.jsonl",
+    "sha256": "9a4dcd728f3dfdeedd78ec6db45608e89e89a19b0e048ea8ade4f534cdae23a4"
+   },
+   "allowed_change_map": [
+    {
+     "row": "W7-001",
+     "field": "boundary_rationale",
+     "kind": "spans",
+     "orders": [
+      "S3-03 author_fixup:W7"
+     ]
+    },
+    {
+     "row": "W7-002",
+     "field": "device_notes",
+     "kind": "spans",
+     "orders": [
+      "S3-03 author_fixup:W7"
+     ]
+    },
+    {
+     "row": "W7-005",
+     "field": "device_notes",
+     "kind": "spans",
+     "orders": [
+      "S3-09"
+     ]
+    },
+    {
+     "row": "W7-011",
+     "field": "boundary_rationale",
+     "kind": "spans",
+     "orders": [
+      "S3-03 author_fixup:W7"
+     ]
+    },
+    {
+     "row": "W7-012",
+     "field": "boundary_rationale",
+     "kind": "spans",
+     "orders": [
+      "S3-03 author_fixup:W7"
+     ]
+    },
+    {
+     "row": "W7-013",
+     "field": "boundary_rationale",
+     "kind": "spans",
+     "orders": [
+      "S3-03 author_fixup:W7"
+     ]
+    },
+    {
+     "row": "W7-015",
+     "field": "boundary_rationale",
+     "kind": "spans",
+     "orders": [
+      "S3-03 author_fixup:W7"
+     ]
+    },
+    {
+     "row": "W7-016",
+     "field": "boundary_rationale",
+     "kind": "spans",
+     "orders": [
+      "S3-03 author_fixup:W7"
+     ]
+    },
+    {
+     "row": "W7-017",
+     "field": "device_notes",
+     "kind": "spans",
+     "orders": [
+      "S3-03 author_fixup:W7"
+     ]
+    },
+    {
+     "row": "W7-022",
+     "field": "boundary_rationale",
+     "kind": "spans",
+     "orders": [
+      "S3-03 author_fixup:W7"
+     ]
+    },
+    {
+     "row": "W7-023",
+     "field": "boundary_rationale",
+     "kind": "spans",
+     "orders": [
+      "S3-03 author_fixup:W7"
+     ]
+    }
+   ],
+   "launched_at": "2026-11-17T16:21:58Z"
+  },
+  {
+   "receipt_row": 73,
+   "record_kind": "completion",
+   "attempt_id": "john_fixup3_W7_a1",
+   "amends_execution_id": "john_fixup3_W7_a1#e1",
+   "outcome": "LANDED",
+   "outputs": [
+    {
+     "path": "sp_durable/John/fixup/landed3/W7_e1/fixup3_W7_rows.jsonl",
+     "sha256": "6ab9ffd788af8ead950125e14f54173122e470fed182431eac2b93bbceaf8259"
+    },
+    {
+     "path": "sp_durable/John/fixup/landed3/W7_e1/fixup3_W7_changes.json",
+     "sha256": "4f7e49b3851b796517b197acc05a155a96b651002f181dd136536fe8f4e021ba"
+    },
+    {
+     "path": "sp_durable/John/fixup/landed3/W7_e1/fixup3_W7_field_digests.lander.json",
+     "sha256": "9ae069b85129a1285671a195564210ea2ca6fbacf70592c7892d381ad6991ac7"
+    }
+   ],
+   "lander_checks": {
+    "part": "W7",
+    "execution": "john_fixup3_W7_a1#e1",
+    "lander": "sp_durable/John/fixup/fx3/land_fixup3.py",
+    "lander_sha256": "9c9d56b461f6d2ba094a8c627ea1936b89060a77a598931a4760976c57650ac4",
+    "licence_sha256": "e5b86fb51e1fb595af6bec1d142775675d75b95612ca8860daf828d93c6d7899",
+    "baseline_sha256": "57aeb20f5fbb600cf213e13852f3fb41a9252bd241926e8bc3c1609bc81e5ddf",
+    "rows_changed": 11,
+    "fields_changed": 11,
+    "by_kind": {
+     "spans": 11
+    },
+    "licensed_pairs": 11,
+    "change_log_entries": 11,
+    "blocked": [],
+    "field_digest_table": {
+     "path": "sp_durable/John/fixup/landed3/W7_e1/fixup3_W7_field_digests.lander.json",
+     "sha256": "9ae069b85129a1285671a195564210ea2ca6fbacf70592c7892d381ad6991ac7"
+    },
+    "source_rows_sha256": "9a4dcd728f3dfdeedd78ec6db45608e89e89a19b0e048ea8ade4f534cdae23a4"
+   },
+   "orchestrator_verification": {
+    "problems": [],
+    "applied_copy": {
+     "suite": {
+      "rc": 0,
+      "hard_status": "GREEN",
+      "dead_members": [],
+      "triage_flags": 52,
+      "refs_mirror": 0,
+      "role_tokens_status": "GREEN"
+     },
+     "triage_rise": [],
+     "ngram7": {
+      "rc": 0,
+      "status": "GREEN",
+      "offending": []
+     },
+     "tiling": {
+      "rc": 0,
+      "tail": "\"rows_applied.jsonl\",\n \"range\": \"John.1.1-John.21.25\",\n \"verses_expected\": 879,\n \"verses_covered\": 879,\n \"decisions\": 153,\n \"problems\": [],\n \"status\": \"GREEN\"\n}"
+     },
+     "sweep": {
+      "open_on_parts": [],
+      "recorded_not_defect_kept": 1,
+      "kept_context_moved": [],
+      "totals": {
+       "CWO-JOHN-01": 17,
+       "CWO-JOHN-02": 18,
+       "CWO-JOHN-03": 0,
+       "CWO-JOHN-04": 11,
+       "CWO-JOHN-05a": 0,
+       "CWO-JOHN-05b": 0,
+       "CWO-JOHN-05c": 0,
+       "CWO-JOHN-05d": 0,
+       "CWO-JOHN-05cor": 0,
+       "CWO-JOHN-06": 0,
+       "CWO-JOHN-07": 15,
+       "CWO-JOHN-08e": 13,
+       "CWO-JOHN-08f": 25,
+       "CWO-JOHN-08g": 4,
+       "CWO-JOHN-08h": 2
+      }
+     },
+     "part_validator": {
+      "W7": {
+       "rc": 0,
+       "slice_sha256": "a4d8afef24ba2d1a74a2c1330bc746368fa9c9e031864d0d8f363867ff3285ab",
+       "stdout_sha256": "a876f4d4f12eaf35df401ad783269c248fd6912d7ec1a6a7ad9a0d5134deee46",
+       "tail": "bined\": \"C:\\\\Users\\\\lowel\\\\AppData\\\\Local\\\\Temp\\\\claude\\\\7d39b8f3c29da5d9\\\\26cf239a-a933-471d-b666-1c084000cf2e\\\\scratchpad\\\\john_r\\\\m8recon\\\\fx3land\\\\W7\\\\rows_applied.jsonl\",\n  \"first_index\": 98\n }\n}"
+      }
+     },
+     "rows_applied_sha256": "721fbaab44b9c43e029a9ffcecfbf5ea941c7fe731e184ba2a3ae18b3ad0e5d8"
+    }
+   },
+   "recorded_at": "2026-11-17T16:26:36Z"
+  },
+  {
+   "receipt_row": 74,
+   "record_kind": "launch",
+   "attempt_id": "john_fixup3_W2_a1",
+   "execution_id": "john_fixup3_W2_a1#e1",
+   "execution_ordinal": 1,
+   "previous_execution_id": null,
+   "retry_reason": null,
+   "lane": "fixup3:W2",
+   "orders": "launch message file (E-62): verify the brief sha, read it whole, execute; OW-36 grant; E-13 (NT preamble); E-19; M8-EFFICIENCY-V1",
+   "brief": "sp_durable/John/fixup/FIXUP3_BRIEF_W2.md",
+   "brief_sha256": "9d18f92ae4fbb18c7aa5894612c0e5deb9c7991202e029f0c3d729b6bdb70cdd",
+   "rows_under_repair": [
+    "W2-001",
+    "W2-002",
+    "W2-003",
+    "W2-008",
+    "W2-009",
+    "W2-010",
+    "W2-012",
+    "W2-013",
+    "W2-016",
+    "W2-019"
+   ],
+   "rows_pinned": {
+    "path": "sp_durable/John/fixup/draft_rows_fixup2_applied.jsonl",
+    "sha256": "9a4dcd728f3dfdeedd78ec6db45608e89e89a19b0e048ea8ade4f534cdae23a4"
+   },
+   "allowed_change_map": [
+    {
+     "row": "W2-001",
+     "field": "boundary_rationale",
+     "kind": "spans_tags",
+     "orders": [
+      "S3-03 author_fixup:W2",
+      "S3-07"
+     ]
+    },
+    {
+     "row": "W2-002",
+     "field": "boundary_rationale",
+     "kind": "spans",
+     "orders": [
+      "S3-03 author_fixup:W2"
+     ]
+    },
+    {
+     "row": "W2-002",
+     "field": "strongest_rejected_alternative",
+     "kind": "spans",
+     "orders": [
+      "S3-03 author_fixup:W2"
+     ]
+    },
+    {
+     "row": "W2-003",
+     "field": "boundary_rationale",
+     "kind": "tags",
+     "orders": [
+      "S3-07"
+     ]
+    },
+    {
+     "row": "W2-008",
+     "field": "boundary_rationale",
+     "kind": "spans",
+     "orders": [
+      "S3-03 author_fixup:W2"
+     ]
+    },
+    {
+     "row": "W2-009",
+     "field": "boundary_rationale",
+     "kind": "spans",
+     "orders": [
+      "S3-03 author_fixup:W2"
+     ]
+    },
+    {
+     "row": "W2-010",
+     "field": "boundary_rationale",
+     "kind": "tags",
+     "orders": [
+      "S3-07"
+     ]
+    },
+    {
+     "row": "W2-012",
+     "field": "boundary_rationale",
+     "kind": "tags",
+     "orders": [
+      "S3-07"
+     ]
+    },
+    {
+     "row": "W2-013",
+     "field": "boundary_rationale",
+     "kind": "tags",
+     "orders": [
+      "S3-07"
+     ]
+    },
+    {
+     "row": "W2-013",
+     "field": "device_notes",
+     "kind": "tags",
+     "orders": [
+      "S3-07"
+     ]
+    },
+    {
+     "row": "W2-016",
+     "field": "boundary_rationale",
+     "kind": "tags",
+     "orders": [
+      "S3-07"
+     ]
+    },
+    {
+     "row": "W2-016",
+     "field": "device_notes",
+     "kind": "tags",
+     "orders": [
+      "S3-07"
+     ]
+    },
+    {
+     "row": "W2-019",
+     "field": "boundary_rationale",
+     "kind": "spans_tags",
+     "orders": [
+      "S3-03 author_fixup:W2",
+      "S3-07"
+     ]
+    }
+   ],
+   "launched_at": "2026-11-17T16:26:47Z"
+  },
+  {
+   "receipt_row": 75,
+   "record_kind": "completion",
+   "attempt_id": "john_fixup3_W4_a1",
+   "amends_execution_id": "john_fixup3_W4_a1#e1",
+   "outcome": "LANDED",
+   "outputs": [
+    {
+     "path": "sp_durable/John/fixup/landed3/W4_e1/fixup3_W4_rows.jsonl",
+     "sha256": "c42b3ccee781a1adcdadd4fe6a4b508166853cc4918cb796a7a9d980aa114075"
+    },
+    {
+     "path": "sp_durable/John/fixup/landed3/W4_e1/fixup3_W4_changes.json",
+     "sha256": "7565807f48a5af79edd1fa860aa08930fdc9b03c67639a458b2c1be3f1b3b5e4"
+    },
+    {
+     "path": "sp_durable/John/fixup/landed3/W4_e1/fixup3_W4_field_digests.lander.json",
+     "sha256": "ad34f4c5a9b4052734cf3f447bb3b493396bfa41e2502120b80c70174e095408"
+    }
+   ],
+   "lander_checks": {
+    "part": "W4",
+    "execution": "john_fixup3_W4_a1#e1",
+    "lander": "sp_durable/John/fixup/fx3/land_fixup3.py",
+    "lander_sha256": "9c9d56b461f6d2ba094a8c627ea1936b89060a77a598931a4760976c57650ac4",
+    "licence_sha256": "e5b86fb51e1fb595af6bec1d142775675d75b95612ca8860daf828d93c6d7899",
+    "baseline_sha256": "57aeb20f5fbb600cf213e13852f3fb41a9252bd241926e8bc3c1609bc81e5ddf",
+    "rows_changed": 12,
+    "fields_changed": 14,
+    "by_kind": {
+     "spans": 12,
+     "retag": 2
+    },
+    "licensed_pairs": 14,
+    "change_log_entries": 14,
+    "blocked": [],
+    "field_digest_table": {
+     "path": "sp_durable/John/fixup/landed3/W4_e1/fixup3_W4_field_digests.lander.json",
+     "sha256": "ad34f4c5a9b4052734cf3f447bb3b493396bfa41e2502120b80c70174e095408"
+    },
+    "source_rows_sha256": "9a4dcd728f3dfdeedd78ec6db45608e89e89a19b0e048ea8ade4f534cdae23a4"
+   },
+   "orchestrator_verification": {
+    "problems": [],
+    "applied_copy": {
+     "suite": {
+      "rc": 0,
+      "hard_status": "GREEN",
+      "dead_members": [],
+      "triage_flags": 52,
+      "refs_mirror": 0,
+      "role_tokens_status": "GREEN"
+     },
+     "triage_rise": [],
+     "ngram7": {
+      "rc": 0,
+      "status": "GREEN",
+      "offending": []
+     },
+     "tiling": {
+      "rc": 0,
+      "tail": "\"rows_applied.jsonl\",\n \"range\": \"John.1.1-John.21.25\",\n \"verses_expected\": 879,\n \"verses_covered\": 879,\n \"decisions\": 153,\n \"problems\": [],\n \"status\": \"GREEN\"\n}"
+     },
+     "sweep": {
+      "open_on_parts": [],
+      "recorded_not_defect_kept": 28,
+      "kept_context_moved": [
+       [
+        "CWO-JOHN-04",
+        "W4-012",
+        "boundary_rationale",
+        "following unit"
+       ],
+       [
+        "CWO-JOHN-07",
+        "W4-013",
+        "boundary_rationale",
+        "(rp:John.8.12); SBLGNT reads Πάλιν οὖν αὐτοῖς ⸂ἐλάλησεν ὁ Ἰησοῦς⸃ λέγων (sbl:John.8.12)"
+       ]
+      ],
+      "totals": {
+       "CWO-JOHN-01": 17,
+       "CWO-JOHN-02": 18,
+       "CWO-JOHN-03": 0,
+       "CWO-JOHN-04": 11,
+       "CWO-JOHN-05a": 0,
+       "CWO-JOHN-05b": 0,
+       "CWO-JOHN-05c": 0,
+       "CWO-JOHN-05d": 0,
+       "CWO-JOHN-05cor": 0,
+       "CWO-JOHN-06": 0,
+       "CWO-JOHN-07": 2,
+       "CWO-JOHN-08e": 16,
+       "CWO-JOHN-08f": 25,
+       "CWO-JOHN-08g": 4,
+       "CWO-JOHN-08h": 2
+      }
+     },
+     "part_validator": {
+      "W4": {
+       "rc": 0,
+       "slice_sha256": "652b3f1684a4c6b3f184752af9fe9a03d76cf4f851a0b3008c25c8f340c4c2cd",
+       "stdout_sha256": "b64b5027420fd32c19324660d808c9f0db289bed0f7b72b471cd6a2e7ed21f1d",
+       "tail": "bined\": \"C:\\\\Users\\\\lowel\\\\AppData\\\\Local\\\\Temp\\\\claude\\\\7d39b8f3c29da5d9\\\\26cf239a-a933-471d-b666-1c084000cf2e\\\\scratchpad\\\\john_r\\\\m8recon\\\\fx3land\\\\W4\\\\rows_applied.jsonl\",\n  \"first_index\": 45\n }\n}"
+      }
+     },
+     "rows_applied_sha256": "fee6c67cf4642c652eef5e18e1414f29430191e25e58ef8bb542d9178105bd1f"
+    }
+   },
+   "recorded_at": "2026-11-17T16:29:30Z"
+  },
+  {
+   "receipt_row": 76,
+   "record_kind": "launch",
+   "attempt_id": "john_fixup3_W8_a1",
+   "execution_id": "john_fixup3_W8_a1#e1",
+   "execution_ordinal": 1,
+   "previous_execution_id": null,
+   "retry_reason": null,
+   "lane": "fixup3:W8",
+   "orders": "launch message file (E-62): verify the brief sha, read it whole, execute; OW-36 grant; E-13 (NT preamble); E-19; M8-EFFICIENCY-V1",
+   "brief": "sp_durable/John/fixup/FIXUP3_BRIEF_W8.md",
+   "brief_sha256": "7fffe77add67d7346db5f1477be420404c2f8ea76b4d6e72c2d417ef4d2908d5",
+   "rows_under_repair": [
+    "W8-001",
+    "W8-015",
+    "W8-016",
+    "W8-017",
+    "W8-018"
+   ],
+   "rows_pinned": {
+    "path": "sp_durable/John/fixup/draft_rows_fixup2_applied.jsonl",
+    "sha256": "9a4dcd728f3dfdeedd78ec6db45608e89e89a19b0e048ea8ade4f534cdae23a4"
+   },
+   "allowed_change_map": [
+    {
+     "row": "W8-001",
+     "field": "device_notes",
+     "kind": "spans",
+     "orders": [
+      "S3-03 author_fixup:W8"
+     ]
+    },
+    {
+     "row": "W8-015",
+     "field": "boundary_rationale",
+     "kind": "spans",
+     "orders": [
+      "S3-03 author_fixup:W8"
+     ]
+    },
+    {
+     "row": "W8-015",
+     "field": "device_notes",
+     "kind": "spans",
+     "orders": [
+      "S3-03 author_fixup:W8"
+     ]
+    },
+    {
+     "row": "W8-015",
+     "field": "strongest_rejected_alternative",
+     "kind": "spans",
+     "orders": [
+      "S3-03 author_fixup:W8"
+     ]
+    },
+    {
+     "row": "W8-016",
+     "field": "boundary_rationale",
+     "kind": "spans",
+     "orders": [
+      "S3-03 author_fixup:W8"
+     ]
+    },
+    {
+     "row": "W8-016",
+     "field": "strongest_rejected_alternative",
+     "kind": "spans",
+     "orders": [
+      "S3-03 author_fixup:W8"
+     ]
+    },
+    {
+     "row": "W8-017",
+     "field": "boundary_rationale",
+     "kind": "spans",
+     "orders": [
+      "S3-03 author_fixup:W8"
+     ]
+    },
+    {
+     "row": "W8-018",
+     "field": "boundary_rationale",
+     "kind": "spans",
+     "orders": [
+      "S3-03 decision + CWO-JOHN-08 remedy (D-1: W8-018 absent from the author_fixup:W8 row list)"
+     ]
+    }
+   ],
+   "launched_at": "2026-11-17T16:29:31Z"
+  },
+  {
+   "receipt_row": 77,
+   "record_kind": "completion",
+   "attempt_id": "john_fixup3_W6_a1",
+   "amends_execution_id": "john_fixup3_W6_a1#e1",
+   "outcome": "LANDED",
+   "outputs": [
+    {
+     "path": "sp_durable/John/fixup/landed3/W6_e1/fixup3_W6_rows.jsonl",
+     "sha256": "0d05e1946c33a8f58dc4324d5e55337b3ea1a705b15463f3cbc9fbe187dc4bd1"
+    },
+    {
+     "path": "sp_durable/John/fixup/landed3/W6_e1/fixup3_W6_changes.json",
+     "sha256": "2e51a400ca8138dce83192542674965129b26e2838c76367883c6a14a2af1df3"
+    },
+    {
+     "path": "sp_durable/John/fixup/landed3/W6_e1/fixup3_W6_field_digests.lander.json",
+     "sha256": "96b3543da4eee0212914d63ffeace2c78d437811d6ea89fa3005410381838b28"
+    }
+   ],
+   "lander_checks": {
+    "part": "W6",
+    "execution": "john_fixup3_W6_a1#e1",
+    "lander": "sp_durable/John/fixup/fx3/land_fixup3.py",
+    "lander_sha256": "9c9d56b461f6d2ba094a8c627ea1936b89060a77a598931a4760976c57650ac4",
+    "licence_sha256": "e5b86fb51e1fb595af6bec1d142775675d75b95612ca8860daf828d93c6d7899",
+    "baseline_sha256": "57aeb20f5fbb600cf213e13852f3fb41a9252bd241926e8bc3c1609bc81e5ddf",
+    "rows_changed": 14,
+    "fields_changed": 17,
+    "by_kind": {
+     "spans": 16,
+     "retag": 1
+    },
+    "licensed_pairs": 17,
+    "change_log_entries": 17,
+    "blocked": [],
+    "field_digest_table": {
+     "path": "sp_durable/John/fixup/landed3/W6_e1/fixup3_W6_field_digests.lander.json",
+     "sha256": "96b3543da4eee0212914d63ffeace2c78d437811d6ea89fa3005410381838b28"
+    },
+    "source_rows_sha256": "9a4dcd728f3dfdeedd78ec6db45608e89e89a19b0e048ea8ade4f534cdae23a4"
+   },
+   "orchestrator_verification": {
+    "problems": [],
+    "applied_copy": {
+     "suite": {
+      "rc": 0,
+      "hard_status": "GREEN",
+      "dead_members": [],
+      "triage_flags": 50,
+      "refs_mirror": 0,
+      "role_tokens_status": "GREEN"
+     },
+     "triage_rise": [],
+     "ngram7": {
+      "rc": 0,
+      "status": "GREEN",
+      "offending": []
+     },
+     "tiling": {
+      "rc": 0,
+      "tail": "\"rows_applied.jsonl\",\n \"range\": \"John.1.1-John.21.25\",\n \"verses_expected\": 879,\n \"verses_covered\": 879,\n \"decisions\": 153,\n \"problems\": [],\n \"status\": \"GREEN\"\n}"
+     },
+     "sweep": {
+      "open_on_parts": [],
+      "recorded_not_defect_kept": 5,
+      "kept_context_moved": [],
+      "totals": {
+       "CWO-JOHN-01": 17,
+       "CWO-JOHN-02": 18,
+       "CWO-JOHN-03": 0,
+       "CWO-JOHN-04": 11,
+       "CWO-JOHN-05a": 0,
+       "CWO-JOHN-05b": 0,
+       "CWO-JOHN-05c": 0,
+       "CWO-JOHN-05d": 0,
+       "CWO-JOHN-05cor": 0,
+       "CWO-JOHN-06": 0,
+       "CWO-JOHN-07": 15,
+       "CWO-JOHN-08e": 15,
+       "CWO-JOHN-08f": 20,
+       "CWO-JOHN-08g": 0,
+       "CWO-JOHN-08h": 0
+      }
+     },
+     "part_validator": {
+      "W6": {
+       "rc": 0,
+       "slice_sha256": "b311d65e1bd9e24c3d2fcde44ec273e8fc3a7c340fcc6d81dc62324ebac50282",
+       "stdout_sha256": "630345b6d8d8971f7ae8d6f0a12d79efb16197e84bb515d27a15cf8f7a022a81",
+       "tail": "bined\": \"C:\\\\Users\\\\lowel\\\\AppData\\\\Local\\\\Temp\\\\claude\\\\7d39b8f3c29da5d9\\\\26cf239a-a933-471d-b666-1c084000cf2e\\\\scratchpad\\\\john_r\\\\m8recon\\\\fx3land\\\\W6\\\\rows_applied.jsonl\",\n  \"first_index\": 76\n }\n}"
+      }
+     },
+     "rows_applied_sha256": "ba9827e5b9dd4476ef988b59380bf2ba99f35f5b364eb8696edc00129e9a0b45"
+    }
+   },
+   "recorded_at": "2026-11-17T16:31:08Z"
+  },
+  {
+   "receipt_row": 78,
+   "record_kind": "launch",
+   "attempt_id": "john_fixup3_W5_a1",
+   "execution_id": "john_fixup3_W5_a1#e1",
+   "execution_ordinal": 1,
+   "previous_execution_id": null,
+   "retry_reason": null,
+   "lane": "fixup3:W5",
+   "orders": "launch message file (E-62): verify the brief sha, read it whole, execute; OW-36 grant; E-13 (NT preamble); E-19; M8-EFFICIENCY-V1",
+   "brief": "sp_durable/John/fixup/FIXUP3_BRIEF_W5.md",
+   "brief_sha256": "c08562d4defbc90a9c0ed874672dfdd5a98786fa59a52e216cd833a7958987d8",
+   "rows_under_repair": [
+    "W5-010"
+   ],
+   "rows_pinned": {
+    "path": "sp_durable/John/fixup/draft_rows_fixup2_applied.jsonl",
+    "sha256": "9a4dcd728f3dfdeedd78ec6db45608e89e89a19b0e048ea8ade4f534cdae23a4"
+   },
+   "allowed_change_map": [
+    {
+     "row": "W5-010",
+     "field": "boundary_rationale",
+     "kind": "spans",
+     "orders": [
+      "S3-03 author_fixup:W5 (delete the words 'FESTIVAL family')"
+     ]
+    }
+   ],
+   "launched_at": "2026-11-17T16:32:19Z"
+  },
+  {
+   "receipt_row": 79,
+   "record_kind": "completion",
+   "attempt_id": "john_fixup3_W2_a1",
+   "amends_execution_id": "john_fixup3_W2_a1#e1",
+   "outcome": "LANDED",
+   "outputs": [
+    {
+     "path": "sp_durable/John/fixup/landed3/W2_e1/fixup3_W2_rows.jsonl",
+     "sha256": "ba874e76cea41e6b7e7650af0ca7a921010bb9c8fe63548c65548c38b243e34a"
+    },
+    {
+     "path": "sp_durable/John/fixup/landed3/W2_e1/fixup3_W2_changes.json",
+     "sha256": "f8ffc83927258a27606a66af7faddca76e180536add0802d47edb0095d2860cb"
+    },
+    {
+     "path": "sp_durable/John/fixup/landed3/W2_e1/fixup3_W2_field_digests.lander.json",
+     "sha256": "6d344018c77351a299e106e93846ae587b1babdadfe6468fcb8dc92aaf119eff"
+    }
+   ],
+   "lander_checks": {
+    "part": "W2",
+    "execution": "john_fixup3_W2_a1#e1",
+    "lander": "sp_durable/John/fixup/fx3/land_fixup3.py",
+    "lander_sha256": "9c9d56b461f6d2ba094a8c627ea1936b89060a77a598931a4760976c57650ac4",
+    "licence_sha256": "e5b86fb51e1fb595af6bec1d142775675d75b95612ca8860daf828d93c6d7899",
+    "baseline_sha256": "57aeb20f5fbb600cf213e13852f3fb41a9252bd241926e8bc3c1609bc81e5ddf",
+    "rows_changed": 10,
+    "fields_changed": 13,
+    "by_kind": {
+     "spans_tags": 2,
+     "spans": 4,
+     "tags": 7
+    },
+    "licensed_pairs": 13,
+    "change_log_entries": 13,
+    "blocked": [],
+    "field_digest_table": {
+     "path": "sp_durable/John/fixup/landed3/W2_e1/fixup3_W2_field_digests.lander.json",
+     "sha256": "6d344018c77351a299e106e93846ae587b1babdadfe6468fcb8dc92aaf119eff"
+    },
+    "source_rows_sha256": "9a4dcd728f3dfdeedd78ec6db45608e89e89a19b0e048ea8ade4f534cdae23a4"
+   },
+   "orchestrator_verification": {
+    "problems": [],
+    "applied_copy": {
+     "suite": {
+      "rc": 0,
+      "hard_status": "GREEN",
+      "dead_members": [],
+      "triage_flags": 52,
+      "refs_mirror": 0,
+      "role_tokens_status": "GREEN"
+     },
+     "triage_rise": [],
+     "ngram7": {
+      "rc": 0,
+      "status": "GREEN",
+      "offending": []
+     },
+     "tiling": {
+      "rc": 0,
+      "tail": "\"rows_applied.jsonl\",\n \"range\": \"John.1.1-John.21.25\",\n \"verses_expected\": 879,\n \"verses_covered\": 879,\n \"decisions\": 153,\n \"problems\": [],\n \"status\": \"GREEN\"\n}"
+     },
+     "sweep": {
+      "open_on_parts": [],
+      "recorded_not_defect_kept": 1,
+      "kept_context_moved": [],
+      "totals": {
+       "CWO-JOHN-01": 17,
+       "CWO-JOHN-02": 18,
+       "CWO-JOHN-03": 0,
+       "CWO-JOHN-04": 11,
+       "CWO-JOHN-05a": 0,
+       "CWO-JOHN-05b": 0,
+       "CWO-JOHN-05c": 0,
+       "CWO-JOHN-05d": 0,
+       "CWO-JOHN-05cor": 0,
+       "CWO-JOHN-06": 0,
+       "CWO-JOHN-07": 15,
+       "CWO-JOHN-08e": 21,
+       "CWO-JOHN-08f": 22,
+       "CWO-JOHN-08g": 4,
+       "CWO-JOHN-08h": 2
+      }
+     },
+     "part_validator": {
+      "W2": {
+       "rc": 0,
+       "slice_sha256": "d1552595aac20f551b357f8fc4064e93c3f07098eed0068ac168b6c145c03c29",
+       "stdout_sha256": "b8a4dd4bdd60de68c2c5d6dbc25de809105c4d738ccc985a93e2bb46b423d46d",
+       "tail": "bined\": \"C:\\\\Users\\\\lowel\\\\AppData\\\\Local\\\\Temp\\\\claude\\\\7d39b8f3c29da5d9\\\\26cf239a-a933-471d-b666-1c084000cf2e\\\\scratchpad\\\\john_r\\\\m8recon\\\\fx3land\\\\W2\\\\rows_applied.jsonl\",\n  \"first_index\": 10\n }\n}"
+      }
+     },
+     "rows_applied_sha256": "28dc248c19a6979c289f83d5a6c046f925110fc2cc1e5bd49cca8ca65435091a"
+    }
+   },
+   "recorded_at": "2026-11-17T16:33:42Z"
+  },
+  {
+   "receipt_row": 80,
+   "record_kind": "completion",
+   "attempt_id": "john_fixup3_W8_a1",
+   "amends_execution_id": "john_fixup3_W8_a1#e1",
+   "outcome": "LANDED_WITH_PROBLEMS",
+   "outputs": [
+    {
+     "path": "sp_durable/John/fixup/landed3/W8_e1/fixup3_W8_rows.jsonl",
+     "sha256": "5aab30332d306ce443a375a604ac1e2f18254cb65180f9587c5eb8f3d016474b"
+    },
+    {
+     "path": "sp_durable/John/fixup/landed3/W8_e1/fixup3_W8_changes.json",
+     "sha256": "12fe4f51118f8c194dbd72e1156bc6f08f38af55f6b3bc0605452c11ddde617b"
+    },
+    {
+     "path": "sp_durable/John/fixup/landed3/W8_e1/fixup3_W8_field_digests.lander.json",
+     "sha256": "33dc9bfe82ab22763aa479e8c9ff160cd456099e26dfe0f4c25671618939d63a"
+    }
+   ],
+   "lander_checks": {
+    "part": "W8",
+    "execution": "john_fixup3_W8_a1#e1",
+    "lander": "sp_durable/John/fixup/fx3/land_fixup3.py",
+    "lander_sha256": "9c9d56b461f6d2ba094a8c627ea1936b89060a77a598931a4760976c57650ac4",
+    "licence_sha256": "e5b86fb51e1fb595af6bec1d142775675d75b95612ca8860daf828d93c6d7899",
+    "baseline_sha256": "57aeb20f5fbb600cf213e13852f3fb41a9252bd241926e8bc3c1609bc81e5ddf",
+    "rows_changed": 5,
+    "fields_changed": 8,
+    "by_kind": {
+     "spans": 8
+    },
+    "licensed_pairs": 8,
+    "change_log_entries": 8,
+    "blocked": [],
+    "field_digest_table": {
+     "path": "sp_durable/John/fixup/landed3/W8_e1/fixup3_W8_field_digests.lander.json",
+     "sha256": "33dc9bfe82ab22763aa479e8c9ff160cd456099e26dfe0f4c25671618939d63a"
+    },
+    "source_rows_sha256": "9a4dcd728f3dfdeedd78ec6db45608e89e89a19b0e048ea8ade4f534cdae23a4"
+   },
+   "orchestrator_verification": {
+    "problems": [
+     "triage counters above the pinned baseline: [['W8-001', 'universals', 0, 1]]"
+    ],
+    "applied_copy": {
+     "suite": {
+      "rc": 0,
+      "hard_status": "GREEN",
+      "dead_members": [],
+      "triage_flags": 53,
+      "refs_mirror": 0,
+      "role_tokens_status": "GREEN"
+     },
+     "triage_rise": [
+      [
+       "W8-001",
+       "universals",
+       0,
+       1
+      ]
+     ],
+     "ngram7": {
+      "rc": 0,
+      "status": "GREEN",
+      "offending": []
+     },
+     "tiling": {
+      "rc": 0,
+      "tail": "\"rows_applied.jsonl\",\n \"range\": \"John.1.1-John.21.25\",\n \"verses_expected\": 879,\n \"verses_covered\": 879,\n \"decisions\": 153,\n \"problems\": [],\n \"status\": \"GREEN\"\n}"
+     },
+     "sweep": {
+      "open_on_parts": [],
+      "recorded_not_defect_kept": 2,
+      "kept_context_moved": [],
+      "totals": {
+       "CWO-JOHN-01": 17,
+       "CWO-JOHN-02": 18,
+       "CWO-JOHN-03": 0,
+       "CWO-JOHN-04": 11,
+       "CWO-JOHN-05a": 0,
+       "CWO-JOHN-05b": 0,
+       "CWO-JOHN-05c": 0,
+       "CWO-JOHN-05d": 0,
+       "CWO-JOHN-05cor": 0,
+       "CWO-JOHN-06": 0,
+       "CWO-JOHN-07": 15,
+       "CWO-JOHN-08e": 19,
+       "CWO-JOHN-08f": 21,
+       "CWO-JOHN-08g": 4,
+       "CWO-JOHN-08h": 2
+      }
+     },
+     "part_validator": {
+      "W8": {
+       "rc": 0,
+       "slice_sha256": "d2a60a1c4bb6d92451d63b88e3664061b3dce8e8acca8b0a9d6cf4c0fbd6fb18",
+       "stdout_sha256": "be8829407606aa1296b3dd171b8af7c17ac3178e228760bd02cb54f770e3a51a",
+       "tail": "ined\": \"C:\\\\Users\\\\lowel\\\\AppData\\\\Local\\\\Temp\\\\claude\\\\7d39b8f3c29da5d9\\\\26cf239a-a933-471d-b666-1c084000cf2e\\\\scratchpad\\\\john_r\\\\m8recon\\\\fx3land\\\\W8\\\\rows_applied.jsonl\",\n  \"first_index\": 124\n }\n}"
+      }
+     },
+     "rows_applied_sha256": "d72504a8896f30f56633d98e99cc2011f8ea5e86f78100fd29c415238d2834c9"
+    }
+   },
+   "recorded_at": "2026-11-17T16:35:47Z"
+  },
+  {
+   "receipt_row": 81,
+   "record_kind": "launch",
+   "attempt_id": "john_fixup3_W8_a1",
+   "execution_id": "john_fixup3_W8_a1#e2",
+   "execution_ordinal": 2,
+   "previous_execution_id": "john_fixup3_W8_a1#e1",
+   "retry_reason": "e1 LANDED_WITH_PROBLEMS (receipts line 80): universals triage counter on W8-001 rose 0->1 (claim word 'each' in device_notes) above the pinned baseline {}; the lane's self-check searched by decision_id and missed the index-path flag",
+   "lane": "fixup3:W8",
+   "orders": "launch message file (E-62): verify the brief sha, read it whole, execute; OW-36 grant; E-13 (NT preamble); E-19; M8-EFFICIENCY-V1",
+   "brief": "sp_durable/John/fixup/FIXUP3_BRIEF_W8_e2.md",
+   "brief_sha256": "cf7343ec65dc7a4c3fc8ebf50638c8f76414bceff2e5ef40226da3fecb3c0ac6",
+   "rows_under_repair": [
+    "W8-001",
+    "W8-015",
+    "W8-016",
+    "W8-017",
+    "W8-018"
+   ],
+   "rows_pinned": {
+    "path": "sp_durable/John/fixup/draft_rows_fixup2_applied.jsonl",
+    "sha256": "9a4dcd728f3dfdeedd78ec6db45608e89e89a19b0e048ea8ade4f534cdae23a4"
+   },
+   "allowed_change_map": [
+    {
+     "row": "W8-001",
+     "field": "device_notes",
+     "kind": "spans",
+     "orders": [
+      "S3-03 author_fixup:W8"
+     ]
+    },
+    {
+     "row": "W8-015",
+     "field": "boundary_rationale",
+     "kind": "spans",
+     "orders": [
+      "S3-03 author_fixup:W8"
+     ]
+    },
+    {
+     "row": "W8-015",
+     "field": "device_notes",
+     "kind": "spans",
+     "orders": [
+      "S3-03 author_fixup:W8"
+     ]
+    },
+    {
+     "row": "W8-015",
+     "field": "strongest_rejected_alternative",
+     "kind": "spans",
+     "orders": [
+      "S3-03 author_fixup:W8"
+     ]
+    },
+    {
+     "row": "W8-016",
+     "field": "boundary_rationale",
+     "kind": "spans",
+     "orders": [
+      "S3-03 author_fixup:W8"
+     ]
+    },
+    {
+     "row": "W8-016",
+     "field": "strongest_rejected_alternative",
+     "kind": "spans",
+     "orders": [
+      "S3-03 author_fixup:W8"
+     ]
+    },
+    {
+     "row": "W8-017",
+     "field": "boundary_rationale",
+     "kind": "spans",
+     "orders": [
+      "S3-03 author_fixup:W8"
+     ]
+    },
+    {
+     "row": "W8-018",
+     "field": "boundary_rationale",
+     "kind": "spans",
+     "orders": [
+      "S3-03 decision + CWO-JOHN-08 remedy (D-1: W8-018 absent from the author_fixup:W8 row list)"
+     ]
+    }
+   ],
+   "launched_at": "2026-11-17T16:36:33Z"
+  },
+  {
+   "receipt_row": 82,
+   "record_kind": "completion",
+   "attempt_id": "john_fixup3_W5_a1",
+   "amends_execution_id": "john_fixup3_W5_a1#e1",
+   "outcome": "LANDED",
+   "outputs": [
+    {
+     "path": "sp_durable/John/fixup/landed3/W5_e1/fixup3_W5_rows.jsonl",
+     "sha256": "7aa53ecd289c936ab144a3df42cfeb9118061d43cc0d07236f21e21a4a9ef3cd"
+    },
+    {
+     "path": "sp_durable/John/fixup/landed3/W5_e1/fixup3_W5_changes.json",
+     "sha256": "4188903113a52d23d5fdf48bd1cc6a514a0ba086ff7d85f7f801c0b9db93aa95"
+    },
+    {
+     "path": "sp_durable/John/fixup/landed3/W5_e1/fixup3_W5_field_digests.lander.json",
+     "sha256": "2afc214ed7d9f3e4a63046fadd790b2db0a026abb1dc03e3923400fb9b5b7c5e"
+    }
+   ],
+   "lander_checks": {
+    "part": "W5",
+    "execution": "john_fixup3_W5_a1#e1",
+    "lander": "sp_durable/John/fixup/fx3/land_fixup3.py",
+    "lander_sha256": "9c9d56b461f6d2ba094a8c627ea1936b89060a77a598931a4760976c57650ac4",
+    "licence_sha256": "e5b86fb51e1fb595af6bec1d142775675d75b95612ca8860daf828d93c6d7899",
+    "baseline_sha256": "57aeb20f5fbb600cf213e13852f3fb41a9252bd241926e8bc3c1609bc81e5ddf",
+    "rows_changed": 1,
+    "fields_changed": 1,
+    "by_kind": {
+     "spans": 1
+    },
+    "licensed_pairs": 1,
+    "change_log_entries": 1,
+    "blocked": [],
+    "field_digest_table": {
+     "path": "sp_durable/John/fixup/landed3/W5_e1/fixup3_W5_field_digests.lander.json",
+     "sha256": "2afc214ed7d9f3e4a63046fadd790b2db0a026abb1dc03e3923400fb9b5b7c5e"
+    },
+    "source_rows_sha256": "9a4dcd728f3dfdeedd78ec6db45608e89e89a19b0e048ea8ade4f534cdae23a4"
+   },
+   "orchestrator_verification": {
+    "problems": [],
+    "applied_copy": {
+     "suite": {
+      "rc": 0,
+      "hard_status": "GREEN",
+      "dead_members": [],
+      "triage_flags": 52,
+      "refs_mirror": 0,
+      "role_tokens_status": "GREEN"
+     },
+     "triage_rise": [],
+     "ngram7": {
+      "rc": 0,
+      "status": "GREEN",
+      "offending": []
+     },
+     "tiling": {
+      "rc": 0,
+      "tail": "\"rows_applied.jsonl\",\n \"range\": \"John.1.1-John.21.25\",\n \"verses_expected\": 879,\n \"verses_covered\": 879,\n \"decisions\": 153,\n \"problems\": [],\n \"status\": \"GREEN\"\n}"
+     },
+     "sweep": {
+      "open_on_parts": [],
+      "recorded_not_defect_kept": 0,
+      "kept_context_moved": [],
+      "totals": {
+       "CWO-JOHN-01": 17,
+       "CWO-JOHN-02": 18,
+       "CWO-JOHN-03": 0,
+       "CWO-JOHN-04": 11,
+       "CWO-JOHN-05a": 0,
+       "CWO-JOHN-05b": 0,
+       "CWO-JOHN-05c": 0,
+       "CWO-JOHN-05d": 0,
+       "CWO-JOHN-05cor": 0,
+       "CWO-JOHN-06": 0,
+       "CWO-JOHN-07": 15,
+       "CWO-JOHN-08e": 21,
+       "CWO-JOHN-08f": 27,
+       "CWO-JOHN-08g": 4,
+       "CWO-JOHN-08h": 2
+      }
+     },
+     "part_validator": {
+      "W5": {
+       "rc": 0,
+       "slice_sha256": "034ad70280a4d9aa0a5d9c37932e92ff8228d18dd3f63c306a1bca2e00c5906d",
+       "stdout_sha256": "d936c559d68dc324b72581d0f4bb494c1a7d06c39484d76be8af1c126bfbfa8a",
+       "tail": "bined\": \"C:\\\\Users\\\\lowel\\\\AppData\\\\Local\\\\Temp\\\\claude\\\\7d39b8f3c29da5d9\\\\26cf239a-a933-471d-b666-1c084000cf2e\\\\scratchpad\\\\john_r\\\\m8recon\\\\fx3land\\\\W5\\\\rows_applied.jsonl\",\n  \"first_index\": 64\n }\n}"
+      }
+     },
+     "rows_applied_sha256": "630c489656b135668f92c28bf02fd312e71785e77f25fc6c9c2cccac075bcd5e"
+    }
+   },
+   "recorded_at": "2026-11-17T16:37:38Z"
+  },
+  {
+   "receipt_row": 83,
+   "record_kind": "completion",
+   "attempt_id": "john_fixup3_W8_a1",
+   "amends_execution_id": "john_fixup3_W8_a1#e2",
+   "outcome": "LANDED",
+   "outputs": [
+    {
+     "path": "sp_durable/John/fixup/landed3/W8_e2/fixup3_W8_rows.jsonl",
+     "sha256": "22b4e8f9eb4134679c13360917a4aff9978b43573a76a278bf0387005249c24e"
+    },
+    {
+     "path": "sp_durable/John/fixup/landed3/W8_e2/fixup3_W8_changes.json",
+     "sha256": "b100ff0390350aca06c627428d01e2052a5f759bd4d86f41ed4c79c87fbcc7e9"
+    },
+    {
+     "path": "sp_durable/John/fixup/landed3/W8_e2/fixup3_W8_field_digests.lander.json",
+     "sha256": "3497337dd11737003457433864074df2fc4c5b9847e61dc1804c8f4b5eb1c0d6"
+    }
+   ],
+   "lander_checks": {
+    "part": "W8",
+    "execution": "john_fixup3_W8_a1#e2",
+    "lander": "sp_durable/John/fixup/fx3/land_fixup3.py",
+    "lander_sha256": "9c9d56b461f6d2ba094a8c627ea1936b89060a77a598931a4760976c57650ac4",
+    "licence_sha256": "e5b86fb51e1fb595af6bec1d142775675d75b95612ca8860daf828d93c6d7899",
+    "baseline_sha256": "57aeb20f5fbb600cf213e13852f3fb41a9252bd241926e8bc3c1609bc81e5ddf",
+    "rows_changed": 5,
+    "fields_changed": 8,
+    "by_kind": {
+     "spans": 8
+    },
+    "licensed_pairs": 8,
+    "change_log_entries": 8,
+    "blocked": [],
+    "field_digest_table": {
+     "path": "sp_durable/John/fixup/landed3/W8_e2/fixup3_W8_field_digests.lander.json",
+     "sha256": "3497337dd11737003457433864074df2fc4c5b9847e61dc1804c8f4b5eb1c0d6"
+    },
+    "source_rows_sha256": "9a4dcd728f3dfdeedd78ec6db45608e89e89a19b0e048ea8ade4f534cdae23a4"
+   },
+   "orchestrator_verification": {
+    "problems": [],
+    "applied_copy": {
+     "suite": {
+      "rc": 0,
+      "hard_status": "GREEN",
+      "dead_members": [],
+      "triage_flags": 52,
+      "refs_mirror": 0,
+      "role_tokens_status": "GREEN"
+     },
+     "triage_rise": [],
+     "ngram7": {
+      "rc": 0,
+      "status": "GREEN",
+      "offending": []
+     },
+     "tiling": {
+      "rc": 0,
+      "tail": "\"rows_applied.jsonl\",\n \"range\": \"John.1.1-John.21.25\",\n \"verses_expected\": 879,\n \"verses_covered\": 879,\n \"decisions\": 153,\n \"problems\": [],\n \"status\": \"GREEN\"\n}"
+     },
+     "sweep": {
+      "open_on_parts": [],
+      "recorded_not_defect_kept": 2,
+      "kept_context_moved": [],
+      "totals": {
+       "CWO-JOHN-01": 17,
+       "CWO-JOHN-02": 18,
+       "CWO-JOHN-03": 0,
+       "CWO-JOHN-04": 11,
+       "CWO-JOHN-05a": 0,
+       "CWO-JOHN-05b": 0,
+       "CWO-JOHN-05c": 0,
+       "CWO-JOHN-05d": 0,
+       "CWO-JOHN-05cor": 0,
+       "CWO-JOHN-06": 0,
+       "CWO-JOHN-07": 15,
+       "CWO-JOHN-08e": 19,
+       "CWO-JOHN-08f": 21,
+       "CWO-JOHN-08g": 4,
+       "CWO-JOHN-08h": 2
+      }
+     },
+     "part_validator": {
+      "W8": {
+       "rc": 0,
+       "slice_sha256": "ef5c257b09fa262adfc1e1c3a3282a41817c6b2880bd6f6e64e0e88c6b602d9a",
+       "stdout_sha256": "d1ebb5929a37e5f15143e074ea953333b1387c13e028903acfad34fce744ef6d",
+       "tail": "d\": \"C:\\\\Users\\\\lowel\\\\AppData\\\\Local\\\\Temp\\\\claude\\\\7d39b8f3c29da5d9\\\\26cf239a-a933-471d-b666-1c084000cf2e\\\\scratchpad\\\\john_r\\\\m8recon\\\\fx3land\\\\W8_e2\\\\rows_applied.jsonl\",\n  \"first_index\": 124\n }\n}"
+      }
+     },
+     "rows_applied_sha256": "01ddb223db33cc77293970596a1165cdca60eba6efe01c9cbd4a7ad9f12e3d71"
+    }
+   },
+   "recorded_at": "2026-11-17T16:41:36Z"
+  },
+  {
+   "receipt_row": 84,
+   "schema": "m8_attempt_receipt.v1",
+   "record_kind": "cwo_coverage_report",
+   "book": "John",
+   "ordered_by": "john_controlling_rulings_r3_a1#e1 corpus_wide_orders CWO-JOHN-07/08 and S3 spans; gate.s2_conditions (the conditions for S4)",
+   "rows_file": {
+    "path": "sp_durable/John/fixup/draft_rows_fixup3_applied.jsonl",
+    "sha256": "c4a7e7dbb757c039a6a1a8317d236d650968f4d2d1925cdbcf04b324c0e80cf4"
+   },
+   "manifest": {
+    "path": "sp_durable/John/fixup/draft_rows_fixup3_applied.manifest.json",
+    "sha256": "36118de82bf0d14eaca6dfe618ed92b6778418786bde5ff78cc264a526a27e36"
+   },
+   "sweep_script": {
+    "path": "sp_durable/John/review/cwo_sweep_john.py",
+    "sha256": "9dc65f189010b508a3986e11ccc7015dc21e93d62a83ab50f7642151c823780e"
+   },
+   "sweep_rerun_on_installed_rows": {
+    "path": "scratch john_r/m8recon/cwo_post_fx3.json (scratch, digest only)",
+    "sha256": "b9d6aa8ab21b90f3298c2f2c824b2783170e2b8c9e80c0bd7695970b8b41eb41"
+   },
+   "parts_applied": "W2#e1, W4#e1, W5#e1, W6#e1, W7#e1, W8#e2; W1, W3, W9 unchanged; 64 licensed fields (W2 13, W4 14, W5 1, W6 17, W7 11, W8 8); W8#e1 LANDED_WITH_PROBLEMS and not applied",
+   "summary": {
+    "CWO-JOHN-01": 17,
+    "CWO-JOHN-02": 18,
+    "CWO-JOHN-03": 0,
+    "CWO-JOHN-04": 11,
+    "CWO-JOHN-05a": 0,
+    "CWO-JOHN-05b": 0,
+    "CWO-JOHN-05c": 0,
+    "CWO-JOHN-05d": 0,
+    "CWO-JOHN-05cor": 0,
+    "CWO-JOHN-06": 0,
+    "CWO-JOHN-07": 2,
+    "CWO-JOHN-08e": 0,
+    "CWO-JOHN-08f": 0,
+    "CWO-JOHN-08g": 0,
+    "CWO-JOHN-08h": 0,
+    "open_row_defect_on_parts": 0,
+    "recorded_not_defect_kept": 46,
+    "kept_context_moved": [
+     [
+      "CWO-JOHN-04",
+      "W4-012",
+      "boundary_rationale",
+      "following unit"
+     ],
+     [
+      "CWO-JOHN-07",
+      "W4-013",
+      "boundary_rationale",
+      "(rp:John.8.12); SBLGNT reads Πάλιν οὖν αὐτοῖς ⸂ἐλάλησεν ὁ Ἰησοῦς⸃ λέγων (sbl:John.8.12)"
+     ]
+    ]
+   },
+   "gates_on_scratch_copy": "suite GREEN (triage 50 against the frozen baseline 52, triage_rise [], refs_mirror 0, role_tokens GREEN); ngram7 GREEN, no offending gram; tiling 879/879 over 153 rows; part validators W1-W9 rc 0; diff gate against the pinned FIXUP-2 applied rows with TF-8 field digests on every change",
+   "maintainer_notice": "CTL-03 maintainer notice: cor_control keys are Corinthians control formulae carried in the John device inventory's formula pool. They never go into a John row (no field, no signal element). The inventory marking and a writer-validator refusal are OWED for the next wave.",
+   "outcome": "RECORDED - FIXUP-3 applied: 0 open row_defect on the parts; 01 17, 02 18, 03 0, 04 11, 05a-d 0, cor 0, 06 0, 07 2, 08e-h 0; 46 recorded not_defect hits kept (orchestrator dispositions carried from the TF-7 v2 report, INFERRED, contestable by S4); two kept hits have moved context (W4-012 CWO-JOHN-04, W4-013 CWO-JOHN-07), both carried to S4 to re-judge. The installed re-run equals the scratch-copy totals (MEASURED).",
+   "effect": "S4 tests the r3 s2_conditions against these artifacts and reads in full every row FIXUP-3 changed; every count here is a claim to test. primaries_may_launch stays false.",
+   "recorded_at": "2026-11-17T16:46:15Z"
+  }
+ ],
+ "orchestrator_measured": {
+  "pairs": 65,
+  "counts": {
+   "match": 64,
+   "outside_sp": 1
+  },
+  "items": [
+   {
+    "at": "row66.rulings_file",
+    "path": "sp_durable/John/review/john_controlling_agent_rulings_r3_e1.v1.json",
+    "sha256": "2fe08a21fb0002e6b34f359f287bf248df8113827e19f6219a74e9b2275c6fe2",
+    "class": "match"
+   },
+   {
+    "at": "row66.rows_tested",
+    "path": "sp_durable/John/fixup/draft_rows_fixup2_applied.jsonl",
+    "sha256": "9a4dcd728f3dfdeedd78ec6db45608e89e89a19b0e048ea8ade4f534cdae23a4",
+    "class": "match"
+   },
+   {
+    "at": "row66.tests.selftest",
+    "path": "sp_durable/John/review/tool_fixes/cwo_sweep_tf7_selftest.result.json",
+    "sha256": "b3b701681e14c268951e4ad8e63ffcaea2d7aa3ff4758665bf42201c0d4f11ed",
+    "class": "match"
+   },
+   {
+    "at": "row66.tools.cwo_sweep_john.py.before",
+    "path": "sp_durable/John/review/cwo_sweep_john.py.pre_5754bf2e528b",
+    "sha256": "5754bf2e528b5d27841b53f23c73270b56a9b539e20afcab5bff5a5a94d9e98d",
+    "class": "match"
+   },
+   {
+    "at": "row66.tools.cwo_sweep_john.py.after",
+    "path": "sp_durable/John/review/cwo_sweep_john.py",
+    "sha256": "9dc65f189010b508a3986e11ccc7015dc21e93d62a83ab50f7642151c823780e",
+    "class": "match"
+   },
+   {
+    "at": "row67.rows_file",
+    "path": "sp_durable/John/fixup/draft_rows_fixup2_applied.jsonl",
+    "sha256": "9a4dcd728f3dfdeedd78ec6db45608e89e89a19b0e048ea8ade4f534cdae23a4",
+    "class": "match"
+   },
+   {
+    "at": "row67.sweep_script",
+    "path": "sp_durable/John/review/cwo_sweep_john.py",
+    "sha256": "9dc65f189010b508a3986e11ccc7015dc21e93d62a83ab50f7642151c823780e",
+    "class": "match"
+   },
+   {
+    "at": "row67.report",
+    "path": "sp_durable/John/review/cwo_john_tf7_sweep_report.v2.json",
+    "sha256": "a02e1bca97e02e547932a06253b1d8b3541b55169fedf249a0d7d913ae7013d3",
+    "class": "match"
+   },
+   {
+    "at": "row67.superseded_unreceipted",
+    "path": "sp_durable/John/review/cwo_john_tf7_sweep_report.v1.json",
+    "sha256": "52463f700d60f7920887cca3e2c094be843485c9e0bad99da003f63f3ca8d852",
+    "class": "match"
+   },
+   {
+    "at": "row68.rulings_file",
+    "path": "sp_durable/John/review/john_controlling_agent_rulings_r3_e1.v1.json",
+    "sha256": "2fe08a21fb0002e6b34f359f287bf248df8113827e19f6219a74e9b2275c6fe2",
+    "class": "match"
+   },
+   {
+    "at": "row68.rows_tested",
+    "path": "sp_durable/John/fixup/draft_rows_fixup2_applied.jsonl",
+    "sha256": "9a4dcd728f3dfdeedd78ec6db45608e89e89a19b0e048ea8ade4f534cdae23a4",
+    "class": "match"
+   },
+   {
+    "at": "row68.tests.fixtures",
+    "path": "sp_durable/John/fixup/fx3/fixtures_fx3.result.json",
+    "sha256": "afcfbd5b40701104556a3d75b0ebd35291cb674b7fec1d6fe4dc8552b1a115ae",
+    "class": "match"
+   },
+   {
+    "at": "row68.tools.fx3_licence.py",
+    "path": "sp_durable/John/fixup/fx3/fx3_licence.py",
+    "sha256": "e5b86fb51e1fb595af6bec1d142775675d75b95612ca8860daf828d93c6d7899",
+    "class": "match"
+   },
+   {
+    "at": "row68.tools.make_baseline3.py",
+    "path": "sp_durable/John/fixup/fx3/make_baseline3.py",
+    "sha256": "87229c8de572fcb19c820bfa0c9c8ef12dbff1db73bc7be0a5cce5344d62fe1a",
+    "class": "match"
+   },
+   {
+    "at": "row68.tools.triage_baseline_fixup2_applied.v1.json",
+    "path": "sp_durable/John/fixup/fx3/triage_baseline_fixup2_applied.v1.json",
+    "sha256": "57aeb20f5fbb600cf213e13852f3fb41a9252bd241926e8bc3c1609bc81e5ddf",
+    "class": "match"
+   },
+   {
+    "at": "row68.tools.land_fixup3.py",
+    "path": "sp_durable/John/fixup/fx3/land_fixup3.py",
+    "sha256": "9c9d56b461f6d2ba094a8c627ea1936b89060a77a598931a4760976c57650ac4",
+    "class": "match"
+   },
+   {
+    "at": "row68.tools.build_fixup3.py",
+    "path": "sp_durable/John/fixup/fx3/build_fixup3.py",
+    "sha256": "0d5f13361d481910bd239d7eaeeb0867faaa1d541188c2e58b870d0b3fcf7914",
+    "class": "match"
+   },
+   {
+    "at": "row68.tools.fixtures_fx3.py",
+    "path": "sp_durable/John/fixup/fx3/fixtures_fx3.py",
+    "sha256": "99de42a27a907ce1fcd9ec47979552895036ddedcbafb53ea9840e2f12e71762",
+    "class": "match"
+   },
+   {
+    "at": "row68.tools.fixtures_fx3.result.json",
+    "path": "sp_durable/John/fixup/fx3/fixtures_fx3.result.json",
+    "sha256": "afcfbd5b40701104556a3d75b0ebd35291cb674b7fec1d6fe4dc8552b1a115ae",
+    "class": "match"
+   },
+   {
+    "at": "row70.brief",
+    "path": "sp_durable/John/fixup/FIXUP3_BRIEF_W4.md",
+    "sha256": "102ce15237d3f1d54d9b77d3c9c49225634909c240af3232331ff24c7f4e3298",
+    "class": "match"
+   },
+   {
+    "at": "row70.rows_pinned",
+    "path": "sp_durable/John/fixup/draft_rows_fixup2_applied.jsonl",
+    "sha256": "9a4dcd728f3dfdeedd78ec6db45608e89e89a19b0e048ea8ade4f534cdae23a4",
+    "class": "match"
+   },
+   {
+    "at": "row71.brief",
+    "path": "sp_durable/John/fixup/FIXUP3_BRIEF_W6.md",
+    "sha256": "fbe63f0bb47e198ef9481f3bac75e8873a8012b180e8de77ab2a333be3e2a093",
+    "class": "match"
+   },
+   {
+    "at": "row71.rows_pinned",
+    "path": "sp_durable/John/fixup/draft_rows_fixup2_applied.jsonl",
+    "sha256": "9a4dcd728f3dfdeedd78ec6db45608e89e89a19b0e048ea8ade4f534cdae23a4",
+    "class": "match"
+   },
+   {
+    "at": "row72.brief",
+    "path": "sp_durable/John/fixup/FIXUP3_BRIEF_W7.md",
+    "sha256": "bc21af47bb7e435e2d798f925baeec7597e0465daccc7a9a3a456b10c381cb1c",
+    "class": "match"
+   },
+   {
+    "at": "row72.rows_pinned",
+    "path": "sp_durable/John/fixup/draft_rows_fixup2_applied.jsonl",
+    "sha256": "9a4dcd728f3dfdeedd78ec6db45608e89e89a19b0e048ea8ade4f534cdae23a4",
+    "class": "match"
+   },
+   {
+    "at": "row73.outputs[0]",
+    "path": "sp_durable/John/fixup/landed3/W7_e1/fixup3_W7_rows.jsonl",
+    "sha256": "6ab9ffd788af8ead950125e14f54173122e470fed182431eac2b93bbceaf8259",
+    "class": "match"
+   },
+   {
+    "at": "row73.outputs[1]",
+    "path": "sp_durable/John/fixup/landed3/W7_e1/fixup3_W7_changes.json",
+    "sha256": "4f7e49b3851b796517b197acc05a155a96b651002f181dd136536fe8f4e021ba",
+    "class": "match"
+   },
+   {
+    "at": "row73.outputs[2]",
+    "path": "sp_durable/John/fixup/landed3/W7_e1/fixup3_W7_field_digests.lander.json",
+    "sha256": "9ae069b85129a1285671a195564210ea2ca6fbacf70592c7892d381ad6991ac7",
+    "class": "match"
+   },
+   {
+    "at": "row73.lander_checks.field_digest_table",
+    "path": "sp_durable/John/fixup/landed3/W7_e1/fixup3_W7_field_digests.lander.json",
+    "sha256": "9ae069b85129a1285671a195564210ea2ca6fbacf70592c7892d381ad6991ac7",
+    "class": "match"
+   },
+   {
+    "at": "row74.brief",
+    "path": "sp_durable/John/fixup/FIXUP3_BRIEF_W2.md",
+    "sha256": "9d18f92ae4fbb18c7aa5894612c0e5deb9c7991202e029f0c3d729b6bdb70cdd",
+    "class": "match"
+   },
+   {
+    "at": "row74.rows_pinned",
+    "path": "sp_durable/John/fixup/draft_rows_fixup2_applied.jsonl",
+    "sha256": "9a4dcd728f3dfdeedd78ec6db45608e89e89a19b0e048ea8ade4f534cdae23a4",
+    "class": "match"
+   },
+   {
+    "at": "row75.outputs[0]",
+    "path": "sp_durable/John/fixup/landed3/W4_e1/fixup3_W4_rows.jsonl",
+    "sha256": "c42b3ccee781a1adcdadd4fe6a4b508166853cc4918cb796a7a9d980aa114075",
+    "class": "match"
+   },
+   {
+    "at": "row75.outputs[1]",
+    "path": "sp_durable/John/fixup/landed3/W4_e1/fixup3_W4_changes.json",
+    "sha256": "7565807f48a5af79edd1fa860aa08930fdc9b03c67639a458b2c1be3f1b3b5e4",
+    "class": "match"
+   },
+   {
+    "at": "row75.outputs[2]",
+    "path": "sp_durable/John/fixup/landed3/W4_e1/fixup3_W4_field_digests.lander.json",
+    "sha256": "ad34f4c5a9b4052734cf3f447bb3b493396bfa41e2502120b80c70174e095408",
+    "class": "match"
+   },
+   {
+    "at": "row75.lander_checks.field_digest_table",
+    "path": "sp_durable/John/fixup/landed3/W4_e1/fixup3_W4_field_digests.lander.json",
+    "sha256": "ad34f4c5a9b4052734cf3f447bb3b493396bfa41e2502120b80c70174e095408",
+    "class": "match"
+   },
+   {
+    "at": "row76.brief",
+    "path": "sp_durable/John/fixup/FIXUP3_BRIEF_W8.md",
+    "sha256": "7fffe77add67d7346db5f1477be420404c2f8ea76b4d6e72c2d417ef4d2908d5",
+    "class": "match"
+   },
+   {
+    "at": "row76.rows_pinned",
+    "path": "sp_durable/John/fixup/draft_rows_fixup2_applied.jsonl",
+    "sha256": "9a4dcd728f3dfdeedd78ec6db45608e89e89a19b0e048ea8ade4f534cdae23a4",
+    "class": "match"
+   },
+   {
+    "at": "row77.outputs[0]",
+    "path": "sp_durable/John/fixup/landed3/W6_e1/fixup3_W6_rows.jsonl",
+    "sha256": "0d05e1946c33a8f58dc4324d5e55337b3ea1a705b15463f3cbc9fbe187dc4bd1",
+    "class": "match"
+   },
+   {
+    "at": "row77.outputs[1]",
+    "path": "sp_durable/John/fixup/landed3/W6_e1/fixup3_W6_changes.json",
+    "sha256": "2e51a400ca8138dce83192542674965129b26e2838c76367883c6a14a2af1df3",
+    "class": "match"
+   },
+   {
+    "at": "row77.outputs[2]",
+    "path": "sp_durable/John/fixup/landed3/W6_e1/fixup3_W6_field_digests.lander.json",
+    "sha256": "96b3543da4eee0212914d63ffeace2c78d437811d6ea89fa3005410381838b28",
+    "class": "match"
+   },
+   {
+    "at": "row77.lander_checks.field_digest_table",
+    "path": "sp_durable/John/fixup/landed3/W6_e1/fixup3_W6_field_digests.lander.json",
+    "sha256": "96b3543da4eee0212914d63ffeace2c78d437811d6ea89fa3005410381838b28",
+    "class": "match"
+   },
+   {
+    "at": "row78.brief",
+    "path": "sp_durable/John/fixup/FIXUP3_BRIEF_W5.md",
+    "sha256": "c08562d4defbc90a9c0ed874672dfdd5a98786fa59a52e216cd833a7958987d8",
+    "class": "match"
+   },
+   {
+    "at": "row78.rows_pinned",
+    "path": "sp_durable/John/fixup/draft_rows_fixup2_applied.jsonl",
+    "sha256": "9a4dcd728f3dfdeedd78ec6db45608e89e89a19b0e048ea8ade4f534cdae23a4",
+    "class": "match"
+   },
+   {
+    "at": "row79.outputs[0]",
+    "path": "sp_durable/John/fixup/landed3/W2_e1/fixup3_W2_rows.jsonl",
+    "sha256": "ba874e76cea41e6b7e7650af0ca7a921010bb9c8fe63548c65548c38b243e34a",
+    "class": "match"
+   },
+   {
+    "at": "row79.outputs[1]",
+    "path": "sp_durable/John/fixup/landed3/W2_e1/fixup3_W2_changes.json",
+    "sha256": "f8ffc83927258a27606a66af7faddca76e180536add0802d47edb0095d2860cb",
+    "class": "match"
+   },
+   {
+    "at": "row79.outputs[2]",
+    "path": "sp_durable/John/fixup/landed3/W2_e1/fixup3_W2_field_digests.lander.json",
+    "sha256": "6d344018c77351a299e106e93846ae587b1babdadfe6468fcb8dc92aaf119eff",
+    "class": "match"
+   },
+   {
+    "at": "row79.lander_checks.field_digest_table",
+    "path": "sp_durable/John/fixup/landed3/W2_e1/fixup3_W2_field_digests.lander.json",
+    "sha256": "6d344018c77351a299e106e93846ae587b1babdadfe6468fcb8dc92aaf119eff",
+    "class": "match"
+   },
+   {
+    "at": "row80.outputs[0]",
+    "path": "sp_durable/John/fixup/landed3/W8_e1/fixup3_W8_rows.jsonl",
+    "sha256": "5aab30332d306ce443a375a604ac1e2f18254cb65180f9587c5eb8f3d016474b",
+    "class": "match"
+   },
+   {
+    "at": "row80.outputs[1]",
+    "path": "sp_durable/John/fixup/landed3/W8_e1/fixup3_W8_changes.json",
+    "sha256": "12fe4f51118f8c194dbd72e1156bc6f08f38af55f6b3bc0605452c11ddde617b",
+    "class": "match"
+   },
+   {
+    "at": "row80.outputs[2]",
+    "path": "sp_durable/John/fixup/landed3/W8_e1/fixup3_W8_field_digests.lander.json",
+    "sha256": "33dc9bfe82ab22763aa479e8c9ff160cd456099e26dfe0f4c25671618939d63a",
+    "class": "match"
+   },
+   {
+    "at": "row80.lander_checks.field_digest_table",
+    "path": "sp_durable/John/fixup/landed3/W8_e1/fixup3_W8_field_digests.lander.json",
+    "sha256": "33dc9bfe82ab22763aa479e8c9ff160cd456099e26dfe0f4c25671618939d63a",
+    "class": "match"
+   },
+   {
+    "at": "row81.brief",
+    "path": "sp_durable/John/fixup/FIXUP3_BRIEF_W8_e2.md",
+    "sha256": "cf7343ec65dc7a4c3fc8ebf50638c8f76414bceff2e5ef40226da3fecb3c0ac6",
+    "class": "match"
+   },
+   {
+    "at": "row81.rows_pinned",
+    "path": "sp_durable/John/fixup/draft_rows_fixup2_applied.jsonl",
+    "sha256": "9a4dcd728f3dfdeedd78ec6db45608e89e89a19b0e048ea8ade4f534cdae23a4",
+    "class": "match"
+   },
+   {
+    "at": "row82.outputs[0]",
+    "path": "sp_durable/John/fixup/landed3/W5_e1/fixup3_W5_rows.jsonl",
+    "sha256": "7aa53ecd289c936ab144a3df42cfeb9118061d43cc0d07236f21e21a4a9ef3cd",
+    "class": "match"
+   },
+   {
+    "at": "row82.outputs[1]",
+    "path": "sp_durable/John/fixup/landed3/W5_e1/fixup3_W5_changes.json",
+    "sha256": "4188903113a52d23d5fdf48bd1cc6a514a0ba086ff7d85f7f801c0b9db93aa95",
+    "class": "match"
+   },
+   {
+    "at": "row82.outputs[2]",
+    "path": "sp_durable/John/fixup/landed3/W5_e1/fixup3_W5_field_digests.lander.json",
+    "sha256": "2afc214ed7d9f3e4a63046fadd790b2db0a026abb1dc03e3923400fb9b5b7c5e",
+    "class": "match"
+   },
+   {
+    "at": "row82.lander_checks.field_digest_table",
+    "path": "sp_durable/John/fixup/landed3/W5_e1/fixup3_W5_field_digests.lander.json",
+    "sha256": "2afc214ed7d9f3e4a63046fadd790b2db0a026abb1dc03e3923400fb9b5b7c5e",
+    "class": "match"
+   },
+   {
+    "at": "row83.outputs[0]",
+    "path": "sp_durable/John/fixup/landed3/W8_e2/fixup3_W8_rows.jsonl",
+    "sha256": "22b4e8f9eb4134679c13360917a4aff9978b43573a76a278bf0387005249c24e",
+    "class": "match"
+   },
+   {
+    "at": "row83.outputs[1]",
+    "path": "sp_durable/John/fixup/landed3/W8_e2/fixup3_W8_changes.json",
+    "sha256": "b100ff0390350aca06c627428d01e2052a5f759bd4d86f41ed4c79c87fbcc7e9",
+    "class": "match"
+   },
+   {
+    "at": "row83.outputs[2]",
+    "path": "sp_durable/John/fixup/landed3/W8_e2/fixup3_W8_field_digests.lander.json",
+    "sha256": "3497337dd11737003457433864074df2fc4c5b9847e61dc1804c8f4b5eb1c0d6",
+    "class": "match"
+   },
+   {
+    "at": "row83.lander_checks.field_digest_table",
+    "path": "sp_durable/John/fixup/landed3/W8_e2/fixup3_W8_field_digests.lander.json",
+    "sha256": "3497337dd11737003457433864074df2fc4c5b9847e61dc1804c8f4b5eb1c0d6",
+    "class": "match"
+   },
+   {
+    "at": "row84.rows_file",
+    "path": "sp_durable/John/fixup/draft_rows_fixup3_applied.jsonl",
+    "sha256": "c4a7e7dbb757c039a6a1a8317d236d650968f4d2d1925cdbcf04b324c0e80cf4",
+    "class": "match"
+   },
+   {
+    "at": "row84.manifest",
+    "path": "sp_durable/John/fixup/draft_rows_fixup3_applied.manifest.json",
+    "sha256": "36118de82bf0d14eaca6dfe618ed92b6778418786bde5ff78cc264a526a27e36",
+    "class": "match"
+   },
+   {
+    "at": "row84.sweep_script",
+    "path": "sp_durable/John/review/cwo_sweep_john.py",
+    "sha256": "9dc65f189010b508a3986e11ccc7015dc21e93d62a83ab50f7642151c823780e",
+    "class": "match"
+   },
+   {
+    "at": "row84.sweep_rerun_on_installed_rows",
+    "path": "scratch john_r/m8recon/cwo_post_fx3.json (scratch, digest only)",
+    "sha256": "b9d6aa8ab21b90f3298c2f2c824b2783170e2b8c9e80c0bd7695970b8b41eb41",
+    "class": "outside_sp"
+   }
+  ],
+  "rule": "match = sha256 of the bytes on disk; crlf_form = sha256 of the CRLF form (E-73); superseded = a later extracted row records the digest now on disk; outside_sp = a scratch path S4 may not read; else drift"
+ }
+}

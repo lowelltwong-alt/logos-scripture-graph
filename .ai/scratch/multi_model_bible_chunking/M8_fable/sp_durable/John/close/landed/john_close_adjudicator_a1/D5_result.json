@@ -1,0 +1,29 @@
+{
+ "attempt_id": "john_close_adjudicator_a1",
+ "execution_id": "john_close_adjudicator_a1#e1",
+ "verdict": "delivered_with_gaps",
+ "deliverables": [
+  {"name": "method_change_adjudications.John.v1.json", "sha256": "fd569b4425611273a520edefacd8212a8074d44920b529b6022fbbf158d4eb14", "bytes": 41960},
+  {"name": "adjudicator_notes.json", "sha256": "2639ecad8658fc218380297d5828044b88148b6c70268ac2fcb7b8692901d62c", "bytes": 20394}
+ ],
+ "verification": [
+  {"claim": "Brief and efficiency-contract digests equal the launch message's", "how": "sha256sum on both exact paths", "result": "a76b9130... and 4577a873... both MATCH"},
+  {"claim": "All 19 pinned inputs equal their brief digests", "how": "work/hash_inputs.py -> work/pin_hashes.json", "result": "19/19 match, 0 mismatches"},
+  {"claim": "Rulings: John-P01 ADOPT NECESSARY; John-P02 ADOPT USEFUL; John-P03 ADOPT USEFUL; John-P04 ADOPT USEFUL (proposer NECESSARY); John-P05 ADOPT USEFUL. All five adopted with narrowed or corrected text; 0 rejected, 0 deferred, 0 low_reward", "how": "Admissibility against METHOD_PROPOSER_BRIEF.md; target sections of v8 read; at least 2 evidence checks per proposal (4 to 6 recorded)", "result": "Recorded per proposal in method_change_adjudications.John.v1.json; generator asserts the schema keys, the id order and the rates"},
+  {"claim": "P02/P03 counts reproduce: 459 items, 216 challenges, 153 rows; 0/1/2/3 lenses challenging = 42/38/41/32; single-lane CR 17 LF 12 OL 9; pair pools 59/17, 54/12, 51/9; CR 14 of 16 packets with unpinned tradition claims; CR's 17 single-lane challenges all rewording", "how": "work/m1_packets.py and work/m6_single.py over the 48 packets opened by the manifest's paths (0 hash mismatches)", "result": "MEASURED, identical to the proposals"},
+  {"claim": "P01 pilcrow-tier figures 58/40/15/26/12 and strategy section 10 having no tier word", "how": "work/m3_strategy_rows.py over rows_v1_final.jsonl and book_strategy_John.md", "result": "MEASURED, identical"},
+  {"claim": "Primary routing names neither W2-001 nor W3-002; closed rows carry neither falsified phrase", "how": "work/m2_records.py, work/m3_strategy_rows.py", "result": "MEASURED, holds"},
+  {"claim": "Only 1 of 3 confirming lanes in the close manifest has a durable deliverable; no FIXUP-6 confirming lane id", "how": "work/m5_rest.py over the manifest", "result": "MEASURED, holds (FX4C durable; FX5C and the FIXUP-7 confirmer in not_matching)"},
+  {"claim": "OW-40 rules 1-4 and the John application match P04", "how": "ERROR_PATTERN_LEDGER.v1.md lines 3772-3798 read by range", "result": "EXTRACTED, holds"},
+  {"claim": "Discrepancies found in proposals", "how": "re-measurement", "result": "P01 cost text: 'before the writers run' occurs 6 times by exact phrase, not 8 (proposer's predicate broader). P05: 9 entries by my stricter predicate against the proposer's 11; adopted text gives 9 to 11. P03: the 'repair moves it' causal claim is untested in John and was removed."},
+  {"claim": "e19_selfreport", "how": "self-report", "result": "I ran no listing and no glob, no existence check and no recursive search. Every file was opened by an exact path named in the brief or in the pinned manifest. I opened no transcript, .output file or compaction summary. I wrote only in OUT; no git, no receipt, no registry. This was a fresh run, not a continuation."}
+ ],
+ "unresolved_uncertainty": [
+  "One reader on claude-opus-5-5 recorded as grader_fallback (OW-25), the same family as the proposer and every John lane: one voice (OW-19).",
+  "john_boss_audit.v1.json is in neither the brief nor the manifest's outputs, so the claim that W2-001 and W3-002 are BOSS_A's byte errors is REPORTED, not checked. The witness bytes were not pinned, so whether the CR challenges are true on the bytes was not tested.",
+  "The strategy-check, FX5C and FIXUP-7 confirming deliverables are not durable (manifest not_matching); their outcomes are known only from receipt lines.",
+  "The pinned proposals log holds Dan rows only, so the numbering of the new section 13 question against any deferred 1Cor question was not checked. Number left to the orchestrator.",
+  "Not re-measured: FIXUP-1/2 tier-only counts (124, 18), the C9 absence search, FX4C's 6 notes.",
+  "Process deviations, both against the brief's Python rule, neither affecting any figure: (1) the first script (hash_inputs.py) was written through a shell here-document, disclosed in adjudicator_notes.json limits; (2) after the notes were written, a one-line 'python -B -c' parse check of D5_result.json was run (read-only; it parsed). All other scripts were files written with the file tool."
+ ]
+}

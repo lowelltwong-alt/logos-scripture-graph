@@ -1,0 +1,920 @@
+{
+ "attempt_id": "john_boss_audit_w13_a1",
+ "execution_id": "john_boss_audit_w13_a1#e1",
+ "verdict": "RETURN",
+ "book": "John",
+ "role": "boss_audit",
+ "slice": "W1 to W3",
+ "rows_file": {
+  "path": "sp_durable/John/fixup/draft_rows_fixup6_applied.jsonl",
+  "sha256": "36b1cc0ab4a8e481830855690a1348a08a7c74205276b4ca006b2b74c2252ae2",
+  "bytes": 437533,
+  "rows": 153,
+  "slice_rows": 44
+ },
+ "conditions": [
+  {
+   "id": "B1",
+   "verdict": "MET",
+   "tier": "MEASURED",
+   "how": "run_validator_suite.py on the private copy (s02_run_tools.py)",
+   "evidence": "work/runs/suite.out.txt: hard_status GREEN, dead_members [], per_check.role_tokens GREEN, nfd_hard_e01 false, triage_flags 50 (universals FLAGS, register FLAGS are flag-only members)",
+   "bytes_read": "suite stdout and copy/rows_all.jsonl.validator_report.json summary"
+  },
+  {
+   "id": "B2",
+   "verdict": "MET",
+   "tier": "MEASURED",
+   "how": "_validate_writer_part_john.py --part Wn --book-index copy/rows_all.jsonl copy/part_Wn.jsonl for all nine parts",
+   "evidence": "work/runs/val_W1..val_W9.out.txt: each verdict GREEN, tiling EXACT, problems [], warnings [], index_mode book-index; part sizes W1 9, W2 19, W3 16, W4 19, W5 12, W6 22, W7 26, W8 18, W9 12 = 153",
+   "bytes_read": "nine validator stdouts"
+  },
+  {
+   "id": "B3",
+   "verdict": "MET",
+   "tier": "MEASURED",
+   "how": "suite run over the rows under audit, summary.worklists.refs_mirror and the refs_mirror member",
+   "evidence": "summary.worklists.refs_mirror 0, refs_mirror_listed 0, reconciled true; validator_report refs_mirror.worklist_citations_total 0 (line 83 of the report)",
+   "bytes_read": "copy/rows_all.jsonl.validator_report.json lines 56-83 and 790-792"
+  },
+  {
+   "id": "B4",
+   "verdict": "MET",
+   "tier": "MEASURED (counts) + INFERRED (hand classes)",
+   "how": "cwo_sweep_john.py and check_register.py on the private copy; each CWO-01..03 hit classed by hand in its sentence",
+   "evidence": "CWO-JOHN-01 17 hits (W2 1, W3 7, W4 9), all not_defect by my reading: W2-002 and W3-001 'opens the description of the pool' pre-ruled not a defect by r1 CWO-JOHN-01 remedy; six W3 grade sentences name a pilcrow as a position on a side (convention routed S2-09/S3-10); nine W4 '(close seam, opening the following unit)' parentheticals are positional. CWO-JOHN-02 17 hits, all checkable positions or skeleton comparisons (kept). CWO-JOHN-03 0. register mark_as_agent 17 flags, in W2 1, W3 7, W4 9, W8 0 (the TF-1 arm in W8 is 0)",
+   "bytes_read": "work/runs/cwo.out.txt, work/runs/register.out.txt, work/cwo_compare.json"
+  },
+  {
+   "id": "B5",
+   "verdict": "MET",
+   "tier": "MEASURED",
+   "how": "normalize_greek_in_json.py dry-run on the private copy; suite greek_normalize_dryrun member; citation_sweep nfd_degraded_count",
+   "evidence": "dry-run ok 1104, fixed 0, sbl_unsigned 0, defects []; ok_sources rp 940, sbl 164; suite nfd_hard_e01 false; citation_sweep nfd_degraded_count 0",
+   "bytes_read": "work/runs/normalize.out.txt, suite stdout"
+  },
+  {
+   "id": "B6",
+   "verdict": "MET",
+   "tier": "MEASURED (tool counts) + INFERRED (hand classes)",
+   "how": "installed cwo_sweep_john.py on the private copy; every hit compared to the post-FIXUP-3 report and read in its sentence (s05_cwo_cmp.py)",
+   "evidence": "47 hits: 01 17, 02 17, 04 11, 07 2; 03, 05a-d, 05cor, 06, 08e-h all 0 (cor_ 0). Versus the post-FIXUP-3 report (48 hits): W6-019 DN 02 hit gone (FIXUP-6 rewrote that span); W6-021 DN 02 hit text changed by a later fix-up and is NOT in the report: read by me, it states a skeleton comparison which I re-measured true (12:37 skeletons equal; 12:44 differs only by RP ἀλλ’ against SBLGNT ἀλλὰ), so kept/not_defect. CWO-04 11 hits are locating uses (nine W4 parentheticals, W8-004 SRA rival location, W8-010 oss location). CWO-07: W3-001 DN is a witness-absence continuation with no structural claim; W4-013 BR has the [MEASURED] tag closing the difference and the continuation is a wording claim tagged [EXTRACTED]. 0 true hits by my reading.",
+   "bytes_read": "work/runs/cwo.out.txt; post-FIXUP-3 report hits and dispositions; the hit sentences"
+  },
+  {
+   "id": "B7",
+   "verdict": "MET",
+   "tier": "MEASURED",
+   "how": "suite, check_tiling --range John.1.1-John.21.25, ngram7 --gate 10, normalizer dry-run and citation_sweep Greek binding on the private copy; Greek run sequences compared across stages (s11_greekruns.py)",
+   "evidence": "suite GREEN; role_tokens GREEN; tiling 879/879, 153 decisions, problems []; ngram7 gate 10, offending [], worst reuse 9 rows; normalizer ok 1104 fixed 0; citation_sweep GREEN with 0 problems; my own binding of 222 citation-bound Greek runs in W1-W3 all collate 'byte' at the cited verse. Run sequences: fixup6 differs from fixup5 only in W9-002 (adds λέγουσιν and λέγει, both RP bytes, disclosed in the manifest).",
+   "bytes_read": "tool stdouts; work/greek_runs_diff.json"
+  },
+  {
+   "id": "B8",
+   "verdict": "MET",
+   "tier": "MEASURED",
+   "how": "sha256 of the pinned applied and source rows against the manifest; line diff fixup5 to fixup6; field digests recomputed (s09_conditions.py, s10_b8fix.py)",
+   "evidence": "applied 36b1cc0a...52ae2 = manifest.applied; source 4ca3476a...0d4d = manifest.source_rows; 153/153 lines; exactly three changed lines (indexes 68, 93, 142); each change equals old_span to new_span once, no other field changes; field digests match the manifest when computed as sha256 of json.dumps(value, ensure_ascii=False)",
+   "bytes_read": "both rows files by script; manifest in full"
+  },
+  {
+   "id": "B9",
+   "verdict": "MET",
+   "tier": "MEASURED",
+   "how": "fixup6 against the writer draft r1 ruled on, by decision id (s09_conditions.py); routing record and routed items row ids against the applied rows",
+   "evidence": "153 ids, same order; span changed 0, unit_type changed 0, parent_collection changed 0; confidence raised 0; lowered 5 (W7-014, W8-005, W8-013, W8-014, W8-015 high to medium); frontier_flag_considered changed 1 (W9-005 false to true, ordered by r2 CTL-04); all 69 row ids named in the routing record or routed items exist; every writer-draft row carrying an end-review question (18 rows: W1-003, W1-004, W1-008, W3-013, W4-006, W4-010, W4-012, W4-015, W5-007, W6-022, W7-006, W7-012, W7-013, W7-016, W7-024, W9-005, W9-006, W9-012) is on routed_items or the routing record",
+   "bytes_read": "writer draft, applied rows, routing record, routed items, by script"
+  },
+  {
+   "id": "B10",
+   "verdict": "MET",
+   "tier": "MEASURED",
+   "how": "john_lib.skeleton of each quoted RP run against the SBLGNT verse line, word-bounded, for every skeleton sentence in the five named rows (s09_conditions.py, s10_b8fix.py)",
+   "evidence": "W6-007 11:33 and 11:38 runs in SBLGNT at skeleton (and at byte): true. W6-009 11:45 and 11:46 runs at skeleton: true; verses differ elsewhere: true. W6-013 12:1 and 12:6 runs at skeleton: true. W6-021 12:37 verse skeletons equal; 12:44 sole skeleton difference is αλλ/αλλα: true. W7-016 ὃ παρὰ τοῦ πατρὸς ἐκπορεύεται byte-present in SBLGNT 15:26: true.",
+   "bytes_read": "John_rp.txt and John_sbl.txt verse lines 11:33, 11:38, 11:45-47, 12:1, 12:6, 12:9, 12:37-44, 15:26, 16:1-5"
+  }
+ ],
+ "rows": [
+  {
+   "row": "W1-1",
+   "verdict": "CONFIRM",
+   "why": "every quote byte-exact at its verse (MEASURED); the 1:3 SBLGNT stop before ὃ γέγονεν is in the SBLGNT 1:3 line (byte); no pilcrow in 1:1-5 (MEASURED, matches the oss entry); seam 1:5/1:6 agrees with W1-2",
+   "findings": [
+    {
+     "field": "boundary_rationale",
+     "severity": "low",
+     "claim": "'Seam 1:5/1:6 graded B: a change of subject, but no formula marks it.' carries no tier tag (strategy §8 rule 8)",
+     "tier": "EXTRACTED",
+     "evidence": "W1-1 boundary_rationale last sentence",
+     "already_routed": null
+    }
+   ]
+  },
+  {
+   "row": "W1-2",
+   "verdict": "CONFIRM",
+   "why": "quotes byte-exact; 'No SBLGNT sign stands in 1:6-1:8' true (MEASURED: 0 sign verses); 'agree on the wording apart from capitalisation and the elision mark' true of the words (RP 1:7-8 Οὗτος/οὗτος, Οὐκ/οὐκ, ’ against ʼ; the 1:6 stop differs in punctuation only)",
+   "findings": [
+    {
+     "field": "device_notes",
+     "severity": "low",
+     "claim": "'the Baptist' is a label the witnesses do not carry (the label question is in PR-04)",
+     "tier": "INFERRED",
+     "evidence": "W1-2 device_notes 'narrator aside on the Baptist'",
+     "already_routed": "PR-04"
+    }
+   ]
+  },
+  {
+   "row": "W1-3",
+   "verdict": "CONFIRM",
+   "why": "quotes byte-exact; sbl:John.1.14 'punctuates the clause chain differently; wording agrees' true (RP dashes, SBLGNT commas; skeleton equal, MEASURED); question on 1:14-18 kept on routed list (CWO-JOHN-05b:W1-003) and disclosed in words",
+   "findings": [
+    {
+     "field": "device_notes; boundary_evidence_refs[4]",
+     "severity": "low",
+     "claim": "'The listed control device at 1:11' names no device; the only device-inventory entry at 1:11 is cor_paredoka_parelabon of family cor_control, a crosswalk control keyed from 1 Corinthians (E-65 class). The row gives it no weight, so no false claim stands, but the reader cannot identify what was weighed",
+     "tier": "MEASURED",
+     "evidence": "john_device_inventory.json formulae verses_rp at John.1.11: only cor_paredoka_parelabon/cor_control (s13_bareref.py F1:11)",
+     "already_routed": null
+    },
+    {
+     "field": "boundary_rationale",
+     "severity": "low",
+     "claim": "'this internal break is graded C and recorded as the rival' carries no tier tag; 'a present-tense testimony' is a grammatical reading under an EXTRACTED tag with no morphology layer staged",
+     "tier": "INFERRED",
+     "evidence": "W1-3 boundary_rationale sentences 4 and 6",
+     "already_routed": "PR-05"
+    }
+   ]
+  },
+  {
+   "row": "W1-4",
+   "verdict": "CONFIRM",
+   "why": "quotes byte-exact incl. sbl ⸂μονογενὴς θεὸς⸃ and ⸀ὅτι ἐκ τοῦ πληρώματος; 'SBLGNT encloses 1:15 in parentheses and carries a sign at the relative clause' true (SBLGNT 1:15 '(Ἰωάννης ... ⸂ὃν εἶπον⸃ ... ἦν·)'); oss sign list 1:15, 1:16, 1:18 and difference list 1:16-1:18 equal my measure; 1:19 pilcrow present",
+   "findings": []
+  },
+  {
+   "row": "W1-5",
+   "verdict": "CONFIRM",
+   "why": "quotes byte-exact (Οὐκ εἰμὶ ἐγὼ; ⸂Ἐγὼ οὐκ εἰμὶ⸃); 1:28 place closing and 1:29 next-day formula are in the inventory families; sign list 1:19-1:21, 1:24-1:28 and wording-difference list 1:21, 1:22, 1:24-1:28 equal my measure; pilcrows 1:19, 1:29 present",
+   "findings": [
+    {
+     "field": "device_notes",
+     "severity": "low",
+     "claim": "'the Jerusalem authorities' names a group the text calls οἱ Ἰουδαῖοι ἐξ Ἱεροσολύμων (RP 1:19); the sentence is untagged until the following INFERRED sentence",
+     "tier": "EXTRACTED",
+     "evidence": "RP 1:19 line; W1-5 device_notes sentence 1",
+     "already_routed": "PR-04"
+    },
+    {
+     "field": "device_notes",
+     "severity": "low",
+     "claim": "'The listed control devices at 1:21, 1:25 and 1:26' are, in the inventory, only cor_ti_oun (1:21, 1:25) and cor_ouk_oidate (1:26), family cor_control (1 Corinthians crosswalk); unnamed and unidentifiable to a reader",
+     "tier": "MEASURED",
+     "evidence": "s13_bareref.py F1:21, F1:25, F1:26",
+     "already_routed": null
+    },
+    {
+     "field": "boundary_rationale",
+     "severity": "low",
+     "claim": "'The RP pilcrows at 1:19 and 1:29 inform only (EXTRACTED)': an 'informs only' clause tagged EXTRACTED; the convention is open",
+     "tier": "INFERRED",
+     "evidence": "W1-5 boundary_rationale last sentence",
+     "already_routed": "S2-09"
+    }
+   ]
+  },
+  {
+   "row": "W1-6",
+   "verdict": "CONFIRM",
+   "why": "quotes byte-exact (Τῇ ἐπαύριον βλέπει τὸν Ἰησοῦν binds at RP 1:29; ὁ ⸀ἐκλεκτὸς τοῦ θεοῦ. at SBLGNT 1:34); sign list 1:30-1:32, 1:34 and difference list 1:30-1:32 equal my measure; the 1:28/1:29 C rival is REPORTED from strategy §7 (true there)",
+   "findings": []
+  },
+  {
+   "row": "W1-7",
+   "verdict": "CONFIRM",
+   "why": "quotes byte-exact; 'RP has a different summons and verb of going' true (ἴδετε. Ἦλθον against ⸂ὄψεσθε. ἦλθαν οὖν⸃); 'SBLGNT carries the same closing clause' true (byte); hora_any at 1:39 in the inventory; sign list 1:35, 1:37-1:39 equal my measure",
+   "findings": []
+  },
+  {
+   "row": "W1-8",
+   "verdict": "CONFIRM",
+   "why": "quotes byte-exact (Ἰωνᾶ against ⸀Ἰωάννου); 'adverb of order and spelling of the title' at 1:41 true (πρῶτος/πρῶτον, Μεσίαν/Μεσσίαν); open 1:40 question disclosed in words and on routed list (CWO-JOHN-05b:W1-008)",
+   "findings": []
+  },
+  {
+   "row": "W1-9",
+   "verdict": "CONFIRM",
+   "why": "quotes byte-exact; 1:51 plural address true (ὑμῖν); no speaker change at 1:51 true (Jesus at 1:50 and 1:51); sign list 1:45-1:47, 1:49-1:51 and difference list 1:45, 1:46, 1:50, 1:51 (plus 1:49 disclosed) equal my measure; refs 1:46 article (⸀ὁ Φίλιππος) and 1:50 conjunction and verb form (ὅτι, ὄψῃ) true; far seam 1:51/2:1 A agrees with W2-001",
+   "findings": []
+  },
+  {
+   "row": "W2-001",
+   "verdict": "RETURN",
+   "why": "boundary basis sound and quotes byte-exact, but a disclosure entry misstates the SBLGNT difference at 2:11",
+   "findings": [
+    {
+     "field": "boundary_evidence_refs[7]",
+     "severity": "medium",
+     "claim": "'SBLGNT reads ταύτην ⸀ἐποίησεν ἀρχὴν without the article before the sign noun' is refuted: SBLGNT keeps the article before the sign noun (τῶν σημείων); the article it lacks is τὴν before ἀρχὴν, the noun for beginning",
+     "tier": "MEASURED",
+     "evidence": "RP 2:11 'Ταύτην ἐποίησεν τὴν ἀρχὴν τῶν σημείων'; SBLGNT 2:11 'ταύτην ⸀ἐποίησεν ἀρχὴν τῶν σημείων' (s14_refs_all_runs.py)",
+     "already_routed": null,
+     "work_order": "In W2-001 boundary_evidence_refs[7] replace 'without the article before the sign noun' with words that name the noun the article is missing from (for example 'without the article before the noun for beginning'). Change no Greek run and no ref."
+    }
+   ],
+   "work_order": "In W2-001 boundary_evidence_refs[7] replace 'without the article before the sign noun' with words that name the noun the article is missing from (for example 'without the article before the noun for beginning'). Change no Greek run and no ref."
+  },
+  {
+   "row": "W2-002",
+   "verdict": "CONFIRM",
+   "why": "quotes byte-exact; 'without the possessive after the brothers' and Καφαρναοὺμ true at SBLGNT 2:12; pilcrows at 2:12 and 2:13 present; the 'frame the verse' sentence was pre-ruled not a defect (r1 CWO-JOHN-01) and the festival notice carries the opening",
+   "findings": [
+    {
+     "field": "boundary_rationale; device_notes",
+     "severity": "low",
+     "claim": "two untagged claim sentences ('An RP pilcrow at 2:12 and another ... opens a separate movement.'; 'Grade C: a one-verse bridge is a judgment call ...'); device_notes 'Frontier flag set for the bridge decision.' is process talk",
+     "tier": "INFERRED",
+     "evidence": "W2-002 boundary_rationale sentences 2-3; device_notes sentence 3",
+     "already_routed": null
+    }
+   ]
+  },
+  {
+   "row": "W2-003",
+   "verdict": "CONFIRM",
+   "why": "quotes byte-exact; SBLGNT 2:17 lacks δὲ after the verb (true); festival notice at 2:13 in the inventory (eggys_festival); pilcrow 2:13 present",
+   "findings": [
+    {
+     "field": "boundary_rationale; device_notes",
+     "severity": "low",
+     "claim": "'the authorities' and 'the temple authorities of the scene' for the group the text calls οἱ Ἰουδαῖοι (2:18); device_notes frames it as a reading ('are read as')",
+     "tier": "MEASURED",
+     "evidence": "no ἀρχ-, ἱερε- or φαρισ- stem in RP 2:13-2:22 (s14 STEM)",
+     "already_routed": "PR-04"
+    }
+   ]
+  },
+  {
+   "row": "W2-004",
+   "verdict": "RETURN",
+   "why": "boundary basis sound and quotes byte-exact (ᾧ against ⸀ὃν at 2:22 true), but one sentence states as a fact of the text a name the text does not use",
+   "findings": [
+    {
+     "field": "device_notes",
+     "severity": "medium",
+     "claim": "'The questioners are named in the scene as the temple authorities' is refuted: the scene names them οἱ Ἰουδαῖοι (RP 2:18 Ἀπεκρίθησαν οὖν οἱ Ἰουδαῖοι; 2:20 Εἶπον οὖν οἱ Ἰουδαῖοι) and no authority or priest noun stands in 2:13-2:22. Calling them authorities may be a permitted referent description under strategy §8 rule 7 (that question is PR-04); saying the scene so names them is a byte error",
+     "tier": "MEASURED",
+     "evidence": "RP 2:18, 2:20; s14 STEM John.2.13-John.2.22 ^(αρχ|ιερε|φαρισ): []",
+     "already_routed": "PR-04",
+     "work_order": "In W2-004 device_notes replace 'are named in the scene as the temple authorities' with wording that does not claim the text names them so (for example 'are called οἱ Ἰουδαῖοι (rp:John.2.18) and are read here as the temple authorities of the scene (INFERRED)'). Any added Greek must be sliced from RP 2:18."
+    }
+   ],
+   "work_order": "In W2-004 device_notes replace 'are named in the scene as the temple authorities' with wording that does not claim the text names them so (for example 'are called οἱ Ἰουδαῖοι (rp:John.2.18) and are read here as the temple authorities of the scene (INFERRED)'). Any added Greek must be sliced from RP 2:18."
+  },
+  {
+   "row": "W2-005",
+   "verdict": "CONFIRM",
+   "why": "quotes byte-exact; onset at 2:23, a no-onset calendar verse, names an independent text signal (strategy C8 met); SBLGNT 2:24 signs at δὲ and αὑτὸν true; pilcrow 2:23 present",
+   "findings": [
+    {
+     "field": "boundary_rationale; device_notes",
+     "severity": "low",
+     "claim": "'the imperfect' and 'Imperfects in 2:24 and 2:25' are grammatical readings under 'words EXTRACTED' or untagged, with no morphology layer staged",
+     "tier": "INFERRED",
+     "evidence": "TOOLKIT.md encoding notes: no morphology layer is staged",
+     "already_routed": "PR-05"
+    }
+   ]
+  },
+  {
+   "row": "W2-006",
+   "verdict": "CONFIRM",
+   "why": "quotes byte-exact; double amen with λέγω σοι at 3:3 and 3:5 true; SBLGNT 3:2 order ⸂δύναται ταῦτα τὰ σημεῖα⸃ true; web footnotes 3:3 and 3:8 in pmarks",
+   "findings": []
+  },
+  {
+   "row": "W2-007",
+   "verdict": "CONFIRM",
+   "why": "quotes byte-exact; SBLGNT 3:15 lacks μὴ ἀπόληται (true); plural address at 3:11 (λαμβάνετε) true",
+   "findings": [
+    {
+     "field": "boundary_rationale; device_notes",
+     "severity": "low",
+     "claim": "untagged sentences ('The third double amen saying stands at 3:11 inside the answer.'; 'RP pilcrow at 3:16 lies beyond the seam.'); 'Red-letter speech runs on past 3:15 in many editions' is a claim about unstaged editions",
+     "tier": "INFERRED",
+     "evidence": "W2-007 boundary_rationale, device_notes",
+     "already_routed": null
+    }
+   ]
+  },
+  {
+   "row": "W2-008",
+   "verdict": "CONFIRM",
+   "why": "quotes byte-exact; SBLGNT 3:16 lacks αὐτοῦ after the Son (true); grade C onset and low confidence agree with strategy §7",
+   "findings": [
+    {
+     "field": "device_notes",
+     "severity": "low",
+     "claim": "'set for frontier review' names the review pipeline (process talk); CWO-JOHN-05 arm b's predicate does not see this phrasing",
+     "tier": "MEASURED",
+     "evidence": "W2-008 device_notes sentence 1; arm b predicate in r2 CWO-JOHN-05",
+     "already_routed": null
+    }
+   ]
+  },
+  {
+   "row": "W2-009",
+   "verdict": "CONFIRM",
+   "why": "quotes byte-exact; SBLGNT 3:23 ⸀ὁ Ἰωάννης and Σαλείμ against RP Σαλήμ true; transition formula at 3:22 in the inventory",
+   "findings": []
+  },
+  {
+   "row": "W2-010",
+   "verdict": "CONFIRM",
+   "why": "quotes byte-exact; inverted predicate at 3:28 in the inventory (eimi_ego_inverted, ego_eimi_control); SBLGNT 3:27 ⸂οὐδὲ ἓν⸃ against RP οὐδέν true; seam 3:30/3:31 C agrees with W2-011",
+   "findings": [
+    {
+     "field": "boundary_evidence_refs[0]",
+     "severity": "low",
+     "claim": "'dispute arises among the disciples of John' is imprecise: the text has the dispute arise from John's disciples with a Judean (ἐκ τῶν μαθητῶν Ἰωάννου μετὰ Ἰουδαίου)",
+     "tier": "MEASURED",
+     "evidence": "RP 3:25 line",
+     "already_routed": null
+    }
+   ]
+  },
+  {
+   "row": "W2-011",
+   "verdict": "CONFIRM",
+   "why": "quotes byte-exact; SBLGNT 3:32 lacks Καὶ and 3:34 lacks ὁ θεὸς (true); grade C and low confidence agree with strategy §7",
+   "findings": [
+    {
+     "field": "device_notes",
+     "severity": "low",
+     "claim": "'Grade C seam with frontier flag' names the schema flag (process talk)",
+     "tier": "INFERRED",
+     "evidence": "W2-011 device_notes sentence 1",
+     "already_routed": null
+    }
+   ]
+  },
+  {
+   "row": "W2-012",
+   "verdict": "CONFIRM",
+   "why": "quotes byte-exact; SBLGNT 4:1 ⸀Ἰησοῦς, 4:3 ⸀πάλιν, 4:6 ⸀ὡς true; hora_any at 4:6 in the inventory",
+   "findings": []
+  },
+  {
+   "row": "W2-013",
+   "verdict": "CONFIRM",
+   "why": "quotes byte-exact; SBLGNT 4:7 πεῖν true; S3-07 tags present on the named fields",
+   "findings": []
+  },
+  {
+   "row": "W2-014",
+   "verdict": "CONFIRM",
+   "why": "quotes byte-exact; CTL-01 carried out (the disciples' arrival is the agent, the 4:27 pilcrow informs); coming-hour phrase at 4:21 and 4:23 in the inventory; Ἐγώ εἰμι, with comma true in RP 4:26; SBLGNT 4:16 lacks the named speaker (true)",
+   "findings": [
+    {
+     "field": "boundary_evidence_refs[9]; device_notes",
+     "severity": "low",
+     "claim": "'ἅπαντα with a strengthened pronoun': ἅπας is the strengthened form of πᾶς, an adjective; device_notes 'it is listed for later review' is process talk",
+     "tier": "INFERRED",
+     "evidence": "SBLGNT 4:25 ⸀ἅπαντα, RP πάντα",
+     "already_routed": null
+    }
+   ]
+  },
+  {
+   "row": "W2-015",
+   "verdict": "CONFIRM",
+   "why": "quotes byte-exact; SBLGNT 4:27 ἦλθαν and ⸀ἐθαύμαζον against RP ἦλθον, ἐθαύμασαν true; the U+037E note at 4:27 agrees with TOOLKIT.md",
+   "findings": []
+  },
+  {
+   "row": "W2-016",
+   "verdict": "CONFIRM",
+   "why": "quotes byte-exact; SBLGNT 4:31 lacks δὲ and 4:34 ⸀ποιήσω against RP ποιῶ true; S3-07 tags present",
+   "findings": []
+  },
+  {
+   "row": "W2-017",
+   "verdict": "CONFIRM",
+   "why": "quotes byte-exact; CTL-01 carried out (the temporal phrase opens, the 4:43 pilcrow informs); SBLGNT 4:42 lacks ὁ χριστός (true)",
+   "findings": []
+  },
+  {
+   "row": "W2-018",
+   "verdict": "CONFIRM",
+   "why": "quotes byte-exact; SBLGNT 4:43 lacks καὶ ἀπῆλθεν (true); heorte_any at 4:45 in the inventory",
+   "findings": []
+  },
+  {
+   "row": "W2-019",
+   "verdict": "CONFIRM",
+   "why": "quotes byte-exact; SBLGNT 4:46 lacks ὁ Ἰησοῦς and 4:54 adds δὲ (true); sign-count formula at 4:54 in the inventory; S3-07 tag present",
+   "findings": []
+  },
+  {
+   "row": "W3-1",
+   "verdict": "CONFIRM",
+   "why": "quotes byte-exact (incl. SBLGNT 5:3 ⸀πλῆθος and 5:1 ⸀ἦν ἑορτὴ); 5:4 disclosed, no sbl token on 5:4 (C5 met); pilcrows 5:2 and 5:10 present; the 5:2 'opens the description' sentence was pre-ruled not a defect (r1 CWO-JOHN-01); CWO-JOHN-07 hit is a witness-absence continuation (not_defect)",
+   "findings": [
+    {
+     "field": "boundary_evidence_refs[5]; device_notes",
+     "severity": "low",
+     "claim": "'web:John.5.4 = rp:John.5.4' and 'cited on the WEB and RP faces in dual form' write a dual although strategy §8 rule 2 says 'Write no dual' (the tools accept it; no false claim)",
+     "tier": "EXTRACTED",
+     "evidence": "book_strategy_John.md §8 rule 2 and §3 'No dual applies'",
+     "already_routed": null
+    },
+    {
+     "field": "boundary_rationale; device_notes",
+     "severity": "low",
+     "claim": "'the Judean authorities' tagged EXTRACTED for οἱ Ἰουδαῖοι (5:10); 'turns the scene toward controversy' is a functional reading under an EXTRACTED tag; the difference list '5:5 and 5:8' omits 5:9 (ἦρεν/ἦρε, κράββατον/κράβαττον), which lies outside the quoted time note (the time note agrees at skeleton)",
+     "tier": "MEASURED",
+     "evidence": "s15_w3_checks.py 5:9 skeleton ops; RP 5:10",
+     "already_routed": "PR-04"
+    }
+   ]
+  },
+  {
+   "row": "W3-2",
+   "verdict": "RETURN",
+   "why": "the onset sentence names the wrong previous speaker; the seam itself stands, because the speakers at 5:10 (οἱ Ἰουδαῖοι) differ from the last speaker (Jesus at 5:8)",
+   "findings": [
+    {
+     "field": "boundary_rationale",
+     "severity": "medium",
+     "claim": "'is a speaker change from the healed man to the Judean authorities' (tagged EXTRACTED) is refuted: the last speech before 5:10 is Jesus' at 5:8 (Λέγει αὐτῷ ὁ Ἰησοῦς, Ἔγειραι), 5:9 is narration, and at 5:10 the healed man is the addressee (τῷ τεθεραπευμένῳ), not the previous speaker",
+     "tier": "MEASURED",
+     "evidence": "RP 5:7, 5:8, 5:9, 5:10 lines (s15_w3_checks.py)",
+     "already_routed": null,
+     "work_order": "In W3-2 boundary_rationale replace 'a speaker change from the healed man to the Judean authorities' with wording the bytes bear (for example 'a speaker change: after Jesus' command at 5:8 and the narration of 5:9, new speakers address the healed man'); keep the Greek run, the citation and the tier tag."
+    },
+    {
+     "field": "boundary_rationale",
+     "severity": "low",
+     "claim": "'Judean authorities' for οἱ Ἰουδαῖοι under an EXTRACTED tag",
+     "tier": "EXTRACTED",
+     "evidence": "RP 5:10",
+     "already_routed": "PR-04"
+    }
+   ],
+   "work_order": "In W3-2 boundary_rationale replace 'a speaker change from the healed man to the Judean authorities' with wording the bytes bear (for example 'a speaker change: after Jesus' command at 5:8 and the narration of 5:9, new speakers address the healed man'); keep the Greek run, the citation and the tier tag."
+  },
+  {
+   "row": "W3-3",
+   "verdict": "CONFIRM",
+   "why": "quotes byte-exact (ὁ ⸀δὲ ἀπεκρίνατο; ⸀ἔλεγεν); difference list 5:14, 5:16, 5:18 plus 5:17 and 5:19 disclosed equals my measure",
+   "findings": [
+    {
+     "field": "boundary_rationale",
+     "severity": "low",
+     "claim": "'That close is also the edge of the parent. Grade B (INFERRED).' while strategy §7 grades the 5:18/5:19 parent seam A; no overclaim (lower grade), but the row and the strategy disagree",
+     "tier": "EXTRACTED",
+     "evidence": "book_strategy_John.md §7 '5:1-47 ... (seam A, DOUBLE_AMEN plus a narrator summary)'",
+     "already_routed": null
+    },
+    {
+     "field": "boundary_rationale",
+     "severity": "low",
+     "claim": "'the authorities' at 5:15 for τοῖς Ἰουδαίοις",
+     "tier": "EXTRACTED",
+     "evidence": "PR-04 lists W3-003",
+     "already_routed": "PR-04"
+    }
+   ]
+  },
+  {
+   "row": "W3-4",
+   "verdict": "CONFIRM",
+   "why": "quotes byte-exact; 5:24 row start after a mid-speech double amen is graded C with the rival recorded (strategy C3 met); 'twelve verses' for 5:19-5:30 true; seam 5:23/5:24 C agrees with W3-5",
+   "findings": []
+  },
+  {
+   "row": "W3-5",
+   "verdict": "CONFIRM",
+   "why": "quotes byte-exact (⸀ἀκούσουσιν); hour sayings at 5:25 and 5:28 in the inventory; difference list 5:26-5:28 plus 5:25 equals my measure; RP pilcrow 5:30 present",
+   "findings": [
+    {
+     "field": "boundary_rationale",
+     "severity": "low",
+     "claim": "'bind 5:24-5:29 into a block on resurrection and judgment (EXTRACTED)': a structural reading under EXTRACTED",
+     "tier": "INFERRED",
+     "evidence": "W3-5 boundary_rationale sentence 4",
+     "already_routed": "PR-05"
+    }
+   ]
+  },
+  {
+   "row": "W3-6",
+   "verdict": "CONFIRM",
+   "why": "quotes byte-exact; CTL-01 carried out (text signals tip, pilcrow informs); the MEASURED claim 'with the stem of 5:31-5:37' is true (μαρτυρ- in 5:31-5:34, 5:36, 5:37 and in 5:39, MEASURED); 'eighteen verses' for 5:30-5:47 true; difference list 5:30, 5:33, 5:36-5:38 equals my measure",
+   "findings": [
+    {
+     "field": "boundary_rationale",
+     "severity": "low",
+     "claim": "'John the Baptist at 5:33' is a label the witnesses do not carry",
+     "tier": "EXTRACTED",
+     "evidence": "PR-04 names the label",
+     "already_routed": "PR-04"
+    }
+   ]
+  },
+  {
+   "row": "W3-7",
+   "verdict": "CONFIRM",
+   "why": "quotes byte-exact (Ἐραυνᾶτε against Ἐρευνᾶτε); 5:47 ends on a question (RP ';'); difference list 5:42-5:46 equals my measure; transition formula at 6:1",
+   "findings": [
+    {
+     "field": "boundary_rationale",
+     "severity": "low",
+     "claim": "'The unit is held by a frame of writings ... (EXTRACTED)': a structural reading under EXTRACTED",
+     "tier": "INFERRED",
+     "evidence": "W3-7 boundary_rationale sentence 3",
+     "already_routed": "PR-05"
+    }
+   ]
+  },
+  {
+   "row": "W3-8",
+   "verdict": "CONFIRM",
+   "why": "quotes byte-exact (⸂ὃ ἐποίησεν σημεῖον⸃); 6:4 calendar note kept as texture (strategy no-onset list); pilcrow 6:16 present; grade sentence's pilcrow component routed (S3-10)",
+   "findings": []
+  },
+  {
+   "row": "W3-9",
+   "verdict": "CONFIRM",
+   "why": "quotes byte-exact (⸂ἐγένετο τὸ πλοῖον⸃); pilcrows 6:16 and 6:22 present; day-sequence formula at 6:22 in the inventory; 'twenty-one verses' for 6:1-6:21 true",
+   "findings": []
+  },
+  {
+   "row": "W3-10",
+   "verdict": "CONFIRM",
+   "why": "quotes byte-exact (⸀εἶδον against ἰδὼν); speaker change at 6:26 true (crowd at 6:25, Jesus at 6:26); difference list 6:23-6:24 plus 6:22 equals my measure",
+   "findings": []
+  },
+  {
+   "row": "W3-11",
+   "verdict": "CONFIRM",
+   "why": "quotes byte-exact; double amen at 6:26 and 6:32 in the inventory; difference list 6:29, 6:32 equals my measure",
+   "findings": [
+    {
+     "field": "boundary_rationale",
+     "severity": "low",
+     "claim": "'Close at 6:34 (INFERRED, grade C)' while W3-12 grades its 6:35 onset side B ('Grade B: narrator clause at the onset ...'): the two rows give different grades to one seam",
+     "tier": "EXTRACTED",
+     "evidence": "W3-11 and W3-12 boundary_rationale",
+     "already_routed": null
+    },
+    {
+     "field": "boundary_rationale",
+     "severity": "low",
+     "claim": "'which turns the dialogue into sustained speech (EXTRACTED)': a functional reading under EXTRACTED",
+     "tier": "INFERRED",
+     "evidence": "W3-11 boundary_rationale last sentence",
+     "already_routed": "PR-05"
+    }
+   ]
+  },
+  {
+   "row": "W3-12",
+   "verdict": "CONFIRM",
+   "why": "quotes byte-exact (⸀Εἶπεν αὐτοῖς; no δὲ, so 'without the particle' true); pilcrow 6:41 present; difference list 6:38-6:40 plus 6:35 equals my measure",
+   "findings": [
+    {
+     "field": "boundary_rationale",
+     "severity": "low",
+     "claim": "grade B for a seam its neighbour W3-11 grades C (see W3-11)",
+     "tier": "EXTRACTED",
+     "evidence": "W3-11 and W3-12 boundary_rationale",
+     "already_routed": null
+    }
+   ]
+  },
+  {
+   "row": "W3-13",
+   "verdict": "CONFIRM",
+   "why": "quotes byte-exact; 'the verse itself ends on τῆς τοῦ κόσμου ζωῆς (MEASURED)' true; double amen 6:47 in the inventory; difference list 6:42-6:47, 6:49, 6:51 equals my measure; the 6:51/6:52 question is disclosed in words and on the routed list (CWO-JOHN-05b:W3-013)",
+   "findings": [
+    {
+     "field": "strongest_rejected_alternative",
+     "severity": "low",
+     "claim": "'Set aside because the narrator clause and pilcrow at 6:52 make the stronger seam': the pilcrow is a co-agent of the reason for rejecting the rival (strategy §8 rule 3; same class as CTL-01 and PR-07); not caught by the CWO-JOHN-01 predicate (verb 'make' not in its list)",
+     "tier": "EXTRACTED",
+     "evidence": "W3-13 strongest_rejected_alternative sentence 2; r1 CWO-JOHN-01 predicate verb list",
+     "already_routed": "PR-07"
+    }
+   ]
+  },
+  {
+   "row": "W3-14",
+   "verdict": "CONFIRM",
+   "why": "quotes byte-exact (Καφαρναούμ against Καπερναούμ); place-closing formula at 6:59 in the inventory; pilcrows 6:52 and 6:60 present (my regex flag on 6:53 was a false attachment: the pilcrow sentence names 6:52, which has one)",
+   "findings": [
+    {
+     "field": "strongest_rejected_alternative",
+     "severity": "low",
+     "claim": "'Set aside because 6:52 is a new narrator report under a pilcrow': the pilcrow is part of the reason for rejecting the rival (strategy §8 rule 3; PR-07 class)",
+     "tier": "EXTRACTED",
+     "evidence": "W3-14 strongest_rejected_alternative",
+     "already_routed": "PR-07"
+    },
+    {
+     "field": "boundary_rationale",
+     "severity": "low",
+     "claim": "'the Judean authorities' for οἱ Ἰουδαῖοι (6:52) under an EXTRACTED tag",
+     "tier": "EXTRACTED",
+     "evidence": "PR-04 lists W3-014",
+     "already_routed": "PR-04"
+    }
+   ]
+  },
+  {
+   "row": "W3-15",
+   "verdict": "CONFIRM",
+   "why": "quotes byte-exact (⸂ὁ λόγος οὗτος⸃); pilcrows 6:60 and 6:66 present; difference list 6:63-6:65 plus 6:60 equals my measure",
+   "findings": [
+    {
+     "field": "strongest_rejected_alternative",
+     "severity": "low",
+     "claim": "'Set aside because the departure report and pilcrow at 6:66 shift from the answer to the many to the question put to the twelve': the pilcrow is a co-agent of the shift that rejects the rival (strategy §8 rule 3; PR-07 class); not caught by the CWO-JOHN-01 predicate",
+     "tier": "EXTRACTED",
+     "evidence": "W3-15 strongest_rejected_alternative",
+     "already_routed": "PR-07"
+    }
+   ]
+  },
+  {
+   "row": "W3-16",
+   "verdict": "CONFIRM",
+   "why": "quotes byte-exact (⸀ἅγιος τοῦ ⸀θεοῦ; ⸀Ἰσκαριώτου; SBLGNT 7:1 order); 6:69 quotes RP and discloses SBLGNT (strategy §7); CWO-JOHN-04 defect of r2 cured (no hand-off to another unit); outer seam agrees with W4-001",
+   "findings": []
+  }
+ ],
+ "reported_where_measured": [
+  {
+   "row": "W3-2",
+   "field": "boundary_rationale",
+   "presented_as": "EXTRACTED",
+   "claim": "speaker change 'from the healed man'",
+   "bytes": "last speaker before 5:10 is Jesus (5:8); refuted",
+   "already_routed": null
+  },
+  {
+   "row": "W3-1, W3-2, W3-14",
+   "field": "boundary_rationale",
+   "presented_as": "EXTRACTED",
+   "claim": "'Judean authorities' for οἱ Ἰουδαῖοι",
+   "bytes": "the label is not in the witness line",
+   "already_routed": "PR-04"
+  },
+  {
+   "row": "W3-1, W3-5, W3-7, W3-11, W3-13",
+   "field": "boundary_rationale",
+   "presented_as": "EXTRACTED",
+   "claim": "functional or structural readings ('turns the scene toward controversy', 'bind ... into a block', 'held by a frame', 'turns the dialogue into sustained speech', 'carry the speech on')",
+   "bytes": "the words are in the witness; the function is an inference",
+   "already_routed": "PR-05"
+  },
+  {
+   "row": "W1-3, W2-005",
+   "field": "boundary_rationale",
+   "presented_as": "EXTRACTED",
+   "claim": "tense readings ('present-tense testimony', 'the imperfect') with no morphology layer staged",
+   "bytes": "not establishable from the pinned files (TOOLKIT.md: no morphology layer)",
+   "already_routed": "PR-05"
+  }
+ ],
+ "escalations": [
+  {
+   "id": "BA-E1",
+   "kind": "grade",
+   "rows": [
+    "W3-11",
+    "W3-12"
+   ],
+   "what": "one seam, two grades: W3-11 'Close at 6:34 (INFERRED, grade C)'; W3-12 'Grade B: narrator clause at the onset ...'. No grade authority here; recorded for the end review with PR-06.",
+   "severity": "low"
+  },
+  {
+   "id": "BA-E2",
+   "kind": "grade",
+   "rows": [
+    "W3-3"
+   ],
+   "what": "W3-3 grades the 5:18/5:19 close B; strategy §7 grades that parent seam A. Lower grade, no overclaim; recorded for the end review.",
+   "severity": "low"
+  },
+  {
+   "id": "BA-E3",
+   "kind": "mark_as_agent class outside the predicate",
+   "rows": [
+    "W3-13",
+    "W3-14",
+    "W3-15"
+   ],
+   "what": "strongest_rejected_alternative sentences give the RP pilcrow a part in rejecting the rival ('narrator clause and pilcrow at 6:52 make the stronger seam'; 'a new narrator report under a pilcrow'; 'departure report and pilcrow at 6:66 shift'). Same class as CTL-01 and PR-07, which names only W8-012 and W8-018; the CWO-JOHN-01 predicate's verb list does not contain 'make', 'shift' or 'under', so no gate saw these. Proposed: add the three rows to PR-07, and a TF vector for the verbs.",
+   "severity": "low"
+  },
+  {
+   "id": "BA-E4",
+   "kind": "process talk outside the predicate",
+   "rows": [
+    "W2-002",
+    "W2-008",
+    "W2-011",
+    "W2-014"
+   ],
+   "what": "'Frontier flag set for the bridge decision', 'set for frontier review', 'Grade C seam with frontier flag', 'it is listed for later review' name the review pipeline or schema flag; CWO-JOHN-05 arm b ('frontier question', 'end review') does not see these forms.",
+   "severity": "low"
+  },
+  {
+   "id": "BA-E5",
+   "kind": "E-65 presentation",
+   "rows": [
+    "W1-3",
+    "W1-5"
+   ],
+   "what": "'listed control device(s)' at 1:11, 1:21, 1:25, 1:26 refer, in the device inventory, only to cor_control entries (cor_paredoka_parelabon, cor_ti_oun, cor_ouk_oidate), keyed from 1 Corinthians. Weighed and given no weight, so no evidence passes, but the reference is opaque and points at another book's crosswalk keys (S3-05 refuses cor_ keys as names; here no key is named).",
+   "severity": "low"
+  },
+  {
+   "id": "BA-E6",
+   "kind": "byte errors for OW-40 rule 3",
+   "rows": [
+    "W2-001",
+    "W2-004",
+    "W3-2"
+   ],
+   "what": "three medium findings, each a factual claim refuted by the witness bytes; each carries a one-span work_order. None moves a seam.",
+   "severity": "medium"
+  }
+ ],
+ "overall": {
+  "verdict": "RETURN",
+  "conditions_met": 10,
+  "conditions_not_met": 0,
+  "conditions_not_testable": 0,
+  "rows_confirm": 41,
+  "rows_return": 3,
+  "rows_returned": [
+   "W2-001",
+   "W2-004",
+   "W3-2"
+  ],
+  "findings_by_severity": {
+   "low": 30,
+   "medium": 3
+  },
+  "counted_by": "work/s16_assemble.py"
+ },
+ "verification": {
+  "claims": [
+   {
+    "claim": "29 pinned inputs match the brief's sha256",
+    "how": "work/s01_hash.py",
+    "result": "29/29 match, 0 CRLF in any pinned file"
+   },
+   {
+    "claim": "the private copy was not changed by any tool",
+    "how": "sha256 before and after in s02_run_tools.py",
+    "result": "unchanged"
+   },
+   {
+    "claim": "B1-B10",
+    "how": "own tool runs and scripts (s02, s05, s09, s10, s11)",
+    "result": "10 MET"
+   },
+   {
+    "claim": "every Greek run in the 44 rows that is bound to a verse is byte-exact there",
+    "how": "s08 (222 runs after a parenthesised citation), s13 (97 runs after a bare ref), s14 (96 runs in refs elements), via john_lib.collate",
+    "result": "415 runs checked, 0 non-byte"
+   },
+   {
+    "claim": "every cited verse exists; pilcrow, sign, device-family and inventory-key claims agree with pmarks and the device inventory",
+    "how": "s08_slice_checks.py",
+    "result": "0 bad refs; 147 pilcrow claims, 1 regex false attachment (W3-14, read by hand: true); 59 sign claims and 99 key checks, 0 problems; 45 family mentions, 0 unmatched"
+   },
+   {
+    "claim": "SBLGNT-difference wording in disclosures",
+    "how": "verse lines printed by s13, s14, s15 and read against each disclosure",
+    "result": "two refuted (W2-001 refs[7] article; W2-004 naming); W3-2 speaker claim refuted against RP 5:7-5:10"
+   },
+   {
+    "claim": "every row of the slice read whole in file order; outer seam read at W4-001 onset only",
+    "how": "work/dump_W1.txt, dump_W2.txt, dump_W3.txt (s12_dump.py)",
+    "result": "44 rows read"
+   }
+  ],
+  "deliverables": [
+   {
+    "name": "work/pin_hashes.json",
+    "sha256": "19bfcf27a24cfa4cef827a4a9b9d03b4833204ebce8abf40056b84be1b6e04d1",
+    "bytes": 5524
+   },
+   {
+    "name": "work/unit_a_conditions.json",
+    "sha256": "31918b4713a3b94e4901da51e17281b24bb5c062ac651b66a7b71d975505adfe",
+    "bytes": 6939
+   },
+   {
+    "name": "work/unit_b_W1.json",
+    "sha256": "db2278b3269a6489ad6bf7d08e5a15ed556f5740f9d78d03034cccc3737c8b8f",
+    "bytes": 6414
+   },
+   {
+    "name": "work/unit_b_W2.json",
+    "sha256": "18285f7462e7000e2a63df89f7057290d5200796ca4e9977d7b501a706fd6b10",
+    "bytes": 9824
+   },
+   {
+    "name": "work/unit_b_W3.json",
+    "sha256": "feceb0f77b179febd46cb3c33ded257b4d7794a1e4830def44e8fca236de7d17",
+    "bytes": 10879
+   },
+   {
+    "name": "work/conditions_measured.json",
+    "sha256": "4af8eeca5c23d93a1080172236a7f5b01122ddbb6f38de5295def7b9b99bba62",
+    "bytes": 13918
+   },
+   {
+    "name": "work/conditions_measured_2.json",
+    "sha256": "e54565a426828fc178a6e4da86a354e6ab674ec69412f1ea618678fadcdbd8fc",
+    "bytes": 660
+   },
+   {
+    "name": "work/cwo_compare.json",
+    "sha256": "d3098aca5e7e4954474d3f5a77aa1a1c28877ba9e631f1a287bfbb9e146baa37",
+    "bytes": 21971
+   },
+   {
+    "name": "work/greek_runs_diff.json",
+    "sha256": "00399c5601738864b6babb61d4da402364131325cb11f56246905d007375c9a4",
+    "bytes": 279
+   },
+   {
+    "name": "work/slice_checks_W1_W2_W3.json",
+    "sha256": "82948fffa92bb8d6682ea306110cfe2efefb80998559d9884657075f472596af",
+    "bytes": 65834
+   },
+   {
+    "name": "work/bareref_W1_W2_W3.json",
+    "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "bytes": 2
+   },
+   {
+    "name": "work/w3_checks.json",
+    "sha256": "498126f3a57ff19235c0dcdeb1541f99c4521ea9aa3fc2ab378770c7cec5576d",
+    "bytes": 185
+   },
+   {
+    "name": "work/progress.json",
+    "sha256": "6e7c9bf67660682b5cf9b888e6eb16e2c4d402ff399638d95f6d23f440f04809",
+    "bytes": 573
+   },
+   {
+    "name": "work/runs/summary.json",
+    "sha256": "9fbd10db63db9fa87d0c4534ab754ae71177f2cd0dfddfa3eb86c74894f99ab0",
+    "bytes": 1775
+   },
+   {
+    "name": "john_boss_audit_A.json",
+    "sha256": "not self-recordable; see final message",
+    "bytes": null
+   }
+  ],
+  "e19_selfreport": "I ran no listing and no glob, no existence check and no recursive search, on SP, on OUT or anywhere else; every file was opened by the exact path the brief or its pinned files name. The Grep tool was used once on the one named file TOOLKIT.md, and one shell grep ran over eight exact named tool files (no directory). The OUT subdirectories work/tmp and work/copy were made once with mkdir -p (creation, no test). Deviations disclosed: one no-op 'python -B -c \"pass\"' and one empty shell here-document were passed to python in one early command, contrary to the brief's Python rule; they ran no code. One command's output was persisted by the harness to a tool-results file, which I did not open; I re-ran smaller commands instead. One sed -i edited my own script s14. No session or agent transcript, .output file or compaction summary was opened. No git, no receipt, no registry, nothing written under SP.",
+  "model": "claude-opus-5-5 (grader_fallback, OW-25); not a Fable boss",
+  "tier_note": "MEASURED = my scripts; EXTRACTED = read in a pinned file at the place named; hand classes and severities are INFERRED. All lanes and rulings ran on one model family (OW-19): agreement is one voice."
+ },
+ "unresolved_uncertainty": [
+  {
+   "what": "B7 'Greek bytes and run order unchanged against John_rp.txt and John_sbl.txt' is read as: every Greek run binds byte-exact and in order to the witness line. Read instead as 'unchanged against the source rows', FIXUP-6 added two runs in W9-002 (λέγουσιν, λέγει; RP bytes; disclosed in the manifest).",
+   "why_it_matters": "Under the second reading B7 would turn on whether FIXUP-6 may add runs; outside my slice."
+  },
+  {
+   "what": "B2, B3, B8, B9 rest on the orchestrator's read_with notes (applied combined draft = fixup6 rows; manifest = fixup6 manifest; 'raised/changed' against the writer draft).",
+   "why_it_matters": "Those readings are INFERRED by the orchestrator; I tested under them."
+  },
+  {
+   "what": "The manifest's field digests match only when computed as sha256 of json.dumps(value, ensure_ascii=False); the manifest does not state the encoding.",
+   "why_it_matters": "A checker using raw UTF-8 bytes of the value would find a mismatch."
+  },
+  {
+   "what": "CWO and register hand classes, severities and the medium/low line are my judgement (INFERRED). W2-004 is rated medium although PR-04 routes the referent wording: the finding is that the row says the text names a group so, which the bytes refute.",
+   "why_it_matters": "Another boss may class W2-004 low under PR-04."
+  },
+  {
+   "what": "The mark, sign and family checks are regexes over prose; they test claims attached to a verse in the same clause, not every phrasing.",
+   "why_it_matters": "A claim worded far from its verse could pass unseen; reading whole rows was the backstop."
+  },
+  {
+   "what": "wj_or_red_letter_considered is false in all 16 W3 rows and true in W1 and W2; no rule I was given governs it, so I did not rate it.",
+   "why_it_matters": "If a rule requires it, W3 would need a look."
+  }
+ ]
+}

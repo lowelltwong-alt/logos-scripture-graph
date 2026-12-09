@@ -192,6 +192,13 @@ def task_scope_gates() -> list[tuple[str, list[str]]]:
                 [PY, str(ROOT / "scripts" / "validate_task_scope.py"), "--task-id", "T464"],
             )
         ]
+    if not task_ids and paths and all(path.startswith(CAMPAIGN_SCOPE_PREFIXES) for path in paths):
+        return [
+            (
+                "validate_task_scope.py --task-id T423",
+                [PY, str(ROOT / "scripts" / "validate_task_scope.py"), "--task-id", "T423"],
+            )
+        ]
     if set(task_ids) <= {"T417", "T420"}:
         return [
             (
@@ -344,6 +351,10 @@ RESEARCH_CI_PATHS = {
     "docs/architecture/M9_BIBLE_CHUNKING_RESEARCH.md",
     "docs/architecture/M9_BOOK_INDEX.md",
     "docs/architecture/RESEARCH_CI_AND_PROMOTION.md",
+    "docs/bible-chunking-campaign/README.md",
+    ".ai/tasks/T650.task.yaml",
+    ".ai/handoffs/T650/handoff.md",
+    ".ai/tasks/T423.task.yaml",
 }
 RESEARCH_LANE_ARTIFACT = re.compile(
     r"\.ai/scratch/multi_model_bible_chunking/(?:M7_sol|M8_fable)/"
@@ -351,6 +362,21 @@ RESEARCH_LANE_ARTIFACT = re.compile(
     r"book_chunks/[A-Za-z0-9]+/chunks\.jsonl|book_strategy/[A-Za-z0-9]+\.md|"
     r"whole_bible_chunk_map\.jsonl|low_confidence_register\.jsonl|"
     r"frontier_escalation_queue\.jsonl|atlas_candidate_feed\.jsonl|model_quality_summary\.md)"
+)
+# Non-authorizing M8 campaign records written at each book close: state and
+# logs, their pre-write snapshots, sp_durable evidence, receipts, and book
+# outputs. Anything naming promotion, gold, release or registry stays strict.
+M8_CAMPAIGN_RECORD = re.compile(
+    r"\.ai/scratch/multi_model_bible_chunking/M8_fable/"
+    r"(?!.*(?:promot|gold|release|registry))"
+    r"(?:sp_durable/.+|receipts/[A-Za-z0-9_.-]+\.json|"
+    r"book_chunks/[A-Za-z0-9]+/chunks\.jsonl|book_strategy/[A-Za-z0-9]+\.md|"
+    r"[A-Za-z0-9_.-]+)",
+    re.IGNORECASE,
+)
+CAMPAIGN_SCOPE_PREFIXES = (
+    ".ai/scratch/multi_model_bible_chunking/",
+    "docs/bible-chunking-campaign/",
 )
 FAMILY_PATH = "config/agents/families/scripture-first-biblical-chunking/"
 FAMILY_GENERATED_DIGESTS = {
@@ -399,7 +425,12 @@ def ci_allows_research(base_sha: str) -> bool:
         if not raw_path:
             continue
         path = raw_path.decode("utf-8")
-        if path in RESEARCH_CI_PATHS or path in FAMILY_GENERATED_DIGESTS or RESEARCH_LANE_ARTIFACT.fullmatch(path):
+        if (
+            path in RESEARCH_CI_PATHS
+            or path in FAMILY_GENERATED_DIGESTS
+            or RESEARCH_LANE_ARTIFACT.fullmatch(path)
+            or M8_CAMPAIGN_RECORD.fullmatch(path)
+        ):
             continue
         if path not in {FAMILY_PATH + "knowledge_manifest.v1.yaml", FAMILY_PATH + "release.v1.yaml"}:
             return False

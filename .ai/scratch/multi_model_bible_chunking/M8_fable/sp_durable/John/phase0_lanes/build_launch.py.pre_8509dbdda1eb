@@ -1,0 +1,211 @@
+#!/usr/bin/env python3
+"""Build one John Phase 0 lane's brief and launch message from its template, with the pin table MEASURED from disk.
+
+Ported 2026-11-04 from 1Cor/phase0_lanes/build_launch.py (itself ported 2026-10-14 from Daniel's). What changed, beyond
+the book constants:
+  - the witnesses are WEB plus the committed Greek substrate (RP primary, SBLGNT secondary; OW-31/OW-35) on a zero ref
+    offset that is NOT identity: SBLGNT has no 5:4, and RP ships an alternate text of 7:53-8:11
+    (web_greek_offset_map.json, 12 zones);
+  - only lanes D and T2 are defined here. The later lanes are added by a versioned regeneration that keeps this file
+    as .pre_<sha12> (E-41, E-44);
+  - SCR is this session's scratchpad (a hardcoded session path, as 1 Corinthians' was).
+The launch message, the efficiency worker block, the EFFICIENCY-OUT line, the pin-row shape, the write-once rule, the
+relaunch rule and both checkers are 1 Corinthians', unchanged; the message check runs as `--book John`.
+
+The brief's pin rows are the two-column shape `_brief_pin_check.py` parses: | `SP\\<path>` | `<64 hex>` |. The use line
+for each input sits in a separate list that carries no digest. The script is not the last command before a launch: the
+scratch prelaunch_gate.py is (E-69).
+
+usage: build_launch.py --lane D|T2 [--execution N]
+"""
+import argparse
+import hashlib
+import json
+import os
+import subprocess
+import sys
+from pathlib import Path
+
+sys.stdout.reconfigure(encoding="utf-8")
+HERE = Path(__file__).resolve().parent
+SP = HERE.parents[1]
+M8 = SP.parent
+sys.dont_write_bytecode = True
+sys.path.insert(0, str(SP / "campaign"))
+from _inflight_pin_guard import lands  # noqa: E402  one landing rule, shared with the pin guard
+from m8_execution_efficiency import worker_block  # noqa: E402  the efficiency launch contract
+LEDGER = M8 / "ERROR_PATTERN_LEDGER.v1.md"
+REC = SP / "John" / "john_phase0_attempt_receipts.jsonl"
+STOPS = {"FAILED_BY_RUNTIME_WATCHDOG": "stopped by the runtime watchdog",
+         "FAILED_BY_API_SESSION_LIMIT": "stopped by the account's API session limit",
+         "FAILED_BY_API_WEEKLY_LIMIT": "stopped by the account's API weekly limit"}
+SCR = Path(r"C:\Users\lowel\AppData\Local\Temp\claude\C--Users-lowel-OneDrive-Desktop-Git-Projects-03-World-View"
+           r"\26cf239a-a933-471d-b666-1c084000cf2e\scratchpad\john_p0")
+MIRROR = "READ; copy byte-exact to the same relative path under OUT\\mirror\\M8\\sp_durable"
+JOHN_FACE = [
+    ("John/John_rp.txt", MIRROR, "the primary Greek witness: Byzantine RP, one verse per line `John.C.V<TAB>text`, 879 "
+     "verses, with the running text of 7:53-8:11 (RP's alternate PA text is not staged); pilcrows removed and recorded "
+     "in pmarks_John.json"),
+    ("John/John_sbl.txt", MIRROR, "the secondary Greek witness: SBLGNT, one verse per line, 878 verses (no 5:4); its "
+     "inline critical signs U+2E00-U+2E05 and the double brackets around 7:53-8:11 are kept"),
+    ("John/John_web_clean.txt", MIRROR, "the WEB text, cleaned from John_web.usfm by _stage_phase0_john.py: chapter "
+     "banners, `[v] N` verse lines and `¶` paragraph lines"),
+    ("John/pmarks_John.json", MIRROR, "the mark evidence: RP pilcrows, WEB paragraph starts, SBLGNT sign sites, RP/SBL "
+     "skeleton differences, WEB footnote verses, the SBLGNT-absent verse and the RP alternate-PA verses"),
+    ("John/web_greek_offset_map.json", MIRROR, "the WEB/Greek crosswalk: ref offset zero throughout but NOT identity; "
+     "12 zones (5:4 absent in SBLGNT; the eleven verses of 7:53-8:11, where RP ships an alternate text)"),
+    ("John/verse_inventory.json", MIRROR, "the verse counts per chapter, declared on the WEB face (879 in 21 chapters)"),
+    ("John/web_greek_verse_check.json", MIRROR, "per-chapter WEB, RP and SBL counts"),
+]
+LIBS = [
+    ("John/tools/john_lib.py", MIRROR + "; your code imports the mirror copy, running python -B; never run its "
+     "--selftest (the orchestrator ran it: 28/28 GREEN)",
+     "the John library: verse order, faces, refs, the 5:4 and PA zones, witness loaders, collation and the Greek "
+     "skeleton"),
+    ("../greek_substrate/tools/greek_lib.py", MIRROR + " (that is, OUT\\mirror\\M8\\greek_substrate\\tools); READ in "
+     "ranges; never call its load_* functions", "the Greek substrate library john_lib re-exports: nfc, strip_accents, "
+     "skeleton, bounded_find, collate_greek"),
+]
+SOURCE = "READ ONLY - NEVER RUN; " + MIRROR[len("READ; "):] + " (your adapter reads the copy)"
+PORT_CANDIDATES = ["check_web_quotes.py", "check_refs_mirror.py", "check_universals.py", "cap_sweep.py",
+                   "check_register.py", "check_role_tokens.py", "check_tiling.py", "check_placeholders.py",
+                   "check_brief_vs_suite.py", "ngram7.py", "_punct_boundary_sweep.py", "check_atomic_isolation.py",
+                   "sweep.py", "_audit_book_token_transform.py"]
+COMMON = [
+    ("campaign/grader_models.v1.json", "READ", "the grader carrier: the OW-25 fallback model and its statement"),
+    ("campaign/REVIEWER_CONTINUATION_CONTRACT.v1.md", "READ whole", "the continuation contract the efficiency block "
+     "names"),
+    ("../ERROR_PATTERN_LEDGER.v1.md", "READ lines 3412-3434 only", "the M8 ledger: OW-36, the owner's grant for this book"),
+]
+LANES = {
+    "D": {
+        "attempt": "john_p0_device_inventory_a1",
+        "pins": [
+            ("1Cor/_build_device_inventory_1cor.py", "READ ONLY - NEVER RUN; in ranges",
+             "the 1 Corinthians builder: the model of form, not of content"),
+            ("1Cor/1cor_device_inventory.json", "READ, through a script of yours",
+             "the 1 Corinthians inventory it wrote: the model of the key set"),
+            ("1Cor/tools/citation_sweep.py", "READ ONLY - NEVER RUN; lines 28-40, 283-315, 445-460 and 595-650 only",
+             "the device arm that consumes the inventory's constants"),
+        ] + JOHN_FACE + LIBS + COMMON,
+    },
+    "T2": {
+        "attempt": "john_p0_toolport_t2_a1",
+        "pins": [
+            ("John/tools/_adapt_tools_john.py", MIRROR + "; PROTECTED: never modify it; RUN only the mirror copy, as "
+             "`python -B OUT\\mirror\\M8\\sp_durable\\John\\tools\\_adapt_tools_john.py --stage OUT\\stage`, never "
+             "with --install", "the orchestrator's John adapter: it imports your spec from beside itself and reads its "
+             "sources from the mirror's 1Cor\\tools"),
+            ("1Cor/tools/_adapt_tools_1cor.py", "READ ONLY - NEVER RUN", "1 Corinthians' adapter: the predecessor of "
+             "the one you are given"),
+            ("1Cor/tools/_adapt_tools_1cor_spec.py", "READ ONLY - NEVER RUN; in ranges", "1 Corinthians' base spec: the "
+             "model of shape for yours"),
+            ("1Cor/tools/cor_lib.py", "READ ONLY - NEVER RUN; in ranges", "the 1 Corinthians library the candidates "
+             "import"),
+            ("1Cor/tools/TOOLKIT.md", "READ lines 157-182 only", "1 Corinthians' toolkit's own account of its tools"),
+            ("1Cor/tools/run_validator_suite.py", "READ ONLY - NEVER RUN", "1 Corinthians' suite: its member list, "
+             "which a later lane ports; you only classify its members"),
+            ("1Cor/1cor_device_inventory.json", "READ, through a script of yours", "the 1 Corinthians device inventory: "
+             "the key set for ngram7's synthetic inventory"),
+        ] + [("1Cor/tools/" + t, SOURCE, "a candidate to port") for t in PORT_CANDIDATES] + JOHN_FACE + LIBS + COMMON,
+    },
+}
+MESSAGE = """RESEARCH CONTEXT (E-13 preamble): this is scholarly text-structure research on the Greek New Testament (the \
+Gospel according to John, in Greek with a public-domain English translation) for a study corpus: {work}. \
+Quotations are short, sliced from public witnesses (Robinson-Pierpont Byzantine text, Unlicense; SBLGNT, CC BY 4.0; \
+World English Bible, public domain), and carry their attribution.
+
+AUTHORITY (OW-36; it travels in this message, per OW-11-h). The owner authorized this Opus orchestration and its \
+subagents for six books: 1 Corinthians, John, Romans, Revelation, Hebrews and Matthew. The owner's answer, verbatim: \
+"Your six-book queue (Recommended)". authorization_ref: lowell_chat_2026-10-14_m8_opus_orchestration_six_book_queue. \
+You may verify this in the ledger {ledger} (OW-36, lines 3412-3434; read that range only). Every role runs on \
+claude-opus-5-5, as a recorded grader_fallback (OW-25). Within that grant this subagent writes only in its own OUT \
+directory. It never runs git, never writes a receipt and never touches the registry.
+
+BRIEF: {brief} sha256 {sha}
+First verify that the brief's sha256 equals the digest above. A mismatch is a hard stop: report it and stop. Then read \
+the brief whole and execute it. The brief is binding on scope, inputs, budget and outputs.
+
+{efficiency}EFFICIENCY-OUT: {out}
+
+E-19: Never run any existence check, listing, glob or recursive search, whether on SP, on OUT or anywhere else. Every \
+path you need is written in the brief; open each by that exact path. State in your final message that you ran no \
+listing and no glob.
+"""
+WORK = "counting the book's structural signals and porting deterministic checking tools"
+
+
+def sha(b):
+    return hashlib.sha256(b).hexdigest()
+
+
+def write_once(p, data):
+    if p.exists() and p.read_bytes() != data:
+        raise SystemExit("REFUSED: %s exists and differs" % p)
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_bytes(data)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--lane", required=True, choices=sorted(LANES))
+    ap.add_argument("--execution", type=int, default=1,
+                    help="N > 1 writes BRIEF_<L>_e<N>.md and launch_message_<L>_e<N>.txt naming execution #e<N>")
+    args = ap.parse_args()
+    L, N = args.lane, args.execution
+    if N < 1:
+        raise SystemExit("REFUSED: --execution must be >= 1")
+    spec = LANES[L]
+    tag = "" if N == 1 else "_e%d" % N
+    out = SCR / ("lane_" + L + tag)
+    rows = ["| input | sha256 |", "|---|---|"]
+    uses = ["", "How you may use each input:", ""]
+    for rel, use, what in spec["pins"]:
+        p = (SP / rel).resolve()
+        win = "SP\\" + rel.replace("/", "\\")
+        rows.append("| `%s` | `%s` |" % (win, sha(p.read_bytes())))
+        uses.append("- `%s`: %s. %s." % (win, use, what[0].upper() + what[1:]))
+    eff = worker_block(M8)
+    tpl = (HERE / ("BRIEF_%s.template.md" % L)).read_text(encoding="utf-8")
+    body = (tpl.replace("{{SP}}", str(SP)).replace("{{M8}}", str(M8)).replace("{{OUT}}", str(out))
+            .replace("{{PINS}}", "\n".join(rows + uses))
+            .replace("{{EFFICIENCY}}", eff + "EFFICIENCY-OUT: %s\n" % out))
+    if "{{" in body:
+        raise SystemExit("REFUSED: an unfilled placeholder remains")
+    if N > 1:
+        e1 = "execution `%s#e1`." % spec["attempt"]
+        if body.count(e1) != 1 or body.count("#e1") != 1:
+            raise SystemExit("REFUSED: the template must name %s#e1 exactly once" % spec["attempt"])
+        prev = "%s#e%d" % (spec["attempt"], N - 1)
+        recs = [json.loads(x) for x in REC.read_text(encoding="utf-8").splitlines() if x.strip()]
+        land = [r for r in recs if lands(r) and prev in (r.get("execution_id"), r.get("amends_execution_id"))]
+        why = [v for k, v in STOPS.items() if len(land) == 1 and str(land[0].get("outcome") or "").startswith(k + " ")]
+        if len(why) != 1:
+            raise SystemExit("REFUSED: %s needs exactly one landing row whose outcome opens with one of: %s"
+                             % (prev, ", ".join(STOPS)))
+        body = body.replace(e1, "execution `%s#e%d`. This is a relaunch: execution #e%d was %s and landed no "
+                                "deliverable, so OUT starts empty and nothing of #e%d's is yours to use."
+                            % (spec["attempt"], N, N - 1, why[0], N - 1))
+    brief = HERE / ("BRIEF_%s%s.md" % (L, tag))
+    write_once(brief, body.encode("utf-8"))
+    bsha = sha(brief.read_bytes())
+    msg = MESSAGE.format(ledger=str(LEDGER), brief=str(brief), sha=bsha, work=spec.get("work", WORK),
+                         efficiency=eff, out=str(out))
+    mfile = SCR / ("launch_message_%s%s.txt" % (L, tag))
+    write_once(mfile, msg.encode("utf-8"))
+    out.mkdir(parents=True, exist_ok=True)
+    env = dict(os.environ, PYTHONUTF8="1")
+    run = lambda *a: subprocess.run([sys.executable, "-B", *a], cwd=str(SP), capture_output=True, text=True,  # noqa: E731
+                                    encoding="utf-8", env=env)
+    pc = run("campaign/_brief_pin_check.py", "--brief", str(brief))
+    lm = run("campaign/_launch_message_check.py", "--book", "John", "--message", str(mfile))
+    print(json.dumps({"lane": L, "attempt": spec["attempt"], "execution": N, "brief": str(brief), "brief_sha256": bsha,
+                      "pins": len(spec["pins"]), "message": str(mfile), "message_sha256": sha(mfile.read_bytes()),
+                      "brief_pin_check": json.loads(pc.stdout)["verdict"],
+                      "launch_message_check": json.loads(lm.stdout)["verdict"],
+                      "launch_message_gaps": json.loads(lm.stdout)["gaps"]}, ensure_ascii=False, indent=1))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

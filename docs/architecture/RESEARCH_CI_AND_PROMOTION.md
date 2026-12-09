@@ -8,6 +8,8 @@ The archived M7 campaign also pins an older manifest digest and references a gen
 
 Research CI reports individual test prerequisites. These include absent archived M7 Hosea helpers and fixtures, absent M7 Gospels and Acts outputs, known byte-bound archival replay conflicts, and native Windows prerequisites. Deferrals apply only while their exact conditions hold. Missing-fixture cases run first and are reported as skipped only if they directly encounter the expected absent path. Other cases in the same test file still run. Strict mode invokes pytest without those exceptions. Full promotion testing requires the archived helpers and the appropriate native environment for platform-specific tests.
 
+M8 book-close checkpoint PRs also qualify for the research profile. They carry campaign state and logs, their pre-write snapshots, `sp_durable` evidence, completion receipts, book chunks and strategies, and the campaign README. None of these authorize output. Any M8 path that names promotion, gold, release or registry stays strict. A diff that touches only the multi-model chunking scratch tree and the campaign README is scope-checked against T423.
+
 To validate promotion, run the `validate` workflow manually after selecting the exact branch or run this command in a checkout with the generated inputs:
 
 ```bash

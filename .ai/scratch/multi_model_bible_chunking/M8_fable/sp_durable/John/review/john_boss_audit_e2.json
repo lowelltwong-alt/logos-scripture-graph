@@ -1,0 +1,537 @@
+{
+ "attempt_id": "john_boss_audit_e2_a1",
+ "execution_id": "john_boss_audit_e2_a1#e1",
+ "verdict": "CONFIRM",
+ "book": "John",
+ "role": "boss_audit_e2_and_fixup7_confirm",
+ "rows_file": {
+  "path": "C:\\wt\\logos-t423-m8-fable\\.ai\\scratch\\multi_model_bible_chunking\\M8_fable\\sp_durable\\John\\fixup\\draft_rows_fixup7_applied.jsonl",
+  "sha256": "6b1193fe0ac0d231e9ae085cee4d424869b0e009f3975ba2b7063fb60f533fc0",
+  "bytes": 437657,
+  "rows": 153
+ },
+ "changed_lines": [
+  {
+   "line_index": 9,
+   "row_id": "W2-001",
+   "field": "boundary_evidence_refs[7]",
+   "old_span": "sign noun",
+   "new_span": "noun for beginning"
+  },
+  {
+   "line_index": 12,
+   "row_id": "W2-004",
+   "field": "device_notes",
+   "old_span": "named in the scene as the temple authorities",
+   "new_span": "called οἱ Ἰουδαῖοι (rp:John.2.18) and are read here as the temple authorities of the scene (INFERRED)"
+  },
+  {
+   "line_index": 29,
+   "row_id": "W3-002",
+   "field": "boundary_rationale",
+   "old_span": " from the healed man to the Judean authorities",
+   "new_span": ": after Jesus' command at 5:8 and the narration of 5:9, new speakers address the healed man"
+  }
+ ],
+ "claims_tested": [
+  {
+   "row": "W2-001",
+   "claim": "Greek run 'ταύτην ⸀ἐποίησεν ἀρχὴν' is an exact substring of sbl:John.2.11",
+   "how": "s04_claims.py substring test on load_witnesses()['sbl'][(2,11)]",
+   "result": "TRUE",
+   "tier": "MEASURED"
+  },
+  {
+   "row": "W2-001",
+   "claim": "SBLGNT has no article before ἀρχὴν at 2:11 (RP has τὴν ἀρχὴν)",
+   "how": "substring tests: 'τὴν ἀρχὴν' absent in sbl 2.11, present in rp 2.11; the word before ἀρχὴν in sbl is ⸀ἐποίησεν",
+   "result": "TRUE",
+   "tier": "MEASURED"
+  },
+  {
+   "row": "W2-001",
+   "claim": "ἀρχὴν is 'the noun for beginning' (the old span called it 'the sign noun', which named the wrong noun; the sign noun σημείων keeps its article τῶν in SBLGNT)",
+   "how": "web:John.2.11 'This beginning of his signs' read at the verse; 'τῶν σημείων' present in sbl 2.11 by substring test",
+   "result": "TRUE; the change corrects a false old claim (old span: article absent before the 'sign noun', but SBLGNT has τῶν before σημείων)",
+   "tier": "MEASURED (substring) + EXTRACTED (WEB gloss at web:John.2.11)"
+  },
+  {
+   "row": "W2-001",
+   "claim": "tier words in changed span",
+   "how": "read the changed span",
+   "result": "the changed span carries no tier word; the row's ref tag [DISCLOSURE-note] is unchanged",
+   "tier": "EXTRACTED"
+  },
+  {
+   "row": "W2-004",
+   "claim": "Greek run 'οἱ Ἰουδαῖοι' is an exact substring of rp:John.2.18 and the questioners of 2:18 are so called",
+   "how": "substring test on rp 2.18; rp 2.18 reads Ἀπεκρίθησαν οὖν οἱ Ἰουδαῖοι καὶ εἶπον αὐτῷ, Τί σημεῖον ... (the question is theirs); also in sbl 2.18 and rp/sbl 2.20",
+   "result": "TRUE",
+   "tier": "MEASURED"
+  },
+  {
+   "row": "W2-004",
+   "claim": "'read here as the temple authorities of the scene (INFERRED)': the witness does not name them temple authorities, so INFERRED is the true tier",
+   "how": "script searched rp John.2.13-2.22 (accents stripped) for αρχιερ, πρεσβυτ, γραμματ, Φαρισ: 0 verses; the text names the group only as οἱ Ἰουδαῖοι",
+   "result": "TRUE; tier word INFERRED is true of what it marks. The old span ('named in the scene as the temple authorities') stated a naming the bytes refute; the change removes that false claim",
+   "tier": "MEASURED"
+  },
+  {
+   "row": "W3-002",
+   "claim": "'after Jesus' command at 5:8': Jesus speaks a command at 5:8",
+   "how": "substring 'Λέγει αὐτῷ ὁ Ἰησοῦς' in rp 5.8, followed by imperatives Ἔγειραι, ἆρον ... περιπάτει; WEB 5:8 has quotation marks",
+   "result": "TRUE",
+   "tier": "MEASURED"
+  },
+  {
+   "row": "W3-002",
+   "claim": "'the narration of 5:9': 5:9 has no direct speech",
+   "how": "rp 5.9 read: no verb of speaking, no comma-capital speech opening; web 5.9 has 0 quotation marks (script)",
+   "result": "TRUE",
+   "tier": "MEASURED"
+  },
+  {
+   "row": "W3-002",
+   "claim": "'new speakers address the healed man' at 5:10 under the RP pilcrow at 5:10",
+   "how": "substring 'Ἔλεγον οὖν οἱ Ἰουδαῖοι τῷ τεθεραπευμένῳ' in rp 5.10 (dative = addressee, the healed man); John.5.10 in pmarks rp_paragraph_starts (string search, re-measured by membership in unit 2); rp 5.7 tested for 'Ἀπεκρίθη αὐτῷ ὁ ἀσθενῶν' (True), web 5.7 quotation marks 2",
+   "result": "TRUE. The old span ('speaker change from the healed man') was refuted by the bytes: the healed man last speaks at 5:7, and 5:8 is Jesus, 5:9 narration",
+   "tier": "MEASURED"
+  },
+  {
+   "row": "W3-002",
+   "claim": "tier word: 'Onset at 5:10 (EXTRACTED)' now covers a speaker-change claim the bytes establish",
+   "how": "the speaker-change statement is checked against rp 5.8-5.10 above",
+   "result": "TRUE; no reported-where-measured",
+   "tier": "MEASURED"
+  },
+  {
+   "row": "W3-002",
+   "claim": "unchanged runs in the same field remain exact (ὁ γὰρ Ἰησοῦς ἐξένευσεν at 5:13, Μετὰ ταῦτα at 5:14)",
+   "how": "substring tests",
+   "result": "TRUE",
+   "tier": "MEASURED"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "B1",
+   "verdict": "MET",
+   "tier": "MEASURED",
+   "how": "run_validator_suite.py on private copy work/rows/rows7.jsonl (byte-equal to the pinned FIXUP-7 rows); read summary and role_tokens member of the report it wrote beside the copy",
+   "evidence": {
+    "hard_status": "GREEN",
+    "dead_members": [],
+    "role_tokens": "GREEN",
+    "role_tokens_flag_count": 0,
+    "triage_flags": 50
+   },
+   "bytes_read": "rows7.jsonl.validator_report.json (suite output); rows sha256 6b1193fe...33fc0"
+  },
+  {
+   "id": "B2",
+   "verdict": "MET",
+   "tier": "MEASURED",
+   "how": "_validate_writer_part_john.py --part Wn --book-index <private copy of all 153 rows> <private copy of the part's rows> for W1..W9 (parts split by writer_part)",
+   "evidence": {
+    "W1": {
+     "rc": 0,
+     "problems": 0,
+     "warnings": 0,
+     "verdict": "GREEN",
+     "rows": 9
+    },
+    "W2": {
+     "rc": 0,
+     "problems": 0,
+     "warnings": 0,
+     "verdict": "GREEN",
+     "rows": 19
+    },
+    "W3": {
+     "rc": 0,
+     "problems": 0,
+     "warnings": 0,
+     "verdict": "GREEN",
+     "rows": 16
+    },
+    "W4": {
+     "rc": 0,
+     "problems": 0,
+     "warnings": 0,
+     "verdict": "GREEN",
+     "rows": 19
+    },
+    "W5": {
+     "rc": 0,
+     "problems": 0,
+     "warnings": 0,
+     "verdict": "GREEN",
+     "rows": 12
+    },
+    "W6": {
+     "rc": 0,
+     "problems": 0,
+     "warnings": 0,
+     "verdict": "GREEN",
+     "rows": 22
+    },
+    "W7": {
+     "rc": 0,
+     "problems": 0,
+     "warnings": 0,
+     "verdict": "GREEN",
+     "rows": 26
+    },
+    "W8": {
+     "rc": 0,
+     "problems": 0,
+     "warnings": 0,
+     "verdict": "GREEN",
+     "rows": 18
+    },
+    "W9": {
+     "rc": 0,
+     "problems": 0,
+     "warnings": 0,
+     "verdict": "GREEN",
+     "rows": 12
+    }
+   },
+   "bytes_read": "work/runs/part_W1..W9.stdout"
+  },
+  {
+   "id": "B3",
+   "verdict": "MET",
+   "tier": "MEASURED",
+   "how": "suite run over the FIXUP-7 copy: summary.worklists.refs_mirror and refs_mirror.counts.worklist_citations_total",
+   "evidence": {
+    "summary.worklists": {
+     "refs_mirror": 0,
+     "refs_mirror_listed": 0,
+     "refs_mirror_reconciled": true
+    },
+    "worklist_citations_total": 0,
+    "refs_mirror_status": "GREEN"
+   },
+   "bytes_read": "rows7.jsonl.validator_report.json"
+  },
+  {
+   "id": "B4",
+   "verdict": "MET",
+   "tier": "MEASURED",
+   "how": "check_register.py on the private copy; every flag mapped to its writer_part through the rows; CWO arm read with B6 (r3 slot 4 re-words it) and the installed post-FIXUP-3 report's open_row_defect for -01..-03 read by script",
+   "evidence": {
+    "register_flag_count": 17,
+    "by_class": {
+     "mark_as_agent": 17
+    },
+    "mark_as_agent_by_part": {
+     "W2": 1,
+     "W3": 7,
+     "W4": 9
+    },
+    "W8_mark_as_agent": 0,
+    "post3_open_row_defect_01_03": {
+     "CWO-JOHN-01": 0,
+     "CWO-JOHN-02": 0,
+     "CWO-JOHN-03": 0
+    },
+    "own_cwo_01_03_true_hits": 0
+   },
+   "bytes_read": "work/runs/register.stdout; cwo_john_post_fixup3_report.v1.json"
+  },
+  {
+   "id": "B5",
+   "verdict": "MET",
+   "tier": "MEASURED",
+   "how": "normalize_greek_in_json.py dry-run on the copy (never --write); the suite's greek_normalize_dryrun member; citation_sweep nfd_degraded; own script: every Greek run immediately followed by an (rp:|sbl:John.C.V) citation tested as an exact substring of that verse",
+   "evidence": {
+    "normalizer": {
+     "ok": 1105,
+     "fixed": 0,
+     "sbl_unsigned": 0,
+     "defect_count": 0
+    },
+    "suite_member_defect_count": 0,
+    "citation_sweep_nfd_degraded": 0,
+    "own_bound_runs": {
+     "bound": 496,
+     "exact_in_cited_verse": 496,
+     "not_exact_n": 0
+    }
+   },
+   "bytes_read": "work/runs/normalize_dry.stdout, citation_sweep.stdout; John_rp.txt, John_sbl.txt via john_lib.load_witnesses"
+  },
+  {
+   "id": "B6",
+   "verdict": "MET",
+   "tier": "MEASURED (counts) + INFERRED (hand classification, each hit read in its sentence)",
+   "how": "cwo_sweep_john.py on the private copy; all 47 hits (01:17, 02:17, 04:11, 07:2; every other order and cor_ 0) classed by hand in their sentences; post-FIXUP-3 dispositions compared as claims under test; the one hit whose text is not in that report (W6-021 device_notes, CWO-JOHN-02) read on my own and its skeleton claim measured",
+   "evidence": {
+    "counts": {
+     "CWO-JOHN-01": 17,
+     "CWO-JOHN-02": 17,
+     "CWO-JOHN-03": 0,
+     "CWO-JOHN-04": 11,
+     "CWO-JOHN-05a": 0,
+     "CWO-JOHN-05b": 0,
+     "CWO-JOHN-05c": 0,
+     "CWO-JOHN-05d": 0,
+     "CWO-JOHN-05cor": 0,
+     "CWO-JOHN-06": 0,
+     "CWO-JOHN-07": 2,
+     "CWO-JOHN-08e": 0,
+     "CWO-JOHN-08f": 0,
+     "CWO-JOHN-08g": 0,
+     "CWO-JOHN-08h": 0
+    },
+    "true_hits": 0,
+    "not_defect": 47,
+    "hits_not_in_post3": [
+     "W6-021:CWO-JOHN-02"
+    ],
+    "post3_hits_gone": [
+     "W6-019 device_notes (CWO-JOHN-02)",
+     "W6-021 device_notes old text (CWO-JOHN-02; replaced by the new W6-021 text)"
+    ],
+    "disagreements_with_post3": [],
+    "per_hit": "work/u2_conditions.json classed_hits"
+   },
+   "bytes_read": "work/runs/cwo.stdout; cwo_john_post_fixup3_report.v1.json; the 47 sentences in the FIXUP-7 rows"
+  },
+  {
+   "id": "B7",
+   "verdict": "MET",
+   "tier": "MEASURED",
+   "how": "suite + check_tiling.py --range John.1.1-John.21.25 + ngram7.py (gate 10) + normalizer dry run + own bound-run check on the copy",
+   "evidence": {
+    "hard_status": "GREEN",
+    "role_tokens": "GREEN",
+    "tiling": "879/879 over 153 rows, GREEN",
+    "ngram7": {
+     "status": "GREEN",
+     "gate": 10,
+     "offending": 0,
+     "worst_reuse_rows": 9
+    },
+    "greek_runs": "normalizer ok 1105 (rp 941, sbl 164), fixed 0, defects 0; own check 496/496 bound runs exact in the cited verse"
+   },
+   "bytes_read": "work/runs/tiling.stdout, ngram7.stdout, normalize_dry.stdout"
+  },
+  {
+   "id": "B8",
+   "verdict": "MET",
+   "tier": "MEASURED",
+   "how": "sha256 of the pinned FIXUP-7 and FIXUP-6 row files against the FIXUP-7 manifest's applied and source_rows; each field digest recomputed with the manifest's stated encoding; the manifest's changed lines and untouched-rows claim compared with the blind unit-1 diff",
+   "evidence": {
+    "applied": "6b1193fe0ac0d231e9ae085cee4d424869b0e009f3975ba2b7063fb60f533fc0",
+    "source": "36b1cc0ab4a8e481830855690a1348a08a7c74205276b4ca006b2b74c2252ae2",
+    "field_digests": {
+     "W2-001.boundary_evidence_refs": {
+      "before_ok": true,
+      "after_ok": true
+     },
+     "W2-004.device_notes": {
+      "before_ok": true,
+      "after_ok": true
+     },
+     "W3-002.boundary_rationale": {
+      "before_ok": true,
+      "after_ok": true
+     }
+    },
+    "manifest_changed_lines_equal_blind_diff": true,
+    "untouched_rows_byte_identical": "150/150 (unit 1)",
+    "rows_reserialize_with_manifest_separators": "153/153"
+   },
+   "bytes_read": "draft_rows_fixup7_applied.jsonl, draft_rows_fixup6_applied.jsonl, draft_rows_fixup7_applied.manifest.json"
+  },
+  {
+   "id": "B9",
+   "verdict": "MET",
+   "tier": "MEASURED (comparisons) + INFERRED (what 'routing kept' requires)",
+   "how": "per row against the writer draft r1 ruled on: confidence rank (low<medium_low<medium<high), span, unit_type, parent_collection, frontier_flag_considered; every row id named in routed_items.v1.jsonl and the two routing records present with span and unit_type unchanged; the PR ids each routing record sends to fable_end_review compared with the routed_items ids",
+   "evidence": {
+    "confidence_raised": [],
+    "confidence_lowered": [
+     [
+      "W7-014",
+      "high",
+      "medium"
+     ],
+     [
+      "W8-005",
+      "high",
+      "medium"
+     ],
+     [
+      "W8-013",
+      "high",
+      "medium"
+     ],
+     [
+      "W8-014",
+      "high",
+      "medium"
+     ],
+     [
+      "W8-015",
+      "high",
+      "medium"
+     ]
+    ],
+    "span_changed": [],
+    "unit_type_changed": [],
+    "parent_collection_changed": [],
+    "frontier_flag_true_to_false": [],
+    "frontier_flag_counts": {
+     "writer_true": 28,
+     "rows7_true": 29
+    },
+    "routed_items": 24,
+    "named_rows": 87,
+    "named_rows_absent": [],
+    "named_rows_span_or_unit_type_changed": [],
+    "PR-01..PR-16_in_routed_items": 0,
+    "PR-01..PR-16_recorded_in": "the primary and boss routing records' fable_end_review_routed lists (status OWED per primary record)",
+    "fixup7_rows_named_in_routing": {}
+   },
+   "bytes_read": "draft_rows_combined.jsonl, john_primary_round_routing.v1.json, john_boss_round_routing.v1.json, routed_items.v1.jsonl"
+  },
+  {
+   "id": "B10",
+   "verdict": "MET",
+   "tier": "MEASURED",
+   "how": "own script with john_lib.skeleton: each Greek run the five rows quote with an rp:/sbl: citation tested exact in the cited verse and as a whole-word skeleton substring of the RP and SBLGNT verse; W6-021's 12:37/12:44 verse skeletons compared and the ἀλλ’/ἀλλὰ bytes tested",
+   "evidence": {
+    "W6-007": "11:33 and 11:38 runs: skeleton found in SBLGNT, exact in RP",
+    "W6-009": "11:45, 11:46 (and 11:47) runs: skeleton found in SBLGNT",
+    "W6-013": "12:1, 12:6 (and 12:9) runs: skeleton found in SBLGNT",
+    "W6-021": {
+     "12:37_verse_skeleton_equal": true,
+     "12:44_verse_skeleton_equal": false,
+     "12:44_only_difference": "αλλ (RP, elided ἀλλ’) vs αλλα (SBLGNT ἀλλὰ); rest of the two skeletons identical",
+     "rp_has_ἀλλ’": true,
+     "sbl_has_ἀλλὰ": true
+    },
+    "W7-016": "ὃ παρὰ τοῦ πατρὸς ἐκπορεύεται exact in rp 15:26, skeleton found in SBLGNT 15:26; the row's sbl run Ὅταν ἔλθῃ ὁ παράκλητος exact in sbl 15:26"
+   },
+   "bytes_read": "John_rp.txt, John_sbl.txt via john_lib.load_witnesses; device_notes of the five rows; work/u2_skel.json"
+  }
+ ],
+ "reported_where_measured": [],
+ "verification": [
+  {
+   "claim": "all 29 pinned inputs match their brief digests",
+   "how": "s01_hash.py sha256 of each pinned path",
+   "result": "29/29 match",
+   "tier": "MEASURED"
+  },
+  {
+   "claim": "unit 1 (blind diff) saved before the manifest was opened",
+   "how": "u1_change_blind.json written by s05 with manifest_opened false, then the manifest read",
+   "result": "true",
+   "tier": "MEASURED (order of my own steps)"
+  },
+  {
+   "claim": "FIXUP-7 differs from FIXUP-6 in exactly 3 lines (9 W2-001 boundary_evidence_refs[7], 12 W2-004 device_notes, 29 W3-002 boundary_rationale); 150 rows byte-identical; differing bytes lie inside the changed field in each",
+   "how": "s02_diff.py (line bytes, flattened fields, common prefix/suffix) and s04 byte-region check",
+   "result": "true; matches the manifest's changes and changed_lines [9, 12, 29]",
+   "tier": "MEASURED"
+  },
+  {
+   "claim": "each changed span's claims hold on the witness bytes and its tier words are true",
+   "how": "claims_tested",
+   "result": "11/11 TRUE; each change corrects a claim the bytes refuted in the old span; no medium or high finding",
+   "tier": "MEASURED"
+  },
+  {
+   "claim": "the tools wrote nothing to the private rows copy",
+   "how": "sha256 of work/rows/rows7.jsonl after all runs",
+   "result": "equals the pinned 6b1193fe...33fc0",
+   "tier": "MEASURED"
+  },
+  {
+   "claim": "B1..B10 each MET",
+   "how": "conditions",
+   "result": "10/10 MET",
+   "tier": "MEASURED / INFERRED as marked per condition"
+  },
+  {
+   "claim": "observation outside the changed spans (low, not a FIXUP-7 matter)",
+   "how": "read W4-013 boundary_rationale at the CWO-JOHN-07 hit",
+   "result": "'an I-am saying that carries its own predicate [EXTRACTED]' tags a grammatical reading EXTRACTED; TOOLKIT says a grammatical claim is the author's reading. Wording/tier only; under OW-40 rule 2 such items route to fable_end_review, not to a fix-up",
+   "tier": "INFERRED"
+  },
+  {
+   "deliverables": [
+    {
+     "name": "work/u1_change_blind.json",
+     "sha256": "65289d2bf8e1e7d5b309ab5db105085dfe70522f9852d55201d96a69398918ec",
+     "bytes": 6992
+    },
+    {
+     "name": "work/u2_conditions.json",
+     "sha256": "9084a0ed3fc9e924b0743088d40867d101c02e3f1bd9f80cee16542be55f4139",
+     "bytes": 17244
+    },
+    {
+     "name": "work/u2_measure.json",
+     "sha256": "211feec503003e9f601c5968b063fc4eb9e5e731ee32b0d9bb72c1513f4246c8",
+     "bytes": 4664
+    },
+    {
+     "name": "work/u2_skel.json",
+     "sha256": "23dbb5a949ab738ee178a71aa6834510cacceb172f13c5aab37ba5164e35969f",
+     "bytes": 11424
+    },
+    {
+     "name": "work/u2_cwo_hits.json",
+     "sha256": "3695199512b9a52bffb750022d65b14207a42c644137a4635c73c633123a478d",
+     "bytes": 27759
+    },
+    {
+     "name": "work/u2_runs_summary.json",
+     "sha256": "1ee0af294ccf45a94c2f29c15ed48f67443fc9c3fe0308d1355f0f7bba67962f",
+     "bytes": 6424
+    },
+    {
+     "name": "work/pin_hashes.json",
+     "sha256": "d5aa1d627ee931e8835c311c807803e5d9b9a4106b4882526c02a3692abc5c51",
+     "bytes": 4697
+    }
+   ]
+  },
+  {
+   "claim": "own-script defect disclosed",
+   "how": "first build of s16_final.py compared the sweep's CWO-JOHN-05cor hit LIST to the integer 0 and so returned B6 NOT_MET / RETURN with 0 unclassified hits; fixed to len(list) == 0 and rebuilt",
+   "result": "B6 MET on the corrected test (05cor hits: 0); no row or input touched; the superseded draft was overwritten in OUT before any delivery",
+   "tier": "MEASURED"
+  },
+  {
+   "e19_selfreport": "I ran no listing, no glob, no existence check and no recursive search on SP, on OUT or anywhere else; every path was opened by the exact path in the brief or in my own OUT. No transcript, .output file or compaction summary was opened (two oversized command outputs were persisted by the harness; I did not open those files and re-derived the data from my own OUT files). No git, no receipt, no registry, nothing written under SP; normalize_greek_in_json.py was run without --write. Not a continuation: progress.json was written fresh by this execution."
+  }
+ ],
+ "unresolved_uncertainty": [
+  {
+   "what": "Same-family voice (OW-19)",
+   "why": "this lane runs on claude-opus-5-5 as grader_fallback (OW-25), like every lane of this book; agreement with BOSS_A or the lander is one voice, not independent proof. This is not a Fable boss audit."
+  },
+  {
+   "what": "B9 'frontier routing kept'",
+   "why": "PR-01..PR-16 (primary and boss routing) are recorded only in the two routing records and are not lines of fable_end_review/routed_items.v1.jsonl (MEASURED: 0 of 16). I read 'kept' as the rows not pre-empting any routed question (no named row's span/unit_type changed, no frontier flag dropped, no confidence raised); whether the queue file must also carry the PR items is a carrier question outside the rows (INFERRED)."
+  },
+  {
+   "what": "B2/B8 readings",
+   "why": "the conditions file's read_with names FIXUP-6 and its manifest; per this brief I tested against the FIXUP-7 rows and FIXUP-7 manifest (orchestrator's reading, INFERRED)."
+  },
+  {
+   "what": "Tool dependencies not pinned by the brief",
+   "why": "john_lib binds greek_lib and web_greek_verse_check.json, the part validator reads strategy_plan_John.json, and the suite calls its member scripts by their own paths; their bytes were not hashed by me."
+  },
+  {
+   "what": "Hand classification",
+   "why": "the 47 CWO hits are classed by my reading (INFERRED); the counts are MEASURED. 'ἀρχή = beginning' rests on the WEB rendering at 2:11, not on a lexicon (no morphology layer is staged)."
+  }
+ ]
+}

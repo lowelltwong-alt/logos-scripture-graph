@@ -1,0 +1,155 @@
+{
+ "attempt_id": "john_close_atlas_a1",
+ "execution_id": "john_close_atlas_a1#e1",
+ "verdict": "delivered",
+ "deliverables": [
+  {
+   "name": "deliverables/gen_atlas_rows.py",
+   "sha256": "a9c8c54d68fd012ad2e2671247a673545256405edf6a67f377e3ce512ec15a22",
+   "bytes": 43111,
+   "cr_bytes": 0
+  },
+  {
+   "name": "deliverables/check_atlas_rows.py",
+   "sha256": "4e7bec19da2462720e5d4837542a7aec0082a513bdb8fb4eb366327066abce22",
+   "bytes": 28457,
+   "cr_bytes": 0
+  },
+  {
+   "name": "deliverables/gen_sidecars.py",
+   "sha256": "f7a11d6eb4200b0277abc43bac53b5045c46e6cf2bca963f0887e8b4f6f0431d",
+   "bytes": 9260,
+   "cr_bytes": 0
+  },
+  {
+   "name": "deliverables/atlas_candidate_feed_rows.jsonl",
+   "sha256": "002a5308df7f38c20645f641771785cc1257d05786ff8dcd2908a17d6cd6ca55",
+   "bytes": 45508,
+   "cr_bytes": 0
+  },
+  {
+   "name": "deliverables/John_atlas_dimensions.v1.jsonl",
+   "sha256": "07d185f09fb5767a8e70965bf70a1fe0c07bef546997ccba670aaf6b439b0d76",
+   "bytes": 1874604,
+   "cr_bytes": 0
+  },
+  {
+   "name": "deliverables/John_sidecar_derivation.v1.jsonl",
+   "sha256": "65c49c1a66b3d1f116a052b6340a29c081fe7f092649eb0e8754c84ff7fe8bf4",
+   "bytes": 82150,
+   "cr_bytes": 0
+  },
+  {
+   "name": "deliverables/atlas_rows_check.v1.json",
+   "sha256": "6497a4c8069121c26e11f4064ff3d6d08d29d3b39effada751a5f943bd2245bc",
+   "bytes": 9131,
+   "cr_bytes": 0
+  },
+  {
+   "name": "deliverables/book_params.v1.json",
+   "sha256": "0f4187b6a93346a0e50c2fd97dfd3255d325748c77e8fd3f83e9d06f48b946df",
+   "bytes": 6297,
+   "cr_bytes": 0
+  },
+  {
+   "name": "deliverables/README.md",
+   "sha256": "97f65eee1dae679ddbb34b7d809b286d26ecb855867a33df1efb2a1ff925cb71",
+   "bytes": 8218,
+   "cr_bytes": 0
+  },
+  {
+   "name": "sidecar_src_john.jsonl",
+   "sha256": "65771483ccddad155500cc46524cfe8baaa2f672a052a724ab379434919e316a",
+   "bytes": 39607,
+   "cr_bytes": 0
+  },
+  {
+   "name": "build_notes.json",
+   "sha256": "6dfb6cb912080873df16a78075e9c876164ba5cae5f053cae792c49eff9c09db",
+   "bytes": 8404,
+   "cr_bytes": 0
+  }
+ ],
+ "verification": [
+  {
+   "claim": "brief and efficiency contract digests equal the launch message",
+   "how": "sha256sum before reading",
+   "result": "MATCH (c8ca41ad..., 4577a873...)"
+  },
+  {
+   "claim": "all 23 pinned inputs equal the brief's table",
+   "how": "sha256sum of each exact path; the scripts re-verify the 15 they consume from book_params.v1.json",
+   "result": "MATCH, no mismatch"
+  },
+  {
+   "claim": "feed rows are exactly the 35 final rows graded low (2) or medium_low (33), mirroring span, confidence, review status, own hold state (null) and mapped final state",
+   "how": "checker A3, A4 (MEASURED)",
+   "result": "PASS"
+  },
+  {
+   "claim": "gen_atlas_rows.py --check regenerates and compares bytes",
+   "how": "run with --book-root SP/John --out-root OUT",
+   "result": "DETERMINISTIC: MATCH"
+  },
+  {
+   "claim": "gen_sidecars.py --check regenerates and compares bytes",
+   "how": "same roots",
+   "result": "MATCH"
+  },
+  {
+   "claim": "checker: 28 checks (form, mirroring, tracing, positional alignment, contested re-read, witness zones re-derived from SBLGNT lines, severity re-count, open-question coverage and blast rules, linkage re-open, statements, sidecar)",
+   "how": "check_atlas_rows.py, record atlas_rows_check.v1.json overall=PASS",
+   "result": "28 PASS, 0 FAIL"
+  },
+  {
+   "claim": "tamper self-test",
+   "how": "18 in-memory tampers",
+   "result": "18 caught, 0 uncaught"
+  },
+  {
+   "claim": "sidecar has exactly the 35 low/medium_low rows, six fields non-empty, every why_low_confidence unique, derivation record kept",
+   "how": "gen_sidecars.py refusals plus checker E1-E3",
+   "result": "PASS; 35 unique; frontier 30 from strongest_rejected_alternative, 5 from boundary_rationale, 0 composed"
+  },
+  {
+   "claim": "no convention question filed one_unit; no divergent linked pair unremarked",
+   "how": "checker C4, C6, D3",
+   "result": "PASS; 295 divergent pairs each carry a statement, 15 possible_inconsistency_unruled"
+  },
+  {
+   "claim": "outputs are LF-only UTF-8 and carry no absolute path",
+   "how": "byte count of CR per file (cr_bytes above) and a search for drive/user paths",
+   "result": "0 CR bytes in every file; no absolute path"
+  },
+  {
+   "claim": "scripts hold no book-specific name, path, digest or count",
+   "how": "INFERRED from construction: every such value is read from book_params.v1.json; not separately scanned",
+   "result": "INFERRED"
+  },
+  {
+   "e19_selfreport": "I ran no listing, no glob, no recursive search and no existence check on SP, OUT or anywhere else. Every file was opened by an exact path from the brief or from the pinned landed-outputs manifest; scripts open named paths only. No transcript, .output file or compaction summary was opened. This was a fresh run, not a continuation; progress was saved to work/progress.json after each unit. A shell grep used to count CR bytes was a faulty probe (it matched every line) and was replaced by a byte count; nothing was written or changed by it."
+  }
+ ],
+ "unresolved_uncertainty": [
+  {
+   "what": "Byte identity after the orchestrator installs the tools at SP/John/deliverables and re-runs --check with defaults was not executed here.",
+   "why_it_matters": "it is the relocation measurement the brief names; outputs carry no absolute path, so it is expected (INFERRED) but not measured"
+  },
+  {
+   "what": "Blast-radius classes, linkage statements, hardness, concern_type and suggested_reviewer are rule output over word matches.",
+   "why_it_matters": "a rule can misfile; the 15 possible inconsistencies are end-review candidates, not findings"
+  },
+  {
+   "what": "The shared atlas feed was not read; its 16 field names and vocabulary are held as campaign constants from the template's form.",
+   "why_it_matters": "the owner should compare before merging"
+  },
+  {
+   "what": "Later-round findings (blocker/major/minor/note) are attached to units by text co-mention and kept on their own scale.",
+   "why_it_matters": "a finding naming a unit incidentally is counted against it"
+  },
+  {
+   "what": "All lanes and this builder ran on one model family.",
+   "why_it_matters": "agreement and the checker's PASS are one voice (OW-19), not independent review"
+  }
+ ]
+}

@@ -36,6 +36,8 @@ def found(review_dir, lower):
     out, seen, n = [], set(), 1
     while True:
         path = Path(review_dir) / ("%s_controlling_agent_rulings_E%d.v1.json" % (lower, n))
+        if not path.exists():  # John names its rounds r1_e1, r2_e1, ... (added 2026-12-08)
+            path = Path(review_dir) / ("%s_controlling_agent_rulings_r%d_e1.v1.json" % (lower, n))
         if not path.exists():
             return out, n - 1
         for where, text in walk(json.loads(path.read_text(encoding="utf-8"))):
