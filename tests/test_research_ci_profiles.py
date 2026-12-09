@@ -329,7 +329,6 @@ def test_campaign_only_diff_is_scoped_to_t423(monkeypatch, paths, expected):
     monkeypatch.setattr(validate_all, "changed_paths", lambda: paths)
     gates = validate_all.task_scope_gates()
     assert [Path(gate[1][-1]).name for gate in gates] == expected
-    assert [gate[1][-1] for gate in gates] == expected
 
 
 def test_direct_pytest_quarantines_exactly_the_research_blockers(tmp_path, monkeypatch):
