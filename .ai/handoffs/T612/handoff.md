@@ -2,7 +2,7 @@
 
 ## Task
 
-- task_id: T611
+- task_id: T612
 - title: Refresh project status and triage campaign loose ends
 - phase: phase_0
 - status: complete_pending_merge
@@ -26,10 +26,10 @@
 
 ## Files changed
 
-- .ai/control/PROJECT_STATUS.md (header + dated T611 entry)
+- .ai/control/PROJECT_STATUS.md (header + dated T612 entry)
 - docs/bible-chunking-campaign/refresh_campaign_status.py (post-close repair receipts)
 - tests/test_refresh_campaign_status_repair.py (new)
-- ROADMAP_STATE.yaml, .ai/control/roadmap_events.jsonl, .ai/tasks/T611.task.yaml, this handoff
+- ROADMAP_STATE.yaml, .ai/control/roadmap_events.jsonl, .ai/tasks/T612.task.yaml, this handoff
 
 ## Decisions made
 

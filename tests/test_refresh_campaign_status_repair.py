@@ -1,4 +1,4 @@
-"""T611: the campaign status refresher honours post-close repair receipts."""
+"""T612: the campaign status refresher honours post-close repair receipts."""
 import hashlib
 import importlib.util
 import json

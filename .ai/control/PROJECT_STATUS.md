@@ -1,10 +1,10 @@
 # Project Status — Single Source of Truth
 
 **Last updated:** 2026-12-09
-**Updated by:** T611 status refresh and campaign loose-end triage
-**Active publication task:** -> **T611 COMPLETE, PENDING MERGE.** Status refreshed to `origin/main` at `10ec003e`. M9 is the lead research line (63/66 local candidates per `docs/architecture/M9_BOOK_INDEX.md`); M8 stands at 28/66 on main with John (29/66) waiting in PR 203. WEB licence terms confirmed by the owner 2026-12-09; John transcript census running on the orchestration workstation. The T610 line below is historical; PR 195 merged it.
+**Updated by:** T612 status refresh and campaign loose-end triage
+**Active publication task:** -> **T612 COMPLETE, PENDING MERGE.** Status refreshed to `origin/main` at `10ec003e`. M9 is the lead research line (63/66 local candidates per `docs/architecture/M9_BOOK_INDEX.md`); M8 stands at 28/66 on main with John (29/66) waiting in PR 203. WEB licence terms confirmed by the owner 2026-12-09; John transcript census running on the orchestration workstation. The T610 line below is historical; PR 195 merged it.
 
-> **T611 status refresh and campaign loose ends (2026-12-09):** This file had not been
+> **T612 status refresh and campaign loose ends (2026-12-09):** This file had not been
 > updated since 2026-08-18. Merged since then on `main`: PR 199 (M8 Daniel closed,
 > 27/66, 2026-10-14), PR 200 (M8 Greek substrate licensing and provenance, OW-35,
 > 2026-11-03), PR 202 (research CI profile split from strict promotion validation,
@@ -17,7 +17,7 @@
 > **M8 on `main`:** 28/66 books closed (Genesis through Daniel, plus 1 Corinthians),
 > 4,528 whole-Bible map rows, 554 low-confidence rows, latest ledger entry E-79
 > (`refresh_campaign_status.py` against `main`). **PR 203** (John closed, 29/66, 153
-> chunks, 1,504 files) is open, conflict-reported and not yet CI-checked; T611 does not
+> chunks, 1,504 files) is open, conflict-reported and not yet CI-checked; T612 does not
 > touch it. After PR 203 merges, rerun `refresh_campaign_status.py` to regenerate the
 > README status block.
 >
@@ -43,7 +43,7 @@
 > trademark notice ("If modified, do not call the result World English Bible"). The
 > distributor page (ebible.org eng-web details) was re-read on 2026-12-09 and says the
 > same. **Owner confirmed these terms on 2026-12-09**
-> (`.ai/control/t611_web_licence_owner_confirmation.yaml`), which settles close-gate
+> (`.ai/control/t612_web_licence_owner_confirmation.yaml`), which settles close-gate
 > item 20 for WEB. That record grants no publication authority on its own.
 >
 > No Scripture data, chunk output, M8 scratch file, reviewed gold, graph, retrieval, or
