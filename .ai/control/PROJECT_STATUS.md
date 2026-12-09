@@ -7,8 +7,8 @@
 > **T720 owner decision record (2026-12-09):** every owner decision and merged change of
 > 2026-12-09 is recorded in `docs/decisions/OWNER_DECISIONS_2026-12-09.md` (the same file
 > is in all six Logos-family repos), and `AGENTS.md` / `CLAUDE.md` point every agent at it.
-> Since T612: PR 203 (John closed, 29/66) and PR 208 merged; PR 207 (lean M8 process,
-> lanes A and B) and PR 209 are open. Record only; no data, chunk or validator change.
+> Since T612: PR 203 (John closed, 29/66), PR 208 and PR 207 (lean M8 process; lanes A
+> from Romans and B from Hosea started) merged; PR 209 is open. Record only; no data, chunk or validator change.
 
 > **T612 status refresh and campaign loose ends (2026-12-09):** This file had not been
 > updated since 2026-08-18. Merged since then on `main`: PR 199 (M8 Daniel closed,

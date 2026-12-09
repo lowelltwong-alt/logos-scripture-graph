@@ -33,8 +33,8 @@
 
 - One record, same text in every repo, so an agent working in a single repo sees all of it.
 - The record grants no authority; repo rules and human-gated files win on conflict.
-- John transcripts recovery and the Monday check-in are recorded as owner-reported; they
-  cannot be checked from the repositories.
+- John transcripts recovery and the Monday check-in were reported by project work
+  sessions, not the owner directly; they cannot be checked from the repositories.
 
 ## Validation run
 
@@ -44,8 +44,7 @@
 
 ## Known risks
 
-- PR 207 also edits AGENTS.md, CLAUDE.md and ROADMAP_STATE.yaml; the hunks are in
-  different places, but whichever merges second may need a trivial rebase.
+- PR 207 merged first (17:19 UTC); this branch merges main in before landing.
 
 ## Open questions
 
