@@ -2,7 +2,7 @@ id: T940
 phase: phase_0
 title: Manuscript image registry with licensed photos (open and non-commercial tiers)
 mode: implement
-status: in_progress
+status: complete_pending_merge
 owner: claude
 branch: claude/project-thread-9d7tvg
 base_ref: origin/main
@@ -26,7 +26,6 @@ scope:
     - .github/workflows/validate.yml
     - docs/architecture/
     - ROADMAP_STATE.yaml
-    - AI_TABLE_OF_CONTENTS.md
     - .ai/control/PROJECT_STATUS.md
     - .ai/control/roadmap_events.jsonl
     - .ai/control/handoff_ledger.jsonl
@@ -44,3 +43,19 @@ acceptance_criteria:
 required_handoff: .ai/handoffs/T940/handoff.md
 created_at: "2026-12-09"
 updated_at: "2026-12-09"
+runtime_language_preflight:
+  task_id: T940
+  touched_paths:
+    - scripts/validate_manuscript_image_registry.py
+    - scripts/validate_all.py
+    - .github/workflows/manuscript-images.yml
+  expected_input_size_or_record_count: "Tens of registry rows and image files of about 100-400 KB each; well under 50 MB in total."
+  expected_runtime_or_memory_pressure: "The validator hashes the committed images and checks rows in well under a second. The workflow's network fetch takes about a minute and never runs inside validate_all."
+  rust_trigger_match:
+    - "none: no large-record scan, no CPU-bound hotspot, no hot CI path"
+  chosen_language: python_only_below_threshold
+  expected_rust_time_saved_or_reason_not_applicable: "Not applicable: hashing a few MB of images and validating a few dozen JSON rows is far below any Rust threshold."
+  interop_boundary: "JSON Schema plus JSONL registries; any language can read and validate them."
+  python_fallback_or_wrapper_plan: "Python is the only implementation; network access is confined to scripts/manuscript_images/manuscript_image_tool.py."
+  validation_plan: "Unit tests in tests/test_manuscript_image_registry.py, the registry validator in validate_all, and the workflow re-validates after each fetch."
+  maintenance_tradeoffs: "One small standard-library fetch tool and one validator; no new dependencies beyond jsonschema and pyyaml, which the repo already uses."
