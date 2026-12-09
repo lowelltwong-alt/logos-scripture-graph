@@ -1,37 +1,38 @@
 id: T612
-phase: phase_4
-title: Lean per-book process for the M8 Bible chunking campaign
+phase: phase_0
+title: Refresh project status and triage campaign loose ends
 mode: build
-status: in_progress
+status: complete_pending_merge
 owner: claude
-branch: claude/project-thread-1g1n28
+branch: claude/project-thread-c0iks9
 base_ref: origin/main
-summary: Owner-approved (2026-12-09) lighter per-book process for M8. Keeps the raw-source check, the writer, automated checks, one independent full-read review and one confirm pass; batches the rest every five books. Adds a mechanical quality check and a lean close tool.
+summary: >-
+  Bring PROJECT_STATUS up to date with work merged since 2026-08-18, explain the
+  Job 193/194 chunk-count warning and teach the campaign status refresher to
+  honour post-close repair receipts, and record the state of the transcript
+  audit and WEB licence items for owner decision. Does not touch PR 203 or any
+  M8 scratch file.
 scope:
   allowed_paths:
-  - .ai/tasks/T612.task.yaml
-  - .ai/handoffs/T612/handoff.md
-  - .ai/control/handoff_ledger.jsonl
-  - .ai/control/roadmap_events.jsonl
-  - ROADMAP_STATE.yaml
-  - CLAUDE.md
-  - AGENTS.md
-  - .ai/scratch/multi_model_bible_chunking/M8_fable/LEAN_BOOK_PROCESS.v1.md
-  - .ai/scratch/multi_model_bible_chunking/M8_fable/checks/lean_quality_check.py
-  - .ai/scratch/multi_model_bible_chunking/M8_fable/checks/lean_close_book.py
-  - .ai/scratch/multi_model_bible_chunking/M8_fable/checks/lean_quality_baseline_2026-12-09.json
-  - tests/test_m8_lean_process.py
+    - .ai/control/PROJECT_STATUS.md
+    - .ai/control/handoff_ledger.jsonl
+    - .ai/control/roadmap_events.jsonl
+    - .ai/handoffs/T612/
+    - .ai/tasks/T612.task.yaml
+    - .ai/control/t612_web_licence_owner_confirmation.yaml
+    - ROADMAP_STATE.yaml
+    - docs/bible-chunking-campaign/refresh_campaign_status.py
+    - tests/test_refresh_campaign_status_repair.py
   forbidden_paths:
-  - .ai/control/MASTER_CONTEXT.md
-  - .ai/control/PROJECT_STATUS.md
-  - data/raw/
-  - .ai/scratch/multi_model_bible_chunking/M8_fable/book_chunks/
-  - .github/
+    - data/raw/
+    - .ai/control/MASTER_CONTEXT.md
+    - .ai/scratch/
+    - docs/bible-chunking-campaign/README.md
 acceptance_criteria:
-- LEAN_BOOK_PROCESS.v1.md states the kept gates, the batched gates, the dropped ceremony, the quality bar and the trigger for restoring heavier review when contributors join.
-- lean_quality_check.py checks exact verse coverage and unflagged open sentence ends for every closed book, reading data/raw read-only.
-- lean_close_book.py refuses to close unless the quality check, an independent full-read review and a confirm pass are all on record.
-- Tests cover the checker and the close gates; validate_all and pytest are run and reported.
+  - "PROJECT_STATUS.md carries a dated 2026-12-09 entry that matches origin/main and names PR 203 as pending."
+  - "refresh_campaign_status.py reports 0 warnings on origin/main state and still flags a real mismatch."
+  - "No file under .ai/scratch/ or data/raw/ changes."
+  - "python scripts/validate_all.py and python -m pytest -q pass."
 required_handoff: .ai/handoffs/T612/handoff.md
-created_at: '2026-12-09'
-updated_at: '2026-12-09'
+created_at: "2026-12-09"
+updated_at: "2026-12-09"

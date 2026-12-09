@@ -1,4 +1,4 @@
-"""Tests for the M8 lean per-book process tools (T612)."""
+"""Tests for the M8 lean per-book process tools (T680)."""
 from __future__ import annotations
 
 import hashlib

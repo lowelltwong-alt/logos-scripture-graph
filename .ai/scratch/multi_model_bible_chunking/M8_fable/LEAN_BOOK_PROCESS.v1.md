@@ -3,7 +3,7 @@
 Status: ACTIVE for every M8 book started after 2026-12-09 (first book: Romans).
 Authority: owner decision, 2026-12-09, project thread "Speed up Bible chunking"
 (chose "Lean M8 process"; priorities stated as excellent chunk quality and real progress,
-moving fast while the owner is the sole contributor). Task: T612.
+moving fast while the owner is the sole contributor). Task: T680.
 
 This file supersedes, for new books, the per-book review and close ladder built up in
 `ORCHESTRATION_PLAYBOOK.v*.md`, `CAMPAIGN_CLOSE_GATE.v1.md` items 13-25,

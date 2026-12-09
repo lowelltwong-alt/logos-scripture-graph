@@ -3,8 +3,8 @@
 ## Task
 
 - task_id: T612
-- title: Lean per-book process for the M8 Bible chunking campaign
-- phase: phase_4
+- title: Refresh project status and triage campaign loose ends
+- phase: phase_0
 - status: complete_pending_merge
 
 ## Agent
@@ -12,67 +12,63 @@
 - agent_name: claude
 - mode: build
 - stage: final
-- updated_at: 2026-12-09T16:40:00+00:00
-- handoff_id: ed1665af8b2debed
+- updated_at: 2026-12-09T16:30:00+00:00
 
 ## Files read
 
-- CLAUDE.md, AGENTS.md, AI_FRONT_DOOR.md, ROADMAP_STATE.yaml
-- .ai/scratch/multi_model_bible_chunking/M8_fable/OWNER_EXECUTION_EFFICIENCY_2026-10-06.md
-- .ai/scratch/multi_model_bible_chunking/M8_fable/CAMPAIGN_CLOSE_GATE.v1.md (item headings)
-- .ai/scratch/multi_model_bible_chunking/M8_fable/sp_durable/campaign/_close_book.py (gate inventory)
-- M8 book_chunks for all closed books; sp_durable writer/fixup rows for Isa, Jer, Song, Ezek, Dan, 1Cor
-- origin/scratch/t423-m8-fable (PR #203, read only) for John's timeline and file counts
-- docs/architecture/M9_BIBLE_CHUNKING_RESEARCH.md, M9_BOOK_INDEX.md
-- data/raw/bible/eng-web/usfm/eng-web_usfm.zip (read only)
+- AI_FRONT_DOOR.md, CLAUDE.md, .ai/control/PROJECT_STATUS.md, ROADMAP_STATE.yaml
+- docs/bible-chunking-campaign/README.md and refresh_campaign_status.py
+- docs/architecture/M9_BOOK_INDEX.md
+- M8_fable: CURRENT_STATE.v1.json, receipts/Job_completion.json, receipts/OW2_repairs_Job.v1.json,
+  book_chunks/Job/chunks.jsonl, SOURCE_TEXT_ATTRIBUTION.md, orchestration learning log L-0017
+- data/raw/bible/eng-web/source_manifest.yaml (read only)
+- PR 203 head (read only): receipts/John_completion.json, sp_durable/John close notes
 
 ## Files changed
 
-- .ai/scratch/multi_model_bible_chunking/M8_fable/LEAN_BOOK_PROCESS.v1.md (new)
-- .ai/scratch/multi_model_bible_chunking/M8_fable/checks/lean_quality_check.py (new)
-- .ai/scratch/multi_model_bible_chunking/M8_fable/checks/lean_close_book.py (new)
-- .ai/scratch/multi_model_bible_chunking/M8_fable/checks/lean_quality_baseline_2026-12-09.json (new)
-- tests/test_m8_lean_process.py (new)
-- CLAUDE.md, AGENTS.md (M8 sections point to the lean process)
+- .ai/control/PROJECT_STATUS.md (header + dated T612 entry)
+- docs/bible-chunking-campaign/refresh_campaign_status.py (post-close repair receipts)
+- tests/test_refresh_campaign_status_repair.py (new)
 - ROADMAP_STATE.yaml, .ai/control/roadmap_events.jsonl, .ai/tasks/T612.task.yaml, this handoff
 
 ## Decisions made
 
-- Owner chose "Lean M8 process" on 2026-12-09 over "Make M9 the main line" and "Keep current M8 process".
-- Kept per book: raw-source check, writer, automated checks, one independent full-read review
-  (different model from the writer), one fix pass and one confirm pass, six-gate mechanical close.
-- Batched every five books: rolling 10% quality audit, scholar record, atlas, method proposals, status refresh.
-- Dropped per book: spot reviews, repeated ruling rounds, boss audits, merged close lanes, Fable end packet,
-  hash-pinned brief contracts, execution receipts, capture index, .pre_<hash> backups, stop-and-clear cycle.
-- Heavier review returns (second blind reviewer, owner sign-off, PR review) when a second contributor joins.
-- M9 is treated as a coarser passage-level layer, not a replacement for M8. Not changed here.
+- Job 193 vs 194 is a reporting artifact: the OW-2 repair retired M8-Job-093 after close.
+  The historical completion receipt stays unmodified; the refresher now trusts a repair
+  receipt only when its post_sha256 pins the current chunk file.
+- docs/bible-chunking-campaign/README.md was NOT regenerated because PR 203 edits it;
+  regenerate after PR 203 merges.
+- No file under .ai/scratch/ touched (M8 orchestration lane owns it).
 
 ## Validation run
 
-- command: python -m pytest -q tests/test_m8_lean_process.py
-- result: 7 passed
-- command: python checks/lean_quality_check.py (all 28 books on main) and --book John on PR #203's tree
-- result: every book has exact ordered WEB verse coverage; 41 unflagged open sentence ends across
-  Num, Deut, Josh, Judg, Ezra, Neh, Esth, Job, Ps, Prov, Eccl, Jer, Ezek; John 0, 1Cor 0, Dan 0, Isa 0
-- command: python scripts/validate_all.py; python -m pytest -q
-- result: see PR description for the exact run on the final tree
-- failures: on unmodified main, validate_t464_multi_model_decision_docket.py (campaign not finished) and
-  validate_whole_bible_candidate_workflow.py (stale M7_sol model_manifest digest) already fail. Not in scope.
+- command: python scripts/validate_all.py (strict) and --research-ci
+- result: fails only on validate_t464_multi_model_decision_docket.py (strict) and
+  validate_whole_bible_candidate_workflow.py (stale M7 model_manifest digest); both fail
+  identically on clean origin/main 10ec003e, so they are pre-existing.
+- command: python -m pytest -q tests/test_refresh_campaign_status_repair.py -> 3 passed.
+  Unprofiled full pytest cannot collect in this container (archived Hosea inputs and
+  Windows-only fixtures absent); CI runs scripts/run_profiled_pytest.py.
 
 ## Known risks
 
-- The open-end check is a WEB-English heuristic. Hebrew cola and Greek clauses are judged by the reviewer only.
-- Many of the 41 open ends are deliberate (speech introductions, list headings, the Ps 136 refrain) but they
-  are not flagged as continuations, which the chunking principle requires. The first batch audit rules on them.
-- RESUME_PROMPT_CURRENT.md on the M8 branch (PR #203) still describes the old ladder for Romans. CLAUDE.md and
-  AGENTS.md now override it for new books; refresh the resume prompt after #203 merges.
-- The pace estimate (3-4 months for 37 books) is an estimate, not a measurement.
+- The two pre-existing validator failures may block CI on this PR as on main.
 
-## Open questions
+## Open questions (owner)
 
-- Whether to finish M9's three remaining books (1Chr, 2Chr, Ezra) in a separate task.
+- Run a transcript census for John on the orchestration workstation, or waive the audit.
+- Confirm WEB terms (public domain + eBible.org trademark notice) for publication.
 
 ## Next agent instruction
 
-Start Romans under LEAN_BOOK_PROCESS.v1.md once PR #203 (John close) has merged. After the fifth lean book,
-run the first batch audit, starting with the open ends in checks/lean_quality_baseline_2026-12-09.json.
+After PR 203 merges, run `python -B docs/bible-chunking-campaign/refresh_campaign_status.py`,
+check that it reports 0 warnings and 29/66, and commit the README status block.
+
+---
+
+## Handoff refresh: final
+
+- agent_name: claude
+- mode: 
+- updated_at: 2026-12-09T16:02:20+00:00
+- handoff_id: 1d4e4a7308eaec29
