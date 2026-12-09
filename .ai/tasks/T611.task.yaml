@@ -1,0 +1,37 @@
+id: T611
+phase: phase_0
+title: Refresh project status and triage campaign loose ends
+mode: build
+status: complete_pending_merge
+owner: claude
+branch: claude/project-thread-c0iks9
+base_ref: origin/main
+summary: >-
+  Bring PROJECT_STATUS up to date with work merged since 2026-08-18, explain the
+  Job 193/194 chunk-count warning and teach the campaign status refresher to
+  honour post-close repair receipts, and record the state of the transcript
+  audit and WEB licence items for owner decision. Does not touch PR 203 or any
+  M8 scratch file.
+scope:
+  allowed_paths:
+    - .ai/control/PROJECT_STATUS.md
+    - .ai/control/handoff_ledger.jsonl
+    - .ai/control/roadmap_events.jsonl
+    - .ai/handoffs/T611/
+    - .ai/tasks/T611.task.yaml
+    - ROADMAP_STATE.yaml
+    - docs/bible-chunking-campaign/refresh_campaign_status.py
+    - tests/test_refresh_campaign_status_repair.py
+  forbidden_paths:
+    - data/raw/
+    - .ai/control/MASTER_CONTEXT.md
+    - .ai/scratch/
+    - docs/bible-chunking-campaign/README.md
+acceptance_criteria:
+  - "PROJECT_STATUS.md carries a dated 2026-12-09 entry that matches origin/main and names PR 203 as pending."
+  - "refresh_campaign_status.py reports 0 warnings on origin/main state and still flags a real mismatch."
+  - "No file under .ai/scratch/ or data/raw/ changes."
+  - "python scripts/validate_all.py and python -m pytest -q pass."
+required_handoff: .ai/handoffs/T611/handoff.md
+created_at: "2026-12-09"
+updated_at: "2026-12-09"

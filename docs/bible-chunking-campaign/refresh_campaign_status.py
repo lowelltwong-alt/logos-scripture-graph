@@ -16,6 +16,7 @@ README.md. Refuses (exit 2) if either marker is missing or out of order.
 Standard library only. Nothing here is a review verdict; it only reports counts
 that the campaign's own state files already record.
 """
+import hashlib
 import json
 import os
 import sys
@@ -101,6 +102,26 @@ def latest_ledger_entry(path):
     return last
 
 
+def post_repair_rows(book):
+    """Row count recorded by a post-close repair receipt, if it pins the current corpus.
+
+    Returns ``shipped_corpus.rows_post`` from ``receipts/OW2_repairs_<Book>.v1.json``
+    only when its ``post_sha256`` matches the bytes of ``book_chunks/<Book>/chunks.jsonl``
+    on disk; otherwise ``None`` (the historical completion receipt then governs).
+    """
+    rpath = os.path.join(M8, "receipts", "OW2_repairs_%s.v1.json" % book)
+    cpath = os.path.join(M8, "book_chunks", book, "chunks.jsonl")
+    if not (os.path.isfile(rpath) and os.path.isfile(cpath)):
+        return None
+    shipped = json.loads(read_text(rpath)).get("shipped_corpus") or {}
+    with open(cpath, "rb") as fh:
+        digest = hashlib.sha256(fh.read()).hexdigest()
+    if shipped.get("post_sha256") != digest:
+        return None
+    rows = shipped.get("rows_post")
+    return int(rows) if rows is not None else None
+
+
 def build_block():
     prog = parse_progress(os.path.join(M8, "marathon_progress.yaml"))
     state = json.loads(read_text(os.path.join(M8, "CURRENT_STATE.v1.json")))
@@ -149,6 +170,16 @@ def build_block():
         cell = str(chunks) if chunks else "-"
         if b in closed:
             rc = json.loads(read_text(rpath)).get("chunks") if has_receipt else None
+            repaired = post_repair_rows(b)
+            if repaired is not None and rc is not None and repaired != rc:
+                # The completion receipt is historical and stays unmodified; a
+                # later owner-authorized repair receipt records the shipped
+                # corpus identity after the repair (e.g. a retired row).
+                if chunks == repaired:
+                    cell = "%s (%s at close; repaired, see `receipts/OW2_repairs_%s.v1.json`)" % (cell, rc, b)
+                    rc = repaired
+                else:
+                    rc = repaired
             if rc is not None and chunks != rc:
                 cell = "%s (receipt says %s)" % (cell, rc)
                 warns.append("%s chunk-count mismatch" % b)
