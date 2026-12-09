@@ -110,6 +110,10 @@ Faithfulness to Scripture is paramount. Owner decisions:
   `main` (for example `Judg.5.1` and the Psalm 136 refrain). Settle them at the first
   5-book check; do not silently change them.
 - **M9 is a passage-level layer above M8, not a replacement** for it.
+- **Desktop track for six books** (T970, approved by the owner 2026-12-09 at 20:36 UTC): Hebrews,
+  Revelation, Matthew, Mark, Luke and Acts left the cloud lanes. The desktop M8 sessions were
+  already chunking them, so they finish those six and each lands in its own PR. Lane A now ends at
+  Jude and lane B at Malachi. The desktop Romans run was stopped because Romans had already closed on `main` (PR #211).
 
 ## 6. Governance (`logos-governance-architecture`)
 
