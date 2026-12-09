@@ -1,10 +1,15 @@
 """Repository-wide pytest lifecycle hooks."""
 from __future__ import annotations
 
+import os
 from pathlib import Path, PurePosixPath
 
 import pytest
 
+from scripts.run_profiled_pytest import (
+    direct_run_blockers,
+    research_plugin,
+)
 from scripts.validate_t475_generated_transition_state import (
     DEFERRED_PYTEST_NODES,
     T475TransitionError,
@@ -27,6 +32,28 @@ T477_SKIP_REASON = (
     "until the T478-T479 migration"
 )
 GENERATED_DATA_MARKER = "generated_data"
+CLEAN_CLONE_PLUGIN = "logos-clean-clone-quarantine"
+_CLEAN_CLONE_BLOCKERS: dict[str, str] = {}
+
+
+def pytest_ignore_collect(collection_path: Path, config: pytest.Config) -> bool | None:
+    try:
+        relative = collection_path.resolve().relative_to(ROOT).as_posix()
+    except ValueError:
+        return None
+    return True if relative in _CLEAN_CLONE_BLOCKERS else None
+
+
+def pytest_report_header(config: pytest.Config) -> list[str]:
+    if not _CLEAN_CLONE_BLOCKERS:
+        return []
+    files = sum("::" not in selector for selector in _CLEAN_CLONE_BLOCKERS)
+    return [
+        f"logos: quarantined {files} test file(s) and {len(_CLEAN_CLONE_BLOCKERS) - files} test(s) "
+        "whose archived or Windows-only prerequisites are absent from this checkout.",
+        "logos: run `python scripts/run_profiled_pytest.py` for the strict release profile, "
+        "which runs every test and lists each blocker.",
+    ]
 
 
 def apply_t475_transition_skips(items: list[pytest.Item], root: Path = ROOT) -> int:
@@ -60,6 +87,11 @@ def pytest_collection_modifyitems(items: list[pytest.Item]) -> None:
 
 
 def pytest_configure(config: pytest.Config) -> None:
+    _CLEAN_CLONE_BLOCKERS.clear()
+    _CLEAN_CLONE_BLOCKERS.update(direct_run_blockers(ROOT, windows=os.name == "nt"))
+    if _CLEAN_CLONE_BLOCKERS and not config.pluginmanager.has_plugin(CLEAN_CLONE_PLUGIN):
+        nodes = {selector for selector in _CLEAN_CLONE_BLOCKERS if "::" in selector}
+        config.pluginmanager.register(research_plugin(pytest, ROOT, nodes), CLEAN_CLONE_PLUGIN)
     config.addinivalue_line(
         "markers",
         "generated_data(*paths): skip this test in a clean checkout when one or more "
