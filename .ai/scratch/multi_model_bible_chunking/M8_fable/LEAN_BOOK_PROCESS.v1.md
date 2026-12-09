@@ -57,11 +57,15 @@ source text is a real defect and is fixed in step 5.
 
 The owner chose to run two chunkers at once. The lane lists live in `checks/lean_close_book.py` (`LANES`).
 
-- **Lane A (Greek letters and Revelation):** Rom, 2Cor, Gal, Eph, Phil, Col, 1Thess, 2Thess, 1Tim, 2Tim,
-  Titus, Phlm, Heb, Jas, 1Pet, 2Pet, 1John, 2John, 3John, Jude, Rev (21 books).
-- **Lane B (Minor Prophets, then Gospels and Acts):** Hos, Joel, Amos, Obad, Jonah, Mic, Nah, Hab, Zeph, Hag,
-  Zech, Mal, then Matt, Mark, Luke, Acts (16 books). The Gospels and Acts sit in lane B so both lanes
-  finish at about the same time.
+- **Lane A (Greek letters):** Rom, 2Cor, Gal, Eph, Phil, Col, 1Thess, 2Thess, 1Tim, 2Tim,
+  Titus, Phlm, Jas, 1Pet, 2Pet, 1John, 2John, 3John, Jude (19 books).
+- **Lane B (Minor Prophets):** Hos, Joel, Amos, Obad, Jonah, Mic, Nah, Hab, Zeph, Hag,
+  Zech, Mal (12 books).
+- **Desktop track (owner decision 2026-12-09, T970):** Heb, Rev, Matt, Mark, Luke, Acts (6 books).
+  These six were in the lanes until the owner moved them. The desktop M8 sessions were
+  already chunking them in `C:/wt/logos-t423-m8-fable`, so running them in a lane too would chunk
+  each book twice. Each one comes to `main` in its own `claude/` PR when it closes. The
+  lanes must not start them (`DESKTOP_TRACK` in `checks/lean_close_book.py`).
 
 Rules:
 
