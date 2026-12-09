@@ -299,7 +299,7 @@ def boss_gates():
         recs[tag] = {"file": PRE + rel, "sha256": sha(p)}
         got = {c.get("id"): c.get("verdict") for c in jload(p).get("conditions") or []}
         if len(BOSS) > 1 and tag == BOSS[1][0]:                  # applies only when a second record is named
-            gate("boss audit %s answers exactly %s" % (tag, BOSS_E2_LABEL), sorted(got) == BOSS_E2_SUPERSEDES, sorted(got))
+            gate("boss audit %s answers exactly %s" % (tag, BOSS_E2_LABEL), sorted(got) == sorted(BOSS_E2_SUPERSEDES), sorted(got))  # both sides sorted (B10 sorts before B2; John, 2026-12-08)
         verdict.update(got)
     gate("boss audit: conditions %s (REPORTED)" % BOSS_CONDITIONS_LABEL,
          isinstance(BOSS_CONDITIONS, list) and bool(BOSS_CONDITIONS) and sorted(verdict) == sorted(BOSS_CONDITIONS)

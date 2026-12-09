@@ -1,0 +1,104 @@
+{
+ "schema": "m8_rows_manifest.v1",
+ "book": "John",
+ "stage": "fixup7_applied (OW-40 rule 3: BOSS_A byte errors W2-001, W2-004, W3-2)",
+ "source_rows": {
+  "path": "sp_durable/John/fixup/draft_rows_fixup6_applied.jsonl",
+  "sha256": "36b1cc0ab4a8e481830855690a1348a08a7c74205276b4ca006b2b74c2252ae2"
+ },
+ "applied": {
+  "path": "sp_durable/John/fixup/draft_rows_fixup7_applied.jsonl",
+  "sha256": "6b1193fe0ac0d231e9ae085cee4d424869b0e009f3975ba2b7063fb60f533fc0"
+ },
+ "changes": [
+  {
+   "row": "W2-001",
+   "index": 9,
+   "field": "boundary_evidence_refs",
+   "finding": "BOSS_A W2-001 (medium): SBLGNT 2:11 keeps the article before the sign noun (τῶν σημείων); the article it lacks is the one before the noun for beginning",
+   "old_span": "sbl:John.2.11 [DISCLOSURE-note] SBLGNT reads ταύτην ⸀ἐποίησεν ἀρχὴν without the article before the sign noun",
+   "new_span": "sbl:John.2.11 [DISCLOSURE-note] SBLGNT reads ταύτην ⸀ἐποίησεν ἀρχὴν without the article before the noun for beginning"
+  },
+  {
+   "row": "W2-004",
+   "index": 12,
+   "field": "device_notes",
+   "finding": "BOSS_A W2-004 (medium): the scene calls the questioners οἱ Ἰουδαῖοι (2:18, 2:20); no authority or priest noun stands in 2:13-2:22",
+   "old_span": "The questioners are named in the scene as the temple authorities;",
+   "new_span": "The questioners are called οἱ Ἰουδαῖοι (rp:John.2.18) and are read here as the temple authorities of the scene (INFERRED);"
+  },
+  {
+   "row": "W3-002",
+   "index": 29,
+   "field": "boundary_rationale",
+   "finding": "BOSS_A W3-2 (medium): the last speech before 5:10 is Jesus' at 5:8; 5:9 is narration; at 5:10 the healed man is addressed, not the previous speaker",
+   "old_span": "is a speaker change from the healed man to the Judean authorities,",
+   "new_span": "is a speaker change: after Jesus' command at 5:8 and the narration of 5:9, new speakers address the healed man,"
+  }
+ ],
+ "field_digests": {
+  "W2-001": {
+   "boundary_evidence_refs": {
+    "before": "0593a9b81c9c366cd12f3c359e66671576445138a754c1ccc80a34ce6abef568",
+    "after": "d4a76139d7c4bb061b659620cb73067ffd4b4f6c58ad5e487f0b4c1d41516402"
+   }
+  },
+  "W2-004": {
+   "device_notes": {
+    "before": "7bc723fd37d9ebbcffbb0257ba9a67e78305f6ba9a5e2118ced9e8ba7caf78f0",
+    "after": "b7c9c80507ff4830ea86643f09b72ffedc97764b2b90a0f769c57d93ab95645e"
+   }
+  },
+  "W3-002": {
+   "boundary_rationale": {
+    "before": "8b629ddb92e1ff4cada9f3289dcf3edb630ba464fada781e051e3dbc5bd93ba2",
+    "after": "3addae6fee34f19a2042627f144115d711b88881402071ea2cd3a62a5370bef9"
+   }
+  }
+ },
+ "field_digest_encoding": "sha256 of json.dumps(value, ensure_ascii=False) as UTF-8",
+ "untouched_rows_byte_identical": true,
+ "serialization": [
+  false,
+  [
+   ", ",
+   ": "
+  ]
+ ],
+ "finding_source": {
+  "path": "sp_durable/John/review/john_boss_audit.v1.json",
+  "sha256": "802c775fa3f7ba1af89b5c4473711eebcfb76a8e16d1cecf4e4fbe66598d02f9",
+  "lane": "BOSS_A (receipts line 212)"
+ },
+ "not_fixed_here": "BOSS_C's three medium RETURNs (W8-1, W8-5, W8-17: pilcrow-as-agent wording under EXTRACTED in observed_substrate_signals) are tier/wording; OW-40 rule 2 routes them to fable_end_review (boss-round routing record)",
+ "confirmation": "one blind confirming lane (OW-40 rule 3), which also re-tests the ten boss conditions on these rows",
+ "generator": {
+  "path": "scratch john_w/triage/gen_fix5.py",
+  "sha256": "b4b45298dfc657b066e737c4f00096cad1c7b6692dca62046e062e7d0bf845d9",
+  "spec": {
+   "path": "scratch john_w/triage/fix7_spec.json",
+   "sha256": "cc97d41f5f547182fd2db1955a273268c6d82500dc18365f2a137928cb9b0cf8"
+  }
+ },
+ "checks_on_scratch_copy": {
+  "suite": {
+   "hard_status": "GREEN",
+   "triage_flags": 50,
+   "dead_members": []
+  },
+  "tiling": "879/879, 153 decisions, GREEN",
+  "citation_sweep": "GREEN, 0 problems",
+  "part_validators": "W1-W9 rc 0 with --book-index",
+  "ngram7": "GREEN",
+  "cwo_sweep": {
+   "hits_total": 47,
+   "new_hits": 0,
+   "gone": 0
+  },
+  "changed_lines": [
+   9,
+   12,
+   29
+  ]
+ }
+}

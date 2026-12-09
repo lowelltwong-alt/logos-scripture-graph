@@ -1,0 +1,50 @@
+id: T650
+phase: phase_0
+title: Let M8 campaign checkpoint PRs use research CI
+mode: build
+status: in_progress
+owner: claude
+branch: claude/project-thread-lw3kvq
+base_ref: origin/main
+summary: Classify non-authorizing M8 campaign records as research CI paths and scope campaign-only diffs to T423, so book-close checkpoint PRs get a meaningful CI result instead of a guaranteed strict failure.
+scope:
+  allowed_paths:
+  - .ai/handoffs/T650/handoff.md
+  - .ai/tasks/T650.task.yaml
+  - .ai/tasks/T423.task.yaml
+  - docs/bible-chunking-campaign/
+  - docs/architecture/RESEARCH_CI_AND_PROMOTION.md
+  - scripts/validate_all.py
+  - tests/test_research_ci_profiles.py
+  forbidden_paths:
+  - .ai/control/MASTER_CONTEXT.md
+  - .ai/control/MASTER_CONTEXT.lock.yaml
+  - .ai/scratch/multi_model_bible_chunking/
+  - .github/workflows/
+  - data/
+  - eval/
+  - config/
+acceptance_criteria:
+- M8 campaign records (state, logs, sp_durable evidence, receipts, book chunks and strategies) select the research profile.
+- Any M8 path naming promotion, gold, release or registry still selects strict validation.
+- A diff limited to the multi-model chunking scratch tree and the campaign README is scope-checked against T423, not T417.
+- Existing strict-path regression cases still pass.
+required_handoff: .ai/handoffs/T650/handoff.md
+created_at: '2026-12-09'
+updated_at: '2026-12-09'
+integrates_task_ids:
+- T423
+runtime_language_preflight:
+  task_id: T650
+  touched_paths:
+  - scripts/validate_all.py
+  expected_input_size_or_record_count: "One git diff name list per CI run, up to a few thousand paths."
+  expected_runtime_or_memory_pressure: "Regex match per changed path; milliseconds."
+  rust_trigger_match:
+  - none_below_threshold
+  chosen_language: python_only_below_threshold
+  expected_rust_time_saved_or_reason_not_applicable: "Path classification is trivially cheap; no hotspot."
+  interop_boundary: "Pure Python path classification inside validate_all.py; no new interfaces."
+  python_fallback_or_wrapper_plan: "Python is the only implementation."
+  validation_plan: "tests/test_research_ci_profiles.py cases for research, strict and T423 scope selection, plus validate_all --ci-from on PR #203 merged with this change."
+  maintenance_tradeoffs: "One regex and one scope rule next to the existing research allowlist."

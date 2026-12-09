@@ -10,6 +10,14 @@ All agents begin at:
 2. `.ai/control/MASTER_CONTEXT.md` (read only — human-gated)
 3. `.ai/control/PROJECT_STATUS.md`
 
+## Owner decisions of 2026-12-09 (read before any work)
+
+Read `docs/decisions/OWNER_DECISIONS_2026-12-09.md` first. It records the owner's
+2026-12-09 decisions across all six Logos-family repos: solo mode, handoff and
+commit conventions, task-ID collisions, the lean M8 process and its two lanes, M9 as
+a layer above M8, the WEB licence confirmation, source-intake rules, and the
+theological anthropology baseline (Scripture first, Nicene core, no default tradition).
+
 ## Standard agent outputs
 
 Each agent produces:
@@ -44,6 +52,34 @@ Each handoff must include:
 - unresolved questions
 - exact next action for the next agent
 
+## Cross-tool handoff (all agents, including Codex and Cursor)
+
+Write your handoff to `.ai/handoffs/<task_id>/handoff.md` in this repo, never
+only to a chat, a tool-specific scratch folder, or a PR description. Any agent
+in any tool must be able to resume your work from that file alone. If you have
+no task id, create one from `.ai/tasks/_TEMPLATE.task.yaml` before you start.
+
+## Marking which agent made a change
+
+Every commit is authored under the owner's GitHub identity, so the author field
+cannot tell agents apart. Mark the agent in two places:
+
+1. **Branch name:** `<agent>/<task_id>-<short-slug>`, lower case, for example
+   `codex/t620-handoff-convention`, `claude/t620-...`, `cursor/t620-...`.
+   Human-only work keeps the plain `feat/`, `fix/`, `docs/`, `chore/` prefixes.
+2. **Commit trailer:** end every agent commit message with
+   `Agent: <agent>` (and the model when known), plus `Task: <task_id>`:
+
+   ```text
+   Add T620 handoff convention
+
+   Agent: codex (gpt-5-codex)
+   Task: T620
+   ```
+
+Find an agent's commits with `git log --grep='^Agent: codex'`.
+Delete your branch once its PR is merged.
+
 ## Validation gates (required)
 
 ```bash
@@ -73,6 +109,9 @@ python scripts/agent/validate_handoffs.py
 
 ## M8 execution continuity (owner-directed 2026-10-06)
 
+Superseded for books started after 2026-12-09 by the lean process below.
+It still governs any book that was already in flight under it.
+
 For M8 orchestration only, read
 `.ai/scratch/multi_model_bible_chunking/M8_fable/OWNER_EXECUTION_EFFICIENCY_2026-10-06.md`
 at resume and before constructing new reviewer launches. Run its saved-state
@@ -80,3 +119,15 @@ preflight; preserve in-flight pinned inputs and all existing scholarly gates.
 This scoped owner direction grants no global, registry, publication or close authority.
 Clean reviewers receive only the neutral, pinned reviewer continuation contract,
 not orchestration history or other lanes' answers.
+
+## M8 lean per-book process (owner-approved 2026-12-09, T680)
+
+Every M8 book started after 2026-12-09 follows
+`.ai/scratch/multi_model_bible_chunking/M8_fable/LEAN_BOOK_PROCESS.v1.md`:
+raw-source check, writer, `checks/lean_quality_check.py`, one independent full-read
+review, one fix and confirm pass, then `checks/lean_close_book.py`. It supersedes the
+per-book review and close ladder (spot reviews, ruling rounds, boss audits, merged lanes,
+hash-pinned brief contracts, `_close_book.py`) for new books. Other reviews are batched
+every five books. Restore a second reviewer and owner sign-off when a second contributor joins.
+Two lanes run in parallel (A: Greek letters and Revelation; B: Minor Prophets, then
+Gospels and Acts), one book per lane at a time, per the "Two parallel lanes" section.

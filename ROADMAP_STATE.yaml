@@ -1,5 +1,5 @@
 version: 0.1.0
-last_updated: "2026-08-18"
+last_updated: "2026-12-09"
 current_phase: phase_4
 policy:
   handoff_required: true
@@ -41,6 +41,28 @@ phases:
         merge_pr_194_as_is: false
         remote_mcp_enabled: false
         exact_next_step: publish_and_merge_the_exact_clean_entry_head_after_required_checks_and_review_then_open_a_separate_scrubbed_M7_publication_task
+      - id: T611
+        title: Solo-maintainer merge mode and contributor re-protection checklist
+        status: complete_pending_merge
+        owner: claude
+        required_handoff: .ai/handoffs/T611/handoff.md
+      - id: T612
+        title: Refresh project status and triage campaign loose ends
+        status: complete_pending_merge
+        owner: claude
+        required_handoff: .ai/handoffs/T612/handoff.md
+        touches_pr_203: false
+        exact_next_step: owner_merges_T612_then_after_PR_203_merges_rerun_refresh_campaign_status_py
+      - id: T620
+        title: Cross-tool handoff location and agent commit attribution convention
+        status: complete_pending_merge
+        owner: claude
+        required_handoff: .ai/handoffs/T620/handoff.md
+      - id: T720
+        title: Record owner decisions of 2026-12-09 for all agents
+        status: complete_pending_merge
+        owner: claude
+        required_handoff: .ai/handoffs/T720/handoff.md
   phase_1:
     title: Raw source vault and manifests
     status: complete
@@ -2309,6 +2331,56 @@ phases:
         owner_decisions_recorded: [OD-A1, OD-A2, OD-A3, OD-K, OD-Q, OD-M]
         repository_registration_authorized: false
         exact_next_step: LSG-O2A_changed_path_engine_core
+      - id: T680
+        title: Lean per-book process for the M8 Bible chunking campaign
+        status: complete_pending_merge
+        lane: m8_bible_chunking_process
+        owner: claude
+        process_doc: .ai/scratch/multi_model_bible_chunking/M8_fable/LEAN_BOOK_PROCESS.v1.md
+        required_handoff: .ai/handoffs/T680/handoff.md
+        owner_decision: lean_m8_process_2026-12-09
+        exact_next_step: run_romans_under_LEAN_BOOK_PROCESS_v1
+      - id: T735
+        title: M8 lane A - chunk Romans under the lean per-book process
+        status: complete
+        merged_pr: 211
+        lane: m8_lane_a
+        owner: claude
+        book: Rom
+        chunks: 66
+        close_receipt: .ai/scratch/multi_model_bible_chunking/M8_fable/receipts/Rom_lean_close.json
+        required_handoff: .ai/handoffs/T735/handoff.md
+        exact_next_step: start_lane_A_2Cor_under_LEAN_BOOK_PROCESS_v1
+      - id: T736
+        title: M8 lane A - chunk 2 Corinthians under the lean per-book process
+        status: complete
+        merged_pr: 213
+        lane: m8_lane_a
+        owner: claude
+        book: 2Cor
+        chunks: 46
+        close_receipt: .ai/scratch/multi_model_bible_chunking/M8_fable/receipts/2Cor_lean_close.json
+        required_handoff: .ai/handoffs/T736/handoff.md
+        exact_next_step: start_lane_A_Gal_under_LEAN_BOOK_PROCESS_v1
+      - id: T737
+        title: M8 lane A - chunk Galatians under the lean per-book process
+        status: complete_pending_merge
+        lane: m8_lane_a
+        owner: claude
+        book: Gal
+        chunks: 22
+        close_receipt: .ai/scratch/multi_model_bible_chunking/M8_fable/receipts/Gal_lean_close.json
+        required_handoff: .ai/handoffs/T737/handoff.md
+        exact_next_step: start_lane_A_Eph_under_LEAN_BOOK_PROCESS_v1
+      - id: T850
+        title: M8 lane B book 1 - chunk Hosea under the lean process
+        status: complete_pending_merge
+        lane: m8_bible_chunking_lane_b
+        owner: claude
+        process_doc: .ai/scratch/multi_model_bible_chunking/M8_fable/LEAN_BOOK_PROCESS.v1.md
+        required_handoff: .ai/handoffs/T850/handoff.md
+        close_receipt: .ai/scratch/multi_model_bible_chunking/M8_fable/receipts/Hos_lean_close.json
+        exact_next_step: chunk_joel_under_LEAN_BOOK_PROCESS_v1_lane_b
   phase_5:
     title: Hebrew/Greek source alignment
     status: in_progress

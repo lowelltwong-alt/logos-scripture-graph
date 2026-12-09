@@ -1,0 +1,79 @@
+#!/usr/bin/env python3
+"""CWO-JOHN-01/02/03 sweep (john_controlling_rulings_r1_a1#e1 corpus_wide_orders). Predicates are copied verbatim
+from the installed rulings; sentences split on [.;] with check_universals' PROTECT dots protected. Read-only on its
+input; prints a JSON report of every hit (part, row, field, sentence or leaf) to stdout.
+usage: cwo_sweep_john.py ROWS.jsonl [ROWS.jsonl ...]
+"""
+import hashlib
+import json
+import re
+import sys
+from pathlib import Path
+
+PROTECT = re.compile(r"John\.\d+\.\d+|\bPs\.|\bvv?\.|\bcf\.|\bch\.|\bvs\.|\bno\.|\be\.g\.|\bi\.e\.|\d\.\d", re.I)
+PROSE = ("boundary_rationale", "strongest_rejected_alternative", "device_notes")
+C03_STR = PROSE + ("literature_type_guess",)
+C03_LIST = ("boundary_evidence_refs", "observed_substrate_signals")
+
+
+def sentences(s):
+    mask = bytearray(len(s))
+    for m in PROTECT.finditer(s):
+        for i in range(m.start(), m.end()):
+            mask[i] = 1
+    out, start = [], 0
+    for i, ch in enumerate(s):
+        if ch in ".;" and not mask[i]:
+            out.append(s[start:i + 1])
+            start = i + 1
+    out.append(s[start:])
+    return [x for x in out if x.strip()]
+
+
+def cwo01(s):
+    return bool(re.search(r"\b(?:pilcrows?|paragraph marks?|signs?|chapter divisions?|verse divisions?)\b(?:(?![.;]).){0,60}?\b(?:opens?|opening|marks?|sets?|begins?|closes?|decides?|decided|drives?|divides?|tipped|tips|settles?)\b", s, re.I) and not re.search(r"\binform(?:s|ed|ing)?\b|\bdecides nothing\b|\bdoes not decide\b|\bnever decides\b|\bnot deciding\b|\bnot weighed\b|\brather than the driver\b", s, re.I))
+
+
+def cwo02(s):
+    return bool(re.search(r"MEASURED", s) and not re.search(r"pilcrow|\bsign\b|SBLGNT reads|offset|\d+ (?:verses|times|of)\b|census|byte|differ|absent|count", s, re.I))
+
+
+def cwo03(leaf):
+    return bool(re.search(r"\binventor(?:y|ies)\b|\bstaged (?:mark|device)\b|\bpmarks\w*\b|§\s*\d|\bstrategy\b|\b(?:next|previous|preceding|following) row\b|\bcensus\b|\bas [A-Z]\d{1,2} (?:asks|requires|says)\b", leaf, re.I))
+
+
+def main():
+    rep = {"inputs": [], "rows_scanned": 0, "sentences_scanned": 0, "leaves_scanned_03": 0,
+           "CWO-JOHN-01": [], "CWO-JOHN-02": [], "CWO-JOHN-03": []}
+    for f in sys.argv[1:]:
+        b = Path(f).read_bytes()
+        rep["inputs"].append({"path": f, "sha256": hashlib.sha256(b).hexdigest()})
+        for line in b.decode("utf-8").splitlines():
+            if not line.strip():
+                continue
+            r = json.loads(line)
+            rep["rows_scanned"] += 1
+            did, part = r["decision_id"], r.get("writer_part")
+            for fld in PROSE:
+                for s in sentences(r.get(fld) or ""):
+                    rep["sentences_scanned"] += 1
+                    for cid, fn in (("CWO-JOHN-01", cwo01), ("CWO-JOHN-02", cwo02)):
+                        if fn(s):
+                            rep[cid].append({"part": part, "row": did, "field": fld, "text": s.strip()})
+            leaves = [(fld, r.get(fld)) for fld in C03_STR if isinstance(r.get(fld), str)]
+            leaves += [("%s[%d]" % (fld, i), v) for fld in C03_LIST for i, v in enumerate(r.get(fld) or [])
+                       if isinstance(v, str)]
+            for fld, v in leaves:
+                rep["leaves_scanned_03"] += 1
+                if cwo03(v):
+                    rep["CWO-JOHN-03"].append({"part": part, "row": did, "field": fld, "text": v})
+    for cid in ("CWO-JOHN-01", "CWO-JOHN-02", "CWO-JOHN-03"):
+        per = {}
+        for h in rep[cid]:
+            per[h["part"]] = per.get(h["part"], 0) + 1
+        rep[cid + "_per_part"] = dict(sorted(per.items()))
+    print(json.dumps(rep, ensure_ascii=False, indent=1))
+
+
+if __name__ == "__main__":
+    main()

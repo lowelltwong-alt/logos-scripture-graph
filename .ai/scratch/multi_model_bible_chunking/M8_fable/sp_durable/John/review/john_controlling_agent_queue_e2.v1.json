@@ -1,0 +1,177 @@
+{
+ "schema": "m8_controlling_queue.v1",
+ "book": "John",
+ "for_execution": "john_controlling_rulings_r2_a1#e1",
+ "status": "PROPOSALS by the orchestrator (claude-opus-5-5, OW-25); the controlling execution rules on each id",
+ "review_deliverable": {
+  "path": "sp_durable/John/review/john_fixup_wave_review_S2.json",
+  "sha256": "d2ef46a718670bbe1f53a213119b34c13dfb63749c359693c87f85dedbf68cf5",
+  "execution": "john_fixup_wave_review_s2_a1#e1",
+  "readiness": "fit_with_changes"
+ },
+ "prior_rulings": {
+  "path": "sp_durable/John/review/john_controlling_agent_rulings_r1_e1.v1.json",
+  "sha256": "bd6f7e27d12bb4d7560831cc39c9bad1a7511b4721b5588381f7a80e69506998"
+ },
+ "rows_under_review": {
+  "path": "SP\\John\\fixup\\draft_rows_fixup1_applied.jsonl",
+  "sha256": "5fd13617982e7c496313a684004479efde9e8879564f7132ef14a88242ca3cc7"
+ },
+ "measured_context": {
+  "review_findings_by_severity": {
+   "blocker": 1,
+   "minor": 3,
+   "note": 5,
+   "major": 1
+  },
+  "review_changes_required": 1,
+  "books_closed": "28/66 (1 Corinthians closed; John open, the second book of the OW-36 queue)"
+ },
+ "items": [
+  {
+   "id": "S2-01",
+   "route": "controlling_agent",
+   "proposal": "Do not waive condition 11a. A waiver would narrow a gate condition, and the proposal cannot show that a script-only check could not hide a prose defect in these rows. Order S3, a fresh distinct check, to read in full the 51 rows S2 lists (W4-001..019; W6-003, 005-010, 013-022; W7-001, 004-006, 010, 013, 014, 017-023, 026) plus every row FIXUP-2 changes, each against condition 11a. No fix-up is ordered on these 51 rows unless S3 or a sweep finds a defect. S2's script checks (prose identical after tag stripping, refs append-only, Greek bytes unchanged, CWO and register 0) stand as MEASURED context, not as the read.",
+   "review_finding": {
+    "id": "S2-01",
+    "severity": "blocker",
+    "row_or_artifact": "51 tag/refs-only changed rows (see changes_required)",
+    "claim": "condition 11 not met in full: these changed rows were checked by script only",
+    "evidence": "work/kind_check.py, greek_check.py, cwo_own.py; not read in full",
+    "suggested_fix": "full read of the listed rows, or a recorded scoped waiver",
+    "route": "controlling_agent"
+   }
+  },
+  {
+   "id": "S2-02",
+   "route": "orchestrator_cwo",
+   "proposal": "Widen CWO-03's predicate so that 'previous/next/preceding/following' followed by 'unit' or 'block', not only 'row', is caught (W3-005 'as recorded with the previous unit' escapes today). Issue it as CWO-JOHN-04, with the exact predicate and fields named. State what it adds over CWO-03's predicate, and classify each hit as workflow referent or legitimate reader-facing reference (with the evidence for legitimate). The orchestrator runs it as its own sweep with a coverage report (E-18). Every true hit, W3-005 included, becomes a FIXUP-2 span order on the named field and nothing else.",
+   "review_finding": {
+    "id": "S2-02",
+    "severity": "minor",
+    "row_or_artifact": "W3-005 strongest_rejected_alternative",
+    "claim": "positional cross-row referent 'as recorded with the previous unit' escapes the CWO-03 predicate ('previous unit' is not 'previous row')",
+    "evidence": "q10_read.txt full read",
+    "suggested_fix": "state the text reason; widen the CWO-03 predicate to unit/block",
+    "route": "orchestrator_cwo"
+   }
+  },
+  {
+   "id": "S2-03",
+   "route": "orchestrator_cwo",
+   "proposal": "Fold the workflow referents S2 found (W1-009, W7-016, W7-024, W6-007 and nine W4 rows with \"this row's\") into the same widened sweep as S2-02: add self-reference forms ('this row', \"this row's\", 'this unit', 'this block') to CWO-JOHN-04, or issue them as CWO-JOHN-05 if the controlling execution prefers a separate predicate. Same fields as CWO-03, same classification and coverage-report rules. True hits become FIXUP-2 span orders: the author rewrites only the referent phrase so that it names the text (the verses or the unit's content), never the workflow.",
+   "review_finding": {
+    "id": "S2-03",
+    "severity": "minor",
+    "row_or_artifact": "W1-009, W7-016, W7-024, W6-007, W4 (9 rows)",
+    "claim": "workflow referents remain: '(REPORTED, book plan)', 'carries a question for end review', '(MEASURED by the generator)', 'at this row's onset seam measured'",
+    "evidence": "full read (W1-009, W7-016, W7-024); script (W6-007, W4 ngram cluster)",
+    "suggested_fix": "corpus-wide order for workflow referents beyond CWO-03",
+    "route": "orchestrator_cwo"
+   }
+  },
+  {
+   "id": "S2-04",
+   "route": "fable_end_review",
+   "proposal": "Treat this as a provenance-tier mislabel, not an interpretive question. W6-004's 'informs and does not decide (MEASURED)' asserts a measurement that does not exist (OW-18: implication is assertion). Order a FIXUP-2 span on W6-004 that retags that clause INFERRED and changes nothing else. Also send the tier-convention question to Fable's end review with S2-09.",
+   "review_finding": {
+    "id": "S2-04",
+    "severity": "minor",
+    "row_or_artifact": "W6-004",
+    "claim": "'informs and does not decide (MEASURED)' puts a MEASURED tier on an interpretive statement",
+    "evidence": "full read",
+    "suggested_fix": "retag INFERRED",
+    "route": "fable_end_review"
+   }
+  },
+  {
+   "id": "S2-05",
+   "route": "tool_fix",
+   "proposal": "TF-4: add a dotted-gap fixture vector to the TF-1 selftest (fixture only, no change to what check_register detects), installed by receipt before S3 so S3 can run it. It also resolves the owed mismatch where the TF-1 receipt still says 15 vectors: the TF-4 receipt states the new count as measured.",
+   "review_finding": {
+    "id": "S2-05",
+    "severity": "note",
+    "row_or_artifact": "TF-1 predicate",
+    "claim": "dotted-reference gap shape (sign ... rp:John.x.y ... verb) was the shape of the 7 pinned W8 sentences; 0 remain, but the shape should be fixtured",
+    "evidence": "work/q8.py",
+    "suggested_fix": "add a dotted-gap fixture to TF-1",
+    "route": "tool_fix"
+   }
+  },
+  {
+   "id": "S2-06",
+   "route": "tool_fix",
+   "proposal": "Defer. No landed record is rewritten. The next version of the apply tool writes input_rows_sha256 and also keeps rows_file_sha256 as an alias for one version, so readers of FIXUP-1's changes.json still work. Logged as owed; not before FIXUP-2.",
+   "review_finding": {
+    "id": "S2-06",
+    "severity": "note",
+    "row_or_artifact": "fixup changes.json",
+    "claim": "field rows_file_sha256 holds the input rows sha, an ambiguous name",
+    "evidence": "changes.json read",
+    "suggested_fix": "rename to input_rows_sha256",
+    "route": "tool_fix"
+   }
+  },
+  {
+   "id": "S2-07",
+   "route": "orchestrator_cwo",
+   "proposal": "Close with a note. S2's own W1 and W9 validator runs (GREEN, MEASURED by S2) stand as the evidence for those parts in FIXUP-1. The FIXUP-1 manifest is not rewritten. The FIXUP-2 apply manifest must record a validator run for all nine parts, changed or not, and S3 checks that it does.",
+   "review_finding": {
+    "id": "S2-07",
+    "severity": "note",
+    "row_or_artifact": "SP\\John\\fixup\\draft_rows_fixup1_applied.manifest.json",
+    "claim": "manifest records no W1/W9 validator runs",
+    "evidence": "S2 ran both: GREEN",
+    "suggested_fix": "record all nine",
+    "route": "orchestrator_cwo"
+   }
+  },
+  {
+   "id": "S2-08",
+   "route": "tool_fix",
+   "proposal": "Defer as cosmetic. check_register prints unpadded ids, which does not change any count or verdict. Logged as owed for the tool's next version; not a gate item.",
+   "review_finding": {
+    "id": "S2-08",
+    "severity": "note",
+    "row_or_artifact": "register tool output",
+    "claim": "prints unpadded decision ids",
+    "evidence": "register run output",
+    "suggested_fix": "zero-pad ids",
+    "route": "tool_fix"
+   }
+  },
+  {
+   "id": "S2-09",
+   "route": "fable_end_review",
+   "proposal": "Route to Fable's end review: the mixed tier-tag conventions and the pilcrow in grade components are a corpus-convention question, not a defect in a boundary. No row change now, apart from S2-04's specific mislabel.",
+   "review_finding": {
+    "id": "S2-09",
+    "severity": "note",
+    "row_or_artifact": "W3, W4, W9",
+    "claim": "mixed tier-tag conventions (INFERRED vs EXTRACTED; bracket vs parenthesis) and pilcrow-in-grade-components persist",
+    "evidence": "unresolved uncertainty items 4 and 5",
+    "suggested_fix": "convention ruling",
+    "route": "fable_end_review"
+   }
+  },
+  {
+   "id": "S2-10",
+   "route": "orchestrator_cwo",
+   "proposal": "Ledger S2's E-19 breach (an `ls -1` in its own OUT\\work, and a wc/tail existence-style read) as a recurrence, with S1's Grep breach. Neither touched a forbidden path, so S2's findings stand, with the slip disclosed. Two remedies. First, the S3 brief opens with a cursor-first order: write OUT\\work\\cursor_brief.json before any other step. Second, it carries the no-listing law with these two forms named as forbidden.",
+   "review_finding": {
+    "id": "S2-10",
+    "severity": "major",
+    "row_or_artifact": "S2 process (self-reported)",
+    "claim": "E-19 breach: one 'ls -1' listing in OUT\\work (output discarded) and one failed existence-style read of an exact OUT\\work path; other slips in process_disclosures",
+    "evidence": "self-report",
+    "suggested_fix": "none to rows; record in the error ledger",
+    "route": "orchestrator_cwo"
+   }
+  },
+  {
+   "id": "GATE-E2",
+   "route": "controlling_agent",
+   "proposal": "Proposed gate settings:\n- tool_fixes_before_fixup = [TF-4 (S2-05) fixture-only, installed by receipt].\n- fixup_may_launch = true once the CWO-JOHN-04 (and -05 if issued) sweep has landed with its coverage report.\n- fixup_parts = the parts the sweep's true hits name, plus W6 for S2-04 (expected W1, W3, W4, W6, W7; final list from the sweep).\n- s2_conditions (S3's conditions on the FIXUP-2 applied rows):\n  (a) every FIXUP-2 change is inside its order's exact spans;\n  (b) S3 reads in full the 51 S2-01 rows and every FIXUP-2 changed row;\n  (c) the widened sweep re-run on the applied rows finds 0 true hits;\n  (d) suite hard GREEN, tiling complete, ngram7 GREEN, Greek bytes unchanged;\n  (e) the apply manifest records validator runs for all nine parts;\n  (f) the TF-4 fixture passes;\n  (g) an untouched sample of at least 15 rows outside both S1's and S2's samples, across the parts;\n  (h) digests match.\n- primaries_may_launch = false until S3 records readiness fit (ACCEPT form)."
+  }
+ ]
+}

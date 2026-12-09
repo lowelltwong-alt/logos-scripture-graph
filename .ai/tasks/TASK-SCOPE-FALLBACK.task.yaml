@@ -1,21 +1,19 @@
 id: TASK-SCOPE-FALLBACK
 phase: phase_4
-title: Stop validate_all from scoping task-less pull requests to T417
+title: Stop validate_all from scoping task-less diffs to T417 or T420
 mode: build
 status: in_progress
 owner: Claude Opus 5.5
 branch: claude/t417-task-scope-fallback
 base_ref: origin/main
-integrates_task_ids: [M8-CAMPAIGN]
-summary: When a pull request changes no task file, validate_all used T417's scope because an empty set is a subset of {T417, T420}. Guard that fallback and give M8 campaign pull requests their own task scope.
+summary: When a diff changes no task file and is not a campaign-only diff, validate_all used T417's scope (and T420 for parallel safety) because an empty set is a subset of {T417, T420}. Both selectors now need a non-empty task set.
 scope:
   allowed_paths:
   - .ai/tasks/TASK-SCOPE-FALLBACK.task.yaml
   - .ai/handoffs/TASK-SCOPE-FALLBACK/handoff.md
-  - .ai/tasks/M8-CAMPAIGN.task.yaml
-  - .ai/handoffs/M8-CAMPAIGN/handoff.md
   - scripts/validate_all.py
   - tests/test_validate_all_task_scope_selection.py
+  - tests/test_research_ci_profiles.py
   forbidden_paths:
   - .ai/control/MASTER_CONTEXT.md
   - .ai/control/MASTER_CONTEXT.lock.yaml
@@ -25,9 +23,9 @@ scope:
   - pipelines/
   - registry/
 acceptance_criteria:
-- A diff that changes no task file selects the current-focus default, never T417 or T420.
+- A diff that changes no task file never selects T417 or T420; outside the campaign folders it falls through to the current-focus default.
+- Campaign-only diffs without a task file keep the T423 selection added by T650.
 - Diffs that change only T417 and/or T420 task files keep their previous selection.
-- An M8 diff that changes the M8-CAMPAIGN task file is checked against M8-CAMPAIGN, which allows M8_fable/ and the public campaign README and rejects M7_sol/ and scripts/.
 - Task scope, the new tests and validate_all pass in the research CI profile.
 required_handoff: .ai/handoffs/TASK-SCOPE-FALLBACK/handoff.md
 created_at: '2026-12-09'

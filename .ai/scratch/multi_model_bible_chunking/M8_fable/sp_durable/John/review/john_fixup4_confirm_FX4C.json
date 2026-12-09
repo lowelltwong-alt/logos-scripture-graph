@@ -1,0 +1,91 @@
+{
+ "attempt_id": "john_fixup4_confirm_a1",
+ "execution_id": "john_fixup4_confirm_a1#e1",
+ "verdict": "confirmed_with_notes",
+ "changed_lines": {
+  "line_count_before": 153,
+  "line_count_after": 153,
+  "note_on_count": "both files end in LF; split on LF gives 154 parts, the last empty; 153 rows each; 0 CRLF in either file",
+  "differing_line_indices_0_based": [95],
+  "identical_lines": 152,
+  "identical_lines_note": "every line other than index 95 is byte-identical (s1 compared raw LF-split byte lines; 153 equal positions in the split counts the trailing empty part)",
+  "row_95": {"span": "John.12.37-John.12.43", "decision_id": "W6-021", "chunk_index_in_book": 96},
+  "key_order_unchanged": true,
+  "before_sha256": "c4a7e7dbb757c039a6a1a8317d236d650968f4d2d1925cdbcf04b324c0e80cf4",
+  "after_sha256": "06b273e918598d9832c6b6cdfd3fc97c97e1a36241a3ce5eb69cd611a92e61c4"
+ },
+ "changed_fields": [
+  {
+   "line": 95,
+   "field": "device_notes",
+   "old": "The 12:40 and 12:41 differences are noted; the seam argument rests on 12:37 and 12:44, which agree at the skeleton (MEASURED). Summary-row quotations: Robinson-Pierpont Byzantine Textform (Unlicense); compared against SBLGNT (CC BY 4.0).",
+   "new": "The 12:40 and 12:41 differences are noted; the seam argument rests on 12:37 and 12:44, which agree at the skeleton except at 12:44, where RP elides ἀλλ’ (rp:John.12.44) and SBLGNT prints ἀλλὰ (sbl:John.12.44) (MEASURED). Summary-row quotations: Robinson-Pierpont Byzantine Textform (Unlicense); compared against SBLGNT (CC BY 4.0).",
+   "old_sha256_json_dumps_ensure_ascii_false": "c0d1eeeb5e978aa5f29ce8188db8a5f0b31aaf3075605a969e9b0ee3608b8924",
+   "new_sha256_json_dumps_ensure_ascii_false": "b0eba489a68585e35c94520e378e390f7f34109bc775474ddec1ebbde44ae2f5",
+   "only_field_changed": true
+  }
+ ],
+ "claims_tested": [
+  {"claim": "12:40 shows an RP/SBLGNT difference", "bytes_compared": "RP and SBLGNT (12,40) via john_lib.load_witnesses(), skeletonized", "method": "john_lib.skeleton + difflib token opcodes (s2_claims.py)", "verdict": "true", "detail": "3 replace ops: πεπωρωκεν/επωρωσεν, επιστραφωσιν/στραφωσιν, ιασωμαι/ιασομαι"},
+  {"claim": "12:41 shows an RP/SBLGNT difference", "bytes_compared": "RP and SBLGNT (12,41), skeletonized", "method": "john_lib.skeleton + difflib", "verdict": "true", "detail": "1 replace op: οτε/οτι"},
+  {"claim": "implied: 12:40 and 12:41 are the in-span differences worth noting (span 12:37-12:43)", "bytes_compared": "RP and SBLGNT skeletons for 12:37..12:43", "method": "john_lib.skeleton equality per verse", "verdict": "true", "detail": "12:37, 12:38, 12:39, 12:42, 12:43 skeleton-equal; only 12:40 and 12:41 differ inside the span"},
+  {"claim": "12:37 agrees at the skeleton", "bytes_compared": "RP (12,37) and SBLGNT (12,37), skeletonized", "method": "john_lib.skeleton string equality", "verdict": "true", "detail": "identical skeleton strings"},
+  {"claim": "12:44 agrees at the skeleton except at the ἀλλ’/ἀλλὰ point", "bytes_compared": "RP (12,44) and SBLGNT (12,44), skeletonized", "method": "john_lib.skeleton + difflib", "verdict": "true", "detail": "exactly one opcode: replace at token 13, RP αλλ vs SBLGNT αλλα; every other skeleton token equal. Non-skeleton differences (punctuation ', ' vs '·' after εἶπεν, accent ἐμέ vs ἐμὲ, final '·' vs ',') are below the skeleton and outside the claim's scope"},
+  {"claim": "RP elides ἀλλ’ at John 12:44", "bytes_compared": "John_rp.txt line 'John.12.44\\t…' (line sha256 b43c9b05654dbcf838617aa683c0020e5448beaab74af923b28edea70b325343): '… οὐ πιστεύει εἰς ἐμέ, ἀλλ’ εἰς τὸν πέμψαντά με·'", "method": "str.count and UTF-8 bytes.count of the form as it appears in the row (U+1F00 U+03BB U+03BB U+2019)", "verdict": "true", "detail": "count 1 in RP 12:44; 0 in SBLGNT 12:44; loader text equals raw file line"},
+  {"claim": "SBLGNT prints ἀλλὰ at John 12:44", "bytes_compared": "John_sbl.txt line 'John.12.44\\t…' (line sha256 c197f27c211771b78031b1d5dc0ba86caa83e863ef710a8959b39722de05e4da): '… οὐ πιστεύει εἰς ἐμὲ ἀλλὰ εἰς τὸν πέμψαντά με,'", "method": "str.count and UTF-8 bytes.count of the form as it appears in the row (U+1F00 U+03BB U+03BB U+1F70)", "verdict": "true", "detail": "count 1 in SBLGNT 12:44; 0 in RP 12:44"},
+  {"claim": "citation rp:John.12.44 is well-formed and points at the verse holding the quoted RP form", "bytes_compared": "field text matched with john_lib.REF; RP 12:44 line", "method": "REF regex + slice check; citation_sweep GREEN, 0 problems", "verdict": "true"},
+  {"claim": "citation sbl:John.12.44 is well-formed and points at the verse holding the quoted SBLGNT form", "bytes_compared": "field text matched with john_lib.REF; SBLGNT 12:44 line", "method": "REF regex + slice check; citation_sweep GREEN, 0 problems", "verdict": "true"},
+  {"claim": "the seam argument rests on 12:37 (onset) and 12:44 (far edge)", "bytes_compared": "row 95 boundary_rationale and boundary_evidence_refs (after file)", "method": "snippet read of row 95's own fields (s2_claims.py)", "verdict": "true", "detail": "boundary_rationale opens 'Onset at 12:37, the parent seam' and gives 'Far edge: 12:44 is a speaker change'; row 96 span is John.12.44-John.12.50. The rationale also cites 12:36 as a far-side onset warrant (see finding N5)"},
+  {"claim": "Summary-row quotations are Robinson-Pierpont (Unlicense), compared against SBLGNT (CC BY 4.0)", "bytes_compared": "none; unchanged sentence", "method": "licence terms are not in the witness bytes", "verdict": "not_testable_from_bytes", "detail": "sentence unchanged by the edit; the new SBLGNT form ἀλλὰ is covered by the 'compared against SBLGNT (CC BY 4.0)' attribution"},
+  {"claim": "tier tag MEASURED on the comparison", "bytes_compared": "skeleton outputs above", "method": "Q3 assessment", "verdict": "true", "detail": "see tier_findings"}
+ ],
+ "skeletons": {
+  "John.12.37": {"rp_skeleton": "τοσαυτα δε αυτου σημεια πεποιηκοτοσ εμπροσθεν αυτων ουκ επιστευον εισ αυτον", "sbl_skeleton": "τοσαυτα δε αυτου σημεια πεποιηκοτοσ εμπροσθεν αυτων ουκ επιστευον εισ αυτον", "rp_only_tokens": [], "sbl_only_tokens": [], "equal": true},
+  "John.12.40": {"rp_skeleton": "τετυφλωκεν αυτων τουσ οφθαλμουσ και πεπωρωκεν αυτων την καρδιαν ινα μη ιδωσιν τοισ οφθαλμοισ και νοησωσιν τη καρδια και επιστραφωσιν και ιασωμαι αυτουσ", "sbl_skeleton": "τετυφλωκεν αυτων τουσ οφθαλμουσ και επωρωσεν αυτων την καρδιαν ινα μη ιδωσιν τοισ οφθαλμοισ και νοησωσιν τη καρδια και στραφωσιν και ιασομαι αυτουσ", "rp_only_tokens": ["πεπωρωκεν", "επιστραφωσιν", "ιασωμαι"], "sbl_only_tokens": ["επωρωσεν", "στραφωσιν", "ιασομαι"], "equal": false, "ops": "replace@5, replace@19, replace@21"},
+  "John.12.41": {"rp_skeleton": "ταυτα ειπεν ησαιασ οτε ειδεν την δοξαν αυτου και ελαλησεν περι αυτου", "sbl_skeleton": "ταυτα ειπεν ησαιασ οτι ειδεν την δοξαν αυτου και ελαλησεν περι αυτου", "rp_only_tokens": ["οτε"], "sbl_only_tokens": ["οτι"], "equal": false, "ops": "replace@3"},
+  "John.12.44": {"rp_skeleton": "ιησουσ δε εκραξεν και ειπεν ο πιστευων εισ εμε ου πιστευει εισ εμε αλλ εισ τον πεμψαντα με", "sbl_skeleton": "ιησουσ δε εκραξεν και ειπεν ο πιστευων εισ εμε ου πιστευει εισ εμε αλλα εισ τον πεμψαντα με", "rp_only_tokens": ["αλλ"], "sbl_only_tokens": ["αλλα"], "equal": false, "ops": "replace@13"},
+  "John.12.36_context": {"rp_skeleton": "εωσ το φωσ εχετε πιστευετε εισ το φωσ ινα υιοι φωτοσ γενησθε ταυτα ελαλησεν ο ιησουσ και απελθων εκρυβη απ αυτων", "sbl_skeleton": "ωσ το φωσ εχετε πιστευετε εισ το φωσ ινα υιοι φωτοσ γενησθε ταυτα ελαλησεν ιησουσ και απελθων εκρυβη απ αυτων", "rp_only_tokens": ["εωσ", "ο"], "sbl_only_tokens": ["ωσ"], "equal": false, "note": "not cited by the edited sentence; computed as a refutation probe"},
+  "other_span_and_neighbour_verses_equality": {"12:38": true, "12:39": true, "12:42": true, "12:43": true, "12:45": true, "12:46": true, "12:47": false, "12:48": true, "12:49": false, "12:50": false},
+  "skeleton_function": "john_lib.skeleton is greek_lib.skeleton: NFD, drop Mn, casefold, ς->σ, delete ELISION chars {U+02BC, U+2019, U+1FBD, U+1FBF, U+0027}, other P/S/Z -> space, collapse whitespace"
+ },
+ "tier_findings": [
+  {"tag": "MEASURED", "attached_to": "the skeleton agreement/difference claim for 12:37 and 12:44 including the ἀλλ’/ἀλλὰ exception", "assessment": "right", "reason": "the claim is the output of a deterministic skeleton comparison, which this check reproduced exactly"},
+  {"tag": "MEASURED (covering the two quoted forms)", "attached_to": "the byte forms ἀλλ’ and ἀλλὰ with their citations", "assessment": "note: acceptable", "reason": "the forms are byte slices of the cited lines (an EXTRACTED-type act), but they sit inside the measured comparison sentence and are exact; no over-claim of substance"},
+  {"tag": "EXTRACTED / INFERRED", "attached_to": "none in the edited field", "assessment": "not present", "reason": "the edited field carries only one tier tag (MEASURED); no missing tag found for any factual claim in it"}
+ ],
+ "tool_runs": [
+  {"tool": "run_validator_suite.py", "file": "before", "command": "python -B SP\\John\\tools\\run_validator_suite.py work\\before_ROWS.jsonl", "rc": 0, "status": "hard_status GREEN", "counts": {"triage_flags": 50, "greek_normalize_ok": 1085, "greek_normalize_ok_rp": 923, "defects": 0, "per_check_flags": ["universals: FLAGS", "register: FLAGS"], "citation_sweep_rows": 153}},
+  {"tool": "run_validator_suite.py", "file": "after", "command": "python -B SP\\John\\tools\\run_validator_suite.py work\\after_ROWS.jsonl", "rc": 0, "status": "hard_status GREEN", "counts": {"triage_flags": 50, "greek_normalize_ok": 1087, "greek_normalize_ok_rp": 925, "defects": 0, "per_check_flags": ["universals: FLAGS", "register: FLAGS"], "citation_sweep_rows": 153}},
+  {"tool": "citation_sweep.py", "file": "before", "command": "python -B SP\\John\\tools\\citation_sweep.py work\\before_ROWS.jsonl", "rc": 0, "status": "GREEN", "counts": {"rows": 153, "problems": 0, "prose_pair_problem_count": 0, "nfd_degraded_count": 0, "sbl_sigla_stripped_count": 0, "web_footnote_quote_warn_count": 0, "zone_ref_warn_count": 0}},
+  {"tool": "citation_sweep.py", "file": "after", "command": "python -B SP\\John\\tools\\citation_sweep.py work\\after_ROWS.jsonl", "rc": 0, "status": "GREEN", "counts": {"rows": 153, "problems": 0, "prose_pair_problem_count": 0, "nfd_degraded_count": 0, "sbl_sigla_stripped_count": 0, "web_footnote_quote_warn_count": 0, "zone_ref_warn_count": 0}},
+  {"tool": "check_tiling.py", "file": "before", "command": "python -B SP\\John\\tools\\check_tiling.py work\\before_ROWS.jsonl --range John.1.1-John.21.25", "rc": 0, "status": "GREEN", "counts": {"verses_expected": 879, "verses_covered": 879, "decisions": 153, "problems": 0}},
+  {"tool": "check_tiling.py", "file": "after", "command": "python -B SP\\John\\tools\\check_tiling.py work\\after_ROWS.jsonl --range John.1.1-John.21.25", "rc": 0, "status": "GREEN", "counts": {"verses_expected": 879, "verses_covered": 879, "decisions": 153, "problems": 0}},
+  {"tool": "before/after diff (s4_reportdiff.py)", "file": "both", "command": "python -B work\\s4_reportdiff.py", "rc": 0, "status": "only differences: greek_normalize_dryrun ok 1085->1087 (file and total) and ok_sources.rp 923->925; citation_sweep and check_tiling stdout identical after file-name normalization; validator suite stdout differs only by that ok count; no validator report entry mentions W6-021 or John.12.37-John.12.43 in the after report", "counts": {"report_diff_paths": 3}}
+ ],
+ "refutation_attempts": [
+  {"attempt": "Search the whole span 12:37-12:43 for an RP/SBLGNT skeleton difference other than 12:40 and 12:41 that the sentence would then misrepresent", "result": "none; 12:37, 12:38, 12:39, 12:42 and 12:43 are skeleton-equal"},
+  {"attempt": "Check 12:44 for a second skeleton difference that 'except at 12:44, where…' would hide", "result": "none; a single replace opcode at token 13 (αλλ/αλλα)"},
+  {"attempt": "Check the quoted forms are byte-exact slices of the cited lines, not normalized look-alikes (apostrophe codepoint, varia vs oxia)", "result": "both exact: RP uses U+2019 after ἀλλ, as quoted; SBLGNT ἀλλὰ ends U+1F70 (varia), as quoted; cross-counts 0 (neither form occurs in the other witness's 12:44)"},
+  {"attempt": "Check for a swapped attribution (RP form cited as sbl, or the reverse) or a wrong verse number", "result": "none; rp: goes with ἀλλ’, sbl: goes with ἀλλὰ, both at 12.44, and the loader text equals the raw TSV line"},
+  {"attempt": "Check the skeleton actually separates the two forms rather than the difference being an artifact of my diffing", "result": "greek_lib.skeleton deletes U+2019 (ELISION set), so ἀλλ’ -> αλλ and ἀλλὰ -> αλλα; the strings differ as claimed"},
+  {"attempt": "Check whether the OLD text was already true (which would make the edit unneeded)", "result": "old text said 12:37 and 12:44 'agree at the skeleton' without exception; 12:44 does not agree (αλλ vs αλλα), so the old text was false at 12:44 and the edit corrects it"},
+  {"attempt": "Check whether the 12:44 difference is a lexical variant or a convention", "result": "book-wide convention: RP prints ἀλλ’ in 53 John verses, SBLGNT in 0; ἀλλὰ occurs in 37 RP verses and 54 SBLGNT verses. The difference is orthographic elision; the sentence's wording ('elides' vs 'prints') describes it correctly"},
+  {"attempt": "Check neighbouring verses the row also relies on (12:36, cited in boundary_evidence_refs as a far-side onset warrant)", "result": "12:36 differs at the skeleton (εωσ/ωσ; RP-only ο before ιησουσ) but the departure clause 'και απελθων εκρυβη απ αυτων' is equal; the edited sentence does not claim 12:36 agreement, so not false (note N5)"},
+  {"attempt": "Check that the edit broke no tool: suite, citation sweep and tiling on both files, then a deep diff of the reports", "result": "all GREEN on both; the only change is greek_normalize ok +2, i.e. the two new Greek forms normalize cleanly; triage flag count unchanged at 50 and no flag touches row W6-021"},
+  {"attempt": "Check row 95 for other fields that would now contradict the edited sentence", "result": "observed_substrate_signals lists rp_sbl_difference@12:40, 12:41 and rp_pilcrow@12:44 (far side); it omits the 12:44 elision difference, but 12:44 lies outside the row's span (row 96 begins there), so there is no contradiction (note N4)"}
+ ],
+ "findings": [
+  {"id": "N1", "severity": "note", "claim": "Phrase 'rests on 12:37 and 12:44, which agree at the skeleton except at 12:44' reads awkwardly: 12:44 is both an agreeing verse and the exception", "evidence": "its intended meaning is true of the bytes: 12:37 is skeleton-equal and 12:44 differs at exactly one token (replace@13, αλλ vs αλλα)"},
+  {"id": "N2", "severity": "note", "claim": "The 12:44 difference is a book-wide orthographic convention, not a reading peculiar to this verse", "evidence": "ἀλλ’ appears in 53 RP John verses and 0 SBLGNT John verses (load_witnesses counts). The sentence doesn't claim otherwise; saying so would make the difference's weight for the seam argument clearer"},
+  {"id": "N3", "severity": "note", "claim": "The single MEASURED tag also covers two byte-extracted forms", "evidence": "the forms are exact slices (str and byte counts 1/0), so no over-claim of substance"},
+  {"id": "N4", "severity": "note", "claim": "observed_substrate_signals does not list the 12:44 RP/SBLGNT difference", "evidence": "12:44 is outside span John.12.37-John.12.43; row 96 is John.12.44-John.12.50; the signals list already marks 12:44 as 'far side' for the pilcrow only. Consistent, not a defect"},
+  {"id": "N5", "severity": "note", "claim": "The sentence names 12:37 and 12:44 as the verses the seam argument rests on, but the row also cites 12:36 (WARRANT-onset:far), which differs at the skeleton", "evidence": "12:36 rp_only [εωσ, ο], sbl_only [ωσ]; the departure clause the row relies on is skeleton-equal. Not false; a completeness note only"},
+  {"id": "N6", "severity": "note", "claim": "The greek_normalize dry run attributes both new forms to the rp source (ok_sources.rp +2), although ἀλλὰ is cited to sbl", "evidence": "ἀλλὰ occurs in 37 RP John verses, so the dry run's source attribution is apparently book-level, not per-citation (INFERRED). The per-verse correctness of the sbl citation was established independently by this check's byte slice (count 1 in SBLGNT 12:44, 0 in RP 12:44)"}
+ ],
+ "e19_calls": [],
+ "unresolved_uncertainty": [
+  {"what": "john_lib.skeleton is imported from greek_lib, which is not in the pinned-input table", "why_it_matters": "the skeleton outputs depend on an unpinned module; the behaviour was observed (source printed via inspect, ELISION set read) but its digest was not verified because no pin exists and opening it was not authorized"},
+  {"what": "How greek_normalize_dryrun attributes sources (N6)", "why_it_matters": "if a reviewer relies on that counter to confirm the sbl citation, it would not, by itself; this check's own slice test covers the gap for this edit"},
+  {"what": "The licence statements in the unchanged attribution sentence", "why_it_matters": "not testable from witness bytes; outside the edit"}
+ ]
+}

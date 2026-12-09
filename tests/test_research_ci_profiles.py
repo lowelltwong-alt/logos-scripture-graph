@@ -28,6 +28,13 @@ BASE = "a" * 40
         (b"eval/chunking_gold/new.yaml\0", False),
         (b".ai/scratch/submissions/sub1/promotion_packet.yaml\0", False),
         (b"docs/architecture/M9_BOOK_INDEX.md\0config/chunking/form_registry.yaml\0", False),
+        (b".ai/scratch/multi_model_bible_chunking/M8_fable/sp_durable/John/evidence/row.json\0", True),
+        (b".ai/scratch/multi_model_bible_chunking/M8_fable/receipts/John_completion.json\0", True),
+        (b".ai/scratch/multi_model_bible_chunking/M8_fable/CURRENT_STATE.v1.json.pre_3b3db3ff7703\0", True),
+        (b"docs/bible-chunking-campaign/README.md\0", True),
+        (b".ai/scratch/multi_model_bible_chunking/M8_fable/sp_durable/John/promotion_packet.yaml\0", False),
+        (b".ai/scratch/multi_model_bible_chunking/M8_fable/reviewed_gold.jsonl\0", False),
+        (b".ai/scratch/multi_model_bible_chunking/M8_fable/sp_durable/John/x.json\0data/canonical/new.jsonl\0", False),
     ],
 )
 def test_ci_scope_is_strict_for_promotion_paths(monkeypatch, paths, research):
@@ -294,3 +301,25 @@ def test_missing_fixture_only_matches_direct_exception_and_exact_suite(tmp_path)
     source.parent.mkdir(parents=True)
     source.write_text("present", encoding="utf-8")
     assert runner.archive_missing_input(tmp_path, suite, missing_fixture) is None
+
+
+@pytest.mark.parametrize(
+    ("paths", "expected"),
+    [
+        (
+            [
+                ".ai/scratch/multi_model_bible_chunking/M8_fable/sp_durable/John/x.json",
+                "docs/bible-chunking-campaign/README.md",
+            ],
+            ["T423"],
+        ),
+        (
+            [".ai/scratch/multi_model_bible_chunking/M8_fable/x.json", "scripts/validate_all.py"],
+            ["validate_task_scope.py"],
+        ),
+    ],
+)
+def test_campaign_only_diff_is_scoped_to_t423(monkeypatch, paths, expected):
+    monkeypatch.setattr(validate_all, "changed_paths", lambda: paths)
+    gates = validate_all.task_scope_gates()
+    assert [Path(gate[1][-1]).name for gate in gates] == expected

@@ -2,6 +2,14 @@
 
 This repo is the Bible semantic substrate. Start with `AI_FRONT_DOOR.md` before editing.
 
+## Owner decisions of 2026-12-09 (read before any work)
+
+Read `docs/decisions/OWNER_DECISIONS_2026-12-09.md` first. It records the owner's
+2026-12-09 decisions across all six Logos-family repos: solo mode, handoff and
+commit conventions, task-ID collisions, the lean M8 process and its two lanes, M9 as
+a layer above M8, the WEB licence confirmation, source-intake rules, and the
+theological anthropology baseline (Scripture first, Nicene core, no default tradition).
+
 ## Non-negotiables
 
 - Read `.ai/control/MASTER_CONTEXT.md` at task start — **do not edit it** (human-gated).
@@ -10,6 +18,7 @@ This repo is the Bible semantic substrate. Start with `AI_FRONT_DOOR.md` before 
 - Never overwrite canonical source text while chunking.
 - Chunks are derived retrieval objects, not canonical truth.
 - Every task needs a deterministic handoff under `.ai/handoffs/<task_id>/handoff.md`.
+- Mark agent work: branch `claude/<task_id>-<slug>` where the session allows, and end commits with `Agent: claude` and `Task: <task_id>` trailers (see `AGENTS.md`).
 - Update `PROJECT_STATUS.md` and roadmap state through `ROADMAP_STATE.yaml` and `.ai/control/roadmap_events.jsonl`, not loose notes.
 - Run `python scripts/validate_all.py` before stopping.
 - Prefer small, reviewable changes with explicit provenance.
@@ -34,6 +43,9 @@ superscriptions `\d`, alternate readings `\fqa`), not against assumed structure.
 
 ## M8 execution continuity (owner-directed 2026-10-06)
 
+Superseded for books started after 2026-12-09 by the lean process below.
+It still governs any book that was already in flight under it.
+
 For M8 orchestration only, read
 `.ai/scratch/multi_model_bible_chunking/M8_fable/OWNER_EXECUTION_EFFICIENCY_2026-10-06.md`
 at resume and before constructing new reviewer launches. Run its saved-state
@@ -41,3 +53,15 @@ preflight; preserve in-flight pinned inputs and all existing scholarly gates.
 This scoped owner direction grants no global, registry, publication or close authority.
 Clean reviewers receive only the neutral, pinned reviewer continuation contract,
 not orchestration history or other lanes' answers.
+
+## M8 lean per-book process (owner-approved 2026-12-09, T680)
+
+Every M8 book started after 2026-12-09 follows
+`.ai/scratch/multi_model_bible_chunking/M8_fable/LEAN_BOOK_PROCESS.v1.md`:
+raw-source check, writer, `checks/lean_quality_check.py`, one independent full-read
+review, one fix and confirm pass, then `checks/lean_close_book.py`. It supersedes the
+per-book review and close ladder (spot reviews, ruling rounds, boss audits, merged lanes,
+hash-pinned brief contracts, `_close_book.py`) for new books. Other reviews are batched
+every five books. Restore a second reviewer and owner sign-off when a second contributor joins.
+Two lanes run in parallel (A: Greek letters and Revelation; B: Minor Prophets, then
+Gospels and Acts), one book per lane at a time, per the "Two parallel lanes" section.

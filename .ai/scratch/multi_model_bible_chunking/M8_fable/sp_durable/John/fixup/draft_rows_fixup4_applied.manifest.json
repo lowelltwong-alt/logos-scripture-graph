@@ -1,0 +1,61 @@
+{
+ "schema": "m8_rows_manifest.v1",
+ "book": "John",
+ "stage": "fixup4_applied (OW-40 rule 3: orchestrator fix of a factual byte error after the fix-up cap)",
+ "source_rows": {
+  "path": "sp_durable/John/fixup/draft_rows_fixup3_applied.jsonl",
+  "sha256": "c4a7e7dbb757c039a6a1a8317d236d650968f4d2d1925cdbcf04b324c0e80cf4"
+ },
+ "applied": {
+  "path": "sp_durable/John/fixup/draft_rows_fixup4_applied.jsonl",
+  "sha256": "06b273e918598d9832c6b6cdfd3fc97c97e1a36241a3ce5eb69cd611a92e61c4"
+ },
+ "change": {
+  "row": "W6-021",
+  "index": 95,
+  "field": "device_notes",
+  "field_digest_before": "c0d1eeeb5e978aa5f29ce8188db8a5f0b31aaf3075605a969e9b0ee3608b8924",
+  "field_digest_after": "b0eba489a68585e35c94520e378e390f7f34109bc775474ddec1ebbde44ae2f5",
+  "old_span": "which agree at the skeleton (MEASURED)",
+  "new_span": "which agree at the skeleton except at 12:44, where RP elides ἀλλ’ (rp:John.12.44) and SBLGNT prints ἀλλὰ (sbl:John.12.44) (MEASURED)",
+  "witness_forms": {
+   "rp:John.12.44": "ἀλλ’",
+   "sbl:John.12.44": "ἀλλὰ"
+  },
+  "serialization": [
+   false,
+   [
+    ", ",
+    ": "
+   ]
+  ]
+ },
+ "finding": "S4-N01 (john_fixup3_wave_review_s4_a1#e1, f411ae305b40), confirmed by the orchestrator: john_lib.skeleton rp vs sbl equal at 12:37, differing only αλλ/αλλα at 12:44 (MEASURED)",
+ "generator": "scratch john_w/fx4/gen_fixup4.py under campaign/_scratch_write_guard.py: Greek forms sliced from John_rp.txt/John_sbl.txt; asserts exactly one line and one field differ; line re-serialized in the file's own style",
+ "first_attempt": "v1 omitted the rp:/sbl: refs after the quoted forms; citation_sweep RED (a Greek quote with no rp:/sbl: ref in its field); fixed by adding (rp:John.12.44) and (sbl:John.12.44); v1 moved aside unreceipted",
+ "checks_on_scratch_copy": {
+  "suite": {
+   "hard_status": "GREEN",
+   "triage_flags": 50,
+   "dead_members": [],
+   "greek_normalize_dryrun": "ok=1087 fixed=0 defects=0"
+  },
+  "tiling": {
+   "range": "John.1.1-John.21.25",
+   "verses_covered": 879,
+   "decisions": 153,
+   "status": "GREEN"
+  },
+  "ngram7": {
+   "gate": 10,
+   "status": "GREEN"
+  },
+  "cwo_sweep": {
+   "script_sha256": "9dc65f189010b508a3986e11ccc7015dc21e93d62a83ab50f7642151c823780e",
+   "hits_total": 48,
+   "equal_to_post_fixup3_report": true
+  }
+ },
+ "grader_fallback": "claude-opus-5-5 (OW-25)",
+ "pending": "one blind confirming lane (OW-40 rule 3) before the primaries_may_launch flip"
+}
