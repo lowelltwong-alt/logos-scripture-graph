@@ -32,7 +32,7 @@ Devices to census from RP (quoted by slicing, never typed): εὐλογητὸς
 
 ## Conventions fixed before the writer runs (method §5)
 
-Same as Romans: row schema and checks in `check_2cor_rows.py` (form, tier words F2, Greek quote fidelity Q1 with a must-fail `--selftest`, refs exist R1); `continuation: true` only for a designed mid-sentence end; chapter numbers and WEB paragraphing never license a seam; grammatical labels that carry a seam are INFERRED; `wj_or_red_letter_considered` false (no `\wj` in 2CO, to be measured by the writer).
+Same as Romans: row schema and checks in `check_2cor_rows.py` (form, tier words F2, Greek quote fidelity Q1 with a must-fail `--selftest`, refs exist R1); `continuation: true` only for a designed mid-sentence end; chapter numbers and WEB paragraphing never license a seam; grammatical labels that carry a seam are INFERRED; `wj_or_red_letter_considered`: WEB marks one words-of-the-Lord quotation with `\wj` in 2CO, at 12:9 (MEASURED, one line carries the marker). The row holding 12:9 sets it true and keeps the quotation and its frame whole; every other row sets it false.
 
 ## Writer parts
 
