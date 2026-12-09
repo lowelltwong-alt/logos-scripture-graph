@@ -50,11 +50,13 @@
 - result: pass (31 node classes, 31 predicates, 13 facet axes, 2 adapters)
 - command: python -m pytest -q tests/test_ontology_core.py
 - result: 25 passed
-- command: python scripts/validate_all.py
-- result: fails on validate_t464_multi_model_decision_docket.py, validate_whole_bible_candidate_workflow.py, validate_t475_usfm_shadow_delta_gate.py --require-artifacts; the same three fail on unchanged main. T990 task scope and the new gate pass.
-- command: python -m pytest -q --continue-on-collection-errors
-- result: 268 failed, 15 collection errors, identical failing set to unchanged main (no new failures)
-- failures: pre-existing only
+- command: python pipelines/ingest/usfm_importer.py --canonical-66-filter, then python scripts/validate_all.py --ci-from <origin/main sha> (as CI runs it, on a full clone)
+- result: pass ("Research CI checks passed")
+- command: VALIDATION_BASE=<origin/main sha> python scripts/run_profiled_pytest.py (as CI runs it)
+- result: 1745 passed, 270 skipped; the only 4 failures were T475 checks that need full Git history, and they pass after unshallowing the clone
+- command: GitHub Actions validate on PR 232
+- result: success
+- failures: none. An earlier plain pytest run on a shallow clone without generated data showed 268 failures; those came from that environment (shallow history, missing canonical data, archived M7 scratch inputs that CI's profiled runner deselects), not from main or this PR.
 
 ## Known risks
 
