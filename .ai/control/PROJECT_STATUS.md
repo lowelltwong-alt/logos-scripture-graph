@@ -2,6 +2,8 @@
 
 **Last updated:** 2026-12-09
 **Updated by:** T612 status refresh and campaign loose-end triage
+
+> **M8 lane A (T720, 2026-12-09):** Romans closed under LEAN_BOOK_PROCESS.v1 (66 chunks; Fable writer, Opus full read and confirm; 17/17 lean gates). Lane A next: 2 Corinthians.
 **Active publication task:** -> **T612 COMPLETE, PENDING MERGE.** Status refreshed to `origin/main` at `10ec003e`. M9 is the lead research line (63/66 local candidates per `docs/architecture/M9_BOOK_INDEX.md`); M8 stands at 28/66 on main with John (29/66) waiting in PR 203. WEB licence terms confirmed by the owner 2026-12-09; John transcript census running on the orchestration workstation. The T610 line below is historical; PR 195 merged it.
 
 > **T612 status refresh and campaign loose ends (2026-12-09):** This file had not been
