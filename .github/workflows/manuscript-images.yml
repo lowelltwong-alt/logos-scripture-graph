@@ -1,0 +1,43 @@
+name: manuscript-images
+
+# Discovers and fetches licensed manuscript photos for the T940 image registry.
+# Runs only when the registry or its tool changes, or by hand. Image hosts are
+# not reachable from the agent container, so the network step runs here.
+on:
+  workflow_dispatch:
+  push:
+    branches: [ 'claude/**' ]
+    paths:
+      - 'data/candidate/manuscript_images/**'
+      - 'scripts/manuscript_images/**'
+      - '.github/workflows/manuscript-images.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  discover-and-fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install pyyaml
+      - name: Discover what each institution publishes (no image downloads)
+        run: python scripts/manuscript_images/manuscript_image_tool.py discover --out discovery/manuscript_image_discovery.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: manuscript-image-discovery
+          path: discovery/
+      - name: Fetch approved images that are not yet in the repo
+        run: python scripts/manuscript_images/manuscript_image_tool.py fetch
+      - name: Commit fetched images and checksums back to the branch
+        run: |
+          if [ -n "$(git status --porcelain -- data/candidate/manuscript_images)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add data/candidate/manuscript_images
+            git commit -m "Fetch licensed manuscript images and record checksums (T940)" -m "Agent: github-actions (manuscript-images workflow)" -m "Task: T940"
+            git push
+          fi

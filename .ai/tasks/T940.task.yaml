@@ -1,0 +1,46 @@
+id: T940
+phase: phase_0
+title: Manuscript image registry with licensed photos (open and non-commercial tiers)
+mode: implement
+status: in_progress
+owner: claude
+branch: claude/project-thread-9d7tvg
+base_ref: origin/main
+summary: >-
+  Add an image-level registry of photos of original biblical manuscripts (papyri,
+  majuscules and other early witnesses). Each row names one photo with holding
+  institution, shelfmark, passage, official locator or IIIF manifest, licence quoted
+  from the source, attribution text and the owner's rights decision. Images under
+  public-domain or open licences live in an `open` tier; CC BY-NC and similar images
+  live in a segregated `noncommercial` tier with its own notice; restricted images are
+  link-only. Owner rights decision OWNER-IMG-20261209-001 (Ama, 2026-12-09).
+scope:
+  allowed_paths:
+    - data/candidate/manuscript_images/
+    - schemas/manuscript_image_record.schema.json
+    - scripts/manuscript_images/
+    - scripts/validate_manuscript_image_registry.py
+    - scripts/validate_all.py
+    - tests/test_manuscript_image_registry.py
+    - .github/workflows/manuscript-images.yml
+    - .github/workflows/validate.yml
+    - docs/architecture/
+    - ROADMAP_STATE.yaml
+    - AI_TABLE_OF_CONTENTS.md
+    - .ai/control/PROJECT_STATUS.md
+    - .ai/control/roadmap_events.jsonl
+    - .ai/control/handoff_ledger.jsonl
+    - .ai/tasks/T940.task.yaml
+    - .ai/handoffs/T940/
+  forbidden_paths:
+    - data/raw/
+    - .ai/control/MASTER_CONTEXT.md
+    - data/candidate/source_catalog/primary_bible_witnesses/
+acceptance_criteria:
+  - "Every registry row records source, holding institution, shelfmark, licence evidence, attribution and the owner rights decision"
+  - "Non-commercial images are confined to data/candidate/manuscript_images/noncommercial/ and the validator rejects them anywhere else"
+  - "Every committed image file matches its recorded SHA-256 and byte count"
+  - "python scripts/validate_all.py passes apart from failures that also occur on main"
+required_handoff: .ai/handoffs/T940/handoff.md
+created_at: "2026-12-09"
+updated_at: "2026-12-09"
