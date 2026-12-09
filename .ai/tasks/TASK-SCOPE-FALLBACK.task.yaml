@@ -1,0 +1,32 @@
+id: TASK-SCOPE-FALLBACK
+phase: phase_4
+title: Stop validate_all from scoping task-less diffs to T417 or T420
+mode: build
+status: in_progress
+owner: Claude Opus 5.5
+branch: claude/t417-task-scope-fallback
+base_ref: origin/main
+summary: When a diff changes no task file and is not a campaign-only diff, validate_all used T417's scope (and T420 for parallel safety) because an empty set is a subset of {T417, T420}. Both selectors now need a non-empty task set.
+scope:
+  allowed_paths:
+  - .ai/tasks/TASK-SCOPE-FALLBACK.task.yaml
+  - .ai/handoffs/TASK-SCOPE-FALLBACK/handoff.md
+  - scripts/validate_all.py
+  - tests/test_validate_all_task_scope_selection.py
+  - tests/test_research_ci_profiles.py
+  forbidden_paths:
+  - .ai/control/MASTER_CONTEXT.md
+  - .ai/control/MASTER_CONTEXT.lock.yaml
+  - .ai/scratch/
+  - data/
+  - .github/workflows/
+  - pipelines/
+  - registry/
+acceptance_criteria:
+- A diff that changes no task file never selects T417 or T420; outside the campaign folders it falls through to the current-focus default.
+- Campaign-only diffs without a task file keep the T423 selection added by T650.
+- Diffs that change only T417 and/or T420 task files keep their previous selection.
+- Task scope, the new tests and validate_all pass in the research CI profile.
+required_handoff: .ai/handoffs/TASK-SCOPE-FALLBACK/handoff.md
+created_at: '2026-12-09'
+updated_at: '2026-12-09'
