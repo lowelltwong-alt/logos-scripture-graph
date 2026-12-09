@@ -24,11 +24,9 @@ jobs:
         with:
           python-version: '3.11'
       - run: pip install pyyaml
-      - name: Discover what each institution publishes (no image downloads; manual runs only)
-        if: github.event_name == 'workflow_dispatch'
+      - name: Discover what each institution publishes (no image downloads)
         run: python scripts/manuscript_images/manuscript_image_tool.py discover --out discovery/manuscript_image_discovery.json
       - uses: actions/upload-artifact@v4
-        if: github.event_name == 'workflow_dispatch'
         with:
           name: manuscript-image-discovery
           path: discovery/

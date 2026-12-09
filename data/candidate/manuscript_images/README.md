@@ -30,8 +30,8 @@ The governance repository's byte-verified P66 Cologne photo stays where it is; t
 
 1. Find the photo in the institution's own viewer and read its licence on the object
    record or IIIF manifest. To capture that evidence, add the URL to
-   [`discovery_targets.yaml`](discovery_targets.yaml) and run the `manuscript-images`
-   workflow by hand (`workflow_dispatch`); it logs licence text and canvases.
+   [`discovery_targets.yaml`](discovery_targets.yaml) and push; the `manuscript-images`
+   workflow logs each target's licence text and canvases (lines starting `DISCOVERY`).
 2. Add one row to the registry of the matching tier, following
    [`schemas/manuscript_image_record.schema.json`](../../../schemas/manuscript_image_record.schema.json).
    Quote the licence evidence; leave `bytes` and `sha256` out.
