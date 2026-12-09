@@ -11,6 +11,14 @@
 > did the full read (4 keep, no boundary change, 1 factual fix, 1 confidence lowered) and confirm;
 > 17/17 lean gates. Lane B next book: Jonah.
 
+> **M8 batch audit 1 (T690, 2026-12-09):** five lean books (Rom, 2Cor, Gal, Hos, Joel) sampled
+> 37/189 rows with 0 boundary defects. The 41 earlier mid-sentence ends are settled: 30 flagged
+> as continuations, 7 boundaries moved, 4 rows merged (Josh 158->157, Prov 559->556; M8 total
+> 4866 chunks before Amos), plus Job 29:6 flagged; `lean_quality_check.py` now reports 0 unflagged open
+> ends. Hosea 8 and 12 splits kept. Lane sizes match the earlier books; lean books rate
+> themselves more confident. Opus-writer watch list: `sp_durable/campaign/batch_audit_2026-12-09/AUDIT_REPORT.md`.
+> Amos closed after the audit started and goes into batch 2.
+
 > **M8 lane B, Amos closed (T852, 2026-12-09):** 40 chunks tile all 146 WEB verses; Fable
 > writer, Opus full read (37 keep, no boundary change, 3 factual fixes) and confirm;
 > 17/17 lean gates. Receipt `receipts/Amos_lean_close.json`. Lane B next book: Obadiah.
@@ -30,6 +38,13 @@
 > is in all six Logos-family repos), and `AGENTS.md` / `CLAUDE.md` point every agent at it.
 > Since T612: PR 203 (John closed, 29/66), PR 208 and PR 207 (lean M8 process; lanes A
 > from Romans and B from Hosea started) merged; PR 209 is open. Record only; no data, chunk or validator change.
+
+> **T900 CI fix (2026-12-09):** the required `validate` check failed on main because any
+> diff outside a research allowlist ran the strict release profile, which needs all 66
+> books in the M7 and M8 comparison lanes. Everyday CI now runs the prefinal profile
+> unless a diff touches a promotion, gold, release, registry or canonical-output path;
+> manual workflow runs stay strict. The M8 manifest count (29 vs 30) was also fixed, and
+> `lean_close_book.py` now keeps it in step. No chunk or chunk-quality check changed.
 
 > **T612 status refresh and campaign loose ends (2026-12-09):** This file had not been
 > updated since 2026-08-18. Merged since then on `main`: PR 199 (M8 Daniel closed,
@@ -2219,3 +2234,13 @@ Status: complete, pending merge. `docs/decisions/OWNER_DECISIONS_2026-12-09.md` 
 the owner's 2026-12-09 decisions (agent conventions, solo mode, source intake, Scripture
 graph, lean M8 and M9, governance, theological anthropology) with the PR or file behind
 each. `AGENTS.md` and `CLAUDE.md` point to it. No data, chunk or validator changed.
+
+## T900 everyday CI runs release gates as prefinal checks (2026-12-09)
+
+Status: complete, pending merge. `scripts/validate_all.py` `ci_allows_research` now picks
+the strict release profile only for promotion-sensitive diffs (paths naming promotion,
+gold, release or registry; `data/canonical/`; `eval/chunking_gold/`). All other PR and
+push diffs run the prefinal (research) profile, which runs every validator and reports
+the unfinished 66-book comparison prerequisites as promotion blockers. Manual workflow
+runs and `--require-generated-data` stay strict. M8 `model_manifest.yaml` now matches
+`marathon_progress.yaml` (35/66 after the 2 Corinthians, Hosea, Galatians, Joel and Amos closes), and `lean_close_book.py --refresh-progress` syncs it.
