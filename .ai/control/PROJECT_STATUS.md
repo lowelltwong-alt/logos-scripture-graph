@@ -2,7 +2,7 @@
 
 **Last updated:** 2026-12-09
 **Updated by:** T611 status refresh and campaign loose-end triage
-**Active publication task:** -> **T611 COMPLETE, PENDING MERGE.** Status refreshed to `origin/main` at `10ec003e`. M9 is the lead research line (63/66 local candidates per `docs/architecture/M9_BOOK_INDEX.md`); M8 stands at 28/66 on main with John (29/66) waiting in PR 203. Owner decisions pending: John transcript audit, WEB licence confirmation. The T610 line below is historical; PR 195 merged it.
+**Active publication task:** -> **T611 COMPLETE, PENDING MERGE.** Status refreshed to `origin/main` at `10ec003e`. M9 is the lead research line (63/66 local candidates per `docs/architecture/M9_BOOK_INDEX.md`); M8 stands at 28/66 on main with John (29/66) waiting in PR 203. WEB licence terms confirmed by the owner 2026-12-09; John transcript census running on the orchestration workstation. The T610 line below is historical; PR 195 merged it.
 
 > **T611 status refresh and campaign loose ends (2026-12-09):** This file had not been
 > updated since 2026-08-18. Merged since then on `main`: PR 199 (M8 Daniel closed,
@@ -34,15 +34,17 @@
 > OWED, NOT MET`; PR 203 reports 107 John attempts with 0 transcripts captured. Raw
 > transcripts are not committed, so this cannot be settled from the repository.
 > Learning-log entry L-0017 shows an earlier "0 transcripts" census was wrong because it
-> read the session tasks tree instead of the subagents tree. Owner decision pending on
-> whether to run a local census on the orchestration workstation.
+> read the session tasks tree instead of the subagents tree. On 2026-12-09 the owner chose
+> to run a local census on the orchestration workstation; its finding lands separately.
 >
 > **WEB licence:** the terms are stated in the repository, but not in the files the John
 > close lane pinned. `data/raw/bible/eng-web/source_manifest.yaml` and
 > `M8_fable/SOURCE_TEXT_ATTRIBUTION.md` record public domain plus the eBible.org
 > trademark notice ("If modified, do not call the result World English Bible"). The
 > distributor page (ebible.org eng-web details) was re-read on 2026-12-09 and says the
-> same. Owner confirmation is pending before publication (close-gate item 20).
+> same. **Owner confirmed these terms on 2026-12-09**
+> (`.ai/control/t611_web_licence_owner_confirmation.yaml`), which settles close-gate
+> item 20 for WEB. That record grants no publication authority on its own.
 >
 > No Scripture data, chunk output, M8 scratch file, reviewed gold, graph, retrieval, or
 > theology authority changed.
