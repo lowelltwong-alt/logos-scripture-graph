@@ -1,0 +1,34 @@
+id: T620
+phase: phase_0
+title: Cross-tool handoff location and agent commit attribution convention
+mode: implement
+status: complete_pending_merge
+owner: claude
+branch: claude/project-thread-h5suzr
+base_ref: origin/main
+summary: >-
+  Tell every agent (Codex, Cursor, Claude, others) to write its handoff to
+  .ai/handoffs/<task_id>/handoff.md so work can be resumed from any tool, and
+  add a simple convention for marking which agent made a branch and commit,
+  because every commit is authored under the owner's GitHub identity.
+scope:
+  allowed_paths:
+    - AGENTS.md
+    - CLAUDE.md
+    - CONTRIBUTING.md
+    - ROADMAP_STATE.yaml
+    - .ai/control/PROJECT_STATUS.md
+    - .ai/control/roadmap_events.jsonl
+    - .ai/control/handoff_ledger.jsonl
+    - .ai/tasks/T620.task.yaml
+    - .ai/handoffs/T620/
+  forbidden_paths:
+    - data/raw/
+    - .ai/control/MASTER_CONTEXT.md
+acceptance_criteria:
+  - "AGENTS.md states the handoff path is mandatory for all agents, including Codex"
+  - "AGENTS.md and CONTRIBUTING.md document the branch-prefix and Agent: commit-trailer convention"
+  - "python scripts/validate_all.py and python -m pytest -q pass"
+required_handoff: .ai/handoffs/T620/handoff.md
+created_at: "2026-12-09"
+updated_at: "2026-12-09"
