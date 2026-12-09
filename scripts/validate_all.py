@@ -192,7 +192,7 @@ def task_scope_gates() -> list[tuple[str, list[str]]]:
                 [PY, str(ROOT / "scripts" / "validate_task_scope.py"), "--task-id", "T464"],
             )
         ]
-    if set(task_ids) <= {"T417", "T420"}:
+    if task_ids and set(task_ids) <= {"T417", "T420"}:
         return [
             (
                 "validate_task_scope.py --task-id T417",
@@ -260,7 +260,7 @@ def parallel_execution_safety_gates() -> list[tuple[str, list[str]]]:
                 ],
             )
         ]
-    if set(task_ids) <= {"T417", "T420"}:
+    if task_ids and set(task_ids) <= {"T417", "T420"}:
         return [
             (
                 "validate_parallel_execution_safety.py --task-id T420",
