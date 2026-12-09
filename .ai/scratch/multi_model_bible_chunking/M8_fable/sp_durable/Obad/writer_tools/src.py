@@ -1,0 +1,24 @@
+import re
+P='/home/user/logos-scripture-graph/.ai/scratch/multi_model_bible_chunking/M8_fable/sp_durable/Obad/Obad_work.txt'
+V={}; order=[]
+cur=None
+for ln in open(P,encoding='utf-8').read().split('\n'):
+    m=re.match(r'^Obad\.(\d+)\.(\d+)\s+\[MT (\d+):(\d+)\]\s+WEB: (.*)$',ln)
+    if m:
+        cur=(int(m[1]),int(m[2])); order.append(cur)
+        raw=m[5]; lay=''
+        ml=re.match(r'^\{([^}]*)\}\s*(.*)$',raw)
+        if ml: lay,raw=ml[1],ml[2]
+        txt=re.sub(r'\s*\[fn [^\]]*\]','',raw)
+        txt=' '.join(txt.split())
+        V[cur]={'mt':(int(m[3]),int(m[4])),'layout':lay,'web':txt,'webraw':raw}
+        continue
+    m=re.match(r'^\s+MT: (.*)$',ln)
+    if m and cur:
+        h=m[1]; mark=None
+        mm=re.search(r'<<(PETUHA|SETUMA) .>>',h)
+        if mm: mark=mm[1].lower(); h=h[:mm.start()]
+        h=h.strip()
+        V[cur]['heb']=h; V[cur]['mark']=mark; V[cur]['tok']=h.rstrip('׃').split(' ')
+def k(s):
+    c,v=s.split('.'); return (int(c),int(v))
