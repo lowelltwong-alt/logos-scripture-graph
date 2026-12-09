@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Lean staging for Romans (T720): per-verse WEB, RP and SBLGNT text files plus a verse crosswalk.
+"""Lean staging for Romans (T735): per-verse WEB, RP and SBLGNT text files plus a verse crosswalk.
 
 Reads data/raw (via lean_quality_check.web_verses) and the committed greek_substrate (via greek_lib)
 read-only. Writes Rom_web.txt, Rom_rp.txt, Rom_sbl.txt (ref<TAB>text) and verse_check.json here.

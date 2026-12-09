@@ -1,6 +1,6 @@
 # Book strategy: Romans (lane A, lean process v1)
 
-Task T720. Lane A, book 1. Process: `LEAN_BOOK_PROCESS.v1.md`. Method: `BIBLE_CHUNKING_METHOD.v8.md` (the lean process names v8 for both lanes).
+Task T735. Lane A, book 1. Process: `LEAN_BOOK_PROCESS.v1.md`. Method: `BIBLE_CHUNKING_METHOD.v8.md` (the lean process names v8 for both lanes).
 Written 2026-12-09 by the orchestrator (claude-opus-5-5) before any row exists. Tier words follow method §18.
 
 ## Inputs (staged by `sp_durable/Rom/stage_rom.py`, read-only on the sources)

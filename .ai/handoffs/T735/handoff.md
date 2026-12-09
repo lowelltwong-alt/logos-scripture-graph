@@ -2,7 +2,7 @@
 
 ## Task
 
-- task_id: T720
+- task_id: T735
 - title: M8 lane A - chunk Romans under the lean per-book process
 - phase: phase_4
 - status: complete_pending_merge
@@ -25,7 +25,7 @@
 - M8_fable/book_strategy/Rom.md
 - M8_fable/sp_durable/Rom/ (stage_rom.py, Rom_{web,rp,sbl}.txt, Rom_web_paras.txt, verse_check.json, check_rom_rows.py, writer/W1-W4 rows and builders, rows.jsonl, rows_reviewed.jsonl, rows_fix1.jsonl, review.json, confirm_round1.json, confirm.json, NOTES.md)
 - M8_fable/book_chunks/Rom/chunks.jsonl, M8_fable/receipts/Rom_lean_close.json, M8_fable/marathon_progress.yaml
-- .ai/tasks/T720.task.yaml, ROADMAP_STATE.yaml, .ai/control/roadmap_events.jsonl, .ai/control/PROJECT_STATUS.md, .ai/control/handoff_ledger.jsonl
+- .ai/tasks/T735.task.yaml, ROADMAP_STATE.yaml, .ai/control/roadmap_events.jsonl, .ai/control/PROJECT_STATUS.md, .ai/control/handoff_ledger.jsonl
 
 ## Decisions made
 
@@ -59,3 +59,7 @@ Lane A next book is 2Cor: start a new task (T7xx), follow LEAN_BOOK_PROCESS.v1 s
 - mode: build
 - updated_at: 2026-12-09T17:40:49+00:00
 - handoff_id: d85bcdd8bf13d045
+
+## Task id note
+
+This work first used task id T720, which another thread also took the same day (owner decisions record, PR 210). It was renumbered to T735 before merge; the first two commits on the branch still carry the trailer `Task: T720`.

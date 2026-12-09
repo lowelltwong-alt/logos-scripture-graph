@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Romans row form + Greek quote-fidelity check (T720, lean step 3). Read-only on the witnesses.
+"""Romans row form + Greek quote-fidelity check (T735, lean step 3). Read-only on the witnesses.
 
 Checks every row of a rows.jsonl:
   F1 required fields present and typed (see REQUIRED).
