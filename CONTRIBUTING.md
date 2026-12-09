@@ -28,6 +28,32 @@ gh pr create   # describe what changed and why; link the task handoff
 Do not merge your own PR without the required review. The maintainer
 (@lowelltwong-alt) reviews and merges.
 
+### Solo mode (active since 2026-12-09)
+
+While the maintainer is the only human contributor, **solo mode** applies
+(owner decision, task T611):
+
+- The maintainer may merge their own PR once the required **`validate`** check
+  is green. No second approval is required, and code owner review is deferred.
+- The PR body carries a short self-review note: what changed, why it belongs,
+  and what would make it need a second reviewer later.
+- Still enforced: `validate` must pass, no force-push or deletion of `main`,
+  agents never hold an admin token, `MASTER_CONTEXT.md` is edited only by the
+  maintainer, and AI output stays `candidate` until a human promotes it.
+- Solo mode does **not** extend to any other contributor or agent: their PRs
+  still need the maintainer's review before merge.
+
+#### Leaving solo mode (when a second contributor joins)
+
+1. Turn off admin bypass for `main` ("Do not allow bypassing the above settings").
+2. Require 1 approving review and dismiss stale approvals on new commits.
+3. Turn on "Require review from Code Owners" and split `.github/CODEOWNERS` by folder.
+4. Keep `validate` required and require the branch to be up to date.
+5. Require conversation resolution before merge.
+6. Give new contributors write (not admin) access; confirm agent tokens are non-admin.
+7. Delete this "Solo mode" subsection and tick the ADR-0009 follow-up.
+8. Open a test PR as the new contributor and confirm it is blocked without review.
+
 ## 2. Agent swarms & access (important)
 
 If you run AI agents (local, hosted, or swarms) against this repo:
