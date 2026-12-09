@@ -41,6 +41,11 @@
 > manual workflow runs stay strict. The M8 manifest count (29 vs 30) was also fixed, and
 > `lean_close_book.py` now keeps it in step. No chunk or chunk-quality check changed.
 
+> **T901 archived gates (2026-12-09):** on the owner's choice, 68 one-off July 2026
+> packet, pilot, research-queue and multi-model ceremony validators are `archived` in
+> `.ai/control/validation_gate_lifecycle.yaml`. CI runs each only when a diff touches its
+> trigger paths; full and release runs still run all of them. The duplicate T411 entry is gone.
+
 > **T612 status refresh and campaign loose ends (2026-12-09):** This file had not been
 > updated since 2026-08-18. Merged since then on `main`: PR 199 (M8 Daniel closed,
 > 27/66, 2026-10-14), PR 200 (M8 Greek substrate licensing and provenance, OW-35,
@@ -2239,3 +2244,13 @@ push diffs run the prefinal (research) profile, which runs every validator and r
 the unfinished 66-book comparison prerequisites as promotion blockers. Manual workflow
 runs and `--require-generated-data` stay strict. M8 `model_manifest.yaml` now matches
 `marathon_progress.yaml` (35/66 after the 2 Corinthians, Hosea, Galatians, Joel and Amos closes), and `lean_close_book.py --refresh-progress` syncs it.
+
+## T901 archived one-off validation gates (2026-12-09)
+
+Status: complete, pending merge. Owner decision 2026-12-09 ("archive them, run only when
+touched"). 68 one-off July 2026 gates have status `archived` with an owner decision and
+trigger paths (each script, its tests, and the paths and helper scripts it reads). In
+`validate_all.py --ci-from` research runs they run only when the diff touches a trigger
+path. Local `validate_all.py`, `--require-generated-data`, strict CI and manual runs
+still run every gate. Chunk-quality, source, data, cross-repo and release gates stay
+active; 13 gates flagged for a closer look stay active. Nothing was deleted.

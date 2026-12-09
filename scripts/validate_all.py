@@ -465,6 +465,39 @@ def ci_allows_research(base_sha: str) -> bool:
     return True
 
 
+GATE_LIFECYCLE = ROOT / ".ai" / "control" / "validation_gate_lifecycle.yaml"
+
+
+def archived_gate_triggers(path: Path = GATE_LIFECYCLE) -> dict[str, list[str]]:
+    """Map each archived gate's script path to its trigger paths (owner decision, T901)."""
+    data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    return {
+        gate["command"]: list(gate["trigger_paths"])
+        for gate in data.get("tracked_gates") or []
+        if isinstance(gate, dict) and gate.get("status") == "archived"
+    }
+
+
+def _touches(path: str, triggers: list[str]) -> bool:
+    return any(path == trigger or path.startswith(trigger.rstrip("/") + "/") for trigger in triggers)
+
+
+def select_archived_gates(
+    gates: list[tuple[str, list[str]]], changed: list[str], archived: dict[str, list[str]]
+) -> tuple[list[tuple[str, list[str]]], list[str]]:
+    """Drop archived gates whose trigger paths the diff does not touch; return kept gates and skipped names."""
+    kept, skipped = [], []
+    for name, cmd in gates:
+        script = next((Path(part) for part in cmd[1:] if part.endswith(".py")), None)
+        rel = script.relative_to(ROOT).as_posix() if script is not None and script.is_absolute() else None
+        triggers = archived.get(rel) if rel else None
+        if triggers is not None and not any(_touches(path, triggers) for path in changed):
+            skipped.append(name)
+            continue
+        kept.append((name, cmd))
+    return kept, skipped
+
+
 def build_gates(*, research_ci: bool = False) -> list[tuple[str, list[str]]]:
     comparison_args = ["--research-ci"] if research_ci else []
     gates: list[tuple[str, list[str]]] = [
@@ -882,10 +915,6 @@ def build_gates(*, research_ci: bool = False) -> list[tuple[str, list[str]]]:
             [PY, str(ROOT / "scripts" / "validate_parallel_chunking_prompt_pack.py")],
         ),
         (
-            "validate_t411_cursor_batch_artifacts.py",
-            [PY, str(ROOT / "scripts" / "validate_t411_cursor_batch_artifacts.py")],
-        ),
-        (
             "validate_rust_observation_substrate.py",
             [PY, str(ROOT / "scripts" / "validate_rust_observation_substrate.py")],
         ),
@@ -1002,6 +1031,16 @@ def main(argv: list[str] | None = None) -> int:
             f"verification to enable them. Missing: {missing}. Skipped gates: {', '.join(sorted(skipped))}"
         )
     gates = build_gates(research_ci=True) if research_ci else build_gates()
+    if args.ci_from and research_ci:
+        changed = subprocess.check_output(
+            ["git", "diff", "--name-only", "--no-renames", args.ci_from, "HEAD"], cwd=ROOT, text=True
+        ).split()
+        gates, skipped = select_archived_gates(gates, changed, archived_gate_triggers())
+        if skipped:
+            print(
+                f"Archived gates not touched by this diff (owner decision 2026-12-09, T901; "
+                f"they run in full and release validation): {len(skipped)} skipped."
+            )
     for name, cmd in gates:
         result = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True)
         if result.returncode != 0:

@@ -1,0 +1,55 @@
+id: T901
+phase: phase_0
+title: Archive one-off July 2026 validation gates so CI runs them only when touched
+mode: implement
+status: in_progress
+owner: claude
+branch: claude/project-thread-gkm07q
+base_ref: origin/main
+summary: >-
+  Owner decision 2026-12-09: move 68 one-off July 2026 packet, pilot, research-queue and
+  multi-model ceremony validators to status archived in validation_gate_lifecycle.yaml.
+  validate_all runs them in full and release validation, and in CI only when a diff
+  touches their trigger paths. Remove the duplicate T411 gate entry. Chunk-quality,
+  source, data and release gates stay active.
+scope:
+  allowed_paths:
+    - scripts/validate_all.py
+    - scripts/validate_validation_gate_lifecycle.py
+    - .ai/control/validation_gate_lifecycle.yaml
+    - tests/test_archived_validation_gates.py
+    - docs/architecture/RESEARCH_CI_AND_PROMOTION.md
+    - ROADMAP_STATE.yaml
+    - .ai/control/PROJECT_STATUS.md
+    - .ai/control/roadmap_events.jsonl
+    - .ai/control/handoff_ledger.jsonl
+    - .ai/tasks/T901.task.yaml
+    - .ai/handoffs/T901/
+  forbidden_paths:
+    - data/raw/
+    - .ai/control/MASTER_CONTEXT.md
+    - .ai/scratch/multi_model_bible_chunking/
+runtime_language_preflight:
+  task_id: T901
+  touched_paths:
+    - scripts/validate_all.py
+    - scripts/validate_validation_gate_lifecycle.py
+  expected_input_size_or_record_count: "A changed-path list from git diff (tens of paths) and one small YAML manifest."
+  expected_runtime_or_memory_pressure: "Negligible: one YAML read and a prefix match per archived gate."
+  rust_trigger_match:
+    - repeated_gate_or_ci_hot_path
+  chosen_language: python_only_below_threshold
+  expected_rust_time_saved_or_reason_not_applicable: "Not applicable: gate selection is a tiny control-plane step."
+  interop_boundary: "No Rust boundary is added or changed."
+  python_fallback_or_wrapper_plan: "Python only; no Rust worker involved."
+  validation_plan:
+    - python -m pytest -q tests/test_archived_validation_gates.py tests/test_validation_gate_lifecycle.py
+    - python scripts/validate_all.py --ci-from <origin/main sha>
+  maintenance_tradeoffs: "Trigger paths were extracted from each script's path literals and imports; a hub file (ROADMAP_STATE, README, AI_FRONT_DOOR) edit no longer runs archived gates in CI, but local full runs still do."
+acceptance_criteria:
+  - "every archived gate has an owner decision, trigger paths and a lifecycle record"
+  - "no chunk-quality, source, data or release gate is archived"
+  - "full and release validation still run every gate"
+required_handoff: .ai/handoffs/T901/handoff.md
+created_at: "2026-12-09"
+updated_at: "2026-12-09"

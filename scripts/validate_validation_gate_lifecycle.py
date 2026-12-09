@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parent.parent
 LIFECYCLE = ROOT / ".ai" / "control" / "validation_gate_lifecycle.yaml"
 EXPANSION_CANDIDATES = ROOT / ".ai" / "control" / "validation_lifecycle_expansion_candidates.yaml"
 
-ALLOWED_STATUSES = {"active", "active_generated_data", "shadow", "superseded", "retired"}
+ALLOWED_STATUSES = {"active", "active_generated_data", "shadow", "superseded", "retired", "archived"}
 ALLOWED_MISSING_INPUT_BEHAVIOR = {
     "skip_when_ignored_generated_data_absent",
     "require_before_release",
@@ -173,6 +173,18 @@ def _validate_gate(gate: dict[str, Any], seen_ids: set[str], path: Path) -> str:
             )
     elif gate.get("missing_input_behavior") not in {None, "not_applicable"}:
         raise ValidationGateLifecycleError(f"{gate_id}.missing_input_behavior must be not_applicable outside generated-data gates")
+
+    if status == "archived":
+        # T901: an archived gate runs in full and release validation, and in CI only when a
+        # diff touches one of its trigger paths. It needs an owner decision and real triggers.
+        _require_string(gate.get("owner_decision"), f"{gate_id}.owner_decision")
+        triggers = _require_string_list(gate.get("trigger_paths"), f"{gate_id}.trigger_paths")
+        if command not in triggers:
+            raise ValidationGateLifecycleError(f"{gate_id}.trigger_paths must include its own command {command}")
+        if any(item.startswith(("/", "..")) or "\\" in item for item in triggers):
+            raise ValidationGateLifecycleError(f"{gate_id}.trigger_paths must be repository-relative")
+        if "ad_hoc_skip_without_lifecycle_record" not in non_auths:
+            raise ValidationGateLifecycleError(f"{gate_id}.non_authorizations must deny ad_hoc_skip_without_lifecycle_record")
 
     if status in {"superseded", "retired"}:
         replacement = gate.get("replacement_gate")

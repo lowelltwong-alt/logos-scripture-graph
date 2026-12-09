@@ -10,6 +10,8 @@ Research CI reports individual test prerequisites. These include absent archived
 
 M8 book-close checkpoint PRs also qualify for the research profile. They carry campaign state and logs, their pre-write snapshots, `sp_durable` evidence, completion receipts, book chunks and strategies, and the campaign README. None of these authorize output. Any M8 path that names promotion, gold, release or registry stays strict. A diff that touches only the multi-model chunking scratch tree and the campaign README is scope-checked against T423.
 
+Since T901 (2026-12-09) the owner has archived 68 one-off July 2026 validators (packets, pilots, research queues and multi-model ceremony). Each has status `archived` in `.ai/control/validation_gate_lifecycle.yaml` with its trigger paths. In research-profile CI an archived gate runs only when the diff touches one of its trigger paths. Strict CI, manual runs, `--require-generated-data` and a plain local `validate_all.py` run every gate.
+
 To validate promotion, run the `validate` workflow manually after selecting the exact branch or run this command in a checkout with the generated inputs:
 
 ```bash
