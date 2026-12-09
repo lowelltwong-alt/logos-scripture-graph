@@ -147,6 +147,18 @@ def resolve_layer_a(man, aid, ordinal, total_runs):
                 % (ordinal, suffixed.get(ordinal, "(none)")))
 
 
+def drop_mirrors(rows):
+    """A merged-close landing (campaign/close_kit/land_merged_lanes.py) copies each lane's launch row into
+    <book>_merged_close_attempt_receipts.jsonl and writes a completion row there, while the review receipts already hold
+    the run. The copy is a mirror of a run, not a run: a row of a *_merged_close_attempt_receipts.jsonl file is dropped
+    when its execution_id is carried by a row of another receipts file. A row with no such twin is kept (fail closed:
+    nothing is dropped on a guess). John close, 2026-12-08: the mirrors put each merged lane in the index three times."""
+    def mirror_file(r):
+        return str(r.get("_file", "")).replace("\\", "/").endswith("_merged_close_attempt_receipts.jsonl")
+    elsewhere = {r.get("execution_id") for r in rows if r.get("execution_id") and not mirror_file(r)}
+    return [r for r in rows if not (mirror_file(r) and r.get("execution_id") in elsewhere)]
+
+
 def build(book, write):
     bdir = SP / book
     rows = []
@@ -164,7 +176,7 @@ def build(book, write):
     # One row per EXECUTION: amending rows (completion, amendment, recovery note) are folded into the execution they
     # name by the shared fold and never become runs of their own (2026-09-24; before this a completion row was
     # counted as run N+1 of its job)
-    executions, _ = fold(read_receipts(sorted(bdir.rglob("*_attempt_receipts.jsonl"))))
+    executions, _ = fold(drop_mirrors(read_receipts(sorted(bdir.rglob("*_attempt_receipts.jsonl")))))
     executions = [r for r in executions if r.get("attempt_id")]
     total_runs = collections.Counter(r["attempt_id"] for r in executions)
     claimed = collections.defaultdict(set)

@@ -1,0 +1,96 @@
+{
+  "attempt_id": "john_close_proposer_a1",
+  "execution_id": "john_close_proposer_a1#e1",
+  "verdict": "delivered",
+  "deliverables": [
+    {
+      "name": "method_change_proposals.John.candidate.jsonl",
+      "path": "C:\\Users\\lowel\\AppData\\Local\\Temp\\claude\\7d39b8f3c29da5d9\\26cf239a-a933-471d-b666-1c084000cf2e\\scratchpad\\john_r\\john_close_D3\\method_change_proposals.John.candidate.jsonl",
+      "sha256": "2d5a6140d87eef51fc64e61831ac42ad6c95a9bdc30f878dd553046bbb866b05",
+      "bytes": 27358
+    },
+    {
+      "name": "proposer_notes.json",
+      "path": "C:\\Users\\lowel\\AppData\\Local\\Temp\\claude\\7d39b8f3c29da5d9\\26cf239a-a933-471d-b666-1c084000cf2e\\scratchpad\\john_r\\john_close_D3\\proposer_notes.json",
+      "sha256": "b813923d0a48b53eb3ff2e7d9c998a9837285bd58f0f5959572f5d10685fca29",
+      "bytes": 54312
+    }
+  ],
+  "verification": [
+    {
+      "claim": "5 proposals written: John-P01 NECESSARY, John-P02 USEFUL, John-P03 USEFUL, John-P04 NECESSARY, John-P05 USEFUL",
+      "how": "re-read of the written JSONL",
+      "result": "5 lines parse; ids John-P01..John-P05; not resumed from an earlier cursor (single run)"
+    },
+    {
+      "claim": "Brief and continuation contract match their pinned digests",
+      "how": "sha256sum before reading",
+      "result": "match (4341bbfa..., 4577a873...)"
+    },
+    {
+      "claim": "All 18 pinned inputs match their pinned sha256",
+      "how": "work/s01_hash.py; work/pinned_hashes.json",
+      "result": "18 of 18 match"
+    },
+    {
+      "claim": "All 124 manifest outputs re-hash to their manifest digests",
+      "how": "work/s04_packets.py; work/packets_read.json",
+      "result": "124 of 124, 0 mismatch; 80 read by field extract, 44 hashed only"
+    },
+    {
+      "claim": "Every number written into a proposal equals the measurement file it came from",
+      "how": "assertions in work/s18_gen.py against work/m09, m10, m13, m14, m15, m16 json before writing",
+      "result": "all assertions passed"
+    },
+    {
+      "claim": "Each proposal row has exactly the log's field set (the _fields of the schema row plus 'schema', as the Dan rows carry) and allowed enum values",
+      "how": "assertions in work/s18_gen.py against method_change_proposals.v1.jsonl row 0 and row Dan-P01",
+      "result": "5 of 5 pass"
+    },
+    {
+      "claim": "Every quotation in the evidence lists stands in its named source",
+      "how": "work/s19_verify_notes.py, whitespace-normalised substring over the digest-checked source",
+      "result": "28 of 28 found"
+    },
+    {
+      "claim": "Deliverables are UTF-8 with LF only",
+      "how": "byte check for CR in s19 and s20",
+      "result": "no CR byte"
+    },
+    {
+      "claim": "No proposal re-proposes an adjudicated item",
+      "how": "read the 8 Dan rows of the pinned log (the only adjudicated rows in it) and v8's change tables for 1Cor-P01..P06; flag keying recognised as Dan-P07 and not re-proposed",
+      "result": "no overlap found (INFERRED by reading)"
+    },
+    {
+      "claim": "Regex theme counts are heuristics",
+      "how": "predicates recorded in work/m14_tier.json and work/m09.json",
+      "result": "disclosed, not a reading of each entry"
+    },
+    {
+      "e19_selfreport": "I ran no listing and no glob, no existence check and no recursive search. Every file was opened by an exact path named in the brief or in the pinned manifest; Grep was run only on two single pinned files (the book strategy and the ledger) and on the close gate, each by exact path. One slip in process: a shell here-document created an empty file work/s12_nm.py (no code passed through it); the file was then written whole with the Write tool. Two harness-saved tool-result files of my own command output were read back by their exact paths."
+    }
+  ],
+  "unresolved_uncertainty": [
+    {
+      "what": "The pinned proposals log holds only the schema row and Dan-P01..P08; the 1Cor proposals are known here only from v8's own text, so a John proposal could overlap a refused part of a 1Cor proposal without this proposer seeing its reasons.",
+      "tier": "EXTRACTED (log rows) / INFERRED (overlap risk)"
+    },
+    {
+      "what": "FIXUP-5's record, the FIXUP-6 confirming lane, the boss lane deliverables and the strategy check deliverables were not readable (not pinned or not durable); John-P02 and John-P04 state where their evidence stops.",
+      "tier": "UNAVAILABLE"
+    },
+    {
+      "what": "FIXUP-3's tier-only share is not measured: its change record carries edits, not before and after strings.",
+      "tier": "UNAVAILABLE"
+    },
+    {
+      "what": "John-P03 compares John's agreement pool with Ezekiel's figure as the method record states it; schemas and the draft stage differ.",
+      "tier": "INFERRED"
+    },
+    {
+      "what": "Proposer, lanes and adjudicator-to-be share one model family (OW-25); this record is an accountable work summary, not independent proof.",
+      "tier": "EXTRACTED"
+    }
+  ]
+}

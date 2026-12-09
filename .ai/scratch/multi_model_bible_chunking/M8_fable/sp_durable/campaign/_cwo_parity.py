@@ -6,6 +6,8 @@ everything that names a book comes from the book's close parameters (constant CW
 TWO ADAPTERS, because a book's sweep tool writes one of two forms.
   orders    The sweep writes `orders` with hit counts and `rows_sha256` (Daniel). Exact orders need zero hits; the zone order
             runs the sweep's dispose tool and needs zero zone hits. Byte-for-byte the record Daniel's tool wrote.
+  lists     The sweep writes each order as a bare list of hits (John). Read as counters whose count is the list's length;
+            the same hand-record rule applies. Added 2026-12-08.
   counters  The sweep writes one block per order with a counter and a `list` (1 Corinthians). Every counter must be zero, or
             be cleared by a pinned hand record that binds that counter's exact hit list by digest with residual 0. A mechanical
             class is never a clearance. Without that record a nonzero counter is RESIDUAL and the status is RED.
@@ -102,7 +104,10 @@ def counters_arm(K, sweep, hand, csha):
     orders = hand.get("orders") or {} if hand and hand.get("corpus_sha256") == csha else {}
     for key, field in K["counters"]:
         block = sweep[key]
-        n, hits = block[field], block.get("list") or []
+        if K["adapter"] == "lists":  # John: the order is a bare list of hits
+            n, hits = len(block), block
+        else:
+            n, hits = block[field], block.get("list") or []
         e = orders.get(key) or {}
         cleared = bool(n) and e.get("hits") == n and e.get("hits_sha256") == hits_digest(hits) and e.get("residual") == 0
         parity[key] = {"arm": "exact", "method": "%s over the corpus" % K["sweep_tool"], "hit_count": n,
@@ -116,7 +121,7 @@ def counters_arm(K, sweep, hand, csha):
 
 def compute(tmp, a, bk, C):
     K, corpus_name = C["CWO"], C["CORPUS"]
-    if K.get("adapter") not in ("orders", "counters"):
+    if K.get("adapter") not in ("orders", "counters", "lists"):
         raise SystemExit("REFUSED: unknown sweep adapter %r" % K.get("adapter"))
     corpus = bk / corpus_name
     stem = corpus_name.replace(".jsonl", "")
@@ -184,7 +189,7 @@ def compute(tmp, a, bk, C):
         "law": "E-18: every corpus-wide order checked again as its own sweep over the corpus being closed",
         "limits": K["limits"],
     }
-    if K["adapter"] == "counters":
+    if K["adapter"] in ("counters", "lists"):
         rec["hand_record"] = hand_ref if isinstance(hand_ref, dict) else "UNAVAILABLE: no hand record is named in the parameters"
     return rec, side
 

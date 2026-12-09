@@ -1,0 +1,280 @@
+{
+ "schema": "m8_controlling_queue.v1",
+ "book": "John",
+ "for_execution": "john_controlling_rulings_r1_a1#e1",
+ "status": "PROPOSALS by the orchestrator (claude-opus-5-5, OW-25); the controlling execution rules on each id",
+ "s1_deliverable": {
+  "path": "sp_durable/John/review/john_writer_wave_spot_review_S1.json",
+  "sha256": "237f8dace9d8174465f630daeb36b04059d4a440148aa071786b56c03f89dd8b",
+  "execution": "john_writer_wave_spot_review_s1_a1#e1",
+  "verdict": "fit_with_changes"
+ },
+ "rows_under_review": {
+  "path": "C:\\wt\\logos-t423-m8-fable\\.ai\\scratch\\multi_model_bible_chunking\\M8_fable\\sp_durable\\John\\writer\\draft_rows_combined.jsonl",
+  "sha256": "6ac79882d151e4f997cca29f898837bf08d15081c5387e50f7fc370b29e644b0"
+ },
+ "measured_context": {
+  "s1_findings_by_severity": {
+   "major": 2,
+   "minor": 9,
+   "note": 5
+  },
+  "books_closed": "28/66 (1 Corinthians closed; John open, the second book of the OW-36 queue)"
+ },
+ "items": [
+  {
+   "id": "S1-01",
+   "proposal": "ratify. In W8-001..007 and W8-013..018 (S1's list), rewrite the boundary_rationale (and any rival-rejection sentence) so that the text signal is the grammatical agent of the seam and the RP pilcrow is reported as '(MEASURED; informs only)', per book_strategy_John.md section 8 rule 3. A rival is rejected on a text reason, never because a pilcrow 'marks' something. Spans, parents and unit_type do not change: S1 found a text signal in every row.",
+   "route": "author_fixup:W8",
+   "s1_finding": {
+    "id": "S1-01",
+    "severity": "major",
+    "row_or_artifact": "W8-001,002,003,004,005,006,007,013,014,015,016,017,018",
+    "claim": "W8 frames seams with the RP pilcrow as grammatical agent ('X-Y opens at the RP pilcrow at X', 'RP pilcrow at 19:23 ... marks the close seam', rivals rejected 'because the RP pilcrow at 18:25 marks the return') with no inform-only wording, against book_strategy_John.md section 8 rule 3. Every row also gives a text signal, so placement stands.",
+    "evidence": "work\\markdrive.py -> work\\markdrive_out.json (13 W8 rows); seams 17:26/18:1, 18:27/18:28, 19:16/19:17, 19:30/19:31, 19:42/20:1 read in work\\seams_out.json",
+    "suggested_fix": "make the text signal the agent and tag the pilcrow '(MEASURED, informs)'; rephrase rival rejections on the text reason",
+    "route": "fixup:W8"
+   }
+  },
+  {
+   "id": "S1-02",
+   "proposal": "ratify. In W8-005, 007, 008, 009, 010, 012, 014, 016 and 018, tag each claim in boundary_rationale with its evidence tier (section 8 rule 8); RP Greek quoted from the witness is TRANSCRIBED. Only boundary_rationale changes.",
+   "route": "author_fixup:W8",
+   "s1_finding": {
+    "id": "S1-02",
+    "severity": "major",
+    "row_or_artifact": "W8-005,W8-007,W8-008,W8-009,W8-010,W8-012,W8-014,W8-016,W8-018",
+    "claim": "W8 boundary_rationale fields carry no evidence-tier tag (rule 8); W8 tiers live only in observed_substrate_signals, and Greek quotes in W8 rationales are untagged (should be TRANSCRIBED).",
+    "evidence": "work\\markdrive_out.json rationale_without_tier (9 rows); work\\sample_out.json rationale_no_tier",
+    "suggested_fix": "tag each rationale claim EXTRACTED/TRANSCRIBED/INFERRED as the other parts do",
+    "route": "fixup:W8"
+   }
+  },
+  {
+   "id": "S1-03",
+   "proposal": "ratify as TF-1. check_register.py gains a mark-as-agent pattern: a mark noun (pilcrow, paragraph mark, sign, chapter or verse division) as the subject of opens/marks/sets/begins/closes/decides/drives with no 'informs' wording in the same sentence. Fixture: plant positive and negative sentences; on the installed draft, report the count (S1 measured 13 W8 rows). This only adds flags, so no HARD gate weakens. Installed by receipt before FIXUP-1.",
+   "route": "tool_fix",
+   "s1_finding": {
+    "id": "S1-03",
+    "severity": "minor",
+    "row_or_artifact": "SP\\John\\tools\\check_register.py",
+    "claim": "check_register raised 0 flags on W8 although 13 W8 rows use mark-as-agent phrasing; the register gate does not cover section 8 rule 3.",
+    "evidence": "suite report: register flags only in W5 (12); markdrive_out.json",
+    "suggested_fix": "add a mark-as-agent pattern (mark noun as subject of opens/marks/sets/begins without inform wording)",
+    "route": "tool_fix"
+   }
+  },
+  {
+   "id": "S1-04",
+   "proposal": "ratify_with_changes as TF-2. run_validator_suite.py reports refs_mirror's worklist length beside triage_flags, as a separate field (e.g. worklists.refs_mirror). The meaning of triage_flags stays unchanged, so earlier figures stay comparable. Fixture: a slice with a known number of unmirrored citations reports that number.",
+   "route": "tool_fix",
+   "s1_finding": {
+    "id": "S1-04",
+    "severity": "minor",
+    "row_or_artifact": "SP\\John\\tools\\run_validator_suite.py",
+    "claim": "triage_flags=56 sums flag_count over members (line 126); refs_mirror has no flag_count, so its 97-citation worklist (W5 45, W6 52; AT_SEAM 30, IN_SPAN 67) is excluded from the headline number.",
+    "evidence": "work\\suite_rows.jsonl.validator_report.json; 56 = universals 44 + register 12",
+    "suggested_fix": "give refs_mirror a flag_count (worklist length) or report it beside triage_flags",
+    "route": "tool_fix"
+   }
+  },
+  {
+   "id": "S1-05",
+   "proposal": "ratify. check_refs_mirror.py's own contract (its docstring) requires every verse argued in prose to appear in boundary_evidence_refs, with no IN_SPAN exception, and W1-W4 and W7-W9 already have an empty worklist. W5 mirrors all 45 citations by adding refs only (no prose change); afterwards its worklist is 0. This also settles S1's IN_SPAN uncertainty.",
+   "route": "author_fixup:W5",
+   "s1_finding": {
+    "id": "S1-05",
+    "severity": "minor",
+    "row_or_artifact": "W5 (45 citations)",
+    "claim": "W5 prose cites verses (e.g. W5-001 9:4, 9:5; W5-002 9:7, 9:10) that are not mirrored in boundary_evidence_refs.",
+    "evidence": "refs_mirror worklist in the suite report",
+    "suggested_fix": "mirror at least the AT_SEAM citations or record why they are context only",
+    "route": "fixup:W5"
+   }
+  },
+  {
+   "id": "S1-06",
+   "proposal": "ratify, as S1-05: W6 mirrors all 52 citations by adding refs only; its worklist ends at 0.",
+   "route": "author_fixup:W6",
+   "s1_finding": {
+    "id": "S1-06",
+    "severity": "minor",
+    "row_or_artifact": "W6 (52 citations)",
+    "claim": "W6 prose cites verses (e.g. W6-003 11:12, 11:14-15, 11:15) that are not mirrored in boundary_evidence_refs.",
+    "evidence": "refs_mirror worklist in the suite report",
+    "suggested_fix": "mirror at least the AT_SEAM citations or record why they are context only",
+    "route": "fixup:W6"
+   }
+  },
+  {
+   "id": "S1-07",
+   "proposal": "ratify. In W4-003, W4-006 and W4-010, retag the three interpretive claims S1 quotes as EXTRACTED (a wording read from the text) or INFERRED (a reading). [MEASURED] stays only on counts and byte facts.",
+   "route": "author_fixup:W4",
+   "s1_finding": {
+    "id": "S1-07",
+    "severity": "minor",
+    "row_or_artifact": "W4-003,W4-006,W4-010",
+    "claim": "Interpretive onset claims are tagged [MEASURED] ('opens the mid-feast parent [MEASURED]', 'a text-driven seam [MEASURED]', '8:1 pairs it [MEASURED]').",
+    "evidence": "row prose read in work\\seams_out.json and the targeted read of W4-010",
+    "suggested_fix": "retag EXTRACTED (wording) or INFERRED (reading)",
+    "route": "fixup:W4"
+   }
+  },
+  {
+   "id": "S1-08",
+   "proposal": "ratify. In W5-001, 002, 003, 007, 009, 010 and 012, remove the workflow referents (strategy section citations, 'device inventory'/'inventory', 'pmarks', 'the next row') and state the text reason instead. Tag W5-012's 'Boundary rival: none stronger on either edge.' as [INFERRED]. Only prose fields change.",
+   "route": "author_fixup:W5",
+   "s1_finding": {
+    "id": "S1-08",
+    "severity": "minor",
+    "row_or_artifact": "W5-001,002,003,007,009,010,012",
+    "claim": "Register leaks into public prose: strategy section citations (6), 'device inventory'/'inventory' (2), staged file stem 'pmarks' (2), 'the next row' (2 classes on one span); W5-012 'Boundary rival: none stronger on either edge.' is untagged.",
+    "evidence": "suite register member R00-R11; universals U18",
+    "suggested_fix": "drop workflow referents; state the text reason; tag the rival judgment [INFERRED]",
+    "route": "fixup:W5"
+   }
+  },
+  {
+   "id": "S1-09",
+   "proposal": "ratify_with_changes. Regrade W8-005, 013, 014 and 015 to medium unless the author names, with a tier tag, a formula, place change or time change at the onset; a pilcrow plus resumption is not enough. In W8-017, disclose the 19:35 grade-C narrator-aside reading (section 7: it may stand as a narrator_comment row) without changing the span; the split question goes to Fable's end review. No grade is raised anywhere.",
+   "route": "author_fixup:W8",
+   "s1_finding": {
+    "id": "S1-09",
+    "severity": "minor",
+    "row_or_artifact": "W8-005,W8-013,W8-014,W8-015",
+    "claim": "W8 grades 8 of 18 rows high and none medium_low/low; four highs rest on a pilcrow plus resumption or a new actor inside a continuing scene, and 19:35 carries a grade C reading inside W8-017.",
+    "evidence": "confidence census by part (work\\s1_out.json/rowtable.json); seam edge text",
+    "suggested_fix": "regrade to medium where the onset has no formula, place or time change",
+    "route": "fixup:W8"
+   }
+  },
+  {
+   "id": "S1-10",
+   "proposal": "ratify. W7-014 (15:12-17) is regraded to medium unless a stronger tier-tagged text signal is named; the INFERRED inclusio alone does not carry high.",
+   "route": "author_fixup:W7",
+   "s1_finding": {
+    "id": "S1-10",
+    "severity": "minor",
+    "row_or_artifact": "W7-014",
+    "claim": "High confidence on 15:12-17 rests on an INFERRED inclusio inside a discourse with no speaker change.",
+    "evidence": "row prose; confidence census",
+    "suggested_fix": "regrade to medium or name a stronger text signal",
+    "route": "fixup:W7"
+   }
+  },
+  {
+   "id": "S1-11",
+   "proposal": "ratify_with_changes as TF-3. check_universals.py adds 'arrest' (and its inflections) to EST_ALLOW, and masks the exact phrases 'read-only' and 'informs only'/'inform only', the wording section 8 rule 3 requires. It skips ordinal labels inside boundary_evidence_refs. Why it cannot hide a real defect: only these exact strings are masked. Fixture: bare 'only', 'none', 'every' and a real '-est' superlative in prose still flag, and the three masked forms do not. Report claims_seen and flags before and after on the installed draft.",
+   "route": "tool_fix",
+   "s1_finding": {
+    "id": "S1-11",
+    "severity": "minor",
+    "row_or_artifact": "SP\\John\\tools\\check_universals.py",
+    "claim": "False positives: '-est' rule matches 'arrest' (U30,U32,U33); 'read-only' and 'inform only' match 'only' (U03,U19-U21,U40-U42); ordinal ref labels ('first made', 'speaks last').",
+    "evidence": "flags_dump U-items; EST_ALLOW at check_universals lines 68-85 has no 'arrest'",
+    "suggested_fix": "add 'arrest' to EST_ALLOW; mask 'read-only'; skip boundary_evidence_refs labels",
+    "route": "tool_fix"
+   }
+  },
+  {
+   "id": "S1-12",
+   "proposal": "close, no order. Gate 10 is the binding ngram7 gate and is GREEN (worst reuse 9). The 29 grams at gate 7 are disclosure templates inside one part each. A fix-up author may vary that wording only in rows the author already touches; nothing is reworded for ngram7 alone.",
+   "route": "orchestrator",
+   "s1_finding": {
+    "id": "S1-12",
+    "severity": "note",
+    "row_or_artifact": "book-wide",
+    "claim": "At gate 7, ngram7 finds 29 grams of 7+ rows, all inside one part each and all mark/witness disclosure templates; gate 10 is GREEN (worst reuse 9).",
+    "evidence": "work\\tool_ngram7_*.txt",
+    "suggested_fix": "keep the disclosure; move the repeated mark/witness census into device_notes or observed_substrate_signals tokens, or phrase it per row; not a register defect",
+    "route": "orchestrator_cwo"
+   }
+  },
+  {
+   "id": "S1-13",
+   "proposal": "adopt as an orchestrator procedure with no tool change: every per-slice validator run passes --book-index (S1 showed all nine parts GREEN with it). The S2 brief and the fix-up landing script must pass it.",
+   "route": "orchestrator",
+   "s1_finding": {
+    "id": "S1-13",
+    "severity": "note",
+    "row_or_artifact": "SP\\John\\writer_lanes\\_validate_writer_part_john.py",
+    "claim": "Run per slice without --book-index, W2-W9 go RED on chunk_index_in_book only (non-index problems 0); with --book-index all nine are GREEN.",
+    "evidence": "work\\tool_validator_*.txt",
+    "suggested_fix": "always pass --book-index for slices, or infer the offset",
+    "route": "tool_fix"
+   }
+  },
+  {
+   "id": "S1-14",
+   "proposal": "close, no order. The density gap is INFERRED on S1's own filter (U-UNIVERSALS-COUNT); S1 shows no drift, and a cure would reintroduce universals flags.",
+   "route": "orchestrator",
+   "s1_finding": {
+    "id": "S1-14",
+    "severity": "note",
+    "row_or_artifact": "W2,W3,W4,W7,W8,W9",
+    "claim": "Universal vocabulary is 20-40x sparser in W3/W4/W7 than in W1/W5/W6 (counted claims W3 1, W7 0, W4 4 vs W6 25). Sampled avoidance sentences are precise (Q8), so no drift is shown; the pattern is INFERRED only.",
+    "evidence": "work\\univ_audit.py -> work\\univ_audit.json; Q8 items",
+    "suggested_fix": "none now; a cure that re-adds 'only/none' would bring universals flags back",
+    "route": "orchestrator_cwo"
+   }
+  },
+  {
+   "id": "S1-15",
+   "proposal": "ratify. In W4-017, name RP before the rp: run, so that the sentence no longer reads as if both runs were SBLGNT. Bytes unchanged.",
+   "route": "author_fixup:W4",
+   "s1_finding": {
+    "id": "S1-15",
+    "severity": "note",
+    "row_or_artifact": "W4-017",
+    "claim": "'SBLGNT reads X (sbl:..) and <RP run> (rp:..)' is byte-correct but reads as if both runs were SBLGNT.",
+    "evidence": "bytes check 0 defects; prose read",
+    "suggested_fix": "name RP before the rp run",
+    "route": "fixup:W4"
+   }
+  },
+  {
+   "id": "S1-16",
+   "proposal": "defer to Fable's end review (OW-28). The questions are: the 10:1 double amen, the 12:44-50 detached discourse, the 14:31/15:1 aporia, the 19:35 narrator comment and the absolute ego eimi class, plus claim-arm and family membership from the plan. No fix-up order; each row keeps its disclosure.",
+   "route": "fable_end_review",
+   "s1_finding": {
+    "id": "S1-16",
+    "severity": "note",
+    "row_or_artifact": "W5-007,W6-022,W7-012/013,W8-017,W5-002",
+    "claim": "Frontier questions for the end review: 10:1 double amen, 12:44-50 detached discourse, 14:31/15:1 aporia, 19:35 narrator comment, absolute ego eimi class; plus claim-arm and family membership from the plan.",
+    "evidence": "seams entries marked for_fable",
+    "suggested_fix": "carry to the Fable end review (OW-28)",
+    "route": "fable_end_review"
+   }
+  },
+  {
+   "id": "S1-ROUTING",
+   "proposal": "One FIXUP-1 lane per part with orders: W8 (S1-01, S1-02, S1-09), W5 (S1-05, S1-08), W6 (S1-06), W4 (S1-07, S1-15) and W7 (S1-10). W1, W2, W3 and W9 get none. At most three lanes are in flight; W8 launches first because it carries both majors. Each author changes only the fields and rows named. Spans, parents and tiling stay fixed, and no confidence is raised.",
+   "route": "orchestrator"
+  },
+  {
+   "id": "U-UNIVERSALS-COUNT",
+   "proposal": "After TF-3, the orchestrator reports the tool's own claims_seen and flags per part (MEASURED). S1's 76-versus-51 difference stays an S1-side filter difference, and no order rests on S1's own filter.",
+   "route": "orchestrator"
+  },
+  {
+   "id": "U-SCRUTINY-LIST",
+   "proposal": "S2 re-derives the ten scrutiny targets from book_strategy_John.md section 7 verbatim, from the pinned bytes, and checks that coverage holds against that list rather than against S1's rebuilt one.",
+   "route": "s2"
+  },
+  {
+   "id": "U-SEAM-EDGES",
+   "proposal": "S2 reads in full at least 15 rows that S1 did not sample, drawn across all nine parts, besides the fixed-up rows. This addresses S1's limit of reading the edge sentences only.",
+   "route": "s2"
+  },
+  {
+   "id": "U-E19-S1",
+   "proposal": "S1 disclosed one Grep on the John directory with a glob filter limited to three brief-named files. Every file it could reach was a pinned input, so the findings stand. The slip goes to the E-19 slip-pattern ledger entry (W5, W4, W8, S1), and the S2 brief repeats the no-glob law with this case named.",
+   "route": "orchestrator"
+  },
+  {
+   "id": "GATE-E1",
+   "proposal": "tool_fixes_before_fixup: TF-1 (S1-03), TF-2 (S1-04) and TF-3 (S1-11), each fixture-tested and installed by receipt. fixup_may_launch: true once the three are installed. fixup_parts: W4, W5, W6, W7 and W8. s2_conditions: the suite GREEN on the applied draft with --book-index; tiling 879/879; ngram7 GREEN at gate 10; the refs_mirror worklist 0; TF-1 mark-as-agent flags 0 on W8; Greek bytes 0 defects; S2 re-derives the scrutiny list and does its full reads. primaries_may_launch: false until S2 records fit (the primaries are the two blind lanes plus the ORIGINAL_LANGUAGE_OR_VERSIONAL lane, section 11).",
+   "route": "orchestrator"
+  }
+ ]
+}

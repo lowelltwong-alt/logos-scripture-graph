@@ -1,0 +1,85 @@
+{
+ "item_20": {
+  "fit_to_accept": true,
+  "reservations": [
+   "WEB terms are unstated in every pinned file; lane-quoted 'World English Bible (public domain)' is REPORTED only - a publication blocker for the owner, disclosed in section 8",
+   "line 20109 'held outside the tree' is stale: the superseding e2 audit is in SP/John/review",
+   "mechanical substitutions degrade reading ('a entry', 'a working file -> a working file', 'evidence-evidence grade', '[counted]' for MEASURED)",
+   "Fable post-flight audit DEFERRED (OW-28)"
+  ],
+  "findings": [
+   "gen_scholar_record --check IDENTICAL (sha 756e659e..., 1518469 bytes); check_scholar_record --check PASS 15/15",
+   "the record binds the corpus: line 21732 carries rows_v1_final sha 4687702e...",
+   "6 units read (19:38-42, 8:39-47, 4:43-45, 9:1-7, 11:7-10, 11:11-16): grounds stated in the units' own terms with readers' claims and counter-evidence visible; a dissenting scholar can find the evidence against each row",
+   "11:11-16: the audit's low finding on 'a verse that opens on a sequence formula' stands as loose wording (11:11 opens Ταῦτα εἶπεν)",
+   "WEB term gap is printed in section 8 (line 21946) where a publisher would see it"
+  ],
+  "checks_i_ran": [
+   "gen_scholar_record.py --check",
+   "check_scholar_record.py --check",
+   "ranged reads of the 6 named units",
+   "targeted line reads 20109, 21732, 21946, section 8"
+  ]
+ },
+ "item_21": {
+  "fit_to_accept": true,
+  "reservations": [
+   "most v9 changes describe rather than prevent: P01/P02 add tool refusals that would have caught earlier defects only if built (untried); P03 is measurement only; P04 restates an owner rule plus an untried lander refusal; P05 opens a question",
+   "the checker cannot catch whether an untried control is ever built, nor the semantic truth of adopted text"
+  ],
+  "findings": [
+   "gen_method_v9 --check MATCH in place and in the copy",
+   "copy checker on v9: plain VERDICT PASS, --selftest PASS; record differs from shipped method_record_check.v9.json in 0 fields",
+   "v9 carries the 5 adopted changes, [pre-writer] markers on section 5 items 1-5 and section 7 rule 3, question 12, and the section 19 pointer",
+   "P05 took question 12, which v8 notes 1Cor-P06's deferred question 12 had been left without - possible future numbering collision (low)"
+  ],
+  "checks_i_ran": [
+   "gen_method_v9.py --check",
+   "copy of check_method_record.py BIBLE_CHUNKING_METHOD.v9.md (plain, --selftest) in OUT\\work\\m8copy",
+   "v8->v9 diff (work/v8_v9_diff.txt)"
+  ]
+ },
+ "item_22": {
+  "fit_to_accept": true,
+  "feed_sha256": "002a5308df7f38c20645f641771785cc1257d05786ff8dcd2908a17d6cd6ca55",
+  "reservations": [
+   "15 linked pairs are possible_inconsistency_unruled; the close has not ruled them. This lane's per-pair reading (NQ-1) finds a stated reason for each difference and no inconsistency that would mislead; the README defers them to the end review",
+   "concern_type labelled MEASURED though rule-derived (low)",
+   "feed row M8-John-033 (W3-005) why_low_confidence carries a licence sentence (low)"
+  ],
+  "findings": [
+   "feed 35 rows (33 medium_low, 2 low) = exactly the corpus low/medium_low rows",
+   "dimensions: 153 units, 282 open questions (217 packet, 44 routed, 21 ruling), 387 linkages; treated differently 295 (67 standing_after_controlling_ruling, 70 different_recorded_kind, 143 no_packet_alleges, 15 possible_inconsistency_unruled), same 92; hardness 31/79/43; blast 28/209/24/21 - README's MEASURED counts all match",
+   "judged hardness and linkage statements are labelled JUDGED_BY_RULE / not_a_measurement - no judgement carried as measurement except the concern_type label",
+   "the 6 returned rows are graded high or medium and none is in the feed, as the README says",
+   "ids read: 016=W2-007, 023=W2-014, 033=W3-005, 088=W6-013, 148=W9-007, plus all NQ-1 pair rows"
+  ],
+  "checks_i_ran": [
+   "gen_atlas_rows.py --check (DETERMINISTIC: MATCH)",
+   "check_atlas_rows.py --out-root OUT\\work\\atlas (PASS) and --selftest (PASS)",
+   "sha256 of atlas_candidate_feed_rows.jsonl",
+   "README count audit by script"
+  ]
+ },
+ "item_23": {
+  "fit_to_accept": true,
+  "reservations": [
+   "one adjudicator on the proposer's model family (OW-19: one voice)",
+   "METHOD_PROPOSER_BRIEF.md not read; scope judged from the P-texts (ASSUMED in scope)",
+   "weakest ADOPTs chosen: P04 (restates an owner rule; durability figure dated 'when the manifest was built' and since moved by the merged manifest) and P01 (untried control rated NECESSARY; '8 phrases of the form before the writers run' is loose: 4 exact, 7 variants in v8)"
+  ],
+  "findings": [
+   "5 ADOPT (P01 NECESSARY, P02-P05 USEFUL), 0 REJECT, 0 DEFER; all 5 adopted narrowed or corrected; P04 rating lowered NECESSARY->USEFUL",
+   "gen_proposals_adjudicated --check MATCH; adopted_text_differs_from_proposal true for all 5 equals the measured adopted!=change; adopted_text_differs transcribed faithfully; grader_fallback = OW-25",
+   "evidence_from_this_book tested: T1 primary routing names neither W2-001 nor W3-002 (holds, MEASURED); T2 PR-13 quote present (holds)",
+   "adjudicator evidence_checks tested: W2-001/W3-002 as boss returns (confirmed, e1 overall.returned_rows); T3 not_matching holds for the close-lanes manifest (dated statement accurate)",
+   "each adopted_text appears exactly once in v9 and not in v8"
+  ],
+  "checks_i_ran": [
+   "gen_proposals_adjudicated.py --check",
+   "candidate vs adjudicated field diff",
+   "adopted_text substring counts in v8/v9",
+   "T1-T3 citation tests by script"
+  ]
+ }
+}

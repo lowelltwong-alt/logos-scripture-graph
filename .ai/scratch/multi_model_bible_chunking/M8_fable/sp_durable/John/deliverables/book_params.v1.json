@@ -1,0 +1,95 @@
+{
+ "schema": "m8_atlas_book_params.v1",
+ "book": "John",
+ "what": "Every book-specific name, path, digest and pattern the three atlas tools use. A later book supplies its own copy of this file; the scripts hold none of these values.",
+ "record_prefix": "sp_durable/John/",
+ "chunk_id_format": "M8-John-%03d",
+ "schema_prefix": "john",
+ "outputs": {
+  "feed": "deliverables/atlas_candidate_feed_rows.jsonl",
+  "dimensions": "deliverables/John_atlas_dimensions.v1.jsonl",
+  "sidecar": "sidecar_src_john.jsonl",
+  "sidecar_derivation": "deliverables/John_sidecar_derivation.v1.jsonl",
+  "check_record": "deliverables/atlas_rows_check.v1.json"
+ },
+ "pins": {
+  "rows_v1_final.jsonl": "4687702e3be91dc59265a7aab0dcfa11eba021d08b5451b4a5784845675478d6",
+  "close/john_landed_outputs_manifest.frozen_for_close_lanes.v1.json": "4232c94cc95454ea0220666d73ca2b2f5dc0ab98c6cbc15481358ead5c36fb90",
+  "fable_end_review/routed_items.v1.jsonl": "63e9d3f33939f4e1a305fd5a95e14d592214a408646b0cc3e5a401fd674d2f44",
+  "John_rp.txt": "8e426d949d31c8a6a3d036ee3e18393aa5b9890d64ab5f73b95ae350a30965b1",
+  "John_sbl.txt": "b6ee7075a4634b09ac06de69ae753f97f8d68c2da37d84f184e5396144c30194",
+  "John_web_clean.txt": "d05ef3d3f5081ab96f1a2f0f107f87ba5d7386776b8e142c7f6b207064043501",
+  "pmarks_John.json": "4ad334ef40c71e4c9b16d4aa1ff8444539d941bc9f0266f52b07755217c098eb",
+  "john_device_inventory.json": "e87fa3e45efe73937d7fd6774a7c27a45ae827b61d2fa2a7ca4e2957c3ecfb4e",
+  "review/john_boss_audit.v1.json": "802c775fa3f7ba1af89b5c4473711eebcfb76a8e16d1cecf4e4fbe66598d02f9",
+  "review/john_controlling_agent_rulings_r1_e1.v1.json": "bd6f7e27d12bb4d7560831cc39c9bad1a7511b4721b5588381f7a80e69506998",
+  "review/john_controlling_agent_rulings_r2_e1.v1.json": "ef4c081f8c4220fcd21c38ca2f0b3356814cd30852389fcacecae04a790ad0ee",
+  "review/john_controlling_agent_rulings_r3_e1.v1.json": "2fe08a21fb0002e6b34f359f287bf248df8113827e19f6219a74e9b2275c6fe2",
+  "review/john_primary_round_routing.v1.json": "8543f661b355977d35c641b935564efae7fce2fcca551e99777a223fb2eeae45",
+  "review/john_boss_round_routing.v1.json": "0212ceb9710aed43e73d43f27a56b7daa80682ae63a538674a3f16c1a68f5a32"
+ },
+ "inputs": {
+  "rows": "rows_v1_final.jsonl",
+  "manifest": "close/john_landed_outputs_manifest.frozen_for_close_lanes.v1.json",
+  "routed": "fable_end_review/routed_items.v1.jsonl",
+  "primary_witness": "John_rp.txt",
+  "english_witness": "John_web_clean.txt",
+  "marks": "pmarks_John.json",
+  "inventory": "john_device_inventory.json"
+ },
+ "witness_format": {
+  "primary_ref_regex": "^John\\.(\\d+)\\.(\\d+)$",
+  "ref_format": "John.%d.%d",
+  "english_heading_regex": "^===== JOHN (\\d+) =====",
+  "english_verse_regex": "^\\[v\\] (\\d+)\\b"
+ },
+ "numbering": {
+  "statement_path": ["numbering", "statement"],
+  "statement_prefix": "offset zero, NOT identity: WEB and RP print the same 879 verses in 21 chapters",
+  "face_path": ["numbering_face"],
+  "face": "WEB",
+  "english_to_primary": [],
+  "note": "WEB and RP print the same verses at the same refs, so no conversion rule applies; SBLGNT lacks 5:4 (recorded as a witness zone below)."
+ },
+ "rulings": [
+  {"label": "r1", "path": "review/john_controlling_agent_rulings_r1_e1.v1.json"},
+  {"label": "r2", "path": "review/john_controlling_agent_rulings_r2_e1.v1.json"},
+  {"label": "r3", "path": "review/john_controlling_agent_rulings_r3_e1.v1.json"},
+  {"label": "primary_routing", "path": "review/john_primary_round_routing.v1.json"},
+  {"label": "boss_routing", "path": "review/john_boss_round_routing.v1.json"}
+ ],
+ "final_audit": {"path": "review/john_boss_audit.v1.json", "rows_key": "rows", "unit_field": "row", "findings_key": "findings", "slice_field": "lane"},
+ "packet_kinds": {
+  "blind_lane": {"name_regex": "^final_(CR|LF|OL)_c\\d\\d_e\\d+\\.json$", "lanes": ["CR", "LF", "OL"], "items_key": "items", "unit_field": "row_id"},
+  "later_round": {"name_regex": "^john_(?:writer_wave_spot_review_S\\d|fixup\\d?_wave_review_S\\d|fixup\\d_confirm_FX\\dC)\\.json$", "finding_keys": ["new_findings", "findings"], "changes_key": "changes_required"}
+ },
+ "open_item_keys": ["unresolved_uncertainty", "escalations"],
+ "open_item_keys_not_carried": {"unresolved_uncertainty_bearing": "a reviewer's note on whether an earlier round's uncertainty still bears and how it was checked; it restates an earlier open item rather than raising one, so it is counted in the header and not carried as an open question"},
+ "selection": ["low", "medium_low"],
+ "review_state_map": {"candidate_review_complete": "accepted_candidate"},
+ "feed_constants": {"model_id": "M8_fable", "proposed_atlas_action": "consider_only", "atlas_promotion_authority": "none"},
+ "device_lists": [
+  {"source": "inventory", "path": ["formulae", "*", "verses_rp"], "key": "formula:{name}"}
+ ],
+ "seam_marks": {
+  "counted": [{"source": "marks", "path": ["rp_paragraph_starts"], "position": "at_onset_verse", "name": "primary_witness_paragraph_start"}],
+  "recorded_not_counted": [{"source": "marks", "path": ["web_paragraph_starts"], "position": "at_onset_verse", "name": "english_witness_paragraph_start"}],
+  "note": "The book strategy rules that an RP pilcrow informs and never decides; WEB paragraphing is translation formatting. Presence is recorded, not strength."
+ },
+ "witness_zones": [
+  {"name": "verse_absent_in_secondary_witness", "source": "marks", "path": ["sbl_absent_verses"]},
+  {"name": "text_critical_passage_bracketed_in_secondary_witness", "source": "inventory", "path": ["totals", "pa", "verses"]}
+ ],
+ "witness_script_regex": "[Ͱ-Ͽἀ-῿⸀-⹿⟦⟧]",
+ "campaign_extra_words": ["\\b1 ?Cor(?:inthians)?\\b", "\\bDaniel\\b", "\\bEzekiel\\b"],
+ "convention_extra_words": ["\\bdisposition\\b", "\\btier tags?\\b", "\\bCWO\\b"],
+ "suggested_reviewer_rule": {"zone": "human_owner", "contested_or_routed": "convergence", "otherwise": "literary_form_reviewer"},
+ "checker": {
+  "what": "inputs the independent checker re-derives the witness zones from, by its own means (the secondary witness's own lines, not the inventory or the mark layer)",
+  "secondary_witness": "John_sbl.txt",
+  "zone_absent_in_secondary": "verse_absent_in_secondary_witness",
+  "zone_bracketed_in_secondary": "text_critical_passage_bracketed_in_secondary_witness",
+  "bracket_open": "⟦",
+  "bracket_close": "⟧"
+ }
+}
