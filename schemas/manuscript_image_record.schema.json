@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://logos.local/schemas/manuscript-image-record-v1.json",
+  "title": "Manuscript image record",
+  "description": "One photograph of one side or folio of an original biblical manuscript, with its holding institution, locators, licence evidence, attribution, owner rights decision and (when copied) exact file identity. A record is display and provenance evidence only. It grants no reading, transcription, textual-critical or doctrinal authority.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "image_id", "tier", "witness", "image", "source", "rights", "owner_rights_decision", "asset", "notes"],
+  "properties": {
+    "schema_version": {"const": "manuscript_image_record.v1"},
+    "image_id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$"},
+    "tier": {"enum": ["open", "noncommercial", "link_only"]},
+    "witness": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["common_name", "sigla", "holding_institution", "shelfmark", "material", "format", "languages", "date_catalog"],
+      "properties": {
+        "common_name": {"type": "string", "minLength": 1},
+        "sigla": {"type": "array", "items": {"type": "string", "minLength": 1}, "uniqueItems": true},
+        "holding_institution": {"type": "string", "minLength": 1},
+        "shelfmark": {"type": "string", "minLength": 1},
+        "material": {"enum": ["papyrus", "parchment", "paper", "mixed"]},
+        "format": {"enum": ["codex", "roll", "single_sheet", "fragment"]},
+        "languages": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 2}},
+        "date_catalog": {"type": "string", "minLength": 1},
+        "codex_pointer_id": {"type": "string", "pattern": "^canonical:witness:"}
+      }
+    },
+    "image": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["view", "passage_catalog", "passage_status", "caption"],
+      "properties": {
+        "view": {"type": "string", "minLength": 1},
+        "passage_catalog": {"type": ["string", "null"]},
+        "passage_status": {"enum": ["catalog_stated_for_this_image", "catalog_stated_for_object_not_this_image", "not_identified"]},
+        "caption": {"type": "string", "minLength": 1}
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["object_record_url"],
+      "properties": {
+        "object_record_url": {"type": "string", "pattern": "^https://"},
+        "iiif_manifest_url": {"type": "string", "pattern": "^https://"},
+        "iiif_canvas_id": {"type": "string", "pattern": "^https?://"},
+        "iiif_canvas_label": {"type": "string"},
+        "image_service_url": {"type": "string", "pattern": "^https?://"}
+      }
+    },
+    "rights": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["licence_id", "licence_url", "licence_evidence", "licence_evidence_url", "licence_checked_at", "attribution_text", "commercial_use_allowed", "endorsement_implied"],
+      "properties": {
+        "licence_id": {"enum": ["CC0-1.0", "PDM-1.0", "NoC-US", "public-domain-institution-statement", "CC-BY-4.0", "CC-BY-SA-4.0", "CC-BY-NC-4.0", "CC-BY-NC-3.0", "CC-BY-NC-SA-4.0", "restricted-institution-terms"]},
+        "licence_url": {"type": "string", "pattern": "^https://"},
+        "licence_evidence": {"type": "string", "minLength": 1, "maxLength": 300},
+        "licence_evidence_url": {"type": "string", "pattern": "^https://"},
+        "licence_checked_at": {"type": "string", "format": "date"},
+        "attribution_text": {"type": "string", "minLength": 1},
+        "commercial_use_allowed": {"type": "boolean"},
+        "change_note": {"type": "string"},
+        "endorsement_implied": {"const": false}
+      }
+    },
+    "owner_rights_decision": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["decision_id", "decided_by", "decided_at"],
+      "properties": {
+        "decision_id": {"type": "string", "pattern": "^OWNER-IMG-[0-9]{8}-[0-9]{3}$"},
+        "decided_by": {"type": "string", "minLength": 1},
+        "decided_at": {"type": "string", "format": "date"}
+      }
+    },
+    "asset": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["local_path", "fetch_url"],
+      "properties": {
+        "local_path": {"type": ["string", "null"], "pattern": "^images/[a-z0-9][a-z0-9-]*\\.(jpg|png)$"},
+        "fetch_url": {"type": ["string", "null"], "pattern": "^https?://"},
+        "expected_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "bytes": {"type": "integer", "minimum": 1},
+        "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "media_type": {"enum": ["image/jpeg", "image/png"]},
+        "fetched_at": {"type": "string", "format": "date"}
+      }
+    },
+    "notes": {"type": "string"}
+  }
+}

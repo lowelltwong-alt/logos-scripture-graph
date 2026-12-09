@@ -37,12 +37,12 @@ LICENCE_RE = re.compile(r"(creativecommons\.org/[^\"'\s<>]+|rightsstatements\.or
 IIIF_RE = re.compile(r"https?://[^\"'\s<>]*(?:manifest(?:\.json)?|/iiif/[^\"'\s<>]*)", re.I)
 
 
-def get(url: str, accept: str = "*/*", tries: int = 3) -> tuple[int, str, bytes]:
+def get(url: str, accept: str = "*/*", tries: int = 2, timeout: int = 180) -> tuple[int, str, bytes]:
     last = None
     for attempt in range(tries):
         req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": accept})
         try:
-            with urllib.request.urlopen(req, timeout=60) as resp:
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
                 return resp.status, resp.headers.get("Content-Type", ""), resp.read()
         except urllib.error.HTTPError as exc:
             return exc.code, exc.headers.get("Content-Type", "") if exc.headers else "", b""
@@ -131,6 +131,8 @@ def discover(args) -> int:
                         "title": (re.search(r"<title>(.*?)</title>", text, re.S | re.I) or [None, ""])[1].strip()[:200],
                         "licence_links": sorted(set(LICENCE_RE.findall(text)))[:20],
                         "iiif_links": sorted(set(IIIF_RE.findall(text)))[:40],
+                        "filtered_links": sorted({h for h in re.findall(r'href="([^"]+)"', text)
+                                                  if any(k.lower() in h.lower() for k in t.get("link_filter", []))})[:60],
                         "rights_snippets": [m.strip()[:300] for m in re.findall(
                             r"[^<>]{0,160}(?:licen[cs]e|copyright|public domain|rights|Nutzung|Lizenz)[^<>]{0,160}",
                             text, re.I)][:12],
@@ -138,7 +140,7 @@ def discover(args) -> int:
         except Exception as exc:
             entry["error"] = str(exc)
         report.append(entry)
-        print(json.dumps(entry, ensure_ascii=False)[:6000], flush=True)
+        print("DISCOVERY " + json.dumps(entry, ensure_ascii=False), flush=True)
     out = Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
