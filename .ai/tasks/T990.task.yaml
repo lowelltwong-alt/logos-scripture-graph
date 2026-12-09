@@ -1,0 +1,62 @@
+id: T990
+phase: phase_0
+title: Ontology registry, word-class naming rules, scholar scheme adapters and validator (taxonomy plan Phase 1)
+mode: implement
+status: in_progress
+owner: claude
+branch: claude/project-thread-zz9sfk
+base_ref: origin/main
+summary: >-
+  Phase 1 of the Logos taxonomy and ontology plan, approved by the owner on 2026-12-09.
+  Adds one non-authorizing ontology registry (node classes, predicates with inverse,
+  domain and range, facet axes, shared qualifier lists, disciplines), word-class naming
+  rules, a legacy term map across the Logos repos, competency questions from many
+  scholarly disciplines, scheme adapters (a template for scholars' own taxonomies and a
+  data-free Theographic adapter), ADR-0012, and a validator wired into validate_all.
+  Does not expand the predicate registry, create edges, import data or change Scripture
+  or chunk data.
+scope:
+  allowed_paths:
+    - config/ontology/
+    - scripts/validate_ontology_core.py
+    - scripts/validate_all.py
+    - tests/test_ontology_core.py
+    - docs/architecture/ADR-0012-ontology-core-and-naming.md
+    - ROADMAP_STATE.yaml
+    - .ai/control/PROJECT_STATUS.md
+    - .ai/control/roadmap_events.jsonl
+    - .ai/control/handoff_ledger.jsonl
+    - .ai/tasks/T990.task.yaml
+    - .ai/handoffs/T990/
+  forbidden_paths:
+    - data/raw/
+    - data/canonical/
+    - .ai/control/MASTER_CONTEXT.md
+    - config/governance/predicate_registry.yaml
+    - .ai/scratch/multi_model_bible_chunking/M8_fable/book_chunks/
+runtime_language_preflight:
+  task_id: T990
+  touched_paths:
+    - scripts/validate_ontology_core.py
+    - scripts/validate_all.py
+  expected_input_size_or_record_count: "Five small YAML files and three small JSON schemas (under 100 KB total)."
+  expected_runtime_or_memory_pressure: "Negligible: well under one second."
+  rust_trigger_match:
+    - repeated_gate_or_ci_hot_path
+  chosen_language: python_only_below_threshold
+  expected_rust_time_saved_or_reason_not_applicable: "Not applicable: a small control-plane validator."
+  interop_boundary: "No Rust boundary is added or changed."
+  python_fallback_or_wrapper_plan: "Python only."
+  validation_plan:
+    - python scripts/validate_ontology_core.py
+    - python -m pytest -q tests/test_ontology_core.py
+    - python scripts/validate_all.py
+  maintenance_tradeoffs: "New predicates or node classes must be added to the registry before use; the validator fails on drift from predicate_registry.yaml."
+acceptance_criteria:
+  - "validate_ontology_core.py passes and runs inside validate_all.py"
+  - "registered predicates equal config/governance/predicate_registry.yaml exactly"
+  - "naming, banned-verb, inverse, domain/range, adapter and competency guards each have a failing-case test"
+  - "no change to the predicate registry, Scripture data, chunk data or MASTER_CONTEXT"
+required_handoff: .ai/handoffs/T990/handoff.md
+created_at: "2026-12-09"
+updated_at: "2026-12-09"

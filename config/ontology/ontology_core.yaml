@@ -1,0 +1,251 @@
+# Logos ontology registry (T990, Phase 1 of the taxonomy and ontology plan).
+#
+# One place that names every node class, edge predicate, facet axis and shared
+# qualifier the Scripture graph uses or proposes, with fixed word-class naming
+# rules. Validated by scripts/validate_ontology_core.py.
+#
+# This file is NON-AUTHORIZING. It does not expand
+# config/governance/predicate_registry.yaml (still the only list of predicates a
+# RelationshipObject may use), create edges, import data, or select theology.
+# Terms with status `proposed` are research names until a later owner-gated task
+# registers them. See docs/architecture/ADR-0012-ontology-core-and-naming.md.
+object_type: logos_ontology_core
+schema_version: logos_ontology_core.v1
+task_id: T990
+status: proposed
+non_authorizing: true
+authority:
+  expands_predicate_registry: false
+  creates_graph_edges_or_candidate_rows: false
+  imports_external_data: false
+  changes_scripture_or_chunk_data: false
+  selects_doctrine_tradition_or_reading: false
+
+# Each kind of term has one part of speech (word class) and one spelling style.
+naming_rules:
+  node_class:
+    word_class: singular_noun
+    style: UpperCamelCase
+    pattern: '^[A-Z][A-Za-z0-9]*$'
+    examples: [Person, PeopleGroup, ScripturePassage]
+  predicate:
+    word_class: verb_phrase_present_tense_subject_to_object
+    style: lowerCamelCase
+    pattern: '^[a-z][A-Za-z0-9]*$'
+    examples: [quotesFrom, locatedAt, participatesIn]
+  inverse_predicate:
+    word_class: passive_or_reversed_verb_phrase
+    style: lowerCamelCase
+    pattern: '^[a-z][A-Za-z0-9]*$'
+    examples: [isQuotedBy, isLocationOf]
+  facet_axis:
+    word_class: noun
+    style: snake_case
+    pattern: '^[a-z][a-z0-9]*(_[a-z0-9]+)*$'
+  facet_value:
+    word_class: noun_or_adjective
+    style: snake_case
+    pattern: '^[a-z][a-z0-9]*(_[a-z0-9]+)*$'
+  qualifier:
+    word_class: noun
+    style: snake_case
+    pattern: '^[a-z][a-z0-9]*(_[a-z0-9]+)*$'
+  namespace:
+    word_class: noun
+    style: lowercase
+    pattern: '^[a-z][a-z0-9_]*$'
+    reserved: [logos, core, osis]
+
+# Vague verbs that hide what kind of link is meant. Never usable as a predicate or
+# inverse, in this registry or in a scheme adapter. Extends the doctrine-genealogy ban.
+banned_predicate_names:
+  - relatedTo
+  - related_to
+  - influences
+  - associatedWith
+  - associated_with
+  - linkedTo
+  - connectedTo
+  - isRelatedTo
+
+# Registered names that break the naming rules. They stay until an owner-gated
+# predicate-registry change renames them; the proposed name is recorded here.
+grandfathered_names:
+  - name: editorial_cross_reference
+    breaks: predicate style (snake_case)
+    proposed_rename: editoriallyCrossReferences
+  - name: thematicallyRelatedTo
+    breaks: close to a banned vague verb
+    proposed_rename: sharesThemeWith
+
+layers:
+  - {id: text_and_witness, order: 1, rule: "What the text is. Never depends on layers 4 to 6."}
+  - {id: language, order: 2, rule: "Hebrew, Aramaic, Greek and translation tokens and lexical evidence."}
+  - {id: world_of_the_text, order: 3, rule: "People, places, events and things the text speaks of."}
+  - {id: literary_classification, order: 4, rule: "Facet axes from the multi-axis Bible classification taxonomy."}
+  - {id: interpretation_and_theology, order: 5, rule: "Readings, themes, doctrines and traditions; always scoped claims."}
+  - {id: application, order: 6, rule: "Modern prudential application; never presented as a biblical command."}
+
+# Scholarly disciplines a scheme adapter may declare. Lets scholars of any field
+# bring their own taxonomy and map it in, without changing the core.
+disciplines:
+  - biblical_studies
+  - old_testament_studies
+  - new_testament_studies
+  - biblical_languages
+  - textual_criticism
+  - biblical_archaeology
+  - ancient_near_east_studies
+  - second_temple_judaism
+  - greco_roman_studies
+  - historical_geography
+  - systematic_theology
+  - biblical_theology
+  - historical_theology
+  - patristics
+  - church_history
+  - liturgical_studies
+  - theological_anthropology
+  - christian_ethics
+  - philosophy_of_religion
+  - missiology
+  - practical_theology
+  - cultural_anthropology
+  - ai_governance
+  - digital_humanities
+
+node_classes:
+  # 1. Text and witness
+  - {id: ScriptureUnit, layer: text_and_witness, status: proposed, definition: "Any addressable unit of canonical Scripture text."}
+  - {id: Book, layer: text_and_witness, broader: ScriptureUnit, status: proposed, definition: "A canonical book."}
+  - {id: Chapter, layer: text_and_witness, broader: ScriptureUnit, status: proposed, definition: "A chapter in a versification profile."}
+  - {id: Verse, layer: text_and_witness, broader: ScriptureUnit, status: proposed, definition: "A verse addressed by OSIS reference."}
+  - {id: TextSpan, layer: text_and_witness, broader: ScriptureUnit, status: registered, schema: schemas/text_span.schema.json, definition: "An exact span of text."}
+  - {id: ScripturePassage, layer: text_and_witness, broader: ScriptureUnit, status: registered, schema: schemas/scripture_passage.schema.json, definition: "A passage record."}
+  - {id: Chunk, layer: text_and_witness, broader: ScriptureUnit, status: registered, schema: schemas/chunk.schema.json, definition: "A derived retrieval unit; never canonical truth."}
+  - {id: Witness, layer: text_and_witness, status: registered, schema: schemas/witness.schema.json, definition: "A manuscript, edition or other textual witness."}
+  - {id: TextualVariant, layer: text_and_witness, status: registered, schema: schemas/textual_variant.schema.json, definition: "A variation unit between witnesses."}
+  - {id: TranslationWitness, layer: text_and_witness, status: registered, schema: schemas/translation_witness.schema.json, definition: "A translation treated as a witness to the text."}
+  # 2. Language
+  - {id: WordToken, layer: language, status: registered, schema: schemas/word_token.schema.json, definition: "A word in a translation."}
+  - {id: SourceLanguageToken, layer: language, status: registered, schema: schemas/source_language_token.schema.json, definition: "A Hebrew, Aramaic or Greek word in a source text."}
+  - {id: Lexeme, layer: language, status: registered, schema: schemas/lexeme.schema.json, definition: "A dictionary word; lookup evidence only."}
+  - {id: SemanticDomain, layer: language, status: registered, schema: schemas/semantic_domain.schema.json, definition: "A semantic domain in a named scheme."}
+  # 3. World of the text
+  - {id: Person, layer: world_of_the_text, status: proposed, definition: "An individual named or described in the text."}
+  - {id: PeopleGroup, layer: world_of_the_text, status: proposed, definition: "A tribe, nation, office-holding body or other group."}
+  - {id: Place, layer: world_of_the_text, status: proposed, definition: "A named location; coordinates are candidate evidence."}
+  - {id: ArchaeologicalSite, layer: world_of_the_text, broader: Place, status: proposed, definition: "An excavated or surveyed site linked to a place."}
+  - {id: Event, layer: world_of_the_text, status: proposed, definition: "Something the text narrates as happening."}
+  - {id: Period, layer: world_of_the_text, status: proposed, definition: "A span of history; dates follow a named chronology, never one default."}
+  - {id: Office, layer: world_of_the_text, status: proposed, definition: "A role such as king, priest or prophet."}
+  - {id: Artifact, layer: world_of_the_text, status: proposed, definition: "A material object, from sanctuary furniture to an excavated find."}
+  - {id: ExtraBiblicalSource, layer: world_of_the_text, status: registered, schema: schemas/extra_biblical_source.schema.json, definition: "An inscription, text or record outside Scripture; context layer only."}
+  # 5. Interpretation and theology
+  - {id: Theme, layer: interpretation_and_theology, status: proposed, definition: "A recurring biblical motif, such as covenant or exile."}
+  - {id: Concept, layer: interpretation_and_theology, status: proposed, definition: "A reusable theological or philosophical concept."}
+  - {id: Doctrine, layer: interpretation_and_theology, status: proposed, definition: "A tradition-scoped doctrinal formulation."}
+  - {id: Interpretation, layer: interpretation_and_theology, status: proposed, definition: "One named reading of a passage."}
+  - {id: Hermeneutic, layer: interpretation_and_theology, status: proposed, definition: "A method of interpretation."}
+  - {id: Tradition, layer: interpretation_and_theology, status: proposed, definition: "A church or scholarly tradition used as a scope label."}
+  - {id: Thinker, layer: interpretation_and_theology, status: proposed, definition: "A theologian, church father or scholar."}
+  # 6. Application
+  - {id: Application, layer: application, status: proposed, definition: "A prudential modern application, such as an AI governance rule."}
+
+# Predicates. Registered ones mirror config/governance/predicate_registry.yaml
+# exactly (validator-enforced). Proposed ones need an owner-gated task first.
+predicates:
+  # Registered (in force today)
+  - {id: editorial_cross_reference, inverse: isEditoriallyCrossReferencedBy, domain: [ScriptureUnit], range: [ScriptureUnit], lane: editorial_metadata, risk: medium, status: registered, scholarly_label: "editorial cross-reference", definition: "An edition's own cross-reference; never a theological claim."}
+  - {id: quotesFrom, inverse: isQuotedBy, domain: [ScriptureUnit], range: [ScriptureUnit], lane: intertext_canonical, risk: medium, status: registered, scholarly_label: "quotation", definition: "Direct quotation of another passage."}
+  - {id: alludesTo, inverse: isAlludedToBy, domain: [ScriptureUnit], range: [ScriptureUnit], lane: intertext_canonical, risk: medium, status: registered, scholarly_label: "allusion", definition: "Allusion without direct quotation."}
+  - {id: echoes, inverse: isEchoedBy, domain: [ScriptureUnit], range: [ScriptureUnit], lane: intertext_canonical, risk: medium, status: registered, scholarly_label: "echo", definition: "A faint intertextual echo."}
+  - {id: fulfills, inverse: isFulfilledBy, domain: [ScriptureUnit, Event, Person], range: [ScriptureUnit], lane: prophecy_apocalyptic, risk: high, status: registered, scholarly_label: "fulfilment", definition: "A claimed fulfilment; always a scoped claim."}
+  - {id: typifies, inverse: isTypifiedBy, domain: [ScriptureUnit, Person, Event, Artifact, Office, Place], range: [ScriptureUnit, Person, Event], lane: covenant_biblical_theology, risk: high, status: registered, scholarly_label: "typology", definition: "A typological correspondence; always a scoped claim."}
+  - {id: parallelTo, inverse: parallelTo, symmetric: true, domain: [ScriptureUnit], range: [ScriptureUnit], lane: intertext_canonical, risk: medium, status: registered, scholarly_label: "parallel", definition: "A synoptic or structural parallel."}
+  - {id: thematicallyRelatedTo, inverse: thematicallyRelatedTo, symmetric: true, domain: [ScriptureUnit, Theme], range: [ScriptureUnit, Theme], lane: intertext_canonical, risk: medium, status: registered, scholarly_label: "shared theme", definition: "A shared theme or topic."}
+  - {id: groundedIn, inverse: grounds, domain: [ScriptureUnit, Doctrine, Interpretation, Concept, Application], range: [ScriptureUnit], lane: orthodox_creedal_theology, risk: high, status: registered, scholarly_label: "grounding", definition: "An argument or claim grounded in a passage."}
+  - {id: renders, inverse: isRenderedBy, domain: [TranslationWitness, WordToken], range: [SourceLanguageToken, ScriptureUnit], lane: linguistic_original_language, risk: medium, status: registered, scholarly_label: "rendering", definition: "A translation unit renders a source-language unit."}
+  - {id: occursIn, inverse: hasOccurrence, domain: [Lexeme, SourceLanguageToken, WordToken], range: [ScriptureUnit], lane: structural_source_occurrence, risk: low, status: registered, scholarly_label: "occurrence", definition: "A word occurs in a passage."}
+  # Proposed: world of the text (Theographic-compatible shape)
+  - {id: mentionedIn, inverse: mentions, domain: [Person, PeopleGroup, Place, Event, Artifact, Office], range: [ScriptureUnit], lane: historical_cultural_reception, risk: medium, status: proposed, scholarly_label: "mention", definition: "The text names or refers to this entity. Which person a name means is a judgment, so these start as candidates."}
+  - {id: participatesIn, inverse: hasParticipant, domain: [Person, PeopleGroup], range: [Event], lane: historical_cultural_reception, risk: medium, status: proposed, scholarly_label: "participant", definition: "A person or group takes part in an event."}
+  - {id: locatedAt, inverse: isLocationOf, domain: [Event, ArchaeologicalSite, Artifact], range: [Place], lane: chronology_calendar_geography, risk: medium, status: proposed, scholarly_label: "location", definition: "Where an event happened or a site or find is."}
+  - {id: partOf, inverse: hasPart, domain: [Place, Period, Event], range: [Place, Period, Event], lane: chronology_calendar_geography, risk: low, status: proposed, scholarly_label: "part of", definition: "Containment of places, periods or events in larger ones of the same class."}
+  - {id: precedes, inverse: follows, domain: [Event, Period], range: [Event, Period], lane: chronology_calendar_geography, risk: medium, status: proposed, scholarly_label: "sequence", definition: "Narrative or historical order; not a date."}
+  - {id: occursDuring, inverse: isPeriodOf, domain: [Event], range: [Period], lane: chronology_calendar_geography, risk: medium, status: proposed, scholarly_label: "dating", definition: "An event falls within a period under a named chronology."}
+  - {id: childOf, inverse: parentOf, domain: [Person], range: [Person], lane: chronology_calendar_geography, risk: medium, status: proposed, scholarly_label: "genealogy", definition: "Biological or legal descent as the text presents it."}
+  - {id: spouseOf, inverse: spouseOf, symmetric: true, domain: [Person], range: [Person], lane: historical_cultural_reception, risk: low, status: proposed, scholarly_label: "marriage", definition: "Marriage as the text presents it."}
+  - {id: siblingOf, inverse: siblingOf, symmetric: true, domain: [Person], range: [Person], lane: chronology_calendar_geography, risk: low, status: proposed, scholarly_label: "sibling", definition: "Siblings as the text presents them."}
+  - {id: memberOf, inverse: hasMember, domain: [Person, PeopleGroup], range: [PeopleGroup], lane: historical_cultural_reception, risk: medium, status: proposed, scholarly_label: "membership", definition: "Membership in a tribe, nation or group."}
+  - {id: holdsOffice, inverse: isOfficeOf, domain: [Person], range: [Office], lane: historical_cultural_reception, risk: medium, status: proposed, scholarly_label: "office", definition: "A person holds a role such as king or priest."}
+  - {id: bornAt, inverse: isBirthplaceOf, domain: [Person], range: [Place], lane: chronology_calendar_geography, risk: medium, status: proposed, scholarly_label: "birthplace", definition: "Place of birth."}
+  - {id: diedAt, inverse: isDeathplaceOf, domain: [Person], range: [Place], lane: chronology_calendar_geography, risk: medium, status: proposed, scholarly_label: "place of death", definition: "Place of death."}
+  # Proposed: archaeology and context
+  - {id: illuminates, inverse: isIlluminatedBy, domain: [ExtraBiblicalSource, Artifact, ArchaeologicalSite], range: [ScriptureUnit, Event, Place, Person], lane: historical_cultural_reception, risk: medium, status: proposed, scholarly_label: "background evidence", definition: "Outside evidence that sheds light on the text; context, never authority."}
+  - {id: identifiedWith, inverse: isIdentificationOf, domain: [ArchaeologicalSite], range: [Place], lane: chronology_calendar_geography, risk: medium, status: proposed, scholarly_label: "site identification", definition: "A proposed identification of a site with a biblical place; competing identifications are kept."}
+  # Proposed: interpretation, theology and application
+  - {id: interprets, inverse: isInterpretedBy, domain: [Interpretation, Thinker], range: [ScriptureUnit], lane: orthodox_creedal_theology, risk: high, status: proposed, scholarly_label: "interpretation", definition: "A reading of a passage by a named reader or tradition."}
+  - {id: usesHermeneutic, inverse: isHermeneuticOf, domain: [Interpretation], range: [Hermeneutic], lane: orthodox_creedal_theology, risk: medium, status: proposed, scholarly_label: "method", definition: "The method a reading uses."}
+  - {id: heldBy, inverse: holds, domain: [Doctrine, Interpretation], range: [Tradition, Thinker], lane: orthodox_creedal_theology, risk: high, status: proposed, scholarly_label: "held by", definition: "A doctrine or reading is held by a tradition or thinker."}
+  - {id: constrains, inverse: isConstrainedBy, domain: [Doctrine, Concept, ScriptureUnit], range: [Application], lane: orthodox_creedal_theology, risk: high, status: proposed, scholarly_label: "constraint", definition: "Theology limits a modern application; the application stays prudential."}
+  - {id: informs, inverse: isInformedBy, domain: [Theme, Concept, Doctrine], range: [Concept, Doctrine, Application], lane: orthodox_creedal_theology, risk: high, status: proposed, scholarly_label: "informs", definition: "One idea shapes another without grounding it."}
+
+facet_axes:
+  # Mirrors schemas/classification_assignment.schema.json axis enum (validator-enforced).
+  # Values live in governance docs/governance/bible-classification-taxonomy.md.
+  - {id: textual_form, kind: asserted_textual}
+  - {id: language_layer, kind: asserted_textual}
+  - {id: speech_act, kind: asserted_textual}
+  - {id: redemptive_history_stage, kind: curated}
+  - {id: theological_concept, kind: interpretive}
+  - {id: doctrine, kind: interpretive_tradition_scoped}
+  - {id: intertextual_relation, kind: interpretive}
+  - {id: affective_tone, kind: interpretive}
+  - {id: liturgical_use, kind: interpretive}
+  - {id: ethical_domain, kind: interpretive}
+  - {id: moral_use, kind: interpretive}
+  - {id: typology, kind: interpretive_tradition_scoped}
+  - {id: canon_status, kind: tradition_scoped}
+
+# Target shared value lists. Phase 3 moves the schemas onto these; until then each
+# schema keeps its own list and legacy_term_map.yaml records the mapping.
+qualifiers:
+  assertion_mode:
+    status: proposed
+    values: [structural_deterministic, reviewed_semantic, asserted_by_tradition, model_inferred_candidate]
+  confidence:
+    status: proposed
+    values: [high, medium, low, disputed, unknown]
+  match_type:
+    status: proposed
+    note: "SKOS mapping relations used by scheme adapters and external crosswalks."
+    values: [exact_match, close_match, broad_match, narrow_match, related_match]
+  word_class:
+    status: proposed
+    note: "Part of speech for Hebrew, Aramaic and Greek tokens, mapped from each source's own codes (Phase 4)."
+    values: [noun, proper_noun, verb, participle, infinitive, adjective, pronoun, article, preposition, conjunction, adverb, particle, interjection, numeral]
+  tradition_scope:
+    status: proposed
+    note: "Merges the doctrine-genealogy list and classification Axis 9 into one snake_case list. No value is a default."
+    values:
+      - patristic_creedal
+      - pre_division_patristic
+      - roman_catholic
+      - eastern_orthodox
+      - oriental_orthodox
+      - ethiopian_orthodox
+      - church_of_the_east
+      - anglican
+      - lutheran
+      - reformed
+      - presbyterian
+      - baptist
+      - methodist
+      - arminian_wesleyan
+      - pentecostal_charismatic
+      - evangelical
+      - protestant
+      - jewish_rabbinic
+      - academic_biblical_studies
+      - christian_canonical

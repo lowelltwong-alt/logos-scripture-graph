@@ -1,0 +1,42 @@
+# Scheme adapter template (T990).
+#
+# Any scholar or project can bring its own taxonomy (a commentary series' outline,
+# an archaeology site register, a systematic-theology loci list, a lexicon's
+# domains, an anthropology or AI-ethics code list) and map it to the Logos core
+# here, without changing the core. Copy this file to <namespace>.adapter.yaml.
+#
+# Rules (enforced by scripts/validate_ontology_core.py):
+# - Your terms keep their own codes, labels and definitions; nothing is renamed.
+# - Each mapping names one core term and a SKOS match type, with a status.
+#   Partial and unresolved mappings are normal; record them honestly.
+# - Terms with no core match go under unmapped_terms, so nothing is lost.
+# - An adapter can never redefine a core term, use a reserved namespace, or map
+#   to a banned vague verb.
+# - An adapter grants no authority and imports no data on its own.
+object_type: logos_scheme_adapter
+schema_version: logos_scheme_adapter.v1
+namespace: example_scheme            # lowercase, unique, not logos/core/osis
+title: "Example scheme"
+discipline: biblical_studies         # from ontology_core.yaml disciplines
+steward: "Name of the person or body that maintains the scheme"
+source:
+  url: "https://example.org/scheme"
+  version: "v1.0 or a commit id"     # pin the exact version mapped
+  licence: "licence name"
+  sha256: null                       # digest of the pinned file, if any
+status: template                     # template | proposed | reviewed | retired
+non_authorizing: true
+imports_data: false
+mappings:
+  - external_term: "EX-01"
+    external_label: "Example people class"
+    external_definition: "What the scheme itself says the term means."
+    core_term: Person                # a node class, predicate or facet axis id
+    core_kind: node_class            # node_class | predicate | facet_axis
+    match_type: exact_match          # exact_match | close_match | broad_match | narrow_match | related_match
+    mapping_status: mapped           # mapped | partial | needs_review
+    rationale: "Why this match type."
+unmapped_terms:
+  - external_term: "EX-99"
+    external_label: "A term with no core match yet"
+    reason: "Kept losslessly; may justify a core extension later."

@@ -1,0 +1,48 @@
+# Theographic Bible Metadata adapter (T990). Data-free.
+#
+# Maps Theographic's tables onto Logos core classes and predicates so the two can
+# be bridged by ID later. Nothing is imported. Theographic must pass the
+# boundary-literature source-intake workflow first, and the owner decides rights.
+#
+# Fit notes (from the upstream README, read 2026-12-09):
+# - Licence CC BY-SA 4.0: copying or adapting its data makes that data share-alike.
+#   A crosswalk that stores only IDs plus attribution is the recommended bridge.
+# - Event dates and birth and death years follow one chronology (Floyd Nolen
+#   Jones). They may only enter as a labelled overlay, never as graph truth.
+# - Verse text is KJV with KJV numbering; Logos uses WEB. Match verses by OSIS
+#   reference after a versification check.
+# - Which person a name refers to is a judgment, so mention links start as
+#   candidates citing Theographic as evidence.
+# - Field-level names are not yet checked against its docs/ field definitions;
+#   mappings below are at table level.
+object_type: logos_scheme_adapter
+schema_version: logos_scheme_adapter.v1
+namespace: theographic
+title: "Theographic Bible Metadata"
+discipline: digital_humanities
+steward: "Robert Rouse (upstream maintainer)"
+source:
+  url: "https://github.com/robertrouse/theographic-bible-metadata"
+  version: "unpinned; pin a commit at intake"
+  licence: "CC-BY-SA-4.0"
+  sha256: null
+status: proposed
+non_authorizing: true
+imports_data: false
+mappings:
+  - {external_term: people, external_label: "People (3,067 records)", core_term: Person, core_kind: node_class, match_type: exact_match, mapping_status: mapped, rationale: "Individuals named in the text."}
+  - {external_term: peopleGroups, external_label: "People groups (23 records)", core_term: PeopleGroup, core_kind: node_class, match_type: exact_match, mapping_status: mapped, rationale: "Tribes, apostles and other groups."}
+  - {external_term: places, external_label: "Places (1,298 records, Linked Places gazetteer)", core_term: Place, core_kind: node_class, match_type: exact_match, mapping_status: mapped, rationale: "Named locations with candidate coordinates."}
+  - {external_term: events, external_label: "Events (450 records)", core_term: Event, core_kind: node_class, match_type: close_match, mapping_status: partial, rationale: "Same class, but dates follow one chronology and must become a labelled overlay."}
+  - {external_term: books, external_label: "Books (66)", core_term: Book, core_kind: node_class, match_type: exact_match, mapping_status: mapped, rationale: "Protestant 66-book canon, matched by OSIS book id."}
+  - {external_term: chapters, external_label: "Chapters (1,189)", core_term: Chapter, core_kind: node_class, match_type: exact_match, mapping_status: needs_review, rationale: "KJV versification; check against the canon profile."}
+  - {external_term: verses, external_label: "Verses (31,102, KJV text)", core_term: Verse, core_kind: node_class, match_type: close_match, mapping_status: needs_review, rationale: "Same reference, different translation text; link by OSIS id only."}
+  - {external_term: "event participants", external_label: "Events linked to people", core_term: participatesIn, core_kind: predicate, match_type: exact_match, mapping_status: needs_review, rationale: "Field name to confirm."}
+  - {external_term: "event locations", external_label: "Events linked to places", core_term: locatedAt, core_kind: predicate, match_type: exact_match, mapping_status: needs_review, rationale: "Field name to confirm."}
+  - {external_term: "event predecessors", external_label: "Event order", core_term: precedes, core_kind: predicate, match_type: exact_match, mapping_status: needs_review, rationale: "Upstream links predecessors; direction to confirm."}
+  - {external_term: "family relationships", external_label: "Parents, children, siblings, partners", core_term: childOf, core_kind: predicate, match_type: narrow_match, mapping_status: partial, rationale: "Upstream family fields split across childOf, siblingOf and spouseOf."}
+  - {external_term: "place part-of", external_label: "Places within places", core_term: partOf, core_kind: predicate, match_type: exact_match, mapping_status: needs_review, rationale: "Field name to confirm."}
+  - {external_term: "verse mentions", external_label: "Verses linked to people and places", core_term: mentionedIn, core_kind: predicate, match_type: close_match, mapping_status: partial, rationale: "Upstream assignment is evidence for a candidate edge, not fact."}
+unmapped_terms:
+  - {external_term: easton, external_label: "Easton's Bible Dictionary (6,519 entries)", reason: "Reference work; context layer only, not a graph class."}
+  - {external_term: periods, external_label: "Periods", reason: "Named in the README but not in its table counts; check before mapping to Period."}
