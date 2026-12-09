@@ -9,9 +9,14 @@
 > **M8 batch audit 1 (T690, 2026-12-09):** five lean books (Rom, 2Cor, Gal, Hos, Joel) sampled
 > 37/189 rows with 0 boundary defects. The 41 earlier mid-sentence ends are settled: 30 flagged
 > as continuations, 7 boundaries moved, 4 rows merged (Josh 158->157, Prov 559->556; M8 total
-> 4866 chunks), plus Job 29:6 flagged; `lean_quality_check.py` now reports 0 unflagged open
+> 4866 chunks before Amos), plus Job 29:6 flagged; `lean_quality_check.py` now reports 0 unflagged open
 > ends. Hosea 8 and 12 splits kept. Lane sizes match the earlier books; lean books rate
 > themselves more confident. Opus-writer watch list: `sp_durable/campaign/batch_audit_2026-12-09/AUDIT_REPORT.md`.
+> Amos closed after the audit started and goes into batch 2.
+
+> **M8 lane B, Amos closed (T852, 2026-12-09):** 40 chunks tile all 146 WEB verses; Fable
+> writer, Opus full read (37 keep, no boundary change, 3 factual fixes) and confirm;
+> 17/17 lean gates. Receipt `receipts/Amos_lean_close.json`. Lane B next book: Obadiah.
 
 > **M8 lane B, Joel closed (T851, 2026-12-09):** 14 chunks tile all 73 WEB verses; Fable
 > writer, Opus full read (12 keep, no boundary change, 2 factual fixes) and confirm;
