@@ -2,7 +2,7 @@
 
 ## Task
 
-- task_id: T611
+- task_id: T612
 - title: Let M8 campaign checkpoint PRs use research CI
 - phase: phase_0
 - status: in_progress
@@ -28,7 +28,7 @@
 - .ai/tasks/T423.task.yaml: allow `docs/bible-chunking-campaign/`.
 - tests/test_research_ci_profiles.py: research/strict cases for M8 records and T423 scope selection.
 - docs/architecture/RESEARCH_CI_AND_PROMOTION.md: one paragraph describing the above.
-- .ai/tasks/T611.task.yaml, this handoff, handoff ledger row.
+- .ai/tasks/T612.task.yaml, this handoff, handoff ledger row.
 
 ## Decisions made
 
