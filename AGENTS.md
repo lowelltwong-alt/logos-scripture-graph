@@ -10,6 +10,14 @@ All agents begin at:
 2. `.ai/control/MASTER_CONTEXT.md` (read only — human-gated)
 3. `.ai/control/PROJECT_STATUS.md`
 
+## Owner decisions of 2026-12-09 (read before any work)
+
+Read `docs/decisions/OWNER_DECISIONS_2026-12-09.md` first. It records the owner's
+2026-12-09 decisions across all six Logos-family repos: solo mode, handoff and
+commit conventions, task-ID collisions, the lean M8 process and its two lanes, M9 as
+a layer above M8, the WEB licence confirmation, source-intake rules, and the
+theological anthropology baseline (Scripture first, Nicene core, no default tradition).
+
 ## Standard agent outputs
 
 Each agent produces:
