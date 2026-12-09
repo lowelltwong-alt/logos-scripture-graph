@@ -2,13 +2,21 @@
 
 **Last updated:** 2026-12-09
 **Updated by:** T612 status refresh and campaign loose-end triage
+
+> **M8 lane A (T735, 2026-12-09):** Romans closed under LEAN_BOOK_PROCESS.v1 (66 chunks; Fable writer, Opus full read and confirm; 17/17 lean gates). Lane A next: 2 Corinthians.
 **Active publication task:** -> **T612 COMPLETE, PENDING MERGE.** Status refreshed to `origin/main` at `10ec003e`. M9 is the lead research line (63/66 local candidates per `docs/architecture/M9_BOOK_INDEX.md`); M8 stands at 28/66 on main with John (29/66) waiting in PR 203. WEB licence terms confirmed by the owner 2026-12-09; John transcript census running on the orchestration workstation. The T610 line below is historical; PR 195 merged it.
 
-> **M8 lane B, Hosea closed (T850, 2026-12-09):** first lane B book under the lean
+> **M8 lane B, Hosea closed (T850, 2026-12-09):** first lane B book (M8 31/66 with Romans) under the lean
 > process (`LEAN_BOOK_PROCESS.v1.md`). 41 chunks tile all 197 WEB verses; writer Fable
 > (claude-fable-5-2), independent full read and confirm by claude-opus-5-5 (38 keep,
 > 1 boundary merge at 13:4-11, 2 wording fixes); `lean_close_book.py --lane B` met
 > 17/17 gates. Receipt `receipts/Hos_lean_close.json`. Lane B next book: Joel.
+
+> **T720 owner decision record (2026-12-09):** every owner decision and merged change of
+> 2026-12-09 is recorded in `docs/decisions/OWNER_DECISIONS_2026-12-09.md` (the same file
+> is in all six Logos-family repos), and `AGENTS.md` / `CLAUDE.md` point every agent at it.
+> Since T612: PR 203 (John closed, 29/66), PR 208 and PR 207 (lean M8 process; lanes A
+> from Romans and B from Hosea started) merged; PR 209 is open. Record only; no data, chunk or validator change.
 
 > **T612 status refresh and campaign loose ends (2026-12-09):** This file had not been
 > updated since 2026-08-18. Merged since then on `main`: PR 199 (M8 Daniel closed,
@@ -2192,3 +2200,9 @@ write its handoff to `.ai/handoffs/<task_id>/handoff.md`. Agent work is marked b
 branch prefix `<agent>/<task_id>-<slug>` and `Agent:` / `Task:` commit trailers,
 because all commits are authored under the owner's GitHub identity. See `AGENTS.md`.
 Merged agent branches were inventoried for deletion in the same session.
+## T720 owner decision record (2026-12-09)
+
+Status: complete, pending merge. `docs/decisions/OWNER_DECISIONS_2026-12-09.md` records
+the owner's 2026-12-09 decisions (agent conventions, solo mode, source intake, Scripture
+graph, lean M8 and M9, governance, theological anthropology) with the PR or file behind
+each. `AGENTS.md` and `CLAUDE.md` point to it. No data, chunk or validator changed.
