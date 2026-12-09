@@ -352,8 +352,8 @@ RESEARCH_CI_PATHS = {
     "docs/architecture/M9_BOOK_INDEX.md",
     "docs/architecture/RESEARCH_CI_AND_PROMOTION.md",
     "docs/bible-chunking-campaign/README.md",
-    ".ai/tasks/T612.task.yaml",
-    ".ai/handoffs/T612/handoff.md",
+    ".ai/tasks/T650.task.yaml",
+    ".ai/handoffs/T650/handoff.md",
     ".ai/tasks/T423.task.yaml",
 }
 RESEARCH_LANE_ARTIFACT = re.compile(
