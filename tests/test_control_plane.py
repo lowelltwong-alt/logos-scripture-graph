@@ -32,9 +32,10 @@ def test_front_door_routes_to_master_context():
 
 def test_validate_all_suite():
     result = subprocess.run(
-        [sys.executable, str(ROOT / "scripts" / "validate_all.py")],
+        [sys.executable, str(ROOT / "scripts" / "validate_all.py"), "--research-ci"],
         cwd=ROOT,
         capture_output=True,
         text=True,
     )
     assert result.returncode == 0, result.stdout + result.stderr
+    assert "Strict promotion validation is required separately." in result.stdout
