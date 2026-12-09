@@ -4,6 +4,11 @@
 **Updated by:** T610 public AI/MCP entry and PR 194 publication routing
 **Active publication task:** -> **T610 COMPLETE, PENDING MERGE** on clean `origin/main`. The generated-data baseline focus remains T477 so its transition gates stay valid. The public entry passed aggregate validation, 1,110 tests, exact-patch privacy review, and independent review. Publish and gate this exact head, then open a separate scrubbed, manifest-first M7 publication task while Fable continues M8. M7/M8 content convergence waits for M8 completion. Do not merge PR 194 as one flattened tree.
 
+> **T611 solo-maintainer merge mode (2026-12-09):** By owner decision, the maintainer
+> may self-merge once `validate` is green while they are the only human contributor;
+> code owner review is deferred (ADR-0009 amendment). The re-protection checklist is in
+> `CONTRIBUTING.md` under "Leaving solo mode". Docs only; forge settings are owner-side.
+
 > **T610 public entry and publication routing (2026-08-18):** A blind same-tier Sol/high
 > A/B architecture review converged on a small clean-main orientation PR, a separate M7
 > candidate publication, continued owner-bound M8 checkpoints, and M7/M8 comparison only
