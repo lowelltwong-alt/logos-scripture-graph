@@ -31,7 +31,7 @@ SCHEMA = ROOT / "schemas" / "manuscript_image_record.schema.json"
 DECISION = BASE / "OWNER_RIGHTS_DECISION.yaml"
 TIERS = ("open", "noncommercial", "link_only")
 IMAGE_SUFFIXES = {".jpg", ".jpeg", ".png", ".tif", ".tiff", ".webp", ".gif", ".jp2"}
-OPEN_LICENCES = {"CC0-1.0", "PDM-1.0", "NoC-US", "public-domain-institution-statement", "CC-BY-4.0", "CC-BY-SA-4.0"}
+OPEN_LICENCES = {"CC0-1.0", "PDM-1.0", "NoC-US", "NKC-1.0", "public-domain-institution-statement", "CC-BY-4.0", "CC-BY-SA-4.0"}
 NC_LICENCES = {"CC-BY-NC-4.0", "CC-BY-NC-3.0", "CC-BY-NC-SA-4.0"}
 
 
