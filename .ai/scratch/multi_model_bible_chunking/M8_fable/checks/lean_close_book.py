@@ -177,7 +177,6 @@ def refresh_progress(m8: Path, lane: str | None = None, next_book: str | None = 
             if (m8 / "receipts" / f"{b}_lean_close.json").is_file():
                 entry["process"] = "lean_v1"
             books[b] = entry
-    prog["book_completion"] = {b: books[b] for b in order if b in books} | {b: v for b, v in books.items() if b not in order}
     prog["books_completed"] = sum(1 for v in prog["book_completion"].values() if (v or {}).get("status") == "complete")
     lanes = prog.setdefault("lanes", {k: {"books": v, "current_book": None} for k, v in LANES.items()})
     for k, v in LANES.items():
@@ -188,7 +187,9 @@ def refresh_progress(m8: Path, lane: str | None = None, next_book: str | None = 
         cur = lanes[k].get("current_book")
         if cur and (m8 / "book_chunks" / cur / "chunks.jsonl").is_file():
             lanes[k]["current_book"] = next((b for b in LANES[k] if not (m8 / "book_chunks" / b / "chunks.jsonl").is_file()), None)
-    prog["current_book"] = ", ".join(f"{k}:{v['current_book']}" for k, v in lanes.items() if v.get("current_book")) or prog.get("current_book")
+    # older tools read current_book as one book name: keep it as lane A's cursor (lane B's once A is done)
+    prog["current_book"] = next((v["current_book"] for k, v in sorted(lanes.items()) if v.get("current_book")),
+                                prog.get("current_book"))
     prog_path.write_text(yaml.safe_dump(prog, sort_keys=False, allow_unicode=True), encoding="utf-8")
 
 
