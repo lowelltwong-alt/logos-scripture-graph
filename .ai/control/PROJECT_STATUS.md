@@ -34,6 +34,13 @@
 > Since T612: PR 203 (John closed, 29/66), PR 208 and PR 207 (lean M8 process; lanes A
 > from Romans and B from Hosea started) merged; PR 209 is open. Record only; no data, chunk or validator change.
 
+> **T900 CI fix (2026-12-09):** the required `validate` check failed on main because any
+> diff outside a research allowlist ran the strict release profile, which needs all 66
+> books in the M7 and M8 comparison lanes. Everyday CI now runs the prefinal profile
+> unless a diff touches a promotion, gold, release, registry or canonical-output path;
+> manual workflow runs stay strict. The M8 manifest count (29 vs 30) was also fixed, and
+> `lean_close_book.py` now keeps it in step. No chunk or chunk-quality check changed.
+
 > **T612 status refresh and campaign loose ends (2026-12-09):** This file had not been
 > updated since 2026-08-18. Merged since then on `main`: PR 199 (M8 Daniel closed,
 > 27/66, 2026-10-14), PR 200 (M8 Greek substrate licensing and provenance, OW-35,
@@ -2222,3 +2229,13 @@ Status: complete, pending merge. `docs/decisions/OWNER_DECISIONS_2026-12-09.md` 
 the owner's 2026-12-09 decisions (agent conventions, solo mode, source intake, Scripture
 graph, lean M8 and M9, governance, theological anthropology) with the PR or file behind
 each. `AGENTS.md` and `CLAUDE.md` point to it. No data, chunk or validator changed.
+
+## T900 everyday CI runs release gates as prefinal checks (2026-12-09)
+
+Status: complete, pending merge. `scripts/validate_all.py` `ci_allows_research` now picks
+the strict release profile only for promotion-sensitive diffs (paths naming promotion,
+gold, release or registry; `data/canonical/`; `eval/chunking_gold/`). All other PR and
+push diffs run the prefinal (research) profile, which runs every validator and reports
+the unfinished 66-book comparison prerequisites as promotion blockers. Manual workflow
+runs and `--require-generated-data` stay strict. M8 `model_manifest.yaml` now matches
+`marathon_progress.yaml` (35/66 after the 2 Corinthians, Hosea, Galatians, Joel and Amos closes), and `lean_close_book.py --refresh-progress` syncs it.

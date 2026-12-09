@@ -179,3 +179,18 @@ def test_refresh_progress_is_order_independent(tmp_path):
     assert prog["books_completed"] == 2
     assert list(prog["book_completion"]) == ["Ruth", "Hos"]
     assert prog["lanes"]["A"]["books"][0] == "Rom" and prog["lanes"]["B"]["books"][0] == "Hos"
+
+
+def test_refresh_progress_keeps_model_manifest_count_in_step(tmp_path):
+    """T900: the T464 docket fails when model_manifest and progress disagree on books_completed."""
+    m8 = tmp_path / "m8"
+    for b in ("Ruth", "Hos"):
+        (m8 / "book_chunks" / b).mkdir(parents=True)
+        (m8 / "book_chunks" / b / "chunks.jsonl").write_text("{}\n", encoding="utf-8")
+    (m8 / "marathon_progress.yaml").write_text(
+        "model_id: M8_fable\nbooks_completed: 1\nbook_completion:\n  Ruth:\n    status: complete\n", encoding="utf-8")
+    manifest = "model_id: M8_fable\n# kept comment\nbooks_completed: 1\nbooks_total: 66\nnested:\n  books_completed: 9\n"
+    (m8 / "model_manifest.yaml").write_text(manifest, encoding="utf-8")
+    assert lcb.main(["--refresh-progress", "--m8-root", str(m8)]) == 0
+    assert (m8 / "model_manifest.yaml").read_text(encoding="utf-8") == manifest.replace(
+        "\nbooks_completed: 1\n", "\nbooks_completed: 2\n")
