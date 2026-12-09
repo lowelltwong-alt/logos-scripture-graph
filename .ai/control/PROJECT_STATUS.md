@@ -3,7 +3,7 @@
 **Last updated:** 2026-12-09
 **Updated by:** T612 status refresh and campaign loose-end triage
 
-> **M8 lane A (2026-12-09):** Romans (T735, PR 211, 66 chunks), 2 Corinthians (T736, PR 213, 46), Galatians (T737, PR 215, 22) and Ephesians (T738, 20) closed under LEAN_BOOK_PROCESS.v1 (17/17 lean gates each). Writer Fable for the first three; Ephesians written by Opus and reviewed by Sonnet while Fable is at its usage limit (owner choice). Lane A next: Philippians.
+> **M8 lane A (2026-12-09):** Romans (T735, PR 211, 66 chunks), 2 Corinthians (T736, PR 213, 46), Galatians (T737, PR 215, 22), Ephesians (T738, PR 218, 20) and Philippians (T739, 17) closed under LEAN_BOOK_PROCESS.v1 (17/17 lean gates each). Writer Fable for the first three; Ephesians and Philippians written by Opus and reviewed by Sonnet while Fable is at its usage limit (owner choice). A 20-row boundary sample audit of Eph and Phil found every seam holding. Lane A next: Colossians.
 **Active publication task:** -> **T612 COMPLETE, PENDING MERGE.** Status refreshed to `origin/main` at `10ec003e`. M9 is the lead research line (63/66 local candidates per `docs/architecture/M9_BOOK_INDEX.md`); M8 stands at 28/66 on main with John (29/66) waiting in PR 203. WEB licence terms confirmed by the owner 2026-12-09; John transcript census running on the orchestration workstation. The T610 line below is historical; PR 195 merged it.
 
 > **M8 batch audit 1 (T690, 2026-12-09):** five lean books (Rom, 2Cor, Gal, Hos, Joel) sampled
