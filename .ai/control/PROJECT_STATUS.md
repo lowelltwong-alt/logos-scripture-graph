@@ -1,8 +1,53 @@
 # Project Status — Single Source of Truth
 
-**Last updated:** 2026-08-18
-**Updated by:** T610 public AI/MCP entry and PR 194 publication routing
-**Active publication task:** -> **T610 COMPLETE, PENDING MERGE** on clean `origin/main`. The generated-data baseline focus remains T477 so its transition gates stay valid. The public entry passed aggregate validation, 1,110 tests, exact-patch privacy review, and independent review. Publish and gate this exact head, then open a separate scrubbed, manifest-first M7 publication task while Fable continues M8. M7/M8 content convergence waits for M8 completion. Do not merge PR 194 as one flattened tree.
+**Last updated:** 2026-12-09
+**Updated by:** T612 status refresh and campaign loose-end triage
+**Active publication task:** -> **T612 COMPLETE, PENDING MERGE.** Status refreshed to `origin/main` at `10ec003e`. M9 is the lead research line (63/66 local candidates per `docs/architecture/M9_BOOK_INDEX.md`); M8 stands at 28/66 on main with John (29/66) waiting in PR 203. WEB licence terms confirmed by the owner 2026-12-09; John transcript census running on the orchestration workstation. The T610 line below is historical; PR 195 merged it.
+
+> **T612 status refresh and campaign loose ends (2026-12-09):** This file had not been
+> updated since 2026-08-18. Merged since then on `main`: PR 199 (M8 Daniel closed,
+> 27/66, 2026-10-14), PR 200 (M8 Greek substrate licensing and provenance, OW-35,
+> 2026-11-03), PR 202 (research CI profile split from strict promotion validation,
+> 2026-11-30), and PR 201 (M9 research documentation, 2026-12-01). PR 201 names **M9
+> the lead research line** and M8 a deferred comparison line; its book index reports
+> 63/66 reviewed local research candidates, 1,720 chunks, zero scholar-ready books, and
+> positions 13-15 (1-2 Chronicles, Ezra) open, as of 2026-11-25. Those are local,
+> reversible candidates; their bundles are private.
+>
+> **M8 on `main`:** 28/66 books closed (Genesis through Daniel, plus 1 Corinthians),
+> 4,528 whole-Bible map rows, 554 low-confidence rows, latest ledger entry E-79
+> (`refresh_campaign_status.py` against `main`). **PR 203** (John closed, 29/66, 153
+> chunks, 1,504 files) is open, conflict-reported and not yet CI-checked; T612 does not
+> touch it. After PR 203 merges, rerun `refresh_campaign_status.py` to regenerate the
+> README status block.
+>
+> **Job 193 vs 194:** not a defect. `receipts/Job_completion.json` (2026-08-12) records
+> 194 chunks for the pre-feedback corpus `14c8bac2`. The owner-authorized OW-2 repair
+> (`OWNER_REPAIR_ADVANCE_2026-09-06.md`; `receipts/OW2_repairs_Job.v1.json`) retired
+> `M8-Job-093` and re-spanned 14 rows, leaving 193 rows at `53fdcba1`, which matches the
+> chunk file and the whole-Bible map. The completion receipt is deliberately left
+> unmodified. `refresh_campaign_status.py` now reads a post-close repair receipt when
+> its `post_sha256` pins the current chunk file, so the false warning is gone while a
+> real mismatch still warns.
+>
+> **Transcript audit (OWED):** Ezekiel and John receipts record `transcript_audit:
+> OWED, NOT MET`; PR 203 reports 107 John attempts with 0 transcripts captured. Raw
+> transcripts are not committed, so this cannot be settled from the repository.
+> Learning-log entry L-0017 shows an earlier "0 transcripts" census was wrong because it
+> read the session tasks tree instead of the subagents tree. On 2026-12-09 the owner chose
+> to run a local census on the orchestration workstation; its finding lands separately.
+>
+> **WEB licence:** the terms are stated in the repository, but not in the files the John
+> close lane pinned. `data/raw/bible/eng-web/source_manifest.yaml` and
+> `M8_fable/SOURCE_TEXT_ATTRIBUTION.md` record public domain plus the eBible.org
+> trademark notice ("If modified, do not call the result World English Bible"). The
+> distributor page (ebible.org eng-web details) was re-read on 2026-12-09 and says the
+> same. **Owner confirmed these terms on 2026-12-09**
+> (`.ai/control/t612_web_licence_owner_confirmation.yaml`), which settles close-gate
+> item 20 for WEB. That record grants no publication authority on its own.
+>
+> No Scripture data, chunk output, M8 scratch file, reviewed gold, graph, retrieval, or
+> theology authority changed.
 
 > **T611 solo-maintainer merge mode (2026-12-09):** By owner decision, the maintainer
 > may self-merge once `validate` is green while they are the only human contributor;
