@@ -1,0 +1,64 @@
+id: T960
+phase: phase_4
+title: Save owner-approved open Bible translations, editions and manuscript transcriptions (source library, Group A)
+mode: build
+status: complete_pending_merge
+owner: claude
+branch: claude/project-thread-axweye
+base_ref: origin/main
+summary: >-
+  Ama (owner) approved storing "Group A" sources on 2026-12-09 (decision card in the project thread
+  "Collect respected Bible translations and sources"). Store public-domain and open-licence Bible
+  texts (BSB, KJV, ASV, YLT, Darby, Douay-Rheims, Geneva, LSV, Brenton English and Greek LXX,
+  Robinson-Pierpont, Textus Receptus, Tischendorf, Clementine Vulgate) and CC BY 4.0 IGNTP manuscript
+  transcriptions under data/raw/library/ with full source manifests. Library sources are stored for
+  future use only; they are not M8/M9 pipeline input. Non-commercial sources stay outside Git.
+scope:
+  allowed_paths:
+  - .ai/tasks/T960.task.yaml
+  - .ai/handoffs/T960/handoff.md
+  - .ai/control/handoff_ledger.jsonl
+  - .ai/control/roadmap_events.jsonl
+  - .ai/control/PROJECT_STATUS.md
+  - ROADMAP_STATE.yaml
+  - scripts/scan_raw_sources.py
+  - data/raw/library/
+  - data/raw/README.md
+  - data/candidate/source_catalog/bible_source_library_catalog.yaml
+  - docs/decisions/T960_SOURCE_LIBRARY_OWNER_DECISIONS.md
+  - scripts/validate_source_library.py
+  - scripts/validate_all.py
+  - tests/test_validate_source_library.py
+  forbidden_paths:
+  - .ai/control/MASTER_CONTEXT.md
+  - data/raw/bible/
+  - data/raw/original_language/
+  - .ai/scratch/multi_model_bible_chunking/
+  - .github/
+acceptance_criteria:
+- Every stored archive has a source_manifest.yaml with licence, licence URL, source URL, download time, sha256 and size, and the sha256 matches.
+- No non-commercial, share-alike-NC or unlicensed file is committed; licence-filtered packages list every excluded file and why.
+- Library archives stay out of the pipeline-input inventory and marker-coverage gate (scan_raw_sources.py skips data/raw/library/); validate_raw_coverage.py and scan_raw_sources.py --check pass unchanged.
+- validate_source_library.py passes and runs inside validate_all.py.
+- Groups B (non-commercial, private folder only) and C (reference only) are catalogued without text.
+runtime_language_preflight:
+  task_id: T960
+  touched_paths:
+    - scripts/validate_source_library.py
+    - scripts/scan_raw_sources.py
+    - scripts/validate_all.py
+  expected_input_size_or_record_count: "22 library manifests and archives (about 56 MB); sha256 over each archive once per run."
+  expected_runtime_or_memory_pressure: "Low: streamed hashing, one pass over the manuscript zips; a few seconds."
+  rust_trigger_match:
+    - repeated_gate_or_ci_hot_path
+  chosen_language: python_only_below_threshold
+  expected_rust_time_saved_or_reason_not_applicable: "Not applicable: a few seconds of hashing per validation run."
+  interop_boundary: "No Rust boundary is added or changed."
+  python_fallback_or_wrapper_plan: "Python only; no Rust worker involved."
+  validation_plan:
+    - python -m pytest -q tests/test_validate_source_library.py
+    - python scripts/validate_all.py
+  maintenance_tradeoffs: "The scanner skips one directory by path; promoting a library text into a pipeline must move it out of data/raw/library/ so the coverage gate applies again."
+required_handoff: .ai/handoffs/T960/handoff.md
+created_at: '2026-12-09'
+updated_at: '2026-12-09'
