@@ -49,6 +49,11 @@
 > No Scripture data, chunk output, M8 scratch file, reviewed gold, graph, retrieval, or
 > theology authority changed.
 
+> **T611 solo-maintainer merge mode (2026-12-09):** By owner decision, the maintainer
+> may self-merge once `validate` is green while they are the only human contributor;
+> code owner review is deferred (ADR-0009 amendment). The re-protection checklist is in
+> `CONTRIBUTING.md` under "Leaving solo mode". Docs only; forge settings are owner-side.
+
 > **T610 public entry and publication routing (2026-08-18):** A blind same-tier Sol/high
 > A/B architecture review converged on a small clean-main orientation PR, a separate M7
 > candidate publication, continued owner-bound M8 checkpoints, and M7/M8 comparison only
