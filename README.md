@@ -1,5 +1,88 @@
 # Logos Scripture Graph Repository
 
+A reproducible data pipeline that turns public-domain Bible source files into
+structured, provenance-tracked records for search and retrieval-augmented generation (RAG).
+
+## What it does
+
+Most RAG systems split text by token count or by verse, which cuts sentences, poems and
+arguments in half. This project asks a harder question: where does a unit of meaning
+actually start and stop, and can that decision be recorded, reviewed and reproduced?
+
+- **Deterministic ingest.** One command parses the committed World English Bible USFM
+  archive into 31,103 verse-level passages, 677,686 word tokens with Strong's numbers,
+  1,130 footnotes and 283 section headings. The raw archive is checksummed and never edited.
+- **Meaning-aware chunking.** The chunker groups verses into narrative, poetic and
+  discourse units instead of fixed windows, and each chunk records the policy version
+  and source range that produced it.
+- **Multi-model review with a paper trail.** Several AI models chunk the same book
+  independently, a different model reviews the result, and disagreements are logged
+  as decisions. Nothing is promoted to "reviewed" without a recorded human gate.
+- **Validation as the contract.** JSON Schemas, about 2,000 tests and a validation suite
+  run in CI on every pull request. A change that breaks provenance, licensing or schema
+  rules fails the build.
+
+Status: the ingest, schemas and baseline chunker run end to end today. The whole-Bible
+chunking campaign is in progress (more than half of the 66 books closed in the current pass) and its
+output is a research candidate, not a finished dataset. See
+[`docs/bible-chunking-campaign/README.md`](docs/bible-chunking-campaign/README.md).
+
+## Quickstart
+
+Requires Python 3.11 or newer. The only dependencies are `pytest`, `pyyaml` and `jsonschema`.
+
+```bash
+git clone https://github.com/lowelltwong-alt/logos-scripture-graph
+cd logos-scripture-graph
+pip install -e ".[validate,test]"
+
+# 1. Build the canonical records from the raw archive (about 30 seconds)
+python pipelines/ingest/usfm_importer.py --canonical-66-filter
+
+# 2. Chunk the text into meaning units
+python pipelines/chunking/chunker.py \
+  --passages data/canonical/scripture/passages/passages.jsonl \
+  --witnesses data/canonical/translations/eng-web/translation_witnesses.jsonl \
+  --out build/chunks.jsonl
+
+# 3. Run the tests (about 5 minutes)
+python -m pytest -q
+```
+
+Step 2 writes one JSON object per chunk. A shortened example:
+
+```json
+{
+  "id": "chunk--eng-web--chunk-policy-v0.1.0--narrative--Gen.1.1--Gen.2.17--00001",
+  "type": "RetrievalChunk",
+  "chunk_kind": "narrative_unit",
+  "genre": "narrative",
+  "source_text_id": "eng-web",
+  "osis_start": "Gen.1.1",
+  "osis_end": "Gen.2.17",
+  "text": "In the beginning, God created the heavens and the earth. ..."
+}
+```
+
+A few test files depend on archived research inputs that are not in the repository, or
+on native Windows. A plain `python -m pytest` leaves those out and says so in its header.
+`python scripts/run_profiled_pytest.py` runs the strict release profile with every test.
+
+## How the repository is organized
+
+| Path | Contents |
+|------|----------|
+| `data/raw/` | Immutable source archives with checksummed manifests |
+| `pipelines/` | Ingest, chunking and validation pipelines |
+| `schemas/` | JSON Schemas for every record type |
+| `config/` | Chunking policy, source registry and agent routing |
+| `eval/` | Chunking gold sets and scorecards |
+| `tests/`, `scripts/` | Test suite and validators that CI runs |
+| `.ai/` | Task ledger, handoffs and decision records for AI-assisted work |
+| `docs/` | Architecture, chunking design and decision records |
+
+## Project context
+
 This repository is the governed semantic substrate for a Bible knowledge graph, concordance, chunking system, and retrieval layer.
 
 It is intentionally **not** the agent runtime. The future agent/orchestration harness should live in a separate runtime repo and call this repository through explicit contracts, generated artifacts, and validated releases.

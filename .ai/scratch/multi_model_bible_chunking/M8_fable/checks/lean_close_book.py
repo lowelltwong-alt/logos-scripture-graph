@@ -191,6 +191,23 @@ def refresh_progress(m8: Path, lane: str | None = None, next_book: str | None = 
     prog["current_book"] = next((v["current_book"] for k, v in sorted(lanes.items()) if v.get("current_book")),
                                 prog.get("current_book"))
     prog_path.write_text(yaml.safe_dump(prog, sort_keys=False, allow_unicode=True), encoding="utf-8")
+    sync_manifest_count(m8, prog["books_completed"])
+
+
+def sync_manifest_count(m8: Path, books_completed: int) -> None:
+    """Keep model_manifest.yaml's top-level books_completed equal to the progress count.
+
+    The T464 docket check fails when the manifest and progress disagree. Only that one
+    line is rewritten, so the rest of the manifest keeps its bytes and comments.
+    """
+    import re
+    man_path = m8 / "model_manifest.yaml"
+    if not man_path.exists():
+        return
+    text = man_path.read_text(encoding="utf-8")
+    new, n = re.subn(r"(?m)^books_completed: \d+$", f"books_completed: {books_completed}", text, count=1)
+    if n and new != text:
+        man_path.write_text(new, encoding="utf-8")
 
 
 def main(argv=None) -> int:

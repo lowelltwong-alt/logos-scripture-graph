@@ -22,8 +22,14 @@ BASE = "a" * 40
         (b"docs/architecture/M9_BOOK_INDEX.md\0", True),
         (b".ai/scratch/multi_model_bible_chunking/M8_fable/marathon_progress.yaml\0", True),
         (b".ai/scratch/multi_model_bible_chunking/M8_fable/promotion_packet.yaml\0", False),
-        (b".ai/tasks/unknown.task.yaml\0", False),
-        (b".ai/handoffs/unknown/handoff.md\0", False),
+        (b".ai/tasks/unknown.task.yaml\0", True),
+        (b".ai/handoffs/unknown/handoff.md\0", True),
+        (b"ROADMAP_STATE.yaml\0.ai/control/PROJECT_STATUS.md\0.ai/control/roadmap_events.jsonl\0", True),
+        (b"scripts/validate_repo.py\0tests/test_control_plane.py\0", True),
+        (b".ai/scratch/multi_model_bible_chunking/M8_fable/checks/lean_close_book.py\0", True),
+        (b"ROADMAP_STATE.yaml\0eval/chunking_gold/per_form/new.yaml\0", False),
+        (b"docs/release_checklist.md\0", False),
+        (b"config/agents/promotion_policy.yaml\0", False),
         (b"data/canonical/scripture/new.jsonl\0", False),
         (b"eval/chunking_gold/new.yaml\0", False),
         (b".ai/scratch/submissions/sub1/promotion_packet.yaml\0", False),
@@ -323,3 +329,38 @@ def test_campaign_only_diff_is_scoped_to_t423(monkeypatch, paths, expected):
     monkeypatch.setattr(validate_all, "changed_paths", lambda: paths)
     gates = validate_all.task_scope_gates()
     assert [Path(gate[1][-1]).name for gate in gates] == expected
+
+
+def test_direct_pytest_quarantines_exactly_the_research_blockers(tmp_path, monkeypatch):
+    runner = run_profiled_pytest
+    monkeypatch.delenv(runner.PROFILE_MANAGED_ENV, raising=False)
+    assert runner.direct_run_blockers(tmp_path, windows=False) == runner.research_test_blockers(
+        tmp_path, windows=False
+    )
+    helper = tmp_path / runner.HOSEA_DIR / "rematerialize_semantic_prose_v8.py"
+    helper.parent.mkdir(parents=True)
+    helper.write_text("# historical helper present\n", encoding="utf-8")
+    assert all("_v8" not in name for name in runner.direct_run_blockers(tmp_path, windows=False))
+
+
+def test_profile_runner_disables_direct_pytest_quarantine(tmp_path, monkeypatch):
+    runner = run_profiled_pytest
+    monkeypatch.setenv(runner.PROFILE_MANAGED_ENV, "1")
+    assert runner.direct_run_blockers(tmp_path, windows=False) == {}
+
+
+def test_strict_profile_marks_the_run_as_profile_managed(monkeypatch):
+    runner = run_profiled_pytest
+    seen = {}
+    monkeypatch.delenv("VALIDATION_BASE", raising=False)
+    monkeypatch.setenv(runner.PROFILE_MANAGED_ENV, "0")
+
+    def fake_run(argv, cwd):
+        seen["argv"] = argv
+        seen["managed"] = runner.os.environ.get(runner.PROFILE_MANAGED_ENV)
+        return SimpleNamespace(returncode=0)
+
+    monkeypatch.setattr(runner.subprocess, "run", fake_run)
+    assert runner.main() == 0
+    assert seen["argv"][1:] == ["-m", "pytest", "-q"]
+    assert seen["managed"] == "1"

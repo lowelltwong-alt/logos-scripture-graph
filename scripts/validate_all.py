@@ -417,8 +417,26 @@ def _family_digest_refresh(base_sha: str, path: str, new: bytes) -> bool:
     return before == after
 
 
+# Paths that can promote or authorize output. A diff touching any of them runs the
+# strict release profile, which requires every 66-book comparison lane to be
+# complete. Every other diff runs the prefinal (research) profile, which still runs
+# every validator and fails on drift, invalid records and unsafe configuration, but
+# reports the not-yet-complete 66-book release prerequisites as promotion blockers.
+# Owner direction 2026-12-09 (T900): release gates are non-blocking in everyday CI and
+# strict at release (manual workflow run or `--require-generated-data`).
+PROMOTION_SENSITIVE_PATH = re.compile(r"(?:promot|gold|release|registry)", re.IGNORECASE)
+PROMOTION_SENSITIVE_PREFIXES = (
+    "data/canonical/",
+    "eval/chunking_gold/",
+)
+
+
+def _promotion_sensitive(path: str) -> bool:
+    return path.startswith(PROMOTION_SENSITIVE_PREFIXES) or bool(PROMOTION_SENSITIVE_PATH.search(path))
+
+
 def ci_allows_research(base_sha: str) -> bool:
-    """Choose research only for a known non-authorizing diff; unknown paths are strict."""
+    """Choose the prefinal profile unless the diff touches a promotion-sensitive path."""
     if not re.fullmatch(r"[0-9a-f]{40}", base_sha):
         raise ValueError("CI base must be an exact Git commit SHA")
     changed = subprocess.check_output(
@@ -436,7 +454,9 @@ def ci_allows_research(base_sha: str) -> bool:
         ):
             continue
         if path not in {FAMILY_PATH + "knowledge_manifest.v1.yaml", FAMILY_PATH + "release.v1.yaml"}:
-            return False
+            if _promotion_sensitive(path):
+                return False
+            continue
         try:
             if not _family_digest_refresh(base_sha, path, (ROOT / path).read_bytes()):
                 return False
