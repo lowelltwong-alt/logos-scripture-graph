@@ -21,6 +21,15 @@ authority:
   changes_scripture_or_chunk_data: false
   selects_doctrine_tradition_or_reading: false
 
+# G3: how terms and nodes become stable identifiers in RDF and property graphs.
+identifiers:
+  iri_base: "https://w3id.org/logos/"   # placeholder namespace until the owner registers one
+  term_iri: "{iri_base}ontology/{term_id}"
+  node_id_rule: "<namespace>.<slug> for entities (person.paul, place.capernaum); verse:<versification_profile>:<osis> for verses (verse:eng:Joel.2.28, verse:bhs:Joel.3.1)."
+  qualified_edge_mapping: "Every edge is an assertion with its own id (edge:<hash>). RDF exports use RDF 1.2 reifiers (or RDF-star) so qualifiers stay attached; property graphs put qualifiers on the relationship. A plain triple export loses qualifiers and is not lossless."
+  node_properties: [preferred_label, alt_labels, osis_ref, language_code, coordinates, coordinate_precision, coordinate_source]
+  label_rule: "Theme, Concept and Name nodes carry SKOS preferred_label and alt_labels (anxiety, worry, anxious). Search reaches themes through these labels."
+
 # Each kind of term has one part of speech (word class) and one spelling style.
 naming_rules:
   node_class:
@@ -75,8 +84,14 @@ grandfathered_names:
     breaks: predicate style (snake_case)
     proposed_rename: editoriallyCrossReferences
   - name: thematicallyRelatedTo
-    breaks: close to a banned vague verb
-    proposed_rename: sharesThemeWith
+    breaks: close to a banned vague verb; links two passages instead of assigning a theme
+    proposed_rename: hasTheme (assign a Theme node to each passage instead)
+  - name: groundedIn
+    breaks: the name asserts the grounding is true
+    proposed_rename: appealsTo
+  - name: typifies
+    breaks: reads as settled fact; typology is always a scoped claim
+    proposed_rename: prefigures
 
 layers:
   - {id: text_and_witness, order: 1, rule: "What the text is. Never depends on layers 4 to 6."}
@@ -122,29 +137,49 @@ node_classes:
   - {id: Verse, layer: text_and_witness, broader: ScriptureUnit, status: proposed, definition: "A verse addressed by OSIS reference."}
   - {id: TextSpan, layer: text_and_witness, broader: ScriptureUnit, status: registered, schema: schemas/text_span.schema.json, definition: "An exact span of text."}
   - {id: ScripturePassage, layer: text_and_witness, broader: ScriptureUnit, status: registered, schema: schemas/scripture_passage.schema.json, definition: "A passage record."}
-  - {id: Chunk, layer: text_and_witness, broader: ScriptureUnit, status: registered, schema: schemas/chunk.schema.json, definition: "A derived retrieval unit; never canonical truth."}
+  - {id: Chunk, layer: text_and_witness, status: registered, schema: schemas/chunk.schema.json, definition: "A derived retrieval unit; never canonical truth. Not a ScriptureUnit: it points at text through coversSpan."}
   - {id: Witness, layer: text_and_witness, status: registered, schema: schemas/witness.schema.json, definition: "A manuscript, edition or other textual witness."}
+  - {id: Manuscript, layer: text_and_witness, broader: Witness, status: proposed, definition: "A physical handwritten witness, such as Codex Sinaiticus or a Dead Sea scroll."}
+  - {id: Edition, layer: text_and_witness, broader: Witness, status: proposed, definition: "A published text form, such as the Leningrad Codex as printed in BHS, a Septuagint edition or SBLGNT. Quotations name the form they follow."}
+  - {id: Reading, layer: text_and_witness, status: proposed, definition: "One reading at a variation unit, such as theos or hos at 1 Tim 3:16."}
+  - {id: TextCollection, layer: text_and_witness, status: proposed, definition: "A named group of passages scholars treat together (the Servant Songs, the Psalms of Ascent, the Sermon on the Mount)."}
+  - {id: VersificationProfile, layer: text_and_witness, status: proposed, definition: "A verse-numbering system, such as English, Hebrew (BHS), Septuagint or Vulgate."}
+  - {id: Speech, layer: text_and_witness, status: proposed, definition: "A unit of direct speech in the text, with a speaker and addressee. Red-letter markup is evidence, not authority."}
   - {id: TextualVariant, layer: text_and_witness, status: registered, schema: schemas/textual_variant.schema.json, definition: "A variation unit between witnesses."}
-  - {id: TranslationWitness, layer: text_and_witness, status: registered, schema: schemas/translation_witness.schema.json, definition: "A translation treated as a witness to the text."}
+  - {id: TranslationWitness, layer: text_and_witness, broader: Witness, status: registered, schema: schemas/translation_witness.schema.json, definition: "A translation treated as a witness to the text."}
   # 2. Language
   - {id: WordToken, layer: language, status: registered, schema: schemas/word_token.schema.json, definition: "A word in a translation."}
   - {id: SourceLanguageToken, layer: language, status: registered, schema: schemas/source_language_token.schema.json, definition: "A Hebrew, Aramaic or Greek word in a source text."}
   - {id: Lexeme, layer: language, status: registered, schema: schemas/lexeme.schema.json, definition: "A dictionary word; lookup evidence only."}
   - {id: SemanticDomain, layer: language, status: registered, schema: schemas/semantic_domain.schema.json, definition: "A semantic domain in a named scheme."}
+  - {id: LexicalSense, layer: language, status: proposed, definition: "One sense of a Lexeme (nephesh as throat, life, person or soul). Semantic domains classify senses, not whole words."}
+  - {id: Name, layer: language, status: proposed, definition: "A name form as written (Saul, Paulos, Rahab), separate from whoever it refers to. Which person a name means is a refersTo claim."}
   # 3. World of the text
-  - {id: Person, layer: world_of_the_text, status: proposed, definition: "An individual named or described in the text."}
-  - {id: PeopleGroup, layer: world_of_the_text, status: proposed, definition: "A tribe, nation, office-holding body or other group."}
+  - {id: Agent, layer: world_of_the_text, status: proposed, definition: "Anyone who acts or speaks in the text. Abstract: use a narrower class."}
+  - {id: Person, layer: world_of_the_text, broader: Agent, status: proposed, definition: "A human individual named or described in the text."}
+  - {id: PeopleGroup, layer: world_of_the_text, broader: Agent, status: proposed, definition: "A tribe, nation, church, office-holding body or other group."}
+  - {id: DivinePerson, layer: world_of_the_text, broader: Agent, status: proposed, definition: "The Father, the Son and the Holy Spirit, as confessed in the Nicene core. Kept apart from all created beings."}
+  - {id: SpiritualBeing, layer: world_of_the_text, broader: Agent, status: proposed, definition: "A created or claimed heavenly being as the text speaks of it: angels, demons, and the gods of the nations. Membership asserts nothing about their reality or rank."}
   - {id: Place, layer: world_of_the_text, status: proposed, definition: "A named location; coordinates are candidate evidence."}
   - {id: ArchaeologicalSite, layer: world_of_the_text, broader: Place, status: proposed, definition: "An excavated or surveyed site linked to a place."}
-  - {id: Event, layer: world_of_the_text, status: proposed, definition: "Something the text narrates as happening."}
-  - {id: Period, layer: world_of_the_text, status: proposed, definition: "A span of history; dates follow a named chronology, never one default."}
+  - {id: Event, layer: world_of_the_text, status: proposed, definition: "Something that happened: narrated in the text, or a later historical event such as a church council. Narration and dating are separate claims."}
+  - {id: Period, layer: world_of_the_text, status: proposed, definition: "A span of history. Every Period follows a named Chronology; there is no default chronology."}
+  - {id: Stratum, layer: world_of_the_text, status: proposed, definition: "An excavated layer at a site (Jericho City IV), dated under a named chronology."}
+  - {id: Chronology, layer: world_of_the_text, status: proposed, definition: "A named dating scheme (for example Thiele's regnal chronology, an early or late Exodus date, Jones's chronology used by Theographic)."}
+  - {id: Covenant, layer: world_of_the_text, status: proposed, definition: "A covenant the text records (Noahic, Abrahamic, Mosaic, Davidic, new covenant), with parties, sign and promises."}
+  - {id: Practice, layer: world_of_the_text, status: proposed, definition: "A custom, rite or institution (levirate marriage, hospitality, Sabbath keeping, baptism)."}
+  - {id: Festival, layer: world_of_the_text, status: proposed, definition: "A calendar observance (Passover, Tabernacles, Dedication, Purim, Sabbath)."}
+  - {id: NaturalKind, layer: world_of_the_text, status: proposed, definition: "A kind of plant, animal, mineral or weather (hyssop, mustard, snow), identified through lexical senses."}
   - {id: Office, layer: world_of_the_text, status: proposed, definition: "A role such as king, priest or prophet."}
   - {id: Artifact, layer: world_of_the_text, status: proposed, definition: "A material object, from sanctuary furniture to an excavated find."}
   - {id: ExtraBiblicalSource, layer: world_of_the_text, status: registered, schema: schemas/extra_biblical_source.schema.json, definition: "An inscription, text or record outside Scripture; context layer only."}
+  - {id: Work, layer: interpretation_and_theology, status: proposed, definition: "A written work outside Scripture with its own locators: a commentary, homily, creed, confession, canon list or excavation report."}
   # 5. Interpretation and theology
-  - {id: Theme, layer: interpretation_and_theology, status: proposed, definition: "A recurring biblical motif, such as covenant or exile."}
-  - {id: Concept, layer: interpretation_and_theology, status: proposed, definition: "A reusable theological or philosophical concept."}
-  - {id: Doctrine, layer: interpretation_and_theology, status: proposed, definition: "A tradition-scoped doctrinal formulation."}
+  - {id: TraditionalClaim, layer: interpretation_and_theology, status: proposed, definition: "A popular or later belief that is not in the text (three wise men named Caspar, Melchior, Balthasar). Lets the graph say tradition_only or no_supported_answer instead of failing silently."}
+  - {id: FacetValue, layer: literary_classification, status: proposed, definition: "One controlled value on a facet axis (textual_form = lament). Assigned with classifiedAs so every tag carries assertion_mode and evidence."}
+  - {id: Theme, layer: interpretation_and_theology, status: proposed, definition: "A recurring biblical motif you can list passages for (covenant, exile, shepherd). Test: if the answer is a list of verses, it is a Theme."}
+  - {id: Concept, layer: interpretation_and_theology, status: proposed, definition: "An analytic idea used across disciplines (personhood, dignity, agency). Test: if it is a term of analysis that is not itself a biblical motif, it is a Concept."}
+  - {id: Doctrine, layer: interpretation_and_theology, status: proposed, definition: "A tradition-scoped teaching someone affirms (justification by faith). Test: if it is a sentence a tradition confesses, it is a Doctrine."}
   - {id: Interpretation, layer: interpretation_and_theology, status: proposed, definition: "One named reading of a passage."}
   - {id: Hermeneutic, layer: interpretation_and_theology, status: proposed, definition: "A method of interpretation."}
   - {id: Tradition, layer: interpretation_and_theology, status: proposed, definition: "A church or scholarly tradition used as a scope label."}
@@ -157,39 +192,156 @@ node_classes:
 predicates:
   # Registered (in force today)
   - {id: editorial_cross_reference, inverse: isEditoriallyCrossReferencedBy, domain: [ScriptureUnit], range: [ScriptureUnit], lane: editorial_metadata, risk: medium, status: registered, scholarly_label: "editorial cross-reference", definition: "An edition's own cross-reference; never a theological claim."}
-  - {id: quotesFrom, inverse: isQuotedBy, domain: [ScriptureUnit], range: [ScriptureUnit], lane: intertext_canonical, risk: medium, status: registered, scholarly_label: "quotation", definition: "Direct quotation of another passage."}
-  - {id: alludesTo, inverse: isAlludedToBy, domain: [ScriptureUnit], range: [ScriptureUnit], lane: intertext_canonical, risk: medium, status: registered, scholarly_label: "allusion", definition: "Allusion without direct quotation."}
-  - {id: echoes, inverse: isEchoedBy, domain: [ScriptureUnit], range: [ScriptureUnit], lane: intertext_canonical, risk: medium, status: registered, scholarly_label: "echo", definition: "A faint intertextual echo."}
-  - {id: fulfills, inverse: isFulfilledBy, domain: [ScriptureUnit, Event, Person], range: [ScriptureUnit], lane: prophecy_apocalyptic, risk: high, status: registered, scholarly_label: "fulfilment", definition: "A claimed fulfilment; always a scoped claim."}
-  - {id: typifies, inverse: isTypifiedBy, domain: [ScriptureUnit, Person, Event, Artifact, Office, Place], range: [ScriptureUnit, Person, Event], lane: covenant_biblical_theology, risk: high, status: registered, scholarly_label: "typology", definition: "A typological correspondence; always a scoped claim."}
+  - id: quotesFrom
+    inverse: isQuotedBy
+    domain: [ScriptureUnit]
+    range: [ScriptureUnit, ExtraBiblicalSource, Work]
+    lane: intertext_canonical
+    risk: medium
+    status: registered
+    scholarly_label: "quotation"
+    definition: "Direct quotation of another text, usually with recognisable shared wording."
+    decision_rule: "Use when an introductory formula (as it is written, the scripture says) presents words as the source's, or when three or more source-language lemmas run in the source's order and are presented as its words. An adapted phrase with no formula and no presentation as the source's words is alludesTo. Record source_text_form, has_introductory_formula and interpretive_use."
+    example: "Rom 4:3 quotesFrom Gen 15:6 (formula: what does the scripture say?)."
+    not_example: "Heb 1:3 radiance of his glory is not a quotation of Wis 7:26; at most alludesTo."
+  - id: alludesTo
+    inverse: isAlludedToBy
+    domain: [ScriptureUnit]
+    range: [ScriptureUnit, ExtraBiblicalSource]
+    lane: intertext_canonical
+    risk: medium
+    status: registered
+    scholarly_label: "allusion"
+    definition: "A deliberate reference without direct quotation."
+    decision_rule: "Use when a distinctive word or image is shared, the author could expect readers to catch it, and no formula or quoted run marks it. If only one common word is shared, use echoes or nothing."
+    example: "John 1:51 alludesTo Gen 28:12 (angels ascending and descending)."
+    not_example: "Two passages that both mention shepherds; that is a shared Theme, recorded with hasTheme."
+  - id: echoes
+    inverse: isEchoedBy
+    domain: [ScriptureUnit]
+    range: [ScriptureUnit, ExtraBiblicalSource]
+    lane: intertext_canonical
+    risk: medium
+    status: registered
+    scholarly_label: "echo"
+    definition: "A faint intertextual echo that a scholar argues for."
+    decision_rule: "Only as model_inferred_candidate or with a named scholar as claimant. Never asserted as fact."
+    example: "Phil 1:19 echoes Job 13:16 LXX (argued by Hays)."
+    not_example: "Any shared common word such as love or light."
+  - id: fulfills
+    inverse: isFulfilledBy
+    domain: [ScriptureUnit, Event, Person, DivinePerson]
+    range: [ScriptureUnit]
+    lane: prophecy_apocalyptic
+    risk: high
+    status: registered
+    scholarly_label: "fulfilment"
+    definition: "A claimed fulfilment; always a scoped claim with a claimant."
+    decision_rule: "The object must be a prediction, promise or pattern-setting text. Asserted only when the text itself says so (this was to fulfil what was spoken), with claimant = that text. Otherwise asserted_by_tradition with tradition_scope, or a candidate. 'The scripture was fulfilled' about a statement (Jas 2:23) means confirmed, not fulfilment."
+    example: "Matt 1:22-23 fulfills Isa 7:14, claimant Matt 1:22."
+    not_example: "Jas 2:23 and Gen 15:6 (a statement confirmed, not a prophecy fulfilled); a modern event matched to a prophecy by a commentator."
+  - id: typifies
+    inverse: isTypifiedBy
+    domain: [ScriptureUnit, Person, Event, Artifact, Office, Place]
+    range: [ScriptureUnit, Person, DivinePerson, Event]
+    lane: covenant_biblical_theology
+    risk: high
+    status: registered
+    scholarly_label: "typology"
+    definition: "A typological correspondence; always a scoped claim. Proposed rename: prefigures."
+    decision_rule: "Record typology_strength as in classification Axis 8: explicit_nt (the NT names the type, as Rom 5:14), strong_canonical_pattern, traditional_theological, or speculative. Always record tradition_scope."
+    example: "Adam typifies Christ, explicit_nt (Rom 5:14)."
+    not_example: "Every red object in the OT typifying the blood of Christ (speculative; at most a candidate)."
   - {id: parallelTo, inverse: parallelTo, symmetric: true, domain: [ScriptureUnit], range: [ScriptureUnit], lane: intertext_canonical, risk: medium, status: registered, scholarly_label: "parallel", definition: "A synoptic or structural parallel."}
   - {id: thematicallyRelatedTo, inverse: thematicallyRelatedTo, symmetric: true, domain: [ScriptureUnit, Theme], range: [ScriptureUnit, Theme], lane: intertext_canonical, risk: medium, status: registered, scholarly_label: "shared theme", definition: "A shared theme or topic."}
-  - {id: groundedIn, inverse: grounds, domain: [ScriptureUnit, Doctrine, Interpretation, Concept, Application], range: [ScriptureUnit], lane: orthodox_creedal_theology, risk: high, status: registered, scholarly_label: "grounding", definition: "An argument or claim grounded in a passage."}
+  - {id: groundedIn, inverse: grounds, domain: [ScriptureUnit, Doctrine, Interpretation, Concept], range: [ScriptureUnit], lane: orthodox_creedal_theology, risk: high, status: registered, scholarly_label: "grounding", definition: "An argument or claim grounded in a passage.", decision_rule: "Use only when the subject explicitly appeals to the passage as its basis (a citation, an argument from it). Record claimant. Proposed rename: appealsTo.", example: "Doctrine image_of_god_dignity groundedIn Gen 9:6 (claimant: the doctrine record citing it).", not_example: "A doctrine and a passage that merely share a word such as image."}
   - {id: renders, inverse: isRenderedBy, domain: [TranslationWitness, WordToken], range: [SourceLanguageToken, ScriptureUnit], lane: linguistic_original_language, risk: medium, status: registered, scholarly_label: "rendering", definition: "A translation unit renders a source-language unit."}
   - {id: occursIn, inverse: hasOccurrence, domain: [Lexeme, SourceLanguageToken, WordToken], range: [ScriptureUnit], lane: structural_source_occurrence, risk: low, status: registered, scholarly_label: "occurrence", definition: "A word occurs in a passage."}
   # Proposed: world of the text (Theographic-compatible shape)
-  - {id: mentionedIn, inverse: mentions, domain: [Person, PeopleGroup, Place, Event, Artifact, Office], range: [ScriptureUnit], lane: historical_cultural_reception, risk: medium, status: proposed, scholarly_label: "mention", definition: "The text names or refers to this entity. Which person a name means is a judgment, so these start as candidates."}
-  - {id: participatesIn, inverse: hasParticipant, domain: [Person, PeopleGroup], range: [Event], lane: historical_cultural_reception, risk: medium, status: proposed, scholarly_label: "participant", definition: "A person or group takes part in an event."}
+  - {id: mentionedIn, inverse: mentions, domain: [Name, Agent, Place, Event, Artifact, Office, Covenant, Practice, Festival, NaturalKind], range: [ScriptureUnit, ExtraBiblicalSource, Work], lane: historical_cultural_reception, risk: medium, status: proposed, scholarly_label: "mention", definition: "The text names or refers to this entity. Which person a name means is a judgment, so these start as candidates."}
+  - {id: participatesIn, inverse: hasParticipant, domain: [Agent], range: [Event], lane: historical_cultural_reception, risk: medium, status: proposed, scholarly_label: "participant", definition: "A person or group takes part in an event."}
   - {id: locatedAt, inverse: isLocationOf, domain: [Event, ArchaeologicalSite, Artifact], range: [Place], lane: chronology_calendar_geography, risk: medium, status: proposed, scholarly_label: "location", definition: "Where an event happened or a site or find is."}
   - {id: partOf, inverse: hasPart, domain: [Place, Period, Event], range: [Place, Period, Event], lane: chronology_calendar_geography, risk: low, status: proposed, scholarly_label: "part of", definition: "Containment of places, periods or events in larger ones of the same class."}
   - {id: precedes, inverse: follows, domain: [Event, Period], range: [Event, Period], lane: chronology_calendar_geography, risk: medium, status: proposed, scholarly_label: "sequence", definition: "Narrative or historical order; not a date."}
-  - {id: occursDuring, inverse: isPeriodOf, domain: [Event], range: [Period], lane: chronology_calendar_geography, risk: medium, status: proposed, scholarly_label: "dating", definition: "An event falls within a period under a named chronology."}
-  - {id: childOf, inverse: parentOf, domain: [Person], range: [Person], lane: chronology_calendar_geography, risk: medium, status: proposed, scholarly_label: "genealogy", definition: "Biological or legal descent as the text presents it."}
+  - {id: occursDuring, inverse: isPeriodOf, domain: [Event], range: [Period], lane: chronology_calendar_geography, risk: medium, status: deprecated, replaced_by: datedTo, scholarly_label: "dating", definition: "An event falls within a period under a named chronology."}
+  - {id: childOf, inverse: parentOf, domain: [Person, DivinePerson], range: [Person], lane: chronology_calendar_geography, risk: medium, status: proposed, scholarly_label: "genealogy", definition: "Biological or legal descent as the text or a cited source presents it. The Son's human descent (Matt 1, Luke 3) uses DivinePerson as subject: one person, truly God and truly man (Nicene and Chalcedonian core)."}
   - {id: spouseOf, inverse: spouseOf, symmetric: true, domain: [Person], range: [Person], lane: historical_cultural_reception, risk: low, status: proposed, scholarly_label: "marriage", definition: "Marriage as the text presents it."}
   - {id: siblingOf, inverse: siblingOf, symmetric: true, domain: [Person], range: [Person], lane: chronology_calendar_geography, risk: low, status: proposed, scholarly_label: "sibling", definition: "Siblings as the text presents them."}
-  - {id: memberOf, inverse: hasMember, domain: [Person, PeopleGroup], range: [PeopleGroup], lane: historical_cultural_reception, risk: medium, status: proposed, scholarly_label: "membership", definition: "Membership in a tribe, nation or group."}
+  - {id: memberOf, inverse: hasMember, domain: [Person, PeopleGroup, SpiritualBeing], range: [PeopleGroup], lane: historical_cultural_reception, risk: medium, status: proposed, scholarly_label: "membership", definition: "Membership in a tribe, nation or group."}
   - {id: holdsOffice, inverse: isOfficeOf, domain: [Person], range: [Office], lane: historical_cultural_reception, risk: medium, status: proposed, scholarly_label: "office", definition: "A person holds a role such as king or priest."}
-  - {id: bornAt, inverse: isBirthplaceOf, domain: [Person], range: [Place], lane: chronology_calendar_geography, risk: medium, status: proposed, scholarly_label: "birthplace", definition: "Place of birth."}
-  - {id: diedAt, inverse: isDeathplaceOf, domain: [Person], range: [Place], lane: chronology_calendar_geography, risk: medium, status: proposed, scholarly_label: "place of death", definition: "Place of death."}
+  - {id: bornAt, inverse: isBirthplaceOf, domain: [Person, DivinePerson], range: [Place], lane: chronology_calendar_geography, risk: medium, status: proposed, scholarly_label: "birthplace", definition: "Place of birth."}
+  - {id: diedAt, inverse: isDeathplaceOf, domain: [Person, DivinePerson], range: [Place], lane: chronology_calendar_geography, risk: medium, status: proposed, scholarly_label: "place of death", definition: "Place of death."}
   # Proposed: archaeology and context
-  - {id: illuminates, inverse: isIlluminatedBy, domain: [ExtraBiblicalSource, Artifact, ArchaeologicalSite], range: [ScriptureUnit, Event, Place, Person], lane: historical_cultural_reception, risk: medium, status: proposed, scholarly_label: "background evidence", definition: "Outside evidence that sheds light on the text; context, never authority."}
+  - {id: illuminates, inverse: isIlluminatedBy, domain: [ExtraBiblicalSource, Work, Artifact, ArchaeologicalSite, Stratum], range: [ScriptureUnit, Event, Place, Person], lane: historical_cultural_reception, risk: medium, status: proposed, scholarly_label: "background evidence", definition: "Outside evidence that sheds light on the text; context, never authority."}
   - {id: identifiedWith, inverse: isIdentificationOf, domain: [ArchaeologicalSite], range: [Place], lane: chronology_calendar_geography, risk: medium, status: proposed, scholarly_label: "site identification", definition: "A proposed identification of a site with a biblical place; competing identifications are kept."}
   # Proposed: interpretation, theology and application
-  - {id: interprets, inverse: isInterpretedBy, domain: [Interpretation, Thinker], range: [ScriptureUnit], lane: orthodox_creedal_theology, risk: high, status: proposed, scholarly_label: "interpretation", definition: "A reading of a passage by a named reader or tradition."}
+  - {id: interprets, inverse: isInterpretedBy, domain: [Interpretation, Thinker, Work, ScriptureUnit], range: [ScriptureUnit], lane: orthodox_creedal_theology, risk: high, status: proposed, scholarly_label: "interpretation", definition: "A reading of a passage by a named reader or tradition.", decision_rule: "Use for a named reading by a named reader, Work or tradition, with the reading stated. A bare citation is citesPassage.", example: "Augustine, De Trinitate 12 interprets Gen 1:26-27.", not_example: "A sermon index that lists Gen 1:26 without saying what it means."}
   - {id: usesHermeneutic, inverse: isHermeneuticOf, domain: [Interpretation], range: [Hermeneutic], lane: orthodox_creedal_theology, risk: medium, status: proposed, scholarly_label: "method", definition: "The method a reading uses."}
-  - {id: heldBy, inverse: holds, domain: [Doctrine, Interpretation], range: [Tradition, Thinker], lane: orthodox_creedal_theology, risk: high, status: proposed, scholarly_label: "held by", definition: "A doctrine or reading is held by a tradition or thinker."}
-  - {id: constrains, inverse: isConstrainedBy, domain: [Doctrine, Concept, ScriptureUnit], range: [Application], lane: orthodox_creedal_theology, risk: high, status: proposed, scholarly_label: "constraint", definition: "Theology limits a modern application; the application stays prudential."}
-  - {id: informs, inverse: isInformedBy, domain: [Theme, Concept, Doctrine], range: [Concept, Doctrine, Application], lane: orthodox_creedal_theology, risk: high, status: proposed, scholarly_label: "informs", definition: "One idea shapes another without grounding it."}
+  - {id: heldBy, inverse: holds, domain: [Doctrine, Interpretation], range: [Tradition, Thinker], lane: orthodox_creedal_theology, risk: high, status: proposed, scholarly_label: "held by", definition: "A doctrine or reading is held by a tradition or thinker.", decision_rule: "Use only with a source showing the tradition or thinker affirms the view (a confession, catechism or the thinker's own work). No default tradition.", example: "Interpretation rom13_reformed_magistrate heldBy Tradition reformed (source: Belgic Confession art. 36).", not_example: "Assigning a view to a whole tradition because one member held it."}
+  - {id: constrains, inverse: isConstrainedBy, domain: [Doctrine, Concept, ScriptureUnit], range: [Application], lane: orthodox_creedal_theology, risk: high, status: proposed, scholarly_label: "constraint", definition: "Theology limits a modern application; the application stays prudential.", decision_rule: "Use when a doctrine or passage limits what a modern application may permit. The application stays prudential_application, never a biblical command.", example: "Doctrine image_of_god_dignity constrains Application ai_must_not_rank_human_worth.", not_example: "Saying a passage commands a specific AI policy."}
+  - {id: informs, inverse: isInformedBy, domain: [Theme, Concept, Doctrine], range: [Concept, Doctrine, Application], lane: orthodox_creedal_theology, risk: high, status: deprecated, replaced_by: constrains, scholarly_label: "informs", definition: "One idea shapes another without grounding it."}
+
+  # Proposed (T990 review round): names, speech, language, texts, time, theology
+  - {id: hasName, inverse: isNameOf, domain: [Agent, Place, PeopleGroup, Festival, Office, Event, Covenant], range: [Name], lane: linguistic_original_language, risk: low, status: proposed, scholarly_label: "name", definition: "An entity is known by this name form (Paul hasName Saul and Paulos)."}
+  - id: refersTo
+    inverse: isReferentOf
+    domain: [Name]
+    range: [Agent, Place, PeopleGroup, Festival, Office, Event, Covenant]
+    lane: historical_cultural_reception
+    risk: medium
+    status: proposed
+    scholarly_label: "reference"
+    definition: "In a given passage, this name means this entity. An identity judgment, never a string match."
+    decision_rule: "One refersTo edge per occurrence, with occurrence_ref (the verse) and confidence. Where readers differ (which Mary anoints Jesus in John 12 and Luke 7), record each candidate with its claimant; never merge them."
+    example: "Name Rahab in Josh 2:1 refersTo Person rahab_of_jericho; Name Rahab in Ps 89:10 refersTo SpiritualBeing rahab_sea_monster."
+    not_example: "Linking every Herod to one Person because the names match."
+  - {id: narratedIn, inverse: narrates, domain: [Event], range: [ScriptureUnit], lane: structural_source_occurrence, risk: low, status: proposed, scholarly_label: "narration", definition: "The passage tells the event, as opposed to referring back to it (mentionedIn)."}
+  - {id: speaks, inverse: isSpokenBy, domain: [Agent], range: [Speech], lane: literary_discourse_genre, risk: medium, status: proposed, scholarly_label: "speaker", definition: "Who speaks a unit of direct speech. Red-letter markup is evidence only."}
+  - {id: addresses, inverse: isAddressedBy, domain: [Speech, Book], range: [Agent], lane: literary_discourse_genre, risk: medium, status: proposed, scholarly_label: "addressee", definition: "To whom a speech or book is addressed."}
+  - {id: coversSpan, inverse: isCoveredBy, domain: [Chunk, Speech], range: [ScriptureUnit], lane: structural_source_occurrence, risk: low, status: proposed, scholarly_label: "span", definition: "The exact text a chunk or speech occupies."}
+  - {id: hasSense, inverse: isSenseOf, domain: [Lexeme], range: [LexicalSense], lane: linguistic_original_language, risk: medium, status: proposed, scholarly_label: "word sense", definition: "A word has this sense in a named lexicon."}
+  - {id: belongsToDomain, inverse: includesSense, domain: [LexicalSense], range: [SemanticDomain], lane: linguistic_original_language, risk: medium, status: proposed, scholarly_label: "semantic domain", definition: "A sense falls in a Louw-Nida, SDBH or other domain."}
+  - {id: hasTokenSense, inverse: isTokenSenseOf, domain: [SourceLanguageToken], range: [LexicalSense], lane: linguistic_original_language, risk: medium_to_high, status: proposed, scholarly_label: "sense in context", definition: "Which sense a word carries in this place. A judgment, never derived from Strong's numbers."}
+  - {id: expresses, inverse: isExpressedBy, domain: [LexicalSense], range: [Theme, Concept, NaturalKind], lane: linguistic_original_language, risk: medium, status: proposed, scholarly_label: "expresses", definition: "A sense expresses a theme, concept or natural kind, so concept searches reach Hebrew and Greek words the English never names."}
+  - {id: hasTheme, inverse: isThemeOf, domain: [ScriptureUnit], range: [Theme], lane: intertext_canonical, risk: medium, status: proposed, scholarly_label: "theme", definition: "A passage carries this theme. Replaces linking two passages with thematicallyRelatedTo."}
+  - {id: citesPassage, inverse: isCitedBy, domain: [Work, Thinker], range: [ScriptureUnit], lane: historical_cultural_reception, risk: low, status: proposed, scholarly_label: "citation", definition: "A later work cites a passage. Weaker than interprets: a citation is not yet a reading."}
+  - {id: authorOf, inverse: hasAuthor, domain: [Agent, Thinker], range: [Work, ExtraBiblicalSource], lane: historical_cultural_reception, risk: low, status: proposed, scholarly_label: "author", definition: "Historical authorship of a later work."}
+  - {id: attributedTo, inverse: isCreditedWith, domain: [Book, ScriptureUnit], range: [Person], lane: historical_cultural_reception, risk: medium_to_high, status: proposed, scholarly_label: "attribution", definition: "Authorship as the text or a tradition states it (a psalm title naming David). Kept apart from historical authorship claims."}
+  - {id: attests, inverse: isAttestedBy, domain: [Witness], range: [Reading, ScriptureUnit], lane: manuscript_textual_witness, risk: medium, status: proposed, scholarly_label: "attestation", definition: "A witness contains a reading or passage. Never implies the reading is original."}
+  - {id: hasReading, inverse: isReadingAt, domain: [TextualVariant], range: [Reading], lane: manuscript_textual_witness, risk: medium, status: proposed, scholarly_label: "reading", definition: "A variation unit has this reading."}
+  - {id: affects, inverse: isAffectedBy, domain: [TextualVariant], range: [ScriptureUnit, Chunk], lane: manuscript_textual_witness, risk: medium, status: proposed, scholarly_label: "variant dependency", definition: "A variant touches this text, so dependent claims can be flagged."}
+  - {id: usesVersification, inverse: isVersificationOf, domain: [Verse], range: [VersificationProfile], lane: structural_source_occurrence, risk: low, status: proposed, scholarly_label: "versification", definition: "Which numbering system a verse id belongs to."}
+  - {id: correspondsToVerse, inverse: correspondsToVerse, symmetric: true, domain: [Verse], range: [Verse], lane: structural_source_occurrence, risk: low, status: proposed, scholarly_label: "verse mapping", definition: "The same text under two numbering systems (Joel 2:28 English = Joel 3:1 Hebrew)."}
+  - {id: datedTo, inverse: isDateOf, domain: [Event, Witness, Artifact, ArchaeologicalSite, Stratum, Work, Person], range: [Period], lane: chronology_calendar_geography, risk: medium_to_high, status: proposed, scholarly_label: "dating", definition: "A thing is dated to a period. Requires the chronology qualifier; competing dates are kept side by side."}
+  - {id: followsChronology, inverse: isChronologyOf, domain: [Period], range: [Chronology], lane: chronology_calendar_geography, risk: low, status: proposed, scholarly_label: "chronology", definition: "Which named chronology defines a period's dates."}
+  - {id: occursOnFestival, inverse: isFestivalOf, domain: [Event], range: [Festival], lane: chronology_calendar_geography, risk: medium, status: proposed, scholarly_label: "festival", definition: "An event happens at a feast or on the Sabbath (John 5:9 healing on a Sabbath)."}
+  - {id: partyTo, inverse: hasParty, domain: [Agent], range: [Covenant], lane: covenant_biblical_theology, risk: medium_to_high, status: proposed, scholarly_label: "covenant party", definition: "A party to a covenant as the text records it."}
+  - {id: practises, inverse: isPractisedBy, domain: [Agent], range: [Practice], lane: historical_cultural_reception, risk: medium, status: proposed, scholarly_label: "practice", definition: "A person or group follows a custom or rite as the text describes. Description, not endorsement (see normative_force)."}
+  - {id: contrastsWith, inverse: contrastsWith, symmetric: true, domain: [Interpretation], range: [Interpretation], lane: orthodox_creedal_theology, risk: medium, status: proposed, scholarly_label: "competing reading", definition: "Two readings of the same passage disagree, so answers show both with no default."}
+
+  # Proposed (T990 test round 2): identity, containment, lexicon, facets, norms
+  - id: isSameEntityAs
+    inverse: isSameEntityAs
+    symmetric: true
+    domain: [Agent, Event, Place, Artifact]
+    range: [Agent, Event, Place, Artifact]
+    lane: historical_cultural_reception
+    risk: high
+    status: proposed
+    scholarly_label: "identification"
+    definition: "A claim that two nodes are one entity (the woman of Luke 7 is Mary Magdalene; a destruction layer is the fall of Jericho in Joshua 6)."
+    decision_rule: "Always a claim with claimant and tradition_scope. Keep both nodes; never merge them in the data."
+    example: "Gregory the Great: Luke 7 sinful woman isSameEntityAs Mary Magdalene (claimant Gregory, Homily 33)."
+    not_example: "Two Herods with the same name; they are different Persons."
+  - {id: liesWithin, inverse: encloses, domain: [ScriptureUnit], range: [ScriptureUnit, TextCollection], lane: structural_source_occurrence, risk: low, status: proposed, scholarly_label: "containment", definition: "A verse lies within a chapter, passage, book or named collection, under one versification profile."}
+  - {id: isFormOf, inverse: hasForm, domain: [SourceLanguageToken, WordToken], range: [Lexeme], lane: linguistic_original_language, risk: low, status: proposed, scholarly_label: "lemma", definition: "A word in the text is a form of this lexeme in a named lexicon (lexicon_scheme). WEB Strong's tags are evidence only; they are often misaligned."}
+  - {id: classifiedAs, inverse: classifies, domain: [ScriptureUnit, Event, SourceLanguageToken, Book], range: [FacetValue], lane: literary_discourse_genre, risk: medium, status: proposed, scholarly_label: "classification", definition: "Assigns a facet value (a tag) with assertion_mode and evidence, so tags are claims with sources, not bare labels."}
+  - {id: commands, inverse: isCommandedBy, domain: [ScriptureUnit], range: [Practice], lane: orthodox_creedal_theology, risk: high, status: proposed, scholarly_label: "command", definition: "The text commands a practice for its addressees.", decision_rule: "Only where the text uses command form to its addressees; record addressee scope. Narrative description is never a command.", example: "Exod 20:8 commands Sabbath keeping (addressees: Israel).", not_example: "Jacob's two marriages; that is practises with normative_force descriptive."}
+  - {id: prohibits, inverse: isProhibitedBy, domain: [ScriptureUnit], range: [Practice], lane: orthodox_creedal_theology, risk: high, status: proposed, scholarly_label: "prohibition", definition: "The text forbids a practice for its addressees.", decision_rule: "Only where the text uses prohibitive form; record addressee scope.", example: "Deut 12:31 prohibits child sacrifice.", not_example: "A narrative where a practice ends badly without a stated prohibition; use narrative_evaluation."}
+  - {id: commends, inverse: isCommendedBy, domain: [ScriptureUnit], range: [Agent], lane: orthodox_creedal_theology, risk: high, status: proposed, scholarly_label: "commendation", definition: "The text praises a person for a stated quality.", decision_rule: "Only for the quality the text names; commendation of faith is not approval of every act.", example: "Heb 11:32 commends Jephthah among those of faith (quality: faith).", not_example: "Reading Heb 11:32 as approving Jephthah's vow."}
+  - {id: firstAttestedIn, inverse: isFirstAttestationOf, domain: [TraditionalClaim, Name], range: [Work, ExtraBiblicalSource], lane: historical_cultural_reception, risk: medium, status: proposed, scholarly_label: "first attestation", definition: "The earliest known source for a later tradition (the names of the magi)."}
+  - {id: notAttestedIn, inverse: isNotAttestationOf, domain: [Agent, PeopleGroup, Practice, TraditionalClaim], range: [Book, TextCollection], lane: structural_source_occurrence, risk: medium, status: proposed, scholarly_label: "absence", definition: "Reviewed absence: the entity or claim does not appear in this corpus (the Essenes in the New Testament). Backs an honest no_supported_answer."}
+  - {id: comesFrom, inverse: isHomeOf, domain: [Person, PeopleGroup], range: [Place], lane: chronology_calendar_geography, risk: low, status: proposed, scholarly_label: "origin", definition: "A person's or group's home town or origin (Philip comesFrom Bethsaida)."}
 
 facet_axes:
   # Mirrors schemas/classification_assignment.schema.json axis enum (validator-enforced).
@@ -208,12 +360,62 @@ facet_axes:
   - {id: typology, kind: interpretive_tradition_scoped}
   - {id: canon_status, kind: tradition_scoped}
 
+# Facets on things other than passages (assigned with classifiedAs).
+entity_facet_axes:
+  - id: event_type
+    applies_to: [Event]
+    values: [healing, exorcism, nature_miracle, resurrection, anointing, meal, battle, covenant_making, journey, theophany, judgment, birth, death, teaching, trial]
+  - id: word_class
+    applies_to: [SourceLanguageToken]
+    values_from_qualifier: word_class
+
 # Target shared value lists. Phase 3 moves the schemas onto these; until then each
 # schema keeps its own list and legacy_term_map.yaml records the mapping.
 qualifiers:
   assertion_mode:
     status: proposed
-    values: [structural_deterministic, reviewed_semantic, asserted_by_tradition, model_inferred_candidate]
+    values: [structural_deterministic, reviewed_semantic, asserted_by_source, asserted_by_tradition, model_inferred_candidate]
+  evidence_ref:
+    status: proposed
+    note: "Required on every edge and facet assignment: the verse, source or record that supports it."
+    value_type: node_ref
+    node_class: [ScriptureUnit, ExtraBiblicalSource, Work, Witness]
+  locator:
+    status: proposed
+    note: "Where inside a Work or source (Dial. 43.8, Homily 33, p. 14)."
+    value_type: string
+  occurrence_ref:
+    status: proposed
+    note: "Required on refersTo and on mentionedIn from a Name: the verse where this occurrence is."
+    value_type: node_ref
+    node_class: [ScriptureUnit]
+  valid_during:
+    status: proposed
+    note: "On holdsOffice, partOf and memberOf: when it held. Needs a chronology."
+    value_type: node_ref
+    node_class: [Period]
+  typology_strength:
+    status: proposed
+    values: [explicit_nt, strong_canonical_pattern, traditional_theological, speculative]
+  interpretive_use:
+    status: proposed
+    note: "On quotesFrom and alludesTo: how the quoting text uses its source (Paul and James both quote Gen 15:6 for different points)."
+    values: [proof, example, typological, contrast, rhetorical, fulfilment_claim]
+  narrative_evaluation:
+    status: proposed
+    note: "Does the text itself evaluate an act?"
+    values: [explicit_approval, explicit_censure, none_stated]
+  witness_hand:
+    status: proposed
+    values: [first_hand, corrector, later_hand, margin, disputed]
+  evidential_polarity:
+    status: proposed
+    note: "On illuminates: does the outside evidence support, challenge or neither."
+    values: [supports, challenges, neutral]
+  alignment_confidence:
+    status: proposed
+    note: "On renders and isFormOf: how reliable the word alignment is. WEB Strong's tags were found misaligned (Gen 1:1, 1 Tim 3:16)."
+    values: [high, medium, low, unaligned]
   confidence:
     status: proposed
     values: [high, medium, low, disputed, unknown]
@@ -225,12 +427,38 @@ qualifiers:
     status: proposed
     note: "Part of speech for Hebrew, Aramaic and Greek tokens, mapped from each source's own codes (Phase 4)."
     values: [noun, proper_noun, verb, participle, infinitive, adjective, pronoun, article, preposition, conjunction, adverb, particle, interjection, numeral]
+  answer_status:
+    status: proposed
+    note: "On every answer an agent gives from the graph. no_supported_answer is a correct result, not a failure (what Jesus looked like; the names of the magi)."
+    values: [supported, partially_supported, tradition_only, disputed, no_supported_answer]
+  normative_force:
+    status: proposed
+    note: "Keeps what the text describes apart from what it commands. Every Application is prudential_application."
+    values: [descriptive, prescriptive, principle, prudential_application]
+  source_text_form:
+    status: proposed
+    note: "On quotesFrom and alludesTo: which form of the source the quotation follows."
+    values: [masoretic, septuagint, targum, mixed, unknown, other]
+  has_introductory_formula:
+    status: proposed
+    value_type: boolean
+  chronology:
+    status: proposed
+    note: "On datedTo and Period: the Chronology node the date follows. Required; there is no default chronology."
+    value_type: node_ref
+    node_class: [Chronology]
+  claimant:
+    status: proposed
+    note: "On high-risk edges (fulfils, typifies, groundedIn, interprets, refersTo when disputed): the passage, Thinker, Work or Tradition that makes the claim."
+    value_type: node_ref
+    node_class: [ScriptureUnit, Thinker, Work, Tradition, Agent, ExtraBiblicalSource, Edition, TranslationWitness]
   tradition_scope:
     status: proposed
-    note: "Merges the doctrine-genealogy list and classification Axis 9 into one snake_case list. No value is a default."
+    note: "Merges the doctrine-genealogy list and classification Axis 9 into one snake_case list. No value is a default. Each value names a Tradition node (tradition.<value>) so scope labels and Tradition nodes stay one vocabulary."
     values:
       - patristic_creedal
       - pre_division_patristic
+      - latin_western
       - roman_catholic
       - eastern_orthodox
       - oriental_orthodox
@@ -244,6 +472,7 @@ qualifiers:
       - methodist
       - arminian_wesleyan
       - pentecostal_charismatic
+      - anabaptist
       - evangelical
       - protestant
       - jewish_rabbinic

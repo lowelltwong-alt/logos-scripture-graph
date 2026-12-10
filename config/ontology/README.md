@@ -18,6 +18,11 @@ naming rule, and validated by `python scripts/validate_ontology_core.py`.
 - **Edge (predicate):** a typed link between two nodes (`quotesFrom`). Verb phrase, lowerCamelCase, with an inverse.
 - **Qualifier:** metadata on an edge or facet (`assertion_mode`, `confidence`, `tradition_scope`). snake_case.
 
+## Evaluation
+
+`evaluation/` holds the goals, 71 real-user queries, 44 hand-judged search queries and the
+2026-12-10 test report ([REPORT.md](evaluation/REPORT.md)).
+
 ## Bringing your own taxonomy
 
 Scholars of any field (biblical studies, archaeology, theology, church history,

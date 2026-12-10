@@ -155,3 +155,34 @@ def test_competency_question_with_unknown_term_rejected(reg):
     rep = v.Report()
     v.validate_competency(cq, reg, rep)
     assert any("timeMachineOf" in e for e in rep.errors)
+
+
+def test_high_risk_predicate_needs_decision_card(reg):
+    bad = copy.deepcopy(reg)
+    _pred(bad, "fulfills").pop("decision_rule")
+    assert any("decision_rule required" in e for e in _registry_errors(bad))
+
+
+def test_deprecated_predicate_needs_replacement(reg):
+    bad = copy.deepcopy(reg)
+    _pred(bad, "informs").pop("replaced_by")
+    assert any("replaced_by" in e for e in _registry_errors(bad))
+
+
+def test_legacy_map_cannot_point_at_deprecated_term(reg):
+    lm = copy.deepcopy(v.load_yaml(v.LEGACY_MAP))
+    lm["terms"][0]["canonical"] = "informs"
+    rep = v.Report()
+    v.validate_legacy_map(lm, reg, rep)
+    assert any("deprecated" in e for e in rep.errors)
+
+
+def test_entity_facet_axis_must_name_known_class(reg):
+    bad = copy.deepcopy(reg)
+    bad["entity_facet_axes"][0]["applies_to"] = ["Spaceship"]
+    assert any("not a node class" in e for e in _registry_errors(bad))
+
+
+def test_every_question_kind_present():
+    cq = v.load_yaml(v.COMPETENCY)
+    assert {q["expect"] for q in cq["questions"]} == {"answer", "keep_apart", "abstain"}

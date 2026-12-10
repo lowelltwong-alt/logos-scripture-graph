@@ -58,6 +58,13 @@
 - result: success
 - failures: none. An earlier plain pytest run on a shallow clone without generated data showed 268 failures; those came from that environment (shallow history, missing canonical data, archived M7 scratch inputs that CI's profiled runner deselects), not from main or this PR.
 
+## Evaluation round (2026-12-10)
+
+- Owner asked for the taxonomy's goals, real-life uses and a test using subagents.
+- Four agents: use cases (71 queries), ontology review, test graph (480 nodes, 43 of 48 questions passed, none wrong), search test (44 judged queries; curated names and themes lift P@5 from .34 to .51; derived Strong's expansion hurts).
+- Two rounds of fixes applied to ontology_core.yaml (now 51 classes, 66 predicates); 6 new competency questions; validator rules for decision cards, deprecations, entity facets; 30 tests.
+- Report and reusable query sets in config/ontology/evaluation/. Agent scripts stayed in scratch (/home/user/taxo_eval, not committed).
+
 ## Known risks
 
 - Proposed terms could be mistaken for usable predicates; the core file and ADR state they need an owner-gated task first, and predicate_registry.yaml is unchanged.

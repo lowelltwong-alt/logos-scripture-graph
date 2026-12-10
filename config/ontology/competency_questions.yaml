@@ -8,7 +8,8 @@
 # tested a taxonomy against real search questions, including questions whose
 # honest answer is "no supported match".
 #
-# expect: answer (the ontology can represent an answer) or
+# expect: answer (the ontology can represent an answer),
+#         abstain (the honest answer is that Scripture gives none; the graph must say so), or
 #         keep_apart (two facts must stay separate nodes or edges; merging them
 #         would be an error).
 object_type: logos_competency_questions
@@ -100,3 +101,104 @@ questions:
     needs: [Event, Period, occursDuring]
     expect: keep_apart
     note: "Dates follow a named chronology; no chronology is the default."
+  # Added after the T990 use-case and review round (2026-12-10).
+  - id: CQ17
+    discipline: new_testament_studies
+    question: "Every passage about the apostle Paul, under either name, Saul or Paul."
+    needs: [Name, hasName, refersTo, mentionedIn]
+    expect: answer
+  - id: CQ18
+    discipline: old_testament_studies
+    question: "Is the Rahab of Psalm 89 the Rahab of Jericho?"
+    needs: [Name, refersTo, Person, SpiritualBeing]
+    expect: keep_apart
+    note: "One name, two referents: a woman of Jericho and a sea monster. Name and referent stay separate nodes."
+  - id: CQ19
+    discipline: biblical_languages
+    question: "Where does the Bible speak of the soul, including Hebrew nephesh and Greek psyche where English says life or person?"
+    needs: [Lexeme, hasSense, LexicalSense, expresses, Concept, hasTokenSense, SourceLanguageToken]
+    expect: answer
+  - id: CQ20
+    discipline: second_temple_judaism
+    question: "Which New Testament passage quotes 1 Enoch?"
+    needs: [quotesFrom, ExtraBiblicalSource, source_text_form]
+    expect: answer
+  - id: CQ21
+    discipline: textual_criticism
+    question: "Which manuscripts read God and which read who at 1 Timothy 3:16, and which chunks depend on it?"
+    needs: [TextualVariant, hasReading, Reading, attests, Manuscript, affects, Chunk]
+    expect: answer
+  - id: CQ22
+    discipline: old_testament_studies
+    question: "When was the Exodus?"
+    needs: [Event, datedTo, Period, followsChronology, Chronology, chronology, answer_status]
+    expect: keep_apart
+    note: "Early and late dates follow different chronologies; both are shown, neither is the default."
+  - id: CQ23
+    discipline: biblical_studies
+    question: "What did Jesus look like?"
+    needs: [Person, answer_status]
+    expect: abstain
+    note: "Scripture gives no physical description; the correct answer is no_supported_answer."
+  - id: CQ24
+    discipline: biblical_studies
+    question: "What were the names of the wise men?"
+    needs: [Person, answer_status, tradition_scope]
+    expect: abstain
+    note: "Matthew gives no names or number; later traditions do. The answer is tradition_only, kept apart from the text."
+  - id: CQ25
+    discipline: old_testament_studies
+    question: "Joel 2:28 in an English Bible is which verse in the Hebrew Bible?"
+    needs: [Verse, VersificationProfile, usesVersification, correspondsToVerse]
+    expect: answer
+  - id: CQ26
+    discipline: christian_ethics
+    question: "Does the Bible endorse polygamy because Jacob had two wives?"
+    needs: [practises, Practice, normative_force]
+    expect: keep_apart
+    note: "What the text describes (descriptive) is not what it commands (prescriptive)."
+  - id: CQ27
+    discipline: new_testament_studies
+    question: "Every time Jesus heals on the Sabbath."
+    needs: [Event, occursOnFestival, Festival, narratedIn, participatesIn]
+    expect: answer
+  - id: CQ28
+    discipline: patristics
+    question: "Which church fathers cite Isaiah 53, and which of them actually interpret it?"
+    needs: [Work, citesPassage, interprets, Thinker, authorOf]
+    expect: answer
+  # Added after the T990 graph and search tests (2026-12-10).
+  - id: CQ29
+    discipline: church_history
+    question: "Was the sinful woman of Luke 7 Mary Magdalene?"
+    needs: [isSameEntityAs, claimant, tradition_scope, Person]
+    expect: keep_apart
+    note: "The identification is Gregory the Great's claim, not the text's; both nodes stay separate."
+  - id: CQ30
+    discipline: christian_ethics
+    question: "Does Hebrews 11 approve Jephthah's vow?"
+    needs: [commends, narrative_evaluation, Person]
+    expect: keep_apart
+    note: "Heb 11:32 commends faith; the vow has narrative_evaluation none_stated."
+  - id: CQ31
+    discipline: new_testament_studies
+    question: "Is James 2:23 a fulfilled prophecy of Genesis 15:6?"
+    needs: [fulfills, quotesFrom, interpretive_use]
+    expect: keep_apart
+    note: "Gen 15:6 is a statement; James says it was confirmed. quotesFrom yes, fulfills no."
+  - id: CQ32
+    discipline: second_temple_judaism
+    question: "Does the New Testament mention the Essenes?"
+    needs: [notAttestedIn, PeopleGroup, answer_status]
+    expect: abstain
+    note: "A reviewed absence backs no_supported_answer."
+  - id: CQ33
+    discipline: old_testament_studies
+    question: "Which passages lie within the Servant Songs, and which New Testament texts quote them?"
+    needs: [TextCollection, liesWithin, quotesFrom]
+    expect: answer
+  - id: CQ34
+    discipline: new_testament_studies
+    question: "Every healing event in Mark."
+    needs: [Event, classifiedAs, FacetValue, event_type, narratedIn]
+    expect: answer

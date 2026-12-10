@@ -165,6 +165,14 @@ def validate_registry(reg: dict, rep: Report, *, predicate_registry: dict | None
         for f in ("definition", "scholarly_label"):
             if not p.get(f):
                 rep.err(f"predicate {pid}: {f} required")
+        # G2: risky or intertextual predicates carry a decision card an AI can follow.
+        if p.get("status") != "deprecated" and (p.get("risk") == "high" or p.get("lane") == "intertext_canonical") \
+                and p.get("id") not in {"parallelTo", "thematicallyRelatedTo", "hasTheme"}:
+            for f in ("decision_rule", "example", "not_example"):
+                if not p.get(f):
+                    rep.err(f"predicate {pid}: {f} required for high-risk or intertextual predicates")
+        if p.get("status") == "deprecated" and not p.get("replaced_by"):
+            rep.err(f"predicate {pid}: deprecated predicates need replaced_by")
 
     registered = {pid for pid, p in pred_ids.items() if p.get("status") == "registered"}
     if predicate_registry is not None:
@@ -187,10 +195,40 @@ def validate_registry(reg: dict, rep: Report, *, predicate_registry: dict | None
         rep.err(f"facet axes differ from classification_assignment schema: "
                 f"missing {sorted(set(axes) - set(axis_ids))}, extra {sorted(set(axis_ids) - set(axes))}")
 
+    # Facets on entities other than passages
+    for ax in reg.get("entity_facet_axes") or []:
+        aid = ax.get("id", "")
+        if not _matches(rules["facet_axis"], aid):
+            rep.err(f"entity facet axis {aid!r}: must be a snake_case noun")
+        for c in ax.get("applies_to") or []:
+            if c not in classes:
+                rep.err(f"entity facet axis {aid}: applies_to {c!r} is not a node class")
+        if ax.get("values_from_qualifier"):
+            if ax["values_from_qualifier"] not in (reg.get("qualifiers") or {}):
+                rep.err(f"entity facet axis {aid}: unknown qualifier {ax['values_from_qualifier']!r}")
+        else:
+            vals = ax.get("values") or []
+            if not vals or len(vals) != len(set(vals)):
+                rep.err(f"entity facet axis {aid}: values must be non-empty and unique")
+            for v in vals:
+                if not _matches(rules["facet_value"], v):
+                    rep.err(f"entity facet axis {aid}: value {v!r} must be snake_case")
+
     # Qualifiers
     for qname, q in (reg.get("qualifiers") or {}).items():
         if not _matches(rules["qualifier"], qname):
             rep.err(f"qualifier {qname!r}: must be a snake_case noun")
+        vtype = q.get("value_type")
+        if vtype is not None:
+            if vtype not in {"boolean", "node_ref", "string"}:
+                rep.err(f"qualifier {qname}: value_type must be boolean, string or node_ref")
+            if vtype == "node_ref":
+                for c in q.get("node_class") or []:
+                    if c not in classes:
+                        rep.err(f"qualifier {qname}: node_class {c!r} is not a node class")
+                if not q.get("node_class"):
+                    rep.err(f"qualifier {qname}: node_ref needs node_class")
+            continue
         vals = q.get("values") or []
         if not vals or len(vals) != len(set(vals)):
             rep.err(f"qualifier {qname}: values must be non-empty and unique")
@@ -203,7 +241,7 @@ def term_index(reg: dict) -> dict[str, set[str]]:
     return {
         "node_class": {c["id"] for c in reg.get("node_classes") or []},
         "predicate": {p["id"] for p in reg.get("predicates") or []},
-        "facet_axis": {a["id"] for a in reg.get("facet_axes") or []},
+        "facet_axis": {a["id"] for a in reg.get("facet_axes") or []} | {a["id"] for a in reg.get("entity_facet_axes") or []},
         "qualifier": set((reg.get("qualifiers") or {}).keys()),
     }
 
@@ -213,6 +251,7 @@ def validate_legacy_map(lm: dict, reg: dict, rep: Report) -> None:
     sources = {s["id"] for s in lm.get("sources") or []}
     seen: set[tuple[str, str, str]] = set()
     qualifiers = reg.get("qualifiers") or {}
+    deprecated = {p["id"] for p in reg.get("predicates") or [] if p.get("status") == "deprecated"}
     if lm.get("non_authorizing") is not True:
         rep.err("legacy map: non_authorizing must be true")
     for t in lm.get("terms") or []:
@@ -235,6 +274,8 @@ def validate_legacy_map(lm: dict, reg: dict, rep: Report) -> None:
                 rep.err(f"legacy map: {t.get('legacy')!r} -> {canon!r} is not a value of qualifier {t.get('qualifier')!r}")
         elif canon not in idx[kind]:
             rep.err(f"legacy map: {t.get('legacy')!r} -> {canon!r} is not a {kind} in the registry")
+        elif canon in deprecated:
+            rep.err(f"legacy map: {t.get('legacy')!r} -> {canon!r} is deprecated")
         if t.get("match") in {"close", "split"} and not t.get("note"):
             rep.err(f"legacy map: {t.get('legacy')!r} needs a note for a {t.get('match')} match")
 
@@ -312,9 +353,9 @@ def validate_competency(cq: dict, reg: dict, rep: Report) -> None:
         ids.add(qid)
         if q.get("discipline") not in disciplines:
             rep.err(f"competency {qid}: unknown discipline {q.get('discipline')!r}")
-        if q.get("expect") not in {"answer", "keep_apart"}:
-            rep.err(f"competency {qid}: expect must be answer or keep_apart")
-        if q.get("expect") == "keep_apart" and not q.get("note"):
+        if q.get("expect") not in {"answer", "keep_apart", "abstain"}:
+            rep.err(f"competency {qid}: expect must be answer, keep_apart or abstain")
+        if q.get("expect") in {"keep_apart", "abstain"} and not q.get("note"):
             rep.err(f"competency {qid}: keep_apart needs a note")
         for term in q.get("needs") or []:
             if term not in known:

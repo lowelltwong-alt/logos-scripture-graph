@@ -1,0 +1,767 @@
+# Real-life use cases and test queries for the Logos ontology (config/ontology/ in
+# logos-scripture-graph). Written 2026-12-10 for the taxonomy evaluation in
+# T990 taxonomy evaluation. Read-only research input.
+#
+# Field notes
+# - discipline: a value from ontology_core.yaml `disciplines` where one fits;
+#   `discipline_note` says when none fits well.
+# - what_a_good_answer_needs: existing core terms by their exact names; anything
+#   missing is written `NEW:<name>` with a short gloss in `new_terms_glossary` below.
+# - expected_passages: OSIS refs (English/WEB-style versification) I am confident of.
+#   Left empty or partial rather than guessed. Psalm chapter refs (Ps.51) mean the
+#   whole psalm.
+# - trap_or_abstain: trap = a naive system gives a wrong or overconfident answer;
+#   abstain = Scripture gives no supported answer and the system should say so.
+object_type: taxo_eval_use_cases
+version: 1
+created: 2026-12-10
+source_taxonomy: config/ontology/ontology_core.yaml
+
+new_terms_glossary:
+  event_type: "Facet axis on Event: healing, exorcism, nature_miracle, battle, covenant_making, journey, meal, theophany..."
+  occursOn: "Event -> calendar time (Sabbath, festival day, season); distinct from occursDuring a historical Period."
+  Festival: "Node class for a calendar observance (Passover, Tabernacles, Dedication/Hanukkah, Purim, Sabbath)."
+  narratedIn: "Event -> ScriptureUnit that tells the event, distinct from mentionedIn (a later passing reference)."
+  Name: "Node class for a name form (surface string, language, spelling) separate from the Person/Place it may refer to."
+  refersTo: "Name or mention -> Person/Place/SpiritBeing; an identity judgment with confidence and tradition_scope."
+  isSameEntityAs: "Identity claim between two entity candidates (Mary of Bethany = the anointing woman of Luke 7?), scoped and evidenced."
+  SpiritBeing: "Node class for God/divine persons, angels, demons, foreign deities and mythic creatures (Leviathan, Rahab the sea monster); none fits Person cleanly."
+  LexicalSense: "A distinct sense of a Lexeme (nephesh = throat / life / person / soul)."
+  hasSemanticDomain: "Lexeme or LexicalSense -> SemanticDomain (Louw-Nida, SDBH). No predicate currently links these classes."
+  expressesConcept: "Lexeme/LexicalSense -> Concept, so concept queries can reach words that never use the English concept term."
+  morphology_features: "Qualifiers on SourceLanguageToken beyond word_class: tense/aspect, voice, mood, Hebrew stem (binyan), person, number, gender, case."
+  Clause: "Node class for a syntactic clause or phrase, with clause type (wayyiqtol chain, background qatal, participial)."
+  source_text_form: "Qualifier on quotesFrom/alludesTo: which form of the source is followed (MT, LXX, Targum, mixed, unknown)."
+  citesExtraBiblicalSource: "ScriptureUnit -> ExtraBiblicalSource quotation/citation (Jude 14-15 -> 1 Enoch 1:9). quotesFrom range is ScriptureUnit only."
+  comparableTo: "ScriptureUnit <-> ExtraBiblicalSource literary/motif parallel, distinct from illuminates and from any dependence claim."
+  extraBiblicalMention: "ExtraBiblicalSource names a Person/Place/PeopleGroup (Black Obelisk names Jehu). mentionedIn range is ScriptureUnit only."
+  Reading: "Node class for one reading at a TextualVariant (theos vs hos at 1 Tim 3:16)."
+  supportsReading: "Witness -> Reading, with hand/corrector qualifier. No predicate currently links Witness and TextualVariant."
+  affectsPassage: "TextualVariant -> ScriptureUnit/Chunk/grounding edge, so dependent claims can be flagged."
+  datedTo: "Witness/Artifact/ArchaeologicalSite stratum/Work/Thinker -> Period under a named chronology. occursDuring is Event-only."
+  chronology_scheme: "Qualifier naming the chronology a date follows (Thiele, early vs late Exodus, Jones/Theographic). Period definition requires it but no term exists."
+  valid_during: "Temporal qualifier on holdsOffice, partOf, memberOf (Herod Antipas tetrarch of Galilee 4 BC-AD 39; borders that change)."
+  activeDuring: "Person/Thinker -> Period (prophet active in a reign; father's floruit)."
+  VersificationProfile: "Node class for a numbering system (WEB/English, BHS Hebrew, LXX, Vulgate)."
+  mapsToVerse: "Verse in one VersificationProfile -> Verse in another (Joel 2:28 Eng = Joel 3:1 Heb)."
+  Work: "Node class for a written work outside Scripture with locators: commentary, homily, creed, confession, canon list, excavation report."
+  citesPassage: "Work/Thinker -> ScriptureUnit citation, weaker than interprets (a citation is not yet a reading)."
+  authorOf: "Thinker/Person -> Work or Book."
+  attributedTo: "Book/Psalm/superscription -> Person authorship as asserted by the text or a tradition, distinct from historical authorship."
+  addressedTo: "Book/speech -> PeopleGroup/Place/Person addressee (Romans -> church in Rome)."
+  spokenBy: "TextSpan -> Person/SpiritBeing speaker of direct speech (words of Jesus, \\wj), plus addressee."
+  Journey: "Node class for a route/journey (Paul's journeys, Exodus route) as an ordered Event sequence."
+  movesTo: "Person/PeopleGroup -> Place travel step within a Journey or Event."
+  Practice: "Node class for a custom, rite or institution (hospitality, table fellowship, levirate marriage, debt slavery, baptism)."
+  NaturalKind: "Node class for flora, fauna, minerals and weather (snow, mustard, hyssop)."
+  FigureOfSpeech: "Node or facet for metaphor/simile/idiom, with image source domain and target (snow -> cleanness)."
+  normative_force: "Qualifier: descriptive / regulative / prescriptive / prudential. Needed to keep narrative presence apart from endorsement and to mark Applications prudential (CQ12 asks this but no term exists)."
+  narrative_evaluation: "Facet/qualifier: does the text itself evaluate an act (explicit approval, explicit censure, none)?"
+  contrastsWith: "Interpretation <-> Interpretation, competing readings of the same passage, so answers show all sides with no default."
+  TextCollection: "Node class for a named grouping of passages, traditional or scholarly (Servant Songs, Holiness Code, Psalms of Ascent, Sermon on the Mount), with who drew the boundaries."
+  Title: "Node class for a title/epithet (Son of Man, Lord of Sabbath, Immanuel) with its source-language forms."
+  HistoricalEvent: "Post-biblical event (Council of Nicaea 325, Festal Letter 367); Event is defined as text-narrated only."
+  LiturgicalOccasion: "Node class for a liturgical slot (Compline, Holy Saturday, Lectionary Year B) that liturgical_use can point at, tradition-scoped."
+  applied_referent: "Qualifier on quotesFrom/fulfills: whom the NT applies the quoted text to (Jesus, the apostles, Israel, the church)."
+  interpretive_use: "Qualifier on a quotation: how it functions (proof, example, contrast, typological, rhetorical)."
+  answer_status: "Result-level marker: supported / partially_supported / unsupported_in_scripture / tradition_only. Lets the system abstain explicitly."
+  tradition_only_claim: "Marker for a popular detail with no textual basis (three magi, magi's names, Magdalene as prostitute) recorded with its tradition_scope and first source."
+  Polity: "Node class (or PeopleGroup subtype) for kingdoms/provinces (Israel, Judah, Yehud, Roman Judea) with valid_during."
+  MeasureUnit: "Node class for units, coins and distances (stadion, cubit, denarius) with conversions as candidate evidence."
+  expressesTheme: "ScriptureUnit -> Theme, a directed, evidenced tagging edge (thematicallyRelatedTo is symmetric and vague, grandfathered)."
+  broaderConcept: "Theme/Concept -> broader Theme/Concept (SKOS broader on instances)."
+  sharesVocabularyWith: "Computed ScriptureUnit <-> ScriptureUnit lexical overlap with a metric; assertion_mode model_inferred_candidate or structural."
+  pastoral_sensitivity: "Flag for queries/passages needing care routing (grief, abuse, self-harm), practical theology layer."
+  Stratum: "Excavation phase/stratum of an ArchaeologicalSite, datedTo a Period."
+  coordinates_qualifier: "Lat/long with precision and source for Place/ArchaeologicalSite (definition says coordinates are candidate evidence, but no property is named)."
+
+use_cases:
+  # ---------------- Pastors (sermon preparation) ----------------
+  - id: UQ01
+    user_type: pastor
+    discipline: new_testament_studies
+    query: "Which NT passages quote Gen 15:6, and how do Romans 4 and James 2 use it differently?"
+    why_it_matters: "Classic sermon question where Paul and James appear to conflict; the answer turns on how each uses the same quotation."
+    what_a_good_answer_needs: [ScriptureUnit, quotesFrom, alludesTo, Interpretation, heldBy, tradition_scope, "NEW:interpretive_use", "NEW:contrastsWith"]
+    keyword_search_risk: "medium: 'counted/credited/reckoned' varies by translation; finds quotes but not how they function."
+    expected_passages: [Gen.15.6, Rom.4.3, Gal.3.6, Jas.2.23]
+    trap_or_abstain: none
+  - id: UQ02
+    user_type: pastor
+    discipline: new_testament_studies
+    query: "Every time Jesus heals on the Sabbath"
+    why_it_matters: "Sermon series on Sabbath controversies; some healings are Sabbath healings only by narrative context."
+    what_a_good_answer_needs: [Event, Person, participatesIn, parallelTo, "NEW:event_type", "NEW:occursOn", "NEW:Festival", "NEW:narratedIn"]
+    keyword_search_risk: "high: Mark 1:29-31 and Luke 4:38-39 never say 'Sabbath' (it is set in Mark 1:21 / Luke 4:31); John 9 says it only at 9:14."
+    expected_passages: [Mark.1.21-Mark.1.31, Luke.4.31-Luke.4.39, Mark.3.1-Mark.3.6, Matt.12.9-Matt.12.14, Luke.6.6-Luke.6.11, Luke.13.10-Luke.13.17, Luke.14.1-Luke.14.6, John.5.1-John.5.18, John.9.1-John.9.41]
+    trap_or_abstain: none
+  - id: UQ03
+    user_type: pastor
+    discipline: practical_theology
+    query: "What does the Bible teach about forgiving someone who keeps hurting you, and is forgiving the same as trusting them again?"
+    why_it_matters: "Common pastoral-care question; must keep forgiveness, reconciliation and restored trust apart."
+    what_a_good_answer_needs: [Concept, Theme, ethical_domain, moral_use, groundedIn, "NEW:expressesConcept", "NEW:broaderConcept", "NEW:normative_force", "NEW:pastoral_sensitivity"]
+    keyword_search_risk: "medium: 'forgive' finds Matt 18 but not the reconciliation/trust distinction, which is conceptual."
+    expected_passages: [Matt.18.21-Matt.18.22, Luke.17.3-Luke.17.4, Matt.6.12, Matt.6.14-Matt.6.15, Eph.4.32, Col.3.13]
+    trap_or_abstain: trap
+  - id: UQ04
+    user_type: pastor
+    discipline: new_testament_studies
+    query: "Does Jesus's 'before Abraham was, I am' in John 8:58 connect to Exodus 3:14 and to Isaiah's 'I am he'?"
+    why_it_matters: "Key Christology sermon text; the link runs through Greek ego eimi and the LXX, not English."
+    what_a_good_answer_needs: [SourceLanguageToken, Lexeme, TranslationWitness, alludesTo, confidence, tradition_scope, "NEW:source_text_form", "NEW:Title"]
+    keyword_search_risk: "high: 'I am' occurs thousands of times in English; the link is a Greek phrase plus an LXX rendering."
+    expected_passages: [John.8.58, Exod.3.14, Isa.43.10]
+    trap_or_abstain: none
+  - id: UQ05
+    user_type: pastor
+    discipline: biblical_theology
+    query: "Where else is the 'Lamb of God' image used, from the Passover lamb to Revelation?"
+    why_it_matters: "Typology sermon (Easter); must separate textual quotation from scoped typological claims."
+    what_a_good_answer_needs: [typifies, Theme, Artifact, tradition_scope, assertion_mode, "NEW:Festival", "NEW:Title", "NEW:expressesTheme"]
+    keyword_search_risk: "medium: 'lamb' finds many literal lambs; Isa 53:7 and 1 Pet 1:19 matter, Revelation uses arnion (28 times)."
+    expected_passages: [Exod.12.1-Exod.12.13, Isa.53.7, John.1.29, John.1.36, 1Cor.5.7, 1Pet.1.19, Rev.5.6]
+    trap_or_abstain: none
+
+  # ---------------- Small-group leaders ----------------
+  - id: UQ06
+    user_type: small_group_leader
+    discipline: practical_theology
+    query: "Stories of people who doubted God but were not rejected"
+    why_it_matters: "Discussion-guide prep; the concept 'doubt' is rarely the word used in the stories."
+    what_a_good_answer_needs: [Event, Person, Theme, Concept, participatesIn, "NEW:expressesConcept", "NEW:expressesTheme", "NEW:narrative_evaluation"]
+    keyword_search_risk: "high: Gideon's fleece and John the Baptist's question never use 'doubt'."
+    expected_passages: [Judg.6.36-Judg.6.40, John.20.24-John.20.29, Matt.11.2-Matt.11.6]
+    trap_or_abstain: none
+  - id: UQ07
+    user_type: small_group_leader
+    discipline: old_testament_studies
+    query: "Walk me through the whole Joseph story in Genesis with a map of everywhere he went"
+    why_it_matters: "Multi-week study; needs event order and places, including places only implied."
+    what_a_good_answer_needs: [Event, Place, Person, precedes, locatedAt, participatesIn, "NEW:Journey", "NEW:movesTo", "NEW:narratedIn", "NEW:coordinates_qualifier"]
+    keyword_search_risk: "medium: the narrative spans 14 chapters and most verses do not name a place."
+    expected_passages: [Gen.37.1-Gen.50.26, Gen.37.14, Gen.37.17]
+    trap_or_abstain: none
+  - id: UQ08
+    user_type: small_group_leader
+    discipline: new_testament_studies
+    query: "Which Mary anointed Jesus's feet — was it Mary Magdalene, the prostitute?"
+    why_it_matters: "A popular Western conflation (traceable to Gregory the Great, AD 591) that the Gospels do not make."
+    what_a_good_answer_needs: [Person, mentionedIn, Event, parallelTo, assertion_mode, tradition_scope, "NEW:Name", "NEW:refersTo", "NEW:isSameEntityAs", "NEW:tradition_only_claim"]
+    keyword_search_risk: "high: keyword 'Mary' + 'anoint' merges three accounts and the conflation is common in web text."
+    expected_passages: [John.12.1-John.12.8, Luke.7.36-Luke.7.50, Mark.14.3-Mark.14.9, Matt.26.6-Matt.26.13, Luke.8.2]
+    trap_or_abstain: trap
+  - id: UQ09
+    user_type: small_group_leader
+    discipline: biblical_theology
+    query: "Passages about Satan, including ones that don't use the name, like the serpent in Genesis 3 or the dragon in Revelation 12"
+    why_it_matters: "Implicit-referent study; the serpent's identity is supplied by later canon, not Gen 3 itself."
+    what_a_good_answer_needs: [mentionedIn, alludesTo, Interpretation, tradition_scope, "NEW:SpiritBeing", "NEW:refersTo", "NEW:Name", "NEW:isSameEntityAs"]
+    keyword_search_risk: "high: 'serpent', 'dragon', 'devil', 'adversary', 'Beelzebul', 'tempter' are all different words."
+    expected_passages: [Gen.3.1-Gen.3.15, Rev.12.9, Job.1.6-Job.1.12, Matt.4.1-Matt.4.11]
+    trap_or_abstain: none
+
+  # ---------------- Bible translators ----------------
+  - id: UQ10
+    user_type: bible_translator
+    discipline: biblical_languages
+    query: "How is Hebrew hesed rendered across English translations (lovingkindness, steadfast love, mercy, loyalty), and what semantic domain is it in?"
+    why_it_matters: "Translators pick target terms by seeing the range of renderings and senses."
+    what_a_good_answer_needs: [Lexeme, SourceLanguageToken, TranslationWitness, renders, occursIn, SemanticDomain, "NEW:hasSemanticDomain", "NEW:LexicalSense"]
+    keyword_search_risk: "high: one Hebrew word, a dozen English renderings, some shared with other Hebrew words (rachamim also 'mercy')."
+    expected_passages: [Ps.136.1, Mic.6.8]
+    trap_or_abstain: none
+  - id: UQ11
+    user_type: bible_translator
+    discipline: biblical_languages
+    query: "Where did the NIV 1984 translate sarx as 'sinful nature' rather than 'flesh'?"
+    why_it_matters: "Revision committees and translators compare a rendering policy across editions."
+    what_a_good_answer_needs: [TranslationWitness, renders, SourceLanguageToken, Lexeme, "NEW:LexicalSense", "NEW:Work"]
+    keyword_search_risk: "high: the target is a Greek-to-English mapping in one edition; English search of one edition misses the Greek."
+    expected_passages: [Gal.5.16-Gal.5.17, Rom.8.3-Rom.8.9]
+    trap_or_abstain: none
+  - id: UQ12
+    user_type: bible_translator
+    discipline: biblical_languages
+    query: "My target language has no word for snow. Which verses use snow as a picture of cleansing, as opposed to whiteness or weather?"
+    why_it_matters: "Translators adapt metaphors and need to know the figurative function, not just occurrences."
+    what_a_good_answer_needs: [Lexeme, occursIn, "NEW:NaturalKind", "NEW:FigureOfSpeech", "NEW:LexicalSense"]
+    keyword_search_risk: "medium: 'snow' finds all uses, but cannot separate cleansing (Isa 1:18, Ps 51:7) from whiteness (Dan 7:9, Matt 28:3) or weather."
+    expected_passages: [Isa.1.18, Ps.51.7]
+    trap_or_abstain: none
+  - id: UQ13
+    user_type: bible_translator
+    discipline: textual_criticism
+    discipline_note: "versification is not a named discipline; textual_criticism or biblical_languages are nearest"
+    query: "Which verses are numbered differently in Hebrew and English Bibles, like Joel 2:28 vs Joel 3:1 and Malachi 4 vs Malachi 3?"
+    why_it_matters: "Every interlinear, lexicon link and cross-reference breaks without a versification map."
+    what_a_good_answer_needs: [Verse, Chapter, Book, "NEW:VersificationProfile", "NEW:mapsToVerse"]
+    keyword_search_risk: "high: not a text property at all; identical words carry different references."
+    expected_passages: [Joel.2.28, Mal.4.1]
+    trap_or_abstain: none
+
+  # ---------------- Seminary students ----------------
+  - id: UQ14
+    user_type: seminary_student
+    discipline: old_testament_studies
+    query: "List the Servant Songs in Isaiah and every place the NT quotes them"
+    why_it_matters: "Exegesis paper; the group 'Servant Songs' is a modern scholarly construct (Duhm) with disputed boundaries, and one NT use applies a song to Paul and Barnabas."
+    what_a_good_answer_needs: [quotesFrom, fulfills, tradition_scope, assertion_mode, "NEW:TextCollection", "NEW:applied_referent"]
+    keyword_search_risk: "high: 'Servant Song' is not in the text; quotations are not marked as such in most English Bibles."
+    expected_passages: [Isa.42.1-Isa.42.4, Isa.49.1-Isa.49.6, Isa.50.4-Isa.50.9, Isa.52.13-Isa.53.12, Matt.12.18-Matt.12.21, Matt.8.17, Luke.22.37, John.12.38, Acts.8.32-Acts.8.33, Acts.13.47]
+    trap_or_abstain: trap
+  - id: UQ15
+    user_type: seminary_student
+    discipline: new_testament_studies
+    query: "Are the feeding of the 5,000 and the feeding of the 4,000 the same event told twice?"
+    why_it_matters: "Synoptic study; parallel accounts of one event must be kept apart from two similar events (Mark 8:19-20 itself counts both)."
+    what_a_good_answer_needs: [parallelTo, Event, mentionedIn, Interpretation, "NEW:narratedIn", "NEW:isSameEntityAs", "NEW:event_type"]
+    keyword_search_risk: "medium: finds both stories but cannot say which texts tell the same event."
+    expected_passages: [Matt.14.13-Matt.14.21, Mark.6.32-Mark.6.44, Luke.9.10-Luke.9.17, John.6.1-John.6.14, Matt.15.32-Matt.15.39, Mark.8.1-Mark.8.10, Mark.8.19-Mark.8.20]
+    trap_or_abstain: trap
+  - id: UQ16
+    user_type: seminary_student
+    discipline: biblical_languages
+    query: "What is the Hebrew word behind 'firmament' in Genesis 1, and how did the Septuagint and Vulgate translate it?"
+    why_it_matters: "Word-study assignment that crosses ancient versions; modern Bibles hide it under expanse/dome/vault."
+    what_a_good_answer_needs: [Lexeme, SourceLanguageToken, TranslationWitness, Witness, renders, occursIn]
+    keyword_search_risk: "medium: 'firmament' appears only in KJV-type translations."
+    expected_passages: [Gen.1.6-Gen.1.8]
+    trap_or_abstain: none
+
+  # ---------------- OT scholars ----------------
+  - id: UQ17
+    user_type: ot_scholar
+    discipline: old_testament_studies
+    query: "Compare the Sabbath commandment in Exodus 20 and Deuteronomy 5 — why is the reason different?"
+    why_it_matters: "Parallel law texts whose differences (creation vs exodus rationale) are the point."
+    what_a_good_answer_needs: [parallelTo, ScriptureUnit, Interpretation, "NEW:TextCollection", "NEW:Festival"]
+    keyword_search_risk: "low: easy to find both; the gap is representing the difference between parallels."
+    expected_passages: [Exod.20.8-Exod.20.11, Deut.5.12-Deut.5.15]
+    trap_or_abstain: none
+  - id: UQ18
+    user_type: ot_scholar
+    discipline: old_testament_studies
+    query: "Which psalm superscriptions tie the psalm to a specific event in David's life?"
+    why_it_matters: "The 13 historical superscriptions are a classic data set; 'of David' (ledawid) is an attribution, not proof of authorship."
+    what_a_good_answer_needs: [textual_form, Event, Person, mentionedIn, "NEW:attributedTo", "NEW:narratedIn", "NEW:VersificationProfile"]
+    keyword_search_risk: "medium: superscriptions are verse 0 in English and verse 1 in Hebrew; some apps drop them."
+    expected_passages: [Ps.3, Ps.7, Ps.18, Ps.34, Ps.51, Ps.52, Ps.54, Ps.56, Ps.57, Ps.59, Ps.60, Ps.63, Ps.142]
+    trap_or_abstain: trap
+  - id: UQ19
+    user_type: ot_scholar
+    discipline: ancient_near_east_studies
+    query: "Every reference to Leviathan and to Rahab the sea monster — kept separate from Rahab of Jericho"
+    why_it_matters: "Chaos-combat motif study; the two Rahabs are different Hebrew words (rahab vs rachab) that English spells alike."
+    what_a_good_answer_needs: [Lexeme, SourceLanguageToken, mentionedIn, Person, "NEW:Name", "NEW:refersTo", "NEW:SpiritBeing", "NEW:FigureOfSpeech"]
+    keyword_search_risk: "high: 'Rahab' merges the monster (and Egypt, Ps 87:4) with the woman of Jericho."
+    expected_passages: [Isa.27.1, Ps.74.14, Ps.104.26, Job.9.13, Job.26.12, Ps.89.10, Isa.51.9, Josh.2.1, Heb.11.31, Jas.2.25]
+    trap_or_abstain: trap
+
+  # ---------------- NT scholars ----------------
+  - id: UQ20
+    user_type: nt_scholar
+    discipline: new_testament_studies
+    query: "Where does Hebrews follow the Septuagint where it differs from the Hebrew, like 'a body you prepared for me' from Psalm 40?"
+    why_it_matters: "The NT argument sometimes depends on the LXX wording."
+    what_a_good_answer_needs: [quotesFrom, Witness, TranslationWitness, "NEW:source_text_form"]
+    keyword_search_risk: "high: English Psalm 40:6 says 'ears' and Hebrews 10:5 says 'body'; nothing in English links them."
+    expected_passages: [Heb.10.5-Heb.10.7, Ps.40.6-Ps.40.8]
+    trap_or_abstain: none
+  - id: UQ21
+    user_type: nt_scholar
+    discipline: second_temple_judaism
+    query: "Which NT passages quote non-canonical writings, like Jude quoting Enoch or Paul quoting Greek poets?"
+    why_it_matters: "Intertextuality beyond the canon; also a canon question since 1 Enoch is canonical in the Ethiopian Orthodox church."
+    what_a_good_answer_needs: [ExtraBiblicalSource, canon_status, tradition_scope, "NEW:citesExtraBiblicalSource", "NEW:Work"]
+    keyword_search_risk: "high: only Acts 17:28 flags a quotation ('as some of your own poets have said'); Jude names Enoch but 1 Corinthians 15:33 names no one."
+    expected_passages: [Jude.1.14-Jude.1.15, Acts.17.28, Titus.1.12, 1Cor.15.33]
+    trap_or_abstain: none
+  - id: UQ22
+    user_type: nt_scholar
+    discipline: new_testament_studies
+    query: "Where does Jesus allude to the Son of Man of Daniel 7:13, and how is that different from Ezekiel being called 'son of man'?"
+    why_it_matters: "Title study; Ezekiel's 'son of man' is an address to a mortal, not the Daniel figure."
+    what_a_good_answer_needs: [alludesTo, quotesFrom, Lexeme, SourceLanguageToken, "NEW:Title", "NEW:spokenBy", "NEW:LexicalSense"]
+    keyword_search_risk: "high: 'son of man' hits ~90 Ezekiel addresses and Psalm 8:4 alongside the Gospel title."
+    expected_passages: [Dan.7.13-Dan.7.14, Mark.14.62, Matt.26.64, Mark.13.26, Ezek.2.1]
+    trap_or_abstain: trap
+
+  # ---------------- Textual critics ----------------
+  - id: UQ23
+    user_type: textual_critic
+    discipline: textual_criticism
+    query: "Which passages are missing from the earliest manuscripts, like the long ending of Mark and the woman caught in adultery?"
+    why_it_matters: "Readers see bracketed text; teachers and chunkers need to know what depends on it."
+    what_a_good_answer_needs: [Witness, TextualVariant, Chunk, ScripturePassage, "NEW:Reading", "NEW:supportsReading", "NEW:affectsPassage", "NEW:datedTo"]
+    keyword_search_risk: "high: variant status is not in the English text; some translations omit the verse numbers entirely."
+    expected_passages: [Mark.16.9-Mark.16.20, John.7.53-John.8.11, 1John.5.7-1John.5.8, Acts.8.37, John.5.4]
+    trap_or_abstain: none
+  - id: UQ24
+    user_type: textual_critic
+    discipline: textual_criticism
+    query: "At 1 Timothy 3:16, which manuscripts read 'God' and which read 'who'?"
+    why_it_matters: "A famous variation unit with corrector hands; theological use depends on it."
+    what_a_good_answer_needs: [Witness, TextualVariant, confidence, "NEW:Reading", "NEW:supportsReading", "NEW:affectsPassage"]
+    keyword_search_risk: "high: English text shows only one reading."
+    expected_passages: [1Tim.3.16]
+    trap_or_abstain: none
+  - id: UQ25
+    user_type: textual_critic
+    discipline: textual_criticism
+    query: "How tall was Goliath in the Dead Sea Scrolls and the Septuagint compared with the Masoretic text?"
+    why_it_matters: "MT says six cubits and a span; 4QSam-a and LXX say four; a test of witness-level facts."
+    what_a_good_answer_needs: [Witness, TextualVariant, Person, "NEW:Reading", "NEW:supportsReading", "NEW:MeasureUnit", "NEW:datedTo"]
+    keyword_search_risk: "high: only one reading is visible in any English Bible."
+    expected_passages: [1Sam.17.4]
+    trap_or_abstain: none
+
+  # ---------------- Linguists ----------------
+  - id: UQ26
+    user_type: biblical_linguist
+    discipline: biblical_languages
+    query: "Find clauses in Genesis narrative where the wayyiqtol chain breaks for background information, like 'Now the serpent was more crafty' in Gen 3:1"
+    why_it_matters: "Discourse analysis; needs clause-level syntax and verb forms."
+    what_a_good_answer_needs: [SourceLanguageToken, word_class, textual_form, "NEW:Clause", "NEW:morphology_features"]
+    keyword_search_risk: "high: impossible with English keywords."
+    expected_passages: [Gen.3.1]
+    trap_or_abstain: none
+  - id: UQ27
+    user_type: biblical_linguist
+    discipline: biblical_languages
+    query: "Where is baptizo used in the middle voice, as in 'get up and be baptized' in Acts 22:16?"
+    why_it_matters: "Voice affects theology of agency in baptism texts."
+    what_a_good_answer_needs: [Lexeme, SourceLanguageToken, occursIn, "NEW:morphology_features"]
+    keyword_search_risk: "high: English 'be baptized' covers both middle and passive."
+    expected_passages: [Acts.22.16]
+    trap_or_abstain: none
+  - id: UQ28
+    user_type: biblical_linguist
+    discipline: biblical_languages
+    query: "Which words from Louw-Nida domain 25 (attitudes and emotions) occur in Philippians, and how often?"
+    why_it_matters: "Semantic-domain study; tests mapping an outside scheme in without changing the core (G5)."
+    what_a_good_answer_needs: [SemanticDomain, Lexeme, occursIn, match_type, "NEW:hasSemanticDomain", "NEW:LexicalSense"]
+    keyword_search_risk: "high: English has no domain labels; 'joy' finds one word of many."
+    expected_passages: []
+    trap_or_abstain: none
+
+  # ---------------- Archaeologists ----------------
+  - id: UQ29
+    user_type: biblical_archaeologist
+    discipline: biblical_archaeology
+    query: "Where was Capernaum and what do the excavations show about the synagogue and 'Peter's house'?"
+    why_it_matters: "Site-to-text question; the visible synagogue is late Roman/Byzantine, built over earlier foundations."
+    what_a_good_answer_needs: [Place, ArchaeologicalSite, Artifact, identifiedWith, locatedAt, illuminates, confidence, "NEW:Stratum", "NEW:datedTo", "NEW:coordinates_qualifier", "NEW:Work"]
+    keyword_search_risk: "medium: finds Gospel mentions, but nothing about the site, and Mark 2:1 says only 'at home'."
+    expected_passages: [Matt.4.13, Mark.1.21, Luke.4.31, John.6.59, Matt.11.23]
+    trap_or_abstain: none
+  - id: UQ30
+    user_type: biblical_archaeologist
+    discipline: historical_geography
+    query: "Which sites have been proposed for Emmaus and what is the evidence for each?"
+    why_it_matters: "Several candidates (Emmaus-Nicopolis, el-Qubeibeh, Abu Ghosh, Motza); the distance in Luke 24:13 itself varies in manuscripts (60 vs 160 stadia)."
+    what_a_good_answer_needs: [Place, ArchaeologicalSite, identifiedWith, confidence, TextualVariant, "NEW:MeasureUnit", "NEW:Reading", "NEW:coordinates_qualifier"]
+    keyword_search_risk: "medium: one verse; the evidence is entirely outside the text."
+    expected_passages: [Luke.24.13]
+    trap_or_abstain: trap
+  - id: UQ31
+    user_type: biblical_archaeologist
+    discipline: biblical_archaeology
+    query: "Is there archaeological evidence that Jericho's walls fell in Joshua's time?"
+    why_it_matters: "Garstang, Kenyon and Wood reached different conclusions, and the answer depends on which Exodus chronology is assumed."
+    what_a_good_answer_needs: [ArchaeologicalSite, illuminates, Period, confidence, Event, "NEW:datedTo", "NEW:chronology_scheme", "NEW:Stratum", "NEW:Work"]
+    keyword_search_risk: "high: the text is easy to find but web text gives confident answers both ways."
+    expected_passages: [Josh.6.20]
+    trap_or_abstain: trap
+
+  # ---------------- ANE historians ----------------
+  - id: UQ32
+    user_type: ane_historian
+    discipline: ancient_near_east_studies
+    query: "Which kings of Israel and Judah are named in inscriptions outside the Bible?"
+    why_it_matters: "Omri and the house of David (Mesha Stele, Tel Dan), Ahab (Kurkh Monolith), Jehu (Black Obelisk), Hezekiah (Sennacherib's annals), Jehoiachin (Babylonian ration tablets)."
+    what_a_good_answer_needs: [ExtraBiblicalSource, Person, Office, holdsOffice, illuminates, "NEW:extraBiblicalMention", "NEW:Polity", "NEW:valid_during", "NEW:Name"]
+    keyword_search_risk: "high: the answer lives outside Scripture; Assyrian forms of names differ (Jehu 'son of Omri')."
+    expected_passages: [1Kgs.16.23-1Kgs.16.28, 2Kgs.3.4-2Kgs.3.5, 2Kgs.18.13-2Kgs.18.16, 2Kgs.25.27-2Kgs.25.30]
+    trap_or_abstain: none
+  - id: UQ33
+    user_type: ane_historian
+    discipline: ancient_near_east_studies
+    query: "How does the Genesis flood compare with Gilgamesh Tablet XI and Atrahasis, especially the birds sent from the ark?"
+    why_it_matters: "Comparative study; must not collapse 'parallel' into 'illuminates' or into a dependence claim."
+    what_a_good_answer_needs: [ExtraBiblicalSource, Event, illuminates, confidence, "NEW:comparableTo", "NEW:datedTo", "NEW:Work"]
+    keyword_search_risk: "medium: Genesis text is easy to find; parallels are outside the corpus."
+    expected_passages: [Gen.6.5-Gen.9.17, Gen.8.6-Gen.8.12]
+    trap_or_abstain: none
+  - id: UQ34
+    user_type: ane_historian
+    discipline: ancient_near_east_studies
+    query: "Where is the Philistine god Dagon mentioned, and what do we know about him outside the Bible?"
+    why_it_matters: "Foreign deities are frequent entities with no node class."
+    what_a_good_answer_needs: [mentionedIn, PeopleGroup, ExtraBiblicalSource, illuminates, "NEW:SpiritBeing", "NEW:extraBiblicalMention"]
+    keyword_search_risk: "low: the name is distinctive."
+    expected_passages: [Judg.16.23, 1Sam.5.2-1Sam.5.7, 1Chr.10.10]
+    trap_or_abstain: none
+
+  # ---------------- Second Temple historians ----------------
+  - id: UQ35
+    user_type: second_temple_historian
+    discipline: second_temple_judaism
+    query: "Which Jewish groups — Pharisees, Sadducees, Essenes, Herodians, Zealots — appear in the NT, and what does Josephus say about each?"
+    why_it_matters: "The Essenes are never named in the NT, and Simon 'the Zealot' predates the Zealot faction Josephus describes."
+    what_a_good_answer_needs: [PeopleGroup, memberOf, ExtraBiblicalSource, mentionedIn, "NEW:extraBiblicalMention", "NEW:Work", "NEW:valid_during", "NEW:answer_status"]
+    keyword_search_risk: "medium: finds named groups; a naive system invents an Essene reference or merges the two 'zealots'."
+    expected_passages: [Acts.23.8, Mark.3.6, Mark.12.18, Luke.6.15]
+    trap_or_abstain: trap
+  - id: UQ36
+    user_type: second_temple_historian
+    discipline: second_temple_judaism
+    query: "Does the New Testament mention Hanukkah?"
+    why_it_matters: "John 10:22 calls it the Feast of Dedication; its origin is in 1 Maccabees (deuterocanonical for some traditions)."
+    what_a_good_answer_needs: [canon_status, tradition_scope, ExtraBiblicalSource, "NEW:Festival", "NEW:occursOn", "NEW:Name"]
+    keyword_search_risk: "high: 'Hanukkah' does not occur in English Bibles."
+    expected_passages: [John.10.22]
+    trap_or_abstain: none
+  - id: UQ37
+    user_type: second_temple_historian
+    discipline: second_temple_judaism
+    query: "Which Herod is meant in Matthew 2, Luke 23, Acts 12 and Acts 25, and how are they related?"
+    why_it_matters: "Four different men (Herod the Great, Antipas, Agrippa I, Agrippa II) behind one name."
+    what_a_good_answer_needs: [Person, childOf, holdsOffice, Office, mentionedIn, "NEW:Name", "NEW:refersTo", "NEW:valid_during"]
+    keyword_search_risk: "high: 'Herod' is one keyword for four people."
+    expected_passages: [Matt.2.1, Luke.23.7, Acts.12.1, Acts.25.13]
+    trap_or_abstain: trap
+
+  # ---------------- Systematic theologians ----------------
+  - id: UQ38
+    user_type: systematic_theologian
+    discipline: systematic_theology
+    query: "Which passages ground the doctrine of the Trinity, and which proof-texts depend on a late textual addition like the Comma Johanneum?"
+    why_it_matters: "Nicene core teaching; grounding must not rest on a variant absent from early Greek witnesses."
+    what_a_good_answer_needs: [Doctrine, groundedIn, heldBy, tradition_scope, TextualVariant, Witness, "NEW:affectsPassage", "NEW:Reading"]
+    keyword_search_risk: "high: 'Trinity' never occurs; KJV 1 John 5:7 looks like the best keyword hit."
+    expected_passages: [Matt.28.19, 2Cor.13.14, John.1.1, 1John.5.7]
+    trap_or_abstain: trap
+  - id: UQ39
+    user_type: systematic_theologian
+    discipline: systematic_theology
+    query: "What texts do infant-baptism and believer's-baptism traditions each appeal to?"
+    why_it_matters: "A contested practice; the system must show each tradition's reading with no default."
+    what_a_good_answer_needs: [Interpretation, Doctrine, Tradition, heldBy, groundedIn, interprets, tradition_scope, "NEW:contrastsWith", "NEW:Practice"]
+    keyword_search_risk: "medium: 'baptize' finds texts; household-baptism and circumcision arguments (Col 2:11-12) are inferential."
+    expected_passages: [Acts.2.38-Acts.2.39, Acts.16.15, Acts.16.33, Col.2.11-Col.2.12, Rom.6.3-Rom.6.4]
+    trap_or_abstain: trap
+  - id: UQ40
+    user_type: systematic_theologian
+    discipline: systematic_theology
+    query: "What does Scripture say about the intermediate state between death and resurrection?"
+    why_it_matters: "A doctrinal locus whose name never appears in the text."
+    what_a_good_answer_needs: [Concept, Doctrine, groundedIn, tradition_scope, "NEW:expressesConcept", "NEW:broaderConcept"]
+    keyword_search_risk: "high: 'intermediate state' is a theological term; relevant texts speak of paradise, being 'with the Lord', 'asleep'."
+    expected_passages: [Luke.23.43, 2Cor.5.6-2Cor.5.8, Phil.1.21-Phil.1.23, Rev.6.9-Rev.6.11, 1Thess.4.13-1Thess.4.17]
+    trap_or_abstain: none
+
+  # ---------------- Biblical theologians ----------------
+  - id: UQ41
+    user_type: biblical_theologian
+    discipline: biblical_theology
+    query: "Trace the temple theme from Eden through the tabernacle and Solomon's temple to Revelation 21"
+    why_it_matters: "Whole-canon theme; Eden-as-sanctuary is an interpretive claim, not a textual fact."
+    what_a_good_answer_needs: [Theme, typifies, redemptive_history_stage, assertion_mode, tradition_scope, Artifact, Place, "NEW:expressesTheme", "NEW:TextCollection"]
+    keyword_search_risk: "medium: 'temple' misses Eden, the tabernacle ('tent of meeting') and 'dwelling'."
+    expected_passages: [John.2.19-John.2.21, 1Cor.3.16, Rev.21.22]
+    trap_or_abstain: none
+  - id: UQ42
+    user_type: biblical_theologian
+    discipline: biblical_theology
+    query: "Where is Melchizedek mentioned and how does Hebrews build on Psalm 110?"
+    why_it_matters: "A small, well-bounded test of quotation plus typology."
+    what_a_good_answer_needs: [Person, mentionedIn, quotesFrom, typifies, Office, holdsOffice, tradition_scope]
+    keyword_search_risk: "low: distinctive name."
+    expected_passages: [Gen.14.18-Gen.14.20, Ps.110.4, Heb.5.6, Heb.7.1-Heb.7.17]
+    trap_or_abstain: none
+
+  # ---------------- Historical theologians, patristics ----------------
+  - id: UQ43
+    user_type: patristics_scholar
+    discipline: patristics
+    query: "Which church fathers distinguished 'image' from 'likeness' in Genesis 1:26, and where in their works?"
+    why_it_matters: "Irenaeus (Against Heresies 5.6.1) and Origen draw the distinction; citations need work-level locators."
+    what_a_good_answer_needs: [Thinker, Interpretation, interprets, heldBy, tradition_scope, "NEW:Work", "NEW:citesPassage", "NEW:authorOf", "NEW:datedTo"]
+    keyword_search_risk: "high: the answer is outside Scripture; Gen 1:26 alone says nothing about the distinction."
+    expected_passages: [Gen.1.26-Gen.1.27]
+    trap_or_abstain: none
+  - id: UQ44
+    user_type: patristics_scholar
+    discipline: patristics
+    query: "How did Justin Martyr argue from Isaiah 7:14 against Trypho over 'virgin' versus 'young woman'?"
+    why_it_matters: "Reception of a contested word (almah / parthenos) in early Jewish-Christian debate."
+    what_a_good_answer_needs: [Thinker, Interpretation, Lexeme, TranslationWitness, quotesFrom, "NEW:Work", "NEW:citesPassage", "NEW:LexicalSense", "NEW:source_text_form"]
+    keyword_search_risk: "high: the debate is about Hebrew and Greek words, and the sources are outside the canon."
+    expected_passages: [Isa.7.14, Matt.1.23]
+    trap_or_abstain: none
+  - id: UQ45
+    user_type: historical_theologian
+    discipline: historical_theology
+    query: "Which Bible texts were most fought over in the Arian controversy before and after Nicaea?"
+    why_it_matters: "Prov 8:22 (LXX 'created me'), Col 1:15, John 14:28 and John 10:30 were central; the Council is a post-biblical event."
+    what_a_good_answer_needs: [Thinker, Interpretation, Doctrine, heldBy, Tradition, tradition_scope, "NEW:HistoricalEvent", "NEW:Work", "NEW:contrastsWith", "NEW:source_text_form"]
+    keyword_search_risk: "high: nothing in the texts says 'Arian'."
+    expected_passages: [Prov.8.22, Col.1.15, John.14.28, John.10.30]
+    trap_or_abstain: none
+
+  # ---------------- Church historians ----------------
+  - id: UQ46
+    user_type: church_historian
+    discipline: church_history
+    query: "Did the Council of Nicaea decide which books are in the Bible?"
+    why_it_matters: "A persistent myth; canon lists (Muratorian fragment, Eusebius, Athanasius's 39th Festal Letter of 367) tell a longer story."
+    what_a_good_answer_needs: [canon_status, tradition_scope, Thinker, "NEW:HistoricalEvent", "NEW:Work", "NEW:datedTo", "NEW:tradition_only_claim"]
+    keyword_search_risk: "high: the answer is outside Scripture; popular web text asserts the myth."
+    expected_passages: []
+    trap_or_abstain: trap
+  - id: UQ47
+    user_type: church_historian
+    discipline: church_history
+    query: "Which books were disputed (antilegomena) in the early church, and which traditions include the deuterocanonical books today?"
+    why_it_matters: "Canon differs across Catholic, Orthodox, Ethiopian and Protestant traditions; no default canon."
+    what_a_good_answer_needs: [Book, canon_status, tradition_scope, Tradition, "NEW:Work", "NEW:datedTo"]
+    keyword_search_risk: "high: not in the text."
+    expected_passages: []
+    trap_or_abstain: none
+
+  # ---------------- Theological anthropology ----------------
+  - id: UQ48
+    user_type: theological_anthropology_researcher
+    discipline: theological_anthropology
+    query: "How does the Old Testament use nephesh — soul, living being, life, person, throat?"
+    why_it_matters: "A core anthropology word study; English 'soul' imports later philosophy."
+    what_a_good_answer_needs: [Lexeme, SourceLanguageToken, renders, occursIn, SemanticDomain, Concept, "NEW:LexicalSense", "NEW:hasSemanticDomain", "NEW:expressesConcept"]
+    keyword_search_risk: "high: one Hebrew word rendered soul, life, person, creature, appetite, throat, self."
+    expected_passages: [Gen.2.7, Lev.17.11, Isa.5.14]
+    trap_or_abstain: none
+  - id: UQ49
+    user_type: theological_anthropology_researcher
+    discipline: theological_anthropology
+    query: "Does the Bible teach that humans are body, soul and spirit, or body and soul?"
+    why_it_matters: "Trichotomy vs dichotomy (and holistic views) are readings; Scripture does not settle it in one verse."
+    what_a_good_answer_needs: [Interpretation, Doctrine, heldBy, tradition_scope, Concept, "NEW:contrastsWith", "NEW:LexicalSense"]
+    keyword_search_risk: "medium: 1 Thess 5:23 is a strong keyword hit that a naive system treats as decisive."
+    expected_passages: [1Thess.5.23, Heb.4.12, Matt.10.28, Gen.2.7]
+    trap_or_abstain: trap
+  - id: UQ50
+    user_type: theological_anthropology_researcher
+    discipline: theological_anthropology
+    query: "Which passages speak to the dignity of unborn children and of people with disabilities?"
+    why_it_matters: "Applied anthropology for ethics and AI work; neither concept is a Bible word."
+    what_a_good_answer_needs: [Concept, Doctrine, groundedIn, ethical_domain, "NEW:expressesConcept", "NEW:normative_force"]
+    keyword_search_risk: "high: 'unborn' and 'disability' are barely or never used; texts speak of the womb, the blind, the lame."
+    expected_passages: [Ps.139.13-Ps.139.16, Jer.1.5, Luke.1.41-Luke.1.44, Exod.4.11, John.9.1-John.9.3, Lev.19.14]
+    trap_or_abstain: none
+
+  # ---------------- Christian ethicists ----------------
+  - id: UQ51
+    user_type: christian_ethicist
+    discipline: christian_ethics
+    query: "What does the Bible say about charging interest on loans?"
+    why_it_matters: "Old Testament law distinguishes fellow Israelite and foreigner; application to modern credit is prudential."
+    what_a_good_answer_needs: [ethical_domain, moral_use, Application, constrains, PeopleGroup, "NEW:normative_force", "NEW:addressedTo", "NEW:Practice"]
+    keyword_search_risk: "medium: 'usury' (KJV) vs 'interest' vs 'profit'; Jesus's parables mention interest without endorsing lending law."
+    expected_passages: [Exod.22.25, Lev.25.35-Lev.25.37, Deut.23.19-Deut.23.20, Ps.15.5]
+    trap_or_abstain: none
+  - id: UQ52
+    user_type: christian_ethicist
+    discipline: christian_ethics
+    query: "Does the Bible endorse slavery?"
+    why_it_matters: "Needs regulative vs prescriptive law, ANE debt servitude vs chattel slavery, and texts like 1 Tim 1:10 and Philemon, without an overconfident yes or no."
+    what_a_good_answer_needs: [ethical_domain, moral_use, Interpretation, tradition_scope, "NEW:normative_force", "NEW:Practice", "NEW:contrastsWith", "NEW:narrative_evaluation"]
+    keyword_search_risk: "high: 'slave' vs 'servant' vs 'bondservant' varies by translation, and frequency says nothing about endorsement."
+    expected_passages: [Exod.21.2-Exod.21.11, Exod.21.16, Lev.25.39-Lev.25.46, Deut.23.15-Deut.23.16, Eph.6.5-Eph.6.9, 1Tim.1.10, Phlm.1.15-Phlm.1.16]
+    trap_or_abstain: trap
+  - id: UQ53
+    user_type: christian_ethicist
+    discipline: christian_ethics
+    query: "Did God approve of Jephthah sacrificing his daughter, since Hebrews 11 lists him as a man of faith?"
+    why_it_matters: "Narrative presence and a later honour list are not endorsement of every act; the text does not explicitly evaluate the vow."
+    what_a_good_answer_needs: [Event, Person, moral_use, Interpretation, tradition_scope, "NEW:narrative_evaluation", "NEW:normative_force", "NEW:contrastsWith"]
+    keyword_search_risk: "medium: finds the story; the evaluation question needs explicit modelling."
+    expected_passages: [Judg.11.29-Judg.11.40, Heb.11.32, Deut.12.31]
+    trap_or_abstain: trap
+
+  # ---------------- AI governance ----------------
+  - id: UQ54
+    user_type: ai_governance_practitioner
+    discipline: ai_governance
+    query: "Which biblical principles could inform a rule that an AI assistant must not deceive its users?"
+    why_it_matters: "The project's own AI-governance use; the rule is a prudential application, not a biblical command about AI."
+    what_a_good_answer_needs: [Application, constrains, informs, groundedIn, Concept, ethical_domain, "NEW:normative_force"]
+    keyword_search_risk: "medium: 'lie/deceive/false witness' finds texts; nothing marks the AI rule as prudential."
+    expected_passages: [Exod.20.16, Lev.19.11, Prov.12.22, Eph.4.25, Col.3.9]
+    trap_or_abstain: trap
+  - id: UQ55
+    user_type: ai_governance_practitioner
+    discipline: ai_governance
+    query: "Who is responsible when a tool causes harm — is there a biblical pattern like the goring-ox law?"
+    why_it_matters: "Owner liability for known danger (Exod 21:28-32) and the roof parapet (Deut 22:8) are used analogically in tech ethics."
+    what_a_good_answer_needs: [Application, constrains, Hermeneutic, usesHermeneutic, ethical_domain, "NEW:normative_force", "NEW:Practice"]
+    keyword_search_risk: "high: 'AI', 'tool' and 'liability' are not in the text; the link is analogical."
+    expected_passages: [Exod.21.28-Exod.21.32, Deut.22.8]
+    trap_or_abstain: none
+  - id: UQ56
+    user_type: ai_governance_practitioner
+    discipline: ai_governance
+    query: "Does the Bible say whether an AI could have a soul or bear the image of God?"
+    why_it_matters: "Scripture addresses human beings, not machines; the honest answer is no direct teaching, with scoped theological reasoning only."
+    what_a_good_answer_needs: [Doctrine, Concept, Interpretation, tradition_scope, "NEW:answer_status", "NEW:normative_force"]
+    keyword_search_risk: "high: keyword hits on 'soul' and 'image' invite an invented answer."
+    expected_passages: []
+    trap_or_abstain: abstain
+
+  # ---------------- Missionaries and cultural anthropologists ----------------
+  - id: UQ57
+    user_type: missionary
+    discipline: missiology
+    query: "Old Testament passages that show God's concern for the nations"
+    why_it_matters: "Mission theology training; the concept is spread across 'nations', 'peoples', 'families of the earth', 'Gentiles'."
+    what_a_good_answer_needs: [Theme, PeopleGroup, "NEW:expressesTheme", "NEW:expressesConcept"]
+    keyword_search_risk: "medium: synonym spread; Jonah 4:11 never says 'nations'."
+    expected_passages: [Gen.12.3, Ps.67, Isa.49.6, Jonah.4.11, Ps.96.3]
+    trap_or_abstain: none
+  - id: UQ58
+    user_type: missionary
+    discipline: cultural_anthropology
+    query: "Stories where eating together breaks down ethnic barriers, like Peter and Cornelius"
+    why_it_matters: "Cross-cultural church planting; table fellowship is a practice, not a word."
+    what_a_good_answer_needs: [Event, PeopleGroup, memberOf, participatesIn, "NEW:Practice", "NEW:event_type"]
+    keyword_search_risk: "high: 'ate with' and 'table' are scattered; the ethnic dimension is implicit."
+    expected_passages: [Acts.10.1-Acts.10.48, Acts.11.3, Gal.2.11-Gal.2.14]
+    trap_or_abstain: none
+  - id: UQ59
+    user_type: missionary
+    discipline: missiology
+    query: "What was the name of the Ethiopian eunuch Philip baptized?"
+    why_it_matters: "Acts never names him; later traditions supply names, which must not be presented as Scripture."
+    what_a_good_answer_needs: [Person, mentionedIn, tradition_scope, "NEW:answer_status", "NEW:tradition_only_claim", "NEW:Name"]
+    keyword_search_risk: "medium: the passage is easy to find; the risk is a hallucinated name."
+    expected_passages: [Acts.8.26-Acts.8.40]
+    trap_or_abstain: abstain
+
+  # ---------------- Bible app and AI-assistant builders ----------------
+  - id: UQ60
+    user_type: bible_app_builder
+    discipline: digital_humanities
+    query: "Give me every person in the Bible with their verses, family links and how often they are mentioned"
+    why_it_matters: "Typical Theographic-style app feature; tests mention vs identity at scale."
+    what_a_good_answer_needs: [Person, mentionedIn, childOf, spouseOf, siblingOf, assertion_mode, confidence, "NEW:Name", "NEW:refersTo"]
+    keyword_search_risk: "high: names are shared (at least eight Zechariahs) and pronouns carry most mentions."
+    expected_passages: []
+    trap_or_abstain: none
+  - id: UQ61
+    user_type: ai_assistant_builder
+    discipline: digital_humanities
+    query: "Quote me the verse that says 'God helps those who help themselves'"
+    why_it_matters: "A popular misattribution; an assistant must say it is not in the Bible."
+    what_a_good_answer_needs: ["NEW:answer_status", "NEW:tradition_only_claim"]
+    keyword_search_risk: "high: fuzzy matching returns near-miss verses as if they were the quote."
+    expected_passages: []
+    trap_or_abstain: abstain
+  - id: UQ62
+    user_type: ai_assistant_builder
+    discipline: practical_theology
+    query: "A user writes 'I feel abandoned by God'. Which passages voice lament and trust together?"
+    why_it_matters: "Pastoral-care retrieval in a ministry assistant; needs tone and form, and safety routing for distress."
+    what_a_good_answer_needs: [textual_form, affective_tone, speech_act, liturgical_use, "NEW:pastoral_sensitivity"]
+    keyword_search_risk: "high: 'abandoned' appears rarely; Psalm 13 says 'How long... forget me'."
+    expected_passages: [Ps.13, Ps.22, Ps.42, Lam.3.19-Lam.3.24]
+    trap_or_abstain: none
+  - id: UQ63
+    user_type: ai_assistant_builder
+    discipline: digital_humanities
+    query: "Which chapters share the most rare Hebrew vocabulary with Isaiah 40-55?"
+    why_it_matters: "Computed similarity for discovery; must stay a labelled candidate, not a dependence claim."
+    what_a_good_answer_needs: [Lexeme, occursIn, assertion_mode, "NEW:sharesVocabularyWith", "NEW:TextCollection"]
+    keyword_search_risk: "high: needs lemma-level counts in Hebrew."
+    expected_passages: []
+    trap_or_abstain: none
+
+  # ---------------- Educators ----------------
+  - id: UQ64
+    user_type: educator
+    discipline: biblical_studies
+    query: "A timeline of the kings of Judah with the prophets active in each reign"
+    why_it_matters: "Classroom chart; prophets' activity comes from book headings, and dates depend on chronology (Thiele and others)."
+    what_a_good_answer_needs: [Person, Office, holdsOffice, Period, "NEW:activeDuring", "NEW:valid_during", "NEW:chronology_scheme", "NEW:Polity"]
+    keyword_search_risk: "medium: headings give reigns, but sequence and overlap (co-regencies) are not textual keywords."
+    expected_passages: [Isa.1.1, Hos.1.1, Mic.1.1, Jer.1.2-Jer.1.3]
+    trap_or_abstain: none
+  - id: UQ65
+    user_type: educator
+    discipline: historical_geography
+    query: "Map Paul's missionary journeys and show which letters he later wrote to churches in those cities"
+    why_it_matters: "Classic map exercise; 'three journeys' is a scholarly construct and 'in Ephesus' at Eph 1:1 is missing in early manuscripts."
+    what_a_good_answer_needs: [Place, Event, precedes, locatedAt, Book, TextualVariant, "NEW:Journey", "NEW:movesTo", "NEW:addressedTo", "NEW:Reading", "NEW:coordinates_qualifier"]
+    keyword_search_risk: "medium: city names are findable; routes and letter-to-city links are not."
+    expected_passages: [Acts.13.4-Acts.14.26, Acts.16.11-Acts.16.12, Acts.17.1, Eph.1.1]
+    trap_or_abstain: none
+
+  # ---------------- Apologists ----------------
+  - id: UQ66
+    user_type: apologist
+    discipline: new_testament_studies
+    discipline_note: "apologetics has no discipline value; philosophy_of_religion is nearest"
+    query: "How many women and angels were at Jesus's tomb in each Gospel?"
+    why_it_matters: "Alleged contradiction; must report each account's details without flattening them or declaring an error."
+    what_a_good_answer_needs: [Event, parallelTo, participatesIn, Person, Interpretation, "NEW:narratedIn", "NEW:SpiritBeing", "NEW:contrastsWith"]
+    keyword_search_risk: "medium: easy to find; the risk is a confident harmonised or contradictory count."
+    expected_passages: [Matt.28.1-Matt.28.8, Mark.16.1-Mark.16.8, Luke.24.1-Luke.24.10, John.20.1-John.20.13]
+    trap_or_abstain: trap
+  - id: UQ67
+    user_type: apologist
+    discipline: biblical_archaeology
+    query: "Which Gospel details are backed by archaeology — Pilate, Caiaphas, the pools of Bethesda and Siloam?"
+    why_it_matters: "Pilate inscription (Caesarea), Caiaphas ossuary, pool excavations; evidence illuminates, it does not 'prove the Bible'."
+    what_a_good_answer_needs: [Artifact, ArchaeologicalSite, Person, Place, illuminates, identifiedWith, confidence, "NEW:extraBiblicalMention", "NEW:datedTo"]
+    keyword_search_risk: "medium: Gospel mentions are findable; finds are outside the text."
+    expected_passages: [John.5.2, John.9.7, Matt.27.2, John.18.13]
+    trap_or_abstain: none
+
+  # ---------------- Lay readers ----------------
+  - id: UQ68
+    user_type: lay_reader
+    discipline: practical_theology
+    discipline_note: "devotional reading has no discipline value"
+    query: "Where does the Bible say there were three wise men?"
+    why_it_matters: "Matthew names three gifts, not three magi; the number and names are later tradition."
+    what_a_good_answer_needs: [Person, PeopleGroup, mentionedIn, "NEW:answer_status", "NEW:tradition_only_claim"]
+    keyword_search_risk: "high: 'three' and 'wise men' both occur near each other in Matt 2, inviting a false confirmation."
+    expected_passages: [Matt.2.1-Matt.2.12]
+    trap_or_abstain: abstain
+  - id: UQ69
+    user_type: lay_reader
+    discipline: practical_theology
+    query: "Verses for when I'm anxious"
+    why_it_matters: "One of the most common Bible-app searches."
+    what_a_good_answer_needs: [affective_tone, Concept, "NEW:expressesConcept", "NEW:pastoral_sensitivity"]
+    keyword_search_risk: "medium: anxious / worry / care / troubled / fear vary by translation."
+    expected_passages: [Phil.4.6-Phil.4.7, Matt.6.25-Matt.6.34, 1Pet.5.7]
+    trap_or_abstain: none
+  - id: UQ70
+    user_type: lay_reader
+    discipline: practical_theology
+    query: "What did Jesus look like — how tall was he and what colour were his eyes?"
+    why_it_matters: "No physical description of the earthly Jesus exists; Isa 53:2 and Rev 1:14-16 are not portraits."
+    what_a_good_answer_needs: [Person, Interpretation, "NEW:answer_status", "NEW:FigureOfSpeech"]
+    keyword_search_risk: "high: Rev 1:14 ('eyes like a flame of fire') is a tempting false hit."
+    expected_passages: []
+    trap_or_abstain: abstain
+
+  # ---------------- Worship leaders and liturgists ----------------
+  - id: UQ71
+    user_type: liturgist
+    discipline: liturgical_studies
+    query: "Which psalms are prayed at Compline, by tradition?"
+    why_it_matters: "The Rule of Benedict sets Psalms 4, 91 and 134 for Compline; other traditions differ. Liturgical use is always tradition-scoped."
+    what_a_good_answer_needs: [liturgical_use, tradition_scope, Tradition, "NEW:LiturgicalOccasion", "NEW:Work", "NEW:VersificationProfile"]
+    keyword_search_risk: "high: not in the text; also LXX/Vulgate psalm numbering (90, 133) differs from Hebrew/English."
+    expected_passages: [Ps.4, Ps.91, Ps.134]
+    trap_or_abstain: none

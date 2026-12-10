@@ -40,6 +40,9 @@
 > lists, 24 scholarly disciplines), word-class naming rules (ADR-0012), a legacy term map
 > across the Logos repos, competency questions from 16 disciplines, and scheme adapters so
 > scholars can map their own taxonomies (a template plus a data-free Theographic adapter).
+> Tested 2026-12-10 by four agents (71 real-user queries, a 480-node test graph, a 44-query
+> search test; `config/ontology/evaluation/REPORT.md`) and revised twice: now 51 classes and 66
+> predicates.
 > `scripts/validate_ontology_core.py` runs in `validate_all.py`. The predicate registry,
 > Scripture data and chunks are unchanged; proposed terms stay owner-gated.
 
