@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Validate the manuscript image registry (T940). Offline; no network.
+"""Validate the manuscript image catalog (T940). Offline; no network.
 
 Checks
 - every row matches schemas/manuscript_image_record.schema.json;
-- image ids are unique across tiers, and each row sits in the registry of its tier;
+- image ids are unique across tiers, and each row sits in the catalog of its tier;
 - licence class matches tier: ``open`` holds only public-domain / open licences
   that allow commercial use, ``noncommercial`` holds only non-commercial licences,
   ``link_only`` never has a local file;
@@ -11,7 +11,7 @@ Checks
   that covers its tier;
 - every committed image is referenced by exactly one row in its own tier, matches
   its recorded bytes and SHA-256, and (when given) its expected SHA-256;
-- no image file exists anywhere under the registry except in a tier's images/ folder,
+- no image file exists anywhere under the catalog except in a tier's images/ folder,
   so non-commercial files cannot leak into the open tier;
 - the non-commercial tier carries its licence notice.
 """
@@ -52,14 +52,14 @@ def validate(base: Path = BASE, schema_path: Path = SCHEMA) -> list[str]:
     seen: dict[str, str] = {}
     referenced: set[Path] = set()
     for tier in TIERS:
-        reg = base / tier / "registry.jsonl"
+        reg = base / tier / "catalog.jsonl"
         if not reg.exists():
-            errors.append(f"missing {tier}/registry.jsonl")
+            errors.append(f"missing {tier}/catalog.jsonl")
             continue
         for n, line in enumerate(reg.read_text(encoding="utf-8").splitlines(), 1):
             if not line.strip():
                 continue
-            where = f"{tier}/registry.jsonl:{n}"
+            where = f"{tier}/catalog.jsonl:{n}"
             try:
                 row = json.loads(line)
             except json.JSONDecodeError as exc:
@@ -73,7 +73,7 @@ def validate(base: Path = BASE, schema_path: Path = SCHEMA) -> list[str]:
                 errors.append(f"{where}: duplicate image_id (also in {seen[iid]})")
             seen[iid] = tier
             if row.get("tier") != tier:
-                errors.append(f"{where}: row tier {row.get('tier')!r} is in the {tier} registry")
+                errors.append(f"{where}: row tier {row.get('tier')!r} is in the {tier} catalog")
             rights = row.get("rights") or {}
             lic = rights.get("licence_id")
             if tier == "open" and (lic not in OPEN_LICENCES or rights.get("commercial_use_allowed") is not True):
@@ -119,15 +119,15 @@ def validate(base: Path = BASE, schema_path: Path = SCHEMA) -> list[str]:
 def main() -> int:
     errors = validate()
     if errors:
-        print("manuscript image registry: FAIL")
+        print("manuscript image catalog: FAIL")
         for e in errors:
             print(f"  - {e}")
         return 1
     counts = {}
     for tier in TIERS:
-        reg = BASE / tier / "registry.jsonl"
+        reg = BASE / tier / "catalog.jsonl"
         counts[tier] = sum(1 for l in reg.read_text(encoding="utf-8").splitlines() if l.strip())
-    print(f"manuscript image registry: OK {counts}")
+    print(f"manuscript image catalog: OK {counts}")
     return 0
 
 

@@ -4,7 +4,7 @@
 
 Public domain, No Copyright, No Known Copyright, CC0, CC BY or CC BY-SA. Reuse with the attribution shown.
 
-24 records. The full record for each image is in [`registry.jsonl`](registry.jsonl).
+24 records. The full record for each image is in [`catalog.jsonl`](catalog.jsonl).
 
 ### Papyrus 45 (Chester Beatty Biblical Papyrus I): Four Gospels and Acts
 
@@ -113,7 +113,7 @@ Public domain, No Copyright, No Known Copyright, CC0, CC BY or CC BY-SA. Reuse w
 - **Source:** [https://papyri.uni-koeln.de/stueck/tm61627](https://papyri.uni-koeln.de/stueck/tm61627)
 - **Licence:** `CC-BY-4.0` ([terms](https://creativecommons.org/licenses/by/4.0/)), checked 2026-08-26
 - **Attribution:** © Institut für Altertumskunde an der Universität zu Köln. Image: Inv. 04274+004298 / P.inv. 04274_04298v, Kölner Papyrussammlung, TM 61627. Source: https://papyri.uni-koeln.de/stueck/tm61627. Licensed CC BY 4.0.
-- **File:** not copied here (link only or not yet fetchable); see `notes` in the registry
+- **File:** not copied here (link only or not yet fetchable); see `notes` in the catalog
 
 ### Papyrus 46 (Michigan portion): Pauline Epistles
 
@@ -122,7 +122,7 @@ Public domain, No Copyright, No Known Copyright, CC0, CC BY or CC BY-SA. Reuse w
 - **Source:** [https://quod.lib.umich.edu/a/apis/x-3561/6238_42.TIF](https://quod.lib.umich.edu/a/apis/x-3561/6238_42.TIF)
 - **Licence:** `NoC-US` ([terms](https://rightsstatements.org/vocab/NoC-US/1.0/)), checked 2026-12-09
 - **Attribution:** University of Michigan Library, Papyrology Collection, P.Mich.inv. 6238 (APIS). Source: https://quod.lib.umich.edu/a/apis/x-3561/6238_42.TIF
-- **File:** not copied here (link only or not yet fetchable); see `notes` in the registry
+- **File:** not copied here (link only or not yet fetchable); see `notes` in the catalog
 
 ### Papyrus 53: Matthew and Acts
 
@@ -131,7 +131,7 @@ Public domain, No Copyright, No Known Copyright, CC0, CC BY or CC BY-SA. Reuse w
 - **Source:** [https://quod.lib.umich.edu/a/apis/2910/6652AV.TIF?view=entry](https://quod.lib.umich.edu/a/apis/2910/6652AV.TIF?view=entry)
 - **Licence:** `public-domain-institution-statement` ([terms](https://quod.lib.umich.edu/a/apis/)), checked 2026-12-09
 - **Attribution:** University of Michigan Library, Papyrology Collection, P.Mich.inv. 6652 (APIS). Source: https://quod.lib.umich.edu/a/apis/2910/6652AV.TIF?view=entry
-- **File:** not copied here (link only or not yet fetchable); see `notes` in the registry
+- **File:** not copied here (link only or not yet fetchable); see `notes` in the catalog
 
 ### Codex Sinaiticus (Leipzig portion)
 
@@ -140,7 +140,7 @@ Public domain, No Copyright, No Known Copyright, CC0, CC BY or CC BY-SA. Reuse w
 - **Source:** [https://digital.ub.uni-leipzig.de/object/viewid/0000061851](https://digital.ub.uni-leipzig.de/object/viewid/0000061851) · [IIIF manifest](https://iiif.ub.uni-leipzig.de/0000061851/manifest.json)
 - **Licence:** `PDM-1.0` ([terms](https://creativecommons.org/publicdomain/mark/1.0/)), checked 2026-07-15
 - **Attribution:** Leipzig University Library, Cod. gr. 1 (Codex Sinaiticus, Leipzig portion), Public Domain Mark 1.0. Source: https://digital.ub.uni-leipzig.de/object/viewid/0000061851
-- **File:** not copied here (link only or not yet fetchable); see `notes` in the registry
+- **File:** not copied here (link only or not yet fetchable); see `notes` in the catalog
 
 ### Papyrus 45 (Chester Beatty Biblical Papyrus I): Four Gospels and Acts
 

@@ -1,7 +1,7 @@
 name: manuscript-images
 
-# Discovers and fetches licensed manuscript photos for the T940 image registry.
-# Runs only when the registry or its tool changes, or by hand. Image hosts are
+# Discovers and fetches licensed manuscript photos for the T940 image catalog.
+# Runs only when the catalog or its tool changes, or by hand. Image hosts are
 # not reachable from the agent container, so the network step runs here.
 on:
   workflow_dispatch:
@@ -32,10 +32,10 @@ jobs:
           path: discovery/
       - name: Fetch approved images that are not yet in the repo
         run: python scripts/manuscript_images/manuscript_image_tool.py fetch
-      - name: Validate the registry after fetching
+      - name: Validate the catalog after fetching
         run: |
           pip install jsonschema
-          python scripts/validate_manuscript_image_registry.py
+          python scripts/validate_manuscript_image_catalog.py
       - name: Commit fetched images and checksums back to the branch
         run: |
           if [ -n "$(git status --porcelain -- data/candidate/manuscript_images)" ]; then

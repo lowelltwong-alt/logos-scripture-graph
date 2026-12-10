@@ -4,7 +4,7 @@
 
 The holding institution does not allow copies. These rows record locators only.
 
-3 records. The full record for each image is in [`registry.jsonl`](registry.jsonl).
+3 records. The full record for each image is in [`catalog.jsonl`](catalog.jsonl).
 
 ### Codex Vaticanus
 
@@ -13,7 +13,7 @@ The holding institution does not allow copies. These rows record locators only.
 - **Source:** [https://digi.vatlib.it/view/MSS_Vat.gr.1209](https://digi.vatlib.it/view/MSS_Vat.gr.1209) · [IIIF manifest](https://digi.vatlib.it/iiif/MSS_Vat.gr.1209/manifest.json)
 - **Licence:** `restricted-institution-terms` ([terms](https://digi.vatlib.it/iiif/MSS_Vat.gr.1209/manifest.json)), checked 2026-12-09
 - **Attribution:** Biblioteca Apostolica Vaticana, Vat.gr.1209.
-- **File:** not copied here (link only or not yet fetchable); see `notes` in the registry
+- **File:** not copied here (link only or not yet fetchable); see `notes` in the catalog
 
 ### Codex Washingtonianus (Freer Gospels)
 
@@ -22,7 +22,7 @@ The holding institution does not allow copies. These rows record locators only.
 - **Source:** [https://www.si.edu/object/fsg_F1906.274](https://www.si.edu/object/fsg_F1906.274)
 - **Licence:** `restricted-institution-terms` ([terms](https://www.si.edu/object/fsg_F1906.274)), checked 2026-12-09
 - **Attribution:** National Museum of Asian Art, Smithsonian Institution, F1906.274.
-- **File:** not copied here (link only or not yet fetchable); see `notes` in the registry
+- **File:** not copied here (link only or not yet fetchable); see `notes` in the catalog
 
 ### Great Isaiah Scroll
 
@@ -31,4 +31,4 @@ The holding institution does not allow copies. These rows record locators only.
 - **Source:** [https://dss.collections.imj.org.il/isaiah](https://dss.collections.imj.org.il/isaiah)
 - **Licence:** `restricted-institution-terms` ([terms](https://www.imj.org.il/en/collections/198208-0)), checked 2026-12-09
 - **Attribution:** The Israel Museum, Jerusalem.
-- **File:** not copied here (link only or not yet fetchable); see `notes` in the registry
+- **File:** not copied here (link only or not yet fetchable); see `notes` in the catalog

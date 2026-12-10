@@ -1,4 +1,4 @@
-# Manuscript image registry (T940)
+# Manuscript image catalog (T940)
 
 Photos of original biblical manuscripts (papyri, majuscule codices and other early
 witnesses), each recorded with its holding institution, shelfmark, official locator
@@ -20,11 +20,11 @@ The owner's decision that set these tiers is
 A record is display and provenance evidence. It is not a transcription, a reading
 of the text, a textual-critical judgment or a doctrinal claim. Passages come from the
 institution's catalog and are marked when they describe the whole object rather than
-the photographed side. This registry is separate from the T481 primary witness
+the photographed side. This catalog is separate from the T481 primary witness
 catalog and does not change that catalog's external-storage rules.
 
 The governance repository's byte-verified P66 Cologne photo stays where it is; the
-`open/` registry links to it instead of duplicating it.
+`open/` catalog links to it instead of duplicating it.
 
 ## How to add a photo
 
@@ -32,13 +32,13 @@ The governance repository's byte-verified P66 Cologne photo stays where it is; t
    record or IIIF manifest. To capture that evidence, add the URL to
    [`discovery_targets.yaml`](discovery_targets.yaml) and push; the `manuscript-images`
    workflow logs each target's licence text and canvases (lines starting `DISCOVERY`).
-2. Add one row to the registry of the matching tier, following
+2. Add one row to the catalog of the matching tier, following
    [`schemas/manuscript_image_record.schema.json`](../../../schemas/manuscript_image_record.schema.json).
    Quote the licence evidence; leave `bytes` and `sha256` out.
 3. Push. The `manuscript-images` workflow downloads the file (longest side about
    1600 px), records its size and SHA-256, validates, and commits back to the branch.
    The agent container cannot reach most image hosts, so fetching runs on GitHub.
 4. Run `python scripts/manuscript_images/manuscript_image_tool.py render` to refresh
-   the gallery pages, then `python scripts/validate_manuscript_image_registry.py`.
+   the gallery pages, then `python scripts/validate_manuscript_image_catalog.py`.
 
 Anything whose rights are unclear goes to `link_only/` until the owner decides.

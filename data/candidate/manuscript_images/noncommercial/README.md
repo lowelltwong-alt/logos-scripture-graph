@@ -4,7 +4,7 @@
 
 CC BY-NC family. Non-commercial use only. Read [LICENCE_NOTICE.md](LICENCE_NOTICE.md) before using any file here.
 
-6 records. The full record for each image is in [`registry.jsonl`](registry.jsonl).
+6 records. The full record for each image is in [`catalog.jsonl`](catalog.jsonl).
 
 ### Papyrus 52 (Rylands Library Papyrus P52), St John Fragment
 

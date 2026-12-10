@@ -1,4 +1,4 @@
-"""Tests for the manuscript image registry validator (T940)."""
+"""Tests for the manuscript image catalog validator (T940)."""
 from __future__ import annotations
 
 import hashlib
@@ -8,7 +8,7 @@ from pathlib import Path
 
 import pytest
 
-from scripts.validate_manuscript_image_registry import BASE, SCHEMA, validate
+from scripts.validate_manuscript_image_catalog import BASE, SCHEMA, validate
 
 JPEG = b"\xff\xd8\xff\xe0" + b"0" * 64
 
@@ -39,14 +39,14 @@ def base(tmp_path: Path) -> Path:
     b = tmp_path / "manuscript_images"
     for tier in ("open", "noncommercial", "link_only"):
         (b / tier).mkdir(parents=True)
-        (b / tier / "registry.jsonl").write_text("", encoding="utf-8")
+        (b / tier / "catalog.jsonl").write_text("", encoding="utf-8")
     shutil.copy(BASE / "OWNER_RIGHTS_DECISION.yaml", b / "OWNER_RIGHTS_DECISION.yaml")
     shutil.copy(BASE / "noncommercial" / "LICENCE_NOTICE.md", b / "noncommercial" / "LICENCE_NOTICE.md")
     return b
 
 
 def _write(base: Path, tier: str, rows: list[dict]) -> None:
-    (base / tier / "registry.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows), encoding="utf-8")
+    (base / tier / "catalog.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows), encoding="utf-8")
 
 
 def _add_file(base: Path, tier: str, row: dict) -> None:
@@ -56,7 +56,7 @@ def _add_file(base: Path, tier: str, row: dict) -> None:
     row["asset"].update({"bytes": len(JPEG), "sha256": hashlib.sha256(JPEG).hexdigest(), "media_type": "image/jpeg"})
 
 
-def test_repository_registry_is_valid():
+def test_repository_catalog_is_valid():
     assert validate() == []
 
 

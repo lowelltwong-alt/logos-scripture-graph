@@ -714,8 +714,8 @@ def build_gates(*, research_ci: bool = False) -> list[tuple[str, list[str]]]:
             [PY, str(ROOT / "scripts" / "validate_primary_bible_witness_catalog.py")],
         ),
         (
-            "validate_manuscript_image_registry.py",
-            [PY, str(ROOT / "scripts" / "validate_manuscript_image_registry.py")],
+            "validate_manuscript_image_catalog.py",
+            [PY, str(ROOT / "scripts" / "validate_manuscript_image_catalog.py")],
         ),
         (
             "validate_external_asset_root.py",

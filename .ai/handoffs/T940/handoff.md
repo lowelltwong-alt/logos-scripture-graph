@@ -3,7 +3,7 @@
 ## Task
 
 - task_id: T940
-- title: Manuscript image registry with licensed photos (open and non-commercial tiers)
+- title: Manuscript image catalog with licensed photos (open and non-commercial tiers)
 - phase: phase_0
 - status: complete_pending_merge
 
@@ -36,8 +36,8 @@ Recorded in `data/candidate/manuscript_images/OWNER_RIGHTS_DECISION.yaml`.
 - `data/candidate/manuscript_images/` (README, OWNER_RIGHTS_DECISION.yaml, discovery_targets.yaml, open/, noncommercial/ with LICENCE_NOTICE.md, link_only/)
 - `schemas/manuscript_image_record.schema.json`
 - `scripts/manuscript_images/manuscript_image_tool.py` (discover, fetch, render)
-- `scripts/validate_manuscript_image_registry.py`, registered in `scripts/validate_all.py`
-- `tests/test_manuscript_image_registry.py`
+- `scripts/validate_manuscript_image_catalog.py`, registered in `scripts/validate_all.py`
+- `tests/test_manuscript_image_catalog.py`
 - `.github/workflows/manuscript-images.yml`
 - `ROADMAP_STATE.yaml`, `.ai/control/PROJECT_STATUS.md`, `.ai/control/roadmap_events.jsonl`, `.ai/control/handoff_ledger.jsonl`, `.ai/tasks/T940.task.yaml`
 
@@ -52,8 +52,8 @@ Recorded in `data/candidate/manuscript_images/OWNER_RIGHTS_DECISION.yaml`.
 
 ## Validation run
 
-- command: `python scripts/validate_manuscript_image_registry.py` — OK (24 open, 6 noncommercial, 3 link_only)
-- command: `python -m pytest -q tests/test_manuscript_image_registry.py` — 8 passed
+- command: `python scripts/validate_manuscript_image_catalog.py` — OK (24 open, 6 noncommercial, 3 link_only)
+- command: `python -m pytest -q tests/test_manuscript_image_catalog.py` — 8 passed
 - command: `python scripts/validate_all.py` — fails only on `validate_t464_multi_model_decision_docket.py` and `validate_whole_bible_candidate_workflow.py`, which also fail on unchanged `main` (see PR 214)
 - command: `python -m pytest -q` (full) — 265 failed / 15 errors, none in T940 files; they come from missing local scratch files and Windows-measurement suites and are unrelated to this change
 - GitHub Actions `manuscript-images` workflow fetched 26 files (20 open, 6 non-commercial) and re-validated green
