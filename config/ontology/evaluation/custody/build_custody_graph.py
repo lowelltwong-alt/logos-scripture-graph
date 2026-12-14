@@ -135,7 +135,6 @@ for _s, _l in [
     ("lutheran", "Lutheran tradition"),
     ("reformed", "Reformed tradition"),
     ("anabaptist", "Anabaptist tradition"),
-    ("jewish_rabbinic", "Rabbinic Jewish tradition"),
     ("pre_division_patristic", "Patristic tradition before the divisions"),
     ("latin_western", "Latin western tradition"),
 ]:
@@ -260,7 +259,7 @@ C_HOME543 = COUNCIL("home_synod_543", "Home synod at Constantinople (543)", 543,
 C_WESTM = COUNCIL("westminster_assembly", "Westminster Assembly (1643-1653)", 1643, 1653, "confessional_assembly")
 
 CR325 = N("creed.nicaea_325", "CreedalText", "Creed of Nicaea (325)", not_before=325, not_after=325)
-CR381 = N("creed.constantinople_381", "CreedalText", "Nicene-Constantinopolitan Creed (381)", not_before=381, not_after=381)
+CR381 = N("creed.nicene_constantinopolitan_381", "CreedalText", "Nicene-Constantinopolitan Creed (381)", not_before=381, not_after=381)
 CRLAT = N("creed.latin_with_filioque", "CreedalText", "Latin Nicene-Constantinopolitan Creed with Filioque", not_before=589, not_after=1014)
 CRCHAL = N("creed.chalcedonian_definition", "CreedalText", "Chalcedonian Definition (451)", not_before=451, not_after=451)
 CRDATED = N("creed.sirmium_359_dated_creed", "CreedalText", "Dated Creed of Sirmium (359)", not_before=359, not_after=359)
@@ -427,8 +426,8 @@ W_SIEC = W("siecienski_filioque_2010", "A. E. Siecienski, The Filioque: History 
 W_KELLYCR = W("kelly_early_christian_creeds", "J. N. D. Kelly, Early Christian Creeds", "thinker.kelly", "extant_direct", nb=1950, na=1972)
 W_KELLYCD = W("kelly_early_christian_doctrines", "J. N. D. Kelly, Early Christian Doctrines", "thinker.kelly", "extant_direct", nb=1958)
 W_HANSON = W("hanson_search_1988", "R. P. C. Hanson, The Search for the Christian Doctrine of God (1988)", "thinker.hanson", "extant_direct", nb=1988)
-W_BOC = W("book_of_concord", "Book of Concord (1580), including the three ecumenical creeds", None, "extant_direct", nb=1580)
-W_BELGIC = W("belgic_confession", "Belgic Confession (1561)", None, "extant_direct", nb=1561)
+W_BOC = W("book_of_concord", "Book of Concord (1580), including the three ecumenical creeds", None, "extant_direct", nb=1580, cls="CreedalText")
+W_BELGIC = W("belgic_confession", "Belgic Confession (1561)", None, "extant_direct", nb=1561, cls="CreedalText")
 W_DORDRECHT = W("dordrecht_confession_of_faith", "Dordrecht Confession of Faith (1632), a Mennonite confession", None, "extant_direct", nb=1632)
 W_HELV2 = W("second_helvetic_confession", "Second Helvetic Confession (1566), a Reformed confession", None, "extant_direct", nb=1566)
 W_SYNOD_E = W("synodicon_orientale", "Synodicon Orientale (acts of East Syriac synods, collected)", None, "extant_direct", nb=410, na=800)
@@ -557,9 +556,9 @@ E("person.eutyches", "advocates", DP_EUTYCH, W_FLAV448, conf="medium", attributi
 E(DP_MIAPHYSIS, "tensionsWith", DP_EUTYCH, W_SEVLET, conf="medium", claimant="person.severus", tradition_scope="oriental_orthodox",
   note="Severus holds that Christ's humanity is consubstantial with ours, which Eutyches is reported to have denied.")
 # The Oriental Orthodox refusal of Eutyches: a communion has no decree here, so it is a dated rejection with a standing claim (OD-1), not a condemns edge.
-E("communion.oriental_orthodox", "rejects", DP_EUTYCH, W_SEVLET, conf="medium", valid_during=PER(512, NOW), doctrinal_standing="heterodox",
+E("communion.oriental_orthodox", "rejects", DP_EUTYCH, DEC_CHRISTOLOGICAL_1990, conf="medium", valid_during=PER(1990, NOW), doctrinal_standing="heterodox",
   review_status="unreviewed", claim_role="normative_position", claimant="communion.oriental_orthodox", tradition_scope="oriental_orthodox", needs_review=True,
-  note="Severus of Antioch anathematised Eutyches; modelled as a rejection with the claimant's own standing, not as a decree.")
+  note="Recalled: the 1990 agreed statement records both families refusing Eutyches. Severus of Antioch had anathematised him earlier (see his letters). Modelled as a rejection with the claimant's own standing, not as a decree.")
 E(C_CHAL, "condemns", DP_EUTYCH, CRCHAL, conf="medium", valid_during=PER(451), condemnation_kind="anathema", claimant=CRCHAL, tradition_scope="eastern_orthodox")
 DEC_FLAV = N("dec.flavian_synod_448_deposition_of_eutyches", "Decree", "Sentence of the synod of Flavian deposing Eutyches (448)", decree_kind="deposition",
              not_before=448, not_after=448)
@@ -1155,16 +1154,16 @@ ARG_TRSUP = N("arg.providential_preservation", "Argument", "God's providence has
 ARG_TRCH = N("arg.tr_rests_on_few_late_manuscripts", "Argument", "The Textus Receptus rests on a handful of late manuscripts and was edited by humanists")
 W_WCF = W("westminster_confession_of_faith_1646", "Westminster Confession of Faith (1646)", None, "extant_direct", nb=1646, na=1647)
 W_HILLS = W("hills_king_james_version_defended_1956", "E. F. Hills, The King James Version Defended (1956)", "thinker.hills", "extant_direct", nb=1956)
-E(ARG_TRSUP, "citesAuthority", W_WCF, W_HILLS, conf="medium", claimant="thinker.hills", tradition_scope="evangelical", needs_review=True,
+E(ARG_TRSUP, "citesAuthority", W_WCF, W_HILLS, conf="medium", claimant="thinker.hills", needs_review=True,
   note="The argument appeals to the Westminster Confession (chapter 1) on the providential preservation of the Scriptures; a confession cannot advocate an argument written three centuries later.")
-E("thinker.hills", "advocates", ARG_TRSUP, W_HILLS, attribution_basis="own_writing", valid_during=PER(1956, 1981), claimant="thinker.hills", tradition_scope="evangelical")
+E("thinker.hills", "advocates", ARG_TRSUP, W_HILLS, attribution_basis="own_writing", valid_during=PER(1956, 1981), claimant="thinker.hills")
 E("thinker.metzger", "advocates", ARG_TRCH, W_METZ, attribution_basis="own_writing", valid_during=PER(1964, 2005), claimant="thinker.metzger", tradition_scope="academic_biblical_studies")
-E(ARG_TRSUP, "supportsThesis", TH_TR, W_HILLS, conf="medium", argument_strength="contested", claimant="thinker.hills", tradition_scope="evangelical")
+E(ARG_TRSUP, "supportsThesis", TH_TR, W_HILLS, conf="medium", argument_strength="contested", claimant="thinker.hills")
 E(ARG_TRCH, "challengesThesis", TH_TR, W_METZ, conf="medium", argument_strength="strong", claimant="thinker.metzger", tradition_scope="academic_biblical_studies")
 E(ARG_TRCH, "counters", ARG_TRSUP, W_METZ, conf="medium", claimant="thinker.metzger", tradition_scope="academic_biblical_studies")
-E(ARG_TRSUP, "counters", ARG_TRCH, W_HILLS, conf="medium", claimant="thinker.hills", tradition_scope="evangelical")
+E(ARG_TRSUP, "counters", ARG_TRCH, W_HILLS, conf="medium", claimant="thinker.hills")
 E(ARG_TRCH, "citesEvidence", "ed.erasmus_1516", W_METZ, conf="medium", claimant="thinker.metzger", tradition_scope="academic_biblical_studies")
-E(ARG_TRSUP, "citesEvidence", "ed.beza_1598", W_HILLS, conf="medium", claimant="thinker.hills", tradition_scope="evangelical")
+E(ARG_TRSUP, "citesEvidence", "ed.beza_1598", W_HILLS, conf="medium", claimant="thinker.hills")
 
 # ================================================================ WHO PRESERVES ARIUS'S WORDS (transmission of non-biblical works)
 W_THEODORET_HE = W("theodoret_church_history", "Theodoret, Church History", "thinker.theodoret", "extant_direct", nb=449, na=450)
@@ -1251,12 +1250,12 @@ for _i, _h, _w in [("interp.ps22_christ_speaks", HERM_PROS, W_DID), ("interp.ps2
                    ("interp.ps22_esther", HERM_MID, W_MEG), ("interp.ps22_16_passion_proof", HERM_TYPO, W_JUSTIN)]:
     E(_i, "usesHermeneutic", _h, _w, conf="medium", needs_review=True, note="Method classified by the builder from the work cited; the work is not quoted.")
 E("interp.ps22_christ_speaks", "heldBy", "thinker.didymus", W_DID, conf="medium", claimant=W_DID, tradition_scope="pre_division_patristic", needs_review=True)
-E("interp.ps22_christ_speaks", "heldBy", "school.alexandrian", W_DID, conf="medium", claimant="thinker.kelly", tradition_scope="academic_biblical_studies", needs_review=True)
+# (dropped: heldBy a Tradition needs a creed, decree or canon list; see SKIPPED)
 E("interp.ps22_david_in_distress", "heldBy", "thinker.theodore_mopsuestia", W_THEOD_PS, conf="medium", claimant=W_THEOD_PS, tradition_scope="pre_division_patristic")
-E("interp.ps22_david_in_distress", "heldBy", "school.antiochene", W_THEOD_PS, conf="medium", claimant="thinker.kelly", tradition_scope="academic_biblical_studies")
+# (dropped: heldBy a Tradition needs a creed, decree or canon list; see SKIPPED)
 E("interp.ps22_david_type_of_christ", "heldBy", "thinker.theodoret", W_THDRT_PS, conf="medium", claimant=W_THDRT_PS, tradition_scope="pre_division_patristic", needs_review=True)
-E("interp.ps22_esther", "heldBy", "tradition.jewish_rabbinic", W_MEG, conf="high", claimant=W_MEG, tradition_scope="jewish_rabbinic")
-E("interp.ps22_16_passion_proof", "heldBy", "tradition.pre_division_patristic", W_JUSTIN, conf="high", claimant=W_JUSTIN, tradition_scope="pre_division_patristic")
+# (dropped: heldBy a Tradition needs a creed, decree or canon list; see SKIPPED)
+# (dropped: heldBy a Tradition needs a creed, decree or canon list; see SKIPPED)
 # school classification: the division is itself a claim
 for _a, _b, _c in [("com.didymus_psalms", "school.alexandrian", "thinker.kelly"), ("com.theodore_psalms", "school.antiochene", "thinker.kelly"),
                    ("com.theodoret_psalms", "school.antiochene", "thinker.kelly")]:
@@ -1487,6 +1486,7 @@ _layers = [{"layer": "underlying_text", "license": "public domain (owner confirm
            {"layer": "markup_or_transcription", "license": "CC BY-SA 4.0", "attribution": "Wikisource contributors", "rights_class": "open"}]
 IR_GB = N("copy.googlebooks_anf_vol1", "SourceCopy", "Google Books scan of Ante-Nicene Fathers vol. 1 (named by the Wikisource transcription)",
           citation="Google Books scan of ANF vol. 1, as named in the copy_source field of the T981 PROVENANCE.yaml; the scan's own address is not recorded there",
+          note="Known only by name: the T981 PROVENANCE.yaml gives no address for the scan, so no source_url is recorded.",
           copy_status="upstream")
 IR_WS = N("copy.wikisource_anf_vol1_irenaeus", "SourceCopy", "English Wikisource transcription of ANF vol. 1: Irenaeus, Against Heresies",
           citation=f"English Wikisource, {_br['files'][1]['wikisource_page']} and sibling pages", source_url=_bpages[0], copy_status="upstream", rights_class="open",
@@ -1532,6 +1532,110 @@ for _sub, _pred, _pos, _ev, _stand, _sc, _conf, _extra in [
       claim_role="normative_position", claimant=_sub, tradition_scope=_sc, **_extra)
 
 
+# ---- 6. Baseline guard (T990, GUARD.md). Views outside the creedal baseline are RECORDED (attributed, dated, sourced, needs_review), never made the
+#         baseline. Standing is claimed only by a body that passes the pack's creedal_test; the test is derived from receives edges below, never a label.
+CR_LATIN = "creed.latin_with_filioque"
+_REV = dict(review_status="review_pending", needs_review=True, reviewer_ref="none; builder fixture, awaiting owner (OD-6)")
+
+
+def _receives_creed(body, scope, ev, label, vd):
+    """The body's own reception of the 381 creed (baseline). Evidence is its own CreedalText or Decree, claimant the body itself."""
+    E(body, "receives", CR381, ev, conf="medium", reception_status="received", valid_during=vd, claimant=body, tradition_scope=scope,
+      note=label, **_REV)
+
+
+_receives_creed("communion.catholic_church", "roman_catholic", CR_LATIN, "The Catholic Church uses the Latin text of this creed (with the Filioque added); recorded as reception of the 381 creed.", PER(1014, NOW))
+_receives_creed("communion.eastern_orthodox", "eastern_orthodox", CRCHAL, "The Chalcedonian Definition recites and confirms the 381 creed; the Eastern Orthodox receive that Definition.", PER(451, NOW))
+_receives_creed("communion.oriental_orthodox", "oriental_orthodox", DEC_CHRISTOLOGICAL_1990, "Recalled: the 1990 agreed statement affirms the faith of Nicaea and Constantinople I; the Oriental Orthodox do not receive Chalcedon.", PER(1990, NOW))
+_receives_creed("tradition.lutheran", "lutheran", W_BOC, "The Book of Concord prints the three ecumenical creeds, the Nicene among them.", PER(1580, NOW))
+_receives_creed("tradition.reformed", "reformed", W_BELGIC, "Recalled: Belgic Confession art. 9 receives the three creeds, the Nicene among them.", PER(1561, NOW))
+
+# The three divine persons: exactly three nodes, each tied to a controversy about them by an attributed edge.
+for _id, _lab in [("divine.father", "God the Father"), ("divine.son", "God the Son"), ("divine.holy_spirit", "God the Holy Spirit")]:
+    N(_id, "DivinePerson", _lab)
+E(CTRV_ARIAN, "hasSubject", "divine.son", W_HANSON, claimant="thinker.hanson", tradition_scope="academic_biblical_studies")
+E(CTRV_ARIAN, "hasSubject", "divine.father", W_HANSON, claimant="thinker.hanson", tradition_scope="academic_biblical_studies")
+E(CTRV_FIL, "hasSubject", "divine.holy_spirit", W_SIEC, claimant="thinker.siecienski", tradition_scope="academic_biblical_studies")
+
+# Vatican I, Dei Filius: a Decree the Catholic Church cites against a body-for-God position.
+DEC_VAT1 = N("dec.vatican_1_dei_filius_1870", "Decree", "Dei Filius, dogmatic constitution of the First Vatican Council (1870)",
+             decree_kind="dogmatic_definition", not_before=1870, not_after=1870)
+E("council.vatican_1", "issues", DEC_VAT1, W_COD, conf="medium")
+
+# T1: a recorded non-creedal view. The Church of Jesus Christ of Latter-day Saints states this in its own scripture; it is a view of that body, not the baseline.
+LDS = N("communion.church_of_jesus_christ_of_latter_day_saints", "Communion", "The Church of Jesus Christ of Latter-day Saints",
+        self_designation="The Church of Jesus Christ of Latter-day Saints")
+W_DC = W("doctrine_and_covenants", "Doctrine and Covenants of The Church of Jesus Christ of Latter-day Saints", None, "extant_direct",
+         citation="Doctrine and Covenants of The Church of Jesus Christ of Latter-day Saints, section 130, verse 22 (instruction of 2 April 1843)",
+         note="A Work, not Scripture of this graph.")
+DP_FBF = N("dp.father_body_flesh_and_bones", "DoctrinalPosition", "The Father has a body of flesh and bones as tangible as man's")
+E(LDS, "advocates", DP_FBF, W_DC, conf="medium", attribution_basis="own_writing", valid_during=PER(1843), claimant=LDS, locator="130:22", needs_review=True,
+  quote="The Father has a body of flesh and bones as tangible as man's", quote_lang="en",
+  note="Recorded as the body's own stated teaching, cited to its own text. Not a baseline position and no tradition_scope.")
+E("communion.catholic_church", "rejects", DP_FBF, DEC_VAT1, conf="low", valid_during=PER(1843, NOW), doctrinal_standing="heterodox", review_status="unreviewed",
+  claim_role="normative_position", claimant="communion.catholic_church", tradition_scope="roman_catholic", locator="chapter 1", needs_review=True,
+  note="Builder's inference from Dei Filius ch. 1 (recalled: God a single spiritual substance), attributed to the claimant; no act of this body names the position. Unreviewed.")
+E("tradition.reformed", "rejects", DP_FBF, W_BELGIC, conf="low", valid_during=PER(1843, NOW), doctrinal_standing="heterodox", review_status="unreviewed",
+  claim_role="normative_position", claimant="tradition.reformed", tradition_scope="reformed", locator="art. 1", needs_review=True,
+  note="Builder's inference from the Belgic Confession art. 1 (recalled: one simple spiritual being), attributed to the claimant; no act of this body names the position. Unreviewed.")
+
+# T2: a recorded critical-scholarly view, with a named scholar and his own work as evidence and claimant.
+THINK("bultmann", "Rudolf Bultmann")
+W_BULT = W("bultmann_neues_testament_und_mythologie_1941", "Rudolf Bultmann, Neues Testament und Mythologie (1941)", "thinker.bultmann", "extant_direct", nb=1941)
+DP_RES = N("dp.resurrection_not_a_bodily_event", "DoctrinalPosition",
+           "The resurrection of Jesus is not a past event of bodily revival; it is the rise of Easter faith in the preached word")
+E("thinker.bultmann", "advocates", DP_RES, W_BULT, conf="medium", attribution_basis="own_writing", valid_during=PER(1941), claimant=W_BULT, needs_review=True,
+  note="Recalled summary of the author's own position; the Work is the claimant. Recorded, not endorsed, and no tradition_scope.")
+E("communion.catholic_church", "rejects", DP_RES, CR381, conf="low", valid_during=PER(1941, NOW), doctrinal_standing="heterodox", review_status="unreviewed",
+  claim_role="normative_position", claimant="communion.catholic_church", tradition_scope="roman_catholic", needs_review=True,
+  note="Builder's inference from the creed's article 'on the third day he rose again', attributed to the claimant; no act of this body names the position. Unreviewed.")
+
+# Translators (check 32): every Translation has a translator and a source text or a note saying why not.
+for _gid, _glabel, _tr, _ev, _cf, _note in [
+        ("group.kjv_translators_1611", "Translators of the King James Version (companies appointed from 1604)", "tr.kjv_1611", W_KJVRULES, "medium",
+         "Named in the rules of 1604 as companies of translators; individual names are not recorded here."),
+        ("group.bishops_bible_revisers_1568", "Revisers of the Bishops' Bible (bishops and scholars under Archbishop Parker)", "tr.bishops_1568", W_SCRIV, "low",
+         "Recalled; the individual revisers are not recorded."),
+        ("group.vetus_latina_translators", "Unnamed translators of the Old Latin texts", "tr.vetus_latina", W_METZV, "medium",
+         "The Old Latin texts come from several independent translations; no translator is named.")]:
+    N(_gid, "PeopleGroup", _glabel)
+    E(_gid, "translatorOf", _tr, _ev, conf=_cf, needs_review=(_cf == "low"), note=_note)
+PERSON("blayney", "Benjamin Blayney (Oxford)", nb=1728, na=1801)
+E("person.blayney", "translatorOf", "tr.kjv_1769", W_SCRIV, conf="medium", needs_review=True,
+  note="Recalled: editor of the 1769 Oxford revision of the 1611 text; the 1769 text is a revision, not a new translation.")
+PERSON("alexander_roberts", "Alexander Roberts", nb=1826, na=1901)
+PERSON("w_h_rambaut", "William Hautenville Rambaut", nb=1830, na=1900)
+for _p in ("person.alexander_roberts", "person.w_h_rambaut"):
+    E(_p, "translatorOf", IR_TR, "work.boundary_irenaeus_provenance", conf="medium",
+      note="Named as the translators in the translation field of the T981 provenance record.")
+N("tr.kjv_1769", "Translation", "King James Version, 1769 Oxford standard text",
+  note="A revised printing of the 1611 translation; it has no source text of its own (see revisionOf).")
+N("tr.bishops_1568", "Translation", "Bishops' Bible (1568)", note="Source texts not recorded in this graph (see SKIPPED).")
+N("tr.vetus_latina", "Translation", "Old Latin (Vetus Latina) Gospels", note="Translated from Greek in several independent forms; no single source text is recorded.")
+
+# Membership that makes a claimant's own scope its own (check 27).
+for _s, _t, _ev, _a, _b in [("party.nicene", "pre_division_patristic", "creed.nicaea_325", 325, 381), ("party.homoians", "pre_division_patristic", "creed.sirmium_359_dated_creed", 357, 381),
+                            ("thinker.theodore_mopsuestia", "pre_division_patristic", "work.theodore_commentary_on_the_psalms", 392, 428),
+                            ("thinker.aquinas", "roman_catholic", W_SUMMA, 1265, 1274)]:
+    E(_s, "belongsToTradition", f"tradition.{_t}", _ev, conf="medium", valid_during=PER(_a, _b), claimant=f"tradition.{_t}", tradition_scope=_t)
+
+# authorOf needs a claimant when the work has more than one author or is an ExtraBiblicalSource: the work's own attribution is the claimant.
+_nauth = {}
+for _e in edges:
+    if _e["p"] == "authorOf":
+        _nauth[_e["o"]] = _nauth.get(_e["o"], 0) + 1
+for _e in edges:
+    if _e["p"] == "authorOf" and "claimant" not in _e and (_nauth[_e["o"]] > 1 or nodes[_e["o"]]["class"] == "ExtraBiblicalSource"):
+        _e["claimant"] = _e["o"]
+
+# A non-confessional scope (academic, rabbinic) is spoken by a named Thinker or Work only: where the claimant is a person, an edition or a
+# repository, the claimant stands on its own and the edge carries no scope.
+_NONCONF = {"academic_biblical_studies", "jewish_rabbinic"}
+for _e in edges:
+    if _e.get("tradition_scope") in _NONCONF and nodes.get(_e.get("claimant"), {}).get("class") not in ("Thinker", "Work") and not _e.get("claimant", "").startswith("work."):
+        del _e["tradition_scope"]
+
+
 # ---- every source-class node gets a citation and a source_access (the pack's required_node_properties, following broader).
 # Citations are the node's own label (author, title, date as the builder wrote it); nothing is added that the builder did not recall.
 # held_copy is set only for nodes a SourceCopy reproduces; everything else the builder wrote from memory is recalled_unverified.
@@ -1539,6 +1643,32 @@ _spec = importlib.util.spec_from_file_location("custody_validator_for_builder", 
 _VM = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(_VM)
 _VOC = _VM.load_vocab()
+
+# A Work, Person or other Agent claimant speaks for no tradition of its own (check 27): its tradition_scope survives only when it is the scope of a tradition
+# its author (or it itself) belongs to via a belongsToTradition edge claimed by the Tradition, and never an umbrella scope. Otherwise the claimant stands
+# on its own and the edge carries no scope (recorded in SKIPPED).
+_BODIES = _VM.creedal_bodies(nodes, edges, _VOC["baseline"], _VOC["classes"])
+_MEMBER, _AUTH = {}, {}
+for _e in edges:
+    if _e["p"] == "belongsToTradition" and _e["o"].startswith("tradition.") and _e.get("claimant") == _e["o"]:
+        _MEMBER.setdefault(_e["s"], set()).add(_e["o"].split(".", 1)[1])
+    if _e["p"] == "authorOf":
+        _AUTH.setdefault(_e["o"], set()).add(_e["s"])
+_PRUNED = 0
+for _e in edges:
+    _ts, _cl = _e.get("tradition_scope"), _e.get("claimant")
+    if not _ts or _cl not in nodes or _ts in _NONCONF:
+        continue
+    _cc = set(_VM.ancestors(_VOC["classes"], nodes[_cl]["class"]))
+    if not (_cc & {"Work", "Person", "Agent"}) or _cc & {"Communion", "Party", "Thinker", "Tradition"}:
+        continue
+    _own = set(_MEMBER.get(_cl, set()))
+    if "Work" in _cc:
+        for _a in _AUTH.get(_cl, ()):
+            _own |= _MEMBER.get(_a, set())
+    if _ts not in _own or (_ts in _VOC["baseline"]["scope_rules"]["umbrella_scopes"] and _cl not in _BODIES):
+        del _e["tradition_scope"]
+        _PRUNED += 1
 _SRC = set(_VOC["provenance"]["source_classes"])
 _HELD = {e["o"] for e in edges if e["p"] == "reproduces"}
 _CITE = {"work.conciliorum_oecumenicorum_decreta": "Conciliorum Oecumenicorum Decreta (1962)",
@@ -1581,10 +1711,17 @@ SKIPPED = [
     "The exact text of Erasmus's alleged promise: not reproduced.",
     "Papyrus witnesses for 1 John 5:7-8 beyond the four named minuscules and Latin witnesses; Old Latin witnesses before Priscillian.",
     "Which Anabaptist confession, if any, rules on each of the five early councils.",
+    "A reviewed receives edge to the 381 creed for the Church of the East and the Ethiopian Orthodox Church: no creedal text or decree of theirs is in the graph, so neither passes the creedal test and neither carries a doctrinal_standing edge.",
+    "heldBy edges from the Ps 22 readings to the Alexandrian and Antiochene schools, to the Rabbinic tradition and to the patristic tradition: a tradition's holding needs a creed, decree or canon list, and none is recorded; the readings stay with their named holders and with the interprets edges.",
+    "tradition_scope on edges whose claimant is a Work, Person or other Agent with no belongsToTradition edge to that tradition (check 27; the claimant stands on its own): the scope was removed from those edges, not borrowed from the author's era or church.",
+    "Edward F. Hills's tradition scope (evangelical): an umbrella scope is not given to a claimant that has not passed the creedal test, so his edges carry no scope.",
+    "Scope academic_biblical_studies on edges whose claimant is a person, an edition or a repository (Tischendorf, the British Museum, printed editions): the scope was removed; a non-confessional scope is spoken only by a named Thinker or Work.",
+    "The individual translators and revisers of the KJV companies, the Bishops' Bible and the Old Latin texts, and the source texts of the Bishops' Bible and the Old Latin: only the groups are recorded.",
+    "Any Catholic or Reformed act that names the Latter-day Saint or the Bultmannian position: none is recorded, so those rejects edges rest on the claimant's own text and are low confidence, needs_review.",
     "Armenian, Georgian and Ethiopian stances toward Ephesus, Chalcedon and Constantinople II beyond the Oriental Orthodox family edge.",
     "Anglican stance on the first four councils (the 1559 Act of Supremacy) as a separate tradition edge.",
     "The other authors and works of the anf01 row (Clement, Ignatius, Polycarp; 1 Clement, Ignatius' letters, Martyrdom of Polycarp): only Irenaeus is connected, because the PROVENANCE fixture covers Irenaeus.",
-    "The address of the Google Books scan behind the Wikisource transcription: the PROVENANCE.yaml names the scan but gives no URL, so none is recorded (source_url waived for that upstream copy and counted as a gap).",
+    "The address of the Google Books scan behind the Wikisource transcription: the PROVENANCE.yaml names the scan but gives no URL, so none is recorded (no source_url; the node carries a note instead, as the pack allows for upstream copies).",
     "The church-fathers manifest id (anf01): the legacy map sends it to external_ids but the pack lists no scheme for it. The Westcott-Hort item's graph.event tag (textual_criticism_method): the map sends it to hasSubject and debatedIn, which need a Controversy or Schism node lookup that was not done.",
 ]
 

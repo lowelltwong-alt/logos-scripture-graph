@@ -294,12 +294,39 @@ def convert_files(rows, source):
     return out
 
 
+# ---------------------------------------------------------------- refusal of quarantined work
+QUARANTINE = "quarantine_unreviewed"
+STATUS_KEYS = {"status", "source_status", "trust_level", "review_status", "boundary_status"}
+
+
+class QuarantinedWork(ValueError):
+    """A work whose source status is quarantine_unreviewed. The legacy map sends that status to review_status unreviewed and drops the quarantine
+    (a handling rule of the boundary repository), so the importer must never admit such a work at all."""
+
+
+def refuse_quarantined(rec, wrapper=None):
+    """Raise QuarantinedWork when the record, or its wrapper, carries source status quarantine_unreviewed on any status-like field."""
+    def walk(obj, path):
+        if isinstance(obj, dict):
+            for k, v in obj.items():
+                yield from walk(v, f"{path}.{k}" if path else k)
+        elif isinstance(obj, list):
+            for x in obj:
+                yield from walk(x, path)
+        elif isinstance(obj, str) and obj.strip() == QUARANTINE and path.split(".")[-1] in STATUS_KEYS:
+            yield path
+    hits = list(walk(rec, "")) + list(walk(wrapper or {}, ""))
+    if hits:
+        raise QuarantinedWork(f"refusing to import a work whose source status is {QUARANTINE} ({', '.join(hits)})")
+
+
 # ---------------------------------------------------------------- the importer
 def apply(source, mp=None):
     """Run one fixture through the map. Returns
     {roles: {role: {prop: value}}, facets: {role: {axis: value}}, relations: [...], unhoused: [...], rec, wrapper}."""
     mp = mp or load_map()
     wrapper, rec = load_fixture(source)
+    refuse_quarantined(rec, wrapper)
     roles, facets, relations, unhoused = {}, {}, [], []
     rep = field_report(source, mp)
     for p, h in rep.items():

@@ -4,7 +4,7 @@
 # raised, the owner decisions still pending, and the core gaps left open. Each artifact says what
 # was done with it and where: legacy_sources are sources in legacy_term_map.yaml, pack_terms are
 # terms in the core or the custody pack. Non-authorizing. Checked by
-# scripts/validate_prior_work_reconciliation.py. Decision_pending: OD-1, OD-2, OD-3 (recommended
+# scripts/validate_prior_work_reconciliation.py. Decision_pending: OD-1 to OD-6 (recommended
 # option implemented; each reversible in one place, see owner_decisions).
 object_type: logos_prior_work_reconciliation
 schema_version: logos_prior_work_reconciliation.v1
@@ -43,6 +43,38 @@ owner_decisions:
   status: pending
   reversible_in: the tradition.broad_evangelical.non_denom_default row in legacy_term_map.yaml
   decision_pending: OD-3
+- id: OD-4
+  question: Should tradition_scope gain an academic_historical value for scholars who write about a book or doctrine without a communion's standing?
+  options:
+  - No new value; scholars use academic_biblical_studies with a named Thinker or Work as claimant, and a historical-only reading is a derived view (no CanonList of a living tradition lists it)
+  - Add an academic_historical tradition tag to the core (an owner-gated core change), subject to the same non-confessional rules as academic_biblical_studies
+  - Fold historical-only into academic_biblical_studies by definition
+  recommended: No new value now; keep the question open and the tag out of the core
+  status: pending
+  reversible_in: the historical_only row in legacy_term_map.yaml and the gap note in custody.pack.yaml
+  decision_pending: OD-4
+- id: OD-5
+  question: What does "Nicene core" mean as the baseline creed?
+  options:
+  - The Nicene-Constantinopolitan Creed of 381, without the Filioque, as baseline; the Chalcedonian Definition (451) recorded per communion
+  - Nicene-Constantinopolitan 381 plus the Chalcedonian Definition 451 as baseline (governance decision D1, 2026-07-06)
+  - The Nicene Creed of 325 only
+  context: 'The 2026-12-09 owner decision (docs/decisions/OWNER_DECISIONS_2026-12-09.md) says the Nicene Creed. Governance decision D1 (2026-07-06, logos-governance-architecture docs/roadmap/fable-kernels/OWNER-DECISIONS-AND-PILOTS.md) says Niceno-Constantinopolitan 381 plus the Chalcedonian Definition 451; D2 treats the Filioque as disputed, so it is not part of the baseline text.'
+  recommended: 381 text without the Filioque as baseline (creed.nicene_constantinopolitan_381); Chalcedon recorded per communion (creed.chalcedonian_definition)
+  status: pending
+  reversible_in: baseline.creed in custody.pack.yaml
+  decision_pending: OD-5
+- id: OD-6
+  question: Owner confirms the list of creedal bodies
+  options:
+  - Confirm the five listed bodies (Catholic Church, Eastern Orthodox, Oriental Orthodox, Lutheran, Reformed), each after checking its confession against a held printed source
+  - Confirm a shorter or longer list
+  - Keep the list empty (no body may give orthodox_* standing)
+  context: The creedal test is derived from receives edges, but a body counts only when the owner lists it (baseline.creedal_test.owner_confirmed_bodies). Until then the five fixture bodies in fixture_pending_bodies count as pending, not reviewed; their reception edges are review_pending.
+  recommended: Confirm the five listed, each after checking its confession against a held printed source
+  status: pending
+  reversible_in: baseline.creedal_test.owner_confirmed_bodies and fixture_pending_bodies in custody.pack.yaml
+  decision_pending: OD-6
 artifacts:
 - id: PW01
   title: Predicate registry (11 registered predicates, allowed assertion modes, trust zones, gates)
@@ -604,7 +636,7 @@ conflicts:
   - PW21
   - PW23
 - id: C9
-  resolution: tradition_scope gaps mapped; academic_historical stays an owner-gated core gap; the broad evangelical default profile is retired
+  resolution: tradition_scope gaps mapped; academic_historical is no longer a deferred core gap (the codex-pointer historical_only row is a derived view; the tag itself is OD-4, pending); the broad evangelical default profile is retired
     (OD-3).
   refs:
   - PW13
@@ -834,4 +866,4 @@ core_gaps_deferred:
 - tolerated
 - pattern
 - expires_at
-- academic_historical
+- authority_use_by_tradition

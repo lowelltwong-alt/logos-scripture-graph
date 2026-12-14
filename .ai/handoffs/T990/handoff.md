@@ -75,6 +75,14 @@
 - Risks: graph facts are recalled, not verified (175 of 184 source nodes are recalled_unverified); query tests are retrieval checks, not accuracy checks. No adapter is verified upstream (network blocked those hosts).
 - Owner-gated: academic_historical tradition scope; core Work wording.
 
+## Prior-work reconciliation and baseline guard (2026-12-14)
+
+- Owner asked that the ontology build on earlier taxonomy and ontology plans, and that it never accept non-creedal (e.g. Latter-day Saint) or liberal theology as baseline or unattributed.
+- Inventory of 34 prior artifacts; config/ontology/PRIOR_WORK_RECONCILIATION.yaml gives each a disposition, checked by scripts/validate_prior_work_reconciliation.py. The legacy map now has 42 sources and 805 entries (exact, close, split or none with a stated disposition). Custody fields from the trustworthiness, photo and church-fathers archives and boundary PROVENANCE.yaml all have homes (hostedBy, copyOf, rights_class, files, license_layers).
+- Baseline guard: `baseline:` block in the custody pack (66-book Scripture, the 381 creed without the Filioque, closed list of three divine persons, owner-listed creedal bodies, no defaults, profiles or weightings), B-rules in validate_ontology_core.py, graph checks 23-34, and tests/test_baseline_guard.py (LDS and critical-scholarly views recorded with attribution pass; marked baseline, unattributed, self-certified or scope-borrowed fail).
+- Pending owner decisions OD-1 to OD-6 (orthodoxy status, condemns, evangelical default profile, academic_historical tag, meaning of Nicene core, list of creedal bodies), recommended options implemented and marked pending.
+- Validation: the five ontology test files 487 passed; validate_all --ci-from passes; profiled pytest 2211 passed, 270 skipped, 5 failures from tests racing an in-flight edit, all passing on rerun.
+
 ## Known risks
 
 - Proposed terms could be mistaken for usable predicates; the core file and ADR state they need an owner-gated task first, and predicate_registry.yaml is unchanged.

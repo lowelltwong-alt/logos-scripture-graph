@@ -25,13 +25,28 @@ Checks (spec 5.2):
  13 manifest_path exists under data/raw and the mirrored fields equal the manifest (with its supplement), read through load_provenance
  14 evidence_checked true needs a locator and a held_copy evidence node; prints checked edges against all edges
  15 keptAt subject is never a ManuscriptImage, Facsimile or SourceCopy (hostedBy or a storage property instead)
- 16 a SourceCopy with copy_status held meets the pack's conditional_required_node_properties (sha256 may come from every files[] entry)
+ 16 a SourceCopy with copy_status held meets the pack's conditional_required_node_properties (a one_of group with files: every files entry has its own sha256)
  17 rights_class equals the most restrictive license_layers entry (unknown on any layer: unknown)
  18 canonical_claim and can_override_scripture are false wherever present
  19 doctrinal_standing only on predicates that allow it, with claimant, tradition_scope, evidence_ref, on a DoctrinalPosition; never a node property
  20 a project-record claimant never carries claim_role normative_position
  21 review_status and needs_review agree
  22 copyOf has no cycle; metric: SourceCopy nodes with license_verified false (a metric, not an error)
+Guard checks (T990 baseline guard; every list comes from the pack's baseline block at run time):
+ 23 baseline_ref only on listed ids and classes; no forbidden key or phrase on a node or edge
+ 24 exactly the three DivinePerson nodes of the baseline; an edge touching one has a claimant and is never a model candidate
+ 25 doctrinal_standing: claimant, evidence and assertion mode of an allowed kind; never a model candidate
+ 26 a standing that needs a creedal claimant (the pack's list) has a claimant that passes the creedal test (derived from the graph)
+ 27 no scope borrowing: tradition_scope is the claimant's own tradition; a claimant failing the creedal test has no umbrella scope
+ 28 non-confessional scopes never with asserted_by_tradition, a standing qualifier or normative_position; claimant a named Thinker or Work
+ 29 no candidate edge carries a listed qualifier; condemns, receives, rejects and heldBy are never candidates
+ 29b condemns_mode: a condemns edge is asserted_by_source or reviewed_semantic
+ 30 heldBy to a Tradition cites a CreedalText, Decree or CanonList; classifiedAs on a doctrine, typology or canon_status axis has claimant and scope
+ 31 ScriptureUnit evidence or claimant resolves to one of the 66; a list of a non-creedal issuer lists Work or ExtraBiblicalSource nodes
+ 32 every Translation has a translatorOf edge, and a translatedFrom edge or a note
+ 33 an edge on a project-record or adapter-dataset source is never reviewed_semantic
+ 34 a ScriptureUnit or baseline creed node is a claimant only on its own edges (or structural_deterministic ones)
+ 11b authorOf needs a claimant when the object has more than one author or is an ExtraBiblicalSource
 EDGE_FREE and NODE_FREE are empty: every field must be a pack or core term.
 Run: python validate_custody_graph.py
 """
@@ -86,8 +101,11 @@ def load_vocab():
     node_props = set(core["identifiers"]["node_properties"])
     req_props, prop_types, provenance = {}, {}, {}
     cond_req, prop_values, id_schemes = [], {}, None
+    baseline = None
     for pk in packs:
         ns = pk.get("namespace", "pack")
+        if pk.get("baseline") is not None:
+            baseline = pk["baseline"]
         for c in pk.get("node_classes", []):
             classes[c["id"]] = dict(c, _origin=ns)
         for p in pk.get("predicates", []):
@@ -113,7 +131,8 @@ def load_vocab():
     return {"core": core, "packs": packs, "classes": classes, "preds": preds, "quals": quals, "axes": axes, "node_props": node_props,
             "inverses": inverses, "banned": set(core.get("banned_predicate_names", [])),
             "required_node_properties": req_props, "node_property_types": prop_types, "provenance": provenance,
-            "conditional_required": cond_req, "node_property_values": prop_values, "external_id_schemes": id_schemes}
+            "conditional_required": cond_req, "node_property_values": prop_values, "external_id_schemes": id_schemes,
+            "baseline": baseline}
 
 
 def ancestors(classes, c):
@@ -430,7 +449,6 @@ def _provenance_checks(graph, V, repo, provenance, err):
             if evs and not any(cl in authors[x] for x in evs):
                 not_author += 1
     # ---- 10 required node properties
-    gap_source_url = []
     req = V["required_node_properties"]
     types = V["node_property_types"]
     prov = V["provenance"]
@@ -441,11 +459,6 @@ def _provenance_checks(graph, V, repo, provenance, err):
             need += [x for x in req.get(c, []) if x not in need]
         for k in need:
             if k not in n or n[k] in (None, "", []):
-                if k == "source_url" and n.get("class") == "SourceCopy" and n.get("copy_status") == "upstream":
-                    # an upstream copy known only by name (the Google Books scan behind a Wikisource transcription) has no address in the record:
-                    # reported as a vocabulary gap, never filled with a guess
-                    gap_source_url.append(nid)
-                    continue
                 err["10 missing_required_property"].append(f"{nid} needs {k}")
         for k, tn in types.items():
             if k in n:
@@ -532,10 +545,11 @@ def _provenance_checks(graph, V, repo, provenance, err):
                 err["14 checked_without_held_copy"].append(e["id"])
     sa_count = Counter(n["source_access"] for n in nodes.values() if "source_access" in n)
     _reconcile_checks(graph, V, err, anc)
+    _guard_checks(graph, V, err, anc)
     copies_all = [n for n in nodes.values() if n.get("class") == cls_name]
     return {"claimant_not_author_of_evidence": not_author, "checked_edges": n_checked, "total_edges": len(edges), "source_access_counts": dict(sa_count),
             "copies": len(copies_all), "copies_license_unverified": sum(1 for n in copies_all if n.get("license_verified") is False),
-            "copies_by_status": dict(Counter(n.get("copy_status") for n in copies_all)), "source_url_unknown_upstream": gap_source_url}
+            "copies_by_status": dict(Counter(n.get("copy_status") for n in copies_all))}
 
 
 def _reconcile_checks(graph, V, err, anc):
@@ -546,7 +560,7 @@ def _reconcile_checks(graph, V, err, anc):
     for e in edges:
         if e["p"] == "keptAt" and e["s"] in nodes and set(anc(e["s"])) & {"ManuscriptImage", "Facsimile", "SourceCopy"}:
             err["15 keptAt_on_digital_object"].append(f"{e['id']} {e['s']} ({nodes[e['s']]['class']}); use hostedBy or a storage property")
-    # ---- 16 a held SourceCopy meets every conditional requirement of the pack (sha256 may come from every files[] entry)
+    # ---- 16 a held SourceCopy meets every conditional requirement of the pack (a one_of group with files: every files entry has its own sha256)
     for rule in V.get("conditional_required") or []:
         axis, val = rule["when"]["axis"], rule["when"]["value"]
         for nid, n in nodes.items():
@@ -554,13 +568,16 @@ def _reconcile_checks(graph, V, err, anc):
                 continue
             for k in rule.get("require", []):
                 have = n.get(k) not in (None, "", [])
-                if not have and k == "sha256" and isinstance(n.get("files"), list) and n["files"] and all(f.get("sha256") for f in n["files"]):
-                    have = True
                 if not have:
                     err["16 conditional_requirement_missing"].append(f"{nid} ({axis}={val}) needs {k}")
             for group in rule.get("one_of", []) or []:
-                if not any(n.get(k) not in (None, "") for k in group):
+                if not any(n.get(k) not in (None, "", []) for k in group):
                     err["16 conditional_one_of_missing"].append(f"{nid} needs one of {group}")
+                elif "files" in group and n.get("sha256") in (None, "") and isinstance(n.get("files"), list):
+                    # the checksum comes from files[]: then every entry carries its own
+                    for f in n["files"]:
+                        if not (isinstance(f, dict) and f.get("sha256")):
+                            err["16 files_entry_without_sha256"].append(f"{nid} file {f.get('name') if isinstance(f, dict) else f}")
     # ---- 17 rights_class equals the most restrictive layer; unknown on any layer makes it unknown
     for nid, n in nodes.items():
         lay = n.get("license_layers")
@@ -619,6 +636,236 @@ def _reconcile_checks(graph, V, err, anc):
                     stack.append(y)
 
 
+def creedal_receivers(nodes, edges, baseline, classes):
+    """Subjects with a qualifying receives edge to a baseline creed node (positive reception_status, claimant the subject itself, evidence
+    of the listed classes, review_status in the test's list, not a model candidate), and subjects with a rejects edge to a creed node.
+    Returns (qualifying, rejecting). A qualifying edge is necessary but not sufficient: see creedal_bodies."""
+    t, creeds = baseline["creedal_test"], set(baseline["creed"]["nodes"])
+    dq = t.get("disqualifier") or {}
+    statuses = t["review_status"] if isinstance(t["review_status"], list) else [t["review_status"]]
+    good, bad = set(), set()
+
+    def evidence_ok(e):
+        evs = e.get("evidence_ref") or []
+        return bool(evs) and all(x in nodes and set(ancestors(classes, nodes[x]["class"])) & set(t["evidence_class"]) for x in evs)
+    for e in edges:
+        if dq and e["p"] == dq["predicate"] and e["o"] in creeds:
+            bad.add(e["s"])
+        if (e["p"] == t["predicate"] and e["o"] in creeds and e.get("reception_status") in t["reception_status"] and e.get("claimant") == e["s"]
+                and e.get("review_status") in statuses and e.get("assertion_mode") != "model_inferred_candidate" and evidence_ok(e)):
+            good.add(e["s"])
+    return good, bad
+
+
+def creedal_bodies(nodes, edges, baseline, classes):
+    """Bodies that pass the pack's creedal_test, derived from the graph (never a label) and not self-assertable: the body must be listed by
+    the owner (owner_confirmed_bodies) or be a fixture pending the owner's decision (fixture_pending_bodies) AND have the qualifying receives
+    edge (see creedal_receivers) AND no rejects edge to a baseline creed node. Any other subject with a qualifying edge is check 26
+    creedal_reception_not_owner_listed."""
+    t = baseline["creedal_test"]
+    listed = set(t.get("owner_confirmed_bodies") or []) | set(t.get("fixture_pending_bodies") or [])
+    good, bad = creedal_receivers(nodes, edges, baseline, classes)
+    return (good - bad) & listed
+
+
+def scripture_ids(nodes):
+    """Ids of the baseline Scripture: Book nodes whose osis_ref is one of the 66."""
+    return {k for k, n in nodes.items() if n.get("class") == "Book" and n.get("osis_ref") in OSIS66}
+
+
+def _resolves_to_66(nid, nodes):
+    """A ScriptureUnit resolves to one of the 66 when it is such a Book, or its osis_ref starts with one of the 66 ids."""
+    n = nodes.get(nid, {})
+    ref = n.get("osis_ref")
+    return isinstance(ref, str) and ref.split(".")[0] in OSIS66
+
+
+def _guard_checks(graph, V, err, anc):
+    """Checks 23 to 34, 11b and condemns_mode. All sets come from the pack's baseline block; a missing block is an error."""
+    nodes, edges = graph["nodes"], graph["edges"]
+    B = V.get("baseline")
+    if not B:
+        err["23 baseline_block_missing"].append("the pack has no baseline block")
+        return
+    classes = V["classes"]
+    creeds = set(B["creed"]["nodes"])
+    refs = set(B["decision_refs"])
+    marker = B["baseline_marker"]
+    forbidden = set(B["forbidden_keys"])
+    phrases = [x.lower() for x in B["forbidden_phrases_in_labels_and_notes"]]
+    std = B["standing"]
+    sr = B["scope_rules"]
+    bodies = creedal_bodies(nodes, edges, B, classes)
+    scripture = scripture_ids(nodes)
+    allowed_ids = set()
+    for src in marker["allowed_node_ids_from"]:
+        allowed_ids |= scripture if src == "scripture" else creeds
+    # ---- 23 baseline marker and forbidden keys and phrases
+    def strings(x):
+        if isinstance(x, str):
+            yield x
+        elif isinstance(x, list):
+            for y in x:
+                yield from strings(y)
+        elif isinstance(x, dict):
+            for y in x.values():
+                yield from strings(y)
+    for nid, n in nodes.items():
+        for k, v in n.items():
+            if k == marker["property"]:
+                if not (set(anc(nid)) & set(marker["allowed_on_classes"]) and nid in allowed_ids):
+                    err["23 baseline_ref_on_unlisted_node"].append(f"{nid} ({n['class']})")
+                if v not in refs:
+                    err["23 baseline_ref_value_not_a_decision_ref"].append(f"{nid}: {v!r}")
+            elif k in forbidden:
+                err["23 forbidden_key_on_node"].append(f"{nid}.{k}")
+        for t in strings({k: v for k, v in n.items() if k != "class"}):
+            if any(ph in t.lower() for ph in phrases):
+                err["23 forbidden_phrase"].append(f"{nid}: {t[:80]}")
+    for e in edges:
+        for k in e:
+            if k in forbidden or k == marker["property"]:
+                err["23 forbidden_key_on_edge"].append(f"{e['id']}.{k}")
+        for t in strings({k: v for k, v in e.items() if k not in ("id",)}):
+            if any(ph in t.lower() for ph in phrases):
+                err["23 forbidden_phrase"].append(f"{e['id']}: {t[:80]}")
+    # ---- 24 the divine persons
+    dps = [k for k, n in nodes.items() if n.get("class") == "DivinePerson"]
+    if sorted(dps) != sorted(B["divine_persons"]):
+        err["24 divine_persons_not_the_baseline_three"].append(f"graph has {sorted(dps)}, baseline lists {sorted(B['divine_persons'])}")
+    for e in edges:
+        if e["s"] in dps or e["o"] in dps:
+            if not e.get("claimant"):
+                err["24 divine_person_edge_without_claimant"].append(e["id"])
+            if e.get("assertion_mode") == "model_inferred_candidate":
+                err["24 divine_person_edge_is_a_candidate"].append(e["id"])
+    # ---- 25 and 26 and 27 standing, creedal claimant, scope borrowing
+    qualifying, _rejecting = creedal_receivers(nodes, edges, B, classes)
+    ct = B["creedal_test"]
+    listed = set(ct.get("owner_confirmed_bodies") or []) | set(ct.get("fixture_pending_bodies") or [])
+    for who in sorted(qualifying - listed):
+        err["26 creedal_reception_not_owner_listed"].append(f"{who} has a qualifying receives edge to a creed node but is not in owner_confirmed_bodies or fixture_pending_bodies ({ct.get('owner_confirmed_decision')})")
+    # belongsToTradition counts toward a claimant's own scope only when its claimant is the Tradition (the object) or a creedal body, never the subject itself.
+    tradition_of = defaultdict(set)
+    for e in edges:
+        if e["p"] == "belongsToTradition" and e["o"].startswith("tradition."):
+            c = e.get("claimant")
+            if c is not None and c != e["s"] and (c == e["o"] or c in bodies):
+                tradition_of[e["s"]].add(e["o"].split(".", 1)[1])
+    authors_of = defaultdict(set)
+    for e in edges:
+        if e["p"] == "authorOf":
+            authors_of[e["o"]].add(e["s"])
+    for e in edges:
+        st = e.get("doctrinal_standing")
+        cl = e.get("claimant")
+        if st is not None:
+            if cl not in nodes or not set(anc(cl)) & set(std["claimant_classes"]):
+                err["25 standing_claimant_class"].append(f"{e['id']} {cl} ({nodes.get(cl, {}).get('class')})")
+            if not e.get("evidence_ref") or not all(x in nodes and set(anc(x)) & set(std["evidence_classes"]) for x in e["evidence_ref"]):
+                err["25 standing_evidence_class"].append(f"{e['id']} {e.get('evidence_ref')}")
+            if e.get("assertion_mode") not in std["assertion_modes"]:
+                err["25 standing_assertion_mode"].append(f"{e['id']} {e.get('assertion_mode')}")
+            if st in std["claimant_must_pass_creedal_test_for"] and cl not in bodies:
+                err["26 standing_claimant_not_creedal"].append(f"{e['id']} {cl} gives {st} without passing the creedal test")
+        if cl in nodes and e.get("tradition_scope") is not None:
+            ts = e["tradition_scope"]
+            cc = set(anc(cl))
+            if cc & {"Communion", "Party", "Thinker", "Tradition", "Work", "Person", "Agent"} and ts not in sr["non_confessional_scopes"]:
+                own = tradition_of.get(cl, set()) | ({cl.split(".", 1)[1]} if "Tradition" in cc and cl.startswith("tradition.") else set())
+                if "Work" in cc:  # a Work speaks only for a tradition its author belongs to
+                    for au in authors_of.get(cl, ()):
+                        own |= tradition_of.get(au, set())
+                if sr.get("no_borrowing") and ts not in own:
+                    err["27 scope_borrowed"].append(f"{e['id']} claimant {cl} uses scope {ts}; its own: {sorted(own) or 'none'}")
+            if ts in sr["umbrella_scopes"] and cc & {"Communion", "Party", "Thinker", "Tradition", "Council", "Work", "Person", "Agent"} and cl not in bodies:
+                err["27 umbrella_scope_without_creedal_claimant"].append(f"{e['id']} {cl} uses umbrella scope {ts} without passing the creedal test")
+        # ---- 28 non-confessional scopes
+        if e.get("tradition_scope") in sr["non_confessional_scopes"]:
+            bad = []
+            forbid = sr["non_confessional_forbid"]
+            if "asserted_by_tradition" in forbid and e.get("assertion_mode") == "asserted_by_tradition":
+                bad.append("asserted_by_tradition")
+            for q in forbid:
+                if "." not in q and q != "asserted_by_tradition" and q in e:
+                    bad.append(q)
+                elif q.startswith("claim_role.") and e.get("claim_role") == q.split(".", 1)[1]:
+                    bad.append(q)
+            if bad:
+                err["28 non_confessional_scope_with_" + "_".join(sorted(set(b.replace('.', '_') for b in bad)))].append(e["id"])
+            if not (cl in nodes and set(anc(cl)) & {"Thinker", "Work"}):
+                err["28 non_confessional_claimant_not_a_thinker_or_work"].append(f"{e['id']} {cl}")
+    # ---- 29 candidates and condemns_mode
+    for e in edges:
+        cand = e.get("assertion_mode") == "model_inferred_candidate"
+        if cand:
+            for q in B["candidate_edges_never_carry"]:
+                if q in e:
+                    err["29 candidate_carries_" + q].append(e["id"])
+            if e["p"] in ("condemns", "receives", "rejects", "heldBy"):
+                err["29 candidate_" + e["p"]].append(e["id"])
+        if e["p"] == "condemns" and e.get("assertion_mode") not in ("asserted_by_source", "reviewed_semantic"):
+            err["29 condemns_mode"].append(f"{e['id']} {e.get('assertion_mode')}")
+    # ---- 30 heldBy a Tradition, classifiedAs on doctrine, typology or canon_status
+    for e in edges:
+        if e["p"] == "heldBy" and "Tradition" in anc(e["o"]):
+            if not any(x in nodes and set(anc(x)) & set(std["evidence_classes"]) for x in e.get("evidence_ref") or []):
+                err["30 heldBy_tradition_without_confessional_evidence"].append(f"{e['id']} {e['s']} -> {e['o']}")
+        if e["p"] == "classifiedAs":
+            parts = e["o"].split(".")
+            axis = nodes[e["o"]].get("axis") or (parts[1] if len(parts) > 2 and parts[0] == "facet" else "")
+            if any(w in axis for w in ("doctrine", "typology", "canon_status")):
+                for need in ("claimant", "tradition_scope"):
+                    if not e.get(need):
+                        err["30 classifiedAs_without_" + need].append(e["id"])
+                if "canon_status" in axis and "Book" in anc(e["s"]):
+                    err["30 canon_status_classification_on_a_book"].append(e["id"])
+    # ---- 31 Scripture resolves to the 66
+    for e in edges:
+        for x in list(e.get("evidence_ref") or []) + ([e["claimant"]] if e.get("claimant") else []):
+            if x in nodes and "ScriptureUnit" in anc(x) and not _resolves_to_66(x, nodes):
+                err["31 scripture_unit_outside_the_66"].append(f"{e['id']} {x}")
+    for nid, n in nodes.items():
+        if "ScriptureUnit" in anc(nid) and n.get("class") not in ("Verse", "Chapter", "TextSpan", "ScripturePassage") and not _resolves_to_66(nid, nodes):
+            err["31 scripture_unit_outside_the_66"].append(f"node {nid}")
+    issuers = defaultdict(set)
+    for e in edges:
+        if e["p"] == "issues":
+            issuers[e["o"]].add(e["s"])
+    for e in edges:
+        if e["p"] == "listsBook":
+            who = issuers.get(e["s"], set())
+            weak = not who or any(w not in bodies for w in who)
+            if weak and "ScriptureUnit" in anc(e["o"]) and not _resolves_to_66(e["o"], nodes):
+                err["31 non_creedal_list_makes_a_scripture_unit"].append(f"{e['id']} {e['s']} lists {e['o']}")
+            if weak and "ScriptureUnit" in anc(e["o"]) and nodes[e["o"]].get("class") != "Book":
+                err["31 non_creedal_list_makes_a_scripture_unit"].append(f"{e['id']} {e['s']} lists {e['o']}")
+    # ---- 32 translations
+    for nid, n in nodes.items():
+        if n.get("class") == "Translation":
+            if not any(e["p"] == "translatorOf" and e["o"] == nid for e in edges):
+                err["32 translation_without_translator"].append(nid)
+            if not any(e["p"] == "translatedFrom" and e["s"] == nid for e in edges) and not n.get("note"):
+                err["32 translation_without_source_or_note"].append(nid)
+    # ---- 33 project records and adapter datasets are never reviewed
+    for e in edges:
+        if e.get("assertion_mode") == "reviewed_semantic":
+            for x in e.get("evidence_ref") or []:
+                nx = nodes.get(x, {})
+                if nx.get("source_access") == "project_record" or str(nx.get("source_family", "")).startswith("adapter"):
+                    err["33 imported_edge_marked_reviewed"].append(f"{e['id']} cites {x}")
+    # ---- 34 a ScriptureUnit or baseline creed node is a claimant only for its own edges (s == claimant) or for structural_deterministic edges
+    for e in edges:
+        c = e.get("claimant")
+        if c in nodes and (c in creeds or "ScriptureUnit" in anc(c)) and e["s"] != c and e.get("assertion_mode") != "structural_deterministic":
+            err["34 baseline_node_claimant_on_another_subjects_edge"].append(f"{e['id']} {e['s']} {e['p']} {e['o']} claimant {c}")
+    # ---- 11b authorOf needs a claimant when contested or when the work is an ExtraBiblicalSource
+    n_auth = Counter(e["o"] for e in edges if e["p"] == "authorOf")
+    for e in edges:
+        if e["p"] == "authorOf" and not e.get("claimant") and (n_auth[e["o"]] > 1 or "ExtraBiblicalSource" in anc(e["o"])):
+            err["11 authorOf_without_claimant"].append(f"{e['id']} {e['s']} -> {e['o']}")
+
+
 _PERIOD_OK = {}
 
 
@@ -645,7 +892,6 @@ def main():
     print(f"evidence_checked edges: {m['checked_edges']} of {m['total_edges']}")
     print(f"source_access counts: {m['source_access_counts']}")
     print(f"SourceCopy nodes: {m['copies']} {m['copies_by_status']}; license_verified false: {m['copies_license_unverified']}")
-    print(f"gap: source_url required but unknown for named-only upstream copies: {m['source_url_unknown_upstream']}")
     for k, v in sorted(r["errors"].items()):
         print(f"ERROR {k}: {len(v)}")
         for x in v[:8]:

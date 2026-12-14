@@ -7,10 +7,43 @@ Run: python queries.py   (prints every result)
 """
 import json
 import os
+import sys
 from collections import defaultdict
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import validate_custody_graph as _V  # noqa: E402  (vocabulary, baseline block and the creedal test are read from the pack and the graph, never hard-coded)
+
 _G = None
+_VOC = None
+
+
+def vocab():
+    global _VOC
+    if _VOC is None:
+        _VOC = _V.load_vocab()
+    return _VOC
+
+
+def baseline():
+    return vocab()["baseline"]
+
+
+def _anc(nid):
+    return _V.ancestors(vocab()["classes"], graph()["nodes"][nid]["class"])
+
+
+def creedal_bodies():
+    """Bodies that pass the pack's creedal_test, computed from the graph (never a label)."""
+    g = graph()
+    return _V.creedal_bodies(g["nodes"], g["edges"], baseline(), vocab()["classes"])
+
+
+def _needs_claimant(pred):
+    pd = vocab()["preds"].get(pred, {})
+    if pd.get("_origin") == "core":
+        return pd.get("risk") in ("high", "medium_to_high")
+    return "claimant" in (pd.get("required_qualifiers") or [])
 
 
 def graph():
@@ -67,7 +100,10 @@ def claimants(rows):
 
 
 def _row(e, **extra):
-    r = {"edge": e["id"], "s": e["s"], "p": e["p"], "o": e["o"], "confidence": e["confidence"]}
+    """One row per edge. A predicate that requires a claimant never yields a row without one (ValueError)."""
+    if _needs_claimant(e["p"]) and not e.get("claimant"):
+        raise ValueError(f"edge {e['id']} ({e['p']}) has no claimant; a claim is never returned unattributed")
+    r = {"edge": e["id"], "s": e["s"], "p": e["p"], "o": e["o"], "confidence": e["confidence"], "assertion_mode": e["assertion_mode"]}
     for k in ("claimant", "tradition_scope", "attribution_basis", "valid_during", "note"):
         if k in e:
             r[k] = e[k]
@@ -75,8 +111,37 @@ def _row(e, **extra):
     return r
 
 
+def _applies_rule(rows):
+    """answer_status_rule: supported only when every claim row is structural_deterministic or its claimant is a ScriptureUnit or a baseline creed node.
+    Returns None when that holds, else tradition_only (one claimant) or disputed (two or more)."""
+    creeds = set(baseline()["creed"]["nodes"])
+    cl = set()
+    for r in rows:
+        c = r.get("claimant")
+        if c is None:
+            continue
+        # A baseline claimant (a ScriptureUnit or a baseline creed node) counts only on its own edge (s == claimant), or when structural_deterministic (check 34).
+        own_baseline = r.get("s") == c and (c in creeds or (c in graph()["nodes"] and "ScriptureUnit" in _anc(c)))
+        if r.get("assertion_mode") == "structural_deterministic" or own_baseline:
+            continue
+        cl.add(c)
+    if not cl:
+        return None
+    return "tradition_only" if len(cl) == 1 else "disputed"
+
+
 def _ok(rows, status="supported"):
-    return {"status": status if rows else "no_supported_answer", "rows": rows}
+    if not rows:
+        return {"status": "no_supported_answer", "rows": rows}
+    if status == "supported":
+        status = _applies_rule(rows) or status
+    return {"status": status, "rows": rows}
+
+
+def _status_of(*row_groups):
+    """The answer_status over every claim row in the groups (answer_status_rule applied), for answers that carry extra keys beside rows."""
+    allrows = [r for g in row_groups for r in g]
+    return _ok(allrows)["status"] if allrows else "no_supported_answer"
 
 
 def _keep_apart(rows):
@@ -148,7 +213,8 @@ def q_thalia_full_text():
     direct = [e for e in INN(t, "transmitsWork")]
     if N(t).get("work_survival") != "extant_direct" and not direct:
         return {"status": "no_supported_answer", "rows": [], "reason": "work_survival=" + str(N(t).get("work_survival"))}
-    return {"status": "supported", "rows": [_row(e) for e in direct]}
+    rows = [_row(e) for e in direct]
+    return {"status": _status_of(rows), "rows": rows}
 
 
 def q_manuscripts_preserving_arius():
@@ -163,13 +229,13 @@ def q_manuscripts_preserving_arius():
 
 # ================================================================ creeds and the Filioque
 def q_creed_texts_and_changes():
-    texts = [n for n, v in graph()["nodes"].items() if v["class"] == "CreedalText" and n in ("creed.nicaea_325", "creed.constantinople_381", "creed.latin_with_filioque")]
-    rows = [_row(e) for e in INN("creed.constantinople_381", "modifies")]
-    return {"status": "supported" if len(texts) == 3 and rows else "no_supported_answer", "rows": rows, "texts": texts}
+    texts = [n for n, v in graph()["nodes"].items() if v["class"] == "CreedalText" and n in ("creed.nicaea_325", "creed.nicene_constantinopolitan_381", "creed.latin_with_filioque")]
+    rows = [_row(e) for e in INN("creed.nicene_constantinopolitan_381", "modifies")]
+    return {"status": _status_of(rows) if len(texts) == 3 and rows else "no_supported_answer", "rows": rows, "texts": texts}
 
 
 def q_filioque_clarification_or_alteration():
-    pair = ("creed.latin_with_filioque", "creed.constantinople_381")
+    pair = ("creed.latin_with_filioque", "creed.nicene_constantinopolitan_381")
     rows = [_row(e) for p in ("clarifies", "modifies") for e in OUT(pair[0], p) if e["o"] == pair[1]]
     args = []
     for a in INN("dec.ephesus_431_canon_7", "citesAuthority"):
@@ -181,7 +247,7 @@ def q_filioque_clarification_or_alteration():
 
 
 def q_381_revises_325():
-    rows = [_row(e) for e in OUT("creed.constantinople_381", "revisionOf")]
+    rows = [_row(e) for e in OUT("creed.nicene_constantinopolitan_381", "revisionOf")]
     counters = [_row(e) for a in ("arg.381_not_a_revision_of_325",) for e in OUT(a, "counters")]
     return _keep_apart(rows + counters)
 
@@ -192,7 +258,7 @@ def q_filioque_timeline():
     toledo = [_row(e) for e in INN("creed.latin_with_filioque", "issues") if e["s"] == "council.toledo_589"]
     leo = [_row(e) for e in INN("creed.latin_with_filioque", "rejects") if e["s"] == "person.leo_3"]
     rows = [{"event": o, "year": N(o)["not_before"]} for o in order]
-    return {"status": "supported", "rows": rows, "precedes": precedes, "toledo": toledo, "leo_iii": leo}
+    return {"status": _status_of(toledo, leo, rows), "rows": rows, "precedes": precedes, "toledo": toledo, "leo_iii": leo}
 
 
 def q_filioque_reception_by_communion():
@@ -205,7 +271,8 @@ def q_filioque_reception_by_communion():
 def q_chalcedon_reception():
     rows = [_row(e) for e in _by_council("council.chalcedon_451")]
     sch = [_row(e) for e in OUT("schism.chalcedonian_451", "separates")]
-    return {"status": "disputed" if len(claimants(rows)) >= 2 else "supported", "rows": rows, "schism": sch}
+    # keep-apart answer: disputed on two or more claimants, otherwise the answer_status_rule decides
+    return {"status": "disputed" if len(claimants(rows)) >= 2 else _status_of(rows, sch), "rows": rows, "schism": sch}
 
 
 def q_miaphysite_versus_eutychian():
@@ -281,6 +348,8 @@ def q_communion_restored_after_1054():
     for e in EDGES("inCommunionWith"):
         if {e["s"], e["o"]} == {rome, cp} and span(e["valid_during"])[1] > 1054:
             after.append(_row(e))
+    # Abstention-by-absence answer: no claim rows are returned (the rows are the absence), so "supported" rests on the structural fact that no edge exists; the
+    # edges_after_1054 and revocation_edges rows carry their claimants and are what the answer rule would apply to.
     return {"status": "supported", "rows": [], "answer": "no" if not after else "yes", "edges_after_1054": after,
             "revocation_edges": [_row(e) for e in OUT("dec.joint_declaration_1965", "revokes")]}
 
@@ -325,6 +394,7 @@ def q_origen_condemnation_rests_on():
             for c in OUT(ev, "citesWork") + OUT(ev, "quotesWork"):
                 rows.append({"edge": e["id"], "evidence": ev, "reaches": c["o"], "survival": N(c["o"]).get("work_survival")})
     peri = N("work.origen_peri_archon").get("work_survival")
+    # rows here are evidence-chain rows (edge, evidence, class) and survival facts, not claims; no claimant exists to apply the answer rule to.
     return {"status": "supported" if rows else "no_supported_answer", "rows": rows, "peri_archon_survival": peri}
 
 
@@ -377,7 +447,8 @@ def q_comma_witnesses():
             n = N(e["s"])
             rows.append({"reading": name, "witness": e["s"], "not_before": n.get("not_before"), "language": n.get("writing_system") or n.get("original_language")})
     greek_long = [r["not_before"] for r in rows if r["reading"] == "long" and r["language"] == "greek"]
-    return {"status": "supported", "rows": rows, "earliest_greek_witness_to_long_reading": min(greek_long) if greek_long else None}
+    # rows are witness facts (manuscript, date, language) derived from attests edges, with no claim to attribute; the earliest-witness figure is a computed date.
+    return {"status": "supported" if rows else "no_supported_answer", "rows": rows, "earliest_greek_witness_to_long_reading": min(greek_long) if greek_long else None}
 
 
 def q_comma_editions():
@@ -406,7 +477,7 @@ def q_kjv_sources_and_base():
 def q_erasmus_1516_witnesses():
     rows = [_row(e) for e in OUT("ed.erasmus_1516", "basedOnWitness")]
     rev = [r for r in rows if r["o"] == "ms.ga2814"]
-    return {"status": "supported" if rows else "no_supported_answer", "rows": rows, "revelation_rests_on": [r["o"] for r in rev]}
+    return {"status": _status_of(rows), "rows": rows, "revelation_rests_on": [r["o"] for r in rev]}
 
 
 def q_kjv_to_manuscripts_two_hop():
@@ -449,8 +520,13 @@ def q_canon_matrix():
     for c in CANON:
         for e in OUT(c, "listsBook"):
             m[(e["o"], c)] = e["canon_status_in_list"]
-    rows = [{"book": b, "list": c, "status": s} for (b, c), s in sorted(m.items())]
-    return {"status": "supported", "rows": rows, "matrix": {f"{b}|{c}": s for (b, c), s in m.items()}}
+    rows = []
+    for (b, c), st in sorted(m.items()):
+        e = next(x for x in OUT(c, "listsBook") if x["o"] == b)
+        rows.append({"book": b, "list": c, "status": st, "claimant": e.get("claimant") or c, "assertion_mode": e["assertion_mode"]})   # one row per claim; the list is its own claimant
+    r = _ok(rows)
+    r["matrix"] = {f"{b}|{c}": st for (b, c), st in m.items()}
+    return r
 
 
 def q_how_many_books():
@@ -523,8 +599,9 @@ def q_ps22_interpretations():
     rows = []
     for i, n in graph()["nodes"].items():
         if n["class"] == "Interpretation" and i.startswith("interp.ps22"):
-            rows.append({"interpretation": i, "interprets": [e["o"] for e in OUT(i, "interprets")], "hermeneutic": [e["o"] for e in OUT(i, "usesHermeneutic")],
-                         "heldBy": [e["o"] for e in OUT(i, "heldBy")], "claimant": [e.get("claimant") for e in OUT(i, "interprets")][0]})
+            for e in OUT(i, "interprets"):   # one row per claim, each with its own claimant
+                rows.append(_row(e, interpretation=i, interprets=[e["o"]], hermeneutic=[x["o"] for x in OUT(i, "usesHermeneutic")],
+                                 heldBy=[x["o"] for x in OUT(i, "heldBy")]))
     return _ok(rows)
 
 
@@ -547,7 +624,7 @@ def q_ps22_v16_variant():
     rows = [{"reading": e["o"]} for e in OUT(v, "hasReading")]
     dep = [_row(e) for r in ("reading.ps22_16_karu", "reading.ps22_16_kaari") for e in INN(r, "dependsOnReading")]
     rabbinic = [i for i in graph()["nodes"] if i == "interp.ps22_esther"]
-    return {"status": "supported", "rows": rows + dep, "dependent_interpretations": dep, "jewish_rabbinic_reading": rabbinic}
+    return {"status": _status_of(rows + dep), "rows": rows + dep, "dependent_interpretations": dep, "jewish_rabbinic_reading": rabbinic}
 
 
 def q_ps22_versification():
@@ -645,10 +722,43 @@ def q_licence_layers(item="copy.boundary_irenaeus_anf01_wikitext"):
     return _ok(rows)
 
 
+def standing_rows():
+    """Every standing claim with its claimant, scope, evidence and whether the claimant passes the creedal test. Never a row without a claimant."""
+    bodies = creedal_bodies()
+    rows = []
+    for e in graph()["edges"]:
+        if "doctrinal_standing" not in e:
+            continue
+        if not e.get("claimant"):
+            raise ValueError(f"standing edge {e['id']} has no claimant")
+        rows.append(_row(e, position=e["o"], standing=e["doctrinal_standing"], tradition_scope=e.get("tradition_scope"), evidence_ref=e["evidence_ref"],
+                         claimant_is_creedal=e["claimant"] in bodies, needs_review=e.get("needs_review"), review_status=e.get("review_status")))
+    return rows
+
+
+def position_view(pos):
+    """Every body that advocates, rejects or receives a position, each as a claim row with its claimant and whether that claimant is creedal.
+    Never supported: a position outside the baseline is tradition_only (one claimant) or disputed (two or more)."""
+    bodies = creedal_bodies()
+    rows = [_row(e, position=pos, stance=e["p"], standing=e.get("doctrinal_standing"), evidence_ref=e["evidence_ref"],
+                 claimant_is_creedal=e["claimant"] in bodies) for e in INN(pos) if e["p"] in ("advocates", "rejects", "receives")]
+    status = _applies_rule(rows) or "supported"
+    return {"status": status if rows else "no_supported_answer", "rows": rows, "creedal_bodies": sorted(bodies)}
+
+
+def q_lds_position_recorded():
+    """T1: a view outside the baseline is recorded with its claimant, never as the baseline."""
+    return position_view("dp.father_body_flesh_and_bones")
+
+
+def q_liberal_position_recorded():
+    """T2: a published scholarly position is recorded with its claimant, never as the baseline."""
+    return position_view("dp.resurrection_not_a_bodily_event")
+
+
 def q_standing_by_tradition():
     """CUQ37: how each tradition judges each position, as dated claims with a claimant. No claim is chosen; nothing is a label on the node."""
-    rows = [_row(e, position=e["o"], standing=e["doctrinal_standing"], needs_review=e.get("needs_review"), review_status=e.get("review_status"))
-            for e in graph()["edges"] if "doctrinal_standing" in e]
+    rows = standing_rows()
     by = defaultdict(set)
     for r in rows:
         by[r["position"]].add(r["claimant"])

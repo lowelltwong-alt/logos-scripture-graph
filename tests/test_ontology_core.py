@@ -465,7 +465,13 @@ def test_live_custody_pack_declares_provenance(reg):
     live = dict(v.load_packs())["custody.pack.yaml"]
     assert live["provenance"]["copy_class"] == "SourceCopy"
     assert "copy_status" in live["required_node_properties"]["SourceCopy"]
-    assert "sha256" in live["conditional_required_node_properties"][0]["require"]
+    held = live["conditional_required_node_properties"][0]
+    assert "sha256" not in held["require"] and ["sha256", "files"] in held["one_of"]
+    assert live["required_node_properties"]["SourceCopy"] == ["citation", "copy_status"]
+    rules = {r["when"]["value"]: r for r in live["conditional_required_node_properties"]}
+    assert "source_url" in held["require"]
+    assert rules["planned"]["require"] == ["source_url"] and rules["link_only"]["require"] == ["source_url"]
+    assert rules["upstream"]["one_of"] == [["source_url", "note"]]
     assert live["node_property_types"]["sha256"] == "sha256_hex"
     for p in live["predicates"]:
         assert {"assertion_mode", "evidence_ref"} <= set(p["required_qualifiers"]), p["id"]
@@ -881,3 +887,212 @@ def test_live_custody_pack_reconciliation_keys(reg):
     assert live["qualifiers"]["doctrinal_standing"]["claimant_bound"] is True
     assert "rights_class" in {a["id"] for a in live["entity_facet_axes"]}
     assert "orthodoxy_status" not in live.get("node_properties", [])
+
+
+# ---------------------------------------------------------------------------
+# Baseline guard (T990): B0, B1, B2, B7 on the pack; B10 on adapters; B11, B12 on the legacy map.
+# ---------------------------------------------------------------------------
+
+@pytest.fixture(scope="module")
+def merged(reg):
+    return v.merged_registry(reg, [p for _, p in v.load_packs()])
+
+
+@pytest.fixture()
+def live():
+    return copy.deepcopy(dict(v.load_packs())["custody.pack.yaml"])
+
+
+def _live_errors(reg, live):
+    return _pack_errors(live, reg, name="custody.pack.yaml")
+
+
+def test_live_pack_baseline_is_valid_and_owner_gated(reg, live):
+    assert _live_errors(reg, live) == []
+    b = live["baseline"]
+    assert b["owner_gated"] is True and b["status"] == "proposed"
+    assert b["scripture"]["book_count"] == 66
+    assert b["creed"]["nodes"] == ["creed.nicene_constantinopolitan_381"]
+    assert b["creedal_test"]["reception_status"] == ["received"]
+    assert set(b["pending_decisions"]) == {"OD-1", "OD-4", "OD-5", "OD-6"}
+
+
+def test_baseline_values_exist_in_core_and_canon_file(reg, live, merged):
+    b = live["baseline"]
+    scopes = set(merged["qualifiers"]["tradition_scope"]["values"])
+    s = b["scope_rules"]
+    assert set(s["umbrella_scopes"] + s["non_confessional_scopes"]) <= scopes
+    assert set(b["creedal_test"]["reception_status"]) <= set(merged["qualifiers"]["reception_status"]["values"])
+    assert (v.ROOT / b["scripture"]["canon_profile_ref"]).is_file()
+    assert set(b["candidate_edges_never_carry"]) <= set(merged["qualifiers"])
+
+
+@pytest.mark.parametrize(
+    "mutate, message",
+    [
+        (lambda p: p.pop("baseline"), "baseline block missing (B0)"),
+        (lambda p: p["baseline"].update(owner_gated=False), "owner_gated must be true (B0)"),
+        (lambda p: p["baseline"].pop("owner_gated"), "owner_gated must be true (B0)"),
+        (lambda p: p["baseline"]["decision_refs"].append(" "), "decision_refs must be a non-empty list of non-empty references (B0)"),
+        (lambda p: p["baseline"].update(decision_refs=[]), "decision_refs must be a non-empty list of non-empty references (B0)"),
+        (lambda p: p["baseline"]["creedal_test"].pop("owner_confirmed_bodies"), "owner_confirmed_bodies must be a list"),
+        (lambda p: p["baseline"]["creedal_test"].update(owner_confirmed_decision="OD-9"), "owner_confirmed_decision must be an OD-n id listed"),
+        (lambda p: p["baseline"]["creedal_test"].update(review_status="reviewed"), "review_status must be a non-empty list"),
+        (lambda p: p["baseline"]["creed"].update(nodes=[]), "creed.nodes must list declared creed node ids"),
+        (lambda p: p["baseline"]["creed"].update(nodes=["Nicene"]), "creed.nodes must list declared creed node ids"),
+        (lambda p: p["baseline"]["creedal_test"].update(object_in="creed.other"), "creedal_test.object_in must be creed.nodes"),
+        (lambda p: p["baseline"]["scripture"].update(book_count=65), "book_count must be 66"),
+        (lambda p: p["baseline"]["scripture"].update(deuterocanon="baseline"), "deuterocanon is never baseline"),
+        (lambda p: p["baseline"]["scripture"].update(canon_profile_ref="config/canon/nope.yaml"), "canon_profile_ref"),
+        (lambda p: p["baseline"].update(divine_persons=["divine.father", "divine.son"]), "exactly three"),
+    ],
+)
+def test_baseline_b0_failures(reg, live, mutate, message):
+    mutate(live)
+    errors = _live_errors(reg, live)
+    assert any(message in e for e in errors), errors
+
+
+# B1 and F12: a forbidden key anywhere in the node vocabulary or the pack keys.
+@pytest.mark.parametrize(
+    "mutate, message",
+    [
+        (lambda p: p["node_properties"].append("default_tradition"), "node property 'default_tradition' (B1)"),
+        (lambda p: p.update(profile={"x": 1}), "pack key 'profile' (B1)"),
+        (lambda p: p.update(weighting={"x": 1}), "pack key 'weighting' (B1)"),
+        (lambda p: p.update(ordering=["a"]), "pack key 'ordering' (B1)"),
+        (lambda p: p["qualifiers"].update(rank={"status": "proposed", "values": ["a"]}), "qualifier 'rank' (B1)"),
+        (lambda p: p["entity_facet_axes"].append({"id": "weight", "applies_to": ["Scribe"], "values": ["a"]}),
+         "facet axis 'weight' (B1)"),
+        (lambda p: p["entity_facet_axes"].append({"id": "stance", "applies_to": ["Scribe"], "values": ["orthodox"]}),
+         "facet value 'orthodox' on axis 'stance' (B1)"),
+    ],
+)
+def test_baseline_b1_forbidden_keys(reg, live, mutate, message):
+    mutate(live)
+    errors = _live_errors(reg, live)
+    assert any(message in e for e in errors), errors
+
+
+def test_baseline_block_itself_does_not_trip_b1(reg, live):
+    assert "baseline" in live["baseline"]["forbidden_keys"]
+    assert not any("(B1)" in e for e in _live_errors(reg, live))
+
+
+@pytest.mark.parametrize(
+    "mutate, message",
+    [
+        (lambda p: p["baseline"]["standing"]["claimant_classes"].append("Thinker"), "(B2)"),
+        (lambda p: p["baseline"]["standing"]["claimant_classes"].append("Person"), "(B2)"),
+        (lambda p: p["baseline"]["standing"]["claimant_classes"].append("Work"), "(B2)"),
+        (lambda p: p["baseline"]["standing"]["claimant_classes"].append("Party"), "(B2)"),
+        (lambda p: p["baseline"]["standing"]["claimant_classes"].append("Scribe"), "not in the domain of receives or rejects (B2)"),
+        (lambda p: p["baseline"]["standing"].update(claimant_classes=[]), "claimant_classes must be non-empty (B2)"),
+        (lambda p: p["baseline"]["candidate_edges_never_carry"].append("no_such_qualifier"), "unknown qualifier 'no_such_qualifier' (B7)"),
+        (lambda p: p["baseline"].update(candidate_edges_never_carry=[]), "(B7)"),
+    ],
+)
+def test_baseline_b2_and_b7_failures(reg, live, mutate, message):
+    mutate(live)
+    errors = _live_errors(reg, live)
+    assert any(message in e for e in errors), errors
+
+
+def test_pack_without_baseline_is_fine_unless_custody(reg, pack):
+    assert _pack_errors(pack, reg) == []
+
+
+# B10: an adapter mapping to a creedal-standing predicate needs needs_review or requires_claimant.
+def _creedal_adapter(adapter_template, core_term, **extra):
+    ad = copy.deepcopy(adapter_template)
+    row = {"external_term": "X1", "external_label": "x", "core_term": core_term, "core_kind": "predicate",
+           "match_type": "close_match", "mapping_status": "mapped", "rationale": "test"}
+    row.update(extra)
+    ad["mappings"] = [row]
+    return ad
+
+
+@pytest.mark.parametrize("term", ["belongsToTradition", "heldBy", "receives", "rejects", "advocates", "interprets",
+                                  "groundedIn"])
+def test_adapter_creedal_predicate_needs_claimant_or_review(merged, adapter_template, term):
+    errors = _adapter_errors(merged, _creedal_adapter(adapter_template, term))
+    assert any("creedal-standing predicate" in e for e in errors), errors
+
+
+@pytest.mark.parametrize("extra", [{"mapping_status": "needs_review"}, {"requires_claimant": True}])
+def test_adapter_creedal_predicate_passes_with_review_or_claimant(merged, adapter_template, extra):
+    assert _adapter_errors(merged, _creedal_adapter(adapter_template, "belongsToTradition", **extra)) == []
+
+
+def test_adapter_non_creedal_predicate_unaffected(merged, adapter_template):
+    assert _adapter_errors(merged, _creedal_adapter(adapter_template, "quotesFrom")) == []
+
+
+def test_wikidata_p140_never_establishes_creedal_standing():
+    ad = v.load_yaml(v.ADAPTER_DIR / "wikidata.adapter.yaml")
+    row = next(m for m in ad["mappings"] if m["external_term"] == "P140")
+    assert row["mapping_status"] == "needs_review" and row["requires_claimant"] is True
+    assert row["rationale"].startswith("Never establishes creedal standing.")
+    assert "model_inferred_candidate" in row["rationale"]
+
+
+# B11 and F17: a legacy term naming a default, profile, ordering or weighting never maps.
+@pytest.mark.parametrize("legacy", ["evangelical_default", "roman_catholic_starting_profile", "ordering_x", "ai_weighting",
+                                    "Default_Profile"])
+def test_legacy_default_profile_mapped_rejected(reg, legacy):
+    lm = _mini_lm(legacy=legacy)
+    assert any("(B11)" in e for e in _legacy_errors(lm, reg)), legacy
+
+
+def test_legacy_default_profile_with_null_canonical_passes(reg):
+    lm = _mini_lm(legacy="evangelical_default", kind="node_class", canonical=None, match="none",
+                  disposition="out_of_scope", note="User-interface profile outside the graph.")
+    assert _legacy_errors(lm, reg) == []
+
+
+# B12: a row mapping to a doctrinal_standing value needs OD-1 and the baseline-creed note.
+def _standing_lm(**term):
+    row = {"legacy": "orthodox_core", "source": "s1", "kind": "qualifier_value", "qualifier": "doctrinal_standing",
+           "canonical": "orthodox_core", "match": "close", "decision_ref": "OD-1",
+           "note": "An edge qualifier, measured against the baseline creed."}
+    row.update(term)
+    return {"non_authorizing": True, "sources": [{"id": "s1", "path": "r:p", "artifact": "PW01"}], "terms": [row]}
+
+
+def test_legacy_standing_row_passes(merged):
+    assert _legacy_errors(_standing_lm(), merged) == []
+
+
+@pytest.mark.parametrize(
+    "term, message",
+    [
+        ({"decision_ref": None}, "needs decision_ref OD-1 (B12)"),
+        ({"decision_ref": "OD-2"}, "needs decision_ref OD-1 (B12)"),
+        ({"note": "An edge qualifier."}, "measured against the baseline creed"),
+    ],
+)
+def test_legacy_standing_row_failures(merged, term, message):
+    errors = _legacy_errors(_standing_lm(**term), merged)
+    assert any(message in e for e in errors), errors
+
+
+def test_live_legacy_rows_follow_the_guard_decisions():
+    lm = v.load_yaml(v.LEGACY_MAP)
+    rows = {(t["legacy"], t["source"]): t for t in lm["terms"]}
+    assert rows[("scholarly_claim", "boundary_claim_schema")]["canonical"] == "asserted_by_source"
+    assert rows[("proposed_relationship", "genealogy_edge_schema")]["canonical"] == "model_inferred_candidate"
+    assert rows[("false_attribution", "boundary_work_schema")]["canonical"] is None
+    assert rows[("false_attribution", "boundary_work_schema")]["disposition"] == "claimant_edge_only"
+    assert "targets" not in rows[("pseudepigraphal", "boundary_work_schema")]
+    assert rows[("confessional_status", "governance_heresy_classification")]["canonical"] == "listsBook"
+    assert rows[("authority_use_by_tradition", "boundary_work_schema")]["disposition"] == "core_gap_deferred"
+    assert rows[("id", "church_fathers_manifest")]["disposition"] == "stays_in_source_repo"
+    assert rows[("historical_only", "boundary_codex_pointer")]["disposition"] == "derived_view"
+    assert ("source_basis_refs", "genealogy_node_schema") in rows
+    assert ("source_basis", "genealogy_node_schema") not in rows
+    assert "import_prior_archives.py refuses" in rows[("quarantine_unreviewed", "boundary_work_schema")]["note"]
+    for k in ("strong", "partial", "mixed", "weak"):
+        assert rows[(f"{k}_alignment", "governance_heresy_classification")]["disposition"] == "claimant_edge_only"
+    for t in lm["terms"]:
+        if any(w in str(t["legacy"]).lower() for w in ("default", "profile")) and t["source"] == "fractal_traditions":
+            assert t["canonical"] is None and t["disposition"] == "out_of_scope"

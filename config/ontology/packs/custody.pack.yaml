@@ -48,7 +48,8 @@
 # are Traditions, so membership is belongsToTradition.
 #
 # Gap noted: tradition_scope has only academic_biblical_studies for academics.
-# An academic_historical value would be an owner-gated core change (still pending).
+# An academic_historical value would be an owner-gated core change (OD-4, pending in
+# config/ontology/PRIOR_WORK_RECONCILIATION.yaml).
 #
 # Core Work: this pack reads the core's Work as "outside the core's 66-book Book
 # class", not as a canon verdict. A change to the core's wording is owner-gated.
@@ -70,6 +71,62 @@ authority:
   imports_external_data: false
   changes_scripture_or_chunk_data: false
   selects_doctrine_tradition_or_reading: false
+
+# Baseline guard (T990; OD-1, OD-4, OD-5 and OD-6 pending, owner-gated). The only fixed
+# points of the graph are the 66-book canon and the Nicene creed text. Everything
+# else is a recorded, attributed, dated claim. A body that does not receive the
+# creed may be recorded (advocates, rejects, with itself as claimant and its own
+# text as evidence) but never becomes baseline and never appears unattributed.
+baseline:
+  status: proposed
+  owner_gated: true
+  decision_refs:
+    - "docs/decisions/OWNER_DECISIONS_2026-12-09.md section 2"
+    - "logos-governance-architecture docs/roadmap/fable-kernels/OWNER-DECISIONS-AND-PILOTS.md D1, D2"
+  pending_decisions: [OD-1, OD-4, OD-5, OD-6]
+  scripture:
+    classes: [ScriptureUnit]
+    book_count: 66
+    canon_profile_ref: config/canon/canonical_66_books.yaml
+    canon_profiles_per_tradition_ref: config/canon/canon_profiles.yaml
+    deuterocanon: per_tradition_via_CanonList
+  creed:
+    nodes: [creed.nicene_constantinopolitan_381]
+    pending_owner_decision: {OD-5: [creed.chalcedonian_definition]}
+  divine_persons: [divine.father, divine.son, divine.holy_spirit]
+  baseline_marker:
+    property: baseline_ref
+    allowed_on_classes: [ScriptureUnit, CreedalText]
+    allowed_node_ids_from: [scripture, creed.nodes]
+    value_must_be_in: decision_refs
+  creedal_test:
+    predicate: receives
+    object_in: creed.nodes
+    reception_status: [received]
+    claimant: subject_itself
+    evidence_class: [CreedalText, Decree]
+    review_status: [reviewed, review_pending]
+    # Not self-assertable: a body counts only when the owner lists it. Until OD-6 is decided the five fixture bodies count as pending, not confirmed.
+    owner_confirmed_bodies: []
+    owner_confirmed_decision: OD-6
+    fixture_pending_bodies: [communion.catholic_church, communion.eastern_orthodox, communion.oriental_orthodox, tradition.lutheran, tradition.reformed]
+    disqualifier: {predicate: rejects, object_in: creed.nodes}
+  standing:
+    values_measured_against: creed.nodes
+    claimant_classes: [Communion, Council, Tradition]
+    evidence_classes: [CreedalText, Decree, CanonList]
+    assertion_modes: [asserted_by_source, asserted_by_tradition]
+    claimant_must_pass_creedal_test_for: [orthodox_core, orthodox_permitted_diversity, disputed_within_orthodoxy]
+  scope_rules:
+    no_borrowing: true
+    umbrella_scopes: [protestant, evangelical, pentecostal_charismatic, christian_canonical]
+    non_confessional_scopes: [academic_biblical_studies, jewish_rabbinic]
+    non_confessional_forbid: [asserted_by_tradition, doctrinal_standing, council_standing, claim_role.normative_position]
+  non_creedal_recording: "advocates or rejects with the body as claimant and its own text as evidence; that text is a Work, never a ScriptureUnit; no tradition_scope; no doctrinal_standing"
+  forbidden_keys: [baseline, is_baseline, default, is_default, default_tradition, default_profile, profile, weight, weighting, ordering, rank, preferred_tradition, accepted_position, orthodox, christian]
+  forbidden_phrases_in_labels_and_notes: ["accepted christian teaching", "orthodox teaching", "historic christian position", "the christian view", "scholars agree", "scholarly consensus"]
+  candidate_edges_never_carry: [doctrinal_standing, council_standing, reception_status, canon_status_in_list, condemnation_kind]
+  answer_status_rule: "supported only when every row is structural_deterministic or its claimant is a ScriptureUnit or a baseline creed node; otherwise tradition_only (one claimant) or disputed (two or more)"
 
 # Verbs reused from logos-doctrine-genealogy genealogy_edge.v1 (snake_case there)
 # so the two repos share one vocabulary: derives_from, modifies, clarifies,
@@ -507,7 +564,7 @@ external_id_schemes: [archive_org, gregory_aland, rahlfs, ldab, trismegistos, di
 # Properties a node of a class must carry (inherited through broader). The graph
 # validator enforces them; validate_ontology_core checks the names resolve.
 required_node_properties:
-  SourceCopy: [citation, source_url, copy_status]
+  SourceCopy: [citation, copy_status]
   Work: [citation, source_access]
   Witness: [citation, source_access]
   ExtraBiblicalSource: [citation, source_access]
@@ -518,8 +575,17 @@ required_node_properties:
 conditional_required_node_properties:
   - class: SourceCopy
     when: {axis: copy_status, value: held}
-    require: [publisher, downloaded_at, sha256, license, attribution, rights_class, license_verified]
-    one_of: [[manifest_path, nas_path, local_path]]
+    require: [source_url, publisher, downloaded_at, license, attribution, rights_class, license_verified]
+    one_of: [[manifest_path, nas_path, local_path], [sha256, files]]
+  - class: SourceCopy
+    when: {axis: copy_status, value: planned}
+    require: [source_url]
+  - class: SourceCopy
+    when: {axis: copy_status, value: link_only}
+    require: [source_url]
+  - class: SourceCopy
+    when: {axis: copy_status, value: upstream}
+    one_of: [[source_url, note]]
 
 node_property_types:
   sha256: sha256_hex

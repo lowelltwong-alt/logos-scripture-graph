@@ -164,8 +164,64 @@ def test_core_gap_missing_from_list_rejected(good):
 def test_core_gap_list_covers_every_deferred_row(good):
     deferred = {t["legacy"] for t in good[1]["terms"] if t.get("disposition") == "core_gap_deferred"}
     assert deferred <= set(good[0]["core_gaps_deferred"])
-    assert "academic_historical" in good[0]["core_gaps_deferred"]
+    assert "academic_historical" not in good[0]["core_gaps_deferred"]  # now OD-4, pending
 
 
 def test_missing_record_reported(tmp_path):
     assert any("does not exist" in e for e in r.validate_all(tmp_path / "nope.yaml"))
+
+
+# ---------------------------------------------------------------------------
+# Baseline guard (T990): every OD id the pack's baseline uses must exist in the record.
+# ---------------------------------------------------------------------------
+
+def _packs():
+    return [copy.deepcopy(p) for _, p in v.load_packs()]
+
+
+def _errors_with_packs(rec, lm, merged, packs):
+    rep = v.Report()
+    r.validate_record(rec, lm, merged, rep, packs=packs)
+    return rep.errors
+
+
+def test_baseline_od_ids_exist_in_record(good):
+    packs = _packs()
+    used = set().union(*(r.baseline_decision_ids(p) for p in packs))
+    assert {"OD-1", "OD-4", "OD-5"} <= used
+    assert _errors_with_packs(good[0], good[1], good[2], packs) == []
+
+
+def test_baseline_unknown_od_rejected(good):
+    packs = _packs()
+    custody = next(p for p in packs if p["namespace"] == "custody")
+    custody["baseline"]["pending_decisions"].append("OD-9")
+    assert any("baseline uses OD-9" in e for e in _errors_with_packs(good[0], good[1], good[2], packs))
+
+
+def test_baseline_od_named_only_in_creed_block_rejected(good):
+    packs = _packs()
+    custody = next(p for p in packs if p["namespace"] == "custody")
+    custody["baseline"]["creed"]["pending_owner_decision"]["OD-8"] = ["creed.x"]
+    assert any("baseline uses OD-8" in e for e in _errors_with_packs(good[0], good[1], good[2], packs))
+
+
+def test_removing_od4_or_od5_from_record_rejected(good):
+    for od in ("OD-4", "OD-5"):
+        rec = copy.deepcopy(good[0])
+        rec["owner_decisions"] = [d for d in rec["owner_decisions"] if d["id"] != od]
+        errors = _errors_with_packs(rec, good[1], good[2], _packs())
+        assert any(f"baseline uses {od}" in e for e in errors), (od, errors)
+
+
+def test_record_carries_od4_and_od5_pending(good):
+    decisions = {d["id"]: d for d in good[0]["owner_decisions"]}
+    assert decisions["OD-4"]["status"] == "pending" and "academic_historical" in decisions["OD-4"]["question"]
+    assert decisions["OD-5"]["status"] == "pending"
+    assert "Filioque" in decisions["OD-5"]["recommended"] or "Filioque" in decisions["OD-5"]["context"]
+    assert "D1" in decisions["OD-5"]["context"] and "2026-12-09" in decisions["OD-5"]["context"]
+
+
+def test_core_gaps_deferred_lists_authority_use_not_academic_historical(good):
+    listed = set(good[0]["core_gaps_deferred"])
+    assert "authority_use_by_tradition" in listed and "academic_historical" not in listed

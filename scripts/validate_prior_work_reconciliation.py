@@ -6,11 +6,13 @@ and unique, that every artifact has a valid disposition and was examined, that m
 work points at a legacy source with terms or at a real core or pack term, that out_of_scope and
 superseded rows say why, that every legacy-map source names an artifact and every artifact's
 legacy_sources exist, that every conflict and gap carries a resolution, that every decision_ref
-names an owner decision, and that every core_gap_deferred legacy row is listed in core_gaps_deferred.
+names an owner decision, every OD id used by a pack's baseline block exists in owner_decisions, and that every core_gap_deferred legacy row is listed in core_gaps_deferred.
 Non-authorizing: it reads files and reports; it never edits data.
 """
 from __future__ import annotations
 
+import json
+import re
 import sys
 from pathlib import Path
 from typing import Any
@@ -41,7 +43,20 @@ def _refs(row: dict) -> list[str]:
     return [str(x) for x in (ref if isinstance(ref, list) else [ref])] if ref else []
 
 
-def validate_record(rec: dict, lm: dict, merged: dict, rep: Any) -> None:
+OD_IN_TEXT = re.compile(r"OD-\d+")
+
+
+def baseline_decision_ids(pack: dict) -> set[str]:
+    """Every OD id a pack's baseline block uses: pending_decisions, pending_owner_decision keys, and
+    any OD-n named in the block's text."""
+    block = pack.get("baseline") or {}
+    ids = {str(d) for d in block.get("pending_decisions") or []}
+    ids |= {str(k) for k in ((block.get("creed") or {}).get("pending_owner_decision") or {})}
+    ids |= set(OD_IN_TEXT.findall(json.dumps(block, default=str)))
+    return ids
+
+
+def validate_record(rec: dict, lm: dict, merged: dict, rep: Any, packs: list[dict] | None = None) -> None:
     err = rep.err
     arts = rec.get("artifacts") or []
     ids = [str(a.get("id")) for a in arts]
@@ -53,6 +68,10 @@ def validate_record(rec: dict, lm: dict, merged: dict, rep: Any) -> None:
         if f"PW{n:02d}" not in ids:
             err(f"reconciliation: PW{n:02d} is missing")
     decisions = {str(d.get("id")) for d in rec.get("owner_decisions") or []}
+    for pack in packs or []:
+        for od in sorted(baseline_decision_ids(pack)):
+            if od not in decisions:
+                err(f"reconciliation: pack {pack.get('namespace')} baseline uses {od}, which is not in owner_decisions")
     sources = {str(s.get("id")): str(s.get("artifact")) for s in lm.get("sources") or []}
     terms = known_terms(merged)
     terms_by_source: dict[str, int] = {}
@@ -120,8 +139,9 @@ def validate_all(record_path: Path = v.RECONCILIATION) -> list[str]:
     if not record_path.is_file():
         return [f"reconciliation: {record_path} does not exist"]
     reg = v.load_yaml(v.REGISTRY)
-    merged = v.merged_registry(reg, [p for _, p in v.load_packs()])
-    validate_record(v.load_yaml(record_path), v.load_yaml(v.LEGACY_MAP), merged, rep)
+    packs = [p for _, p in v.load_packs()]
+    merged = v.merged_registry(reg, packs)
+    validate_record(v.load_yaml(record_path), v.load_yaml(v.LEGACY_MAP), merged, rep, packs=packs)
     return rep.errors
 
 

@@ -74,6 +74,16 @@ VERDICT_NAME = re.compile(r"(?i)(heretic|orthodox|heterodox|schismatic|ecumenica
 VERDICT_VALUES = {"orthodox", "heterodox", "heretical", "schismatic", "ecumenical",
                   "canonical", "apocryphal", "authentic", "spurious", "corrupt"}
 CLAIMANT_LANES = {"orthodox_creedal_theology", "apologetic_polemic"}
+BASELINE_REQUIRED_PACKS = {"custody"}
+BASELINE_BAD_CLAIMANT_CLASSES = {"Thinker", "Person", "Work", "Party"}
+CREED_NODE_ID = re.compile(r"^creed\.[a-z0-9_]+$")
+# B10: an adapter mapping to one of these (or to a predicate in an orthodox_creedal_theology lane)
+# must be needs_review or carry requires_claimant: true.
+CREEDAL_ADAPTER_PREDICATES = {"belongsToTradition", "heldBy", "receives", "rejects", "advocates", "interprets"}
+CREEDAL_ADAPTER_LANE = "orthodox_creedal_theology"
+# B11: legacy terms containing one of these words never carry a canonical value.
+LEGACY_NO_CANONICAL_WORDS = ("default", "profile", "ordering", "weighting")
+STANDING_MEASURE_PHRASE = "measured against the baseline creed"
 LICENCE_LANES = {1, 2, 3}
 PROPERTY_TYPES = {"sha256_hex", "iso_date_or_datetime", "https_url", "repo_path", "md5_hex", "sha1_hex",
                   "boolean", "integer", "iso_date", "string_list", "file_list", "license_layer_list", "id_map"}
@@ -334,6 +344,10 @@ def resolve_legacy_target(kind: str, canon: Any, idx: dict, *, qualifier: Any = 
     return None
 
 
+def STANDING_VALUES_OF(qualifiers: dict) -> set[str]:
+    return set((qualifiers.get(STANDING_QUALIFIER) or {}).get("values") or [])
+
+
 def validate_legacy_map(lm: dict, reg: dict, rep: Report, *, reconciliation: tuple[set[str], set[str]] | None = None) -> None:
     """Check the legacy map. Handles both formats: the old one (kind, canonical, match, note) and
     the new one (adds kind values, match none with disposition, targets, direction, do_not_export,
@@ -377,6 +391,19 @@ def validate_legacy_map(lm: dict, reg: dict, rep: Report, *, reconciliation: tup
             rep.err(f"legacy map: {legacy!r} do_not_export must be true or false")
         if "direction" in t and (t["direction"] != "inverse" or kind != "predicate"):
             rep.err(f"legacy map: {legacy!r} direction must be 'inverse' and only on a predicate")
+        lowered = str(legacy).lower()
+        if any(w in lowered for w in LEGACY_NO_CANONICAL_WORDS) and t.get("canonical") is not None:
+            rep.err(f"legacy map: {legacy!r} contains default, profile, ordering or weighting: "
+                    f"its canonical must be null (B11); a user-interface setting never maps into the graph")
+        mapped_values = [t.get("canonical")] + [
+            (x.get("id") if isinstance(x, dict) else x) for x in (t.get("targets") or [])]
+        if t.get("qualifier") == STANDING_QUALIFIER and kind == "qualifier_value" \
+                and any(x in STANDING_VALUES_OF(qualifiers) for x in mapped_values if x):
+            if t.get("decision_ref") != "OD-1":
+                rep.err(f"legacy map: {legacy!r} maps to a doctrinal_standing value and needs decision_ref OD-1 (B12)")
+            if STANDING_MEASURE_PHRASE not in str(t.get("note") or ""):
+                rep.err(f"legacy map: {legacy!r} maps to a doctrinal_standing value: its note must say "
+                        f"'{STANDING_MEASURE_PHRASE}' (B12)")
         if match == "none":
             if t.get("canonical") is not None:
                 rep.err(f"legacy map: {legacy!r} match none needs canonical null")
@@ -523,6 +550,7 @@ def validate_adapter(ad: dict, reg: dict, rep: Report, name: str, namespaces: se
             rep.err(f"adapter {name}: a reviewed or data-importing adapter needs source.sha256")
         if ver.get("upstream_checked") is not True:
             rep.err(f"adapter {name}: a reviewed or data-importing adapter needs verification.upstream_checked true")
+    lane_predicates = {p["id"] for p in reg.get("predicates") or [] if p.get("lane") == CREEDAL_ADAPTER_LANE}
     seen_terms: set[str] = set()
     for m in ad.get("mappings") or []:
         et = str(m.get("external_term", ""))
@@ -545,6 +573,10 @@ def validate_adapter(ad: dict, reg: dict, rep: Report, name: str, namespaces: se
             rep.err(f"adapter {name}: {et!r} bad mapping_status {m.get('mapping_status')!r}")
         if not m.get("rationale"):
             rep.err(f"adapter {name}: {et!r} needs a rationale")
+        if kind == "predicate" and (core in CREEDAL_ADAPTER_PREDICATES or core in lane_predicates):
+            if m.get("mapping_status") != "needs_review" and m.get("requires_claimant") is not True:
+                rep.err(f"adapter {name}: {et!r} maps to {core!r}, a creedal-standing predicate: it needs "
+                        f"mapping_status needs_review or requires_claimant: true")
     for u in ad.get("unmapped_terms") or []:
         et = str(u.get("external_term", ""))
         if et in seen_terms:
@@ -811,6 +843,7 @@ def validate_pack(pack: dict, reg: dict, rep: Report, name: str, namespaces: set
     _check_provenance_keys(pack, merged, err)
     _check_pack_properties(pack, merged, err)
     _check_standing_and_condemns(pack, merged, err)
+    _check_baseline(pack, merged, err, ns)
     for ax in pack.get("entity_facet_axes") or []:
         for v in ax.get("values") or []:
             if v in VERDICT_VALUES:
@@ -952,6 +985,107 @@ def _check_standing_and_condemns(pack: dict, merged: dict, err) -> None:
         issues = by_id.get("issues") or {}
         if "Agent" not in (issues.get("domain") or []) or "Decree" not in (issues.get("range") or []):
             err("predicate issues: must cover Agent -> Decree so an authority's act has an issuer")
+
+
+def _check_baseline(pack: dict, merged: dict, err, ns: str = "") -> None:
+    """The baseline guard (T990, owner-gated). Scripture (the 66 books) and the Nicene creed text are
+    the only fixed points. B0 block complete; B1 no forbidden key in node properties, qualifiers,
+    facet axes, facet values or pack keys; B2 standing claimant classes; B7 candidate-edge qualifiers
+    known. B10 to B12 live in the adapter and legacy checks."""
+    block = pack.get("baseline")
+    if block is None:
+        if ns in BASELINE_REQUIRED_PACKS:
+            err("baseline block missing (B0)")
+        return
+    if not isinstance(block, dict):
+        err("baseline must be a mapping (B0)")
+        return
+    if block.get("owner_gated") is not True:
+        err("baseline.owner_gated must be true (B0)")
+    refs = block.get("decision_refs")
+    if not isinstance(refs, list) or not refs or any(not str(r or "").strip() for r in refs):
+        err("baseline.decision_refs must be a non-empty list of non-empty references (B0)")
+    for d in block.get("pending_decisions") or []:
+        if not DECISION_ID.match(str(d)):
+            err(f"baseline.pending_decisions: {d!r} is not an OD-n id (B0)")
+    ct = block.get("creedal_test") or {}
+    for key in ("owner_confirmed_bodies", "fixture_pending_bodies"):
+        if not isinstance(ct.get(key), list):
+            err(f"baseline.creedal_test.{key} must be a list (B0)")
+    if not DECISION_ID.match(str(ct.get("owner_confirmed_decision"))) or str(ct.get("owner_confirmed_decision")) not in [str(d) for d in block.get("pending_decisions") or []]:
+        err("baseline.creedal_test.owner_confirmed_decision must be an OD-n id listed in pending_decisions (B0)")
+    if not isinstance(ct.get("review_status"), list) or not ct.get("review_status"):
+        err("baseline.creedal_test.review_status must be a non-empty list (B0)")
+    creed = (block.get("creed") or {}).get("nodes")
+    if not isinstance(creed, list) or not creed or any(not CREED_NODE_ID.match(str(n)) for n in creed):
+        err("baseline.creed.nodes must list declared creed node ids (creed.<name>) (B0)")
+    for where, val in (("creedal_test.object_in", (block.get("creedal_test") or {}).get("object_in")),
+                       ("creedal_test.disqualifier.object_in",
+                        ((block.get("creedal_test") or {}).get("disqualifier") or {}).get("object_in")),
+                       ("standing.values_measured_against", (block.get("standing") or {}).get("values_measured_against"))):
+        if val != "creed.nodes":
+            err(f"baseline.{where} must be creed.nodes, the declared creed (B0)")
+    scripture = block.get("scripture") or {}
+    if scripture.get("book_count") != 66:
+        err(f"baseline.scripture.book_count must be 66, found {scripture.get('book_count')!r} (B0)")
+    if scripture.get("deuterocanon") != "per_tradition_via_CanonList":
+        err("baseline.scripture.deuterocanon must be per_tradition_via_CanonList; deuterocanon is never baseline (B0)")
+    ref = scripture.get("canon_profile_ref")
+    if not ref or not (ROOT / str(ref)).is_file():
+        err(f"baseline.scripture.canon_profile_ref {ref!r} must be an existing repo file (B0)")
+    persons = block.get("divine_persons")
+    if not isinstance(persons, list) or len(persons) != 3 or len(set(persons)) != 3:
+        err("baseline.divine_persons must be a closed list of exactly three ids (B0)")
+    classes = {c["id"] for c in merged.get("node_classes") or []}
+    for cls in (block.get("baseline_marker") or {}).get("allowed_on_classes") or []:
+        if cls not in classes:
+            err(f"baseline.baseline_marker.allowed_on_classes: unknown class {cls!r} (B0)")
+
+    # B1: forbidden keys
+    forbidden = {str(k) for k in block.get("forbidden_keys") or []}
+    if not forbidden:
+        err("baseline.forbidden_keys must be a non-empty list (B1)")
+    hits: list[str] = []
+    for k in pack:
+        if k != "baseline" and k in forbidden:
+            hits.append(f"pack key {k!r}")
+    for prop in pack.get("node_properties") or []:
+        if prop in forbidden:
+            hits.append(f"node property {prop!r}")
+    for qname in (pack.get("qualifiers") or {}):
+        if qname in forbidden:
+            hits.append(f"qualifier {qname!r}")
+    for ax in pack.get("entity_facet_axes") or []:
+        if ax.get("id") in forbidden:
+            hits.append(f"facet axis {ax.get('id')!r}")
+        for val in ax.get("values") or []:
+            if val in forbidden:
+                hits.append(f"facet value {val!r} on axis {ax.get('id')!r}")
+    for h in hits:
+        err(f"baseline.forbidden_keys: {h} (B1)")
+
+    # B2: who may give a standing
+    claimant_classes = set((block.get("standing") or {}).get("claimant_classes") or [])
+    if not claimant_classes:
+        err("baseline.standing.claimant_classes must be non-empty (B2)")
+    domain: set[str] = set()
+    for p in merged.get("predicates") or []:
+        if p.get("id") in STANDING_PREDICATES:
+            domain |= set(p.get("domain") or [])
+    if claimant_classes - domain:
+        err(f"baseline.standing.claimant_classes {sorted(claimant_classes - domain)} are not in the domain of receives or rejects (B2)")
+    if claimant_classes & BASELINE_BAD_CLAIMANT_CLASSES:
+        err(f"baseline.standing.claimant_classes may not contain {sorted(claimant_classes & BASELINE_BAD_CLAIMANT_CLASSES)}: "
+            "an individual or a single work cannot confer standing (B2)")
+
+    # B7: candidate edges never carry these qualifiers
+    qnames = set((merged.get("qualifiers") or {}).keys())
+    never = block.get("candidate_edges_never_carry")
+    if not isinstance(never, list) or not never:
+        err("baseline.candidate_edges_never_carry must be a non-empty list (B7)")
+    for q in never or []:
+        if q not in qnames:
+            err(f"baseline.candidate_edges_never_carry names unknown qualifier {q!r} (B7)")
 
 
 def _check_provenance_keys(pack: dict, merged: dict, err) -> None:
