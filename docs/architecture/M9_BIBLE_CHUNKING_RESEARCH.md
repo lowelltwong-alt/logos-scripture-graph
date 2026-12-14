@@ -4,9 +4,15 @@ M9 is a research effort toward an open-source Bible knowledge graph. It develops
 
 As of 2026-11-25, **63/66 Protestant Bible books are accepted as reviewed local research candidates, comprising 1,720 chunks. Three books remain and zero are scholar-ready.** The [canonical-order book index](M9_BOOK_INDEX.md) identifies the retained versions. Candidate acceptance is reversible and does not authorize production retrieval, public source release or canonical promotion. This documentation contains no raw candidate bundles.
 
+## Philemon decision-trail milestone
+
+On 2026-12-14, Philemon became the first M9 book whose local decision trail passed the automatic check. The six selected units are indexed by their exact verse boundaries. The check matched their twelve native opening and closing source excerpts, fifteen hard-case groups, and ninety-six recorded dispute or appeal entries. Four planted faults were refused, including an omitted unit, an undocumented boundary reason, an omitted dispute, and a broken evidence pointer.
+
+The review preserved all six selected spans and their live alternatives. The specialists retained possible emancipation as a qualified interpretation of the appeal to receive Onesimus. The letter leaves a legal change of status and its outcome open. The gate verifies the local decision trail and its evidence. The whole-Bible faithfulness review, scholarly qualification, production retrieval, and source release remain open.
+
 ## Remaining books
 
-The November 25, 2026 checkpoint and subsequent verified language review record partial progress for the three remaining books. The campaign is paused at this milestone.
+Work paused at the November 25, 2026 checkpoint and has since resumed. The same three books remain in review. The separate campaign total is 63 reviewed local research candidates and 1,720 chunks, with zero scholar-ready books.
 
 - **1 Chronicles.** The controller verified 64 of 72 provisional alternative assessments against the saved readings and source contexts. Final merger comparisons, the whole-book rival and two boundary shifts remain open. The published totals exclude these working assessments.
 - **2 Chronicles.** The L016 language review covered 49 source and argument roles, 33 context fields, 257 dependency links and scoped applications, and 11 original-to-current function comparisons. The next passage review, L017, had 40 of 53 body roles verified. Delivery of those contexts to readers and book-level review remain open.
