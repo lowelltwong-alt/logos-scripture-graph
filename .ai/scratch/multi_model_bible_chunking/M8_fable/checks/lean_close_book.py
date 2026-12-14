@@ -43,13 +43,14 @@ import lean_quality_check as lqc  # noqa: E402
 GATES: list[dict] = []
 
 # Owner decision 2026-12-09: two parallel lanes (LEAN_BOOK_PROCESS.v1, "Two lanes").
+# Owner decision 2026-12-09 (T970): Heb, Rev, Matt, Mark, Luke and Acts left the cloud lanes. The desktop
+# M8 sessions chunk them; each lands on main in its own PR. A lane must not start a DESKTOP_TRACK book.
 LANES = {
     "A": ["Rom", "2Cor", "Gal", "Eph", "Phil", "Col", "1Thess", "2Thess", "1Tim", "2Tim", "Titus", "Phlm",
-          "Heb", "Jas", "1Pet", "2Pet", "1John", "2John", "3John", "Jude", "Rev"],
-    # lane B takes the Gospels and Acts after the Minor Prophets so both lanes finish close together
-    "B": ["Hos", "Joel", "Amos", "Obad", "Jonah", "Mic", "Nah", "Hab", "Zeph", "Hag", "Zech", "Mal",
-          "Matt", "Mark", "Luke", "Acts"],
+          "Jas", "1Pet", "2Pet", "1John", "2John", "3John", "Jude"],
+    "B": ["Hos", "Joel", "Amos", "Obad", "Jonah", "Mic", "Nah", "Hab", "Zeph", "Hag", "Zech", "Mal"],
 }
+DESKTOP_TRACK = ["Heb", "Rev", "Matt", "Mark", "Luke", "Acts"]
 
 
 def gate(name: str, ok: bool, detail: str = "") -> bool:
