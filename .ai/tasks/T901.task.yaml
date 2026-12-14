@@ -1,0 +1,58 @@
+id: T901
+phase: phase_0
+title: Make a plain pytest run pass on a fresh clone and add a README overview and quickstart
+mode: implement
+status: in_progress
+owner: claude
+branch: claude/t901-clean-clone-pytest
+base_ref: origin/main
+summary: >-
+  A plain `python -m pytest` on a fresh clone stopped with 15 collection errors and,
+  past those, 240 failures, all from prerequisites scripts/run_profiled_pytest.py
+  already knows about: uncommitted historical Hosea helper scripts, byte-bound archived
+  M7 inputs and native-Windows suites. conftest.py now applies the same exact blocker
+  list to a direct pytest run and says so in the report header. The strict release
+  profile (run_profiled_pytest.py) sets LOGOS_PYTEST_PROFILE_MANAGED and still runs
+  every test. README.md gains a plain-language overview, a quickstart and a layout table.
+scope:
+  allowed_paths:
+    - conftest.py
+    - scripts/run_profiled_pytest.py
+    - tests/test_research_ci_profiles.py
+    - README.md
+    - ROADMAP_STATE.yaml
+    - .ai/control/PROJECT_STATUS.md
+    - .ai/control/roadmap_events.jsonl
+    - .ai/control/handoff_ledger.jsonl
+    - .ai/tasks/T901.task.yaml
+    - .ai/handoffs/T901/
+  forbidden_paths:
+    - data/raw/
+    - .ai/control/MASTER_CONTEXT.md
+    - .ai/scratch/
+runtime_language_preflight:
+  task_id: T901
+  touched_paths:
+    - conftest.py
+    - scripts/run_profiled_pytest.py
+  expected_input_size_or_record_count: "About 2,000 collected pytest items and a blocker map of under 100 selectors."
+  expected_runtime_or_memory_pressure: "Negligible: a few file-existence and SHA-256 checks once per pytest session."
+  rust_trigger_match:
+    - repeated_gate_or_ci_hot_path
+  chosen_language: python_only_below_threshold
+  expected_rust_time_saved_or_reason_not_applicable: "Not applicable: pytest hooks must be Python and the work is a handful of path checks."
+  interop_boundary: "No Rust boundary is added or changed."
+  python_fallback_or_wrapper_plan: "Python only; no Rust worker involved."
+  validation_plan:
+    - python -m pytest -q tests/test_research_ci_profiles.py
+    - python -m pytest -q
+    - python scripts/validate_all.py --ci-from <origin/main sha>
+  maintenance_tradeoffs: "The quarantine reuses research_test_blockers, so there is one blocker list to maintain; a new unavailable prerequisite must be added there."
+acceptance_criteria:
+  - "python -m pytest -q exits 0 on a fresh clone after the documented ingest step"
+  - "the quarantine covers exactly the blockers research CI already reports, and the report header names how many"
+  - "run_profiled_pytest.py strict profile still runs every test and fails on a blocker"
+  - "README.md opens with what the project does and a quickstart whose commands run as written"
+required_handoff: .ai/handoffs/T901/handoff.md
+created_at: "2026-12-09"
+updated_at: "2026-12-09"
