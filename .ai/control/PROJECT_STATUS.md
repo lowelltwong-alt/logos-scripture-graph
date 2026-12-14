@@ -7,7 +7,7 @@
 **Active publication task:** -> **T612 COMPLETE, PENDING MERGE.** Status refreshed to `origin/main` at `10ec003e`. M9 is the lead research line (63/66 local candidates per `docs/architecture/M9_BOOK_INDEX.md`); M8 stands at 28/66 on main with John (29/66) waiting in PR 203. WEB licence terms confirmed by the owner 2026-12-09; John transcript census running on the orchestration workstation. The T610 line below is historical; PR 195 merged it.
 
 > **M8 lane B, Habakkuk closed (T857, 2026-12-14):** 14 chunks tile all 56 WEB verses; Fable writer, Opus full read (outline drawn blind matched all 13 seams; 5 text fixes; 5 continuation flags inside the 2:2-20 quotation accepted) and confirm;
-> 17/17 lean gates. Lane B next: Zephaniah.
+> disputes record (10 entries, checked by a fresh Sonnet reader, fixes applied); re-closed at 23/23 lean gates after PR 249. Lane B next: Zephaniah.
 
 > **M8 lane B, Nahum closed (T856, 2026-12-14):** 11 chunks tile all 47 WEB verses; Fable
 > writer, Opus full read (outline drawn blind matched all 10 seams; 3 text fixes) and confirm;

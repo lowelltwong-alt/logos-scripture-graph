@@ -22,7 +22,8 @@
 
 ## Files changed
 
-- M8_fable/book_strategy/Hab.md, M8_fable/sp_durable/Hab/
+- M8_fable/book_strategy/Hab.md, M8_fable/sp_durable/Hab/ (incl. disputes.json and decision_trail/: disputes_check.v1.json from a fresh Sonnet checker, worker_runs.v1.jsonl)
+- M8_fable/sp_durable/campaign/disputes_tools/ (writer and fix briefs, verbatim worker launch messages, worker_runs builder)
 - M8_fable/book_chunks/Hab/chunks.jsonl, receipts/Hab_lean_close.json, marathon_progress.yaml and model_manifest.yaml (lane B cursor -> Zephaniah)
 - .ai/tasks/T857.task.yaml, ROADMAP_STATE.yaml, roadmap_events.jsonl, PROJECT_STATUS.md, handoff ledger
 
@@ -36,7 +37,7 @@
 ## Validation run
 
 - command: _check_draft.py; writer_tools/check_claims.py; lean_close_book.py gates
-- result: 17/17 gates; coverage_ok=True, unflagged_open_ends=0
+- result: 23/23 gates (re-closed 2026-12-14 after PR 249 so the receipt binds the disputes record, G8); coverage_ok=True, unflagged_open_ends=0
 - failures: none
 
 ## Known risks
