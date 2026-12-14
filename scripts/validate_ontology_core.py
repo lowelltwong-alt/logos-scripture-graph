@@ -16,6 +16,12 @@ time-index qualifiers on its risky predicates. Adapters, the legacy map and
 nothing else resolve against core plus packs; the core competency file is held
 to the core alone.
 
+The legacy map covers whole vocabularies from earlier work: each entry maps a
+legacy term to a canonical term (kind: predicate, node_class, qualifier,
+qualifier_value, facet_axis, facet_value or node_property) or to `none` with a
+disposition. `--crosswalk <qualifier-or-axis>` prints one canonical value set
+against the legacy values of each source.
+
 Non-authorizing: it reads files and reports; it never edits data.
 """
 from __future__ import annotations
@@ -33,6 +39,7 @@ ROOT = Path(__file__).resolve().parent.parent
 ONTOLOGY_DIR = ROOT / "config" / "ontology"
 REGISTRY = ONTOLOGY_DIR / "ontology_core.yaml"
 LEGACY_MAP = ONTOLOGY_DIR / "legacy_term_map.yaml"
+RECONCILIATION = ONTOLOGY_DIR / "PRIOR_WORK_RECONCILIATION.yaml"
 COMPETENCY = ONTOLOGY_DIR / "competency_questions.yaml"
 ADAPTER_DIR = ONTOLOGY_DIR / "scheme_adapters"
 PACK_DIR = ONTOLOGY_DIR / "packs"
@@ -45,8 +52,17 @@ TERM_STATUSES = {"registered", "proposed", "deprecated"}
 ADAPTER_STATUSES = {"template", "proposed", "reviewed", "retired"}
 MAPPING_STATUSES = {"mapped", "partial", "needs_review"}
 CORE_KINDS = {"node_class", "predicate", "facet_axis"}
-LEGACY_KINDS = {"predicate", "node_class", "qualifier_value"}
-LEGACY_MATCHES = {"exact", "close", "split"}
+LEGACY_KINDS = {"predicate", "node_class", "qualifier", "qualifier_value", "facet_axis", "facet_value", "node_property"}
+LEGACY_MATCHES = {"exact", "close", "split", "none"}
+LEGACY_LABELS = {"field", "verb", "node_type", "enum_value", "record_type", "tag"}
+LEGACY_DISPOSITIONS = {"out_of_scope", "stays_in_source_repo", "core_gap_deferred", "claimant_edge_only",
+                       "verdict_name", "derived_view", "owner_decision", "superseded"}
+ARTIFACT_ID = re.compile(r"^PW\d{2}$")
+DECISION_ID = re.compile(r"^OD-\d+$")
+STANDING_QUALIFIER = "doctrinal_standing"
+STANDING_PREDICATES = {"receives", "rejects"}
+STANDING_REQUIRES = {"claimant", "tradition_scope", "evidence_ref"}
+CONDEMNS_DOMAIN = {"Council", "Decree"}
 RISKS = {"low", "medium", "medium_to_high", "high"}
 PACK_STATUSES = {"proposed", "reviewed", "retired"}
 PACK_TERM_STATUSES = {"proposed", "deprecated"}
@@ -59,7 +75,8 @@ VERDICT_VALUES = {"orthodox", "heterodox", "heretical", "schismatic", "ecumenica
                   "canonical", "apocryphal", "authentic", "spurious", "corrupt"}
 CLAIMANT_LANES = {"orthodox_creedal_theology", "apologetic_polemic"}
 LICENCE_LANES = {1, 2, 3}
-PROPERTY_TYPES = {"sha256_hex", "iso_date_or_datetime", "https_url", "repo_path"}
+PROPERTY_TYPES = {"sha256_hex", "iso_date_or_datetime", "https_url", "repo_path", "md5_hex", "sha1_hex",
+                  "boolean", "integer", "iso_date", "string_list", "file_list", "license_layer_list", "id_map"}
 PACK_PROVENANCE_KEYS = ("copy_class", "source_classes", "citation_property", "access_axis")
 ISO_DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 UNPINNED = re.compile(r"(?i)unpinned|^\s*$|pin (a |an )?(commit|release|at)|set to the access date|v1\.0 or a commit")
@@ -260,47 +277,198 @@ def validate_registry(reg: dict, rep: Report, *, predicate_registry: dict | None
                 rep.err(f"qualifier {qname}: value {v!r} must be snake_case")
 
 
-def term_index(reg: dict) -> dict[str, set[str]]:
+def axis_values(reg: dict) -> dict[str, set[str] | None]:
+    """Facet axis id -> its enumerated values, or None when the registry lists none
+    (core classification axes keep their values in a schema)."""
+    out: dict[str, set[str] | None] = {a["id"]: None for a in reg.get("facet_axes") or []}
+    qualifiers = reg.get("qualifiers") or {}
+    for a in reg.get("entity_facet_axes") or []:
+        if a.get("values_from_qualifier"):
+            vals = set((qualifiers.get(a["values_from_qualifier"]) or {}).get("values") or [])
+        else:
+            vals = set(a.get("values") or [])
+        out[a["id"]] = vals
+    return out
+
+
+def term_index(reg: dict) -> dict[str, Any]:
     return {
         "node_class": {c["id"] for c in reg.get("node_classes") or []},
         "predicate": {p["id"] for p in reg.get("predicates") or []},
         "facet_axis": {a["id"] for a in reg.get("facet_axes") or []} | {a["id"] for a in reg.get("entity_facet_axes") or []},
         "qualifier": set((reg.get("qualifiers") or {}).keys()),
+        "node_property": set(core_node_properties(reg)),
+        "axis_values": axis_values(reg),
     }
 
 
-def validate_legacy_map(lm: dict, reg: dict, rep: Report) -> None:
+def reconciliation_ids(path: Path | None = None) -> tuple[set[str], set[str]] | None:
+    """(artifact ids, owner decision ids) from the reconciliation record, or None if it does not exist yet."""
+    path = RECONCILIATION if path is None else path
+    if not path.is_file():
+        return None
+    rec = load_yaml(path) or {}
+    return ({str(a.get("id")) for a in rec.get("artifacts") or []},
+            {str(d.get("id")) for d in rec.get("owner_decisions") or []})
+
+
+def resolve_legacy_target(kind: str, canon: Any, idx: dict, *, qualifier: Any = None, axis: Any = None,
+                          qualifiers: dict | None = None, deprecated: set[str] | None = None) -> str | None:
+    """Return an error fragment if `canon` is not a `kind` term in the registry, else None."""
+    if kind == "qualifier_value":
+        q = (qualifiers or {}).get(qualifier)
+        if q is None or canon not in (q.get("values") or []):
+            return f"{canon!r} is not a value of qualifier {qualifier!r}"
+        return None
+    if kind == "facet_value":
+        if axis not in idx["facet_axis"]:
+            return f"{canon!r}: {axis!r} is not a facet axis in the registry"
+        vals = idx["axis_values"].get(axis)
+        if vals is not None and canon not in vals:
+            return f"{canon!r} is not a value of facet axis {axis!r}"
+        return None
+    if canon not in idx[kind]:
+        return f"{canon!r} is not a {kind} in the registry"
+    if kind == "predicate" and canon in (deprecated or set()):
+        return f"{canon!r} is deprecated"
+    return None
+
+
+def validate_legacy_map(lm: dict, reg: dict, rep: Report, *, reconciliation: tuple[set[str], set[str]] | None = None) -> None:
+    """Check the legacy map. Handles both formats: the old one (kind, canonical, match, note) and
+    the new one (adds kind values, match none with disposition, targets, direction, do_not_export,
+    decision_ref, legacy_kind, axis, source artifact ids and vocabularies). `reconciliation` is
+    (artifact ids, decision ids) from the reconciliation record, or None when there is none."""
     idx = term_index(reg)
     sources = {s["id"] for s in lm.get("sources") or []}
-    seen: set[tuple[str, str, str]] = set()
+    seen: set[tuple[str, str, str, str]] = set()
     qualifiers = reg.get("qualifiers") or {}
     deprecated = {p["id"] for p in reg.get("predicates") or [] if p.get("status") == "deprecated"}
     if lm.get("non_authorizing") is not True:
         rep.err("legacy map: non_authorizing must be true")
+    for s in lm.get("sources") or []:
+        art = s.get("artifact")
+        if not isinstance(art, str) or not ARTIFACT_ID.match(art):
+            rep.err(f"legacy map: source {s.get('id')!r} needs artifact: PWnn")
+        elif reconciliation is not None and art not in reconciliation[0]:
+            rep.err(f"legacy map: source {s.get('id')!r} names artifact {art!r} missing from the reconciliation record")
     for t in lm.get("terms") or []:
-        key = (str(t.get("legacy")), str(t.get("source")), str(t.get("qualifier", "")))
+        legacy = t.get("legacy")
+        key = (str(legacy), str(t.get("source")), str(t.get("qualifier", "")), str(t.get("axis", "")))
         if key in seen:
             rep.err(f"legacy map: duplicate entry {key}")
         seen.add(key)
         if t.get("source") not in sources:
-            rep.err(f"legacy map: {t.get('legacy')!r} names unknown source {t.get('source')!r}")
+            rep.err(f"legacy map: {legacy!r} names unknown source {t.get('source')!r}")
         kind = t.get("kind")
-        if kind not in LEGACY_KINDS:
-            rep.err(f"legacy map: {t.get('legacy')!r} bad kind {kind!r}")
+        match = t.get("match")
+        if match not in LEGACY_MATCHES:
+            rep.err(f"legacy map: {legacy!r} bad match {match!r}")
+        if kind not in LEGACY_KINDS and not (match == "none" and kind is None):
+            rep.err(f"legacy map: {legacy!r} bad kind {kind!r}")
             continue
-        if t.get("match") not in LEGACY_MATCHES:
-            rep.err(f"legacy map: {t.get('legacy')!r} bad match {t.get('match')!r}")
+        if t.get("legacy_kind") is not None and t["legacy_kind"] not in LEGACY_LABELS:
+            rep.err(f"legacy map: {legacy!r} bad legacy_kind {t['legacy_kind']!r}")
+        if t.get("decision_ref") is not None:
+            ref = str(t["decision_ref"])
+            if not DECISION_ID.match(ref) or (reconciliation is not None and ref not in reconciliation[1]):
+                rep.err(f"legacy map: {legacy!r} decision_ref {ref!r} is not a known owner decision")
+        if "do_not_export" in t and not isinstance(t["do_not_export"], bool):
+            rep.err(f"legacy map: {legacy!r} do_not_export must be true or false")
+        if "direction" in t and (t["direction"] != "inverse" or kind != "predicate"):
+            rep.err(f"legacy map: {legacy!r} direction must be 'inverse' and only on a predicate")
+        if match == "none":
+            if t.get("canonical") is not None:
+                rep.err(f"legacy map: {legacy!r} match none needs canonical null")
+            if t.get("disposition") not in LEGACY_DISPOSITIONS:
+                rep.err(f"legacy map: {legacy!r} match none needs a disposition ({', '.join(sorted(LEGACY_DISPOSITIONS))})")
+            if not t.get("note"):
+                rep.err(f"legacy map: {legacy!r} needs a note for a none match")
+            if t.get("targets"):
+                rep.err(f"legacy map: {legacy!r} match none cannot have targets")
+            continue
+        if "disposition" in t:
+            rep.err(f"legacy map: {legacy!r} disposition is only for match none")
         canon = t.get("canonical")
-        if kind == "qualifier_value":
-            q = qualifiers.get(t.get("qualifier"))
-            if q is None or canon not in (q.get("values") or []):
-                rep.err(f"legacy map: {t.get('legacy')!r} -> {canon!r} is not a value of qualifier {t.get('qualifier')!r}")
-        elif canon not in idx[kind]:
-            rep.err(f"legacy map: {t.get('legacy')!r} -> {canon!r} is not a {kind} in the registry")
-        elif canon in deprecated:
-            rep.err(f"legacy map: {t.get('legacy')!r} -> {canon!r} is deprecated")
-        if t.get("match") in {"close", "split"} and not t.get("note"):
-            rep.err(f"legacy map: {t.get('legacy')!r} needs a note for a {t.get('match')} match")
+        problem = resolve_legacy_target(kind, canon, idx, qualifier=t.get("qualifier"), axis=t.get("axis"),
+                                        qualifiers=qualifiers, deprecated=deprecated)
+        if problem:
+            rep.err(f"legacy map: {legacy!r} -> {problem}")
+        targets = t.get("targets")
+        if targets is not None:
+            if match != "split" or not isinstance(targets, list) or len(targets) < 2:
+                rep.err(f"legacy map: {legacy!r} targets need match split and at least two entries")
+                targets = []
+            for n, tg in enumerate(targets):
+                tkind, tid, tq, tax = (kind, tg, t.get("qualifier"), t.get("axis"))
+                if isinstance(tg, dict):
+                    tkind, tid, tq, tax = tg.get("kind"), tg.get("id"), tg.get("qualifier"), tg.get("axis")
+                    if tkind not in LEGACY_KINDS:
+                        rep.err(f"legacy map: {legacy!r} target {tid!r} bad kind {tkind!r}")
+                        continue
+                tproblem = resolve_legacy_target(tkind, tid, idx, qualifier=tq, axis=tax,
+                                                 qualifiers=qualifiers, deprecated=deprecated)
+                if tproblem:
+                    rep.err(f"legacy map: {legacy!r} target {tproblem}")
+                if n == 0 and tid != canon:
+                    rep.err(f"legacy map: {legacy!r} canonical must be the first target")
+        if match in {"close", "split"} and not t.get("note"):
+            rep.err(f"legacy map: {legacy!r} needs a note for a {match} match")
+    terms_by_source: dict[str, set[str]] = {}
+    for t in lm.get("terms") or []:
+        terms_by_source.setdefault(str(t.get("source")), set()).add(str(t.get("legacy")))
+    vocab_ids: set[str] = set()
+    for voc in lm.get("vocabularies") or []:
+        vid = voc.get("id")
+        if vid in vocab_ids:
+            rep.err(f"legacy map: duplicate vocabulary {vid!r}")
+        vocab_ids.add(vid)
+        if voc.get("source") not in sources:
+            rep.err(f"legacy map: vocabulary {vid!r} names unknown source {voc.get('source')!r}")
+        if not voc.get("field"):
+            rep.err(f"legacy map: vocabulary {vid!r} needs a field")
+        values = voc.get("values")
+        if not isinstance(values, list) or not values or len(values) != len({str(x) for x in values}):
+            rep.err(f"legacy map: vocabulary {vid!r} needs a non-empty list of unique values")
+            continue
+        for val in values:
+            if str(val) not in terms_by_source.get(str(voc.get("source")), set()):
+                rep.err(f"legacy map: vocabulary {vid!r} value {val!r} has no term entry for source {voc.get('source')!r}")
+
+
+def crosswalk(lm: dict, reg: dict, name: str) -> list[tuple[str, dict[str, list[str]]]]:
+    """For a qualifier or facet axis `name`: (canonical value, {source: [legacy values]}) rows, in
+    the registry's value order, then any canonical values the map lists that the registry does not,
+    then unmapped (match none) legacy values under '(none: <disposition>)'."""
+    qualifiers = reg.get("qualifiers") or {}
+    vals = axis_values(reg).get(name)
+    if vals is None and name in qualifiers:
+        order = list((qualifiers[name] or {}).get("values") or [])
+    else:
+        ax = next((a for a in reg.get("entity_facet_axes") or [] if a.get("id") == name), None)
+        order = list((ax or {}).get("values") or []) if ax and not ax.get("values_from_qualifier") else \
+            list((qualifiers.get((ax or {}).get("values_from_qualifier")) or {}).get("values") or [])
+    rows: dict[str, dict[str, list[str]]] = {v: {} for v in order}
+    for t in lm.get("terms") or []:
+        if not ((t.get("kind") == "qualifier_value" and t.get("qualifier") == name)
+                or (t.get("kind") == "facet_value" and t.get("axis") == name)
+                or (t.get("match") == "none" and name in (t.get("qualifier"), t.get("axis")))):
+            continue
+        keys = [f"(none: {t.get('disposition')})"] if t.get("match") == "none" else \
+            [t["canonical"]] + [x if isinstance(x, str) else x.get("id") for x in (t.get("targets") or [])[1:]]
+        for key in keys:
+            rows.setdefault(key, {}).setdefault(str(t.get("source")), []).append(str(t.get("legacy")))
+    return list(rows.items())
+
+
+def format_crosswalk(name: str, rows: list[tuple[str, dict[str, list[str]]]]) -> str:
+    sources = sorted({src for _, per in rows for src in per})
+    lines = [f"Crosswalk for {name}: canonical value against legacy values by source",
+             "| " + " | ".join([name] + sources) + " |",
+             "|" + "---|" * (len(sources) + 1)]
+    for canon, per in rows:
+        lines.append("| " + " | ".join([canon] + [", ".join(per.get(src, [])) for src in sources]) + " |")
+    return "\n".join(lines)
 
 
 def validate_adapter(ad: dict, reg: dict, rep: Report, name: str, namespaces: set[str]) -> None:
@@ -641,12 +809,149 @@ def validate_pack(pack: dict, reg: dict, rep: Report, name: str, namespaces: set
             if v in VERDICT_VALUES and q.get("claimant_bound") is not True:
                 err(f"qualifier {qname}: value {v!r} is a verdict word; allowed only on a qualifier with claimant_bound: true")
     _check_provenance_keys(pack, merged, err)
+    _check_pack_properties(pack, merged, err)
+    _check_standing_and_condemns(pack, merged, err)
     for ax in pack.get("entity_facet_axes") or []:
         for v in ax.get("values") or []:
             if v in VERDICT_VALUES:
                 err(f"facet axis {ax.get('id')}: value {v!r} is a verdict word; use it only as a claimant-bound qualifier value")
 
     _validate_pack_questions(pack, reg, merged, rep, ns, seen)
+
+
+def _lineage(merged: dict, cls: str) -> set[str]:
+    broader = {c["id"]: c.get("broader") for c in merged.get("node_classes") or []}
+    out, node, hops = set(), cls, 0
+    while node and hops <= len(broader):
+        out.add(node)
+        node, hops = broader.get(node), hops + 1
+    return out
+
+
+def _check_pack_properties(pack: dict, merged: dict, err) -> None:
+    """node_property_values, conditional_required_node_properties and external_id_schemes (pack keys, all optional)."""
+    classes = {c["id"] for c in merged.get("node_classes") or []}
+    props = set(core_node_properties(merged))
+    axes_vals = axis_values(merged)
+    axes_apply: dict[str, set[str]] = {}
+    for a in list(merged.get("facet_axes") or []) + list(merged.get("entity_facet_axes") or []):
+        axes_apply.setdefault(a.get("id", ""), set()).update(a.get("applies_to") or [])
+    snake = re.compile(r"^[a-z][a-z0-9]*(_[a-z0-9]+)*$")
+
+    values = pack.get("node_property_values")
+    if values is not None and not isinstance(values, dict):
+        err("node_property_values must map a property name to a list of values")
+        values = {}
+    for name, vals in (values or {}).items():
+        base = str(name).split(".", 1)[0]
+        if base not in props:
+            err(f"node_property_values: {name!r} is not a node property (use <property> or <property>.<field>)")
+        if not isinstance(vals, list) or not vals or len(vals) != len(set(vals)):
+            err(f"node_property_values.{name}: values must be a non-empty list without duplicates")
+            continue
+        for v in vals:
+            if not snake.match(str(v)):
+                err(f"node_property_values.{name}: value {v!r} must be snake_case")
+
+    schemes = pack.get("external_id_schemes")
+    if schemes is not None:
+        if not isinstance(schemes, list) or not schemes or len(schemes) != len(set(schemes)):
+            err("external_id_schemes must be a non-empty list without duplicates")
+            schemes = []
+        if "external_ids" not in props:
+            err("external_id_schemes needs the external_ids node property")
+        for sch in schemes:
+            if not snake.match(str(sch)):
+                err(f"external_id_schemes: {sch!r} must be snake_case")
+
+    cond = pack.get("conditional_required_node_properties")
+    if cond is not None and not isinstance(cond, list):
+        err("conditional_required_node_properties must be a list")
+        cond = []
+    for n, rule in enumerate(cond or []):
+        where = f"conditional_required_node_properties[{n}]"
+        if not isinstance(rule, dict):
+            err(f"{where}: must be a mapping")
+            continue
+        cls = rule.get("class")
+        if cls not in classes:
+            err(f"{where}: class {cls!r} is not a node class")
+            continue
+        when = rule.get("when") or {}
+        axis, val = when.get("axis"), when.get("value")
+        if axis not in axes_vals:
+            err(f"{where}: when.axis {axis!r} is not a facet axis")
+        elif not (axes_apply.get(axis, set()) & _lineage(merged, cls)):
+            err(f"{where}: when.axis {axis!r} does not apply to {cls}")
+        elif axes_vals[axis] is not None and val not in axes_vals[axis]:
+            err(f"{where}: when.value {val!r} is not a value of {axis}")
+        need = rule.get("require") or []
+        one_of = rule.get("one_of") or []
+        if not need and not one_of:
+            err(f"{where}: needs require or one_of")
+        if not isinstance(need, list) or len(need) != len(set(need)):
+            err(f"{where}: require must be a list without duplicates")
+            need = []
+        groups = [need] + [g for g in one_of if isinstance(g, list)]
+        if any(not isinstance(g, list) or not g for g in one_of):
+            err(f"{where}: one_of must be a list of non-empty lists")
+        for name in [n2 for g in groups for n2 in g]:
+            on_axis = name in axes_apply and bool(axes_apply[name] & _lineage(merged, cls))
+            if name not in props and not on_axis:
+                err(f"{where}: {name!r} is not a node property or a facet axis applying to {cls}")
+
+
+def _check_standing_and_condemns(pack: dict, merged: dict, err) -> None:
+    """OD-1 and OD-2 rules. doctrinal_standing is a claimant-bound qualifier allowed only on
+    receives and rejects with claimant, tradition_scope and evidence_ref; it is never a node
+    property, facet axis or facet value. condemns belongs to a Council or Decree, is never exported
+    as a genealogy edge, and an Agent issues the Decree."""
+    standing = (merged.get("qualifiers") or {}).get(STANDING_QUALIFIER)
+    standing_values = set((standing or {}).get("values") or [])
+    if STANDING_QUALIFIER in (pack.get("qualifiers") or {}) and standing.get("claimant_bound") is not True:
+        err(f"qualifier {STANDING_QUALIFIER}: must be claimant_bound: true")
+    if STANDING_QUALIFIER in set(pack.get("node_properties") or []):
+        err(f"{STANDING_QUALIFIER} may not be a node property; it is a qualifier on receives or rejects")
+    for ax in pack.get("entity_facet_axes") or []:
+        if ax.get("id") == STANDING_QUALIFIER or ax.get("values_from_qualifier") == STANDING_QUALIFIER:
+            err(f"{STANDING_QUALIFIER} may not be a facet axis; a node never carries a standing label")
+        if standing_values and standing_values & set(ax.get("values") or []):
+            err(f"facet axis {ax.get('id')}: {STANDING_QUALIFIER} values are never facet values")
+    for name, vals in (pack.get("node_property_values") or {}).items():
+        if standing_values and standing_values & set(vals if isinstance(vals, list) else []):
+            err(f"node_property_values.{name}: {STANDING_QUALIFIER} values are never node property values")
+    qnames = set((merged.get("qualifiers") or {}).keys())
+    for pred in pack.get("predicates") or []:
+        pid = pred.get("id")
+        carried = [q for q in (pred.get("required_qualifiers") or []) + (pred.get("allowed_qualifiers") or [])]
+        for q in pred.get("allowed_qualifiers") or []:
+            if q not in qnames:
+                err(f"predicate {pid}: allowed_qualifiers names unknown qualifier {q!r}")
+        if STANDING_QUALIFIER in carried:
+            if pid not in STANDING_PREDICATES:
+                err(f"predicate {pid}: {STANDING_QUALIFIER} is allowed only on receives and rejects")
+            needs = (pred.get("qualifier_requires") or {}).get(STANDING_QUALIFIER) or []
+            if not STANDING_REQUIRES <= set(needs):
+                err(f"predicate {pid}: qualifier_requires.{STANDING_QUALIFIER} must include "
+                    f"{', '.join(sorted(STANDING_REQUIRES))}")
+            if "claimant" not in (pred.get("required_qualifiers") or []):
+                err(f"predicate {pid}: {STANDING_QUALIFIER} needs claimant as a required qualifier")
+            if "DoctrinalPosition" not in (pred.get("range") or []):
+                err(f"predicate {pid}: {STANDING_QUALIFIER} needs DoctrinalPosition in the range")
+    by_id = {p.get("id"): p for p in merged.get("predicates") or []}
+    cond = next((p for p in pack.get("predicates") or [] if p.get("id") == "condemns"), None)
+    if cond is not None:
+        extra = set(cond.get("domain") or []) - CONDEMNS_DOMAIN
+        if extra:
+            err(f"predicate condemns: domain must be Council or Decree only (found {sorted(extra)}); an authority issues a Decree")
+        if cond.get("do_not_export") is not True:
+            err("predicate condemns: do_not_export must be true (never exported as a genealogy edge verb)")
+        rule = str(cond.get("decision_rule") or "")
+        if "asserted_by_source" not in rule or "reviewed_semantic" not in rule or "model" not in rule:
+            err("predicate condemns: decision_rule must limit assertion_mode to asserted_by_source or reviewed_semantic, never a model candidate")
+        issues = by_id.get("issues") or {}
+        if "Agent" not in (issues.get("domain") or []) or "Decree" not in (issues.get("range") or []):
+            err("predicate issues: must cover Agent -> Decree so an authority's act has an issuer")
 
 
 def _check_provenance_keys(pack: dict, merged: dict, err) -> None:
@@ -722,7 +1027,7 @@ def _validate_pack_questions(pack: dict, reg: dict, merged: dict, rep: Report, n
         rep.err(f"pack {ns}: {msg}")
 
     idx = term_index(merged)
-    known = idx["node_class"] | idx["predicate"] | idx["facet_axis"] | idx["qualifier"]
+    known = idx["node_class"] | idx["predicate"] | idx["facet_axis"] | idx["qualifier"] | idx["node_property"]
     disciplines = set(merged.get("disciplines") or [])
     if "questions" not in seen:
         seen["questions"] = {q["id"] for q in load_yaml(COMPETENCY).get("questions") or []}
@@ -794,7 +1099,7 @@ def validate_all(root: Path = ROOT) -> list[str]:
     for fname, pack in loaded:
         validate_pack(pack, reg, rep, fname, namespaces, seen, by_ns)
     merged = merged_registry(reg, [p for _, p in loaded])
-    validate_legacy_map(load_yaml(LEGACY_MAP), merged, rep)
+    validate_legacy_map(load_yaml(LEGACY_MAP), merged, rep, reconciliation=reconciliation_ids())
     for path in sorted(ADAPTER_DIR.glob("*.adapter.yaml")):
         validate_adapter(load_yaml(path), merged, rep, path.name, namespaces)
     validate_competency(load_yaml(COMPETENCY), reg, rep)
@@ -802,7 +1107,19 @@ def validate_all(root: Path = ROOT) -> list[str]:
 
 
 def main(argv: list[str] | None = None) -> int:
-    argparse.ArgumentParser(description=__doc__).parse_args(argv)
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--crosswalk", metavar="QUALIFIER_OR_AXIS",
+                    help="print a qualifier or facet axis against the legacy values of each source")
+    args = ap.parse_args(argv)
+    if args.crosswalk:
+        reg = load_yaml(REGISTRY)
+        merged = merged_registry(reg, [p for _, p in load_packs()])
+        name = args.crosswalk
+        if name not in term_index(merged)["facet_axis"] and name not in term_index(merged)["qualifier"]:
+            print(f"FAIL: {name!r} is not a qualifier or facet axis", file=sys.stderr)
+            return 1
+        print(format_crosswalk(name, crosswalk(load_yaml(LEGACY_MAP), merged, name)))
+        return 0
     errors = validate_all()
     if errors:
         for e in errors:

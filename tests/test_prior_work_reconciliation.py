@@ -1,0 +1,171 @@
+"""Tests for the T990 prior-work reconciliation validator: one pass and one failure per rule."""
+from __future__ import annotations
+
+import copy
+
+import pytest
+
+from scripts import validate_ontology_core as v
+from scripts import validate_prior_work_reconciliation as r
+
+
+@pytest.fixture(scope="module")
+def good():
+    reg = v.load_yaml(v.REGISTRY)
+    merged = v.merged_registry(reg, [p for _, p in v.load_packs()])
+    return v.load_yaml(v.RECONCILIATION), v.load_yaml(v.LEGACY_MAP), merged
+
+
+def _errors(rec, lm, merged):
+    rep = v.Report()
+    r.validate_record(rec, lm, merged, rep)
+    return rep.errors
+
+
+def _art(rec, aid):
+    return next(a for a in rec["artifacts"] if a["id"] == aid)
+
+
+def test_repository_record_validates():
+    assert r.validate_all() == []
+
+
+def test_main_reports_ok(capsys):
+    assert r.main() == 0
+    assert "Prior-work reconciliation OK" in capsys.readouterr().out
+
+
+def test_too_few_artifacts_rejected(good):
+    rec, lm, merged = copy.deepcopy(good[0]), good[1], good[2]
+    rec["artifacts"] = rec["artifacts"][:20]
+    assert any("at least 31" in e or "is missing" in e for e in _errors(rec, lm, merged))
+
+
+def test_missing_artifact_id_rejected(good):
+    rec = copy.deepcopy(good[0])
+    rec["artifacts"] = [a for a in rec["artifacts"] if a["id"] != "PW07"]
+    assert any("PW07 is missing" in e for e in _errors(rec, good[1], good[2]))
+
+
+def test_duplicate_artifact_id_rejected(good):
+    rec = copy.deepcopy(good[0])
+    rec["artifacts"].append(copy.deepcopy(rec["artifacts"][0]))
+    assert any("duplicate artifact ids" in e for e in _errors(rec, good[1], good[2]))
+
+
+def test_bad_disposition_rejected(good):
+    rec = copy.deepcopy(good[0])
+    _art(rec, "PW01")["disposition"] = "done"
+    assert any("bad disposition" in e for e in _errors(rec, good[1], good[2]))
+
+
+def test_not_examined_rejected(good):
+    rec = copy.deepcopy(good[0])
+    _art(rec, "PW01")["examined"] = "not_examined"
+    assert any("not_examined is not allowed" in e for e in _errors(rec, good[1], good[2]))
+
+
+def test_mapped_without_terms_rejected(good):
+    rec = copy.deepcopy(good[0])
+    a = _art(rec, "PW01")
+    a["legacy_sources"], a["pack_terms"] = [], []
+    assert any("no legacy source with a term" in e for e in _errors(rec, good[1], good[2]))
+
+
+def test_mapped_with_only_a_pack_term_passes(good):
+    rec = copy.deepcopy(good[0])
+    a = _art(rec, "PW06")
+    assert a["disposition"] == "adopted" and a["legacy_sources"] == [] and a["pack_terms"]
+    assert _errors(rec, good[1], good[2]) == []
+
+
+def test_unknown_pack_term_rejected(good):
+    rec = copy.deepcopy(good[0])
+    _art(rec, "PW06")["pack_terms"] = ["noSuchTerm"]
+    assert any("noSuchTerm" in e for e in _errors(rec, good[1], good[2]))
+
+
+def test_out_of_scope_needs_reason(good):
+    rec = copy.deepcopy(good[0])
+    del _art(rec, "PW28")["reason"]
+    assert any("PW28 is out_of_scope and needs a reason" in e for e in _errors(rec, good[1], good[2]))
+
+
+def test_superseded_needs_reason(good):
+    rec = copy.deepcopy(good[0])
+    del _art(rec, "PW30")["reason"]
+    assert any("PW30 is superseded and needs a reason" in e for e in _errors(rec, good[1], good[2]))
+
+
+def test_item_without_disposition_rejected(good):
+    rec = copy.deepcopy(good[0])
+    _art(rec, "PW34")["items"][0]["disposition"] = "not_examined"
+    assert any("needs a valid disposition" in e for e in _errors(rec, good[1], good[2]))
+
+
+def test_pw34_items_cover_every_named_file(good):
+    ids = {i["id"] for i in _art(good[0], "PW34")["items"]}
+    assert {"T391", "T492", "T493", "T495", "T497", "bible_verse_passage_coverage_taxonomy"} <= ids
+
+
+def test_legacy_source_missing_from_map_rejected(good):
+    rec = copy.deepcopy(good[0])
+    _art(rec, "PW01")["legacy_sources"].append("no_such_source")
+    assert any("no_such_source" in e for e in _errors(rec, good[1], good[2]))
+
+
+def test_legacy_source_assigned_to_other_artifact_rejected(good):
+    rec = copy.deepcopy(good[0])
+    _art(rec, "PW02")["legacy_sources"].append("scripture_predicate_registry")
+    assert any("the map assigns it to PW01" in e for e in _errors(rec, good[1], good[2]))
+
+
+def test_map_source_with_unknown_artifact_rejected(good):
+    lm = copy.deepcopy(good[1])
+    lm["sources"][0]["artifact"] = "PW99"
+    assert any("PW99" in e for e in _errors(good[0], lm, good[2]))
+
+
+def test_missing_conflict_rejected(good):
+    rec = copy.deepcopy(good[0])
+    rec["conflicts"] = [c for c in rec["conflicts"] if c["id"] != "C9"]
+    assert any("C9 is missing" in e for e in _errors(rec, good[1], good[2]))
+
+
+def test_gap_without_resolution_rejected(good):
+    rec = copy.deepcopy(good[0])
+    next(g for g in rec["gaps"] if g["id"] == "G4")["resolution"] = ""
+    assert any("G4 is missing or has no resolution" in e for e in _errors(rec, good[1], good[2]))
+
+
+def test_unknown_decision_ref_rejected(good):
+    rec = copy.deepcopy(good[0])
+    _art(rec, "PW17")["decision_ref"] = "OD-9"
+    assert any("OD-9" in e for e in _errors(rec, good[1], good[2]))
+
+
+def test_decision_ref_list_accepted(good):
+    assert _art(good[0], "PW14")["decision_ref"] == ["OD-1", "OD-2"]
+    assert _errors(good[0], good[1], good[2]) == []
+
+
+def test_legacy_row_with_unknown_decision_ref_rejected(good):
+    lm = copy.deepcopy(good[1])
+    next(t for t in lm["terms"] if t.get("decision_ref"))["decision_ref"] = "OD-8"
+    assert any("OD-8" in e for e in _errors(good[0], lm, good[2]))
+
+
+def test_core_gap_missing_from_list_rejected(good):
+    rec = copy.deepcopy(good[0])
+    rec["core_gaps_deferred"].remove("hasToken")
+    assert any("'hasToken'" in e and "core_gaps_deferred" in e for e in _errors(rec, good[1], good[2]))
+
+
+def test_core_gap_list_covers_every_deferred_row(good):
+    deferred = {t["legacy"] for t in good[1]["terms"] if t.get("disposition") == "core_gap_deferred"}
+    assert deferred <= set(good[0]["core_gaps_deferred"])
+    assert "academic_historical" in good[0]["core_gaps_deferred"]
+
+
+def test_missing_record_reported(tmp_path):
+    assert any("does not exist" in e for e in r.validate_all(tmp_path / "nope.yaml"))

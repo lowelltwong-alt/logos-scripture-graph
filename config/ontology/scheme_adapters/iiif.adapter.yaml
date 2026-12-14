@@ -3,6 +3,7 @@
 # (file stem matches). Image rights vary per manifest: the rights field is a URI that
 # must be mapped to image_rights values; never assume open reuse.
 # Names not re-fetched this session.
+# provider maps to hostedBy, never keptAt: keptAt is physical custody only (T990 reconcile).
 object_type: logos_scheme_adapter
 schema_version: logos_scheme_adapter.v1
 namespace: iiif
@@ -29,7 +30,7 @@ mappings:
   - {external_term: "Canvas", external_label: "Canvas", core_term: ManuscriptImage, core_kind: node_class, match_type: close_match, mapping_status: mapped, rationale: "One view."}
   - {external_term: "rights", external_label: "rights (URI)", core_term: image_rights, core_kind: facet_axis, match_type: close_match, mapping_status: partial, rationale: "A rights URI mapped to our image_rights values."}
   - {external_term: "partOf", external_label: "partOf", core_term: isComponentOf, core_kind: predicate, match_type: close_match, mapping_status: mapped, rationale: "Membership in a Collection or Manifest."}
-  - {external_term: "provider", external_label: "provider", core_term: keptAt, core_kind: predicate, match_type: related_match, mapping_status: needs_review, rationale: "The host of the manifest, not always the holder."}
+  - {external_term: "provider", external_label: "provider", core_term: hostedBy, core_kind: predicate, match_type: close_match, mapping_status: mapped, rationale: "The organisation that provides the manifest's content is the host of the digital object, so hostedBy (T990 reconcile; before it the row pointed at keptAt, which is physical custody). It is not always the holder of the original: the holder is reached through depicts then keptAt. Mapped because the property is in the stable IIIF 3.0 standard; the exact wording of provider (contributor or host) was not re-fetched, so confirm at intake."}
   - {external_term: "navDate", external_label: "navDate", core_term: datedTo, core_kind: predicate, match_type: related_match, mapping_status: needs_review, rationale: "A display date for navigation, not a dating claim."}
 unmapped_terms:
   - {external_term: "Collection", external_label: "Collection", reason: "Structural or display term; no custody meaning."}

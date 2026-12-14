@@ -25,6 +25,7 @@ def _load(name: str):
     return mod
 
 
+importer = _load("import_prior_archives")
 builder = _load("build_custody_graph")
 validator = _load("validate_custody_graph")
 queries = _load("queries")
@@ -202,9 +203,14 @@ def test_source_access_is_honest(graph):
     c = Counter(n["source_access"] for n in graph["nodes"].values() if "source_access" in n)
     # almost everything was written from recall; only the stored copies are held
     assert c["recalled_unverified"] > 150
-    assert c["held_copy"] == len([n for n in graph["nodes"].values() if n["class"] == "SourceCopy"])
-    assert c["convention"] == 1 and c["project_record"] == 1
-    assert not set(c) & {"consulted_online", "consulted_print", "cited_secondhand"}
+    held = {n["preferred_label"] for n in graph["nodes"].values() if n["class"] == "SourceCopy" and n["copy_status"] == "held"}
+    assert len(held) == 8
+    # held_copy nodes are exactly those a held SourceCopy reproduces
+    reproduced = {e["o"] for e in graph["edges"] if e["p"] == "reproduces" and graph["nodes"][e["s"]]["copy_status"] == "held"}
+    assert {k for k, n in graph["nodes"].items() if n.get("source_access") == "held_copy"} == reproduced
+    # the four fixture manifests are project records; two works known only from a manifest are cited second hand
+    assert c["convention"] == 1 and c["project_record"] == 5 and c["cited_secondhand"] == 2
+    assert not set(c) & {"consulted_online", "consulted_print"}
 
 
 def test_checked_edges_rest_on_held_copies_and_a_locator(graph):
@@ -224,14 +230,15 @@ def test_each_source_copy_mirrors_its_manifest_and_has_a_chain(graph):
     finally:
         sys.path.pop(0)
     prov = load_provenance(CUSTODY.parents[3])
-    copies = {nid: n for nid, n in graph["nodes"].items() if n["class"] == "SourceCopy"}
+    copies = {nid: n for nid, n in graph["nodes"].items() if n["class"] == "SourceCopy" and "manifest_path" in n}
     assert {"copy.grc-tischendorf8", "copy.eng-kjv1769", "copy.lat-vulgate-clementine", "copy.tanach_us_uxlc", "copy.grc-lxx-brenton", "copy.sblgnt"} <= set(copies)
     for nid, n in copies.items():
         rec = prov[nid.split(".", 1)[1]]
         assert n["sha256"] == rec["sha256"] and n["manifest_path"] == rec["manifest_path"] and n["publisher"] == rec["publisher"]
         assert (CUSTODY.parents[3] / n["manifest_path"]).is_file()
         outp = {e["p"] for e in graph["edges"] if e["s"] == nid}
-        assert {"reproduces", "obtainedFrom", "keptAt"} <= outp
+        assert {"reproduces", "obtainedFrom"} <= outp and "keptAt" not in outp
+        assert n["copy_status"] == "held" and n["rights_class"] == "open" and isinstance(n["license_verified"], bool) and n["manifest_path"]
     # the chain from the Leningrad Codex text we hold back to the manuscript and forward to the downloader
     assert any(e["s"] == "ed.uxlc" and e["p"] == "basedOnWitness" and e["o"] == "ms.leningrad_codex" for e in graph["edges"])
 
@@ -455,3 +462,249 @@ def test_B8_every_keep_apart_query_shows_two_or_more_claimants(results, expected
         rows = results[name]["rows"]
         assert len(rows) >= 2, name
         assert len({r.get("claimant") for r in rows if r.get("claimant")}) >= 2, name
+
+
+# ================================================================ T990 reconcile: fixtures, importer, scenarios, new checks
+FIXTURES = CUSTODY / "fixtures" / "prior_archives"
+SOURCES = ["trust_archive_manifest", "manuscript_photo_catalog", "boundary_provenance_yaml", "church_fathers_manifest"]
+# fields the vocabulary has no home for (reported, not invented); the legacy map entry (none + core_gap_deferred) replaces this list
+KNOWN_NO_HOME = {"trust_archive_manifest": {"graph.event"}, "church_fathers_manifest": {"id"}, "manuscript_photo_catalog": set(), "boundary_provenance_yaml": set()}
+
+
+def test_fixtures_exist_and_each_names_its_source_and_copy_date():
+    names = sorted(p.name for p in FIXTURES.iterdir())
+    assert len(names) == 4
+    for fn in importer.FIXTURE_FILES.values():
+        text = (FIXTURES / fn).read_text(encoding="utf-8")
+        assert "2026-12-14" in text.splitlines()[0] or "2026-12-14" in text[:400]
+        assert "Copied read-only" in text[:400] and ("/mnt/project-files/" in text[:400] or "/home/user/logos-boundary-literature/" in text[:400])
+
+
+def test_no_test_or_tool_reads_the_original_paths():
+    for p in (CUSTODY / "import_prior_archives.py", CUSTODY / "build_custody_graph.py", Path(__file__)):
+        body = p.read_text(encoding="utf-8")
+        for line in body.splitlines():
+            if "open(" in line or "read_text(" in line or "Path(" in line:
+                assert "/mnt/project-files" not in line, (p.name, line)
+
+
+def test_fixture_values_are_the_originals_not_invented():
+    _, rec = importer.load_fixture("trust_archive_manifest")
+    sc = rec["custody"]["scans"][0]
+    assert sc["physical_copy_held_by"] == "Wellesley College Library" and rec["licence_verified"] is False
+    assert [f["md5"] for f in sc["expected_files"]][0] == "4a29307a7398a01060e2bd1419519b28"
+    _, p = importer.load_fixture("boundary_provenance_yaml")
+    assert len(p["files"]) == 6 and p["canonical_claim"] is False
+    _, f = importer.load_fixture("church_fathers_manifest")
+    assert f["id"] == "anf01" and "personal use only" in f["rights_call_needed"]
+
+
+@pytest.mark.parametrize("source", SOURCES)
+def test_every_fixture_field_has_a_home(source):
+    mp = importer.load_map()
+    rep = importer.field_report(source, mp)
+    unhoused = {p for p, h in rep.items() if h is None}
+    if importer.source_in_map(source, mp):
+        assert unhoused == set(), sorted(unhoused)    # the legacy map covers the source: zero fields without an entry
+    else:
+        assert unhoused <= KNOWN_NO_HOME[source], sorted(unhoused)   # map not yet extended: the importer's fallback homes (RECONCILE 3.3) apply
+    assert len(rep) >= 9
+
+
+@pytest.mark.parametrize("source", SOURCES)
+def test_importer_handling_agrees_with_the_legacy_map(source):
+    mp = importer.load_map()
+    assert importer.source_in_map(source, mp), "the legacy map has no entries for this source"
+    rep = importer.field_report(source, mp)
+    assert all(h["from"] == "map" for h in rep.values())
+    assert importer.disagreements(source, mp) == []
+
+
+def test_fields_housed_by_the_map_but_not_stored_are_the_two_known_ones():
+    not_stored = {}
+    for s in SOURCES:
+        for p, h in importer.field_report(s).items():
+            if h["kind"] in ("node_property", "predicate") and h["canonical"] is None and h["map_canonical"]:
+                not_stored.setdefault(s, []).append(p)
+    assert not_stored == {"trust_archive_manifest": ["graph.event"], "church_fathers_manifest": ["id"]}
+
+
+def test_importer_makes_typed_properties():
+    r = importer.apply("trust_archive_manifest")
+    scan = r["roles"]["scan"]
+    assert scan["scan_date"] == "2009-05-09" and scan["license_verified"] is False
+    assert all(len(f["md5"]) == 32 and len(f["sha1"]) == 40 and isinstance(f["size_bytes"], int) for f in scan["files"])
+    assert r["facets"]["scan"]["rights_class"] == "open" and r["roles"]["work"]["acquisition_priority"] == 1
+    assert importer.apply("church_fathers_manifest")["roles"]["copy"]["topic_tags"] == ["anthropology", "letters"]
+    b = importer.apply("boundary_provenance_yaml")["roles"]["held"]
+    assert b["canonical_claim"] is False and b["downloaded_at"] == "2026-12-09" and b["files"][1]["source_page"].endswith("Book I")
+
+
+def _copy(g, cid):
+    return g["nodes"][cid]
+
+
+def test_irenaeus_chain_three_hops_two_licence_layers(graph):
+    held = "copy.boundary_irenaeus_anf01_wikitext"
+    chain, cur = [], held
+    while cur:
+        chain.append(cur)
+        nxt = [e for e in _edges(graph, "copyOf") if e["s"] == cur]
+        assert len(nxt) <= 1
+        cur = nxt[0]["o"] if nxt else None
+    assert chain == [held, "copy.wikisource_anf_vol1_irenaeus", "copy.googlebooks_anf_vol1"]
+    assert any(e["s"] == chain[-1] and e["p"] == "reproduces" and e["o"] == "ed.anf_vol1_1885" for e in graph["edges"])
+    methods = {e["s"]: e["copy_method"] for e in _edges(graph, "copyOf")}
+    assert methods[held] == "download" and methods["copy.wikisource_anf_vol1_irenaeus"] == "transcription"
+    n = _copy(graph, held)
+    assert [x["layer"] for x in n["license_layers"]] == ["underlying_text", "markup_or_transcription"]
+    assert n["canonical_claim"] is False and n["can_override_scripture"] is False and n["license_verified"] is True and len(n["files"]) == 6
+    assert all(len(f["sha256"]) == 64 for f in n["files"]) and "sha256" not in n     # per-file checksums, no invented whole-set hash
+    # the Google Books scan is known by name only: no source_url is invented for it
+    assert "source_url" not in _copy(graph, "copy.googlebooks_anf_vol1")
+
+
+def test_westcott_hort_host_holder_and_checksums(graph):
+    scan, proj = _copy(graph, "copy.ia_newtestamentinor82west"), _copy(graph, "copy.project_westcott_hort_introduction")
+    assert [e["o"] for e in _edges(graph, "hostedBy") if e["s"] == "copy.ia_newtestamentinor82west"] == ["repo.internet_archive"]
+    assert scan["physical_copy_held_by"] == "Wellesley College Library"
+    assert not [e for e in _edges(graph, "keptAt") if e["s"] in ("copy.ia_newtestamentinor82west", proj and "copy.project_westcott_hort_introduction")]
+    assert all("md5" in f and "sha1" in f and "sha256" not in f for f in scan["files"])
+    assert scan["license_verified"] is False and proj["license_verified"] is False and proj["copy_status"] == "planned"
+    assert [e for e in _edges(graph, "copyOf") if e["s"] == "copy.project_westcott_hort_introduction"][0]["copy_method"] == "download"
+    assert scan["external_ids"] == {"archive_org": "newtestamentinor82west"} and proj["nas_path"].startswith("10_open/")
+
+
+def test_anf01_row_is_personal_use_because_the_file_layer_is(graph):
+    n = _copy(graph, "copy.ccel_anf01_pdf")
+    assert n["rights_class"] == "personal_use" and n["license_verified"] is False
+    assert {(x["layer"], x["rights_class"]) for x in n["license_layers"]} == {("translation", "open"), ("digital_file", "personal_use")}
+    assert "personal use only" in n["terms_note"]
+
+
+def test_lake_facsimile_is_hosted_not_kept(graph):
+    f = _copy(graph, "fac.lake_1911_new_testament")
+    assert [e["o"] for e in _edges(graph, "hostedBy") if e["s"] == "fac.lake_1911_new_testament"] == ["repo.internet_archive"]
+    assert not [e for e in _edges(graph, "keptAt") if graph["nodes"][e["s"]]["class"] in ("Facsimile", "ManuscriptImage", "SourceCopy")]
+    assert f["rights_class"] == "open" and f["holder_note"].startswith("Oxford (Clarendon)") and f["external_ids"] == {"archive_org": "per_the-ancient-biblical-manuscripts_codex-sinaiticus-new-te_helen-and-kirsopp-lake"}
+    assert [e["o"] for e in _edges(graph, "hostedBy") if e["s"] == "fac.codexsinaiticus_org"] == ["repo.british_library"]
+
+
+def test_standing_is_claimed_not_labelled(graph):
+    st = [e for e in graph["edges"] if "doctrinal_standing" in e]
+    assert len(st) >= 4 and {e["p"] for e in st} <= {"receives", "rejects"}
+    assert len({e["claimant"] for e in st}) >= 2
+    for e in st:
+        assert e["needs_review"] is True and e["review_status"] == "unreviewed" and e["claimant"] and e["tradition_scope"] and e["evidence_ref"]
+        assert graph["nodes"][e["o"]]["class"] == "DoctrinalPosition"
+    assert not [k for k, n in graph["nodes"].items() if "doctrinal_standing" in n]
+    pos = defaultdict(set)
+    for e in st:
+        pos[e["o"]].add(e["doctrinal_standing"])
+    assert len(pos["dp.one_incarnate_nature"]) == 2          # two traditions, two different standings, neither chosen
+
+
+def test_condemns_subjects_are_councils_or_decrees(graph):
+    for e in _edges(graph, "condemns"):
+        assert graph["nodes"][e["s"]]["class"] in ("Council", "Decree"), e["id"]
+    assert not [e for e in _edges(graph, "translation_approach")]
+    assert {n["translation_approach"] for n in graph["nodes"].values() if "translation_approach" in n} <= {"formal_equivalence", "mediating"}
+
+
+def test_every_source_copy_has_status_and_held_ones_have_rights(graph):
+    for nid, n in graph["nodes"].items():
+        if n["class"] != "SourceCopy":
+            continue
+        assert n["copy_status"] in ("held", "upstream", "planned", "link_only"), nid
+        if n["copy_status"] == "held":
+            assert n["rights_class"] and isinstance(n["license_verified"], bool), nid
+
+
+def _mutate(graph, vocab, fn):
+    return _mut(graph, fn, vocab)
+
+
+def _held(g):
+    return g["nodes"]["copy.boundary_irenaeus_anf01_wikitext"]
+
+
+def _first_standing(g):
+    return next(e for e in g["edges"] if "doctrinal_standing" in e)
+
+
+def _cycle(g):
+    e = copy.deepcopy(next(x for x in g["edges"] if x["p"] == "copyOf"))
+    e["id"], e["s"], e["o"] = "e9998", "copy.googlebooks_anf_vol1", "copy.boundary_irenaeus_anf01_wikitext"
+    g["edges"].append(e)
+    g["edges"].append(dict(e, id="e9997", s="copy.boundary_irenaeus_anf01_wikitext", o="copy.googlebooks_anf_vol1"))
+
+
+@pytest.mark.parametrize("name,fn,key", [
+    ("keptAt on a facsimile", lambda g: g["edges"].append({"id": "e9990", "s": "fac.lake_1911_new_testament", "p": "keptAt", "o": "repo.british_library", "assertion_mode": "asserted_by_source", "confidence": "high", "evidence_ref": ["work.nas_photo_catalog"], "valid_during": "period.1973_2026"}), "15 keptAt_on_digital_object"),
+    ("keptAt on a source copy", lambda g: g["edges"].append({"id": "e9990", "s": "copy.eng-kjv1769", "p": "keptAt", "o": "repo.british_library", "assertion_mode": "asserted_by_source", "confidence": "high", "evidence_ref": ["work.repo_source_manifests"], "valid_during": "period.1973_2026"}), "15 keptAt_on_digital_object"),
+    ("held copy without a checksum", lambda g: g["nodes"]["copy.eng-kjv1769"].pop("sha256"), "16 conditional_requirement_missing"),
+    ("held copy without license_verified", lambda g: g["nodes"]["copy.eng-kjv1769"].pop("license_verified"), "16 conditional_requirement_missing"),
+    ("held copy without rights_class", lambda g: g["nodes"]["copy.eng-kjv1769"].pop("rights_class"), "16 conditional_requirement_missing"),
+    ("held copy without any storage", lambda g: g["nodes"]["copy.eng-kjv1769"].pop("manifest_path"), "16 conditional_one_of_missing"),
+    ("held file list with one file lacking sha256", lambda g: _held(g)["files"][0].pop("sha256"), "16 conditional_requirement_missing"),
+    ("rights_class looser than a layer", lambda g: g["nodes"]["copy.ccel_anf01_pdf"].update(rights_class="open"), "17 rights_class_not_most_restrictive_layer"),
+    ("rights_class stricter than every layer", lambda g: _held(g).update(rights_class="personal_use"), "17 rights_class_not_most_restrictive_layer"),
+    ("unknown layer must give unknown", lambda g: (_held(g)["license_layers"][0].update(rights_class="unknown")), "17 rights_class_not_most_restrictive_layer"),
+    ("canonical_claim true", lambda g: _held(g).update(canonical_claim=True), "18 guard_not_false"),
+    ("can_override_scripture true", lambda g: _held(g).update(can_override_scripture=True), "18 guard_not_false"),
+    ("guard not a boolean", lambda g: _held(g).update(can_override_scripture="no"), "18 guard_not_false"),
+    ("standing on a wrong predicate", lambda g: _first(g, "condemns").update(doctrinal_standing="heterodox"), "19 standing_on_wrong_predicate"),
+    ("standing without a claimant", lambda g: _first_standing(g).pop("claimant"), "19 standing_missing_claimant"),
+    ("standing without a tradition scope", lambda g: _first_standing(g).pop("tradition_scope"), "19 standing_missing_tradition_scope"),
+    ("standing on a non-position", lambda g: _first_standing(g).update(o="council.nicaea_325"), "19 standing_object_not_a_position"),
+    ("standing as a node property", lambda g: g["nodes"]["dp.homoousios"].update(doctrinal_standing="orthodox_core"), "7 verdict_property"),
+    ("standing value not in the list", lambda g: _first_standing(g).update(doctrinal_standing="correct"), "4 qualifier_value"),
+    ("project record claims normative position", lambda g: _first_standing(g).update(claimant="work.nas_trust_manifest"), "20 project_record_claims_normative_position"),
+    ("review_status reviewed but needs_review", lambda g: _first_standing(g).update(review_status="reviewed"), "21 review_status_disagrees_with_needs_review"),
+    ("unreviewed but needs_review false", lambda g: _first_standing(g).update(needs_review=False), "21 review_status_disagrees_with_needs_review"),
+    ("copyOf cycle", _cycle, "22 copyOf_cycle"),
+    ("copy method not allowed", lambda g: _first(g, "copyOf").update(copy_method="teleport"), "4 qualifier_value"),
+    ("copyOf without copy_method", lambda g: _first(g, "copyOf").pop("copy_method"), "4 missing_required_qualifier"),
+    ("source copy that copies nothing", lambda g: g.update(edges=[e for e in g["edges"] if not (e["s"] == "copy.ccel_anf01_pdf" and e["p"] == "reproduces")]), "12 source_copy_without_reproduces_or_copyOf"),
+    ("upstream copy without host", lambda g: g.update(edges=[e for e in g["edges"] if not (e["s"] == "copy.googlebooks_anf_vol1" and e["p"] == "hostedBy")]), "12 copy_without_host_or_provider"),
+    ("a held copy with no provider", lambda g: g.update(edges=[e for e in g["edges"] if not (e["s"] == "copy.boundary_irenaeus_anf01_wikitext" and e["p"] == "obtainedFrom")]), "12 source_copy_without_obtainedFrom"),
+    ("copy_status not in the axis", lambda g: g["nodes"]["copy.ccel_anf01_pdf"].update(copy_status="maybe"), "7 facet_value_invalid"),
+    ("rights_class not in the axis", lambda g: g["nodes"]["copy.ccel_anf01_pdf"].update(rights_class="free"), "7 facet_value_invalid"),
+    ("rights_class on a class it does not apply to", lambda g: g["nodes"]["person.origen"].update(rights_class="open"), "7 facet_wrong_class"),
+    ("license_verified as a string", lambda g: g["nodes"]["copy.ccel_anf01_pdf"].update(license_verified="no"), "10 malformed_property"),
+    ("acquisition_priority as text", lambda g: g["nodes"]["fac.lake_1911_new_testament"].update(acquisition_priority="1"), "10 malformed_property"),
+    ("bad scan_date", lambda g: g["nodes"]["copy.ia_newtestamentinor82west"].update(scan_date="20090509014211"), "10 malformed_property"),
+    ("bad md5 in files", lambda g: g["nodes"]["copy.ia_newtestamentinor82west"]["files"][0].update(md5="xyz"), "10 malformed_property"),
+    ("unknown key in files", lambda g: g["nodes"]["copy.ia_newtestamentinor82west"]["files"][0].update(colour="red"), "10 malformed_property"),
+    ("topic_tags not a list", lambda g: g["nodes"]["copy.ccel_anf01_pdf"].update(topic_tags="letters"), "10 malformed_property"),
+    ("external_ids scheme not listed", lambda g: g["nodes"]["copy.ia_newtestamentinor82west"].update(external_ids={"isbn": "x"}), "10 malformed_property"),
+    ("license layer outside the list", lambda g: _held(g)["license_layers"][0].update(layer="paper"), "10 malformed_property"),
+    ("license layer without a rights_class", lambda g: _held(g)["license_layers"][0].pop("rights_class"), "10 malformed_property"),
+    ("a free node field on a copy", lambda g: _held(g).update(trust_score=3), "7 unknown_node_property"),
+])
+def test_validator_catches_reconcile_defects(graph, vocab, name, fn, key):
+    errors = _mut(graph, fn, vocab)
+    assert any(k.startswith(key) for k in errors), (name, list(errors))
+
+
+def test_metrics_report_copies_with_unverified_licences(graph, vocab):
+    m = validator.validate(graph, vocab)["metrics"]
+    assert m["copies"] == 13 and m["copies_by_status"] == {"held": 8, "upstream": 3, "planned": 2}
+    assert m["copies_license_unverified"] == 5          # the two fixture-planned copies, the Westcott-Hort scan, and the two held copies whose manifests record no owner decision
+    assert m["source_url_unknown_upstream"] == ["copy.googlebooks_anf_vol1"]
+
+
+def test_enum_properties_are_checked(graph, vocab):
+    bad = _mut(graph, lambda g: g["nodes"]["fac.lake_1911_new_testament"].update(fetch_kind="carrier_pigeon"), vocab)
+    assert any(k.startswith("10 property_value_not_allowed") for k in bad)
+    bad = _mut(graph, lambda g: g["nodes"]["work.westcott_hort_introduction"].update(date_precision="eon"), vocab)
+    assert any(k.startswith("10 property_value_not_allowed") for k in bad)
+
+
+def test_the_new_queries_answer_and_keep_apart(results):
+    assert results["q_copy_chain"]["status"] == "supported" and results["q_copy_chain"]["edition"] == "ed.anf_vol1_1885"
+    assert results["q_host_vs_holder"]["rows"][0]["kept_at_on_the_item"] == []
+    assert results["q_host_vs_holder_scan"]["rows"][0]["physical_copy_held_by"] == "Wellesley College Library"
+    assert {r["copy"]: r["rights_class"] for r in results["q_licence_layers"]["rows"]}["copy.ccel_anf01_pdf"] == "personal_use"
+    r = results["q_standing_by_tradition"]
+    assert r["status"] == "disputed" and r["node_labels"] == [] and all(len(v) >= 2 for v in r["claimants_per_position"].values())

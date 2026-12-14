@@ -29,6 +29,46 @@ from (citation, URL, publisher, date, checksum, licence) and links it to the wor
 reproduces, so custody runs from the ancient object to our copy. Its test graph and
 report are in `evaluation/custody/`.
 
+## Built on prior work
+
+The custody pack and the legacy map reconcile this ontology with earlier ontology and
+taxonomy work across the Logos repos (the scripture predicate registry, T450 edge
+proposals, governance node types and heresy classification, the logos-doctrine-genealogy
+verbs, the evidence-provenance spine, the translation-trust fields, the boundary
+literature PROVENANCE files, and the trust, photo and church-fathers archives). Each
+artifact has an id (`PW01` and on) in `PRIOR_WORK_RECONCILIATION.yaml`, with its
+disposition (adopted, partly adopted, mapped, out of scope, superseded or owner
+decision). Nothing is adopted silently: a term the pack did not adopt is mapped, or
+mapped to `none` with a stated reason. Three owner decisions are pending, each with its
+recommended option applied and reversible in one place: OD-1 (a position's standing is a
+dated claim, the `doctrinal_standing` qualifier on `receives` and `rejects`, never a node
+label), OD-2 (`condemns` is kept, tied to a Council or Decree, never exported as a
+genealogy edge) and OD-3 (the broad evangelical default profile is retired).
+
+## Legacy map format
+
+`legacy_term_map.yaml` (schema `logos_legacy_term_map.v1`, additive) lists `sources`
+(each with `id`, `path` and `artifact: PWnn`, which must exist in the reconciliation
+record), `terms` and optional `vocabularies`. A term entry has:
+
+| Key | Meaning |
+| --- | --- |
+| `legacy`, `source` | the legacy spelling and its source id |
+| `kind` | kind of the canonical target: `predicate`, `node_class`, `qualifier`, `qualifier_value` (needs `qualifier`), `facet_axis`, `facet_value` (needs `axis`), `node_property` |
+| `canonical`, `match` | the target and `exact`, `close`, `split` or `none`; `close` and `split` need a `note` |
+| `match: none` | `canonical` is null; `disposition` is one of `out_of_scope`, `stays_in_source_repo`, `core_gap_deferred`, `claimant_edge_only`, `verdict_name`, `derived_view`, `owner_decision`, `superseded`; a `note` says why |
+| `targets` | on a split: every target (a name in the same kind, or `{kind, id}`); `canonical` is the first |
+| `direction: inverse` | predicates only: the legacy verb reads the other way round |
+| `do_not_export`, `decision_ref` | never exported as an edge verb; the owner decision it depends on (`OD-n`) |
+| `legacy_kind` | free label: `field`, `verb`, `node_type`, `enum_value`, `record_type`, `tag` |
+
+An entry is unique by (`legacy`, `source`, `qualifier`, `axis`). A `vocabularies` entry
+(`id`, `source`, `field`, `values`) requires a term entry for every listed value, so a
+whole source vocabulary is covered. `python scripts/validate_ontology_core.py
+--crosswalk <qualifier-or-axis>` prints a canonical value set against the legacy values
+of each source (for example `rights_class` or `assertion_mode`); the tables are generated,
+not hand-kept.
+
 ## Evaluation
 
 `evaluation/` holds the goals, 71 real-user queries, 44 hand-judged search queries and the

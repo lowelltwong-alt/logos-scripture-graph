@@ -229,9 +229,13 @@ def _mini_pack():
             {"id": "condemns", "inverse": "isCondemnedBy", "domain": ["Decree"], "range": ["Scribe"],
              "lane": "orthodox_creedal_theology", "risk": "high", "status": "proposed",
              "scholarly_label": "condemnation", "definition": "A formal act against a person.",
-             "decision_rule": "Record the act and issuer.", "example": "A decree names a scribe.",
-             "not_example": "Saying the scribe was wrong.",
-             "required_qualifiers": q + ["claimant"]},
+             "decision_rule": "Record the act and issuer. Use asserted_by_source or reviewed_semantic only, never a model candidate.",
+             "example": "A decree names a scribe.", "not_example": "Saying the scribe was wrong.",
+             "do_not_export": True, "required_qualifiers": q + ["claimant"]},
+            {"id": "issues", "inverse": "isIssuedBy", "domain": ["Agent"], "range": ["Decree"],
+             "lane": "historical_cultural_reception", "risk": "low", "status": "proposed",
+             "scholarly_label": "issued", "definition": "An authority issued a decree.",
+             "required_qualifiers": list(q)},
         ],
         "entity_facet_axes": [
             {"id": "mini_format", "applies_to": ["Scribe"], "values": ["lay", "monastic"]},
@@ -245,7 +249,7 @@ def _mini_pack():
              "needs": ["Scribe", "Repository", "copiedBy", "keptAt", "mini_format", "mini_note"],
              "expect": "answer"},
             {"id": "MIQ02", "discipline": "mini_studies", "question": "What was condemned?",
-             "needs": ["Decree", "condemns", "claimant"], "expect": "keep_apart",
+             "needs": ["Decree", "condemns", "issues", "claimant"], "expect": "keep_apart",
              "note": "The act and the truth of the charge stay separate."},
         ],
     }
@@ -460,7 +464,8 @@ def test_mini_pack_with_provenance_is_valid(reg, pack):
 def test_live_custody_pack_declares_provenance(reg):
     live = dict(v.load_packs())["custody.pack.yaml"]
     assert live["provenance"]["copy_class"] == "SourceCopy"
-    assert "sha256" in live["required_node_properties"]["SourceCopy"]
+    assert "copy_status" in live["required_node_properties"]["SourceCopy"]
+    assert "sha256" in live["conditional_required_node_properties"][0]["require"]
     assert live["node_property_types"]["sha256"] == "sha256_hex"
     for p in live["predicates"]:
         assert {"assertion_mode", "evidence_ref"} <= set(p["required_qualifiers"]), p["id"]
@@ -519,7 +524,7 @@ def test_near_collision_with_earlier_pack_rejected(reg, pack):
         (lambda p: p["required_node_properties"].update(Decree=["mini_cite", "no_such_prop"]), "not a node property"),
         (lambda p: p["required_node_properties"].update(Scribe=["mini_access"]), "facet axis applying to Scribe"),
         (lambda p: p.update(required_node_properties=["mini_cite"]), "must map a class"),
-        (lambda p: p["node_property_types"].update(mini_hash="md5_hex"), "unknown type"),
+        (lambda p: p["node_property_types"].update(mini_hash="nonsense_type"), "unknown type"),
         (lambda p: p["node_property_types"].update(no_such_prop="https_url"), "is not a node property"),
         (lambda p: p["provenance"].pop("access_axis"), "provenance needs"),
         (lambda p: p["provenance"].update(copy_class="Spaceship"), "copy_class"),
@@ -604,3 +609,275 @@ def test_every_adapter_carries_provenance_and_unverified_ones_map_nothing():
 def test_main_reports_unverified_adapters(capsys):
     assert v.main([]) == 0
     assert "Adapters not verified against upstream: 29 of 29" in capsys.readouterr().out
+
+
+# ---------------------------------------------------------------------------
+# Custody reconciliation (T990): legacy map format, node properties, standing, condemns.
+# ---------------------------------------------------------------------------
+
+def _legacy_errors(lm, reg, reconciliation=None):
+    rep = v.Report()
+    v.validate_legacy_map(lm, reg, rep, reconciliation=reconciliation)
+    return rep.errors
+
+
+def _mini_lm(**term):
+    """A small valid legacy map in the new format; `term` updates its single term."""
+    entry = {"legacy": "x", "source": "s1", "kind": "predicate", "canonical": "quotesFrom", "match": "exact"}
+    entry.update(term)
+    return {"non_authorizing": True, "sources": [{"id": "s1", "path": "r:p", "artifact": "PW01"}],
+            "terms": [entry]}
+
+
+def test_new_format_legacy_map_is_valid(reg):
+    assert _legacy_errors(_mini_lm(), reg) == []
+
+
+@pytest.mark.parametrize(
+    "term, message",
+    [
+        ({"kind": "node_property", "canonical": "no_such_prop"}, "is not a node_property"),
+        ({"kind": "facet_axis", "canonical": "no_such_axis"}, "is not a facet_axis"),
+        ({"kind": "facet_value", "axis": "event_type", "canonical": "no_such_value"}, "is not a value of facet axis"),
+        ({"kind": "facet_value", "canonical": "healing"}, "is not a facet axis"),
+        ({"kind": "qualifier", "canonical": "no_such_q"}, "is not a qualifier"),
+        ({"kind": "qualifier_value", "canonical": "high"}, "is not a value of qualifier"),
+        ({"legacy_kind": "wibble"}, "bad legacy_kind"),
+        ({"direction": "forward"}, "direction must be"),
+        ({"kind": "node_class", "canonical": "Person", "direction": "inverse"}, "only on a predicate"),
+        ({"decision_ref": "OD-x"}, "not a known owner decision"),
+        ({"do_not_export": "yes"}, "do_not_export"),
+        ({"match": "none"}, "canonical null"),
+        ({"match": "none", "canonical": None}, "needs a disposition"),
+        ({"match": "none", "canonical": None, "disposition": "whatever", "note": "n"}, "needs a disposition"),
+        ({"match": "none", "canonical": None, "disposition": "out_of_scope"}, "needs a note"),
+        ({"match": "split", "note": "n", "targets": ["quotesFrom"]}, "at least two"),
+        ({"match": "split", "note": "n", "targets": ["quotesFrom", "noSuchVerb"]}, "target"),
+        ({"match": "split", "note": "n", "targets": ["alludesTo", "quotesFrom"]}, "first target"),
+        ({"match": "exact", "targets": ["quotesFrom", "alludesTo"]}, "need match split"),
+        ({"disposition": "out_of_scope"}, "only for match none"),
+        ({"match": "fuzzy"}, "bad match"),
+    ],
+)
+def test_legacy_map_new_rule_failures(reg, term, message):
+    errors = _legacy_errors(_mini_lm(**term), reg)
+    assert any(message in e for e in errors), errors
+
+
+def test_legacy_map_new_rule_passes(reg):
+    ok = [
+        _mini_lm(kind="node_property", canonical="preferred_label", legacy_kind="field"),
+        _mini_lm(kind="facet_axis", canonical="event_type"),
+        _mini_lm(kind="facet_value", axis="event_type", canonical="healing", legacy_kind="enum_value"),
+        _mini_lm(kind="qualifier", canonical="claimant"),
+        _mini_lm(kind="qualifier_value", qualifier="confidence", canonical="high"),
+        _mini_lm(direction="inverse", do_not_export=True, decision_ref="OD-2"),
+        _mini_lm(match="none", canonical=None, disposition="verdict_name", note="n"),
+        _mini_lm(match="split", note="n", targets=["quotesFrom", {"kind": "node_class", "id": "Person"}]),
+    ]
+    for lm in ok:
+        assert _legacy_errors(lm, reg) == [], lm
+
+
+def test_legacy_map_duplicate_key_includes_qualifier_and_axis(reg):
+    lm = _mini_lm(kind="facet_value", axis="event_type", canonical="healing")
+    lm["terms"].append(dict(lm["terms"][0], axis="word_class", canonical="noun"))
+    assert not any("duplicate" in e for e in _legacy_errors(lm, reg))
+    lm["terms"].append(dict(lm["terms"][0]))
+    assert any("duplicate" in e for e in _legacy_errors(lm, reg))
+
+
+def test_legacy_source_artifact_rules(reg):
+    lm = _mini_lm()
+    assert _legacy_errors(lm, reg, ({"PW01"}, set())) == []
+    assert any("missing from the reconciliation" in e for e in _legacy_errors(lm, reg, ({"PW02"}, set())))
+    del lm["sources"][0]["artifact"]
+    assert any("needs artifact" in e for e in _legacy_errors(lm, reg))
+    lm["sources"][0]["artifact"] = "W1"
+    assert any("needs artifact" in e for e in _legacy_errors(lm, reg))
+
+
+def test_legacy_decision_ref_checked_against_record(reg):
+    lm = _mini_lm(decision_ref="OD-2")
+    assert _legacy_errors(lm, reg, ({"PW01"}, {"OD-2"})) == []
+    assert any("OD-2" in e for e in _legacy_errors(lm, reg, ({"PW01"}, {"OD-1"})))
+
+
+def test_reconciliation_ids_read_only_when_file_exists(tmp_path):
+    assert v.reconciliation_ids(tmp_path / "missing.yaml") is None
+    f = tmp_path / "r.yaml"
+    f.write_text("artifacts: [{id: PW01}]\nowner_decisions: [{id: OD-1}]\n", encoding="utf-8")
+    assert v.reconciliation_ids(f) == ({"PW01"}, {"OD-1"})
+
+
+def test_vocabulary_needs_a_term_for_every_value(reg):
+    lm = _mini_lm()
+    lm["vocabularies"] = [{"id": "v1", "source": "s1", "field": "verbs", "values": ["x"]}]
+    assert _legacy_errors(lm, reg) == []
+    lm["vocabularies"][0]["values"] = ["x", "y"]
+    assert any("value 'y' has no term entry" in e for e in _legacy_errors(lm, reg))
+    lm["vocabularies"][0].update(values=["x"], source="nope")
+    assert any("unknown source" in e for e in _legacy_errors(lm, reg))
+
+
+def test_crosswalk_prints_canonical_against_legacy_by_source(reg):
+    lm = _mini_lm(kind="qualifier_value", qualifier="assertion_mode", canonical="asserted_by_source", legacy="asserted_textual")
+    lm["terms"].append({"legacy": "foo", "source": "s1", "kind": "qualifier_value", "qualifier": "assertion_mode",
+                        "match": "none", "canonical": None, "disposition": "out_of_scope", "note": "n"})
+    rows = dict(v.crosswalk(lm, reg, "assertion_mode"))
+    assert rows["asserted_by_source"] == {"s1": ["asserted_textual"]}
+    assert rows["(none: out_of_scope)"] == {"s1": ["foo"]}
+    assert "| assertion_mode | s1 |" in v.format_crosswalk("assertion_mode", list(rows.items()))
+
+
+def test_crosswalk_cli(capsys):
+    assert v.main(["--crosswalk", "rights_class"]) == 0
+    assert "Crosswalk for rights_class" in capsys.readouterr().out
+    assert v.main(["--crosswalk", "no_such_thing"]) == 1
+
+
+def test_term_index_has_node_properties_and_axis_values(reg, pack):
+    merged = v.merged_registry(reg, [pack])
+    idx = v.term_index(merged)
+    assert {"preferred_label", "mini_shelfmark"} <= idx["node_property"]
+    assert idx["axis_values"]["mini_format"] == {"lay", "monastic"}
+    assert idx["axis_values"]["textual_form"] is None
+
+
+def test_pack_question_may_name_node_property(reg, pack):
+    pack["competency_questions"][0]["needs"].append("mini_shelfmark")
+    assert _pack_errors(pack, reg) == []
+    pack["competency_questions"][0]["needs"].append("no_such_prop")
+    assert any("unknown term" in e for e in _pack_errors(pack, reg))
+
+
+def _with_conditional(p):
+    _with_provenance(p)
+    p["node_properties"] += ["mini_path", "mini_alt_path", "external_ids"]
+    p["entity_facet_axes"].append({"id": "mini_status", "applies_to": ["Decree"], "values": ["held", "planned"]})
+    p["conditional_required_node_properties"] = [
+        {"class": "Decree", "when": {"axis": "mini_status", "value": "held"},
+         "require": ["mini_hash"], "one_of": [["mini_path", "mini_alt_path"]]}]
+    p["node_property_values"] = {"mini_path": ["a_kind", "b_kind"]}
+    p["external_id_schemes"] = ["wikidata"]
+    return p
+
+
+def test_conditional_and_enum_keys_valid(reg, pack):
+    assert _pack_errors(_with_conditional(pack), reg) == []
+
+
+@pytest.mark.parametrize(
+    "mutate, message",
+    [
+        (lambda p: p["conditional_required_node_properties"][0].update({"class": "Spaceship"}), "not a node class"),
+        (lambda p: p["conditional_required_node_properties"][0]["when"].update(axis="no_axis"), "not a facet axis"),
+        (lambda p: p["conditional_required_node_properties"][0]["when"].update(axis="mini_format"), "does not apply to Decree"),
+        (lambda p: p["conditional_required_node_properties"][0]["when"].update(value="lost"), "not a value of mini_status"),
+        (lambda p: p["conditional_required_node_properties"][0].update(require=["no_prop"]), "not a node property"),
+        (lambda p: p["conditional_required_node_properties"][0].update(one_of=[["mini_path", "no_prop"]]), "not a node property"),
+        (lambda p: p["conditional_required_node_properties"][0].update(one_of=[[]]), "non-empty lists"),
+        (lambda p: p["conditional_required_node_properties"][0].update(require=[], one_of=[]), "needs require or one_of"),
+        (lambda p: p.update(conditional_required_node_properties="x"), "must be a list"),
+        (lambda p: p["node_property_values"].update(no_prop=["a"]), "is not a node property"),
+        (lambda p: p["node_property_values"].update(mini_path=["a", "a"]), "without duplicates"),
+        (lambda p: p["node_property_values"].update(mini_path=["Bad Value"]), "snake_case"),
+        (lambda p: p.update(external_id_schemes=["Not-Snake"]), "snake_case"),
+        (lambda p: p.update(external_id_schemes=["a", "a"]), "without duplicates"),
+        (lambda p: p["node_property_types"].update(mini_path="file_list_x"), "unknown type"),
+    ],
+)
+def test_conditional_and_enum_key_failures(reg, pack, mutate, message):
+    _with_conditional(pack)
+    mutate(pack)
+    errors = _pack_errors(pack, reg)
+    assert any(message in e for e in errors), errors
+
+
+def test_new_property_types_accepted(reg, pack):
+    _with_provenance(pack)
+    pack["node_properties"] += ["mini_flag", "mini_count", "mini_files"]
+    pack["node_property_types"].update(mini_flag="boolean", mini_count="integer", mini_files="file_list")
+    assert _pack_errors(pack, reg) == []
+
+
+def _standing_pack(p):
+    p["qualifiers"]["doctrinal_standing"] = {"status": "proposed", "claimant_bound": True,
+                                             "values": ["orthodox_core", "heterodox"]}
+    q = ["assertion_mode", "evidence_ref", "claimant", "valid_during"]
+    p["node_classes"].append({"id": "Position", "layer": "interpretation_and_theology", "status": "proposed",
+                              "definition": "A DoctrinalPosition stand-in."})
+    p["node_classes"].append({"id": "Body", "layer": "world_of_the_text", "broader": "PeopleGroup",
+                              "status": "proposed", "definition": "A body."})
+    for pid, inv in (("receives", "isReceivedBy"), ("rejects", "isRejectedBy")):
+        p["predicates"].append(
+            {"id": pid, "inverse": inv, "domain": ["Body"], "range": ["Position", "DoctrinalPosition"][:1],
+             "lane": "orthodox_creedal_theology", "risk": "high", "status": "proposed", "scholarly_label": pid,
+             "definition": "A body takes a stance.", "decision_rule": "dated claim", "example": "e",
+             "not_example": "n", "time_indexed": True, "required_qualifiers": list(q),
+             "allowed_qualifiers": ["doctrinal_standing"],
+             "qualifier_requires": {"doctrinal_standing": ["claimant", "tradition_scope", "evidence_ref"]}})
+    p["competency_questions"][0]["needs"] += ["Position", "Body", "receives", "rejects", "doctrinal_standing"]
+    return p
+
+
+def test_standing_on_receives_and_rejects_is_valid(reg, pack):
+    errors = _pack_errors(_standing_pack(pack), reg)
+    # the stand-in range is not named DoctrinalPosition, so only that rule fires
+    assert [e for e in errors if "DoctrinalPosition" not in e] == [], errors
+
+
+@pytest.mark.parametrize(
+    "mutate, message",
+    [
+        (lambda p: p["qualifiers"]["doctrinal_standing"].update(claimant_bound=False), "claimant_bound"),
+        (lambda p: p["node_properties"].append("doctrinal_standing"), "may not be a node property"),
+        (lambda p: p["entity_facet_axes"].append({"id": "doctrinal_standing", "applies_to": ["Scribe"], "values": ["a"]}),
+         "may not be a facet axis"),
+        (lambda p: p["entity_facet_axes"][0].update(values=["lay", "orthodox_core"]), "never facet values"),
+        (lambda p: p.update(node_property_values={"mini_shelfmark": ["heterodox"]}), "never node property values"),
+        (lambda p: _mini_pred(p, "copiedBy").update(allowed_qualifiers=["doctrinal_standing"]), "only on receives and rejects"),
+        (lambda p: _mini_pred(p, "rejects").update(qualifier_requires={"doctrinal_standing": ["claimant"]}), "must include"),
+        (lambda p: _mini_pred(p, "receives").update(required_qualifiers=["assertion_mode", "evidence_ref", "valid_during"]),
+         "claimant"),
+        (lambda p: _mini_pred(p, "rejects").update(allowed_qualifiers=["no_such_q"]), "unknown qualifier"),
+    ],
+)
+def test_standing_rule_failures(reg, pack, mutate, message):
+    _standing_pack(pack)
+    mutate(pack)
+    errors = _pack_errors(pack, reg)
+    assert any(message in e for e in errors), errors
+
+
+@pytest.mark.parametrize(
+    "mutate, message",
+    [
+        (_pred_set("condemns", domain=["Decree", "Scribe"]), "Council or Decree only"),
+        (_pred_set("condemns", do_not_export=False), "do_not_export must be true"),
+        (_pred_set("condemns", decision_rule="Record the act."), "limit assertion_mode"),
+        (_pred_set("issues", domain=["Council"]), "predicate issues"),
+        (_pred_set("issues", range=["Repository"]), "predicate issues"),
+    ],
+)
+def test_condemns_rule_failures(reg, pack, mutate, message):
+    mutate(pack)
+    errors = _pack_errors(pack, reg)
+    assert any(message in e for e in errors), errors
+
+
+def test_condemns_rule_passes_on_mini_pack(reg, pack):
+    assert _pack_errors(pack, reg) == []
+
+
+def test_live_custody_pack_reconciliation_keys(reg):
+    live = dict(v.load_packs())["custody.pack.yaml"]
+    preds = {p["id"]: p for p in live["predicates"]}
+    assert preds["keptAt"]["domain"] == ["Manuscript", "Artifact"]
+    assert set(preds["hostedBy"]["domain"]) == {"ManuscriptImage", "Facsimile", "SourceCopy"}
+    assert preds["copyOf"]["required_qualifiers"][-1] == "copy_method"
+    assert set(preds["condemns"]["domain"]) == {"Council", "Decree"}
+    assert preds["condemns"]["do_not_export"] is True
+    assert live["qualifiers"]["doctrinal_standing"]["claimant_bound"] is True
+    assert "rights_class" in {a["id"] for a in live["entity_facet_axes"]}
+    assert "orthodoxy_status" not in live.get("node_properties", [])

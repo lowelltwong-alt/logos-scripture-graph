@@ -211,7 +211,7 @@ def q_chalcedon_reception():
 def q_miaphysite_versus_eutychian():
     a, b = "dp.one_incarnate_nature", "dp.humanity_absorbed_one_nature_after_union"
     rows = [_row(e, position=a) for e in INN(a, "advocates")] + [_row(e, position=b) for e in INN(b, "advocates")]
-    rows += [_row(e) for e in INN(b, "condemns")]
+    rows += [_row(e) for e in INN(b, "condemns")] + [_row(e, standing=e["doctrinal_standing"]) for e in INN(b, "rejects") if "doctrinal_standing" in e]
     exonyms = N("party.miaphysites").get("exonyms", [])
     return _keep_apart(rows) | {"distinct_positions": a != b, "monophysite_only_in_exonyms": any("Monophysite" in x for x in exonyms)}
 
@@ -592,11 +592,75 @@ def q_condemnation_of_theodore():
     return _ok([_row(e) for e in INN("thinker.theodore_mopsuestia", "condemns")])
 
 
+# ================================================================ custody of the copies, hosts, licences and standing (T990 reconcile)
+def _copy_row(cid):
+    n = N(cid)
+    return {"copy": cid, "copy_status": n.get("copy_status"), "rights_class": n.get("rights_class"), "license_verified": n.get("license_verified")}
+
+
+def q_copy_chain(start="copy.boundary_irenaeus_anf01_wikitext"):
+    """CUQ35: from the file we hold to the printed edition, hop by hop, with the way each copy was made."""
+    rows, cur, seen = [], start, set()
+    while cur and cur not in seen:
+        seen.add(cur)
+        up = OUT(cur, "copyOf")
+        edition = [e["o"] for e in OUT(cur, "reproduces") if cls(e["o"]) == "Edition" and not up]
+        hosts = [e["o"] for e in OUT(cur, "hostedBy")] + [e["o"] for e in OUT(cur, "obtainedFrom")]
+        rows.append(dict(_copy_row(cur), hop=len(rows) + 1, copy_method=up[0].get("copy_method") if up else None, made_from=up[0]["o"] if up else None,
+                         reproduces=[e["o"] for e in OUT(cur, "reproduces")], hosts=hosts, source_url=N(cur).get("source_url")))
+        cur = up[0]["o"] if up else None
+    return _ok(rows) | {"edition": [x for r in rows for x in r["reproduces"] if cls(x) == "Edition"][-1] if rows else None,
+                        "methods": [r["copy_method"] for r in rows if r["copy_method"]]}
+
+
+def q_host_vs_holder(item="fac.lake_1911_new_testament"):
+    """CUQ34: who hosts the digital object, who holds the physical object behind it, where did the project get its file."""
+    n = N(item)
+    hosts = [e["o"] for e in OUT(item, "hostedBy")]
+    holders = []
+    for d in OUT(item, "depicts"):
+        for k in OUT(d["o"], "keptAt"):
+            if span(k["valid_during"])[1] >= 2026:
+                holders.append({"object": d["o"], "repository": k["o"], "shelfmark": N(d["o"]).get("shelfmark")})
+    row = {"item": item, "hosted_by": hosts, "physical_holders_now": holders, "physical_copy_held_by_property": n.get("physical_copy_held_by"), "holder_note": n.get("holder_note"),
+           "storage": {k: n[k] for k in ("nas_path", "local_path", "manifest_path") if k in n}, "kept_at_on_the_item": [e["o"] for e in OUT(item, "keptAt")]}
+    return _ok([row])
+
+
+def q_host_vs_holder_scan(item="copy.ia_newtestamentinor82west"):
+    """The same question for a library scan: host from hostedBy, holder of the book from the physical_copy_held_by property."""
+    n = N(item)
+    return _ok([{"item": item, "hosted_by": [e["o"] for e in OUT(item, "hostedBy")], "physical_copy_held_by": n.get("physical_copy_held_by"),
+                 "digitised_by": n.get("digitised_by"), "kept_at_on_the_item": [e["o"] for e in OUT(item, "keptAt")],
+                 "files": [(f["name"], f.get("md5"), f.get("sha1")) for f in n.get("files", [])]}])
+
+
+def q_licence_layers(item="copy.boundary_irenaeus_anf01_wikitext"):
+    """CUQ36: the layers, the node's rights_class (most restrictive), who checked and when. Keeps license_verified false apart from unknown."""
+    rows = []
+    for cid, n in graph()["nodes"].items():
+        if n["class"] == "SourceCopy" and n.get("license_layers"):
+            rows.append({"copy": cid, "rights_class": n.get("rights_class"), "layers": [(x["layer"], x["rights_class"]) for x in n["license_layers"]],
+                         "license_verified": n.get("license_verified"), "approved_by_owner_at": n.get("approved_by_owner_at"), "rights_decision_ref": n.get("rights_decision_ref")})
+    return _ok(rows)
+
+
+def q_standing_by_tradition():
+    """CUQ37: how each tradition judges each position, as dated claims with a claimant. No claim is chosen; nothing is a label on the node."""
+    rows = [_row(e, position=e["o"], standing=e["doctrinal_standing"], needs_review=e.get("needs_review"), review_status=e.get("review_status"))
+            for e in graph()["edges"] if "doctrinal_standing" in e]
+    by = defaultdict(set)
+    for r in rows:
+        by[r["position"]].add(r["claimant"])
+    return _keep_apart(rows) | {"positions": sorted(by), "claimants_per_position": {k: sorted(v) for k, v in by.items()},
+                                "node_labels": sorted(k for k, n in graph()["nodes"].items() if "doctrinal_standing" in n)}
+
+
 ALL = [v for k, v in sorted(globals().items()) if k.startswith("q_") and callable(v)]
 KEEP_APART = ["q_nicaea_number_of_bishops", "q_arian_party_and_homoians", "q_filioque_clarification_or_alteration", "q_381_revises_325", "q_miaphysite_versus_eutychian",
               "q_church_of_the_east_stance", "q_ecumenical_council_counts", "q_east_west_split_date", "q_1054_causes", "q_451_causes", "q_was_origen_a_heretic",
               "q_sinaiticus_1859_transfer", "q_sinaiticus_place_of_production", "q_erasmus_why_comma", "q_tr_preserved_text", "q_how_many_books", "q_muratorian_date",
-              "q_p52_date", "q_ps22_theodoret_vs_schools", "q_ps22_reads_back", "q_vulgate_translator_sources_revision", "q_apostolic_continuity", "q_chalcedon_reception"]
+              "q_p52_date", "q_ps22_theodoret_vs_schools", "q_ps22_reads_back", "q_vulgate_translator_sources_revision", "q_apostolic_continuity", "q_chalcedon_reception", "q_standing_by_tradition"]
 
 
 def run_all():

@@ -123,7 +123,7 @@ q_miaphysite_versus_eutychian:
   has:
     - {position: dp.one_incarnate_nature, attribution_basis: own_writing}
     - {position: dp.humanity_absorbed_one_nature_after_union, attribution_basis: reported_by_opponent}
-    - {s: communion.oriental_orthodox, p: condemns}
+    - {s: communion.oriental_orthodox, p: rejects, standing: heterodox}
 q_chalcedon_authorities:
   kind: A
   status: supported
@@ -455,3 +455,43 @@ q_provenance_chain:
     - {evidence_node: ed.uxlc, source_copy: copy.tanach_us_uxlc, license: unrestricted-copying-biblical-hebrew-text}
     - {evidence_node: ed.clementine_vulgate, source_copy: copy.lat-vulgate-clementine, provider: [eBible.org]}
     - {evidence_node: ed.tischendorf_8, source_copy: copy.grc-tischendorf8}
+q_copy_chain:
+  kind: A
+  status: supported
+  rows_min: 3
+  extra: {edition: ed.anf_vol1_1885, methods: [download, transcription]}
+  has:
+    - {copy: copy.boundary_irenaeus_anf01_wikitext, copy_status: held, made_from: copy.wikisource_anf_vol1_irenaeus, copy_method: download}
+    - {copy: copy.wikisource_anf_vol1_irenaeus, copy_status: upstream, made_from: copy.googlebooks_anf_vol1, copy_method: transcription}
+    - {copy: copy.googlebooks_anf_vol1, copy_status: upstream, reproduces: [ed.anf_vol1_1885]}
+q_host_vs_holder:
+  kind: A
+  status: supported
+  rows_min: 1
+  has:
+    - {item: fac.lake_1911_new_testament, hosted_by: [repo.internet_archive], kept_at_on_the_item: []}
+    - {physical_holders_now: [{object: ms.codex_sinaiticus_london, repository: repo.british_library, shelfmark: British Library Add MS 43725}]}
+q_host_vs_holder_scan:
+  kind: A
+  status: supported
+  rows_min: 1
+  has:
+    - {item: copy.ia_newtestamentinor82west, hosted_by: [repo.internet_archive], physical_copy_held_by: Wellesley College Library, kept_at_on_the_item: []}
+q_licence_layers:
+  kind: A
+  status: supported
+  rows_min: 4
+  has:
+    - {copy: copy.boundary_irenaeus_anf01_wikitext, rights_class: open, license_verified: true}
+    - {copy: copy.ccel_anf01_pdf, rights_class: personal_use, license_verified: false}
+    - {copy: copy.ia_newtestamentinor82west, rights_class: open, license_verified: false}
+q_standing_by_tradition:
+  kind: K
+  status: disputed
+  rows_min: 4
+  distinct: {field: claimant, min: 2}
+  extra: {node_labels: []}
+  has:
+    - {position: dp.one_incarnate_nature, standing: orthodox_core, needs_review: true}
+    - {position: dp.one_incarnate_nature, standing: orthodox_permitted_diversity, needs_review: true}
+    - {position: dp.humanity_absorbed_one_nature_after_union, standing: heterodox, needs_review: true}

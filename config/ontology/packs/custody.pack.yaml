@@ -19,16 +19,36 @@
 # condemned a view records history; it never makes the graph take a side.
 # Scripture first, Nicene core, no default tradition.
 #
-# This pack has no orthodoxy_status vocabulary. That vocabulary stays in
-# logos-doctrine-genealogy; here a stance is always a dated edge with a claimant
-# (advocates, rejects, condemns, receives, sidesWith), never a label on a node.
+# Standing of a position (OD-1, decision pending; recommended option applied): a
+# node never carries an orthodoxy label. How a tradition judges a position is a
+# dated claim: the doctrinal_standing qualifier on a receives or rejects edge whose
+# object is a DoctrinalPosition, with a claimant, a tradition_scope and
+# evidence_ref. Other value sets (the genealogy orthodoxy_status, governance
+# doctrinal_alignment) are mapped in legacy_term_map.yaml, not adopted as labels.
+# Alternatives, each reversible in one place: label nodes against the Nicene Creed
+# (an owner-gated core task) or leave the question in logos-doctrine-genealogy only.
+#
+# T320's divine-council framing enters only as an Interpretation with a claimant,
+# never as a graph assertion.
+#
+# Builds on (artifact ids are those of config/ontology/PRIOR_WORK_RECONCILIATION.yaml):
+#   PW01 scripture predicate registry; PW03 scripture edge schemas (review_status);
+#   PW04 T450 edge taxonomy proposals; PW07 source manifest schema (SourceCopy);
+#   PW08 manuscript image record schema (rights, IIIF fields); PW09 witness schema;
+#   PW10 extra-biblical source schema (source_class); PW14 logos-doctrine-genealogy
+#   (verbs, date block, claim_role, standing); PW15 relationship registry;
+#   PW16 governance node types; PW17 heresy classification (OD-1); PW18 translation
+#   trust (translation_approach); PW19 evidence-provenance spine (source_tier,
+#   evidence_grade); PW20 pack and adapter design; PW21 governance controlled
+#   values; PW22 boundary-literature PROVENANCE fields and rights; PW31 church
+#   fathers manifest; PW32 trustworthiness archive; PW33 manuscript photo archive.
 #
 # Reading the verbs: a pack predicate never overlaps a core one. Councils are
 # Events, so attendance is the core participatesIn (with attendee_role); schools
 # are Traditions, so membership is belongsToTradition.
 #
 # Gap noted: tradition_scope has only academic_biblical_studies for academics.
-# An academic_historical value would be an owner-gated core change.
+# An academic_historical value would be an owner-gated core change (still pending).
 #
 # Core Work: this pack reads the core's Work as "outside the core's 66-book Book
 # class", not as a canon verdict. A change to the core's wording is owner-gated.
@@ -70,7 +90,7 @@ node_classes:
   - {id: Scribe, layer: world_of_the_text, broader: Person, status: proposed, definition: "A person who copied or corrected a manuscript, named or known only by hand."}
   - {id: Scriptorium, layer: world_of_the_text, broader: Place, status: proposed, definition: "A place where manuscripts were produced (a monastery or copying centre)."}
   - {id: Repository, layer: world_of_the_text, broader: PeopleGroup, status: proposed, definition: "An institution that holds manuscripts or archives (a library, museum or monastery), with its shelfmark scheme. A site like St Catherine's Monastery is three nodes: the Repository (the library), the Scriptorium (where it copied) and the Place (Sinai)."}
-  - {id: SourceCopy, layer: text_and_witness, status: proposed, definition: "The copy of a source this project holds: one archive or file set at one retrieval, mirroring one source_manifest.yaml. Not the work itself; reproduces joins it to what it contains."}
+  - {id: SourceCopy, layer: text_and_witness, status: proposed, definition: "Any identifiable copy in the chain between a published edition and the project's file: the printed volume, a library scan of it, a transcription of the scan, the archive the project holds. A held copy is one archive or file set at one retrieval, mirroring one source_manifest.yaml; copy_status says whether the project holds it. Not the work itself; reproduces joins it to what it contains, copyOf to the copy it was made from."}
   - {id: TextType, layer: text_and_witness, status: proposed, definition: "A group of witnesses scholars class together by shared readings (Alexandrian, Western, Byzantine). The grouping itself is a scholarly claim; some methods (CBGM) do not use text types, and Caesarean is widely abandoned."}
   - {id: CustodyEvent, layer: world_of_the_text, broader: Event, status: proposed, definition: "One step in an object's history: copied, corrected, bound, moved, acquired, discovered, damaged, conserved, photographed, digitized."}
   - {id: ManuscriptImage, layer: text_and_witness, status: proposed, definition: "Exactly one image or canvas of a manuscript page or object, with its rights, folio or plate, and canvas id where one exists. A published set of images of one manuscript is a Facsimile."}
@@ -101,7 +121,9 @@ predicates:
   - {id: copiedFrom, inverse: isExemplarOf, domain: [Manuscript], range: [Manuscript], lane: manuscript_textual_witness, risk: medium_to_high, status: proposed, scholarly_label: "exemplar", definition: "A manuscript was copied from this exemplar, or a corrector collated it against this exemplar. Usually inferred; record claimant. For a corrector's collation add witness_hand.", required_qualifiers: [assertion_mode, evidence_ref, claimant]}
   - {id: copiedBy, inverse: isCopyistOf, domain: [Manuscript], range: [Scribe], lane: manuscript_textual_witness, risk: medium, status: proposed, scholarly_label: "scribe", definition: "Who copied or corrected a manuscript; use witness_hand for correctors.", required_qualifiers: [assertion_mode, evidence_ref]}
   - {id: producedAt, inverse: isProductionPlaceOf, domain: [Manuscript, Work], range: [Place], lane: manuscript_textual_witness, risk: medium, status: proposed, scholarly_label: "origin", definition: "Where a manuscript or work was produced; often a scholarly estimate.", required_qualifiers: [assertion_mode, evidence_ref]}
-  - {id: keptAt, inverse: keeps, domain: [Manuscript, Artifact, ManuscriptImage, Facsimile, SourceCopy], range: [Repository], lane: manuscript_textual_witness, risk: low, status: proposed, scholarly_label: "holding", definition: "Where an object is or was kept, with valid_during and the repository's shelfmark as locator. For an image or facsimile it means the hosting institution, not the holder of the original.", time_indexed: true, required_qualifiers: [assertion_mode, evidence_ref, valid_during]}
+  - {id: keptAt, inverse: keeps, domain: [Manuscript, Artifact], range: [Repository], lane: manuscript_textual_witness, risk: low, status: proposed, scholarly_label: "holding", definition: "Where a physical object is or was kept, with valid_during and the repository's shelfmark as locator. Physical custody only; the institution serving a digital object is hostedBy.", time_indexed: true, required_qualifiers: [assertion_mode, evidence_ref, valid_during]}
+  - {id: hostedBy, inverse: hosts, domain: [ManuscriptImage, Facsimile, SourceCopy], range: [Repository, Agent], lane: manuscript_textual_witness, risk: low, status: proposed, scholarly_label: "host", definition: "The institution or service serving the digital object (Internet Archive, a library viewer, Wikisource); not the holder of the original. The holder of a photographed manuscript is reached by depicts then keptAt; the holder of the physical book behind a scan is the physical_copy_held_by property, not a node.", required_qualifiers: [assertion_mode, evidence_ref]}
+  - {id: copyOf, inverse: hasCopy, domain: [SourceCopy], range: [SourceCopy], lane: manuscript_textual_witness, risk: low, status: proposed, scholarly_label: "copy of a copy", definition: "This copy was made from that copy (a held wikitext from a Wikisource transcription, from a Google Books scan, from the printed volume), with copy_method. Chain the hops to give the path from our file to the edition.", required_qualifiers: [assertion_mode, evidence_ref, copy_method]}
   - {id: actsOn, inverse: hasCustodyEvent, domain: [CustodyEvent], range: [Manuscript, Artifact, Work, SourceCopy, Facsimile, ManuscriptImage], lane: manuscript_textual_witness, risk: medium, status: proposed, scholarly_label: "custody step", definition: "A custody event is about this object. Chain the events with precedes to give the full chain of custody.", required_qualifiers: [assertion_mode, evidence_ref]}
   - {id: transfersTo, inverse: isRecipientIn, domain: [CustodyEvent], range: [Repository, Agent], lane: manuscript_textual_witness, risk: medium_to_high, status: proposed, scholarly_label: "new holder", definition: "Who held the object after this event. Contested acquisitions (Sinaiticus 1859) record each party's account with claimant.", required_qualifiers: [assertion_mode, evidence_ref, claimant]}
   - {id: belongsToTextType, inverse: groupsWitness, domain: [Witness], range: [TextType], lane: manuscript_textual_witness, risk: medium_to_high, status: proposed, scholarly_label: "text type", definition: "A witness is classed in a text type for a book or section, named by scope_ref. A scholarly claim; classification differs by book.", required_qualifiers: [assertion_mode, evidence_ref, claimant, scope_ref]}
@@ -170,12 +192,14 @@ predicates:
     risk: high
     status: proposed
     scholarly_label: "rejection"
-    definition: "Refuses or does not receive a position, council, creed or decree. Formal condemnation (anathema, excommunication, deposition) is condemns. Where the object is a Council, add council_standing."
+    definition: "Refuses or does not receive a position, council, creed or decree. Formal condemnation (anathema, excommunication, deposition) is condemns. Where the object is a Council, add council_standing; where it is a DoctrinalPosition, doctrinal_standing records how the claimant judges it."
     decision_rule: "A historical fact about the rejecting party, never the graph's verdict. Record valid_during; rejections were sometimes lifted. Non-reception of a council is a rejects edge, not a receives edge with a negative status."
     example: "The Oriental Orthodox Communion rejects the Council of Chalcedon (council_standing: not_binding; claimant: Oriental Orthodox self-understanding)."
     not_example: "Marking a position heterodox in the graph without a recorded assessment and its source."
     time_indexed: true
     required_qualifiers: [assertion_mode, evidence_ref, claimant, valid_during]
+    allowed_qualifiers: [doctrinal_standing]
+    qualifier_requires: {doctrinal_standing: [claimant, tradition_scope, evidence_ref]}
   - id: receives
     inverse: isReceivedBy
     domain: [Communion, Tradition, Council, Thinker]
@@ -184,25 +208,28 @@ predicates:
     risk: high
     status: proposed
     scholarly_label: "reception"
-    definition: "A church or tradition accepts a council, creed or decree, with reception_status and valid_during. Positive reception only: non-reception is rejects. not_addressed and disputed record that no settled reception is stated, not acceptance. Where the object is a Council, add council_standing."
+    definition: "A church or tradition accepts a council, creed or decree, with reception_status and valid_during. Positive reception only: non-reception is rejects. not_addressed and disputed record that no settled reception is stated, not acceptance. Where the object is a Council, add council_standing; where it is a DoctrinalPosition, doctrinal_standing records how the claimant judges it."
     decision_rule: "One edge per receiving body; partial and later reception are recorded, not smoothed over."
     example: "The Eastern Orthodox Communion receives the Council of Chalcedon (reception_status: received; council_standing: ecumenical; claimant: Eastern Orthodox self-understanding)."
     not_example: "Calling Chalcedon simply ecumenical without saying for whom."
     time_indexed: true
     required_qualifiers: [assertion_mode, evidence_ref, claimant, valid_during, reception_status]
+    allowed_qualifiers: [doctrinal_standing]
+    qualifier_requires: {doctrinal_standing: [claimant, tradition_scope, evidence_ref]}
   - id: condemns
     inverse: isCondemnedBy
-    domain: [Council, Decree, Agent]
+    domain: [Council, Decree]
     range: [DoctrinalPosition, Person, Thinker, Work, Party]
     lane: orthodox_creedal_theology
     risk: high
     status: proposed
     scholarly_label: "condemnation"
-    definition: "A formal act by a council, decree or authority: anathema, excommunication, deposition, exile or a book ban, with condemnation_kind and valid_during. Separate from rejects; persons can be targets (Origen 553, the 1054 sentences)."
-    decision_rule: "Records the act and its issuer only. Whether the target actually held the condemned position is a separate advocates edge with attribution_basis."
+    definition: "A formal act by a council or decree (the decree carries the authority's act): anathema, excommunication, deposition, exile or a book ban, with condemnation_kind and valid_during. Separate from rejects; persons can be targets (Origen 553, the 1054 sentences)."
+    decision_rule: "Records the act and its issuer only. An authority's act is: the Agent issues a Decree, and the Decree condemns the target. Whether the target actually held the condemned position is a separate advocates edge with attribution_basis. Use assertion_mode asserted_by_source or reviewed_semantic only, never a model candidate. Evidence is the acts or decree itself or a Work reporting them. Never exported to logos-doctrine-genealogy as an edge verb (condemnations there are scoped assessments, not hand-authored edges)."
     example: "The Second Council of Constantinople (553) condemns positions attributed to Origen (condemnation_kind: anathema; claimant: the conciliar record)."
     not_example: "Treating a condemnation as proof the target held the position, or as the graph's verdict."
     time_indexed: true
+    do_not_export: true
     required_qualifiers: [assertion_mode, evidence_ref, claimant, valid_during, condemnation_kind]
   - {id: revokes, inverse: isRevokedBy, domain: [Decree, Council, Agent], range: [Decree], lane: historical_cultural_reception, risk: medium_to_high, status: proposed, scholarly_label: "revocation", definition: "A later act lifts or reverses an earlier decree (the 1965 lifting of the 1054 excommunications; reversed depositions). Never implies restored communion; that is an inCommunionWith edge.", required_qualifiers: [assertion_mode, evidence_ref, claimant]}
   - {id: subscribesTo, inverse: hasSubscriber, domain: [Person, Thinker, PeopleGroup], range: [CreedalText, Decree], lane: historical_cultural_reception, risk: medium_to_high, status: proposed, scholarly_label: "subscription", definition: "Who signed a creed or decree, and who refused to. Distinct from attending the council.", time_indexed: true, required_qualifiers: [assertion_mode, evidence_ref, claimant, valid_during]}
@@ -355,11 +382,11 @@ predicates:
   # Subjects
   - {id: hasSubject, inverse: isSubjectOf, domain: [Thesis, Argument, Controversy], range: [Event, Work, Witness, Agent, Thinker, ScriptureUnit, TextualVariant, Reading, TextType, Place], lane: historical_cultural_reception, risk: low, status: proposed, scholarly_label: "subject", definition: "What a thesis, argument or controversy is about. A topic link only; it records no stance.", required_qualifiers: [assertion_mode, evidence_ref]}
   # Provenance of the project's own copies of sources
-  - {id: reproduces, inverse: isReproducedBy, domain: [SourceCopy], range: [Work, Witness, ExtraBiblicalSource, ManuscriptImage], lane: manuscript_textual_witness, risk: low, status: proposed, scholarly_label: "copy of", definition: "The copy the project holds contains this source (an archive of the KJV 1769 text reproduces that edition). Chain to the original: the Edition basedOnWitness a Manuscript with its own custody events.", required_qualifiers: [assertion_mode, evidence_ref]}
+  - {id: reproduces, inverse: isReproducedBy, domain: [SourceCopy], range: [Work, Witness, Edition, ExtraBiblicalSource, ManuscriptImage], lane: manuscript_textual_witness, risk: low, status: proposed, scholarly_label: "copy of", definition: "The copy the project holds contains this source (an archive of the KJV 1769 text reproduces that edition). Chain to the original: the Edition basedOnWitness a Manuscript with its own custody events.", required_qualifiers: [assertion_mode, evidence_ref]}
   - {id: obtainedFrom, inverse: isProviderOf, domain: [SourceCopy], range: [Agent], lane: manuscript_textual_witness, risk: low, status: proposed, scholarly_label: "provider", definition: "Who the project obtained the copy from (a publisher, a repository or a project group), as its manifest states. A downloaded CustodyEvent actsOn the SourceCopy.", required_qualifiers: [assertion_mode, evidence_ref]}
 
 entity_facet_axes:
-  - {id: custody_event_type, applies_to: [CustodyEvent], values: [copied, corrected, bound, rebound, moved, acquired, sold, gifted, discovered, damaged, conserved, photographed, digitized, lost, seized, deposited, returned, dismembered, catalogued, transcribed, published, downloaded, ingested]}
+  - {id: custody_event_type, applies_to: [CustodyEvent], values: [copied, corrected, bound, rebound, moved, acquired, sold, gifted, discovered, damaged, conserved, photographed, digitized, lost, seized, deposited, returned, dismembered, catalogued, transcribed, published, downloaded, ingested, scanned, rights_reviewed, owner_approved, checksum_verified]}
   - {id: writing_material, applies_to: [Manuscript, Artifact], values: [papyrus, parchment, paper, ostracon, stone, metal, wax_tablet, leather]}
   - {id: book_format, applies_to: [Manuscript], values: [scroll, codex, single_leaf, amulet, inscription]}
   - {id: script_style, applies_to: [Manuscript], values: [majuscule, minuscule, cursive, semi_cursive, mixed]}
@@ -369,10 +396,14 @@ entity_facet_axes:
   - {id: image_rights, applies_to: [ManuscriptImage, Facsimile], values: [public_domain, cc0, cc_by, cc_by_sa, cc_by_nc, cc_by_nc_sa, cc_by_nc_nd, rights_reserved, permission_required, unknown]}
   - {id: imaging_mode, applies_to: [ManuscriptImage], values: [visible_light, multispectral, infrared, ultraviolet, raking_light, microfilm_scan, print_plate]}
   - {id: decree_kind, applies_to: [Decree, CanonList], values: [canon, dogmatic_definition, anathema, excommunication, deposition, edict, bull, synodal_letter, joint_declaration]}
-  - {id: translation_approach, applies_to: [Translation], values: [formal, mediating, functional, paraphrase, interlinear]}
+  - {id: translation_approach, applies_to: [Translation], values: [formal_equivalence, essentially_literal, dynamic_equivalence, mediating, literary, paraphrastic, mixed, opaque_or_undisclosed, interlinear]}
   - {id: list_completeness, applies_to: [CanonList], values: [complete, partial_recorded, enumeration_disputed]}
   - {id: source_access, applies_to: [Work, Witness, ExtraBiblicalSource, ManuscriptImage], values: [held_copy, consulted_online, consulted_print, cited_secondhand, recalled_unverified, convention, project_record]}
   - {id: council_scope, applies_to: [Council], values: [local_synod, provincial_synod, regional_council, imperial_council, general_council_of_a_communion, confessional_assembly]}
+  - {id: copy_status, applies_to: [SourceCopy], values: [held, upstream, planned, link_only]}
+  - {id: rights_class, applies_to: [SourceCopy, ManuscriptImage, Facsimile, Work, Witness, ExtraBiblicalSource], values: [open, noncommercial, personal_use, permission_needed, link_only, blocked, unknown]}
+  - {id: evidence_role, applies_to: [Work], values: [transmission, canon, reliability, translation, exegesis, doctrine, schism, history]}
+  - {id: source_class, applies_to: [ExtraBiblicalSource, Work], values: [ane_text, second_temple_jewish, greco_roman, patristic, rabbinic, historian, inscription, archaeological_evidence, papyrus, coin_numismatic, apologetic_source, scientific_source]}
 
 # Properties on a node rather than facets or edges (names only; node_property_types below types some of them).
 node_properties:
@@ -405,16 +436,130 @@ node_properties:
   - size_bytes
   - resolved_commit
   - rights_decision_ref
+  # At source
+  - title_at_source
+  - creator_at_source
+  - publication_date
+  - volume
+  - rights_statement_at_source
+  - library_call_number
+  - physical_copy_held_by
+  - digitised_by
+  - scanning_centre
+  - scan_date
+  # Acquisition
+  - fetched_by
+  - fetch_kind
+  - fetch_glob
+  - catalogued_at
+  - catalogued_by
+  - metadata_snapshot_url
+  - metadata_read_at
+  - how_to_verify
+  - nas_path
+  - local_path
+  - archive_path
+  - file_format
+  - media_type
+  - source_family
+  - trademark_notice
+  # Files
+  - files
+  # Licence
+  - license_verified
+  - license_checked_at
+  - license_evidence
+  - license_evidence_url
+  - terms_note
+  - commercial_use_allowed
+  - endorsement_implied
+  - change_note
+  - license_layers
+  # Owner approval
+  - approved_by_owner_at
+  - rights_decided_by
+  # Guards
+  - canonical_claim
+  - can_override_scripture
+  # Dates
+  - date_label
+  - date_precision
+  - date_basis
+  # Images
+  - image_view
+  - passage_catalog
+  - passage_status
+  - caption
+  - canvas_label
+  - image_service_url
+  - object_record_url
+  # Catalogue
+  - collection_group
+  - acquisition_priority
+  - importance_tier
+  - topic_tags
+  - holder_note
+  - is_fragmentary
+
+# external_ids is a map from scheme to identifier; these are the schemes.
+external_id_schemes: [archive_org, gregory_aland, rahlfs, ldab, trismegistos, diktyon, cpg, cpl, wikidata, codex_pointer, boundary_source_id, genealogy_node_id, fractal_address, fractal_claim_id]
 
 # Properties a node of a class must carry (inherited through broader). The graph
 # validator enforces them; validate_ontology_core checks the names resolve.
 required_node_properties:
-  SourceCopy: [citation, source_url, publisher, downloaded_at, sha256, license, attribution, manifest_path]
+  SourceCopy: [citation, source_url, copy_status]
   Work: [citation, source_access]
   Witness: [citation, source_access]
   ExtraBiblicalSource: [citation, source_access]
   ManuscriptImage: [citation, source_access]
-node_property_types: {sha256: sha256_hex, downloaded_at: iso_date_or_datetime, accessed_at: iso_date_or_datetime, source_url: https_url, download_url: https_url, license_url: https_url, manifest_path: repo_path}
+
+# Extra requirements that apply when a facet axis has a given value. A copy the
+# project holds must say where it is stored (one_of), its checksum and its rights.
+conditional_required_node_properties:
+  - class: SourceCopy
+    when: {axis: copy_status, value: held}
+    require: [publisher, downloaded_at, sha256, license, attribution, rights_class, license_verified]
+    one_of: [[manifest_path, nas_path, local_path]]
+
+node_property_types:
+  sha256: sha256_hex
+  downloaded_at: iso_date_or_datetime
+  accessed_at: iso_date_or_datetime
+  source_url: https_url
+  download_url: https_url
+  license_url: https_url
+  manifest_path: repo_path
+  license_verified: boolean
+  commercial_use_allowed: boolean
+  endorsement_implied: boolean
+  canonical_claim: boolean
+  can_override_scripture: boolean
+  is_fragmentary: boolean
+  acquisition_priority: integer
+  scan_date: iso_date
+  license_checked_at: iso_date_or_datetime
+  approved_by_owner_at: iso_date_or_datetime
+  catalogued_at: iso_date_or_datetime
+  metadata_read_at: iso_date_or_datetime
+  metadata_snapshot_url: https_url
+  license_evidence_url: https_url
+  image_service_url: https_url
+  object_record_url: https_url
+  topic_tags: string_list
+  files: file_list
+  license_layers: license_layer_list
+  external_ids: id_map
+
+# Enumerated node properties. files and license_layers are lists of records; their
+# keys are fixed by the file_list and license_layer_list types (files: name,
+# size_bytes, sha256, expected_sha256, md5, sha1, mtime, download_url, media_type,
+# source_page, local_path; license_layers: layer, license, license_url,
+# rights_class, attribution; layer takes the license_layers.layer values).
+node_property_values:
+  fetch_kind: [ia, ia_search, git, http, iiif, manual, lookup, none]
+  date_precision: [year, decade, quarter_century, century, unknown]
+  passage_status: [catalog_stated_for_this_image, catalog_stated_for_object_not_this_image, not_identified]
+  license_layers.layer: [underlying_text, translation, markup_or_transcription, scan_images, digital_file, metadata, apparatus]
 provenance: {copy_class: SourceCopy, source_classes: [Work, Witness, ExtraBiblicalSource, ManuscriptImage], citation_property: citation, access_axis: source_access}
 
 qualifiers:
@@ -487,6 +632,47 @@ qualifiers:
     status: proposed
     note: "On partiallyAlignsWith: what still divides them."
     value_type: string
+  review_status:
+    status: proposed
+    note: "Optional on any edge: where a human review stands. When present, needs_review is true exactly when the value is unreviewed, review_pending or disputed. Adopted from the governance edge schemas."
+    values: [unreviewed, review_pending, reviewed, disputed, rejected]
+  reviewer_ref:
+    status: proposed
+    note: "Optional: who reviewed the edge (a node id or a role name)."
+    value_type: string
+  reviewed_at:
+    status: proposed
+    note: "Optional: ISO date of the review."
+    value_type: string
+  claim_role:
+    status: proposed
+    note: "Optional: what kind of statement the edge is. A project-record claimant never carries normative_position."
+    values: [historical_description, normative_position, comparative_note]
+  source_tier:
+    status: proposed
+    note: "Optional: the evidence-spine tier of the source cited. The rater is the edge author, not a doctrinal judgment. Values as in the evidence-provenance spine."
+    values: [tier_1_primary, tier_2_critical_scholarly, tier_3_responsible_secondary, tier_4_contextual_auxiliary, tier_5_machine_provisional]
+  evidence_grade:
+    status: proposed
+    note: "Optional: the evidence-spine grade of the support (A direct to E speculative; lowercased here because values are snake_case). The rater is the edge author, not a doctrinal judgment."
+    values: [a_direct, b_strong, c_moderate, d_weak, e_speculative]
+  requires_original_language_review:
+    status: proposed
+    note: "Optional: true when a reviewer must check the original-language text before this is relied on."
+    value_type: boolean
+  requires_textual_critical_review:
+    status: proposed
+    note: "Optional: true when a reviewer must check the textual-critical apparatus before this is relied on."
+    value_type: boolean
+  doctrinal_standing:
+    status: proposed
+    note: "OD-1 (decision pending). On receives and rejects only, and only when the object is a DoctrinalPosition: how the claimant judges that position. Always with claimant, tradition_scope and evidence_ref. Never a label on a node or facet; the graph never states it."
+    claimant_bound: true
+    values: [orthodox_core, orthodox_permitted_diversity, disputed_within_orthodoxy, heterodox]
+  copy_method:
+    status: proposed
+    note: "On copyOf: how the later copy was made from the earlier one."
+    values: [download, mirror, scan, ocr, transcription, format_conversion, excerpt]
 
 competency_questions:
   - {id: CUQ01, discipline: history_of_doctrine, question: "Who was on each side at Nicaea in 325, and what did each side say about the Son?", needs: [Council, participatesIn, attendee_role, sidesWith, Party, advocates, DoctrinalPosition, debatedIn, Controversy], expect: answer}
@@ -522,3 +708,8 @@ competency_questions:
   - {id: CUQ31, discipline: apologetics, question: "What does the reliability argument presuppose?", needs: [presupposes, citesWork], expect: answer}
   - {id: CUQ32, discipline: history_of_doctrine, question: "What was the full text of Arius's Thalia?", needs: [work_survival, answer_status], expect: abstain, note: "The Thalia survives only in fragments quoted by opponents; the graph says so rather than reconstructing it."}
   - {id: CUQ33, discipline: codicology_and_palaeography, question: "Where did we get the copy behind this evidence, when, under what licence and checksum?", needs: [SourceCopy, reproduces, obtainedFrom, source_access, evidence_checked], expect: answer}
+  - {id: CUQ34, discipline: codicology_and_palaeography, question: "Who hosts this scan, who holds the physical book, and where did we get our file?", needs: [hostedBy, keptAt, obtainedFrom, physical_copy_held_by], expect: keep_apart, note: "Three different parties: the host serving the digital object, the holder of the physical book (a property, not a node) and the provider of our file."}
+  - {id: CUQ35, discipline: codicology_and_palaeography, question: "What chain of copies stands between our file and the printed edition?", needs: [copyOf, copy_method, reproduces, copy_status], expect: answer}
+  - {id: CUQ36, discipline: codicology_and_palaeography, question: "Under which licences, layer by layer, may we use this copy, and who checked?", needs: [rights_class, license_layers, license_verified, approved_by_owner_at], expect: keep_apart, note: "The text, the translation, the markup and the scan can carry different licences; the node's rights_class is the most restrictive layer, and license_verified false is not the same as unknown."}
+  - {id: CUQ37, discipline: history_of_doctrine, question: "How does each tradition judge this position's standing?", needs: [doctrinal_standing, receives, rejects, claimant, tradition_scope], expect: keep_apart, note: "Standing is a dated claim by a named claimant for a tradition; the graph never labels the position orthodox or heterodox."}
+  - {id: CUQ38, discipline: apologetics, question: "Which sources serve which evidence role, at what source tier?", needs: [evidence_role, source_class, source_tier, evidence_grade], expect: answer}

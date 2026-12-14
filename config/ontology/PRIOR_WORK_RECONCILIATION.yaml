@@ -1,0 +1,837 @@
+# Reconciliation of the T990 custody ontology with prior ontology and taxonomy work (2026-12-14).
+#
+# One row per prior artifact (PW01-PW34, numbered as in the inventory), the conflicts and gaps it
+# raised, the owner decisions still pending, and the core gaps left open. Each artifact says what
+# was done with it and where: legacy_sources are sources in legacy_term_map.yaml, pack_terms are
+# terms in the core or the custody pack. Non-authorizing. Checked by
+# scripts/validate_prior_work_reconciliation.py. Decision_pending: OD-1, OD-2, OD-3 (recommended
+# option implemented; each reversible in one place, see owner_decisions).
+object_type: logos_prior_work_reconciliation
+schema_version: logos_prior_work_reconciliation.v1
+task_id: T990
+status: proposed
+non_authorizing: true
+inventory_ref: T990 prior-work inventory, 2026-12-14 (31 artifacts)
+owner_decisions:
+- id: OD-1
+  question: How should the graph record whether a position is orthodox, permitted diversity, disputed within orthodoxy or heterodox?
+  options:
+  - As dated claims with a claimant (qualifier doctrinal_standing on receives and rejects)
+  - Label nodes against the Nicene Creed (needs an owner-gated core task; nothing in this change)
+  - Leave the vocabulary in logos-doctrine-genealogy only (delete the qualifier and CUQ37, flip four rows to none)
+  recommended: As dated claims with a claimant
+  status: pending
+  reversible_in: doctrinal_standing qualifier, CUQ37 and the four orthodoxy_status rows in legacy_term_map.yaml
+  decision_pending: OD-1
+- id: OD-2
+  question: What should happen to the condemns predicate, which logos-doctrine-genealogy forbids as a hand-authored edge?
+  options:
+  - Keep, tied to a council or decree (domain Council and Decree, do_not_export)
+  - Give condemnations their own record class in a later task
+  - Drop it (remove the predicate, condemnation_kind and CUQ19; fold into rejects)
+  recommended: Keep, tied to a council or decree
+  status: pending
+  reversible_in: condemns predicate, condemnation_kind and the condemns rows in legacy_term_map.yaml
+  decision_pending: OD-2
+- id: OD-3
+  question: What becomes of the broad evangelical non-denominational default profile in the fractal repository?
+  options:
+  - Retire the word default and keep one evangelical profile
+  - Keep it as a default
+  - Remove the profile
+  recommended: Retire the word default and keep one evangelical profile
+  status: pending
+  reversible_in: the tradition.broad_evangelical.non_denom_default row in legacy_term_map.yaml
+  decision_pending: OD-3
+artifacts:
+- id: PW01
+  title: Predicate registry (11 registered predicates, allowed assertion modes, trust zones, gates)
+  paths:
+  - logos-scripture-graph:config/governance/predicate_registry.yaml
+  read_on: '2026-12-14'
+  examined: full
+  disposition: mapped
+  legacy_sources:
+  - scripture_predicate_registry
+- id: PW02
+  title: Trust zones (raw, canonical, asserted, inferred, candidate, derived)
+  paths:
+  - logos-scripture-graph:config/governance/trust_zones.yaml
+  read_on: '2026-12-14'
+  examined: full
+  disposition: mapped
+  legacy_sources:
+  - scripture_trust_zones
+- id: PW03
+  title: Edge, classification and relationship schemas (edge_class, status, reviewer and generator fields)
+  paths:
+  - logos-scripture-graph:schemas/graph_edge_record.schema.json
+  - logos-scripture-graph:schemas/classification_assignment.schema.json
+  - logos-scripture-graph:schemas/relationship_object.schema.json
+  read_on: '2026-12-14'
+  examined: full
+  disposition: partly_adopted
+  legacy_sources:
+  - scripture_edge_schemas
+  pack_terms:
+  - review_status
+  - reviewer_ref
+  - reviewed_at
+  note: 'Adopted: review_status, reviewer_ref, reviewed_at. Not adopted (core_gap_deferred): generator_model, prompt_version, derivation_rule_ref,
+    source_policy_version, trust_level, auto_promotable.'
+- id: PW04
+  title: T450 Bible edge taxonomy research program (13 lanes, about 66 proposed predicates, policy block)
+  paths:
+  - logos-scripture-graph:.ai/control/bible_edge_taxonomy_research_program.yaml
+  - logos-scripture-graph:docs/roadmap/T450_BIBLE_EDGE_TAXONOMY_RESEARCH_PROGRAM.md
+  read_on: '2026-12-14'
+  examined: full
+  disposition: mapped
+  legacy_sources:
+  - t450_proposals
+  note: Every proposed_future predicate has a legacy row. Policy block fields are listed under t450_policy_fields.
+- id: PW05
+  title: T494 theological edge taxonomy research (research record contract, review statuses)
+  paths:
+  - logos-scripture-graph:.ai/control/t494_theological_edge_taxonomy_research.yaml
+  - logos-scripture-graph:docs/roadmap/T494_THEOLOGICAL_EDGE_TAXONOMY_RESEARCH.md
+  read_on: '2026-12-14'
+  examined: full
+  disposition: out_of_scope
+  legacy_sources:
+  - t494_research
+  reason: Research-process record, not graph vocabulary. Its four review statuses are mapped to review_status in the legacy map.
+- id: PW06
+  title: T320 biblical entity and spiritual realm layer (divine-council framing as an interpretive profile)
+  paths:
+  - logos-scripture-graph:docs/roadmap/T320_BIBLICAL_ENTITY_AND_SPIRITUAL_REALM_LAYER.md
+  read_on: '2026-12-14'
+  examined: full
+  disposition: adopted
+  legacy_sources: []
+  pack_terms:
+  - Interpretation
+  - claimant
+  note: 'Adopted as a rule line in the pack header: the divine-council framing enters only as an Interpretation with a claimant.'
+- id: PW07
+  title: source_manifest schema
+  paths:
+  - logos-scripture-graph:schemas/source_manifest.schema.json
+  read_on: '2026-12-14'
+  examined: full
+  disposition: adopted
+  legacy_sources:
+  - source_manifest_schema
+  pack_terms:
+  - SourceCopy
+  - trademark_notice
+  - archive_path
+  - source_family
+  - file_format
+  - language_code
+- id: PW08
+  title: manuscript_image_record schema (tier, witness, image, source, rights, owner decision, asset blocks)
+  paths:
+  - logos-scripture-graph:schemas/manuscript_image_record.schema.json
+  read_on: '2026-12-14'
+  examined: full
+  disposition: adopted
+  legacy_sources:
+  - manuscript_image_schema
+  - pack_image_rights
+  pack_terms:
+  - ManuscriptImage
+  - rights_class
+  - license_checked_at
+  - license_evidence
+  - commercial_use_allowed
+  - rights_decided_by
+  - image_view
+  - passage_status
+  - canvas_label
+- id: PW09
+  title: witness schema (witness_type, rights status, storage mode, non-authorizations)
+  paths:
+  - logos-scripture-graph:schemas/witness.schema.json
+  read_on: '2026-12-14'
+  examined: full
+  disposition: mapped
+  legacy_sources:
+  - witness_schema
+- id: PW10
+  title: extra_biblical_source schema (source_class, evidence_confidence)
+  paths:
+  - logos-scripture-graph:schemas/extra_biblical_source.schema.json
+  read_on: '2026-12-14'
+  examined: full
+  disposition: partly_adopted
+  legacy_sources:
+  - extra_biblical_schema
+  pack_terms:
+  - source_class
+  note: 'Adopted: source_class as a facet axis. evidence_confidence maps to confidence.'
+- id: PW11
+  title: alignment_record schema, boundary_claim schema (scripture-graph copy), ADR-0010
+  paths:
+  - logos-scripture-graph:schemas/alignment_record.schema.json
+  - logos-scripture-graph:schemas/boundary_claim.schema.json
+  - logos-scripture-graph:docs/architecture/ADR-0010-source-language-witness-and-extra-biblical-layers.md
+  read_on: '2026-12-14'
+  examined: partial
+  disposition: out_of_scope
+  legacy_sources: []
+  reason: Alignment and chunk-boundary layer, not custody; revisit in core Phase 4.
+- id: PW12
+  title: Biblical connection vocabulary and incoming relationship-vocabulary seed
+  paths:
+  - logos-governance-architecture:docs/governance/biblical-connection-vocabulary.md
+  - logos-governance-architecture:incoming/research/biblical-connection-vocabulary-and-hermeneutics/relationship-vocabulary.yaml
+  read_on: '2026-12-14'
+  examined: full
+  disposition: mapped
+  legacy_sources:
+  - governance_connection_vocabulary
+  - governance_incoming_seed
+- id: PW13
+  title: 'Bible classification taxonomy (nine axes: Axis 6 verbs, Axis 8 type_category, Axis 9 CanonStatus and TraditionScope)'
+  paths:
+  - logos-governance-architecture:docs/governance/bible-classification-taxonomy.md
+  read_on: '2026-12-14'
+  examined: full
+  disposition: mapped
+  legacy_sources:
+  - governance_classification_axis6
+  - classification_axis9
+- id: PW14
+  title: Doctrine-genealogy vocabulary, controlled-values mirror and schemas (verbs, orthodoxy_status, claim_role, authority rungs, date_block)
+  paths:
+  - logos-governance-architecture:docs/governance/doctrine-genealogy-vocabulary.md
+  - logos-doctrine-genealogy:registry/controlled_values_mirror.yaml
+  - logos-doctrine-genealogy:schemas/doctrine_genealogy/
+  - logos-doctrine-genealogy:governance/THEOLOGIAN_LINEAGE_RELATIONSHIP_RULES.md
+  read_on: '2026-12-14'
+  examined: full
+  disposition: partly_adopted
+  legacy_sources:
+  - genealogy_edge_schema
+  - doctrine_vocabulary
+  - genealogy_controlled_values
+  - genealogy_date_block
+  - genealogy_node_schema
+  pack_terms:
+  - advocates
+  - rejects
+  - receives
+  - condemns
+  - claim_role
+  - doctrinal_standing
+  - date_precision
+  - date_basis
+  - date_label
+  decision_ref: &id001
+  - OD-1
+  - OD-2
+  note: 'Adopted: the 13 verbs (earlier), date block, claim_role, doctrinal_standing (OD-1), condemns tied to Council or Decree and never exported
+    (OD-2). Authority rungs, evidence_utility_flags, trust_zone, lifecycle mapped only.'
+  decision_pending: *id001
+- id: PW15
+  title: Relationship registry and provenance-and-appropriation (structural, comparison, development, provenance verbs)
+  paths:
+  - logos-governance-architecture:docs/governance/relationship-registry.md
+  - logos-governance-architecture:docs/governance/provenance-and-appropriation.md
+  read_on: '2026-12-14'
+  examined: full
+  disposition: mapped
+  legacy_sources:
+  - relationship_registry
+- id: PW16
+  title: Node types and the scripture and boundary extension (plus scripture-taxonomy-and-ontology)
+  paths:
+  - logos-governance-architecture:docs/governance/node-types.md
+  - logos-governance-architecture:docs/governance/node-types-scripture-and-boundary-extension.md
+  - logos-governance-architecture:docs/governance/scripture-taxonomy-and-ontology.md
+  read_on: '2026-12-14'
+  examined: full
+  disposition: mapped
+  legacy_sources:
+  - governance_scripture_ontology
+  - governance_node_types
+- id: PW17
+  title: Noncanonical and heresy classification (canonical_status, confessional_status, doctrinal_alignment, use_case_limit)
+  paths:
+  - logos-governance-architecture:docs/governance/noncanonical-and-heresy-classification.md
+  read_on: '2026-12-14'
+  examined: full
+  disposition: mapped
+  legacy_sources:
+  - governance_heresy_classification
+  decision_ref: OD-1
+  decision_pending: OD-1
+- id: PW18
+  title: Translation trust and sectarian classification (eight translation_philosophy values and seven judgement fields)
+  paths:
+  - logos-governance-architecture:docs/governance/translation-trust-and-sectarian-classification.md
+  read_on: '2026-12-14'
+  examined: full
+  disposition: partly_adopted
+  legacy_sources:
+  - governance_translation_trust
+  pack_terms:
+  - translation_approach
+  note: 'Adopted: the eight translation_philosophy values as translation_approach. Judgement fields are claimant edges only.'
+- id: PW19
+  title: Evidence and provenance spine (Claim, EvidenceItem, ProvenanceEvent, ReviewState, exceptions layer)
+  paths:
+  - logos-governance-architecture:docs/governance/evidence-provenance-spine.md
+  - logos-fractal-theological-architecture:data/graph/templates/
+  read_on: '2026-12-14'
+  examined: full
+  disposition: partly_adopted
+  legacy_sources:
+  - governance_evidence_spine
+  pack_terms:
+  - source_tier
+  - evidence_grade
+  - evidence_ref
+  - review_status
+- id: PW20
+  title: Academic extension contract (stable kernel, packs, qualified n-ary assertions, named graphs, adapters)
+  paths:
+  - logos-governance-architecture:docs/governance/academic-extension-contract.md
+  read_on: '2026-12-14'
+  examined: full
+  disposition: adopted
+  legacy_sources: []
+  pack_terms:
+  - claimant
+  - tradition_scope
+  - assertion_mode
+  - match_type
+  note: Adopted as the pack and adapter design; the n-ary assertion is the qualified edge; disagreement is claimant plus tradition_scope. Named-graph
+    export is out of scope here.
+- id: PW21
+  title: Controlled-value registry and trust zones (trust_zone, lifecycle_status, review_status)
+  paths:
+  - logos-governance-architecture:docs/governance/controlled-value-registry.md
+  - logos-governance-architecture:docs/governance/trust-zones.md
+  - logos-governance-architecture:docs/governance/trust-zones-phase-1.md
+  read_on: '2026-12-14'
+  examined: full
+  disposition: partly_adopted
+  legacy_sources:
+  - governance_controlled_values
+  pack_terms:
+  - review_status
+  note: 'Adopted: review_status as a qualifier. trust_zone and lifecycle_status are mapped only.'
+- id: PW22
+  title: logos-boundary-literature schemas (work, trust_profile, boundary_claim, source_status, codex pointer), authority ladder crosswalk, PROVENANCE.yaml,
+    SQLite evidence schema
+  paths:
+  - logos-boundary-literature:schemas/
+  - logos-boundary-literature:governance/AUTHORITY_LADDER_CROSSWALK.md
+  - logos-boundary-literature:governance/TRUST_HIERARCHY.md
+  - logos-boundary-literature:governance/SOURCE_INTAKE_POLICY.md
+  - logos-boundary-literature:data/texts/boundary.patristic.irenaeus.adversus_haereses.anf01/PROVENANCE.yaml
+  read_on: '2026-12-14'
+  examined: partial
+  disposition: partly_adopted
+  legacy_sources:
+  - boundary_work_schema
+  - boundary_trust_profile
+  - boundary_source_status
+  - boundary_claim_schema
+  - boundary_codex_pointer
+  - boundary_provenance_yaml
+  pack_terms:
+  - copyOf
+  - license_layers
+  - rights_class
+  - fetched_by
+  - rights_decision_ref
+  - canonical_claim
+  - can_override_scripture
+  note: 'Adopted: PROVENANCE fields and the rights vocabulary. The SQLite evidence tables are a storage schema; they map to Thesis, Argument,
+    citesEvidence when data is imported.'
+- id: PW23
+  title: Fractal minimal schemas (logos_node_min, logos_claim_min, external mapping object, schema registry)
+  paths:
+  - logos-fractal-theological-architecture:schemas/
+  read_on: '2026-12-14'
+  examined: full
+  disposition: mapped
+  legacy_sources:
+  - fractal_schemas
+- id: PW24
+  title: Fractal graph schemes, shapes and templates (witness, fragment, transcription, reconstruction, boundary source)
+  paths:
+  - logos-fractal-theological-architecture:data/graph/schemes/
+  - logos-fractal-theological-architecture:data/graph/shapes/
+  - logos-fractal-theological-architecture:data/graph/templates/
+  read_on: '2026-12-14'
+  examined: partial
+  disposition: mapped
+  legacy_sources:
+  - fractal_shapes
+  pack_terms:
+  - is_fragmentary
+  note: is_fragmentary adopted as a node property.
+- id: PW25
+  title: Fractal tradition stance profiles (broad evangelical default, Eastern Orthodox, Roman Catholic) and orderings and weightings
+  paths:
+  - logos-fractal-theological-architecture:ontology/traditions/
+  - logos-fractal-theological-architecture:docs/orderings/
+  - logos-fractal-theological-architecture:docs/weightings/
+  read_on: '2026-12-14'
+  examined: full
+  disposition: superseded
+  legacy_sources:
+  - fractal_traditions
+  reason: Profiles carried a default tradition, which the 2026-12-09 owner decision retires; orderings and weightings are a user-personalisation
+    layer above the graph.
+  decision_ref: OD-3
+  superseded_in_part_by: docs/decisions/OWNER_DECISIONS_2026-12-09.md section 2 (no default tradition); one evangelical profile is kept as a close
+    map (OD-3).
+  decision_pending: OD-3
+- id: PW26
+  title: Fractal claim files (data/claims, 16 files)
+  paths:
+  - logos-fractal-theological-architecture:data/claims/
+  read_on: '2026-12-14'
+  examined: full
+  disposition: mapped
+  legacy_sources:
+  - fractal_claims
+- id: PW27
+  title: lairca controlled vocabularies (archived model)
+  paths:
+  - lowelltwong-alt/lairca-logos-grounded-theological-model:schemas/controlled_vocabularies.json
+  read_on: '2026-12-14'
+  examined: full
+  disposition: superseded
+  legacy_sources:
+  - lairca_vocabularies
+  reason: Archived model; its tradition_scope and entity subtypes are mapped, and its canon_status is a module status (false friend), not biblical
+    canon status.
+- id: PW28
+  title: airca generic decision-architecture taxonomy, ontology, SHACL core and change taxonomy
+  paths:
+  - airca-fractal-decision-architecture:docs/fractal-taxonomy-ontology-decision-model.md
+  - airca-fractal-decision-architecture:docs/fractal-taxonomy/
+  - airca-fractal-decision-architecture:docs/fractal-ontology/
+  - airca-fractal-decision-architecture:framework/validation/shacl/core.shacl.ttl
+  - airca-fractal-decision-architecture:governance/change-taxonomy.yaml
+  read_on: '2026-12-14'
+  examined: partial
+  disposition: out_of_scope
+  legacy_sources: []
+  reason: Generic decision-architecture taxonomy with no Bible terms; its SHACL is a possible later export format.
+- id: PW29
+  title: Theology and anthropology sandbox record kinds, claim classes and digest form
+  paths:
+  - logos-theology-anthropology-sandbox:src/records.py
+  read_on: '2026-12-14'
+  examined: full
+  disposition: mapped
+  legacy_sources:
+  - sandbox_records
+- id: PW30
+  title: logos-governed-core (archived mirror of governance docs)
+  paths:
+  - logos-governed-core:ontology/
+  - logos-governed-core:docs/governance/
+  read_on: '2026-12-14'
+  examined: full
+  disposition: superseded
+  legacy_sources: []
+  reason: Archived mirror of the governance repository. All 254 files exist in logos-governance-architecture (none missing); 131 differ and are
+    older revisions; its relationship-registry lacks the doctrine-genealogy extension and it has no evidence-provenance-spine.md or controlled-value-registry.md,
+    which only the governance repository holds. Nothing in it is unmirrored.
+  note: Mapped through PW12 to PW19 (same text).
+- id: PW31
+  title: church-fathers nas_manifest.tsv and fetch_to_nas.py (PROVENANCE.tsv)
+  paths:
+  - project-files:church-fathers/nas_manifest.tsv
+  - project-files:church-fathers/fetch_to_nas.py
+  read_on: '2026-12-14'
+  examined: full
+  disposition: adopted
+  legacy_sources:
+  - church_fathers_manifest
+- id: PW32
+  title: trustworthiness-archive trust_manifest.json, meta.py, custody.py (122 items, logos_nas_archive_manifest.v1)
+  paths:
+  - project-files:trustworthiness-archive/trust_manifest.json
+  - project-files:trustworthiness-archive/meta.py
+  - project-files:trustworthiness-archive/custody.py
+  read_on: '2026-12-14'
+  examined: full
+  disposition: adopted
+  legacy_sources:
+  - trust_archive_manifest
+  - trust_archive_meta
+- id: PW33
+  title: manuscript-photo-archive catalog.json (80 items, logos_image_crawl_catalog.v1)
+  paths:
+  - project-files:manuscript-photo-archive/catalog.json
+  read_on: '2026-12-14'
+  examined: full
+  disposition: adopted
+  legacy_sources:
+  - manuscript_photo_catalog
+- id: PW34
+  title: T391, T492, T493, T495, T497 and bible_verse_passage_coverage_taxonomy.yaml (scripture-graph roadmap and control files)
+  paths:
+  - logos-scripture-graph:docs/roadmap/T391_MANUSCRIPT_SOURCE_CATALOG_RESEARCH_PACKET.md
+  - logos-scripture-graph:.ai/control/manuscript_source_catalog_research_packet.yaml
+  - logos-scripture-graph:docs/roadmap/T492_THEOLOGICAL_RESEARCH_FOUNDATION.md
+  - logos-scripture-graph:docs/roadmap/T493_PATRISTICS_BOUNDARY_INTAKE_PLAN.md
+  - logos-scripture-graph:docs/roadmap/T495_DOCTRINE_GENEALOGY_GOVERNANCE_HANDOFF.md
+  - logos-scripture-graph:docs/roadmap/T497_FABLE_ARCHITECTURE_OWNER_DECISIONS.md
+  - logos-scripture-graph:.ai/control/bible_verse_passage_coverage_taxonomy.yaml
+  read_on: '2026-12-14'
+  examined: full
+  disposition: partly_adopted
+  legacy_sources: []
+  pack_terms:
+  - citation
+  - license
+  - sha256
+  - tradition_scope
+  - confidence
+  - review_status
+  items:
+  - id: T391
+    paths:
+    - logos-scripture-graph:docs/roadmap/T391_MANUSCRIPT_SOURCE_CATALOG_RESEARCH_PACKET.md
+    - logos-scripture-graph:.ai/control/manuscript_source_catalog_research_packet.yaml
+    examined: partial
+    disposition: out_of_scope
+    reason: Curated source-anchor URLs and five source families for later import; instances and catalog families, not vocabulary. They become
+      Repository and SourceCopy nodes when imported.
+  - id: T492
+    paths:
+    - logos-scripture-graph:docs/roadmap/T492_THEOLOGICAL_RESEARCH_FOUNDATION.md
+    examined: full
+    disposition: out_of_scope
+    reason: Research lanes, routing and owner-gate rules; no terms. Its routing of patristics to logos-boundary-literature and doctrine genealogy
+      to its own repository matches the pack header.
+  - id: T493
+    paths:
+    - logos-scripture-graph:docs/roadmap/T493_PATRISTICS_BOUNDARY_INTAKE_PLAN.md
+    examined: full
+    disposition: partly_adopted
+    pack_terms:
+    - citation
+    - license
+    - sha256
+    - tradition_scope
+    - confidence
+    - review_status
+    - translatedFrom
+    reason: Its list of what every future source needs (edition, attribution, citation, language, translation, license, provenance, checksum,
+      tradition scope, claim scope, confidence, review status) is the SourceCopy required-property list; the boundary-intake process stays in
+      its own repository.
+  - id: T495
+    paths:
+    - logos-scripture-graph:docs/roadmap/T495_DOCTRINE_GENEALOGY_GOVERNANCE_HANDOFF.md
+    examined: full
+    disposition: out_of_scope
+    reason: Governance handoff for registering a repository. Its evidence rule (resemblance plus chronology is not influence) is already stated
+      as the not-example of derivesFrom in the pack.
+  - id: T497
+    paths:
+    - logos-scripture-graph:docs/roadmap/T497_FABLE_ARCHITECTURE_OWNER_DECISIONS.md
+    examined: full
+    disposition: out_of_scope
+    reason: Owner decisions about repository operations, approval and merge rules; no terms.
+  - id: bible_verse_passage_coverage_taxonomy
+    paths:
+    - logos-scripture-graph:.ai/control/bible_verse_passage_coverage_taxonomy.yaml
+    examined: full
+    disposition: out_of_scope
+    reason: Coverage statuses and review flags for the chunking queue, not custody or graph vocabulary. Only the .ai/control copy exists; there
+      is no docs/roadmap copy.
+  note: Each file was opened; its own disposition is under items.
+conflicts:
+- id: C1
+  resolution: 'OD-1: doctrinal_standing is a qualifier on receives and rejects (claimant_bound, needs claimant, tradition_scope, evidence_ref);
+    orthodoxy_status, doctrinal_alignment and the heterodox trust levels are mapped and never node labels.'
+  refs:
+  - PW14
+  - PW17
+  - PW22
+  decision_ref: OD-1
+  decision_pending: OD-1
+- id: C2
+  resolution: 'OD-2: condemns kept with domain Council or Decree, do_not_export; the pack act anchored to a Decree or Council is the scoped assessment
+    object the genealogy rule asks for.'
+  refs:
+  - PW14
+  decision_ref: OD-2
+  decision_pending: OD-2
+- id: C3
+  resolution: source_tier and evidence_grade adopted as optional qualifiers; S0-S7 and boundary trust_level mapped only (separate axes per AUTHORITY_LADDER_CROSSWALK.md).
+  refs:
+  - PW14
+  - PW19
+  - PW22
+- id: C4
+  resolution: Relationship-registry verbs mapped only, as the relationship_registry source.
+  refs:
+  - PW15
+- id: C5
+  resolution: 'Direction handled by the legacy key direction: inverse and split notes; derived_from split.'
+  refs:
+  - PW15
+  - PW04
+- id: C6
+  resolution: All T450 proposed predicates have a legacy row; verdict-named ones are none (verdict_name).
+  refs:
+  - PW04
+- id: C7
+  resolution: Assertion-mode lists of every source map to the core five values (qualifier_value rows).
+  refs:
+  - PW01
+  - PW03
+  - PW14
+  - PW19
+  - PW22
+  - PW23
+- id: C8
+  resolution: Trust zones mapped only; each row says how the pack expresses the same state.
+  refs:
+  - PW02
+  - PW21
+  - PW23
+- id: C9
+  resolution: tradition_scope gaps mapped; academic_historical stays an owner-gated core gap; the broad evangelical default profile is retired
+    (OD-3).
+  refs:
+  - PW13
+  - PW22
+  - PW25
+  - PW27
+  - PW32
+  decision_ref: OD-3
+  decision_pending: OD-3
+- id: C10
+  resolution: Axis 9 CanonStatus maps to canon_status_in_list through a CanonList; lairca canon_status is none (false friend).
+  refs:
+  - PW13
+  - PW17
+  - PW22
+  - PW27
+- id: C11
+  resolution: Node-type names mapped only (governance_node_types, genealogy_node_schema, lairca, sandbox, fractal shapes).
+  refs:
+  - PW16
+  - PW24
+  - PW27
+  - PW29
+- id: C12
+  resolution: 'Custody clashes adopted: keptAt is physical custody, hostedBy and copyOf added, one rights_class facet, md5 and sha1 in files,
+    license_verified, date forms.'
+  refs:
+  - PW07
+  - PW08
+  - PW09
+  - PW22
+  - PW31
+  - PW32
+  - PW33
+- id: C13
+  resolution: source_tier and evidence_grade adopted; evidence_confidence maps to confidence.
+  refs:
+  - PW10
+  - PW19
+- id: C14
+  resolution: review_status adopted as a qualifier; lifecycle vocabularies mapped only.
+  refs:
+  - PW03
+  - PW14
+  - PW19
+  - PW21
+  - PW23
+- id: C15
+  resolution: date_precision, date_basis, date_label adopted; date_earliest and date_latest map exactly to not_before and not_after.
+  refs:
+  - PW14
+  - PW32
+- id: C16
+  resolution: Axis 8 type_category mapped to the class of the typifies subject; pattern has no class.
+  refs:
+  - PW13
+- id: C17
+  resolution: Identifier forms map to typed external_ids schemes (fractal_address, fractal_claim_id, archive_org, codex_pointer, boundary_source_id).
+  refs:
+  - PW23
+  - PW32
+gaps:
+- id: G1
+  resolution: 'Adopted: source-copy custody fields, hostedBy, copyOf, license_layers, files with checksums.'
+  refs:
+  - PW31
+  - PW32
+  - PW33
+- id: G2
+  resolution: OD-1 and OD-2 (verdict principle and condemns).
+  refs:
+  - PW14
+  - PW17
+  decision_ref: OD-1
+  decision_pending: OD-1
+- id: G3
+  resolution: source_tier and evidence_grade adopted; S0-S7 and trust_level mapped only.
+  refs:
+  - PW14
+  - PW19
+  - PW22
+- id: G4
+  resolution: T450 mapped fully; T494 record contract is out_of_scope (research-process record) and its review statuses are in the status crosswalk.
+  refs:
+  - PW04
+  - PW05
+- id: G5
+  resolution: Relationship-registry verbs mapped.
+  refs:
+  - PW15
+- id: G6
+  resolution: One rights_class facet and one crosswalk table (printed by validate_ontology_core.py --crosswalk rights_class).
+  refs:
+  - PW08
+  - PW09
+  - PW22
+  - PW32
+  - PW33
+- id: G7
+  resolution: Assertion-mode and trust-zone lists mapped.
+  refs:
+  - PW01
+  - PW02
+  - PW21
+- id: G8
+  resolution: Axes 9, 6 and 8 and the tradition gaps mapped; the default profile is OD-3.
+  refs:
+  - PW13
+  - PW25
+  - PW27
+  decision_ref: OD-3
+  decision_pending: OD-3
+- id: G9
+  resolution: Node types mapped; spine objects Claim, EvidenceItem, ProvenanceEvent, ReviewState mapped; Expectation, ObservationEvent, ExceptionEvent,
+    ResolutionAction, PromotionLog out_of_scope (governance operations log, not Bible-graph content).
+  refs:
+  - PW16
+  - PW19
+- id: G10
+  resolution: Date block adopted; translation_approach takes the governance eight values plus interlinear; evaluative translation fields are claimant
+    edges only.
+  refs:
+  - PW14
+  - PW18
+- id: G11
+  resolution: 'Witness fields mapped; source_class adopted; sha256: prefix stripped; 8-segment address in external_ids; image tier and group and
+    church-fathers fields adopted.'
+  refs:
+  - PW09
+  - PW10
+  - PW23
+  - PW29
+  - PW31
+  - PW33
+t450_policy_fields:
+- field: exact subject_ref and object_ref
+  home: edge endpoints (node ids)
+  kind: structure
+- field: OSIS or book/chapter/verse/span scope
+  home: node id rule (verse:<profile>:<osis>) and locator
+  kind: identifiers
+- field: assertion_mode
+  home: assertion_mode
+  kind: qualifier
+- field: trust_zone
+  home: null
+  note: 'mapped only: a storage and governance property of files (see trust zone rows)'
+- field: status
+  home: review_status
+  kind: qualifier
+- field: confidence
+  home: confidence
+  kind: qualifier
+- field: provenance
+  home: evidence_ref
+  kind: qualifier
+- field: evidence_refs
+  home: evidence_ref
+  kind: qualifier
+- field: source_policy_version
+  home: null
+  note: not adopted (pipeline policy version)
+- field: non_authority_status
+  home: null
+  note: 'no per-edge home: the core, packs and records are non-authorizing as a whole'
+- field: derivation_rule
+  home: null
+  note: not adopted (derivation_rule_ref)
+- field: reviewer
+  home: reviewer_ref
+  kind: qualifier
+- field: review_date
+  home: reviewed_at
+  kind: qualifier
+- field: assertion_scope
+  home: null
+  note: 'no single home: tradition_scope or scope_ref cover part; the scope of a reviewed claim is otherwise its subject and object nodes'
+- field: limitations
+  home: note
+  kind: qualifier
+- field: model_id
+  home: null
+  note: not adopted (generator_model)
+- field: prompt_version
+  home: null
+  note: not adopted
+- field: run_id
+  home: null
+  note: not adopted (generator_run_id)
+- field: unresolved_questions
+  home: null
+  note: no home; note is the nearest qualifier but carries one short string
+core_gaps_deferred:
+- adjacentTo
+- canonicallyPrecedes
+- speakerTurnAfter
+- hasToken
+- hasCovenantSign
+- covenantPromiseDevelopsIn
+- hasOfferingType
+- usesSanctuaryObject
+- ritualPurifies
+- atonementCandidateFor
+- continuesArgument
+- refrainOf
+- acrosticMemberOf
+- travelsFromTo
+- hasPhraseConstruction
+- editorialLayerAt
+- earlyCreedalPatternCandidate
+- hasMorphology
+- reverses
+- escalates
+- synthetic
+- analogical
+- probabilistic
+- generator_model
+- prompt_version
+- generator_ref
+- generator_run_id
+- derivation_rule_ref
+- source_policy_version
+- trust_level
+- auto_promotable
+- translation_class
+- confessional_or_sectarian_association
+- tolerated
+- pattern
+- expires_at
+- academic_historical

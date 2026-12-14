@@ -25,6 +25,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", "..", "..", ".."))
 sys.path.insert(0, os.path.join(REPO, "scripts"))
 from validate_source_provenance import load_provenance  # noqa: E402  (manifests read at build time, never hard-coded)
+sys.path.insert(0, HERE)
+import import_prior_archives as IMP  # noqa: E402  (fixtures read through the legacy map)
+import yaml  # noqa: E402
 nodes, edges = {}, []
 
 
@@ -106,7 +109,7 @@ ED_UXLC = N("ed.uxlc", "Edition", "Unicode/XML Leningrad Codex (UXLC), a transcr
 ED_LXXB = N("ed.lxx_brenton", "Edition", "Brenton, The Septuagint with Apocrypha: Greek and English (1851), Greek text", not_before=1851, not_after=1851, writing_system="greek")
 ED_SBL = N("ed.sblgnt", "CriticalEdition", "SBL Greek New Testament (SBLGNT, 2010)", not_before=2010, not_after=2010, writing_system="greek")
 ED_TRB = N("ed.tr_boyd", "Edition", "Greek Textus Receptus, with manuscript annotations by Adam Boyd (digital text)", writing_system="greek")
-N("tr.kjv_1769", "Translation", "King James Version, 1769 Oxford standard text", translation_approach="formal", not_before=1769, not_after=1769)
+N("tr.kjv_1769", "Translation", "King James Version, 1769 Oxford standard text", translation_approach="formal_equivalence", not_before=1769, not_after=1769)
 
 
 def PER(a, b=None, label=None):
@@ -356,9 +359,15 @@ E(C_NICAEA, "condemns", DP_BEGIN, CR325, valid_during=S325, condemnation_kind="a
   quote="ἦν ποτε ὅτε οὐκ ἦν", quote_lang="grc")
 E(C_NICAEA, "condemns", "person.arius", W_SOC, conf="medium", valid_during=S325, condemnation_kind="excommunication",
   claimant="person.socrates_scholasticus", tradition_scope="pre_division_patristic")
-E("person.constantine", "condemns", "person.arius", W_SOC, conf="medium", valid_during=PER(325, 327), condemnation_kind="exile",
+# an authority's act: the Agent issues a Decree and the Decree condemns the target (OD-2: condemns takes a Council or a Decree)
+DEC_EXILE_ARIUS = N("dec.constantine_exile_of_arius", "Decree", "Imperial sentence exiling Arius after Nicaea (325 to 327)", decree_kind="edict", not_before=325, not_after=327)
+DEC_BURN_ARIUS = N("dec.constantine_edict_on_the_writings_of_arius", "Decree", "Imperial edict ordering the writings of Arius to be burned (as reported by Socrates)", decree_kind="edict",
+                   not_before=325, not_after=325)
+E("person.constantine", "issues", DEC_EXILE_ARIUS, W_SOC, conf="medium")
+E("person.constantine", "issues", DEC_BURN_ARIUS, W_SOC, conf="medium")
+E(DEC_EXILE_ARIUS, "condemns", "person.arius", W_SOC, conf="medium", valid_during=PER(325, 327), condemnation_kind="exile",
   claimant="person.socrates_scholasticus", tradition_scope="pre_division_patristic")
-E("person.constantine", "condemns", W_THAL, W_SOC, conf="medium", valid_during=S325, condemnation_kind="book_condemnation",
+E(DEC_BURN_ARIUS, "condemns", W_THAL, W_SOC, conf="medium", valid_during=S325, condemnation_kind="book_condemnation",
   claimant="person.socrates_scholasticus", tradition_scope="pre_division_patristic",
   note="Edict ordering the writings of Arius to be burned (Church History 1.9); it names Arius's writings in general.")
 E(C_NICAEA, "occasionedBy", CTRV_ARIAN, W_VC, conf="high", claimant="person.eusebius_caesarea", tradition_scope="pre_division_patristic")
@@ -547,8 +556,10 @@ E("person.eutyches", "advocates", DP_EUTYCH, W_FLAV448, conf="medium", attributi
 # Miaphysite and Eutychian are different positions; Oriental Orthodox condemn Eutyches too
 E(DP_MIAPHYSIS, "tensionsWith", DP_EUTYCH, W_SEVLET, conf="medium", claimant="person.severus", tradition_scope="oriental_orthodox",
   note="Severus holds that Christ's humanity is consubstantial with ours, which Eutyches is reported to have denied.")
-E("communion.oriental_orthodox", "condemns", DP_EUTYCH, W_SEVLET, conf="medium", valid_during=PER(512, NOW), condemnation_kind="anathema",
-  **TR("oriental_orthodox"), needs_review=True)
+# The Oriental Orthodox refusal of Eutyches: a communion has no decree here, so it is a dated rejection with a standing claim (OD-1), not a condemns edge.
+E("communion.oriental_orthodox", "rejects", DP_EUTYCH, W_SEVLET, conf="medium", valid_during=PER(512, NOW), doctrinal_standing="heterodox",
+  review_status="unreviewed", claim_role="normative_position", claimant="communion.oriental_orthodox", tradition_scope="oriental_orthodox", needs_review=True,
+  note="Severus of Antioch anathematised Eutyches; modelled as a rejection with the claimant's own standing, not as a decree.")
 E(C_CHAL, "condemns", DP_EUTYCH, CRCHAL, conf="medium", valid_during=PER(451), condemnation_kind="anathema", claimant=CRCHAL, tradition_scope="eastern_orthodox")
 DEC_FLAV = N("dec.flavian_synod_448_deposition_of_eutyches", "Decree", "Sentence of the synod of Flavian deposing Eutyches (448)", decree_kind="deposition",
              not_before=448, not_after=448)
@@ -893,7 +904,7 @@ for _k in LEAF:
 N("img.lake_1911_plate", "ManuscriptImage", "Plate from Lake 1911 (a New Testament leaf)", image_rights="public_domain", imaging_mode="print_plate", folio="representative leaf")
 E("img.lake_1911_plate", "depicts", LEAF["london"], W_CSHIST)
 E("img.lake_1911_plate", "isComponentOf", FAC_LAKE, W_CSHIST)
-E(FAC_DIG, "keptAt", "repo.british_library", W_CSHIST, conf="medium", valid_during=PER(2009, NOW), note="Hosting institution for the digital edition's British Library partner; the project is a partnership.")
+E(FAC_DIG, "hostedBy", "repo.british_library", W_CSHIST, conf="medium", valid_during=PER(2009, NOW), note="Hosting institution for the digital edition's British Library partner; the project is a partnership. The British Library also keeps part of the codex itself (keptAt on the leaves), which is a separate fact.")
 
 
 # ================================================================ SCRIPTURE ANCHORS
@@ -952,8 +963,8 @@ for _s, _l, _a, _b in [("erasmus_1516", "Erasmus, Novum Instrumentum (1516)", 15
                        ("erasmus_1522", "Erasmus, third edition (1522)", 1522, 1522), ("stephanus_1550", "Stephanus, Editio Regia (1550)", 1550, 1550),
                        ("beza_1598", "Beza, fifth edition (1598)", 1598, 1598), ("na28", "Nestle-Aland, Novum Testamentum Graece, 28th edition (2012)", 2012, 2012)]:
     N(f"ed.{_s}", "CriticalEdition" if _s == "na28" else "Edition", _l, not_before=_a, not_after=_b, writing_system="greek")
-N("tr.kjv_1611", "Translation", "King James Version (1611)", translation_approach="formal", not_before=1611, not_after=1611)
-N("tr.bishops_1568", "Translation", "Bishops' Bible (1568)", translation_approach="formal", not_before=1568, not_after=1568)
+N("tr.kjv_1611", "Translation", "King James Version (1611)", translation_approach="formal_equivalence", not_before=1611, not_after=1611)
+N("tr.bishops_1568", "Translation", "Bishops' Bible (1568)", translation_approach="formal_equivalence", not_before=1568, not_after=1568)
 for _s, _l, _gn, _a, _b, _sy in [("ga1", "Minuscule GA 1", "1", 1100, 1199, "greek"), ("ga2", "Minuscule GA 2", "2", 1100, 1199, "greek"),
                                 ("ga2814", "Minuscule GA 2814 (the Reuchlin Revelation)", "2814", 1100, 1199, "greek"),
                                 ("ga61", "Codex Montfortianus, minuscule GA 61", "61", 1500, 1520, "greek"),
@@ -1172,7 +1183,7 @@ for _slug, _label, _w in [("athanasius_orations", "Manuscript tradition of Athan
 
 # ================================================================ VULGATE (CUQ25)
 N("tr.vulgate", "Translation", "Vulgate (Jerome, 382 to 405)", translation_approach="mediating", not_before=382, not_after=405)
-N("tr.vetus_latina", "Translation", "Old Latin (Vetus Latina) Gospels", translation_approach="formal", not_before=150, not_after=350)
+N("tr.vetus_latina", "Translation", "Old Latin (Vetus Latina) Gospels", translation_approach="formal_equivalence", not_before=150, not_after=350)
 N("witness.hebrew_text_known_to_jerome", "Witness", "The Hebrew Scriptures as Jerome knew them (late 4th century)", writing_system="hebrew_square")
 N("witness.hexaplaric_septuagint", "Witness", "The Hexaplaric Septuagint text used for the Gallican Psalter", writing_system="greek")
 W_JPREF = W("jerome_preface_to_the_gospels", "Jerome, Preface to the Gospels (to Damasus)", "person.jerome", "extant_direct", nb=383, na=384)
@@ -1347,23 +1358,31 @@ W_SCRIV = W("scrivener_authorized_edition_1884", "F. H. A. Scrivener, The Author
             "thinker.scrivener", "extant_direct", nb=1884)
 E("tr.kjv_1769", "revisionOf", "tr.kjv_1611", W_SCRIV, conf="medium", claimant=W_SCRIV, tradition_scope="academic_biblical_studies", needs_review=True,
   note="The 1769 Oxford text is a later standardised revision of the 1611 text; recalled, not checked in a copy.")
-N("repo.logos_scripture_graph", "Repository", "Logos Scripture Graph repository (data/raw)")
 _PROV = load_provenance(Path(REPO))
 _COPIES = [("grc-tischendorf8", ED_TISCH8), ("eng-kjv1769", "tr.kjv_1769"), ("lat-vulgate-clementine", ED_CLEM), ("tanach_us_uxlc", ED_UXLC),
            ("grc-lxx-brenton", ED_LXXB), ("sblgnt", ED_SBL), ("grc-tr-boyd", ED_TRB)]
 _MIRROR = ["citation", "source_url", "download_url", "publisher", "downloaded_at", "sha256", "license", "license_url", "attribution", "manifest_path",
            "size_bytes", "resolved_commit", "rights_decision_ref"]
+# rights_class for the licence strings the held manifests actually use (the table of RECONCILE 3.4: an open licence or public domain is open)
+_RC_OF_LICENSE = {"public-domain": "open", "CC-BY-4.0": "open", "CC-BY-SA-4.0": "open", "CC0-1.0": "open", "unrestricted-copying-biblical-hebrew-text": "open"}
 for _mid, _target in _COPIES:
     _r = _PROV[_mid]
     _cid = f"copy.{_mid}"
-    N(_cid, "SourceCopy", f"Stored copy of {_r['title']}", **{k: _r[k] for k in _MIRROR if _r.get(k) is not None})
+    _man = yaml.safe_load(open(os.path.join(REPO, _r["manifest_path"]), encoding="utf-8"))
+    _dec = _man.get("owner_rights_decision") or {}
+    _extra = {"copy_status": "held", "rights_class": _RC_OF_LICENSE[_r["license"]],
+              # license_verified is true only where the manifest records an owner rights decision; otherwise it stays false
+              "license_verified": bool(_r.get("rights_decision_ref"))}
+    if _dec.get("decided_by"):
+        _extra["rights_decided_by"], _extra["approved_by_owner_at"] = _dec["decided_by"], str(_dec["decided_at"])
+    N(_cid, "SourceCopy", f"Stored copy of {_r['title']}", **{k: _r[k] for k in _MIRROR if _r.get(k) is not None}, **_extra)
     _pslug = re.sub(r"[^a-z0-9]+", "_", _r["publisher"].lower()).strip("_")
     N(f"provider.{_pslug}", "Repository", _r["publisher"])
     _yr = int(str(_r["downloaded_at"])[:4])
     _loc = _r["manifest_path"]
     E(_cid, "reproduces", _target, W_REPO, locator=_loc)
     E(_cid, "obtainedFrom", f"provider.{_pslug}", W_REPO, locator=_loc)
-    E(_cid, "keptAt", "repo.logos_scripture_graph", W_REPO, valid_during=PER(_yr, NOW), locator=_loc)
+    # the project's own storage is the manifest_path property, not a keptAt edge (keptAt is physical custody only)
     _ce = N(f"ce.download_{_mid}", "CustodyEvent", f"Download of {_r['title']} on {str(_r['downloaded_at'])[:10]}", custody_event_type="downloaded", not_before=_yr, not_after=_yr)
     E(_ce, "actsOn", _cid, W_REPO, locator=_loc)
 # editions behind the copies, each with its own witness chain
@@ -1382,6 +1401,135 @@ for _e, _r, _q, _lang, _sc, _loc in [
         ("tr.kjv_1769", RL, "For there are three that bear record in heaven, the Father, the Word, and the Holy Ghost: and these three are one.", "eng", "anglican", "1 John 5:7")]:
     E(_e, "prefersReading", _r, _e, claimant=_e, tradition_scope=_sc, locator=_loc, quote=_q, quote_lang=_lang, evidence_checked=True,
       note="Records what the stored copy prints; not a verdict.")
+
+
+# ================================================================ PRIOR ARCHIVES (T990 reconcile): four real records, read through the legacy map
+# The fixtures are copies of records from the trustworthiness archive, the manuscript photo archive, the boundary-literature
+# PROVENANCE.yaml and the church-fathers manifest (fixtures/prior_archives/, each with a header naming its source and copy date).
+# import_prior_archives.apply() turns each field into a property or relation by the legacy map; this block places the edges.
+_RC_ORDER = ["blocked", "link_only", "permission_needed", "personal_use", "noncommercial", "open"]  # most restrictive first; unknown beats all
+
+
+def _manifest_node(nid, label, source):
+    wrapper, _rec = IMP.load_fixture(source)
+    return N(nid, "Work", label, citation=f"{label}. {wrapper['_header'].lstrip('# ').rstrip('.')}.", source_access="project_record")
+
+
+def _repo(slug, label):
+    return N(f"repo.{slug}", "Repository", label)
+
+
+_IA = _repo("internet_archive", "Internet Archive (archive.org)")
+_WS = _repo("wikisource", "English Wikisource")
+_GB = _repo("google_books", "Google Books")
+_CCEL = _repo("ccel", "CCEL (Christian Classics Ethereal Library)")
+
+# ---- 1. Westcott and Hort, Introduction and Appendix: the trustworthiness archive manifest (host Internet Archive, holder Wellesley)
+_T = IMP.apply("trust_archive_manifest")
+W_TM = _manifest_node("work.nas_trust_manifest", "Trustworthiness-archive manifest (trust_manifest.json, item westcott-hort-introduction)", "trust_archive_manifest")
+_tw, _tc, _ts, _tr = _T["roles"]["work"], _T["roles"]["copy"], _T["roles"]["scan"], _T["rec"]
+_tscan = _tr["custody"]["scans"][0]
+_tcat = re.fullmatch(r"(\d{4}-\d{2}-\d{2}) by (.+?), from the owner-approved list", _tr["custody"]["catalogued"])
+assert _tcat, _tr["custody"]["catalogued"]
+_tid = _tscan["archive_org_identifier"]
+WH_WORK = N("work.westcott_hort_introduction", "Work", _tw["preferred_label"], citation=_tr["custody"]["citation"], source_access="cited_secondhand",
+            evidence_role=_T["facets"]["work"]["evidence_role"], importance_tier=_tw["importance_tier"], acquisition_priority=_tw["acquisition_priority"],
+            date_label=_tw["date_label"], date_precision=_tw["date_precision"])
+E("thinker.westcott_hort", "authorOf", WH_WORK, W_TM, note="Authors as named in the manifest's name field.")
+WH_ED = N("ed.westcott_hort_introduction_1882", "Edition", f"{_ts['title_at_source']} ({_ts['publisher']}, {_ts['publication_date']})",
+          citation=_ts["title_at_source"], source_access="cited_secondhand", not_before=int(_ts["publication_date"]), not_after=int(_ts["publication_date"]))
+E(WH_ED, "transmitsWork", WH_WORK, W_TM)
+WH_SCAN = N(f"copy.ia_{_tid}", "SourceCopy", f"Internet Archive scan: {_ts['title_at_source']}",
+            **{k: v for k, v in _ts.items() if k != "preferred_label"}, copy_status="upstream", rights_class=_T["facets"]["scan"]["rights_class"],
+            external_ids={"archive_org": _tid},
+            license_layers=[{"layer": "underlying_text", "license": _ts["license"], "rights_class": _T["facets"]["scan"]["rights_class"]}])
+E(WH_SCAN, "reproduces", WH_ED, W_TM)
+E(WH_SCAN, "hostedBy", _IA, W_TM, note="Internet Archive serves the scan; the physical book is held by the library named in physical_copy_held_by (a property, not a node).")
+WH_PROJ = N("copy.project_westcott_hort_introduction", "SourceCopy", "Project file for the Westcott and Hort Introduction (planned download)",
+            **{k: v for k, v in _tc.items()}, citation=_tr["custody"]["citation"], source_url=_ts["source_url"], copy_status="planned",
+            rights_class=_T["facets"]["scan"]["rights_class"], license_verified=_ts["license_verified"], license=_ts["license"],
+            catalogued_at=_tcat.group(1), catalogued_by=_tcat.group(2),
+            metadata_snapshot_url=_tr["custody"]["metadata_snapshot"].split(",")[0].replace("<identifier>", _tid),
+            metadata_read_at=re.search(r"read (\d{4}-\d{2}-\d{2})", _tr["custody"]["metadata_snapshot"]).group(1),
+            external_ids={"archive_org": _tid})
+E(WH_PROJ, "copyOf", WH_SCAN, W_TM, copy_method="download", note=_tr["notes"])
+E(WH_PROJ, "obtainedFrom", _IA, W_TM)
+for _k, _t, _src, _tgt, _yr, _lab in [("scanned", "scanned", W_TM, WH_SCAN, int(_ts["scan_date"][:4]), "Scan of the Wellesley College copy at the Boston scanning centre"),
+                                      ("catalogued", "catalogued", W_TM, WH_PROJ, 2026, "Catalogued in the trustworthiness archive manifest"),
+                                      ("owner_approved", "owner_approved", W_TM, WH_PROJ, 2026, "Owner approval of the item on 2026-12-14")]:
+    _ev = N(f"ce.westcott_hort_{_k}", "CustodyEvent", _lab, custody_event_type=_t, not_before=_yr, not_after=_yr)
+    E(_ev, "actsOn", _tgt, _src)
+
+# ---- 2. Lake facsimile of Sinaiticus: the manuscript photo catalog (host Internet Archive vs holder British Library)
+_P = IMP.apply("manuscript_photo_catalog")
+W_PC = _manifest_node("work.nas_photo_catalog", "Manuscript photo archive catalog (catalog.json, item sinaiticus_lake_nt_1911)", "manuscript_photo_catalog")
+_pf, _pr = _P["roles"]["facsimile"], _P["rec"]
+N(FAC_LAKE, "Facsimile", None, alt_labels=[_pf["preferred_label"]], collection_group=_pf["collection_group"], acquisition_priority=_pf["acquisition_priority"],
+  rights_class=_P["facets"]["facsimile"]["rights_class"], holder_note=_pr["holder"], license_url=_pf["license_url"], terms_note=_pf["terms_note"],
+  nas_path=_pf["nas_path"], fetch_kind=_pf["fetch_kind"], external_ids={"archive_org": _pr["fetch"]["identifiers"][0]})
+E(FAC_LAKE, "hostedBy", _IA, W_PC, note=_pr["why"])
+
+# ---- 3. Irenaeus, Against Heresies (anf01): the boundary-literature PROVENANCE.yaml (three-hop chain, two licence layers)
+_B = IMP.apply("boundary_provenance_yaml")
+W_BP = _manifest_node("work.boundary_irenaeus_provenance", "PROVENANCE.yaml of boundary.patristic.irenaeus.adversus_haereses.anf01 (T981)", "boundary_provenance_yaml")
+_bh, _br = _B["roles"]["held"], _B["rec"]
+THINK("irenaeus", "Irenaeus of Lyons")
+IR_WORK = N("work.irenaeus_against_heresies", "Work", _br["work"], citation=_br["work"], source_access="held_copy")
+E("thinker.irenaeus", "authorOf", IR_WORK, W_BP, note="Author as named in the work field.")
+ANF_ED = N("ed.anf_vol1_1885", "Edition", _br["edition"], citation=_br["edition"], source_access="held_copy", not_before=1885, not_after=1885)  # 1885 is in the edition string
+IR_TR = N("tr.roberts_rambaut_1868", "Translation", _br["translation"], citation=_br["translation"], source_access="held_copy", not_before=1868, not_after=1869)  # '1868-69' in the string
+E(ANF_ED, "transmitsWork", IR_WORK, W_BP)
+E(IR_TR, "translatedFrom", IR_WORK, W_BP, conf="medium", note="The record gives the translation as Roberts and Rambaut's rendering of Irenaeus; the source-language text is not named in it.")
+_bpages = [f["fetch_url"].replace("&action=raw", "") for f in _br["files"]]
+_lic = _br["copy_licence"]
+assert "Underlying text public domain (owner confirmed 2026-12-09)" in _lic and "CC BY-SA 4.0, credited to Wikisource contributors" in _lic
+_layers = [{"layer": "underlying_text", "license": "public domain (owner confirmed 2026-12-09)", "rights_class": "open"},
+           {"layer": "markup_or_transcription", "license": "CC BY-SA 4.0", "attribution": "Wikisource contributors", "rights_class": "open"}]
+IR_GB = N("copy.googlebooks_anf_vol1", "SourceCopy", "Google Books scan of Ante-Nicene Fathers vol. 1 (named by the Wikisource transcription)",
+          citation="Google Books scan of ANF vol. 1, as named in the copy_source field of the T981 PROVENANCE.yaml; the scan's own address is not recorded there",
+          copy_status="upstream")
+IR_WS = N("copy.wikisource_anf_vol1_irenaeus", "SourceCopy", "English Wikisource transcription of ANF vol. 1: Irenaeus, Against Heresies",
+          citation=f"English Wikisource, {_br['files'][1]['wikisource_page']} and sibling pages", source_url=_bpages[0], copy_status="upstream", rights_class="open",
+          license_layers=_layers)
+IR_HELD = N("copy.boundary_irenaeus_anf01_wikitext", "SourceCopy", "Held wikitext of Irenaeus, Against Heresies (boundary-literature copy)",
+            citation=_br["work"], source_url=_bpages[0], publisher="English Wikisource", license=_lic, attribution="Wikisource contributors",
+            copy_status="held", rights_class="open", license_verified=True, approved_by_owner_at="2026-12-09",
+            local_path="logos-boundary-literature:data/texts/boundary.patristic.irenaeus.adversus_haereses.anf01",
+            external_ids={"boundary_source_id": _br["source_id"]}, license_layers=_layers,
+            **{k: v for k, v in _bh.items() if k in ("file_format", "downloaded_at", "fetched_by", "rights_decision_ref", "canonical_claim", "can_override_scripture", "files")})
+for _c in (IR_HELD,):
+    E(_c, "reproduces", IR_WORK, W_BP)
+    E(_c, "reproduces", ANF_ED, W_BP)
+    E(_c, "reproduces", IR_TR, W_BP)
+E(IR_GB, "reproduces", ANF_ED, W_BP)
+E(IR_HELD, "copyOf", IR_WS, W_BP, copy_method="download")
+E(IR_WS, "copyOf", IR_GB, W_BP, copy_method="transcription", note="The record says the transcription names a Google Books scan as its source.")
+E(IR_HELD, "obtainedFrom", _WS, W_BP)
+E(IR_WS, "hostedBy", _WS, W_BP)
+E(IR_GB, "hostedBy", _GB, W_BP, conf="medium", note="The record calls it a Google Books scan; whether it is still served there is not stated.")
+_ev = N("ce.download_boundary_irenaeus_anf01", "CustodyEvent", "Download of the Irenaeus wikitext on 2026-12-09", custody_event_type="downloaded", not_before=2026, not_after=2026)
+E(_ev, "actsOn", IR_HELD, W_BP)
+
+# ---- 4. The anf01 row of the church-fathers manifest: translation open, the CCEL file personal use only (the row says both)
+_F = IMP.apply("church_fathers_manifest")
+W_CF = _manifest_node("work.church_fathers_nas_manifest", "Church-fathers NAS manifest (nas_manifest.tsv, row anf01)", "church_fathers_manifest")
+_fc, _fr = _F["roles"]["copy"], _F["rec"]
+assert "personal use only" in _fr["rights_call_needed"] and "translation itself public domain" in _fr["rights_call_needed"]
+CF_COPY = N("copy.ccel_anf01_pdf", "SourceCopy", "CCEL PDF of Ante-Nicene Fathers vol. 1 (planned)", citation=_fr["edition_or_translation"], source_url=_fr["url"], download_url=_fr["url"],
+            nas_path=_fc["nas_path"], terms_note=_fc["terms_note"], topic_tags=_fc["topic_tags"], importance_tier=_fc["importance_tier"], copy_status="planned",
+            license_verified=False, rights_class="personal_use",
+            license_layers=[{"layer": "translation", "license": "public domain (the row: translation itself public domain)", "rights_class": "open"},
+                            {"layer": "digital_file", "license": "CCEL file: personal use only", "rights_class": "personal_use"}])
+E(CF_COPY, "reproduces", ANF_ED, W_CF)
+E(CF_COPY, "hostedBy", _CCEL, W_CF)
+
+# ---- 5. How each tradition judges a position (OD-1, CUQ37): dated claims with a claimant, never a label on a node
+for _sub, _pred, _pos, _ev, _stand, _sc, _conf, _extra in [
+        ("communion.oriental_orthodox", "receives", DP_MIAPHYSIS, DEC_COMMON_1973, "orthodox_core", "oriental_orthodox", "medium", {"reception_status": "received"}),
+        ("communion.eastern_orthodox", "receives", DP_MIAPHYSIS, DEC_ANBA_1989, "orthodox_permitted_diversity", "eastern_orthodox", "low", {"reception_status": "received"}),
+        ("communion.eastern_orthodox", "rejects", DP_EUTYCH, CRCHAL, "heterodox", "eastern_orthodox", "medium", {})]:
+    E(_sub, _pred, _pos, _ev, conf=_conf, valid_during=PER(451 if _pos == DP_EUTYCH else (1973 if _sub == "communion.oriental_orthodox" else 1989), NOW), doctrinal_standing=_stand, review_status="unreviewed", needs_review=True,
+      claim_role="normative_position", claimant=_sub, tradition_scope=_sc, **_extra)
 
 
 # ---- every source-class node gets a citation and a source_access (the pack's required_node_properties, following broader).
@@ -1435,6 +1583,9 @@ SKIPPED = [
     "Which Anabaptist confession, if any, rules on each of the five early councils.",
     "Armenian, Georgian and Ethiopian stances toward Ephesus, Chalcedon and Constantinople II beyond the Oriental Orthodox family edge.",
     "Anglican stance on the first four councils (the 1559 Act of Supremacy) as a separate tradition edge.",
+    "The other authors and works of the anf01 row (Clement, Ignatius, Polycarp; 1 Clement, Ignatius' letters, Martyrdom of Polycarp): only Irenaeus is connected, because the PROVENANCE fixture covers Irenaeus.",
+    "The address of the Google Books scan behind the Wikisource transcription: the PROVENANCE.yaml names the scan but gives no URL, so none is recorded (source_url waived for that upstream copy and counted as a gap).",
+    "The church-fathers manifest id (anf01): the legacy map sends it to external_ids but the pack lists no scheme for it. The Westcott-Hort item's graph.event tag (textual_criticism_method): the map sends it to hasSubject and debatedIn, which need a Controversy or Schism node lookup that was not done.",
 ]
 
 # What the vocabulary could not say (feeds REPORT.md)
