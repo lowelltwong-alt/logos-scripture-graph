@@ -185,6 +185,10 @@ def test_the_draft_quotes_the_objection_and_never_overwrites(closer, tmp_path):
     assert closer.main(argv) == 1
 
 
+def test_the_writer_cannot_confirm_its_own_fixes(closer, tmp_path):
+    assert unmet(closer, tmp_path, make_rows(d2="fixed"), make_rows(), confirmer="writer") == ["G5 confirm: reviewer differs from writer"]
+
+
 def test_desktop_books_are_accepted_only_on_the_desktop_track(closer):
-    assert closer.TRACKS["desktop"] == closer.DESKTOP_TRACK
+    assert closer.tracks()["desktop"] == closer.DESKTOP_TRACK
     assert not set(closer.DESKTOP_TRACK) & {b for books in closer.LANES.values() for b in books}

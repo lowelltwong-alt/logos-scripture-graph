@@ -64,8 +64,12 @@ LANES = {
     "B": ["Hos", "Joel", "Amos", "Obad", "Jonah", "Mic", "Nah", "Hab", "Zeph", "Hag", "Zech", "Mal"],
 }
 DESKTOP_TRACK = ["Heb", "Rev", "Matt", "Mark", "Luke", "Acts"]
-# what --lane accepts; the desktop track has no cursor in marathon_progress.yaml
-TRACKS = {**LANES, "desktop": DESKTOP_TRACK}
+
+
+def tracks() -> dict:
+    """What --lane accepts. The desktop track has no cursor in marathon_progress.yaml."""
+    return {**LANES, "desktop": DESKTOP_TRACK}
+
 
 LOW_CONFIDENCE = ("low", "medium_low")
 
@@ -217,9 +221,9 @@ def evaluate(a, m8: Path) -> None:
         gate("G5 confirm: every change the review asks for is made, or declined with a reason", not left, left[:5])
 
     def g7():
-        gate("G7 lane: %s is a book of lane %s" % (a.book, a.lane), a.book in TRACKS.get(a.lane, []))
+        gate("G7 lane: %s is a book of lane %s" % (a.book, a.lane), a.book in tracks().get(a.lane, []))
         if a.next_book:
-            gate("G7 lane: next book %s is in lane %s" % (a.next_book, a.lane), a.next_book in TRACKS.get(a.lane, []))
+            gate("G7 lane: next book %s is in lane %s" % (a.next_book, a.lane), a.next_book in tracks().get(a.lane, []))
 
     def g6():
         gate("G6 target: book_chunks/%s/chunks.jsonl absent" % a.book,
@@ -333,7 +337,7 @@ def sync_manifest_count(m8: Path, books_completed: int) -> None:
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--book")
-    ap.add_argument("--lane", choices=sorted(TRACKS))
+    ap.add_argument("--lane", choices=sorted(tracks()))
     ap.add_argument("--final", type=Path)
     ap.add_argument("--reviewed", type=Path)
     ap.add_argument("--review", type=Path)
