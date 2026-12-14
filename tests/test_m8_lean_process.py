@@ -34,7 +34,7 @@ def _rows():
 
 
 def _write_rows(path: Path, rows) -> Path:
-    path.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows), encoding="utf-8")
+    path.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows), encoding="utf-8", newline="\n")
     return path
 
 
@@ -65,9 +65,23 @@ def _run_lane(tmp_path, final, reviewed, review, confirm=None, close=False):
         cp = tmp_path / "confirm.json"
         cp.write_text(json.dumps(confirm), encoding="utf-8")
         argv += ["--confirm", str(cp)]
+    _rule_disputes(tmp_path / "m8", argv)
     if close:
         argv.append("--close")
     return lcb.main(argv)
+
+
+def _rule_disputes(m8, argv):
+    """Save a complete disputes record (G8, T971), so that each refusal below still comes from the gate under test."""
+    path = m8 / "sp_durable" / "Ruth" / "disputes.json"
+    path.unlink(missing_ok=True)
+    assert lcb.main(argv + ["--draft-disputes"]) == 0
+    rec = json.loads(path.read_text(encoding="utf-8"))
+    for n, e in enumerate(rec["entries"]):
+        seam = e["spans"][0].split("-")[-1].removeprefix("Ruth.").replace(".", ":")
+        e["ruling"] = {"by": "checker", "decision": "stands",
+                       "reason": f"The scene closes at {seam}, entry{'abcdefghijklmnopqrstuvwxyz'[n]}, and the rival break would split one speech in two"}
+    path.write_text(json.dumps(rec), encoding="utf-8")
 
 
 def test_quality_check_ruth_is_clean():
@@ -160,8 +174,10 @@ def test_close_refuses_book_outside_lane(tmp_path):
     rp.write_text(json.dumps(_review(rows, p)), encoding="utf-8")
     (tmp_path / "m8").mkdir()
     argv = ["--book", "Ruth", "--lane", "A", "--final", str(p), "--reviewed", str(p), "--review", str(rp),
-            "--m8-root", str(tmp_path / "m8"), "--close"]
-    assert lcb.main(argv) == 1
+            "--m8-root", str(tmp_path / "m8")]
+    _rule_disputes(tmp_path / "m8", argv)
+    assert lcb.main(argv + ["--close"]) == 1
+    assert [g["gate"] for g in lcb.GATES if g["status"] != "MET"] == ["G7 lane: Ruth is a book of lane A"]
     assert not (tmp_path / "m8" / "book_chunks").exists()
 
 
