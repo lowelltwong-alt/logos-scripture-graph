@@ -1,0 +1,190 @@
+#!/usr/bin/env python3
+"""Nahum writer (nah_writer_a1, claude-fable-5-2): mechanical check of every census, exclusivity,
+count, position, layout and morphology claim made in the rows. Reads Nah_work.txt (src.py), the
+pinned OSHB XML (oshbsrc.py) and the raw WEB USFM zip (read-only). Hebrew compared on consonants
+(points and accents stripped, maqqef read as a space, paseq dropped). Verse references printed here
+are WEB numbering (WEB 1:15 = MT 2:1; WEB 2:1-13 = MT 2:2-14); OSHB words are looked up through
+the WEB-to-MT map of the working view. Prints PASS/FAIL per claim; exits 1 on any failure."""
+import re,sys,os,json
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
+from src import V,order,ZONE
+from oshbsrc import load, D
+M8='/home/user/logos-scripture-graph/.ai/scratch/multi_model_bible_chunking/M8_fable/'
+sys.path.insert(0,M8+'checks')
+import lean_quality_check as q
+O=load('Nah'); W={c:O[V[c]['mt']]['words'] for c in order}
+def cons(s): return ' '.join(''.join(ch if ('א'<=ch<='ת') else (' ' if ch in ' ־' else '') for ch in s).split())
+C={c:cons(V[c]['heb']) for c in order}
+T={c:[t for t in V[c]['tok'] if cons(t)] for c in order}          # tokens without the paseq sign
+def ref(c): return f"{c[0]}:{c[1]}"
+def kk(s): return tuple(int(x) for x in s.split(':'))
+def wv(p,fl=0): return [ref(c) for c in order if re.search(p,V[c]['web'],fl)]
+def lem(*ls): return {ref(c):n for c in order if (n:=sum(1 for w in W[c] if w['lemma'] and any(l in re.split(r'[/ ]',w['lemma']) for l in ls)))}
+def haslem(w,*ls): return bool(w['lemma']) and any(l in re.split(r'[/ ]',w['lemma']) for l in ls)
+def mor(p): return {ref(c):n for c in order if (n:=sum(1 for w in W[c] if re.search(p,w['morph'])))}
+def rng(a,b): return [c for c in order if kk(a)<=c<=kk(b)]
+def only(d,a,b): return {r:n for r,n in d.items() if kk(a)<=kk(r)<=kk(b)}
+def atn(c): return [i for i,t in enumerate(V[c]['tok']) if '֑' in t]
+def after(c,n=1): return cons(V[c]['tok'][atn(c)[0]+n])
+def nsent(c): return len(re.findall(r'[.?!](?=[”’]*( |$))',V[c]['web']))
+FIN=r'^H(?:C/)?V.[pqiwvjh]'                                          # finite verb tag (not participle, not infinitive)
+def fin(c): return [i for i,w in enumerate(W[c]) if re.search(FIN,w['morph'])]
+P1='1c[sp]'; P2='2[mfc][sp]'
+FAIL=[]; N=0
+def chk(name,got,exp):
+    global N; N+=1
+    ok=(got==exp); print(('PASS ' if ok else 'FAIL ')+name+' -> '+str(got))
+    if not ok: FAIL.append((name,got,exp))
+L=lambda s:s.split()
+# ---- sources and layers
+chk("verses in book",len(order),47)
+chk("working-view MT line equals the line rebuilt from OSHB Nah.xml, all verses",[ref(c) for c in order if O[V[c]['mt']]['line']!=V[c]['heb']],[])
+chk("working-view WEB text equals the raw zip text, whitespace apart",[ref(c) for c in order if q.web_verses('NAM')[c].replace(' ','')!=V[c]['web'].replace(' ','')],[])
+chk("zone: WEB verses whose MT number differs",[ref(c) for c in order if c in ZONE],['1:15']+[f"2:{i}" for i in range(1,14)])
+chk("zone map ends",(V[(1,15)]['mt'],V[(2,1)]['mt'],V[(2,13)]['mt'],V[(3,1)]['mt']),((2,1),(2,2),(2,14),(3,1)))
+chk("MT marks (verse followed, kind)",[(ref(c),V[c]['mark']) for c in order if V[c]['mark']],[('1:11','setuma'),('1:14','petuha'),('2:13','setuma')])
+xml=open(D+'Nah.xml',encoding='utf-8').read()
+chk("OSHB pe/samekh segment counts",(xml.count('type="x-pe"'),xml.count('type="x-samekh"')),(1,2))
+chk("ketiv/qere sites",[ref(c) for c in order if O[V[c]['mt']]['qere']],L("1:3 1:15 2:5 3:3"))
+chk("ketiv word index in each site verse (0-based OSHB word)",{ref(c):[i for i,w in enumerate(W[c]) if w['type']=='x-ketiv'] for c in order if O[V[c]['mt']]['qere']},{'1:3':[3],'1:15':[16],'2:5':[3],'3:3':[13]})
+chk("ketiv token index in the working view (0-based token; unpointed token)",{ref(c):[i for i,t in enumerate(V[c]['tok']) if not re.search('[ְ-ּ]',t.split('־')[0]) and cons(t)] for c in [kk(x) for x in L("1:3 1:15 2:5 3:3")]},{'1:3':[3],'1:15':[15],'2:5':[3],'3:3':[13]})
+chk("WEB paragraph openings (\\p) before",[ref(c) for c in order if '¶p' in V[c]['layout']],L("1:1 1:12 1:14 1:15 2:1 2:2 2:3 3:1 3:8 3:14 3:18"))
+chk("WEB has no poetry line and no stanza break",[ref(c) for c in order if re.search(r'/q\d/',V[c]['webraw']) or '¶q' in V[c]['layout'] or '¶b' in V[c]['layout']],[])
+chk("WEB chapter openings after 1:1",[ref(c) for c in order[1:] if '[chapter' in V[c]['layout']],L("2:1 3:1"))
+d=0; openend=[]
+for c in order:
+    d+=V[c]['web'].count('“')-V[c]['web'].count('”')
+    if d>0: openend.append(ref(c))
+chk("WEB quotation open at verse end",openend,L("1:12 3:5 3:6"))
+chk("WEB verses with an opening double quotation mark",{r:V[kk(r)]['web'].count('“') for r in wv('“')},{'1:12':1,'1:14':1,'2:8':1,'2:13':2,'3:5':2})
+chk("WEB verses that end with a closing double quotation mark",[ref(c) for c in order if V[c]['web'].endswith('”')],L("1:13 1:14 2:13 3:7"))
+chk("WEB sentence-end marks per verse cited in the rows",{r:nsent(kk(r)) for r in L("1:1 1:8 1:9 1:11 1:14 1:15 2:1 2:10 2:11 2:13 3:8 3:13 3:14 3:17 3:18 3:19")},{'1:1':2,'1:8':1,'1:9':3,'1:11':1,'1:14':3,'1:15':4,'2:1':5,'2:10':2,'2:11':1,'2:13':1,'3:8':1,'3:13':3,'3:14':4,'3:17':1,'3:18':3,'3:19':2})
+chk("WEB verse-final characters: 1:15, 2:11, 3:2, 3:3, 3:4, 3:7, 3:8, 3:19",[V[kk(r)]['web'][-1] for r in L("1:15 2:11 3:2 3:3 3:4 3:7 3:8 3:19")],['.','?',',','s','.','”','?','?'])
+chk("WEB 3:3 has one full stop, inside the verse; 3:7 ends with a question mark before the closing quote",(V[(3,3)]['web'].count('.'),V[(3,3)]['web'].endswith('They stumble on their bodies'),V[(3,7)]['web'][-2:]),(1,True,'?”'))
+chk("verses with no atnah in the working view",[ref(c) for c in order if not atn(c)],['2:5'])
+# ---- the draft's seams against the layers (rows.jsonl if present)
+rp=M8+'sp_durable/Nah/rows.jsonl'
+if os.path.exists(rp):
+    rows=[json.loads(l) for l in open(rp,encoding='utf-8')]
+    ends=[tuple(int(x) for x in r['span'].split('-')[1].split('.')[1:]) for r in rows]
+    ons=[tuple(int(x) for x in r['span'].split('-')[0].split('.')[1:]) for r in rows]
+    pv=[c for c in order if '¶p' in V[c]['layout']]
+    chk("rows: count",len(rows),11)
+    chk("rows: spans",[r['span'].replace('Nah.','') for r in rows],L("1.1-1.1 1.2-1.8 1.9-1.11 1.12-1.14 1.15-1.15 2.1-2.10 2.11-2.13 3.1-3.7 3.8-3.13 3.14-3.17 3.18-3.19"))
+    chk("rows: unit ends that are not WEB sentence ends",[ref(c) for c in ends if V[c]['web'].rstrip(' ”’')[-1] not in '.?!'],[])
+    chk("rows: unit ends that are not Hebrew verse ends (sof pasuq)",[ref(c) for c in ends if not V[c]['heb'].endswith('׃')],[])
+    chk("rows: no continuation flag set",[r['span'] for r in rows if r['continuation'] is not False],[])
+    chk("rows: seams on a mark",[ref(c) for c in ends[:-1] if V[c]['mark']],L("1:11 1:14 2:13"))
+    chk("rows: seams without a mark",[ref(c) for c in ends[:-1] if not V[c]['mark']],L("1:1 1:8 1:15 2:10 3:7 3:13 3:17"))
+    chk("rows: marks inside a unit",[ref(c) for c in order if V[c]['mark'] and c not in ends],[])
+    chk("rows: WEB paragraph openings after 1:1 at a unit onset",[ref(c) for c in pv[1:] if c in ons],L("1:12 1:15 2:1 3:1 3:8 3:14 3:18"))
+    chk("rows: WEB paragraph openings inside a unit",[ref(c) for c in pv[1:] if c not in ons],L("1:14 2:2 2:3"))
+    chk("rows: unit onsets with no WEB paragraph opening",[ref(c) for c in ons if c not in pv],L("1:2 1:9 2:11"))
+    chk("rows: chapter openings after 1:1 not at an onset",[ref(c) for c in order[1:] if '[chapter' in V[c]['layout'] and c not in ons],[])
+    chk("rows: parents by row",[r['parent_collection'][:2] for r in rows],['PA']*5+['PB']*2+['PC']*4)
+# ---- row 1 (1:1)
+chk("1:1 atnah on the second word (token index 1 of 6)",(atn((1,1)),len(V[(1,1)]['tok'])),([1],6))
+chk("WEB 1:1 first full stop closes the first heading",V[(1,1)]['web'].split('.')[0],'A revelation about Nineveh')
+chk("1:1 has no verb tag, no first- or second-person form (six words)",([w['morph'] for w in W[(1,1)] if re.search(r'(^H|/)V',w['morph']) or re.search(P1+'|'+P2,w['morph'])],len(W[(1,1)])),([],6))
+chk("name Nahum (lemma 5151) and 'book' (lemma 5612)",(lem('5151'),lem('5612')),({'1:1':1},{'1:1':1}))
+chk("Nineveh (lemma 5210 and WEB)",(lem('5210'),wv('Nineveh')),({'1:1':1,'2:8':1,'3:7':1},L("1:1 2:8 3:7")))
+chk("first two WEB paragraph openings",[ref(c) for c in order if '¶p' in V[c]['layout']][:2],L("1:1 1:12"))
+chk("1:8 word 5 ('her place') has a 3fs suffix",W[(1,8)][4]['morph'],'HNcmsc/Sp3fs')
+chk("1:2 first four words: no finite verb; lemma 5358 three times, all participles",(fin((1,2)),[w['morph'] for w in W[(1,2)] if haslem(w,'5358')],lem('5358')),([],['HC/Vqrmsa','HVqrmsa','HVqrmsa'],{'1:2':3}))
+# ---- row 2 (1:2-8)
+chk("no second-person form in 1:1-8; first second-person form of the book",([ref(c) for c in rng('1:1','1:8') if any(re.search(P2,w['morph']) for w in W[c])],[(ref(c),i,w['morph']) for c in order for i,w in enumerate(W[c]) if re.search(P2,w['morph'])][0]),([],('1:9',1,'HVpi2mp/Sn')))
+chk("divine name (lemma 3068) in 1:2-8 and in the book",(only(lem('3068'),'1:2','1:8'),lem('3068')),({'1:2':3,'1:3':2,'1:7':1},{'1:2':3,'1:3':2,'1:7':1,'1:9':1,'1:11':1,'1:12':1,'1:14':1,'2:2':1,'2:13':1,'3:5':1}))
+chk("lemma 341 (enemy): verses; last word of 1:2; first word after the atnah of 1:8",(lem('341'),haslem(W[(1,2)][-1],'341'),after((1,8)),cons(W[(1,8)][5]['t']),haslem(W[(1,8)][5],'341')),({'1:2':1,'1:8':1,'3:11':1,'3:13':1},True,'ואיביו','ואיביו',True))
+chk("alphabet: first letters of 1:2, 1:4, 1:5, 1:7",[C[c][0] for c in [(1,2),(1,4),(1,5),(1,7)]],['א','ג','ה','ט'])
+chk("alphabet: first letters after the atnah of 1:5 and 1:6",[after((1,5))[0],after((1,6))[0]],['ו','ח'])
+chk("alphabet: bet second word after the atnah of 1:3; zayin second word of 1:6; yod second letter after the atnah of 1:7; kaf third word of 1:8",[after((1,3),2)[0],C[(1,6)].split()[1][0],after((1,7))[1],cons(V[(1,8)]['tok'][2])[0]],['ב','ז','י','כ'])
+chk("alphabet: no verse and no second half-verse of 1:2-8 begins with dalet",[ref(c) for c in rng('1:2','1:8') if C[c][0]=='ד' or after(c)[0]=='ד'],[])
+chk("alphabet: 1:9 begins with mem, its second half with lamed",[C[(1,9)][0],after((1,9))[0]],['מ','ל'])
+chk("lemmas 3617, 6869, 6965 (full end, trouble, rise)",(lem('3617'),lem('6869'),lem('6965')),({'1:8':1,'1:9':1},{'1:7':1,'1:9':1},{'1:6':1,'1:9':1}))
+chk("last word of 1:9 is lemma 6869; two 'who' (lemma 4310) and two question marks in 1:6",(haslem(W[(1,9)][-1],'6869'),lem('4310').get('1:6'),V[(1,6)]['web'].count('?')),(True,2,2))
+chk("lemma 2803 (plot)",lem('2803'),{'1:9':1,'1:11':1})
+X6=load('Exod')
+chk("1:3 tokens 1-2 and 4-6 have the consonants of Exod 34:6 tokens 11-12 and Exod 34:7 tokens 7-9",(cons(' '.join(V[(1,3)]['tok'][1:3]))==cons(' '.join(X6[(34,6)]['tok'][11:13])),cons(' '.join(V[(1,3)]['tok'][4:7]))==cons(' '.join(X6[(34,7)]['tok'][7:10])),cons(' '.join(V[(1,3)]['tok'][4:7]))),(True,True,'ונקה לא ינקה'))
+chk("1:5 third word tag (first person plural suffix in OSHB); the only first-person-plural tag of the book",(W[(1,5)][2]['morph'],mor('1cp')),('HR/Sp1cp',{'1:5':1}))
+# ---- row 3 (1:9-11)
+chk("second-person masculine plural forms in the book",mor('2mp'),{'1:9':1,'2:8':2,'2:9':2})
+chk("1:10 first word a conjunction; one 3mp suffix; a 3cp verb",(W[(1,10)][0]['morph'],mor('Sp3mp').get('1:10'),W[(1,10)][6]['morph']),('HC',1,'HVQp3cp'))
+chk("first second-person feminine singular form of the book: 1:11 word 1",[(ref(c),i) for c in order for i,w in enumerate(W[c]) if re.search('2fs',w['morph'])][0],('1:11',0))
+chk("messenger formula adverb (lemma 3541); 'thus says Yahweh' on consonants",(lem('3541'),[ref(c) for c in order if 'כה אמר יהוה' in C[c]]),({'1:12':1},['1:12']))
+chk("first-person singular forms in the book",mor('1cs'),{'1:12':2,'1:13':2,'1:14':2,'2:13':3,'3:5':3,'3:6':3,'3:7':1})
+chk("second-person feminine singular forms 1:11, 1:12, 1:13, 1:14",[mor('2fs').get(r) for r in L("1:11 1:12 1:13 1:14")],[1,2,2,None])
+chk("1:10 tokens 2-5 each contain samekh",[('ס' in cons(t)) for t in V[(1,10)]['tok'][1:5]],[True]*4)
+chk("lemma 1100 (beliyaal); last word of 1:11",(lem('1100'),haslem(W[(1,11)][-1],'1100')),({'1:11':1,'1:15':1},True))
+# ---- row 4 (1:12-14)
+chk("second-person masculine singular forms 1:12, 1:13, 1:14",[mor('2ms').get(r) for r in L("1:12 1:13 1:14")],[None,None,5])
+chk("1:14 first word conjunction with perfect 3ms; 1:13 third word has a 3ms suffix",(W[(1,14)][0]['morph'],W[(1,13)][2]['morph']),('HC/Vpp3ms','HNcmsc/Sp3ms'))
+chk("lemma 5750 (again, no more), each time with a negative (lemma 3808) in the verse",(lem('5750'),[r for r in lem('5750') if r not in lem('3808')]),({'1:12':1,'1:14':1,'1:15':1,'2:13':1},[]))
+chk("lemma 3772 (cut off)",lem('3772'),{'1:14':1,'1:15':1,'2:13':1,'3:15':1})
+chk("lemma 430 (gods)",lem('430'),{'1:14':1})
+chk("no first-person form in 1:15",[w['morph'] for w in W[(1,15)] if re.search(P1,w['morph'])],[])
+chk("Judah and the king first named",(lem('3063'),wv('Judah'),lem('4428'),lem('804'),wv('Assyria')),({'1:15':1},['1:15'],{'3:18':1},{'3:18':1},['3:18']))
+# ---- row 5 (1:15)
+chk("presentative (lemma 2009); first word of 1:15 and of 3:13",(lem('2009'),haslem(W[(1,15)][0],'2009'),haslem(W[(3,13)][0],'2009')),({'1:15':1,'3:13':1},True,True))
+# ---- fix pass (review.json text corrections, rows 5, 9 and 2)
+chk("suffixed presentative (lemma 2005): verses; first word of 2:13 and of 3:5, each HTm with a 1cs suffix; same consonants",(lem('2005'),[(haslem(W[c][0],'2005'),W[c][0]['morph']) for c in [(2,13),(3,5)]],cons(W[(2,13)][0]['t']),cons(W[(3,5)][0]['t']),W[(1,15)][0]['morph']),({'2:13':1,'3:5':1},[(True,'HTm/Sp1cs')]*2,'הנני','הנני','HTm'))
+chk("3:13: atnah on token 8 ('your land', lemma 776); last clause is tokens 9-11 (lemmas 398, 784, 1280), verb perfect",(atn((3,13)),len(T[(3,13)]),haslem(W[(3,13)][8],'776'),[w['lemma'] for w in W[(3,13)][9:]],W[(3,13)][9]['morph'],cons(' '.join(V[(3,13)]['tok'][9:12]))),([8],12,True,['398','784','1280'],'HVqp3fs','אכלה אש בריחיך'))
+chk("3:13 WEB: 'land' stands in the second sentence, 'The fire has devoured your bars.' is the third and last",([s.strip() for s in re.findall(r'[^.]+\.',V[(3,13)]['web'])][1:],),(['The gates of your land are set wide open to your enemies.','The fire has devoured your bars.'],))
+chk("lemma 341 is tagged as a participle at every place (so the rows call it 'the word', not 'the noun')",[(ref(c),w['morph'].split('/')[1] if w['morph'].count('/') else w['morph']) for c in order for w in W[c] if haslem(w,'341')],[('1:2','Vqrmpc'),('1:8','Vqrmpc'),('3:11','Vqrmsa'),('3:13','Vqrmpc')])
+IMP={ref(c):[w['morph'].split('/')[-1].lstrip('H') for w in W[c] if re.search('V.v',w['morph'])] for c in order if any(re.search('V.v',w['morph']) for w in W[c])}
+chk("imperatives of the book, by verse",IMP,{'1:15':['Vqv2fs','Vpv2fs'],'2:1':['Vpv2ms','Vpv2ms','Vpv2ms'],'2:8':['Vqv2mp','Vqv2mp'],'2:9':['Vqv2mp','Vqv2mp'],'3:14':['Vqv2fs','Vpv2fs','Vqv2fs','Vqv2fs','Vhv2fs'],'3:15':['Vtv2ms','Vtv2fs']})
+chk("2:1: no connective on the first word (perfect), second word a participle, fourth word has a 2fs suffix",(W[(2,1)][0]['morph'],W[(2,1)][1]['morph'],W[(2,1)][3]['morph']),('HVqp3ms','HVhrmsa','HNcbpc/Sp2fs'))
+chk("lemma 5674 (pass)",lem('5674'),{'1:8':1,'1:12':1,'1:15':1,'3:19':1})
+chk("one petuha in the book; no mark from 1:15 to 2:12",([ref(c) for c in order if V[c]['mark']=='petuha'],[ref(c) for c in rng('1:15','2:12') if V[c]['mark']]),(['1:14'],[]))
+XI=load('Isa')
+chk("1:15 tokens 2-6 have the consonants of Isa 52:7 tokens 2-6",(cons(' '.join(V[(1,15)]['tok'][1:6]))==cons(' '.join(XI[(52,7)]['tok'][1:6])),cons(' '.join(V[(1,15)]['tok'][1:6]))),(True,'על ההרים רגלי מבשר משמיע שלום'))
+chk("2:3 second word has a 3ms suffix",W[(2,3)][1]['morph'],'HAampc/Sp3ms')
+# ---- row 6 (2:1-10)
+chk("3ms suffixes in 2:3 and 2:5",[mor('Sp3ms').get(r) for r in L("2:3 2:5")],[2,1])
+chk("Yahweh in 2:1-10; Jacob and Israel in the book",(only(lem('3068'),'2:1','2:10'),lem('3290'),lem('3478'),wv('Jacob'),wv('Israel')),({'2:2':1},{'2:2':1},{'2:2':1},['2:2'],['2:2']))
+chk("lemma 4975 (loins) and WEB 'waist'",(lem('4975'),wv('waist')),({'2:1':1,'2:10':1},['2:1']))
+chk("lemma 7393 (chariotry) and lemma 738 (lion)",(lem('7393'),lem('738')),({'2:3':1,'2:4':1,'2:13':1},{'2:11':3,'2:12':1}))
+chk("2:10 first three words each contain bet and qof; 2:2 tokens 9-10 likewise; lemma 1238",([('ב' in cons(t) and 'ק' in cons(t)) for t in V[(2,10)]['tok'][0:3]+V[(2,2)]['tok'][8:10]],lem('1238')),([True]*5,{'2:2':2}))
+chk("2:8 word 1 is the city name; 2:1 WEB has four imperative sentences ending in '!'",(haslem(W[(2,8)][0],'5210'),V[(2,1)]['web'].count('!')),(True,4))
+# ---- row 7 (2:11-13)
+chk("interrogatives of place: lemma 346, lemma 370, lemma 335",(lem('346'),lem('370'),lem('335')),({'2:11':1},{'3:7':1},{'3:17':1}))
+chk("lemma 3715 (young lion)",lem('3715'),{'2:11':1,'2:13':1})
+chk("lemmas 2963, 2964, 2966 (tear, prey) together; lemma 2964 alone; last word of 3:1",(lem('2963','2964','2966'),lem('2964'),haslem(W[(3,1)][-1],'2964')),({'2:12':3,'2:13':1,'3:1':1},{'2:12':1,'2:13':1,'3:1':1},True))
+chk("first-person singular forms in 2:1-13",only(mor('1cs'),'2:1','2:13'),{'2:13':3})
+chk("first five tokens of 2:13 and 3:5 identical (pointed); lemmas 2005, 5002, 6635",(V[(2,13)]['tok'][:5]==V[(3,5)]['tok'][:5],lem('2005'),lem('5002'),lem('6635')),(True,{'2:13':1,'3:5':1},{'2:13':1,'3:5':1},{'2:13':1,'3:5':1}))
+chk("woe cry (lemma 1945); words tagged interjection; other woe lemmas (188, 190, 480, 337, 253, 162)",(lem('1945'),[(ref(c),i) for c in order for i,w in enumerate(W[c]) if re.search(r'(^H|/)Tj',w['morph'])],lem('188','190','480','337','253','162')),({'3:1':1},[('3:1',0)],{}))
+chk("2:13: 2fs forms and 3fs suffixes; word 8 carries the 3fs suffix",(mor('2fs').get('2:13'),mor('Sp3fs').get('2:13'),W[(2,13)][7]['morph']),(4,1,'HNcmsc/Sp3fs'))
+# ---- row 8 (3:1-7)
+chk("finite verbs in 3:2 and 3:3 (0-based word index); words in 3:3",(fin((3,2)),fin((3,3)),len(W[(3,3)])),([],[13],15))
+chk("first-person singular forms in 3:1-19",only(mor('1cs'),'3:1','3:19'),{'3:5':3,'3:6':3,'3:7':1})
+chk("first-person forms of any number from 3:8 to the end",[ref(c) for c in rng('3:8','3:19') if any(re.search(P1,w['morph']) for w in W[c])],[])
+chk("lemma 1471 (nations)",lem('1471'),{'3:4':1,'3:5':1})
+chk("verses of 3:5-3:17 without a second-person feminine singular form",[ref(c) for c in rng('3:5','3:17') if ref(c) not in mor('2fs')],['3:10'])
+chk("lemma 7097 (end), each time directly after lemma 369",(lem('7097'),[ref(c) for c in order for i,w in enumerate(W[c]) if haslem(w,'7097') and not haslem(W[c][i-1],'369')]),({'2:9':1,'3:3':1,'3:9':1},[]))
+chk("lemma 7200 (see) and lemma 7210 (spectacle)",(lem('7200'),lem('7210')),({'3:5':1,'3:7':1},{'3:6':1}))
+chk("3:7 names the city; interrogatives in 3:7",(haslem(W[(3,7)][7],'5210'),[i for i,w in enumerate(W[(3,7)]) if 'Ti' in w['morph']]),(True,[8,11]))
+# ---- row 9 (3:8-13)
+chk("3:8 first word interrogative with 2fs imperfect; No-Amon in WEB",(W[(3,8)][0]['morph'],wv('No-Amon')),('HTi/Vhi2fs',['3:8']))
+chk("lemma 1571 (also)",lem('1571'),{'3:10':2,'3:11':2})
+chk("3:13 verb of the last clause is a perfect",W[(3,13)][9]['morph'],'HVqp3fs')
+chk("lemma 4013 (fortress)",lem('4013'),{'3:12':1,'3:14':1})
+chk("verses with both lemma 784 (fire) and lemma 398 (devour)",[r for r in lem('784') if r in lem('398')],L("3:13 3:15"))
+chk("no mark after 2:13 to the end of the book",[ref(c) for c in rng('3:1','3:19') if V[c]['mark']],[])
+chk("lemma 2388 (strengthen)",lem('2388'),{'2:1':1,'3:14':2})
+chk("locust nouns (lemmas 3218, 697)",(lem('3218'),lem('697')),({'3:15':2,'3:16':1},{'3:15':1,'3:17':1}))
+chk("lemma 4581 (stronghold)",lem('4581'),{'1:7':1,'3:11':1})
+# ---- row 10 (3:14-17)
+chk("3:15 two imperatives of lemma 3513, masculine then feminine",[(w['morph'],haslem(w,'3513')) for w in W[(3,15)] if re.search('V.v',w['morph'])],[('HVtv2ms',True),('HVtv2fs',True)])
+chk("verses of 3:11-3:17 without a second-person feminine singular form",[ref(c) for c in rng('3:11','3:17') if ref(c) not in mor('2fs')],[])
+chk("second-person forms in 3:18 and 3:19 (all masculine singular suffixes)",[[w['morph'].split('/')[-1] for w in W[c] if re.search(P2,w['morph'])] for c in [(3,18),(3,19)]],[['Sp2ms']*3,['Sp2ms']*5])
+chk("lemma 4725 (place) and lemma 5074 (flee)",(lem('4725'),lem('5074')),({'1:8':1,'3:17':1},{'3:7':1,'3:17':1}))
+chk("second-person feminine singular suffixes in 3:17",mor('Sp2fs').get('3:17'),2)
+# ---- row 11 (3:18-19)
+chk("second-person masculine singular suffixes in the book",mor('Sp2ms'),{'1:14':4,'3:18':3,'3:19':5})
+chk("3:18 first word a perfect; words 3-4 'king of Assyria'",(W[(3,18)][0]['morph'],haslem(W[(3,18)][2],'4428'),haslem(W[(3,18)][3],'804')),('HVqp3cp',True,True))
+chk("lemma 369 in 3:18 and 3:19: once each, second word from the end of 3:18 and first word of 3:19",(lem('369').get('3:18'),lem('369').get('3:19'),haslem(W[(3,18)][-2],'369'),haslem(W[(3,19)][0],'369')),(1,1,True,True))
+chk("lemma 117 (noble)",lem('117'),{'2:5':1,'3:18':1})
+chk("lemma 2022 (mountain); 'on the mountains' on consonants",(lem('2022'),[ref(c) for c in order if 'על ההרים' in C[c]]),({'1:5':1,'1:15':1,'3:18':1},L("1:15 3:18")))
+chk("lemma 7451 (evil) and lemma 8085 (hear)",(lem('7451'),lem('8085')),({'1:11':1,'3:19':1},{'1:15':1,'2:13':1,'3:19':1}))
+chk("WEB Nahum 3:19 and WEB Jonah 4:11 end with a question mark (closing quote apart)",(V[(3,19)]['web'].rstrip('”')[-1],q.web_verses('JON')[(4,11)].rstrip('”')[-1],max(q.web_verses('JON'))),('?','?',(4,11)))
+print(f"{N} claims checked, {len(FAIL)} failed")
+sys.exit(1 if FAIL else 0)
