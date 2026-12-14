@@ -10,8 +10,15 @@ Gates (all must be MET; a gate that cannot be evaluated is UNMET):
                 the record is bound to the reviewed rows' sha256, and it gives a verdict for every row.
   G5 confirm    if the final rows differ from the reviewed rows: a confirm record bound to the final
                 rows' sha256 checked every changed row and its neighbours and says "pass".
+                Every change the review asks for is made, or the confirm record declines it with a reason.
   G6 target     book_chunks/<Book>/chunks.jsonl does not exist yet.
-  G7 lane       the book (and --next-book) belong to the --lane given (A: NT, B: Minor Prophets).
+  G7 lane       the book (and --next-book) belong to the --lane given (A: NT letters, B: Minor Prophets,
+                desktop: DESKTOP_TRACK).
+  G8 disputes   sp_durable/<Book>/disputes.json is bound to the final rows and has an entry, with positions, a ruling
+                and an outcome, for every change the review asked for, every point the readers differ on, every moved
+                boundary and every row of low or medium_low confidence. (Owner, 2026-12-14; ordered since OW-17.)
+                A ruling's reason must name a verse, run to 12 words or more and not repeat another entry's. That is a
+                minimum against box-ticking. It does not show that a reason is true; a reader has to judge that.
 
 Usage:
   python lean_close_book.py --book Rom --lane A --final ROWS.jsonl --reviewed ROWS.jsonl \
@@ -26,7 +33,12 @@ Record formats (JSON):
             "rows": [{"decision_id", "verdict": "keep"|"change", "note"}],
             "open_end_rulings": [{"span", "ruling": "accept"|"fix", "reason"}]}
   confirm: {"book", "reviewer_model", "rows_sha256", "checked_decision_ids": [...],
+            "declined": [{"decision_id" or "span", "reason"}]  (a change the review asked for and the fix pass did not make),
             "verdict": "pass"|"fail", "open_end_rulings": [...], "note"}
+  disputes: {"book", "rows_sha256" (the final rows), "entries": [{"spans": [...], "listed_because": [...],
+             "positions": [{"who", "view", "evidence"}], "escalation", "ruling": {"by", "decision", "reason"}, "outcome"}]}
+            --draft-disputes writes it with everything already on file; the ruling is left for a person or model to state.
+            A position or an escalation nobody recorded is written UNAVAILABLE, never guessed. A ruling's reason may not be.
 """
 from __future__ import annotations
 
@@ -34,6 +46,7 @@ import argparse
 import datetime as dt
 import hashlib
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -51,6 +64,10 @@ LANES = {
     "B": ["Hos", "Joel", "Amos", "Obad", "Jonah", "Mic", "Nah", "Hab", "Zeph", "Hag", "Zech", "Mal"],
 }
 DESKTOP_TRACK = ["Heb", "Rev", "Matt", "Mark", "Luke", "Acts"]
+# what --lane accepts; the desktop track has no cursor in marathon_progress.yaml
+TRACKS = {**LANES, "desktop": DESKTOP_TRACK}
+
+LOW_CONFIDENCE = ("low", "medium_low")
 
 
 def gate(name: str, ok: bool, detail: str = "") -> bool:
@@ -71,6 +88,63 @@ def guarded(name, fn):
         fn()
     except Exception as e:  # an unevaluable gate is UNMET, never skipped
         gate(name, False, f"{type(e).__name__}: {e}")
+
+
+def owed_disputes(final, reviewed, review, confirm) -> dict:
+    """{span: [why the disputes record must cover it]}. Keyed by span, because decision_ids renumber when a unit splits."""
+    owed: dict = {}
+
+    def add(span, why):
+        if why not in owed.setdefault(span, []):
+            owed[span].append(why)
+
+    span_of = {r["decision_id"]: r["span"] for r in reviewed}
+    for x in review.get("rows", []):
+        if x.get("verdict") == "change":
+            add(span_of[x["decision_id"]], "the review asked for a change")
+    for x in review.get("open_end_rulings", []):
+        if x.get("ruling") == "fix":
+            add(x["span"], "the review asked for an open sentence end to be fixed")
+    for x in review.get("confirm_list", []):
+        add(x.get("span") or span_of[x["decision_id"]], "the readers differ")
+    for x in (confirm or {}).get("declined", []):
+        add(x.get("span") or span_of[x["decision_id"]], "a requested change was declined")
+    old, new = {r["span"] for r in reviewed}, {r["span"] for r in final}
+    for s in sorted(old ^ new):
+        add(s, "the boundary moved after the review")
+    for r in final:
+        if r.get("confidence") in LOW_CONFIDENCE:
+            add(r["span"], "confidence is " + r["confidence"])
+    return owed
+
+
+def draft_disputes(a) -> dict:
+    """The disputes record with everything already on file quoted in place. The ruling is left blank, and blank is refused."""
+    final, reviewed = rows_of(a.final), rows_of(a.reviewed)
+    review = json.loads(a.review.read_text(encoding="utf-8"))
+    confirm = json.loads(a.confirm.read_text(encoding="utf-8")) if a.confirm else None
+    before, after = {r["span"]: r for r in reviewed}, {r["span"]: r for r in final}
+    entries = []
+    for span, why in owed_disputes(final, reviewed, review, confirm).items():
+        b, f = before.get(span), after.get(span)
+        row = b or f
+        positions = [{"who": review.get("writer_model"), "view": row.get("boundary_rationale") or "UNAVAILABLE",
+                      "evidence": "rejected: %s" % (row.get("strongest_rejected_alternative") or "UNAVAILABLE")}]
+        positions += [{"who": review.get("reviewer_model"), "view": x.get("note") or "UNAVAILABLE", "evidence": "review.json, " + x["decision_id"]}
+                      for x in review.get("rows", []) if b and x.get("decision_id") == b["decision_id"]
+                      and (x.get("verdict") == "change" or "the readers differ" in why)]
+        positions += [{"who": review.get("reviewer_model"), "view": "%s: %s" % (x["ruling"], x.get("reason") or "UNAVAILABLE"), "evidence": "review.json, open end"}
+                      for x in review.get("open_end_rulings", []) if x.get("span") == span]
+        positions += [{"who": confirm.get("reviewer_model"), "view": "declined: %s" % x.get("reason"), "evidence": "confirm.json"}
+                      for x in (confirm or {}).get("declined", []) if span == x.get("span") or (b and x.get("decision_id") == b["decision_id"])]
+        if b and f:
+            diff = sorted(k for k in set(b) | set(f) if b.get(k) != f.get(k) and k not in ("decision_id", "chunk_index_in_book"))
+            outcome = "boundary kept; fields changed: " + ", ".join(diff) if diff else "unchanged"
+        else:
+            outcome = "this unit was replaced in the final rows" if b else "this unit is new in the final rows"
+        entries.append({"spans": [span], "listed_because": why, "positions": positions, "escalation": "",
+                        "ruling": {"by": "", "decision": "", "reason": ""}, "outcome": outcome})
+    return {"book": a.book, "rows_sha256": sha(a.final), "entries": entries}
 
 
 def evaluate(a, m8: Path) -> None:
@@ -125,16 +199,61 @@ def evaluate(a, m8: Path) -> None:
         gate("G5 confirm: every changed row and its neighbours checked", need <= checked,
              f"changed={len(changed)} unchecked={sorted(need - checked)[:5]}")
 
+    def g5_owed():
+        # every change the review asks for is made in the final rows, or the confirm record declines it with a reason
+        content = lambda r: json.dumps({k: v for k, v in r.items() if k not in ("chunk_index_in_book", "decision_id")},  # noqa: E731
+                                       sort_keys=True, ensure_ascii=False)
+        kept = {content(r) for r in final}
+        unmade = [r for r in reviewed if content(r) in kept]
+        owed = [x["decision_id"] for x in review.get("rows", []) if x.get("verdict") == "change"
+                and x["decision_id"] in {r["decision_id"] for r in unmade}]
+        owed += [x["span"] for x in review.get("open_end_rulings", []) if x.get("ruling") == "fix"
+                 and x["span"] in {r["span"] for r in unmade}]
+        declined = set()
+        if (confirm and confirm.get("book") == a.book and confirm.get("verdict") == "pass" and confirm.get("rows_sha256") == sha(a.final)
+                and confirm.get("reviewer_model") and confirm.get("reviewer_model") != review.get("writer_model")):
+            declined = {x.get("decision_id") or x.get("span") for x in confirm.get("declined", []) if str(x.get("reason") or "").strip()}
+        left = [x for x in owed if x not in declined]
+        gate("G5 confirm: every change the review asks for is made, or declined with a reason", not left, left[:5])
+
     def g7():
-        gate("G7 lane: %s is a book of lane %s" % (a.book, a.lane), a.book in LANES.get(a.lane, []))
+        gate("G7 lane: %s is a book of lane %s" % (a.book, a.lane), a.book in TRACKS.get(a.lane, []))
         if a.next_book:
-            gate("G7 lane: next book %s is in lane %s" % (a.next_book, a.lane), a.next_book in LANES.get(a.lane, []))
+            gate("G7 lane: next book %s is in lane %s" % (a.next_book, a.lane), a.next_book in TRACKS.get(a.lane, []))
 
     def g6():
         gate("G6 target: book_chunks/%s/chunks.jsonl absent" % a.book,
              not (m8 / "book_chunks" / a.book / "chunks.jsonl").exists())
 
-    for name, fn in (("G1", g1), ("G2", g2), ("G3", g3), ("G4", g4), ("G5", g5), ("G6", g6), ("G7", g7)):
+    def g8():
+        want = m8 / "sp_durable" / a.book / "disputes.json"
+        if not gate("G8 disputes: record saved at sp_durable/%s/disputes.json" % a.book, want.is_file()):
+            return
+        rec = json.loads(want.read_text(encoding="utf-8"))
+        gate("G8 disputes: book matches and bound to the final rows", rec.get("book") == a.book and rec.get("rows_sha256") == sha(a.final))
+        owed, covered, blank = owed_disputes(final, reviewed, review, confirm), set(), []
+        said = lambda v: isinstance(v, str) and bool(v.strip())  # noqa: E731
+        for e in rec.get("entries", []):
+            spans, ruling, positions = e.get("spans") or [], e.get("ruling") or {}, e.get("positions") or []
+            covered |= set(spans)
+            if not (spans and positions and all(said(p.get("who")) and said(p.get("view")) for p in positions)
+                    and all(said(ruling.get(k)) for k in ("by", "decision", "reason")) and said(e.get("outcome"))):
+                blank.append(spans[:1] or "an entry with no span")
+            moved = any("the boundary moved after the review" in owed.get(s, []) for s in spans)
+            if len(set(spans) & set(owed)) > 1 and not moved:   # one entry for many disputes would say nothing about each
+                blank.append("one entry for %d disputes" % len(set(spans) & set(owed)))
+        left = [s for s in owed if s not in covered]
+        words = lambda e: re.findall(r"\w+", str((e.get("ruling") or {}).get("reason") or "").lower())  # noqa: E731
+        reasons = [(e.get("spans") or ["?"], (e.get("ruling") or {}).get("reason") or "", words(e)) for e in rec.get("entries", [])]
+        thin = [s[0] for s, text, w in reasons if len(w) < 12 or not re.search(r"\d+:\d+", text) or "UNAVAILABLE" in text
+                or sum([x for x in w if not x.isdigit()] == [x for x in o if not x.isdigit()] for _, _, o in reasons) > 1]
+        gate("G8 disputes: an entry for every objection, difference, moved boundary and low-confidence row", not left,
+             f"owed={len(owed)} missing={len(left)} {[(s, owed[s][0]) for s in left[:3]]}")
+        gate("G8 disputes: every entry states who held what, who ruled, why, and the outcome", not blank, f"incomplete={len(blank)} {blank[:4]}")
+        gate("G8 disputes: no thin ruling (12 words or more, names a verse, not copied from another entry)", not thin, f"thin={len(thin)} {thin[:4]}")
+
+    for name, fn in (("G1", g1), ("G2", g2), ("G3", g3), ("G4", g4), ("G5", g5), ("G5 owed changes", g5_owed), ("G6", g6), ("G7", g7),
+                     ("G8", g8)):
         guarded(name + ": evaluable", fn)
 
 
@@ -152,9 +271,10 @@ def close(a, m8: Path) -> None:
         "closed_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
         "chunks_sha256": hashlib.sha256(data).hexdigest(), "reviewed_rows_sha256": sha(a.reviewed),
         "review_sha256": sha(a.review), "confirm_sha256": sha(a.confirm) if a.confirm else None,
+        "disputes_sha256": sha(m8 / "sp_durable" / a.book / "disputes.json"),
         "gates": GATES,
     }
-    (receipts / f"{a.book}_lean_close.json").write_text(json.dumps(receipt, indent=1) + "\n", encoding="utf-8")
+    (receipts / f"{a.book}_lean_close.json").write_text(json.dumps(receipt, indent=1) + "\n", encoding="utf-8", newline="\n")
     refresh_progress(m8, a.lane, a.next_book)
 
 
@@ -182,7 +302,7 @@ def refresh_progress(m8: Path, lane: str | None = None, next_book: str | None = 
     lanes = prog.setdefault("lanes", {k: {"books": v, "current_book": None} for k, v in LANES.items()})
     for k, v in LANES.items():
         lanes.setdefault(k, {"books": v, "current_book": None})["books"] = v
-    if lane and next_book:
+    if lane in LANES and next_book:
         lanes[lane]["current_book"] = next_book
     for k in lanes:
         cur = lanes[k].get("current_book")
@@ -191,7 +311,7 @@ def refresh_progress(m8: Path, lane: str | None = None, next_book: str | None = 
     # older tools read current_book as one book name: keep it as lane A's cursor (lane B's once A is done)
     prog["current_book"] = next((v["current_book"] for k, v in sorted(lanes.items()) if v.get("current_book")),
                                 prog.get("current_book"))
-    prog_path.write_text(yaml.safe_dump(prog, sort_keys=False, allow_unicode=True), encoding="utf-8")
+    prog_path.write_text(yaml.safe_dump(prog, sort_keys=False, allow_unicode=True), encoding="utf-8", newline="\n")
     sync_manifest_count(m8, prog["books_completed"])
 
 
@@ -201,20 +321,19 @@ def sync_manifest_count(m8: Path, books_completed: int) -> None:
     The T464 docket check fails when the manifest and progress disagree. Only that one
     line is rewritten, so the rest of the manifest keeps its bytes and comments.
     """
-    import re
     man_path = m8 / "model_manifest.yaml"
     if not man_path.exists():
         return
     text = man_path.read_text(encoding="utf-8")
     new, n = re.subn(r"(?m)^books_completed: \d+$", f"books_completed: {books_completed}", text, count=1)
     if n and new != text:
-        man_path.write_text(new, encoding="utf-8")
+        man_path.write_text(new, encoding="utf-8", newline="\n")
 
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--book")
-    ap.add_argument("--lane", choices=sorted(LANES))
+    ap.add_argument("--lane", choices=sorted(TRACKS))
     ap.add_argument("--final", type=Path)
     ap.add_argument("--reviewed", type=Path)
     ap.add_argument("--review", type=Path)
@@ -223,6 +342,8 @@ def main(argv=None) -> int:
     ap.add_argument("--confirm", type=Path)
     ap.add_argument("--next-book")
     ap.add_argument("--close", action="store_true")
+    ap.add_argument("--draft-disputes", action="store_true",
+                    help="write sp_durable/<Book>/disputes.json from the records on file, rulings left blank; closes nothing")
     ap.add_argument("--m8-root", type=Path, default=lqc.M8)
     a = ap.parse_args(argv)
     if a.refresh_progress:
@@ -232,6 +353,16 @@ def main(argv=None) -> int:
     missing = [n for n in ("book", "lane", "final", "reviewed", "review") if getattr(a, n) is None]
     if missing:
         ap.error("required: " + ", ".join("--" + n for n in missing))
+    if a.draft_disputes:
+        out = a.m8_root / "sp_durable" / a.book / "disputes.json"
+        if out.exists():
+            print(f"REFUSED: {out} exists; nothing written.")
+            return 1
+        rec = draft_disputes(a)
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(json.dumps(rec, indent=1, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
+        print(f"drafted {len(rec['entries'])} entries in {out}; state each ruling before closing")
+        return 0
     GATES.clear()
     evaluate(a, a.m8_root)
     unmet = [g for g in GATES if g["status"] != "MET"]
