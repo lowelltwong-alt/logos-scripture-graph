@@ -1,0 +1,28 @@
+# Pinakes (IRHT, Greek manuscripts) adapter (T990). Data-free.
+# Licence unconfirmed, so licence_lane is 3 until checked. Upstream not reachable this session;
+# all rows needs_review. Greek manuscripts.
+object_type: logos_scheme_adapter
+schema_version: logos_scheme_adapter.v1
+namespace: pinakes
+title: "Pinakes (IRHT, Greek manuscripts)"
+discipline: codicology_and_palaeography
+steward: "Institut de recherche et d'histoire des textes (IRHT-CNRS)"
+source:
+  url: "https://pinakes.irht.cnrs.fr"
+  version: "unpinned; pin at intake"
+  licence: "needs_review (no licence confirmed)"
+  sha256: null
+status: proposed
+non_authorizing: true
+imports_data: false
+licence_lane: 3
+mappings:
+  - {external_term: "Dépôt", external_label: "Dépôt (repository)", core_term: Repository, core_kind: node_class, match_type: exact_match, mapping_status: needs_review, rationale: "Upstream names not re-fetched this session (network restricted); taken from the architect spec and general knowledge."}
+  - {external_term: "Ville", external_label: "Ville (city)", core_term: Place, core_kind: node_class, match_type: exact_match, mapping_status: needs_review, rationale: "Upstream names not re-fetched this session (network restricted); taken from the architect spec and general knowledge."}
+  - {external_term: "Cote", external_label: "Cote (shelfmark / manuscript)", core_term: Manuscript, core_kind: node_class, match_type: close_match, mapping_status: needs_review, rationale: "Upstream names not re-fetched this session (network restricted); taken from the architect spec and general knowledge."}
+  - {external_term: "Œuvre", external_label: "Œuvre (work)", core_term: Work, core_kind: node_class, match_type: exact_match, mapping_status: needs_review, rationale: "Upstream names not re-fetched this session (network restricted); taken from the architect spec and general knowledge."}
+  - {external_term: "Auteur", external_label: "Auteur (author)", core_term: Thinker, core_kind: node_class, match_type: broad_match, mapping_status: needs_review, rationale: "Many authors are not Thinkers. Upstream names not re-fetched this session (network restricted); taken from the architect spec and general knowledge."}
+  - {external_term: "Témoin", external_label: "Témoin (witness of a work)", core_term: transmitsWork, core_kind: predicate, match_type: exact_match, mapping_status: needs_review, rationale: "Upstream names not re-fetched this session (network restricted); taken from the architect spec and general knowledge."}
+unmapped_terms:
+  - {external_term: "Diktyon number", external_label: "Diktyon number", reason: "Identifier; external_ids."}
+  - {external_term: "Fonds", external_label: "Fonds", reason: "Sub-collection; no core term."}

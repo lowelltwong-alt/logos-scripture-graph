@@ -1,0 +1,25 @@
+# Sefaria adapter (T990). Data-free.
+# Upstream file and field names not verified in this session (GitHub access was refused); every row stays as drafted from recall. Confirm at intake.
+# All rows needs_review (P2).
+# Licence varies per text; lane 3 by default until each text is checked.
+object_type: logos_scheme_adapter
+schema_version: logos_scheme_adapter.v1
+namespace: sefaria
+title: "Sefaria"
+discipline: biblical_studies
+steward: "Sefaria"
+source:
+  url: "https://github.com/Sefaria/Sefaria-Export"
+  version: "unpinned; pin a commit or release at intake"
+  licence: "varies per text (needs_review)"
+  sha256: null
+licence_lane: 3
+status: proposed
+non_authorizing: true
+imports_data: false
+mappings:
+  - {external_term: "commentary link", external_label: "Commentary link", core_term: commentsOn, core_kind: predicate, match_type: close_match, mapping_status: needs_review, rationale: "Pack predicate."}
+  - {external_term: "quotation", external_label: "Quotation link", core_term: quotesWork, core_kind: predicate, match_type: close_match, mapping_status: needs_review, rationale: "Pack predicate."}
+  - {external_term: "categories", external_label: "Text categories", core_term: Work, core_kind: node_class, match_type: broad_match, mapping_status: needs_review, rationale: "Category tree is not a class set."}
+unmapped_terms:
+  - {external_term: "link types", external_label: "link types", reason: "Other link types not examined."}

@@ -1,0 +1,25 @@
+# Clear Bible speaker and quotation data adapter (T990). Data-free.
+# Upstream file and field names not verified in this session (GitHub access was refused); every row stays as drafted from recall. Confirm at intake.
+# All rows needs_review (P2).
+# Exact repository name unconfirmed.
+object_type: logos_scheme_adapter
+schema_version: logos_scheme_adapter.v1
+namespace: clear_speaker_quotations
+title: "Clear Bible speaker and quotation data"
+discipline: biblical_studies
+steward: "Clear Bible"
+source:
+  url: "https://github.com/Clear-Bible"
+  version: "unpinned; pin a commit or release at intake"
+  licence: "CC-BY-4.0"
+  sha256: null
+licence_lane: 1
+status: proposed
+non_authorizing: true
+imports_data: false
+mappings:
+  - {external_term: "quotation", external_label: "Quotation", core_term: Speech, core_kind: node_class, match_type: close_match, mapping_status: needs_review, rationale: "A spoken or quoted unit."}
+  - {external_term: "character", external_label: "Character", core_term: Agent, core_kind: node_class, match_type: close_match, mapping_status: needs_review, rationale: "Speaker may be divine or a group."}
+  - {external_term: "speaker", external_label: "Speaker link", core_term: speaks, core_kind: predicate, match_type: close_match, mapping_status: needs_review, rationale: "Agent to speech."}
+unmapped_terms:
+  - {external_term: "quotation nesting", external_label: "quotation nesting", reason: "Nested quotation structure; no core equivalent."}

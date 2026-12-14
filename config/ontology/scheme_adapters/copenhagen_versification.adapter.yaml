@@ -1,0 +1,26 @@
+# Copenhagen Alliance versification specification adapter (T990). Data-free.
+# Upstream file and field names not verified in this session (GitHub access was refused); every row stays as drafted from recall. Confirm at intake.
+# Licence and field names needs_review; lane 2 is provisional until the licence is read.
+object_type: logos_scheme_adapter
+schema_version: logos_scheme_adapter.v1
+namespace: copenhagen_versification
+title: "Copenhagen Alliance versification specification"
+discipline: biblical_studies
+steward: "Copenhagen Alliance"
+source:
+  url: "https://github.com/Copenhagen-Alliance/versification-specification"
+  version: "unpinned; pin a commit or release at intake"
+  licence: "needs_review (licence not confirmed)"
+  sha256: null
+licence_lane: 2
+status: proposed
+non_authorizing: true
+imports_data: false
+mappings:
+  - {external_term: "versification file (shortname)", external_label: "Versification file", core_term: VersificationProfile, core_kind: node_class, match_type: exact_match, mapping_status: needs_review, rationale: "One file defines one scheme."}
+  - {external_term: "mappedVerses", external_label: "Verse mappings", core_term: correspondsToVerse, core_kind: predicate, match_type: close_match, mapping_status: needs_review, rationale: "Field name to confirm."}
+unmapped_terms:
+  - {external_term: "maxVerses", external_label: "maxVerses", reason: "Per-chapter verse counts; profile data, not a class."}
+  - {external_term: "excludedVerses", external_label: "excludedVerses", reason: "Profile data."}
+  - {external_term: "partialVerses", external_label: "partialVerses", reason: "Profile data."}
+  - {external_term: "basedOn", external_label: "basedOn", reason: "Inheritance between profiles; possible later predicate."}

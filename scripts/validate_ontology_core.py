@@ -9,6 +9,13 @@ classification_assignment schema, that every legacy spelling maps to a real
 term, that scholar scheme adapters cannot redefine or bypass the core, and that
 every competency question names only registered or proposed terms.
 
+Ontology packs (config/ontology/packs/*.pack.yaml) extend the core with a domain
+vocabulary. Each pack is checked with the core's own term rules on a merged
+registry, may not collide with or redefine the core, and must carry claimant and
+time-index qualifiers on its risky predicates. Adapters, the legacy map and
+nothing else resolve against core plus packs; the core competency file is held
+to the core alone.
+
 Non-authorizing: it reads files and reports; it never edits data.
 """
 from __future__ import annotations
@@ -28,6 +35,7 @@ REGISTRY = ONTOLOGY_DIR / "ontology_core.yaml"
 LEGACY_MAP = ONTOLOGY_DIR / "legacy_term_map.yaml"
 COMPETENCY = ONTOLOGY_DIR / "competency_questions.yaml"
 ADAPTER_DIR = ONTOLOGY_DIR / "scheme_adapters"
+PACK_DIR = ONTOLOGY_DIR / "packs"
 PREDICATE_REGISTRY = ROOT / "config" / "governance" / "predicate_registry.yaml"
 EDGE_SCHEMA = ROOT / "schemas" / "graph_edge_record.schema.json"
 CLASSIFICATION_SCHEMA = ROOT / "schemas" / "classification_assignment.schema.json"
@@ -40,6 +48,17 @@ CORE_KINDS = {"node_class", "predicate", "facet_axis"}
 LEGACY_KINDS = {"predicate", "node_class", "qualifier_value"}
 LEGACY_MATCHES = {"exact", "close", "split"}
 RISKS = {"low", "medium", "medium_to_high", "high"}
+PACK_STATUSES = {"proposed", "reviewed", "retired"}
+PACK_TERM_STATUSES = {"proposed", "deprecated"}
+PACK_FORBIDDEN_KEYS = ("naming_rules", "banned_predicate_names", "grandfathered_names",
+                       "layers", "identifiers", "facet_axes")
+PACK_QUESTION_ID = re.compile(r"^[A-Z]{2,4}Q\d{2,3}$")
+VERDICT_NAME = re.compile(r"(?i)(heretic|orthodox|heterodox|schismatic|ecumenical|canonical|"
+                          r"istrue|proves|refutes|corrupts)")
+VERDICT_VALUES = {"orthodox", "heterodox", "heretical", "schismatic", "ecumenical",
+                  "canonical", "apocryphal", "authentic", "spurious", "corrupt"}
+CLAIMANT_LANES = {"orthodox_creedal_theology", "apologetic_polemic"}
+LICENCE_LANES = {1, 2, 3}
 AUTHORITY_KEYS = (
     "expands_predicate_registry",
     "creates_graph_edges_or_candidate_rows",
@@ -339,6 +358,21 @@ def validate_adapter(ad: dict, reg: dict, rep: Report, name: str, namespaces: se
         seen_terms.add(et)
         if not u.get("reason"):
             rep.err(f"adapter {name}: unmapped {et!r} needs a reason")
+    if "licence_lane" in ad and ad["licence_lane"] not in LICENCE_LANES:
+        rep.err(f"adapter {name}: licence_lane must be 1, 2 or 3")
+    excluded: set[str] = set()
+    for x in ad.get("excluded_fields") or []:
+        et = str(x.get("external_term", "")) if isinstance(x, dict) else ""
+        if not et:
+            rep.err(f"adapter {name}: excluded_fields entry needs external_term")
+            continue
+        if not x.get("reason"):
+            rep.err(f"adapter {name}: excluded field {et!r} needs a reason")
+        if et in seen_terms:
+            rep.err(f"adapter {name}: excluded field {et!r} is also mapped or unmapped")
+        if et in excluded:
+            rep.err(f"adapter {name}: excluded field {et!r} listed twice")
+        excluded.add(et)
 
 
 def validate_competency(cq: dict, reg: dict, rep: Report) -> None:
@@ -362,6 +396,257 @@ def validate_competency(cq: dict, reg: dict, rep: Report) -> None:
                 rep.err(f"competency {qid}: needs unknown term {term!r}")
 
 
+# ---------------------------------------------------------------------------
+# Ontology packs
+# ---------------------------------------------------------------------------
+
+def load_packs(pack_dir: Path = PACK_DIR) -> list[tuple[str, dict]]:
+    """Return (file name, pack) for each *.pack.yaml, sorted; names starting _ are skipped."""
+    return [(p.name, load_yaml(p)) for p in sorted(pack_dir.glob("*.pack.yaml"))
+            if not p.name.startswith("_")]
+
+
+def merged_registry(reg: dict, packs: list[dict]) -> dict:
+    """The core with each pack's lists appended and qualifier dicts merged (inputs untouched)."""
+    merged = dict(reg)
+    for key in ("node_classes", "predicates", "entity_facet_axes", "disciplines", "node_properties"):
+        merged[key] = list(reg.get(key) or [])
+    merged["qualifiers"] = dict(reg.get("qualifiers") or {})
+    for pack in packs:
+        for key in ("node_classes", "predicates", "entity_facet_axes", "disciplines", "node_properties"):
+            merged[key] += list(pack.get(key) or [])
+        merged["qualifiers"].update(pack.get("qualifiers") or {})
+    return merged
+
+
+def _t450_lanes() -> set[str]:
+    return {lane["lane_id"] for lane in load_yaml(T450).get("edge_family_lanes") or []}
+
+
+def _squash(name: str) -> str:
+    return name.lower().replace("_", "")
+
+
+def _check_collisions(pack: dict, reg: dict, rep: Report, ns: str, seen: dict) -> None:
+    """Pack IDs may not equal, nor nearly equal, a core ID or an ID in an earlier pack."""
+    def err(msg: str) -> None:
+        rep.err(f"pack {ns}: {msg}")
+
+    reserved = {re.split(r"[^A-Za-z0-9_]", g.get("proposed_rename", ""))[0]
+                for g in reg.get("grandfathered_names") or []} - {""}
+    core_pred = {p["id"] for p in reg.get("predicates") or []}
+    core_inv = {p["inverse"] for p in reg.get("predicates") or [] if p.get("inverse")}
+    core_axes = ({a["id"] for a in reg.get("facet_axes") or []}
+                 | {a["id"] for a in reg.get("entity_facet_axes") or []})
+    kinds: dict[str, tuple[str, set[str]]] = {
+        "class": ("class", {c["id"] for c in reg.get("node_classes") or []}),
+        "predicate": ("predicate", core_pred | core_inv),
+        "qualifier": ("qualifier", set(reg.get("qualifiers") or {})),
+        "axis": ("facet axis", core_axes),
+        "discipline": ("discipline", set(reg.get("disciplines") or [])),
+        "property": ("node property", set(reg.get("node_properties") or [])),
+    }
+    ids: dict[str, list[str]] = {k: [] for k in kinds}
+    ids["class"] = [c.get("id", "") for c in pack.get("node_classes") or []]
+    for p in pack.get("predicates") or []:
+        ids["predicate"] += [x for x in (p.get("id"), p.get("inverse")) if x]
+    ids["qualifier"] = list((pack.get("qualifiers") or {}).keys())
+    ids["axis"] = [a.get("id", "") for a in pack.get("entity_facet_axes") or []]
+    ids["discipline"] = list(pack.get("disciplines") or [])
+    ids["property"] = list(pack.get("node_properties") or [])
+    for kind, (label, core_ids) in kinds.items():
+        earlier = seen.setdefault(kind, set())
+        core_squashed = {_squash(c) for c in core_ids}
+        own: set[str] = set()
+        for ident in ids[kind]:
+            if ident in core_ids:
+                err(f"{label} {ident!r} collides with the core")
+            elif ident in earlier:
+                err(f"{label} {ident!r} collides with another pack")
+            elif ident in own and kind != "predicate":
+                err(f"{label} {ident!r} duplicate within pack")
+            elif _squash(ident) in core_squashed:
+                err(f"{label} {ident!r} nearly collides with a core term")
+            if kind == "predicate" and ident in reserved:
+                err(f"{label} {ident!r} is reserved for a core rename")
+            own.add(ident)
+        earlier |= own
+
+
+def _check_broader_cycles(pack: dict, rep: Report, ns: str, merged: dict) -> None:
+    broader = {c["id"]: c.get("broader") for c in merged.get("node_classes") or []}
+    for cid in (c.get("id") for c in pack.get("node_classes") or []):
+        node, hops = cid, 0
+        while node in broader and broader[node] and hops <= len(broader):
+            node, hops = broader[node], hops + 1
+            if node == cid:
+                rep.err(f"pack {ns}: class {cid} has a broader cycle")
+                break
+
+
+def validate_pack(pack: dict, reg: dict, rep: Report, name: str, namespaces: set[str],
+                  seen: dict, packs: dict[str, dict] | None = None) -> None:
+    """Validate one pack against the core. `seen` carries IDs from earlier packs;
+    `packs` (namespace to pack) lets declared dependencies contribute terms."""
+    rules = reg["naming_rules"]
+    ns = str(pack.get("namespace", ""))
+    label = f"pack {ns or name}"
+
+    def err(msg: str) -> None:
+        rep.err(f"{label}: {msg}")
+
+    # Header
+    if pack.get("object_type") != "logos_ontology_pack":
+        err("object_type must be logos_ontology_pack")
+    if pack.get("schema_version") != "logos_ontology_pack.v1":
+        err("schema_version must be logos_ontology_pack.v1")
+    if not _matches(rules["namespace"], ns):
+        err(f"namespace {ns!r} must be lowercase")
+    if ns in set(rules["namespace"].get("reserved") or []):
+        err(f"namespace {ns!r} is reserved")
+    if ns in namespaces:
+        err(f"namespace {ns!r} already used")
+    namespaces.add(ns)
+    if ns != name.removesuffix(".pack.yaml"):
+        err(f"namespace {ns!r} must equal the file stem of {name}")
+    for f in ("title", "task_id"):
+        if not pack.get(f):
+            err(f"{f} required")
+    if pack.get("status") not in PACK_STATUSES:
+        err(f"bad status {pack.get('status')!r}")
+    if pack.get("non_authorizing") is not True:
+        err("non_authorizing must be true")
+    auth = pack.get("authority") or {}
+    for key in AUTHORITY_KEYS:
+        if auth.get(key) is not False:
+            err(f"authority.{key} must be false")
+    if pack.get("extends") != "ontology_core.yaml":
+        err("extends must be ontology_core.yaml")
+    for key in PACK_FORBIDDEN_KEYS:
+        if key in pack:
+            err(f"a pack may not redefine the core ({key})")
+    deps = pack.get("depends_on_packs") or []
+    dep_packs: list[dict] = []
+    for dep in deps:
+        if packs is not None and dep not in packs:
+            err(f"depends_on_packs names unknown pack {dep!r}")
+        elif packs is not None:
+            dep_packs.append(packs[dep])
+
+    # Collisions with the core and other packs
+    _check_collisions(pack, reg, rep, ns, seen)
+
+    # Core rules on the merged registry (dependencies first, then this pack)
+    merged = merged_registry(reg, dep_packs + [pack])
+    sub = Report()
+    validate_registry(merged, sub, predicate_registry=None, edge_types=None, axes=None,
+                      t450_lanes=_t450_lanes())
+    for e in sub.errors:
+        err(e)
+    _check_broader_cycles(pack, rep, ns, merged)
+
+    # Pack-only rules
+    idx = term_index(merged)
+    qualifier_names = idx["qualifier"]
+    for kind, items in (("class", pack.get("node_classes") or []), ("predicate", pack.get("predicates") or [])):
+        for t in items:
+            if t.get("status") not in PACK_TERM_STATUSES:
+                err(f"{kind} {t.get('id')}: status must be proposed or deprecated, never {t.get('status')!r}")
+            if "schema" in t:
+                err(f"{kind} {t.get('id')}: a pack term may not name a schema")
+    for qname, q in (pack.get("qualifiers") or {}).items():
+        if q.get("status") not in PACK_TERM_STATUSES:
+            err(f"qualifier {qname}: status must be proposed or deprecated")
+    for cls in pack.get("node_classes") or []:
+        broader = cls.get("broader")
+        if broader and broader not in idx["node_class"]:
+            err(f"class {cls.get('id')}: broader {broader!r} is not in the core, this pack or a declared dependency")
+    for prop in pack.get("node_properties") or []:
+        if not _matches(rules["facet_axis"], str(prop)):
+            err(f"node property {prop!r}: must be snake_case")
+
+    for p in pack.get("predicates") or []:
+        pid = p.get("id", "")
+        req = p.get("required_qualifiers")
+        if not isinstance(req, list) or not req:
+            err(f"predicate {pid}: required_qualifiers required")
+            req = []
+        for q in req:
+            if q not in qualifier_names:
+                err(f"predicate {pid}: required_qualifiers names unknown qualifier {q!r}")
+        if p.get("risk") in {"high", "medium_to_high"} or p.get("lane") in CLAIMANT_LANES:
+            if "claimant" not in req:
+                err(f"predicate {pid}: claimant must be a required qualifier (risk {p.get('risk')}, lane {p.get('lane')})")
+        if p.get("time_indexed") is True and "valid_during" not in req:
+            err(f"predicate {pid}: time_indexed needs valid_during in required_qualifiers")
+        for nm in (pid, p.get("inverse") or ""):
+            if VERDICT_NAME.search(nm):
+                err(f"predicate name {nm!r} states a verdict; name the act, not the judgement")
+    for ax in pack.get("entity_facet_axes") or []:
+        for v in ax.get("values") or []:
+            if v in VERDICT_VALUES:
+                err(f"facet axis {ax.get('id')}: value {v!r} is a verdict word; use it only as a claimant-bound qualifier value")
+
+    _validate_pack_questions(pack, reg, merged, rep, ns, seen)
+
+
+def _validate_pack_questions(pack: dict, reg: dict, merged: dict, rep: Report, ns: str, seen: dict) -> None:
+    def err(msg: str) -> None:
+        rep.err(f"pack {ns}: {msg}")
+
+    idx = term_index(merged)
+    known = idx["node_class"] | idx["predicate"] | idx["facet_axis"] | idx["qualifier"]
+    disciplines = set(merged.get("disciplines") or [])
+    if "questions" not in seen:
+        seen["questions"] = {q["id"] for q in load_yaml(COMPETENCY).get("questions") or []}
+    needed: set[str] = set()
+    questions = pack.get("competency_questions") or []
+    for q in questions:
+        qid = str(q.get("id"))
+        if not PACK_QUESTION_ID.match(qid):
+            err(f"question {qid}: id must look like CUQ01")
+        if qid.startswith("CQ"):
+            err(f"question {qid}: ids starting CQ belong to the core")
+        if qid in seen["questions"]:
+            err(f"question {qid}: duplicate id")
+        seen["questions"].add(qid)
+        if q.get("discipline") not in disciplines:
+            err(f"question {qid}: unknown discipline {q.get('discipline')!r}")
+        if q.get("expect") not in {"answer", "keep_apart", "abstain"}:
+            err(f"question {qid}: expect must be answer, keep_apart or abstain")
+        if q.get("expect") in {"keep_apart", "abstain"} and not q.get("note"):
+            err(f"question {qid}: keep_apart needs a note")
+        for term in q.get("needs") or []:
+            needed.add(term)
+            if term not in known:
+                err(f"question {qid}: needs unknown term {term!r}")
+    if not any(q.get("expect") == "keep_apart" for q in questions):
+        err("needs at least one keep_apart question")
+    for kind, items in (("class", pack.get("node_classes") or []), ("predicate", pack.get("predicates") or [])):
+        for t in items:
+            if t.get("status") != "deprecated" and t.get("id") not in needed:
+                err(f"{kind} {t.get('id')} is used by no competency question")
+
+
+def validate_pack_dependencies(packs: dict[str, dict], rep: Report) -> None:
+    """depends_on_packs must name existing packs and may not form a cycle."""
+    for ns, pack in packs.items():
+        for dep in pack.get("depends_on_packs") or []:
+            if dep not in packs:
+                rep.err(f"pack {ns}: depends_on_packs names unknown pack {dep!r}")
+    for start in packs:
+        stack, visited = list(packs[start].get("depends_on_packs") or []), set()
+        while stack:
+            node = stack.pop()
+            if node == start:
+                rep.err(f"pack {start}: depends_on_packs forms a cycle")
+                break
+            if node in visited or node not in packs:
+                continue
+            visited.add(node)
+            stack += packs[node].get("depends_on_packs") or []
+
+
 def validate_all(root: Path = ROOT) -> list[str]:
     rep = Report()
     reg = load_yaml(REGISTRY)
@@ -374,10 +659,17 @@ def validate_all(root: Path = ROOT) -> list[str]:
     validate_registry(reg, rep, predicate_registry=pred, edge_types=edge_types, axes=axes, t450_lanes=lanes)
     if rep.errors:
         return rep.errors
-    validate_legacy_map(load_yaml(LEGACY_MAP), reg, rep)
     namespaces: set[str] = set()
+    seen: dict = {}
+    loaded = load_packs()
+    by_ns = {str(p.get("namespace")): p for _, p in loaded}
+    validate_pack_dependencies(by_ns, rep)
+    for fname, pack in loaded:
+        validate_pack(pack, reg, rep, fname, namespaces, seen, by_ns)
+    merged = merged_registry(reg, [p for _, p in loaded])
+    validate_legacy_map(load_yaml(LEGACY_MAP), merged, rep)
     for path in sorted(ADAPTER_DIR.glob("*.adapter.yaml")):
-        validate_adapter(load_yaml(path), reg, rep, path.name, namespaces)
+        validate_adapter(load_yaml(path), merged, rep, path.name, namespaces)
     validate_competency(load_yaml(COMPETENCY), reg, rep)
     return rep.errors
 
@@ -391,9 +683,15 @@ def main(argv: list[str] | None = None) -> int:
         return 1
     reg = load_yaml(REGISTRY)
     idx = term_index(reg)
+    packs = load_packs()
     print(f"Ontology registry OK: {len(idx['node_class'])} node classes, "
           f"{len(idx['predicate'])} predicates, {len(idx['facet_axis'])} facet axes, "
-          f"{len(list(ADAPTER_DIR.glob('*.adapter.yaml')))} scheme adapters")
+          f"{len(list(ADAPTER_DIR.glob('*.adapter.yaml')))} scheme adapters, "
+          f"{len(packs)} packs")
+    for fname, pack in packs:
+        print(f"  pack {pack.get('namespace')} ({fname}): {len(pack.get('node_classes') or [])} classes, "
+              f"{len(pack.get('predicates') or [])} predicates, "
+              f"{len(pack.get('competency_questions') or [])} questions")
     return 0
 
 

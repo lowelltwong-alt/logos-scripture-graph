@@ -1,0 +1,447 @@
+# Expected status and key rows for every query in queries.py.
+# kind: A answer, K keep apart (no default; >= 2 rows with different claimants), X abstain.
+# rows_min: least number of rows. has: each entry must match (as a subset) at least one row.
+# distinct: {field, min}: the rows must show at least `min` different values of the field.
+# extra: top-level keys of the result that must equal the value.
+q_nicaea_convener_and_attendees:
+  kind: A
+  status: supported
+  rows_min: 14
+  has:
+    - {p: convenedBy, o: person.constantine}
+    - {s: person.athanasius, role: deacon}
+    - {s: person.hosius, role: president, confidence: medium}
+q_nicaea_positions_and_advocates:
+  kind: A
+  status: supported
+  rows_min: 8
+  distinct: {field: position, min: 4}
+  has:
+    - {position: dp.son_had_beginning, attribution_basis: own_writing}
+    - {position: dp.homoios, attribution_basis: reported_by_opponent}
+q_arius_position_cites_own_letters:
+  kind: A
+  status: supported
+  rows_min: 2
+  has:
+    - {evidence: [work.arius_letter_to_alexander]}
+    - {evidence: [work.arius_letter_to_eusebius_of_nicomedia]}
+q_thalia_reached_through_athanasius:
+  kind: A
+  status: supported
+  rows_min: 2
+  has:
+    - {via: work.athanasius_orations_against_the_arians, survival: fragments_in_quotation}
+    - {via: work.athanasius_de_synodis}
+q_nicene_creed_subscribers_and_refusers:
+  kind: A
+  status: supported
+  rows_min: 10
+  has:
+    - {stance: subscribed, s: person.hosius}
+    - {stance: refused, s: person.secundus}
+    - {stance: refused, s: person.theonas}
+    - {stance: condemned, p: condemns, o: person.arius}
+q_nicaea_number_of_bishops:
+  kind: K
+  status: disputed
+  rows_min: 2
+  has:
+    - {thesis: thesis.nicaea_318_bishops, claimant: person.athanasius}
+    - {thesis: thesis.nicaea_250_to_300_bishops, claimant: person.eusebius_caesarea}
+q_arian_party_and_homoians:
+  kind: K
+  status: disputed
+  rows_min: 6
+  has:
+    - {o: party.homoians}
+    - {o: party.eusebians}
+  extra:
+    eusebius_periods: [period.318_325, period.328_341]
+q_thalia_full_text:
+  kind: X
+  status: no_supported_answer
+  rows_min: 0
+  extra: {reason: work_survival=fragments_in_quotation}
+q_manuscripts_preserving_arius:
+  kind: A
+  status: supported
+  rows_min: 3
+  has:
+    - {witness: witness.athanasius_orations, work: work.arius_thalia}
+    - {witness: witness.theodoret_church_history, work: work.arius_letter_to_eusebius_of_nicomedia}
+q_creed_texts_and_changes:
+  kind: A
+  status: supported
+  rows_min: 1
+  has:
+    - {s: creed.latin_with_filioque, o: creed.constantinople_381, p: modifies}
+q_filioque_clarification_or_alteration:
+  kind: K
+  status: disputed
+  rows_min: 2
+  has:
+    - {p: clarifies, claimant: dec.laetentur_caeli_1439}
+    - {p: modifies, claimant: person.photius}
+  extra:
+    default: null
+q_381_revises_325:
+  kind: K
+  status: disputed
+  rows_min: 2
+  has:
+    - {p: revisionOf}
+    - {p: counters, claimant: thinker.kelly}
+q_filioque_timeline:
+  kind: A
+  status: supported
+  rows_min: 3
+  extra:
+    precedes: [[council.toledo_589, council.aachen_809], [council.aachen_809, event.rome_creed_sung_1014]]
+q_filioque_reception_by_communion:
+  kind: A
+  status: supported
+  rows_min: 6
+  has:
+    - {s: communion.catholic_church, p: receives}
+    - {s: communion.eastern_orthodox, p: rejects}
+    - {s: communion.oriental_orthodox, p: rejects}
+    - {s: communion.church_of_the_east, p: rejects}
+q_chalcedon_reception:
+  kind: K
+  status: disputed
+  rows_min: 6
+  has:
+    - {s: communion.eastern_orthodox, p: receives}
+    - {s: communion.catholic_church, p: receives}
+    - {s: communion.oriental_orthodox, p: rejects}
+q_miaphysite_versus_eutychian:
+  kind: K
+  status: disputed
+  rows_min: 4
+  extra: {distinct_positions: true, monophysite_only_in_exonyms: true}
+  has:
+    - {position: dp.one_incarnate_nature, attribution_basis: own_writing}
+    - {position: dp.humanity_absorbed_one_nature_after_union, attribution_basis: reported_by_opponent}
+    - {s: communion.oriental_orthodox, p: condemns}
+q_chalcedon_authorities:
+  kind: A
+  status: supported
+  rows_min: 5
+  has:
+    - {p: citesAuthority, o: work.cyril_second_letter_to_nestorius}
+    - {p: citesAuthority, o: work.leo_tome_to_flavian}
+    - {p: derivesFrom, o: work.cyril_second_letter_to_nestorius}
+q_church_of_the_east_stance:
+  kind: K
+  status: disputed
+  rows_min: 2
+  extra: {chalcedon_edge_is_own: true}
+  has:
+    - {s: communion.church_of_the_east, o: council.ephesus_431, p: rejects}
+    - {s: communion.church_of_the_east, o: council.chalcedon_451, p: rejects}
+q_christological_agreements:
+  kind: A
+  status: supported
+  rows_min: 3
+  has:
+    - {claimant: dec.agreed_statement_anba_bishoy_1989}
+    - {claimant: dec.common_christological_declaration_1994}
+q_ecumenical_council_counts:
+  kind: K
+  status: disputed
+  rows_min: 4
+  has:
+    - {communion: communion.church_of_the_east, count: 2}
+    - {communion: communion.oriental_orthodox, count: 3}
+    - {communion: communion.eastern_orthodox, count: 7}
+    - {communion: communion.catholic_church, count: 21}
+q_east_west_split_date:
+  kind: K
+  status: disputed
+  rows_min: 3
+  has:
+    - {period: [1054, 1054]}
+    - {period: [1054, 1204]}
+q_1054_sentences:
+  kind: A
+  status: supported
+  rows_min: 5
+  has:
+    - {decree_kind: excommunication, target_class: Person, kind: excommunication}
+  distinct: {field: o, min: 5}
+q_1965_declaration:
+  kind: A
+  status: supported
+  rows_min: 2
+  has:
+    - {p: revokes, o: dec.bull_of_excommunication_1054}
+    - {p: revokes, o: dec.synodal_sentence_constantinople_1054}
+q_communion_restored_after_1054:
+  kind: A
+  status: supported
+  rows_min: 0
+  extra: {answer: "no", edges_after_1054: []}
+q_1054_causes:
+  kind: K
+  status: disputed
+  rows_min: 2
+  has:
+    - {tradition_scope: roman_catholic}
+    - {tradition_scope: eastern_orthodox}
+q_451_causes:
+  kind: K
+  status: disputed
+  rows_min: 2
+  has:
+    - {tradition_scope: eastern_orthodox}
+    - {tradition_scope: oriental_orthodox}
+q_origen_condemnations_and_posthumous:
+  kind: A
+  status: supported
+  rows_min: 3
+  has:
+    - {s: dec.justinian_edict_against_origen_543, from_year: 543, posthumous: true}
+    - {s: council.constantinople_553, from_year: 553, posthumous: true}
+q_was_origen_a_heretic:
+  kind: K
+  status: disputed
+  rows_min: 10
+  has:
+    - {p: condemns}
+    - {p: issues, claimant: thinker.diekamp}
+    - {p: issues, claimant: thinker.hefele}
+    - {p: advocates, attribution_basis: reported_by_opponent}
+    - {p: advocates, attribution_basis: later_attribution}
+    - {p: receives, s: communion.catholic_church}
+q_origen_condemnation_rests_on:
+  kind: A
+  status: supported
+  rows_min: 3
+  extra: {peri_archon_survival: extant_in_translation}
+  has:
+    - {evidence: work.justinian_excerpts_from_origen_543}
+    - {reaches: work.origen_peri_archon}
+q_sinaiticus_custody_chain:
+  kind: A
+  status: supported
+  rows_min: 8
+  has:
+    - {type: copied}
+    - {type: discovered, year: 1844}
+    - {type: moved, year: 1859}
+    - {type: sold, year: 1933}
+    - {type: discovered, year: 1975}
+    - {type: digitized, year: 2009}
+q_sinaiticus_present_holders:
+  kind: A
+  status: supported
+  rows_min: 4
+  distinct: {field: repository, min: 4}
+q_sinaiticus_1859_transfer:
+  kind: K
+  status: disputed
+  rows_min: 3
+  has:
+    - {claimant: person.tischendorf}
+    - {claimant: repo.st_catherine}
+q_sinaiticus_place_of_production:
+  kind: K
+  status: disputed
+  rows_min: 2
+  has:
+    - {o: place.caesarea_maritima}
+    - {o: place.alexandria}
+q_sinaiticus_images_and_rights:
+  kind: A
+  status: supported
+  rows_min: 4
+q_comma_witnesses:
+  kind: A
+  status: supported
+  rows_min: 6
+  extra: {earliest_greek_witness_to_long_reading: 1300}
+  has:
+    - {reading: short, witness: ms.codex_sinaiticus}
+    - {reading: long, witness: ms.codex_cavensis}
+q_comma_editions:
+  kind: A
+  status: supported
+  rows_min: 7
+  has:
+    - {edition: ed.erasmus_1516, reading: short}
+    - {edition: ed.erasmus_1519, reading: short}
+    - {edition: ed.erasmus_1522, reading: long}
+    - {edition: ed.stephanus_1550, reading: long}
+    - {edition: ed.beza_1598, reading: long}
+    - {edition: tr.kjv_1611, reading: long}
+    - {edition: ed.na28, reading: short}
+q_comma_if_secondary:
+  kind: A
+  status: supported
+  rows_min: 1
+  has:
+    - {s: arg.trinity_from_the_three_heavenly_witnesses, independent: true}
+q_erasmus_why_comma:
+  kind: K
+  status: disputed
+  rows_min: 2
+  has:
+    - {thesis: thesis.erasmus_added_the_comma_on_a_promise}
+    - {thesis: thesis.no_promise_is_documented}
+q_kjv_sources_and_base:
+  kind: A
+  status: supported
+  rows_min: 3
+  has:
+    - {p: translatedFrom, o: ed.beza_1598}
+    - {p: translatedFrom, o: ed.stephanus_1550}
+    - {p: revisionOf, o: tr.bishops_1568}
+q_erasmus_1516_witnesses:
+  kind: A
+  status: supported
+  rows_min: 3
+  extra: {revelation_rests_on: [ms.ga2814]}
+q_kjv_to_manuscripts_two_hop:
+  kind: A
+  status: supported
+  rows_min: 2
+  has:
+    - {manuscript: ms.ga1}
+    - {manuscript: ms.ga2814}
+q_tr_preserved_text:
+  kind: K
+  status: disputed
+  rows_min: 2
+  has:
+    - {side: supportsThesis}
+    - {side: challengesThesis}
+q_canon_lists_and_metadata:
+  kind: A
+  status: supported
+  rows_min: 5
+q_canon_matrix:
+  kind: A
+  status: supported
+  rows_min: 100
+  matrix:
+    "book.Heb|canon.muratorian": not_mentioned
+    "work.wisdom|canon.muratorian": accepted
+    "work.tobit|canon.trent_session_4": accepted
+    "work.baruch|canon.trent_session_4": accepted
+    "work.1macc|canon.trent_session_4": accepted
+    "work.tobit|canon.athanasius_festal_letter_39": accepted_secondary
+    "work.shepherd|canon.athanasius_festal_letter_39": accepted_secondary
+    "work.didache|canon.athanasius_festal_letter_39": accepted_secondary
+    "book.Esth|canon.athanasius_festal_letter_39": accepted_secondary
+    "work.tobit|canon.westminster_confession_1": rejected
+    "work.1enoch|canon.ethiopian_orthodox": accepted
+    "work.jubilees|canon.ethiopian_orthodox": accepted
+q_how_many_books:
+  kind: K
+  status: disputed
+  rows_min: 5
+  extra: {default: null}
+  has:
+    - {list: canon.westminster_confession_1, stated_total: 66}
+    - {list: canon.athanasius_festal_letter_39, stated_total: 49}
+    - {list: canon.ethiopian_orthodox, answer_status: disputed}
+q_muratorian_date:
+  kind: K
+  status: disputed
+  rows_min: 2
+  has:
+    - {period: [170, 200]}
+    - {period: [300, 400]}
+q_ethiopian_81_books:
+  kind: X
+  status: disputed
+  rows_min: 0
+  extra: {invented_list: false}
+q_reliability_case_and_objections:
+  kind: A
+  status: disputed
+  rows_min: 6
+  extra: {default: null}
+  distinct: {field: argument, min: 6}
+q_reliability_counters_both_ways:
+  kind: A
+  status: supported
+  rows_min: 4
+q_supporting_arguments_have_a_partner:
+  kind: A
+  status: supported
+  rows_min: 3
+q_p52_date:
+  kind: K
+  status: disputed
+  rows_min: 2
+  has:
+    - {claimant: thinker.roberts}
+    - {claimant: thinker.nongbri}
+q_nt_reliable_yes_or_no:
+  kind: X
+  status: disputed
+  rows_min: 6
+  extra: {verdict: null}
+q_reliability_presupposes:
+  kind: A
+  status: supported
+  rows_min: 1
+q_ps22_interpretations:
+  kind: A
+  status: supported
+  rows_min: 4
+  has:
+    - {interpretation: interp.ps22_christ_speaks, hermeneutic: [hermeneutic.prosopological]}
+    - {interpretation: interp.ps22_david_in_distress, hermeneutic: [hermeneutic.historical]}
+    - {interpretation: interp.ps22_esther, heldBy: [tradition.jewish_rabbinic]}
+q_ps22_theodoret_vs_schools:
+  kind: K
+  status: disputed
+  rows_min: 4
+  has:
+    - {s: interp.ps22_david_type_of_christ, o: thinker.theodoret}
+    - {s: interp.ps22_david_in_distress, o: school.antiochene}
+    - {p: challengesThesis, claimant: thinker.young}
+q_ps22_553_link_to_origen:
+  kind: A
+  status: supported
+  rows_min: 2
+  has:
+    - {o: thinker.theodore_mopsuestia, s: council.constantinople_553}
+    - {o: person.origen, s: council.constantinople_553}
+q_ps22_v16_variant:
+  kind: A
+  status: supported
+  rows_min: 2
+  extra: {jewish_rabbinic_reading: [interp.ps22_esther]}
+  has:
+    - {s: interp.ps22_16_passion_proof, p: dependsOnReading}
+q_ps22_versification:
+  kind: A
+  status: supported
+  rows_min: 6
+  has:
+    - {a: verse.eng.Ps.22.1, b: verse.bhs.Ps.22.2}
+    - {a: verse.bhs.Ps.22.2, b: verse.lxx.Ps.21.2}
+q_ps22_reads_back:
+  kind: K
+  status: disputed
+  rows_min: 2
+  has:
+    - {claimant: thinker.gunkel}
+    - {claimant: thinker.theodore_mopsuestia}
+q_vulgate_translator_sources_revision:
+  kind: K
+  status: disputed
+  rows_min: 2
+q_apostolic_continuity:
+  kind: K
+  status: disputed
+  rows_min: 4
+  distinct: {field: claimant, min: 4}
+q_condemnation_of_theodore:
+  kind: A
+  status: supported
+  rows_min: 1

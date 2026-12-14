@@ -1,0 +1,24 @@
+# OpenBible.info Bible Geocoding Data adapter (T990). Data-free.
+# Upstream file and field names not verified in this session (GitHub access was refused); every row stays as drafted from recall. Confirm at intake.
+object_type: logos_scheme_adapter
+schema_version: logos_scheme_adapter.v1
+namespace: openbible_geocoding
+title: "OpenBible.info Bible Geocoding Data"
+discipline: historical_geography
+steward: "Stephen Smith (OpenBible.info)"
+source:
+  url: "https://github.com/openbibleinfo/Bible-Geocoding-Data"
+  version: "unpinned; pin a commit or release at intake"
+  licence: "CC-BY-4.0"
+  sha256: null
+licence_lane: 1
+status: proposed
+non_authorizing: true
+imports_data: false
+mappings:
+  - {external_term: "ancient place", external_label: "Ancient place record", core_term: Place, core_kind: node_class, match_type: exact_match, mapping_status: mapped, rationale: "A named biblical place."}
+  - {external_term: "modern location", external_label: "Modern location", core_term: ArchaeologicalSite, core_kind: node_class, match_type: broad_match, mapping_status: partial, rationale: "A modern site may only be a candidate location."}
+  - {external_term: "identification", external_label: "Place identification", core_term: identifiedWith, core_kind: predicate, match_type: close_match, mapping_status: mapped, rationale: "Competing identifications are kept side by side."}
+unmapped_terms:
+  - {external_term: "confidence scores", external_label: "confidence scores", reason: "Upstream scoring; not our confidence; keep as source metadata."}
+  - {external_term: "linked identifiers", external_label: "linked identifiers", reason: "External ids; belong in external_ids."}
