@@ -53,10 +53,21 @@ def sha256_short(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()[:16]
 
 
+# T960: data/raw/library/ holds owner-approved texts stored for FUTURE use. They are
+# not pipeline input, so they are not part of this inventory or the marker-coverage
+# gate. Promoting a library text into a pipeline moves it out of library/ (new task),
+# which brings it under this scan and the coverage gate. Library integrity is checked
+# by scripts/validate_source_library.py.
+LIBRARY_ROOT = RAW_ROOT / "library"
+
+
 def find_archives() -> list[Path]:
     if not RAW_ROOT.exists():
         return []
-    return sorted(RAW_ROOT.rglob("*.zip"), key=lambda p: p.as_posix())
+    return sorted(
+        (p for p in RAW_ROOT.rglob("*.zip") if LIBRARY_ROOT not in p.parents),
+        key=lambda p: p.as_posix(),
+    )
 
 
 def scan_archive(path: Path) -> dict:

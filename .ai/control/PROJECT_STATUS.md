@@ -2267,3 +2267,13 @@ tests whose prerequisites `scripts/run_profiled_pytest.py` already reports as un
 and says so in the report header. The strict release profile still runs every test.
 `README.md` opens with an overview, a quickstart and a layout table. No data, chunk or
 validator changed.
+
+## T960 Bible source library (2026-12-09)
+
+> **Bible source library (T960, 2026-12-09):** owner approved storing "Group A" open texts.
+> `data/raw/library/` now holds 22 sources with manifests: BSB, KJV, ASV, YLT, Darby,
+> Douay-Rheims, Geneva, LSV, Brenton (English and Greek LXX), Robinson-Pierpont, Textus
+> Receptus, Tischendorf 8, Clementine Vulgate, and CC BY IGNTP manuscript transcriptions
+> (John, Romans to Philemon). Stored for future use, **not pipeline input** (the raw-source
+> scan skips `library/`). Non-commercial sources stay outside Git; catalogue in
+> `data/candidate/source_catalog/bible_source_library_catalog.yaml`.
