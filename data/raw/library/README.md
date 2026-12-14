@@ -33,6 +33,9 @@ Rules (same as the rest of `data/raw/`):
 | `grc-tischendorf8` | Tischendorf 8th edition | Public domain |
 | `grc-lxx-brenton` | Greek Septuagint with Apocrypha (Brenton) | Public domain |
 | `lat-vulgate-clementine` | Clementine Vulgate | Public domain |
+| `grc-westcott-hort1881` | Westcott-Hort 1881 (T961) | Public domain |
+| `grc-nestle1904` | Nestle 1904 with morphology and XML (T961) | Text public domain; markup CC BY-SA 4.0 |
+| `grc-cntr-bhp` | CNTR Bunning Heuristic Prototype, early manuscripts to AD 400 (T961) | CC BY 4.0 |
 | `igntp-john-greek` | IGNTP transcriptions of John (254 manuscripts incl. papyri, 01, 02, 03, 05) | CC BY 4.0 |
 | `igntp-philemon-greek` | IGNTP transcriptions of Philemon | CC BY 4.0 |
 | `igntp-{romans,1cor,galatians,ephesians,philippians,colossians}-greek` | IGNTP transcriptions of Paul's letters, CC BY files only | CC BY 4.0 (licence-filtered; NC files excluded and listed) |
