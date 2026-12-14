@@ -14,6 +14,11 @@
 > scan skips `library/`). Non-commercial sources stay outside Git; catalogue in
 > `data/candidate/source_catalog/bible_source_library_catalog.yaml`.
 
+> **M8 lane B, Obadiah closed (T853, 2026-12-09):** 6 chunks tile all 21 WEB verses. Fable
+> is at its usage limit until 2026-12-14, so by owner choice Opus wrote this book and Sonnet
+> did the full read (4 keep, no boundary change, 1 factual fix, 1 confidence lowered) and confirm;
+> 17/17 lean gates. Lane B next book: Jonah.
+
 > **T940 manuscript image catalog (2026-12-09):** `data/candidate/manuscript_images/`
 > holds image-level records of photos of original biblical manuscripts in three tiers:
 > `open/` (24 records, 20 files: Chester Beatty P45 (Mark, Luke, Acts), P46 (1 Corinthians),
