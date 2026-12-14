@@ -914,7 +914,8 @@ def test_live_pack_baseline_is_valid_and_owner_gated(reg, live):
     assert b["scripture"]["book_count"] == 66
     assert b["creed"]["nodes"] == ["creed.nicene_constantinopolitan_381"]
     assert b["creedal_test"]["reception_status"] == ["received"]
-    assert set(b["pending_decisions"]) == {"OD-1", "OD-4", "OD-5", "OD-6"}
+    assert set(b["pending_decisions"]) == {"OD-6"}  # creedal bodies await a source check
+    assert set(b["decided_decisions"]) == {"OD-1", "OD-2", "OD-3", "OD-4", "OD-5"}
 
 
 def test_baseline_values_exist_in_core_and_canon_file(reg, live, merged):

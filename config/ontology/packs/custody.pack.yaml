@@ -19,7 +19,7 @@
 # condemned a view records history; it never makes the graph take a side.
 # Scripture first, Nicene core, no default tradition.
 #
-# Standing of a position (OD-1, decision pending; recommended option applied): a
+# Standing of a position (OD-1, decided by the owner 2026-12-14): a
 # node never carries an orthodoxy label. How a tradition judges a position is a
 # dated claim: the doctrinal_standing qualifier on a receives or rejects edge whose
 # object is a DoctrinalPosition, with a claimant, a tradition_scope and
@@ -72,7 +72,7 @@ authority:
   changes_scripture_or_chunk_data: false
   selects_doctrine_tradition_or_reading: false
 
-# Baseline guard (T990; OD-1, OD-4, OD-5 and OD-6 pending, owner-gated). The only fixed
+# Baseline guard (T990; OD-1, OD-4 and OD-5 decided by the owner 2026-12-14; OD-6 decided, awaiting the source check per body; owner-gated). The only fixed
 # points of the graph are the 66-book canon and the Nicene creed text. Everything
 # else is a recorded, attributed, dated claim. A body that does not receive the
 # creed may be recorded (advocates, rejects, with itself as claimant and its own
@@ -83,7 +83,8 @@ baseline:
   decision_refs:
     - "docs/decisions/OWNER_DECISIONS_2026-12-09.md section 2"
     - "logos-governance-architecture docs/roadmap/fable-kernels/OWNER-DECISIONS-AND-PILOTS.md D1, D2"
-  pending_decisions: [OD-1, OD-4, OD-5, OD-6]
+  pending_decisions: [OD-6]   # OD-6 decided 2026-12-14: confirm the five after a source check; each body moves to owner_confirmed_bodies once its confession is checked in a held printed source
+  decided_decisions: [OD-1, OD-2, OD-3, OD-4, OD-5]
   scripture:
     classes: [ScriptureUnit]
     book_count: 66
@@ -92,7 +93,7 @@ baseline:
     deuterocanon: per_tradition_via_CanonList
   creed:
     nodes: [creed.nicene_constantinopolitan_381]
-    pending_owner_decision: {OD-5: [creed.chalcedonian_definition]}
+    recorded_per_communion: [creed.chalcedonian_definition]   # OD-5 decided: Chalcedon is never baseline; each church's reception is a dated edge
   divine_persons: [divine.father, divine.son, divine.holy_spirit]
   baseline_marker:
     property: baseline_ref
@@ -732,7 +733,7 @@ qualifiers:
     value_type: boolean
   doctrinal_standing:
     status: proposed
-    note: "OD-1 (decision pending). On receives and rejects only, and only when the object is a DoctrinalPosition: how the claimant judges that position. Always with claimant, tradition_scope and evidence_ref. Never a label on a node or facet; the graph never states it."
+    note: "OD-1 (decided 2026-12-14). On receives and rejects only, and only when the object is a DoctrinalPosition: how the claimant judges that position. Always with claimant, tradition_scope and evidence_ref. Never a label on a node or facet; the graph never states it."
     claimant_bound: true
     values: [orthodox_core, orthodox_permitted_diversity, disputed_within_orthodoxy, heterodox]
   copy_method:

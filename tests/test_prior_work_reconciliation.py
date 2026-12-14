@@ -202,7 +202,7 @@ def test_baseline_unknown_od_rejected(good):
 def test_baseline_od_named_only_in_creed_block_rejected(good):
     packs = _packs()
     custody = next(p for p in packs if p["namespace"] == "custody")
-    custody["baseline"]["creed"]["pending_owner_decision"]["OD-8"] = ["creed.x"]
+    custody["baseline"]["creed"].setdefault("pending_owner_decision", {})["OD-8"] = ["creed.x"]
     assert any("baseline uses OD-8" in e for e in _errors_with_packs(good[0], good[1], good[2], packs))
 
 
@@ -214,10 +214,12 @@ def test_removing_od4_or_od5_from_record_rejected(good):
         assert any(f"baseline uses {od}" in e for e in errors), (od, errors)
 
 
-def test_record_carries_od4_and_od5_pending(good):
+def test_record_carries_owner_decisions_od1_to_od6(good):
     decisions = {d["id"]: d for d in good[0]["owner_decisions"]}
-    assert decisions["OD-4"]["status"] == "pending" and "academic_historical" in decisions["OD-4"]["question"]
-    assert decisions["OD-5"]["status"] == "pending"
+    for od in ("OD-1", "OD-2", "OD-3", "OD-4", "OD-5", "OD-6"):
+        assert decisions[od]["status"] == "decided", od
+        assert decisions[od]["decided"]["by"] == "owner" and decisions[od]["decided"]["date"] == "2026-12-14", od
+    assert "academic_historical" in decisions["OD-4"]["question"]
     assert "Filioque" in decisions["OD-5"]["recommended"] or "Filioque" in decisions["OD-5"]["context"]
     assert "D1" in decisions["OD-5"]["context"] and "2026-12-09" in decisions["OD-5"]["context"]
 
