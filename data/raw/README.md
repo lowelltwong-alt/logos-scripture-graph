@@ -21,4 +21,5 @@ bible/lxx-swete/raw/
 crossrefs/tsk/raw/
 lexicon/macula-hebrew/raw/
 lexicon/macula-greek/raw/
+library/<source-id>/raw/   # T960 source library: stored, not pipeline input
 ```

@@ -1,0 +1,62 @@
+id: T940
+phase: phase_0
+title: Manuscript image catalog with licensed photos (open and non-commercial tiers)
+mode: implement
+status: complete_pending_merge
+owner: claude
+branch: claude/project-thread-9d7tvg
+base_ref: origin/main
+summary: >-
+  Add an image-level catalog of photos of original biblical manuscripts (papyri,
+  majuscules and other early witnesses). Each row names one photo with holding
+  institution, shelfmark, passage, official locator or IIIF manifest, licence quoted
+  from the source, attribution text and the owner's rights decision. Images under
+  public-domain or open licences live in an `open` tier; CC BY-NC and similar images
+  live in a segregated `noncommercial` tier with its own notice; restricted images are
+  link-only. Owner rights decision OWNER-IMG-20261209-001 (Ama, 2026-12-09).
+scope:
+  allowed_paths:
+    - data/candidate/manuscript_images/
+    - schemas/manuscript_image_record.schema.json
+    - scripts/manuscript_images/
+    - scripts/validate_manuscript_image_catalog.py
+    - scripts/validate_all.py
+    - tests/test_manuscript_image_catalog.py
+    - .github/workflows/manuscript-images.yml
+    - .github/workflows/validate.yml
+    - .ai/control/DATA_MAP.md
+    - docs/architecture/
+    - ROADMAP_STATE.yaml
+    - .ai/control/PROJECT_STATUS.md
+    - .ai/control/roadmap_events.jsonl
+    - .ai/control/handoff_ledger.jsonl
+    - .ai/tasks/T940.task.yaml
+    - .ai/handoffs/T940/
+  forbidden_paths:
+    - data/raw/
+    - .ai/control/MASTER_CONTEXT.md
+    - data/candidate/source_catalog/primary_bible_witnesses/
+acceptance_criteria:
+  - "Every catalog row records source, holding institution, shelfmark, licence evidence, attribution and the owner rights decision"
+  - "Non-commercial images are confined to data/candidate/manuscript_images/noncommercial/ and the validator rejects them anywhere else"
+  - "Every committed image file matches its recorded SHA-256 and byte count"
+  - "python scripts/validate_all.py passes apart from failures that also occur on main"
+required_handoff: .ai/handoffs/T940/handoff.md
+created_at: "2026-12-09"
+updated_at: "2026-12-09"
+runtime_language_preflight:
+  task_id: T940
+  touched_paths:
+    - scripts/validate_manuscript_image_catalog.py
+    - scripts/validate_all.py
+    - .github/workflows/manuscript-images.yml
+  expected_input_size_or_record_count: "Tens of catalog rows and image files of about 100-400 KB each; well under 50 MB in total."
+  expected_runtime_or_memory_pressure: "The validator hashes the committed images and checks rows in well under a second. The workflow's network fetch takes about a minute and never runs inside validate_all."
+  rust_trigger_match:
+    - "none: no large-record scan, no CPU-bound hotspot, no hot CI path"
+  chosen_language: python_only_below_threshold
+  expected_rust_time_saved_or_reason_not_applicable: "Not applicable: hashing a few MB of images and validating a few dozen JSON rows is far below any Rust threshold."
+  interop_boundary: "JSON Schema plus JSONL registries; any language can read and validate them."
+  python_fallback_or_wrapper_plan: "Python is the only implementation; network access is confined to scripts/manuscript_images/manuscript_image_tool.py."
+  validation_plan: "Unit tests in tests/test_manuscript_image_catalog.py, the catalog validator in validate_all, and the workflow re-validates after each fetch."
+  maintenance_tradeoffs: "One small standard-library fetch tool and one validator; no new dependencies beyond jsonschema and pyyaml, which the repo already uses."
