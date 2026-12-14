@@ -22,6 +22,18 @@ manuscripts" (Claude Doc in the project).
   Nestle 1904, CNTR BHP, STEPBible TAHOT/TAGNT, Swete LXX (OCR cleanup), Codex Bezae
   transcription. Listed in `data/candidate/source_catalog/bible_source_library_catalog.yaml`.
 
+## Follow-up 2026-12-14 (T961): the remaining Group A texts
+
+- The owner approved fetching the four approved-but-missing texts (2026-12-14 15:26 UTC,
+  accepting the coordinator's recommendation "Missing Bible texts: Yes").
+- Stored in `data/raw/library/`: Westcott-Hort 1881, Nestle 1904 (text public domain; XML
+  markup CC BY-SA 4.0), CNTR BHP (CC BY 4.0).
+- STEPBible TAHOT/TAGNT (CC BY 4.0) is kept on the owner's laptop
+  (`C:\LogosExternal\bible-sources-open-private\`), not in Git. The licence allows storage,
+  but STEPBible asks that copies not be reposted elsewhere and that mirrors stay up to date,
+  and this repository is public. Drafted by Claude as the cautious choice; the owner can move
+  it into the repository later.
+
 ## Decision 2 — Group B (non-commercial): private folder, outside Git
 
 - Question: "Handle the non-commercial texts (Sinaiticus transcription, ETCBC, CATSS) how?"

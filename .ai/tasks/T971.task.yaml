@@ -1,0 +1,34 @@
+id: T971
+phase: phase_4
+title: M8 - lean closer refuses a dropped review change or a missing disputes record
+mode: build
+status: complete_pending_merge
+owner: claude
+branch: claude/t971-lean-close-owed-changes
+base_ref: origin/main
+summary: 'lean_close_book.py could close a book although the review had asked for a change that nobody made. If the final rows were identical to the reviewed rows it asked for no confirm record, and otherwise it checked only the rows that had changed. It now refuses until every requested change is made, or declined with a reason in a confirm record by someone other than the writer. It also refuses a book without a per-book disputes record: the lean process had moved that record to once per batch, nothing checked it, and 26 books closed without one. It accepts --lane desktop for the six desktop-track books and writes LF line endings on Windows.'
+scope:
+  allowed_paths:
+  - .ai/tasks/T971.task.yaml
+  - .ai/handoffs/T971/handoff.md
+  - .ai/control/handoff_ledger.jsonl
+  - .ai/scratch/multi_model_bible_chunking/M8_fable/checks/lean_close_book.py
+  - .ai/scratch/multi_model_bible_chunking/M8_fable/LEAN_BOOK_PROCESS.v1.md
+  - tests/test_m8_lean_close_owed_changes.py
+  - tests/test_m8_lean_process.py
+  forbidden_paths:
+  - .ai/control/MASTER_CONTEXT.md
+  - data/raw/
+  - .ai/scratch/multi_model_bible_chunking/M8_fable/sp_durable/
+  - .ai/scratch/multi_model_bible_chunking/M8_fable/book_chunks/
+  - .ai/scratch/multi_model_bible_chunking/M8_fable/receipts/
+  - .github/
+acceptance_criteria:
+- A book whose review asks for a change is refused while that row or span is unchanged and not declined.
+- A declined change needs a non-blank reason in a passing confirm record bound to the final rows and written by a model other than the writer.
+- A book is refused unless sp_durable/<Book>/disputes.json is bound to the final rows and has a complete entry for every requested change, reader difference, moved boundary and low or medium_low row.
+- --draft-disputes writes that record from the files already there, leaves every ruling blank and never overwrites.
+- --lane desktop accepts only DESKTOP_TRACK books and moves no lane cursor.
+required_handoff: .ai/handoffs/T971/handoff.md
+created_at: '2026-12-14'
+updated_at: '2026-12-14'

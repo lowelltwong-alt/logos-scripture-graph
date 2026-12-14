@@ -46,9 +46,19 @@ Measured on 2026-12-09 from the repository:
    A confirm reviewer (not the writer) checks every changed row and its neighbours on the
    final bytes and writes `sp_durable/<Book>/confirm.json`. If the confirm pass finds a
    boundary problem, repeat step 5 once; a second failure goes to the owner.
-6. **Close.** `python checks/lean_close_book.py --book <Book> --lane <A|B> --final ... --reviewed ...
-   --review ... [--confirm ...] --next-book <Next> --close`. Six gates, all mechanical.
-   Commit the book in one commit with the chunks, the review, the confirm record and the receipt.
+   Every change the review asks for is either made, or listed in the confirm record under
+   `declined` with a reason. The closer refuses the book otherwise (T971).
+6. **Close.** `python checks/lean_close_book.py --book <Book> --lane <A|B|desktop> --final ... --reviewed ...
+   --review ... [--confirm ...] --next-book <Next> --close`. All gates are mechanical.
+   First write the book's disputes record (owner decision 2026-12-14). `--draft-disputes`, with the same
+   arguments, writes `sp_durable/<Book>/disputes.json` from the records on file: one entry for every change
+   the review asked for, every point the readers differ on, every moved boundary and every row of low or
+   medium_low confidence. Then state who ruled on each, what was decided and why. Where nobody recorded a
+   position, write UNAVAILABLE; never guess it. The closer refuses the book without a complete record, and
+   refuses a ruling whose reason is under 12 words, names no verse or repeats another entry's. That is only
+   a minimum: the reason must be true of this passage and say what defeats the rival boundary.
+   Commit the book in one commit with the chunks, the review, the confirm record, the disputes record
+   and the receipt.
 
 Cosmetic rationale polish never blocks a close. A row whose wording is wrong about the
 source text is a real defect and is fixed in step 5.
@@ -57,11 +67,15 @@ source text is a real defect and is fixed in step 5.
 
 The owner chose to run two chunkers at once. The lane lists live in `checks/lean_close_book.py` (`LANES`).
 
-- **Lane A (Greek letters and Revelation):** Rom, 2Cor, Gal, Eph, Phil, Col, 1Thess, 2Thess, 1Tim, 2Tim,
-  Titus, Phlm, Heb, Jas, 1Pet, 2Pet, 1John, 2John, 3John, Jude, Rev (21 books).
-- **Lane B (Minor Prophets, then Gospels and Acts):** Hos, Joel, Amos, Obad, Jonah, Mic, Nah, Hab, Zeph, Hag,
-  Zech, Mal, then Matt, Mark, Luke, Acts (16 books). The Gospels and Acts sit in lane B so both lanes
-  finish at about the same time.
+- **Lane A (Greek letters):** Rom, 2Cor, Gal, Eph, Phil, Col, 1Thess, 2Thess, 1Tim, 2Tim,
+  Titus, Phlm, Jas, 1Pet, 2Pet, 1John, 2John, 3John, Jude (19 books).
+- **Lane B (Minor Prophets):** Hos, Joel, Amos, Obad, Jonah, Mic, Nah, Hab, Zeph, Hag,
+  Zech, Mal (12 books).
+- **Desktop track (owner decision 2026-12-09, T970):** Heb, Rev, Matt, Mark, Luke, Acts (6 books).
+  These six were in the lanes until the owner moved them. The desktop M8 sessions were
+  already chunking them in `C:/wt/logos-t423-m8-fable`, so running them in a lane too would chunk
+  each book twice. Each one comes to `main` in its own `claude/` PR when it closes. The
+  lanes must not start them (`DESKTOP_TRACK` in `checks/lean_close_book.py`).
 
 Rules:
 
@@ -85,8 +99,10 @@ Rules:
   five closed books (every open sentence end, every low-confidence row, plus a random
   sample) and records defects. A boundary defect rate above 2% in the sample sends that
   book back through steps 4-6.
-- Scholar-facing transparency record, difficulty atlas, method-change proposals,
-  low-confidence register and frontier escalation queue: updated once per batch.
+- Difficulty atlas, method-change proposals, low-confidence register and frontier escalation
+  queue: updated once per batch.
+- The record of disputes is not batched. It was moved here on 2026-12-09, nothing checked it, and
+  26 books closed without one. It is now part of every close (step 6).
 - Public status refresh (README / campaign docs).
 
 The first batch audit also covers the 29 books closed before this process, starting with
