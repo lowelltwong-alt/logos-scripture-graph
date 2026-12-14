@@ -3,7 +3,7 @@
 **Last updated:** 2026-12-09
 **Updated by:** T612 status refresh and campaign loose-end triage
 
-> **M8 lane A (2026-12-09):** Romans (T735, PR 211, 66 chunks), 2 Corinthians (T736, PR 213, 46 chunks) and Galatians (T737, 22 chunks) closed under LEAN_BOOK_PROCESS.v1 (Fable writer, Opus full read and confirm; 17/17 lean gates each). Lane A next: Ephesians.
+> **M8 lane A (2026-12-09):** Romans (T735, PR 211, 66 chunks), 2 Corinthians (T736, PR 213, 46), Galatians (T737, PR 215, 22), Ephesians (T738, PR 218, 20), Philippians (T739, PR 225, 17), Colossians (T740, PR 226, 16), 1 Thessalonians (T741, PR 227, 14), 2 Thessalonians (T742, PR 230, 7), 1 Timothy (T743, PR 231, 21), 2 Timothy (T744, PR 233, 14), Titus (T745, PR 234, 7), Philemon (T746, PR 235, 5), James (T747, PR 236, 18), 1 Peter (T748, PR 237, 17), 2 Peter (T749, PR 238, 9), 1 John (T750, PR 239, 15), 2 John (T751, PR 240, 4), 3 John (T752, PR 241, 5) and Jude (T753, 8) closed under LEAN_BOOK_PROCESS.v1 (all lean gates met). Writer Fable for the first three; Ephesians onward written by Opus and reviewed by Sonnet while Fable is at its usage limit (owner choice). Hebrews and Revelation are left to the desktop chats (owner decision). Cloud lane A is complete; Hebrews and Revelation remain with the desktop chats.
 **Active publication task:** -> **T612 COMPLETE, PENDING MERGE.** Status refreshed to `origin/main` at `10ec003e`. M9 is the lead research line (63/66 local candidates per `docs/architecture/M9_BOOK_INDEX.md`); M8 stands at 28/66 on main with John (29/66) waiting in PR 203. WEB licence terms confirmed by the owner 2026-12-09; John transcript census running on the orchestration workstation. The T610 line below is historical; PR 195 merged it.
 
 > **Bible source library (T960, 2026-12-09):** owner approved storing "Group A" open texts.
@@ -13,6 +13,17 @@
 > (John, Romans to Philemon). Stored for future use, **not pipeline input** (the raw-source
 > scan skips `library/`). Non-commercial sources stay outside Git; catalogue in
 > `data/candidate/source_catalog/bible_source_library_catalog.yaml`.
+
+> **T940 manuscript image catalog (2026-12-09):** `data/candidate/manuscript_images/`
+> holds image-level records of photos of original biblical manuscripts in three tiers:
+> `open/` (24 records, 20 files: Chester Beatty P45 (Mark, Luke, Acts), P46 (1 Corinthians),
+> P47 (Revelation) and Septuagint Genesis, Numbers-Deuteronomy, Isaiah and Psalms papyri;
+> Princeton Scheide M 97 (Rahlfs 967, Ezekiel); Dresden Codex Boernerianus), `noncommercial/`
+> (6 records and files, CC BY-NC: Manchester P52, Cambridge Nash Papyrus and Codex Bezae,
+> St Gallen Cod. Sang. 48, segregated with a licence notice) and `link_only/` (3: Vaticanus,
+> Freer Gospels, Great Isaiah Scroll). Owner rights decision `OWNER-IMG-20261209-001`.
+> P66 Cologne, Michigan P46/P53 and Leipzig Sinaiticus are open-licence rows still without a
+> file (bot protection or timeouts). Display evidence only; no readings or textual claims.
 
 > **M8 batch audit 1 (T690, 2026-12-09):** five lean books (Rom, 2Cor, Gal, Hos, Joel) sampled
 > 37/189 rows with 0 boundary defects. The 41 earlier mid-sentence ends are settled: 30 flagged
@@ -2247,3 +2258,11 @@ push diffs run the prefinal (research) profile, which runs every validator and r
 the unfinished 66-book comparison prerequisites as promotion blockers. Manual workflow
 runs and `--require-generated-data` stay strict. M8 `model_manifest.yaml` now matches
 `marathon_progress.yaml` (35/66 after the 2 Corinthians, Hosea, Galatians, Joel and Amos closes), and `lean_close_book.py --refresh-progress` syncs it.
+## T901 plain pytest passes on a fresh clone; README overview and quickstart (2026-12-09)
+
+Status: complete, pending merge. A direct `python -m pytest` run now quarantines exactly the
+tests whose prerequisites `scripts/run_profiled_pytest.py` already reports as unavailable
+(uncommitted historical Hosea helpers, byte-bound archived M7 inputs, native-Windows suites)
+and says so in the report header. The strict release profile still runs every test.
+`README.md` opens with an overview, a quickstart and a layout table. No data, chunk or
+validator changed.
