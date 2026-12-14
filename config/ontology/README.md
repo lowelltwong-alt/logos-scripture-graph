@@ -18,6 +18,17 @@ naming rule, and validated by `python scripts/validate_ontology_core.py`.
 - **Edge (predicate):** a typed link between two nodes (`quotesFrom`). Verb phrase, lowerCamelCase, with an inverse.
 - **Qualifier:** metadata on an edge or facet (`assertion_mode`, `confidence`, `tradition_scope`). snake_case.
 
+## Packs
+
+Domain vocabularies extend the core in `packs/` (see ADR-0013). The first is
+`custody.pack.yaml`: manuscripts, scribes, repositories, custody events, images and
+facsimiles, editions, translations, canon lists, doctrinal positions, councils,
+creeds, controversies, schisms and arguments. Positions and verdicts are always
+attributed to a claimant and dated. `SourceCopy` records where each held source came
+from (citation, URL, publisher, date, checksum, licence) and links it to the work it
+reproduces, so custody runs from the ancient object to our copy. Its test graph and
+report are in `evaluation/custody/`.
+
 ## Evaluation
 
 `evaluation/` holds the goals, 71 real-user queries, 44 hand-judged search queries and the

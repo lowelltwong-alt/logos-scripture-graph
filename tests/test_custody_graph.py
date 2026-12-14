@@ -142,6 +142,131 @@ def test_validator_catches(graph, vocab, name, fn, key):
     assert any(k.startswith(key) for k in errors), (name, list(errors))
 
 
+def _checked(g):
+    return next(e for e in g["edges"] if e.get("evidence_checked") is True)
+
+
+def _drop_edges(g, s, p):
+    g["edges"] = [e for e in g["edges"] if not (e["s"] == s and e["p"] == p)]
+
+
+def _dup(g):
+    e = copy.deepcopy(g["edges"][5])
+    e["id"] = "e9999"
+    g["edges"].append(e)
+
+
+@pytest.mark.parametrize("name,fn,key", [
+    ("missing citation", lambda g: g["nodes"]["work.athanasius_de_decretis"].pop("citation"), "10 missing_required_property"),
+    ("missing source_access", lambda g: g["nodes"]["work.athanasius_de_decretis"].pop("source_access"), "10 missing_required_property"),
+    ("bad sha256", lambda g: g["nodes"]["copy.grc-tischendorf8"].update(sha256="abc123"), "10 malformed_property"),
+    ("bad download date", lambda g: g["nodes"]["copy.grc-tischendorf8"].update(downloaded_at="last week"), "10 malformed_property"),
+    ("held_copy without a SourceCopy", lambda g: g["nodes"]["work.arius_thalia"].update(source_access="held_copy"), "11 held_copy_without_source_copy"),
+    ("a reproduced node that is not held_copy", lambda g: g["nodes"]["ed.uxlc"].update(source_access="recalled_unverified"), "11 source_copy_but_not_held_copy"),
+    ("consulted_online without a url", lambda g: g["nodes"]["work.arius_thalia"].update(source_access="consulted_online"), "11 consulted_online_needs_source_url"),
+    ("SourceCopy without obtainedFrom", lambda g: _drop_edges(g, "copy.grc-tischendorf8", "obtainedFrom"), "12 source_copy_without_obtainedFrom"),
+    ("SourceCopy without a downloaded event", lambda g: g["nodes"]["ce.download_grc-tischendorf8"].update(custody_event_type="ingested"), "12 source_copy_without_downloaded_event"),
+    ("mirrored field differs from the manifest", lambda g: g["nodes"]["copy.eng-kjv1769"].update(license="CC-BY-4.0"), "13 mirrored_field_differs"),
+    ("manifest path does not exist", lambda g: g["nodes"]["copy.eng-kjv1769"].update(manifest_path="data/raw/library/nope/source_manifest.yaml"), "13 manifest_missing"),
+    ("convention as evidence on a receives edge", lambda g: _first(g, "receives").update(evidence_ref=["work.ce_calendar_convention"]), "G1 convention_as_evidence"),
+    ("convention on a locatedAt edge marked structural", lambda g: _first(g, "locatedAt").update(evidence_ref=["work.ce_calendar_convention"], assertion_mode="structural_deterministic"), "G1 "),
+    ("evidence_checked without a locator", lambda g: _checked(g).pop("locator"), "14 checked_without_locator"),
+    ("evidence_checked on evidence that is not a held copy", lambda g: _checked(g).update(evidence_ref=["work.athanasius_de_decretis"]), "14 checked_without_held_copy"),
+    ("orphan node", lambda g: g["nodes"].update({"person.nobody": {"class": "Person", "preferred_label": "Nobody"}}), "G2 orphan_node"),
+    ("duplicate edge", _dup, "G3 duplicate_edge"),
+    ("a free edge field", lambda g: _first(g, "condemns").update(about="x"), "4 unknown_qualifier"),
+    ("a free node field", lambda g: g["nodes"]["person.origen"].update(answer_status="disputed"), "7 unknown_node_property"),
+    ("quote qualifier is a string", lambda g: _first(g, "condemns").update(quote=5), "4 qualifier_type"),
+    ("hasSubject range", lambda g: _first(g, "hasSubject").update(o="tradition.lutheran"), "2 range"),
+])
+def test_validator_catches_provenance_and_graph_defects(graph, vocab, name, fn, key):
+    errors = _mut(graph, fn, vocab)
+    assert any(k.startswith(key) for k in errors), (name, list(errors))
+
+
+def test_free_field_allowlists_are_empty():
+    assert validator.EDGE_FREE == set() and validator.NODE_FREE == set()
+
+
+def test_every_source_has_a_citation_and_an_access_value(graph, vocab):
+    src = set(vocab["provenance"]["source_classes"])
+    n_src = 0
+    for nid, n in graph["nodes"].items():
+        if set(validator.ancestors(vocab["classes"], n["class"])) & src:
+            n_src += 1
+            assert n.get("citation") and n.get("source_access"), nid
+    assert n_src > 150
+
+
+def test_source_access_is_honest(graph):
+    c = Counter(n["source_access"] for n in graph["nodes"].values() if "source_access" in n)
+    # almost everything was written from recall; only the stored copies are held
+    assert c["recalled_unverified"] > 150
+    assert c["held_copy"] == len([n for n in graph["nodes"].values() if n["class"] == "SourceCopy"])
+    assert c["convention"] == 1 and c["project_record"] == 1
+    assert not set(c) & {"consulted_online", "consulted_print", "cited_secondhand"}
+
+
+def test_checked_edges_rest_on_held_copies_and_a_locator(graph):
+    checked = [e for e in graph["edges"] if e.get("evidence_checked") is True]
+    assert 10 <= len(checked) < len(graph["edges"]) / 10
+    for e in checked:
+        assert e.get("locator")
+        assert any(graph["nodes"][x]["source_access"] == "held_copy" for x in e["evidence_ref"]), e["id"]
+
+
+def test_each_source_copy_mirrors_its_manifest_and_has_a_chain(graph):
+    sys_path = str(CUSTODY.parents[3] / "scripts")
+    import sys
+    sys.path.insert(0, sys_path)
+    try:
+        from validate_source_provenance import load_provenance
+    finally:
+        sys.path.pop(0)
+    prov = load_provenance(CUSTODY.parents[3])
+    copies = {nid: n for nid, n in graph["nodes"].items() if n["class"] == "SourceCopy"}
+    assert {"copy.grc-tischendorf8", "copy.eng-kjv1769", "copy.lat-vulgate-clementine", "copy.tanach_us_uxlc", "copy.grc-lxx-brenton", "copy.sblgnt"} <= set(copies)
+    for nid, n in copies.items():
+        rec = prov[nid.split(".", 1)[1]]
+        assert n["sha256"] == rec["sha256"] and n["manifest_path"] == rec["manifest_path"] and n["publisher"] == rec["publisher"]
+        assert (CUSTODY.parents[3] / n["manifest_path"]).is_file()
+        outp = {e["p"] for e in graph["edges"] if e["s"] == nid}
+        assert {"reproduces", "obtainedFrom", "keptAt"} <= outp
+    # the chain from the Leningrad Codex text we hold back to the manuscript and forward to the downloader
+    assert any(e["s"] == "ed.uxlc" and e["p"] == "basedOnWitness" and e["o"] == "ms.leningrad_codex" for e in graph["edges"])
+
+
+def test_metric_claimant_not_author_of_evidence_is_reported(graph, vocab):
+    r = validator.validate(graph, vocab)
+    assert isinstance(r["metrics"]["claimant_not_author_of_evidence"], int)
+    assert r["metrics"]["checked_edges"] >= 10 and r["metrics"]["total_edges"] == len(graph["edges"])
+    # the nine Athanasius-as-claimant subscribesTo edges that rested on Socrates or the lists are fixed
+    for e in _edges(graph, "subscribesTo"):
+        ev = e["evidence_ref"][0]
+        authors = [a["s"] for a in _edges(graph, "authorOf") if a["o"] == ev]
+        assert e["claimant"] in authors or e["claimant"] == ev, e["id"]
+
+
+def test_history_fixes(graph):
+    nodes = graph["nodes"]
+    issues = [(e["s"], e["claimant"]) for e in graph["edges"] if e["p"] == "issues" and e["o"] == "dec.origen_fifteen_anathemas"]
+    assert ("council.home_synod_543", "thinker.hefele") in issues
+    assert ("council.constantinople_553", "thinker.diekamp") in issues and ("council.constantinople_553", "thinker.price") in issues
+    adv = {e["s"] for e in _edges(graph, "advocates") if e["o"] == "thesis.erasmus_added_the_comma_on_a_promise"}
+    assert "person.erasmus" not in adv and "thinker.metzger" in adv
+    assert any(e["s"] == "person.erasmus" and e["o"] == "thesis.erasmus_added_the_comma_to_avoid_accusation" for e in _edges(graph, "advocates"))
+    assert not [e for e in graph["edges"] if e["p"] == "advocates" and e["s"] == "work.westminster_confession_of_faith_1646"]
+    assert any(e["p"] == "citesAuthority" and e["o"] == "work.westminster_confession_of_faith_1646" and e["claimant"] == "thinker.hills" for e in graph["edges"])
+    assert not any(e.get("quote") == "ἦν ποτε ὅτε οὐκ ἦν" and e["evidence_ref"] == ["work.arius_letter_to_alexander"] for e in graph["edges"])
+    assert all(n.get("tradition_scope") != "evangelical" for n in graph["edges"] if n["o"] in ("reading.1john5_7_long",))
+    assert {nodes[x]["class"] for x in ("ed.erasmus_1516", "ed.stephanus_1550", "ed.beza_1598")} == {"Edition"} and nodes["ed.na28"]["class"] == "CriticalEdition"
+    assert nodes["work.arius_letter_to_alexander"]["work_survival"] == "whole_in_quotation" and nodes["work.arius_thalia"]["work_survival"] == "fragments_in_quotation"
+    assert nodes["canon.athanasius_festal_letter_39"]["stated_book_count"] == 22 and "book_count_stated" not in nodes["canon.athanasius_festal_letter_39"]
+    assert not [e for e in graph["edges"] if e["p"] == "sidesWith" and e["s"] in ("person.valens_mursa", "person.ursacius") and graph["nodes"][e["valid_during"]]["not_before"] < 357]
+    assert [e for e in graph["edges"] if e["p"] == "rejects" and e["s"] == "tradition.reformed" and e["o"] == "council.nicaea_787"]
+    assert all(set(e) >= {"agreed_point", "remaining_difference"} for e in _edges(graph, "partiallyAlignsWith"))
+
+
 # ---------------------------------------------------------------- queries against expected.yaml
 def _subset(row, want):
     return all(row.get(k) == v for k, v in want.items())
@@ -239,7 +364,7 @@ def test_B1_every_council_325_to_553_has_a_stance_from_each_tradition(graph):
         assert PROTESTANT & set(stance), c
         an = stance["anabaptist"]
         assert an, (c, "anabaptist stance missing")
-        assert all(e.get("reception_status") == "disputed" and e.get("note") for e in an), c
+        assert all(e.get("reception_status") == "not_addressed" and e.get("note") for e in an), c
 
 
 def test_B2_every_position_in_a_controversy_has_an_advocate(graph):

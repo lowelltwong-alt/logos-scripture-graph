@@ -62,6 +62,8 @@
 > Since T612: PR 203 (John closed, 29/66), PR 208 and PR 207 (lean M8 process; lanes A
 > from Romans and B from Hosea started) merged; PR 209 is open. Record only; no data, chunk or validator change.
 
+> **T990 custody pack (2026-12-14):** a first ontology pack for transmission, doctrine history and schisms (23 classes, 51 predicates), required source citation and custody (`SourceCopy`, `scripts/validate_source_provenance.py`), 28 data-free crosswalk adapters, and a 616-node test graph. See ADR-0013.
+
 > **T990 ontology core (2026-12-09):** Phase 1 of the taxonomy and ontology plan. One
 > non-authorizing ontology core (`config/ontology/ontology_core.yaml`: 31 node classes in six
 > layers, 31 predicates with inverse, domain and range, 13 facet axes, shared qualifier

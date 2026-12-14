@@ -29,6 +29,13 @@
 #
 # Gap noted: tradition_scope has only academic_biblical_studies for academics.
 # An academic_historical value would be an owner-gated core change.
+#
+# Core Work: this pack reads the core's Work as "outside the core's 66-book Book
+# class", not as a canon verdict. A change to the core's wording is owner-gated.
+#
+# Provenance (owner requirement): every source cited carries its citation and how
+# the project accessed it; every copy the project holds is a SourceCopy node that
+# mirrors one source_manifest.yaml. See required_node_properties and provenance.
 object_type: logos_ontology_pack
 schema_version: logos_ontology_pack.v1
 namespace: custody
@@ -63,11 +70,12 @@ node_classes:
   - {id: Scribe, layer: world_of_the_text, broader: Person, status: proposed, definition: "A person who copied or corrected a manuscript, named or known only by hand."}
   - {id: Scriptorium, layer: world_of_the_text, broader: Place, status: proposed, definition: "A place where manuscripts were produced (a monastery or copying centre)."}
   - {id: Repository, layer: world_of_the_text, broader: PeopleGroup, status: proposed, definition: "An institution that holds manuscripts or archives (a library, museum or monastery), with its shelfmark scheme. A site like St Catherine's Monastery is three nodes: the Repository (the library), the Scriptorium (where it copied) and the Place (Sinai)."}
+  - {id: SourceCopy, layer: text_and_witness, status: proposed, definition: "The copy of a source this project holds: one archive or file set at one retrieval, mirroring one source_manifest.yaml. Not the work itself; reproduces joins it to what it contains."}
   - {id: TextType, layer: text_and_witness, status: proposed, definition: "A group of witnesses scholars class together by shared readings (Alexandrian, Western, Byzantine). The grouping itself is a scholarly claim; some methods (CBGM) do not use text types, and Caesarean is widely abandoned."}
   - {id: CustodyEvent, layer: world_of_the_text, broader: Event, status: proposed, definition: "One step in an object's history: copied, corrected, bound, moved, acquired, discovered, damaged, conserved, photographed, digitized."}
   - {id: ManuscriptImage, layer: text_and_witness, status: proposed, definition: "Exactly one image or canvas of a manuscript page or object, with its rights, folio or plate, and canvas id where one exists. A published set of images of one manuscript is a Facsimile."}
   - {id: Facsimile, layer: text_and_witness, broader: Work, status: proposed, definition: "A published reproduction of one manuscript, in print or digital (Lake 1911, the codexsinaiticus.org image set, a IIIF Manifest). Its parts are ManuscriptImage nodes joined by isComponentOf."}
-  - {id: CriticalEdition, layer: text_and_witness, broader: Edition, status: proposed, definition: "An edition that reconstructs a text from witnesses and prints an apparatus (NA28, BHS, Rahlfs-Hanhart, SBLGNT)."}
+  - {id: CriticalEdition, layer: text_and_witness, broader: Edition, status: proposed, definition: "An edition that reconstructs a text from witnesses and prints an apparatus (NA28, BHS, Rahlfs-Hanhart, SBLGNT). Early printed editions (Erasmus, Stephanus, Beza) are Edition, not CriticalEdition."}
   # Canon
   - {id: CanonList, layer: interpretation_and_theology, broader: Work, status: proposed, definition: "A list of books a source treats as Scripture (Muratorian Fragment, Athanasius's 39th Festal Letter, Trent session 4). One node, one most-specific class: a decree whose content is a canon list is a CanonList carrying the decree_kind facet, not also a Decree."}
   # Translation
@@ -90,23 +98,23 @@ node_classes:
 
 predicates:
   # Transmission and custody
-  - {id: copiedFrom, inverse: isExemplarOf, domain: [Manuscript], range: [Manuscript], lane: manuscript_textual_witness, risk: medium_to_high, status: proposed, scholarly_label: "exemplar", definition: "A manuscript was copied from this exemplar. Usually inferred; record claimant.", required_qualifiers: [assertion_mode, evidence_ref, claimant]}
+  - {id: copiedFrom, inverse: isExemplarOf, domain: [Manuscript], range: [Manuscript], lane: manuscript_textual_witness, risk: medium_to_high, status: proposed, scholarly_label: "exemplar", definition: "A manuscript was copied from this exemplar, or a corrector collated it against this exemplar. Usually inferred; record claimant. For a corrector's collation add witness_hand.", required_qualifiers: [assertion_mode, evidence_ref, claimant]}
   - {id: copiedBy, inverse: isCopyistOf, domain: [Manuscript], range: [Scribe], lane: manuscript_textual_witness, risk: medium, status: proposed, scholarly_label: "scribe", definition: "Who copied or corrected a manuscript; use witness_hand for correctors.", required_qualifiers: [assertion_mode, evidence_ref]}
   - {id: producedAt, inverse: isProductionPlaceOf, domain: [Manuscript, Work], range: [Place], lane: manuscript_textual_witness, risk: medium, status: proposed, scholarly_label: "origin", definition: "Where a manuscript or work was produced; often a scholarly estimate.", required_qualifiers: [assertion_mode, evidence_ref]}
-  - {id: keptAt, inverse: keeps, domain: [Manuscript, Artifact, ManuscriptImage, Facsimile], range: [Repository], lane: manuscript_textual_witness, risk: low, status: proposed, scholarly_label: "holding", definition: "Where an object is or was kept, with valid_during and the repository's shelfmark as locator. For an image or facsimile it means the hosting institution, not the holder of the original.", time_indexed: true, required_qualifiers: [assertion_mode, evidence_ref, valid_during]}
-  - {id: actsOn, inverse: hasCustodyEvent, domain: [CustodyEvent], range: [Manuscript, Artifact, Work], lane: manuscript_textual_witness, risk: medium, status: proposed, scholarly_label: "custody step", definition: "A custody event is about this object. Chain the events with precedes to give the full chain of custody.", required_qualifiers: [assertion_mode, evidence_ref]}
+  - {id: keptAt, inverse: keeps, domain: [Manuscript, Artifact, ManuscriptImage, Facsimile, SourceCopy], range: [Repository], lane: manuscript_textual_witness, risk: low, status: proposed, scholarly_label: "holding", definition: "Where an object is or was kept, with valid_during and the repository's shelfmark as locator. For an image or facsimile it means the hosting institution, not the holder of the original.", time_indexed: true, required_qualifiers: [assertion_mode, evidence_ref, valid_during]}
+  - {id: actsOn, inverse: hasCustodyEvent, domain: [CustodyEvent], range: [Manuscript, Artifact, Work, SourceCopy, Facsimile, ManuscriptImage], lane: manuscript_textual_witness, risk: medium, status: proposed, scholarly_label: "custody step", definition: "A custody event is about this object. Chain the events with precedes to give the full chain of custody.", required_qualifiers: [assertion_mode, evidence_ref]}
   - {id: transfersTo, inverse: isRecipientIn, domain: [CustodyEvent], range: [Repository, Agent], lane: manuscript_textual_witness, risk: medium_to_high, status: proposed, scholarly_label: "new holder", definition: "Who held the object after this event. Contested acquisitions (Sinaiticus 1859) record each party's account with claimant.", required_qualifiers: [assertion_mode, evidence_ref, claimant]}
   - {id: belongsToTextType, inverse: groupsWitness, domain: [Witness], range: [TextType], lane: manuscript_textual_witness, risk: medium_to_high, status: proposed, scholarly_label: "text type", definition: "A witness is classed in a text type for a book or section, named by scope_ref. A scholarly claim; classification differs by book.", required_qualifiers: [assertion_mode, evidence_ref, claimant, scope_ref]}
   - {id: basedOnWitness, inverse: isBasisOf, domain: [CriticalEdition, Edition], range: [Witness, Edition], lane: manuscript_textual_witness, risk: medium, status: proposed, scholarly_label: "base text", definition: "An edition prints or collates this witness or earlier edition (Erasmus 1516 used minuscule GA 2814 for Revelation).", required_qualifiers: [assertion_mode, evidence_ref]}
   - id: prefersReading
     inverse: isPreferredBy
-    domain: [CriticalEdition, Translation]
+    domain: [Edition]
     range: [Reading]
     lane: manuscript_textual_witness
     risk: high
     status: proposed
     scholarly_label: "adopted reading"
-    definition: "An edition or translation adopts this reading in its text."
+    definition: "An edition (including a critical edition or a translation) adopts this reading in its text."
     decision_rule: "Record what the edition prints, as a fact about the edition. It never makes the reading the graph's preferred reading."
     example: "NA28 prefersReading hos (who) at 1 Tim 3:16."
     not_example: "Saying the graph or the project prefers hos."
@@ -121,7 +129,7 @@ predicates:
   - {id: revisionOf, inverse: isRevisedBy, domain: [Translation, CreedalText, Edition], range: [Translation, CreedalText, Edition], lane: historical_cultural_reception, risk: medium_to_high, status: proposed, scholarly_label: "revision", definition: "A later version revises an earlier one (RSV of the ASV). Record what changed in a note or with modifies. Disputed derivations (the 381 creed from the 325 creed) are claims with a claimant.", required_qualifiers: [assertion_mode, evidence_ref, claimant]}
   - {id: translatorOf, inverse: hasTranslator, domain: [Agent], range: [Translation, Work], lane: historical_cultural_reception, risk: low, status: proposed, scholarly_label: "translator", definition: "A person or committee made a translation.", required_qualifiers: [assertion_mode, evidence_ref]}
   # Exegesis and tradition
-  - {id: belongsToTradition, inverse: hasTraditionMember, domain: [Communion, Party, Thinker, Work, Commentary], range: [Tradition], lane: historical_cultural_reception, risk: medium_to_high, status: proposed, scholarly_label: "tradition", definition: "A communion, party, thinker or work belongs to a tradition (an exegetical school is a Tradition), as the claimant classifies it, with valid_during. Joins these nodes to Tradition nodes and tradition_scope.", time_indexed: true, required_qualifiers: [assertion_mode, evidence_ref, claimant, valid_during]}
+  - {id: belongsToTradition, inverse: hasTraditionMember, domain: [Communion, Party, Thinker, Person, Work, Commentary], range: [Tradition], lane: historical_cultural_reception, risk: medium_to_high, status: proposed, scholarly_label: "tradition", definition: "A communion, party, thinker or work belongs to a tradition (an exegetical school is a Tradition), as the claimant classifies it, with valid_during. Joins these nodes to Tradition nodes and tradition_scope.", time_indexed: true, required_qualifiers: [assertion_mode, evidence_ref, claimant, valid_during]}
   - {id: commentsOn, inverse: hasCommentary, domain: [Commentary], range: [Book, ScriptureUnit], lane: historical_cultural_reception, risk: low, status: proposed, scholarly_label: "commentary", definition: "A commentary treats this book or passage. Specific readings use interprets.", required_qualifiers: [assertion_mode, evidence_ref]}
   # Dependencies (the "what rests on what" view)
   - id: dependsOnReading
@@ -148,7 +156,7 @@ predicates:
     risk: high
     status: proposed
     scholarly_label: "advocacy"
-    definition: "A person, party or work argued for a position at a time (valid_during, evidence_ref to their own writing where possible). Core heldBy is a present scope label on a Doctrine; advocates is a dated act by a named agent."
+    definition: "A person, party or work argued for a position at a time (valid_during, evidence_ref to their own writing where possible). Core heldBy is a present scope label on a Doctrine; advocates is a dated act by a named agent. valid_during is the period of the statement, not a claim that the agent holds the view later."
     decision_rule: "Prefer the person's own writing as evidence and say how it is known with attribution_basis. Positions reported only by opponents are asserted_by_source with the opponent as claimant."
     example: "Arius advocates the Son had a beginning (attribution_basis: own_writing; evidence: Letter to Eusebius of Nicomedia)."
     not_example: "Assigning a later Arian formula to Arius himself."
@@ -156,7 +164,7 @@ predicates:
     required_qualifiers: [assertion_mode, evidence_ref, claimant, valid_during, attribution_basis]
   - id: rejects
     inverse: isRejectedBy
-    domain: [Agent, Thinker, Party, Communion, Council, Work]
+    domain: [Agent, Thinker, Party, Communion, Council, Work, Tradition]
     range: [DoctrinalPosition, Council, CreedalText, Decree]
     lane: orthodox_creedal_theology
     risk: high
@@ -176,7 +184,7 @@ predicates:
     risk: high
     status: proposed
     scholarly_label: "reception"
-    definition: "A church or tradition accepts a council, creed or decree, with reception_status and valid_during. Positive reception only: non-reception is rejects. Where the object is a Council, add council_standing."
+    definition: "A church or tradition accepts a council, creed or decree, with reception_status and valid_during. Positive reception only: non-reception is rejects. not_addressed and disputed record that no settled reception is stated, not acceptance. Where the object is a Council, add council_standing."
     decision_rule: "One edge per receiving body; partial and later reception are recorded, not smoothed over."
     example: "The Eastern Orthodox Communion receives the Council of Chalcedon (reception_status: received; council_standing: ecumenical; claimant: Eastern Orthodox self-understanding)."
     not_example: "Calling Chalcedon simply ecumenical without saying for whom."
@@ -208,7 +216,7 @@ predicates:
     scholarly_label: "alignment"
     definition: "Which side a person was on, with valid_during. People changed sides; record each period."
     decision_rule: "A dated alignment with a claimant, from the person's own words or conduct where possible. Never an opponents' label applied wholesale."
-    example: "Eusebius of Nicomedia sidesWith the Homoian party in 360 (claimant: a named historian)."
+    example: "Acacius of Caesarea sidesWith the Homoian party in 359 to 360 (claimant: a named historian)."
     not_example: "Calling every non-Nicene bishop Arian."
     time_indexed: true
     required_qualifiers: [assertion_mode, evidence_ref, claimant, valid_during]
@@ -292,7 +300,7 @@ predicates:
     example: "The argument from early papyri presupposes that copying accuracy can be judged by comparing witnesses."
     not_example: "Two positions on the same topic."
     required_qualifiers: [assertion_mode, evidence_ref, claimant]
-  - {id: partiallyAlignsWith, inverse: partiallyAlignsWith, symmetric: true, domain: [DoctrinalPosition, Interpretation], range: [DoctrinalPosition, Interpretation], lane: orthodox_creedal_theology, risk: high, status: proposed, scholarly_label: "partial agreement", definition: "Two positions agree in part.", decision_rule: "Name the agreed point and the remaining difference; cite an ecumenical agreement where one exists.", example: "Lutheran and Catholic positions on justification partiallyAlignsWith (Joint Declaration 1999).", not_example: "Two positions that share only vocabulary.", required_qualifiers: [assertion_mode, evidence_ref, claimant]}
+  - {id: partiallyAlignsWith, inverse: partiallyAlignsWith, symmetric: true, domain: [DoctrinalPosition, Interpretation], range: [DoctrinalPosition, Interpretation], lane: orthodox_creedal_theology, risk: high, status: proposed, scholarly_label: "partial agreement", definition: "Two positions agree in part.", decision_rule: "Name the agreed point and the remaining difference; cite an ecumenical agreement where one exists.", example: "Lutheran and Catholic positions on justification partiallyAlignsWith (Joint Declaration 1999).", not_example: "Two positions that share only vocabulary.", required_qualifiers: [assertion_mode, evidence_ref, claimant, agreed_point, remaining_difference]}
   - {id: tensionsWith, inverse: tensionsWith, symmetric: true, domain: [DoctrinalPosition], range: [DoctrinalPosition], lane: orthodox_creedal_theology, risk: high, status: proposed, scholarly_label: "tension", definition: "Two doctrinal positions are in tension. Readings of a text use core contrastsWith.", decision_rule: "Record who says so (claimant); both sides' wording is kept.", example: "Homoousios tensionsWith homoios (claimant: Athanasius, De Synodis).", not_example: "Different emphases that their holders say agree.", required_qualifiers: [assertion_mode, evidence_ref, claimant]}
   - {id: debatedIn, inverse: hasPosition, domain: [DoctrinalPosition], range: [Controversy], lane: orthodox_creedal_theology, risk: medium, status: proposed, scholarly_label: "position in controversy", definition: "A position is one of the positions in this controversy.", required_qualifiers: [assertion_mode, evidence_ref, claimant]}
   # Councils
@@ -344,22 +352,29 @@ predicates:
     required_qualifiers: [assertion_mode, evidence_ref, claimant, argument_strength]
   - {id: challengesThesis, inverse: isChallengedBy, domain: [Argument], range: [Thesis], lane: apologetic_polemic, risk: high, status: proposed, scholarly_label: "objection", definition: "An argument challenges a thesis.", decision_rule: "Record the strongest form of the objection, in its proponents' words where possible.", example: "Argument from early scribal variation (Ehrman) challengesThesis reliable transmission.", not_example: "A straw-man version of an objection.", required_qualifiers: [assertion_mode, evidence_ref, claimant, argument_strength]}
   - {id: citesEvidence, inverse: isEvidenceFor, domain: [Argument], range: [Manuscript, Witness, Reading, TextualVariant, ExtraBiblicalSource, Work, Artifact, ScriptureUnit, ManuscriptImage], lane: apologetic_polemic, risk: medium, status: proposed, scholarly_label: "evidence", definition: "The evidence an argument relies on, so a reader can check it, and a change to the evidence flags the argument.", required_qualifiers: [assertion_mode, evidence_ref, claimant]}
+  # Subjects
+  - {id: hasSubject, inverse: isSubjectOf, domain: [Thesis, Argument, Controversy], range: [Event, Work, Witness, Agent, Thinker, ScriptureUnit, TextualVariant, Reading, TextType, Place], lane: historical_cultural_reception, risk: low, status: proposed, scholarly_label: "subject", definition: "What a thesis, argument or controversy is about. A topic link only; it records no stance.", required_qualifiers: [assertion_mode, evidence_ref]}
+  # Provenance of the project's own copies of sources
+  - {id: reproduces, inverse: isReproducedBy, domain: [SourceCopy], range: [Work, Witness, ExtraBiblicalSource, ManuscriptImage], lane: manuscript_textual_witness, risk: low, status: proposed, scholarly_label: "copy of", definition: "The copy the project holds contains this source (an archive of the KJV 1769 text reproduces that edition). Chain to the original: the Edition basedOnWitness a Manuscript with its own custody events.", required_qualifiers: [assertion_mode, evidence_ref]}
+  - {id: obtainedFrom, inverse: isProviderOf, domain: [SourceCopy], range: [Agent], lane: manuscript_textual_witness, risk: low, status: proposed, scholarly_label: "provider", definition: "Who the project obtained the copy from (a publisher, a repository or a project group), as its manifest states. A downloaded CustodyEvent actsOn the SourceCopy.", required_qualifiers: [assertion_mode, evidence_ref]}
 
 entity_facet_axes:
-  - {id: custody_event_type, applies_to: [CustodyEvent], values: [copied, corrected, bound, rebound, moved, acquired, sold, gifted, discovered, damaged, conserved, photographed, digitized, lost, seized, deposited, returned, dismembered, catalogued, transcribed, published]}
+  - {id: custody_event_type, applies_to: [CustodyEvent], values: [copied, corrected, bound, rebound, moved, acquired, sold, gifted, discovered, damaged, conserved, photographed, digitized, lost, seized, deposited, returned, dismembered, catalogued, transcribed, published, downloaded, ingested]}
   - {id: writing_material, applies_to: [Manuscript, Artifact], values: [papyrus, parchment, paper, ostracon, stone, metal, wax_tablet, leather]}
   - {id: book_format, applies_to: [Manuscript], values: [scroll, codex, single_leaf, amulet, inscription]}
   - {id: script_style, applies_to: [Manuscript], values: [majuscule, minuscule, cursive, semi_cursive, mixed]}
   - {id: writing_system, applies_to: [Manuscript, Artifact], values: [greek, latin, hebrew_square, paleo_hebrew, syriac, coptic, geez, armenian, georgian, arabic, cyrillic, gothic]}
   - {id: manuscript_content, applies_to: [Manuscript], values: [continuous_text, lectionary, commentary_with_text, catena, florilegium, excerpt]}
-  - {id: work_survival, applies_to: [Work], values: [extant_direct, extant_in_translation, fragments_in_quotation, lost, reconstructed]}
+  - {id: work_survival, applies_to: [Work], values: [extant_direct, extant_in_translation, fragments_in_quotation, whole_in_quotation, lost, reconstructed]}
   - {id: image_rights, applies_to: [ManuscriptImage, Facsimile], values: [public_domain, cc0, cc_by, cc_by_sa, cc_by_nc, cc_by_nc_sa, cc_by_nc_nd, rights_reserved, permission_required, unknown]}
   - {id: imaging_mode, applies_to: [ManuscriptImage], values: [visible_light, multispectral, infrared, ultraviolet, raking_light, microfilm_scan, print_plate]}
   - {id: decree_kind, applies_to: [Decree, CanonList], values: [canon, dogmatic_definition, anathema, excommunication, deposition, edict, bull, synodal_letter, joint_declaration]}
   - {id: translation_approach, applies_to: [Translation], values: [formal, mediating, functional, paraphrase, interlinear]}
+  - {id: list_completeness, applies_to: [CanonList], values: [complete, partial_recorded, enumeration_disputed]}
+  - {id: source_access, applies_to: [Work, Witness, ExtraBiblicalSource, ManuscriptImage], values: [held_copy, consulted_online, consulted_print, cited_secondhand, recalled_unverified, convention, project_record]}
   - {id: council_scope, applies_to: [Council], values: [local_synod, provincial_synod, regional_council, imperial_council, general_council_of_a_communion, confessional_assembly]}
 
-# Properties on a node rather than facets or edges (names only; a later schema fixes their types).
+# Properties on a node rather than facets or edges (names only; node_property_types below types some of them).
 node_properties:
   - self_designation
   - exonyms
@@ -374,15 +389,43 @@ node_properties:
   - not_before
   - not_after
   - original_language
+  - note
+  - stated_book_count
+  - citation
+  - source_url
+  - download_url
+  - publisher
+  - downloaded_at
+  - accessed_at
+  - sha256
+  - license
+  - license_url
+  - attribution
+  - manifest_path
+  - size_bytes
+  - resolved_commit
+  - rights_decision_ref
+
+# Properties a node of a class must carry (inherited through broader). The graph
+# validator enforces them; validate_ontology_core checks the names resolve.
+required_node_properties:
+  SourceCopy: [citation, source_url, publisher, downloaded_at, sha256, license, attribution, manifest_path]
+  Work: [citation, source_access]
+  Witness: [citation, source_access]
+  ExtraBiblicalSource: [citation, source_access]
+  ManuscriptImage: [citation, source_access]
+node_property_types: {sha256: sha256_hex, downloaded_at: iso_date_or_datetime, accessed_at: iso_date_or_datetime, source_url: https_url, download_url: https_url, license_url: https_url, manifest_path: repo_path}
+provenance: {copy_class: SourceCopy, source_classes: [Work, Witness, ExtraBiblicalSource, ManuscriptImage], citation_property: citation, access_axis: source_access}
 
 qualifiers:
   reception_status:
     status: proposed
-    note: "On receives: how fully the body accepted it. Non-reception is a rejects edge, not a value here."
-    values: [received, partially_received, later_received, disputed]
+    note: "On receives: how fully the body accepted it. Non-reception is a rejects edge. not_addressed means the confessions do not rule; disputed and not_addressed record no settled reception."
+    values: [received, partially_received, later_received, disputed, not_addressed]
   council_standing:
     status: proposed
     note: "On receives and rejects when the object is a Council: the standing the claimant gives it. Always with a claimant; the graph never states it. The only place the word ecumenical appears."
+    claimant_bound: true
     values: [ecumenical, general, local_binding, not_binding, invalid]
   condemnation_kind:
     status: proposed
@@ -415,6 +458,35 @@ qualifiers:
     status: proposed
     note: "On dependsOnReading: does the dependent also stand on other texts?"
     value_type: boolean
+  note:
+    status: proposed
+    note: "A short free-text note on an edge, such as why it is marked needs_review."
+    value_type: string
+  quote:
+    status: proposed
+    note: "A quotation from the evidence at the locator, at most 200 characters, in its own language."
+    value_type: string
+    max_length: 200
+  quote_lang:
+    status: proposed
+    note: "The language code of quote."
+    value_type: string
+  needs_review:
+    status: proposed
+    note: "True when a reviewer must check the edge before it is relied on."
+    value_type: boolean
+  evidence_checked:
+    status: proposed
+    note: "True only when the builder opened a held copy of the evidence and confirmed the fact at the locator."
+    value_type: boolean
+  agreed_point:
+    status: proposed
+    note: "On partiallyAlignsWith: the point both positions share."
+    value_type: string
+  remaining_difference:
+    status: proposed
+    note: "On partiallyAlignsWith: what still divides them."
+    value_type: string
 
 competency_questions:
   - {id: CUQ01, discipline: history_of_doctrine, question: "Who was on each side at Nicaea in 325, and what did each side say about the Son?", needs: [Council, participatesIn, attendee_role, sidesWith, Party, advocates, DoctrinalPosition, debatedIn, Controversy], expect: answer}
@@ -425,8 +497,8 @@ competency_questions:
   - {id: CUQ06, discipline: codicology_and_palaeography, question: "How was Sinaiticus acquired in 1859?", needs: [CustodyEvent, transfersTo, claimant], expect: keep_apart, note: "Tischendorf's account and the monastery's account differ; both are recorded with claimants."}
   - {id: CUQ07, discipline: textual_criticism, question: "Which translations follow the Comma Johanneum at 1 John 5:7, what text were they made from, and which arguments rely on it?", needs: [Translation, prefersReading, Reading, translatedFrom, Edition, dependsOnReading, has_independent_support, Argument], expect: answer}
   - {id: CUQ08, discipline: translation_studies, question: "What text was the KJV New Testament translated from, and which manuscripts lie behind that text?", needs: [Translation, translatedFrom, Edition, basedOnWitness, Manuscript], expect: answer}
-  - {id: CUQ09, discipline: canon_studies, question: "Which early lists include Hebrews, Revelation and the deuterocanonical books, and with what status?", needs: [CanonList, listsBook, canon_status_in_list, datedTo], expect: answer}
-  - {id: CUQ10, discipline: apologetics, question: "What is the case that the New Testament was handed down faithfully, what are the strongest objections, and what evidence does each side cite?", needs: [Thesis, Argument, supportsThesis, challengesThesis, citesEvidence, counters, argument_strength], expect: answer}
+  - {id: CUQ09, discipline: canon_studies, question: "Which early lists include Hebrews, Revelation and the deuterocanonical books, and with what status?", needs: [CanonList, listsBook, canon_status_in_list, datedTo, list_completeness], expect: answer}
+  - {id: CUQ10, discipline: apologetics, question: "What is the case that the New Testament was handed down faithfully, what are the strongest objections, and what evidence does each side cite?", needs: [Thesis, Argument, supportsThesis, challengesThesis, citesEvidence, counters, argument_strength, hasSubject], expect: answer}
   - {id: CUQ11, discipline: history_of_interpretation, question: "How did the Alexandrian and Antiochene schools read Psalm 22?", needs: [ExegeticalSchool, belongsToTradition, Interpretation, interprets, contrastsWith], expect: answer}
   - {id: CUQ12, discipline: history_of_doctrine, question: "Which doctrines would be affected if a manuscript reading turned out to be secondary?", needs: [dependsOnReading, Reading, DoctrinalPosition, has_independent_support], expect: answer}
   - {id: CUQ13, discipline: history_of_doctrine, question: "Was Origen a heretic?", needs: [rejects, condemns, Council, Thinker, DoctrinalPosition, tradition_scope, claimant], expect: keep_apart, note: "Later councils condemned positions attributed to Origen; whether those were his views, and how he is regarded, differs by tradition and historian."}
@@ -449,3 +521,4 @@ competency_questions:
   - {id: CUQ30, discipline: textual_criticism, question: "Which critical editions print or omit the Comma, resting on which witnesses?", needs: [CriticalEdition, prefersReading, basedOnWitness], expect: answer}
   - {id: CUQ31, discipline: apologetics, question: "What does the reliability argument presuppose?", needs: [presupposes, citesWork], expect: answer}
   - {id: CUQ32, discipline: history_of_doctrine, question: "What was the full text of Arius's Thalia?", needs: [work_survival, answer_status], expect: abstain, note: "The Thalia survives only in fragments quoted by opponents; the graph says so rather than reconstructing it."}
+  - {id: CUQ33, discipline: codicology_and_palaeography, question: "Where did we get the copy behind this evidence, when, under what licence and checksum?", needs: [SourceCopy, reproduces, obtainedFrom, source_access, evidence_checked], expect: answer}

@@ -45,8 +45,12 @@ runtime_language_preflight:
   touched_paths:
     - scripts/validate_ontology_core.py
     - scripts/validate_all.py
-  expected_input_size_or_record_count: "Five small YAML files and three small JSON schemas (under 100 KB total)."
-  expected_runtime_or_memory_pressure: "Negligible: well under one second."
+    - scripts/validate_source_provenance.py
+    - config/ontology/evaluation/custody/build_custody_graph.py
+    - config/ontology/evaluation/custody/validate_custody_graph.py
+    - config/ontology/evaluation/custody/queries.py
+  expected_input_size_or_record_count: "About forty small YAML files, a few JSON schemas, 31 source manifests and a 615-node test graph (under 2 MB total)."
+  expected_runtime_or_memory_pressure: "Small: a few seconds including sha256 of 31 archives."
   rust_trigger_match:
     - repeated_gate_or_ci_hot_path
   chosen_language: python_only_below_threshold

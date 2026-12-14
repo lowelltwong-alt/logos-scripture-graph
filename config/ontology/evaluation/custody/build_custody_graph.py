@@ -14,10 +14,17 @@ Rules followed
 - Things the vocabulary could not say are listed in GAPS (used by REPORT.md).
 Run: python build_custody_graph.py
 """
+import importlib.util
 import json
 import os
+import re
+import sys
+from pathlib import Path
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.abspath(os.path.join(HERE, "..", "..", "..", ".."))
+sys.path.insert(0, os.path.join(REPO, "scripts"))
+from validate_source_provenance import load_provenance  # noqa: E402  (manifests read at build time, never hard-coded)
 nodes, edges = {}, []
 
 
@@ -85,7 +92,21 @@ def SC(who, scope="academic_biblical_studies"):
 
 # ---------------------------------------------------------------- chronology
 CHRON = N("chronology.ce", "Chronology", "Conventional Common Era year numbering")
-W_CAL = N("work.ce_calendar_convention", "Work", "Common Era year numbering (convention)")
+W_CAL = N("work.ce_calendar_convention", "Work", "Common Era year numbering (convention)",
+          citation="Common Era (Anno Domini) year numbering, introduced by Dionysius Exiguus in 525; a convention, not a source of any historical fact",
+          source_access="convention")
+# The repository's own source manifests: the record of which copies this project holds.
+W_REPO = N("work.repo_source_manifests", "Work", "Source manifests of this repository (data/raw/**/source_manifest.yaml)",
+           citation="Logos Scripture Graph repository, data/raw/**/source_manifest.yaml (one manifest per stored source)",
+           source_access="project_record")
+# Editions and translations of which this project holds a stored copy (the copies are built from the manifests at the end).
+ED_TISCH8 = N("ed.tischendorf_8", "CriticalEdition", "Tischendorf, Novum Testamentum Graece, 8th critical edition (1869 to 1872)", not_before=1869, not_after=1872, writing_system="greek")
+ED_CLEM = N("ed.clementine_vulgate", "Edition", "Clementine Vulgate (1592, 1598)", not_before=1592, not_after=1598, writing_system="latin")
+ED_UXLC = N("ed.uxlc", "Edition", "Unicode/XML Leningrad Codex (UXLC), a transcription of the Leningrad Codex", writing_system="hebrew_square")
+ED_LXXB = N("ed.lxx_brenton", "Edition", "Brenton, The Septuagint with Apocrypha: Greek and English (1851), Greek text", not_before=1851, not_after=1851, writing_system="greek")
+ED_SBL = N("ed.sblgnt", "CriticalEdition", "SBL Greek New Testament (SBLGNT, 2010)", not_before=2010, not_after=2010, writing_system="greek")
+ED_TRB = N("ed.tr_boyd", "Edition", "Greek Textus Receptus, with manuscript annotations by Adam Boyd (digital text)", writing_system="greek")
+N("tr.kjv_1769", "Translation", "King James Version, 1769 Oxford standard text", translation_approach="formal", not_before=1769, not_after=1769)
 
 
 def PER(a, b=None, label=None):
@@ -110,20 +131,16 @@ for _s, _l in [
     ("church_of_the_east", "Church of the East tradition"),
     ("lutheran", "Lutheran tradition"),
     ("reformed", "Reformed tradition"),
-    ("anglican", "Anglican tradition"),
     ("anabaptist", "Anabaptist tradition"),
-    ("evangelical", "Evangelical tradition"),
     ("jewish_rabbinic", "Rabbinic Jewish tradition"),
     ("pre_division_patristic", "Patristic tradition before the divisions"),
     ("latin_western", "Latin western tradition"),
-    ("academic_biblical_studies", "Academic biblical and historical scholarship"),
 ]:
     TRAD(_s, _l)
 
 # Exegetical schools (Tradition subclass)
 N("school.alexandrian", "ExegeticalSchool", "Alexandrian school of interpretation")
 N("school.antiochene", "ExegeticalSchool", "Antiochene school of interpretation")
-N("school.rabbinic_midrash", "ExegeticalSchool", "Rabbinic midrashic reading")
 
 # ---------------------------------------------------------------- communions and parties
 N("communion.catholic_church", "Communion", "Catholic Church", self_designation="Catholic Church (Ecclesia catholica)",
@@ -163,9 +180,8 @@ N("group.apostolic_church", "PeopleGroup", "The apostolic church (first-century 
 for _s, _l in [("nicaea", "Nicaea"), ("constantinople", "Constantinople"), ("ephesus", "Ephesus"),
                ("chalcedon", "Chalcedon"), ("rome", "Rome"), ("toledo", "Toledo"), ("aachen", "Aachen"),
                ("caesarea_maritima", "Caesarea Maritima"), ("alexandria", "Alexandria"), ("tyre", "Tyre"),
-               ("leipzig", "Leipzig"), ("london", "London"), ("st_petersburg", "St Petersburg"),
                ("sinai", "Mount Sinai region (St Catherine's)"), ("trent", "Trent"), ("westminster", "Westminster"),
-               ("jerusalem", "Jerusalem"), ("florence", "Florence")]:
+               ("florence", "Florence")]:
     N(f"place.{_s}", "Place", _l)
 
 # ================================================================ ancient works used as evidence (authors are Persons)
@@ -198,9 +214,9 @@ W_AAFR = W("athanasius_ad_afros", "Athanasius, Letter to the Bishops of Africa",
 W_AHIST = W("athanasius_history_of_the_arians", "Athanasius, History of the Arians", "person.athanasius", "extant_direct", nb=357, na=358)
 W_AORA = W("athanasius_orations_against_the_arians", "Athanasius, Orations against the Arians", "person.athanasius", "extant_direct", nb=339, na=345)
 W_ALEX = W("arius_letter_to_alexander", "Arius, Letter to Alexander of Alexandria", "person.arius",
-           "fragments_in_quotation", nb=320, na=323, note="Preserved whole, but only inside Athanasius (De Synodis 16) and Epiphanius (Panarion 69).")
+           "whole_in_quotation", nb=320, na=323, note="Preserved whole, but only inside Athanasius (De Synodis 16) and Epiphanius (Panarion 69).")
 W_AEUS = W("arius_letter_to_eusebius_of_nicomedia", "Arius, Letter to Eusebius of Nicomedia", "person.arius",
-           "fragments_in_quotation", nb=318, na=323, note="Preserved whole inside Theodoret, Church History 1.5, and Epiphanius.")
+           "whole_in_quotation", nb=318, na=323, note="Preserved whole inside Theodoret, Church History 1.5, and Epiphanius.")
 W_THAL = W("arius_thalia", "Arius, Thalia", "person.arius", "fragments_in_quotation", nb=319, na=325,
            note="Known only from short quotations, chiefly in Athanasius (Orations 1.5-6; De Synodis 15).")
 W_EUNOM = W("eunomius_apology", "Eunomius, Apology", "person.eunomius", "extant_direct", nb=360, na=361)
@@ -208,7 +224,7 @@ W_EPIPH = W("epiphanius_panarion", "Epiphanius, Panarion", "person.epiphanius", 
 W_SOC = W("socrates_church_history", "Socrates Scholasticus, Church History", "person.socrates_scholasticus", "extant_direct", nb=439, na=440)
 W_SOZ = W("sozomen_church_history", "Sozomen, Church History", "person.sozomen", "extant_direct", nb=440, na=450)
 W_EUSNIC = W("eusebius_nicomedia_letter_to_paulinus", "Eusebius of Nicomedia, Letter to Paulinus of Tyre", "person.eusebius_nicomedia",
-             "fragments_in_quotation", nb=318, na=323, note="Preserved whole inside Theodoret, Church History 1.6.")
+             "whole_in_quotation", nb=318, na=323, note="Preserved whole inside Theodoret, Church History 1.6.")
 W_LISTS = W("nicene_subscription_lists", "Lists of the bishops at Nicaea (later reconstructions of the subscriptions)", None, "extant_direct",
             nb=325, na=500, note="The lists differ in names and totals; the original acts are lost.")
 
@@ -239,9 +255,6 @@ C_TOLEDO3 = COUNCIL("toledo_589", "Third Council of Toledo (589)", 589, 589, "re
 C_AACHEN = COUNCIL("aachen_809", "Council of Aachen (809)", 809, 809, "regional_council")
 C_HOME543 = COUNCIL("home_synod_543", "Home synod at Constantinople (543)", 543, 543, "local_synod")
 C_WESTM = COUNCIL("westminster_assembly", "Westminster Assembly (1643-1653)", 1643, 1653, "confessional_assembly")
-for _c, _p in [(C_NICAEA, "nicaea"), (C_CP1, "constantinople"), (C_EPH, "ephesus"), (C_CHAL, "chalcedon"), (C_CP2, "constantinople"),
-               (C_TOLEDO3, "toledo"), (C_AACHEN, "aachen"), (C_WESTM, "westminster"), ("council.trent", "trent"), ("council.florence", "florence")]:
-    E(_c, "locatedAt", f"place.{_p}", W_CAL, conf="high", am="structural_deterministic")
 
 CR325 = N("creed.nicaea_325", "CreedalText", "Creed of Nicaea (325)", not_before=325, not_after=325)
 CR381 = N("creed.constantinople_381", "CreedalText", "Nicene-Constantinopolitan Creed (381)", not_before=381, not_after=381)
@@ -249,14 +262,15 @@ CRLAT = N("creed.latin_with_filioque", "CreedalText", "Latin Nicene-Constantinop
 CRCHAL = N("creed.chalcedonian_definition", "CreedalText", "Chalcedonian Definition (451)", not_before=451, not_after=451)
 CRDATED = N("creed.sirmium_359_dated_creed", "CreedalText", "Dated Creed of Sirmium (359)", not_before=359, not_after=359)
 
+W_CHAL_ACTS = W("acts_of_chalcedon", "Acts of the Council of Chalcedon", None, "extant_direct", nb=451, na=452)
 # the councils issue the creeds
 E(C_NICAEA, "issues", CR325, W_ADECR)
-E(C_CP1, "issues", CR381, W_SOZ, conf="medium", note="The creed is first attested in the acts of Chalcedon (451); whether the 381 council itself issued this text is debated.")
+E(C_CP1, "issues", CR381, W_CHAL_ACTS, conf="medium", note="The creed is first attested in the acts of Chalcedon (451); whether the 381 council itself issued this text is debated.")
 E(C_CHAL, "issues", CRCHAL, CRCHAL)
 E(C_NICAEA, "convenedBy", "person.constantine", W_VC)
 E(C_CP1, "convenedBy", PERSON("theodosius_1", "Theodosius I", nb=347, na=395), W_SOZ)
 E(C_EPH, "convenedBy", PERSON("theodosius_2", "Theodosius II", nb=401, na=450), W_SOC)
-E(C_CHAL, "convenedBy", PERSON("marcian", "Marcian", nb=392, na=457), W_SOC, conf="high")
+E(C_CHAL, "convenedBy", PERSON("marcian", "Marcian", nb=392, na=457), W_CHAL_ACTS, conf="high")
 
 # ================================================================ NICAEA AND THE ARIANS
 CTRV_ARIAN = N("controversy.arian", "Controversy", "Arian controversy (conventional name; the dispute over the Son's relation to the Father, 318 to 381)",
@@ -272,8 +286,7 @@ for _d in (DP_BEGIN, DP_HOMOOUSIOS, DP_HOMOIOUSIOS, DP_HOMOIOS, DP_ANOMOIOS):
 S325 = PER(325)
 # own-writing and reported advocacy (position-level)
 E("person.arius", "advocates", DP_BEGIN, W_ALEX, attribution_basis="own_writing", valid_during=PER(318, 325),
-  claimant="person.arius", tradition_scope="pre_division_patristic", locator="Letter to Alexander", quote="ἦν ποτε ὅτε οὐκ ἦν",
-  quote_lang="grc")
+  claimant="person.arius", tradition_scope="pre_division_patristic", locator="Letter to Alexander")
 E("person.arius", "advocates", DP_BEGIN, W_AEUS, attribution_basis="own_writing", valid_during=PER(318, 325),
   claimant="person.arius", tradition_scope="pre_division_patristic", locator="Letter to Eusebius of Nicomedia")
 E("person.eusebius_nicomedia", "advocates", DP_BEGIN, W_EUSNIC, conf="medium", attribution_basis="own_writing", valid_during=PER(318, 325),
@@ -303,7 +316,8 @@ E(DP_HOMOOUSIOS, "tensionsWith", DP_HOMOIOS, W_ASYN, claimant="person.athanasius
 E(DP_HOMOIOS, "tensionsWith", DP_HOMOOUSIOS, CRDATED, conf="medium", claimant="party.homoians", tradition_scope="pre_division_patristic",
   note="The Dated Creed forbids the word 'substance' (ousia) as unscriptural.")
 E(DP_HOMOIOUSIOS, "partiallyAlignsWith", DP_HOMOOUSIOS, W_ASYN, claimant="person.athanasius", tradition_scope="pre_division_patristic",
-  note="Athanasius (De Synodis 41) treats those who accept all but the word homoousios as brothers.")
+  agreed_point="Athanasius (De Synodis 41) treats those who accept all but the word homoousios as brothers.",
+  remaining_difference="The word homoousios itself.")
 E(DP_ANOMOIOS, "tensionsWith", DP_HOMOIOUSIOS, W_EPIPH, conf="medium", claimant="person.basil_ancyra", tradition_scope="pre_division_patristic")
 
 # Nicaea: convener, attendees, subscribers, refusers, condemnations
@@ -333,7 +347,8 @@ for _p, _ev, _cf, _n in [("person.hosius", W_AHIST, "medium", None), ("person.al
                          ("person.marcellus_ancyra", W_LISTS, "medium", None), ("person.vitus", W_LISTS, "medium", None),
                          ("person.vincentius", W_LISTS, "medium", None)]:
     kw = {"note": _n} if _n else {}
-    E(_p, "subscribesTo", CR325, _ev, conf=_cf, valid_during=S325, claimant="person.athanasius", tradition_scope="pre_division_patristic", **kw)
+    _auth = [e["s"] for e in edges if e["p"] == "authorOf" and e["o"] == _ev]
+    E(_p, "subscribesTo", CR325, _ev, conf=_cf, valid_during=S325, claimant=(_auth[0] if _auth else _ev), tradition_scope="pre_division_patristic", **kw)
 for _p in ("person.secundus", "person.theonas"):
     E(_p, "rejects", CR325, W_SOC, conf="high", valid_during=S325, claimant="person.socrates_scholasticus",
       tradition_scope="pre_division_patristic", note="Refused to sign and was exiled with Arius (Socrates, Church History 1.8).")
@@ -349,8 +364,10 @@ E("person.constantine", "condemns", W_THAL, W_SOC, conf="medium", valid_during=S
 E(C_NICAEA, "occasionedBy", CTRV_ARIAN, W_VC, conf="high", claimant="person.eusebius_caesarea", tradition_scope="pre_division_patristic")
 
 # number of bishops: later tradition vs reports close to the time (two claimants)
-TH318 = N("thesis.nicaea_318_bishops", "Thesis", "318 bishops attended Nicaea", about=C_NICAEA)
-TH250 = N("thesis.nicaea_250_to_300_bishops", "Thesis", "About 250 to 300 bishops attended Nicaea", about=C_NICAEA)
+TH318 = N("thesis.nicaea_318_bishops", "Thesis", "318 bishops attended Nicaea")
+TH250 = N("thesis.nicaea_250_to_300_bishops", "Thesis", "About 250 to 300 bishops attended Nicaea")
+E(TH318, "hasSubject", C_NICAEA, W_AAFR)
+E(TH250, "hasSubject", C_NICAEA, W_VC)
 E("person.athanasius", "advocates", TH318, W_AAFR, attribution_basis="own_writing", valid_during=PER(369, 373),
   claimant="person.athanasius", tradition_scope="pre_division_patristic", locator="Letter to the Bishops of Africa 2")
 E("person.eusebius_caesarea", "advocates", TH250, W_VC, attribution_basis="own_writing", valid_during=PER(337, 340),
@@ -362,9 +379,9 @@ E("person.eusebius_nicomedia", "sidesWith", "party.eusebians", W_SOC, conf="medi
 E("person.eusebius_nicomedia", "sidesWith", "party.eusebians", W_SOZ, conf="medium", valid_during=PER(328, 341),
   claimant="person.sozomen", tradition_scope="pre_division_patristic",
   note="Returned from exile in 328; bishop of Constantinople from 338 or 339.")
-E("person.valens_mursa", "sidesWith", "party.homoians", W_ASYN, valid_during=PER(350, 366), claimant="person.athanasius",
+E("person.valens_mursa", "sidesWith", "party.homoians", W_ASYN, valid_during=PER(357, 366), claimant="person.athanasius",
   tradition_scope="pre_division_patristic")
-E("person.ursacius", "sidesWith", "party.homoians", W_ASYN, valid_during=PER(350, 366), claimant="person.athanasius",
+E("person.ursacius", "sidesWith", "party.homoians", W_ASYN, valid_during=PER(357, 366), claimant="person.athanasius",
   tradition_scope="pre_division_patristic")
 E("person.basil_ancyra", "sidesWith", "party.homoiousians", W_EPIPH, conf="medium", valid_during=PER(357, 360),
   claimant="person.epiphanius", tradition_scope="pre_division_patristic")
@@ -401,9 +418,10 @@ W_SIEC = W("siecienski_filioque_2010", "A. E. Siecienski, The Filioque: History 
 W_KELLYCR = W("kelly_early_christian_creeds", "J. N. D. Kelly, Early Christian Creeds", "thinker.kelly", "extant_direct", nb=1950, na=1972)
 W_KELLYCD = W("kelly_early_christian_doctrines", "J. N. D. Kelly, Early Christian Doctrines", "thinker.kelly", "extant_direct", nb=1958)
 W_HANSON = W("hanson_search_1988", "R. P. C. Hanson, The Search for the Christian Doctrine of God (1988)", "thinker.hanson", "extant_direct", nb=1988)
-W_CHAL_ACTS = W("acts_of_chalcedon", "Acts of the Council of Chalcedon", None, "extant_direct", nb=451, na=452)
 W_BOC = W("book_of_concord", "Book of Concord (1580), including the three ecumenical creeds", None, "extant_direct", nb=1580)
 W_BELGIC = W("belgic_confession", "Belgic Confession (1561)", None, "extant_direct", nb=1561)
+W_DORDRECHT = W("dordrecht_confession_of_faith", "Dordrecht Confession of Faith (1632), a Mennonite confession", None, "extant_direct", nb=1632)
+W_HELV2 = W("second_helvetic_confession", "Second Helvetic Confession (1566), a Reformed confession", None, "extant_direct", nb=1566)
 W_SYNOD_E = W("synodicon_orientale", "Synodicon Orientale (acts of East Syriac synods, collected)", None, "extant_direct", nb=410, na=800)
 W_NPNF = W("seven_ecumenical_councils_npnf", "Schaff and Wace (eds.), The Seven Ecumenical Councils (NPNF 2.14)", None, "extant_direct", nb=1900)
 W_COD = W("conciliorum_oecumenicorum_decreta", "Conciliorum Oecumenicorum Decreta (ed. Alberigo, 1962)", None, "extant_direct", nb=1962)
@@ -459,6 +477,7 @@ E(ARG_NOTREV, "counters", ARG_REV, W_KELLYCR, conf="medium", claimant="thinker.k
 E(C_TOLEDO3, "issues", CRLAT, W_SIEC, conf="disputed", note="Whether Toledo III (589) put the words into the creed text, or only into a profession of faith, is disputed; earlier Toledo texts are also argued.")
 EV_ROME1014 = N("event.rome_creed_sung_1014", "Event", "Creed with Filioque sung at the coronation Mass in Rome (1014)", not_before=1014, not_after=1014)
 E("person.benedict_8", "participatesIn", EV_ROME1014, W_SIEC, conf="medium")
+E(EV_ROME1014, "locatedAt", "place.rome", W_SIEC, conf="medium")
 E("person.leo_3", "rejects", CRLAT, W_SIEC, conf="medium", valid_during=PER(809, 810), claimant="thinker.siecienski", tradition_scope="academic_biblical_studies",
   note="Approved the teaching but declined to have the words added to the creed text.")
 E(C_TOLEDO3, "precedes", C_AACHEN, W_SIEC)
@@ -514,11 +533,12 @@ E("person.cyril", "advocates", DP_THEOTOKOS, W_CYR2, attribution_basis="own_writ
 E("person.cyril", "advocates", DP_MIAPHYSIS, W_CYRSUC, attribution_basis="own_writing", valid_during=PER(433, 444), claimant="person.cyril", tradition_scope="pre_division_patristic",
   quote="μία φύσις τοῦ θεοῦ λόγου σεσαρκωμένη", quote_lang="grc")
 E("person.severus", "advocates", DP_MIAPHYSIS, W_SEVLET, attribution_basis="own_writing", valid_during=PER(512, 538), claimant="person.severus", tradition_scope="oriental_orthodox")
-E("communion.oriental_orthodox", "advocates", DP_MIAPHYSIS, DEC_COMMON_1973, attribution_basis="own_writing", valid_during=PER(512, NOW), claimant="communion.oriental_orthodox",
+E("communion.oriental_orthodox", "advocates", DP_MIAPHYSIS, DEC_COMMON_1973, attribution_basis="own_writing", valid_during=PER(1973), claimant="communion.oriental_orthodox",
   tradition_scope="oriental_orthodox", conf="medium", note="Evidence is the Coptic pope's own statement of faith in the 1973 common declaration.")
 E("person.nestorius", "advocates", DP_CHRISTOTOKOS, W_NESTLET, attribution_basis="own_writing", valid_during=PER(428, 431), claimant="person.nestorius", tradition_scope="church_of_the_east")
-E("person.leo_1", "advocates", DP_TWONAT, W_TOME, attribution_basis="own_writing", valid_during=PER(449, 461), claimant="person.leo_1", tradition_scope="roman_catholic",
-  quote="salva igitur proprietate utriusque naturae et substantiae in unam coëunte personam", quote_lang="lat")
+E("person.leo_1", "advocates", DP_TWONAT, W_TOME, conf="medium", attribution_basis="own_writing", valid_during=PER(449, 461), claimant="person.leo_1", tradition_scope="roman_catholic",
+  quote="salva igitur proprietate utriusque naturae et substantiae, et in unam coeunte personam", quote_lang="lat", needs_review=True,
+  note="Quotation recalled, not checked against a text.")
 E("party.chalcedonians", "advocates", DP_TWONAT, CRCHAL, attribution_basis="conciliar_record", valid_during=PER(451, NOW), claimant="party.chalcedonians", tradition_scope="eastern_orthodox",
   quote="ἐν δύο φύσεσιν ἀσυγχύτως, ἀτρέπτως, ἀδιαιρέτως, ἀχωρίστως", quote_lang="grc")
 E("person.babai", "advocates", DP_TWOQ, W_BABAI, attribution_basis="own_writing", valid_during=PER(600, 628), claimant="person.babai", tradition_scope="church_of_the_east")
@@ -539,13 +559,14 @@ E(C_CHAL, "condemns", "person.dioscorus", W_CHAL_ACTS, valid_during=PER(451), co
 E(DP_TWONAT, "tensionsWith", DP_MIAPHYSIS, W_TOME, conf="medium", claimant="person.leo_1", tradition_scope="roman_catholic")
 E(DP_MIAPHYSIS, "tensionsWith", DP_TWONAT, W_SEVLET, conf="medium", claimant="person.severus", tradition_scope="oriental_orthodox")
 E(DP_MIAPHYSIS, "partiallyAlignsWith", DP_TWONAT, DEC_ANBA_1989, claimant=DEC_ANBA_1989, tradition_scope="eastern_orthodox", conf="medium",
-  note="Agreed: one Christ, perfect God and perfect man. Remaining difference: whether Chalcedon and later councils are received as ecumenical.")
+  agreed_point="One Christ, perfect God and perfect man.", remaining_difference="Whether Chalcedon and later councils are received as ecumenical.")
 E(DP_MIAPHYSIS, "partiallyAlignsWith", DP_TWONAT, DEC_COMMON_1973, claimant=DEC_COMMON_1973, tradition_scope="roman_catholic", conf="medium",
-  note="Agreed profession of faith in Christ's one divinity and humanity. Remaining difference: reception of Chalcedon and the later councils.")
+  agreed_point="A common profession of faith in Christ's one divinity and humanity.", remaining_difference="Reception of Chalcedon and the later councils.")
 E(DP_TWOQ, "partiallyAlignsWith", DP_TWONAT, DEC_COMMON_1994, claimant=DEC_COMMON_1994, tradition_scope="roman_catholic", conf="medium",
-  note="Agreed that each side's formulas express the same faith. Remaining difference: Mary's title is accepted in different words, and Ephesus and Chalcedon are not shared.")
+  agreed_point="Each side's formulas express the same faith.", remaining_difference="Mary's title is accepted in different words, and Ephesus and Chalcedon are not shared.")
 E(DP_TWOQ, "partiallyAlignsWith", DP_TWONAT, DEC_COMMON_1994, claimant=DEC_COMMON_1994, tradition_scope="church_of_the_east", conf="medium",
-  note="The Assyrian Church of the East's own reading of the same declaration.")
+  agreed_point="The Assyrian Church of the East reads the declaration as agreeing that each side's formulas express the same faith.",
+  remaining_difference="The Assyrian Church of the East's own reading of the same declaration; the councils after Ephesus are not shared.")
 E(DP_CHRISTOTOKOS, "tensionsWith", DP_THEOTOKOS, W_CYR2, claimant="person.cyril", tradition_scope="pre_division_patristic")
 E(C_EPH, "condemns", "person.nestorius", W_SOC, conf="medium", valid_during=PER(431), condemnation_kind="deposition", claimant=W_SOC, tradition_scope="pre_division_patristic")
 E(C_EPH, "condemns", DP_CHRISTOTOKOS, W_CYR2, conf="medium", valid_during=PER(431), condemnation_kind="anathema", claimant=W_CYR2, tradition_scope="pre_division_patristic",
@@ -563,8 +584,7 @@ for _w, _cf in [(W_CYR2, "high"), (W_CYR39, "high"), (W_TOME, "high")]:
     E(CRCHAL, "citesAuthority", _w, CRCHAL, conf=_cf, claimant=CRCHAL, tradition_scope="pre_division_patristic")
 for _c in (CR325, CR381):
     E(CRCHAL, "citesAuthority", _c, CRCHAL, claimant=CRCHAL, tradition_scope="pre_division_patristic")
-E(CRCHAL, "derivesFrom", W_CYR2, CRCHAL, claimant=CRCHAL, tradition_scope="pre_division_patristic",
-  quote="ἐν δύο φύσεσιν ἀσυγχύτως, ἀτρέπτως, ἀδιαιρέτως, ἀχωρίστως", quote_lang="grc")
+E(CRCHAL, "derivesFrom", W_CYR2, CRCHAL, claimant=CRCHAL, tradition_scope="pre_division_patristic")
 E(CRCHAL, "derivesFrom", W_TOME, CRCHAL, claimant=CRCHAL, tradition_scope="pre_division_patristic")
 E(CRCHAL, "derivesFrom", CR381, CRCHAL, claimant=CRCHAL, tradition_scope="pre_division_patristic")
 
@@ -583,7 +603,7 @@ E("communion.ethiopian_orthodox", "memberOf", "communion.oriental_orthodox", DEC
 # ---- stance of each tradition toward each council (B1, K: ecumenical counts)
 _COUNCILS_EARLY = {"325": C_NICAEA, "381": C_CP1, "431": C_EPH, "451": C_CHAL, "553": C_CP2}
 _YEAR = {C_NICAEA: 325, C_CP1: 381, C_EPH: 431, C_CHAL: 451, C_CP2: 553, C_CP3: 680, C_NIC2: 787}
-_NOTE_AN = "The Anabaptist traditions have no single confessional ruling on this council; recorded as disputed, not inferred."
+_NOTE_AN = "The Anabaptist confessions do not rule on this council; recorded as not addressed, not inferred."
 _ST = []  # (subject, tradition, council, predicate, reception_status, standing, conf, note, evidence)
 for _c in (C_NICAEA, C_CP1, C_EPH, C_CHAL, C_CP2, C_CP3, C_NIC2):
     _ST.append(("communion.catholic_church", "roman_catholic", _c, "receives", "received", "ecumenical", "high", None, W_COD))
@@ -600,12 +620,13 @@ for _c in (C_EPH, C_CHAL, C_CP2):
     _ST.append(("communion.church_of_the_east", "church_of_the_east", _c, "rejects", None, "not_binding", "medium",
                 {C_EPH: "Rejects the condemnation of Nestorius.", C_CHAL: "Own stance: it was not represented at Chalcedon and does not take its position from the Oriental Orthodox.",
                  C_CP2: "Counts two ecumenical councils (Nicaea, Constantinople I)."}[_c], W_SYNOD_E))
-for _c, _st in [(C_NICAEA, "received"), (C_CP1, "received"), (C_EPH, "received"), (C_CHAL, "received"), (C_CP2, "disputed")]:
-    _ST.append(("tradition.lutheran", "lutheran", _c, "receives", _st, None, "high" if _c in (C_NICAEA, C_CP1) else "medium",
-                None if _st != "disputed" else "The confessions do not rule on this council; recorded as disputed, not inferred.", W_BOC))
-    _ST.append(("tradition.reformed", "reformed", _c, "receives", _st, None, "high" if _c in (C_NICAEA, C_CP1) else "medium",
-                None if _st != "disputed" else "The confessions do not rule on this council; recorded as disputed, not inferred.", W_BELGIC))
-    _ST.append(("tradition.anabaptist", "anabaptist", _c, "receives", "disputed", None, "low", _NOTE_AN, W_CAL))
+for _c, _st in [(C_NICAEA, "received"), (C_CP1, "received"), (C_EPH, "received"), (C_CHAL, "received"), (C_CP2, "not_addressed")]:
+    _na = "The confessions do not rule on this council; recorded as not addressed, not inferred."
+    _ST.append(("tradition.lutheran", "lutheran", _c, "receives", _st, None, "high" if _c in (C_NICAEA, C_CP1) else ("medium" if _st == "received" else "low"),
+                None if _st != "not_addressed" else _na, W_BOC))
+    _ST.append(("tradition.reformed", "reformed", _c, "receives", _st, None, "high" if _c in (C_NICAEA, C_CP1) else ("medium" if _st == "received" else "low"),
+                None if _st != "not_addressed" else _na, W_BELGIC))
+    _ST.append(("tradition.anabaptist", "anabaptist", _c, "receives", "not_addressed", None, "low", _NOTE_AN, W_DORDRECHT))
 for _s, _t, _c, _p, _rs, _sd, _cf, _n, _ev in _ST:
     kw = {}
     if _rs:
@@ -614,7 +635,7 @@ for _s, _t, _c, _p, _rs, _sd, _cf, _n, _ev in _ST:
         kw["council_standing"] = _sd
     if _n:
         kw["note"] = _n
-    if _t == "anabaptist":
+    if _t == "anabaptist" or _rs == "not_addressed":
         kw["needs_review"] = True
     E(_s, _p, _c, _ev, conf=_cf, valid_during=PER(_YEAR[_c], NOW), claimant=f"tradition.{_t}", tradition_scope=_t, **kw)
 # Catholic reception of the later councils (21 in all)
@@ -628,6 +649,8 @@ E("communion.catholic_church", "receives", C_CP4, W_COD, valid_during=PER(869, N
   note="Counted as the eighth by the Catholic Church; the Eastern Orthodox Church does not count it.")
 E("communion.eastern_orthodox", "rejects", C_CP4, W_NPNF, conf="medium", valid_during=PER(869, NOW), council_standing="not_binding", **TR("eastern_orthodox"),
   note="Not counted among the seven; some Orthodox accept a later council of 879-880 instead.")
+E("tradition.reformed", "rejects", C_NIC2, W_HELV2, conf="medium", valid_during=PER(1566, NOW), **TR("reformed"), council_standing="not_binding", needs_review=True,
+  note="Inferred from the Reformed confessions' rejection of images in worship; whether they name the council is not checked.")
 E("communion.catholic_church", "receives", C_TOLEDO3, W_SIEC, conf="medium", valid_during=PER(589, NOW), reception_status="partially_received", council_standing="local_binding",
   **TR("roman_catholic"), note="A regional council of Visigothic Spain; accepted as a local synod.")
 
@@ -684,7 +707,7 @@ E(SCH1054, "datedTo", PER(1054, 1204), W_RUNC, conf="medium", chronology="chrono
   note="Process claim: the break came about gradually and was sealed by the Fourth Crusade in 1204.")
 E(SCH1054, "datedTo", PER(800, 1300), W_CHADW, conf="medium", chronology="chronology.ce", claimant="thinker.chadwick", tradition_scope="academic_biblical_studies",
   note="Process claim: a long estrangement; 1054 is a marker, not the cause.")
-EV_1053 = N("event.cerularius_closes_latin_churches_1053", "Event", "Cerularius closes the Latin churches in Constantinople (1053)", not_before=1053, not_after=1053)
+EV_1053 = N("event.cerularius_closes_latin_churches_1053", "Event", "Reported closing of the Latin churches in Constantinople by Cerularius (1053)", not_before=1053, not_after=1053)
 EV_BULL = N("event.legates_deposit_bull_1054", "Event", "The papal legates deposit the bull on the altar of Hagia Sophia (16 July 1054)", not_before=1054, not_after=1054)
 E(SCH1054, "occasionedBy", EV_1053, DEC_HUMB, conf="medium", **TR("roman_catholic"), note="Latin claim: the dispute began with Greek actions against Latin usage.")
 E(SCH1054, "occasionedBy", EV_BULL, DEC_KER, conf="medium", **TR("eastern_orthodox"), note="Eastern claim: the legates' bull, issued after the pope's death, started the rupture.")
@@ -764,9 +787,9 @@ E(C_CP2, "condemns", W_THAGAINST, DEC553, conf="high", valid_during=PER(553), co
 E(C_CP2, "condemns", W_IBAS, DEC553, conf="high", valid_during=PER(553), condemnation_kind="book_condemnation", claimant=DEC553, tradition_scope="eastern_orthodox",
   note="Chalcedon had accepted this letter in 451.")
 # the fifteen anathemas: whose are they? (disputed)
-E(C_CP2, "issues", DEC15, W_HEFELE, conf="medium", claimant="thinker.hefele", tradition_scope="academic_biblical_studies", note="Claim: the fifteen anathemas were issued by the council of 553.", needs_review=True)
-E(C_HOME543, "issues", DEC15, W_DIEK, conf="medium", claimant="thinker.diekamp", tradition_scope="academic_biblical_studies", note="Claim: the fifteen anathemas belong to the home synod of 543, not to the council of 553.")
-E(C_HOME543, "issues", DEC15, W_PRICE, conf="low", claimant="thinker.price", tradition_scope="academic_biblical_studies", needs_review=True, note="Later study also doubts that the 553 council itself issued them.")
+E(C_HOME543, "issues", DEC15, W_HEFELE, conf="medium", claimant="thinker.hefele", tradition_scope="academic_biblical_studies", note="Claim (Hefele): the fifteen anathemas belong to the home synod of 543.", needs_review=True)
+E(C_CP2, "issues", DEC15, W_DIEK, conf="medium", claimant="thinker.diekamp", tradition_scope="academic_biblical_studies", note="Claim (Diekamp, 1899): the bishops gathered in 553 drew them up before the council formally opened; not in the council's acts.", needs_review=True)
+E(C_CP2, "issues", DEC15, W_PRICE, conf="low", claimant="thinker.price", tradition_scope="academic_biblical_studies", needs_review=True, note="Price follows Diekamp: the anathemas were drawn up by the bishops in 553 before the opening and are not in the council's acts.")
 E(DEC15, "condemns", "person.origen", W_FLOR, valid_during=PER(543, 553), condemnation_kind="anathema", claimant=DEC15, tradition_scope="eastern_orthodox")
 E("communion.eastern_orthodox", "receives", DEC553, W_NPNF, reception_status="received", valid_during=PER(553, NOW), **TR("eastern_orthodox"))
 E("communion.catholic_church", "receives", DEC553, W_COD, reception_status="received", valid_during=PER(553, NOW), **TR("roman_catholic"))
@@ -785,9 +808,9 @@ THINK("lake", "Kirsopp Lake")
 for _s, _l in [("british_library", "British Library"), ("british_museum", "British Museum (library department)"), ("leipzig_ub", "Leipzig University Library"),
                ("nlr", "Russian National Library, St Petersburg (earlier the Imperial Public Library)"), ("st_catherine", "St Catherine's Monastery, Sinai")]:
     N(f"repo.{_s}", "Repository", _l)
-N("scriptorium.st_catherine", "Scriptorium", "St Catherine's Monastery as a place of copying", note="The same institution as repo.st_catherine and place.sinai; three nodes by design.")
 N("scriptorium.caesarea", "Scriptorium", "The library and scriptorium at Caesarea Maritima")
 W_MS = W("milne_skeat_scribes_and_correctors_1938", "H. J. M. Milne and T. C. Skeat, Scribes and Correctors of the Codex Sinaiticus (1938)", "thinker.milne", "extant_direct", nb=1938)
+E("thinker.skeat", "authorOf", W_MS, W_MS)
 W_TISCH = W("tischendorf_die_sinaibibel_1871", "Tischendorf, Die Sinaibibel (1871)", "person.tischendorf", "extant_direct", nb=1871)
 W_CSHIST = W("codex_sinaiticus_project_history", "Codex Sinaiticus Project, history of the codex (codexsinaiticus.org)", None, "extant_direct", nb=2009)
 W_TECEIPT = W("receipt_of_1859", "The receipt of 1859 said by the monastery's side to record a loan", None, "extant_direct", nb=1859,
@@ -801,7 +824,8 @@ for _slug, _label, _sm in [("london", "Codex Sinaiticus, London leaves", "Britis
     LEAF[_slug] = N(f"ms.codex_sinaiticus_{_slug}", "Manuscript", _label, writing_material="parchment", book_format="codex", writing_system="greek", **props)
     E(LEAF[_slug], "isComponentOf", MS, W_CSHIST)
 # claims on place of production
-E(MS, "producedAt", "place.caesarea_maritima", W_MS, conf="medium", claimant="thinker.milne", tradition_scope="academic_biblical_studies",
+E("scriptorium.caesarea", "partOf", "place.caesarea_maritima", W_MS, conf="high")
+E(MS, "producedAt", "scriptorium.caesarea", W_MS, conf="medium", claimant="thinker.milne", tradition_scope="academic_biblical_studies",
   note="Milne and Skeat argued for Caesarea; the later Pamphilus colophon is part of their case.")
 E(MS, "producedAt", "place.alexandria", W_TISCH, conf="low", claimant="person.tischendorf", tradition_scope="academic_biblical_studies", needs_review=True,
   note="Egypt or Alexandria was the older proposal; Tischendorf's own view is recorded here as reported.")
@@ -813,7 +837,7 @@ N("scribe.sinaiticus_corrector_ca", "Scribe", "Corrector ca of Codex Sinaiticus 
 E(MS, "copiedBy", "scribe.sinaiticus_corrector_ca", W_MS, conf="medium", witness_hand="corrector")
 MS_PAM = N("ms.pamphilus_exemplar", "Manuscript", "The ancient copy corrected by Pamphilus (lost)", writing_system="greek",
            note="Lost; known only from the colophons in Codex Sinaiticus.")
-E(MS, "copiedFrom", MS_PAM, MS, conf="medium", claimant="thinker.milne", tradition_scope="academic_biblical_studies",
+E(MS, "copiedFrom", MS_PAM, MS, conf="medium", claimant="thinker.milne", tradition_scope="academic_biblical_studies", witness_hand="corrector",
   note="Colophons at the end of Esdras and Esther say the corrector worked from a copy corrected by the martyr Pamphilus; recorded for the corrections, not the main text.")
 # custody events in order
 CE = {}
@@ -825,6 +849,8 @@ _prev = None
 for _k, _t, _l, _a, _b in _ce_data:
     CE[_k] = N(f"ce.sinaiticus_{_k}", "CustodyEvent", _l, custody_event_type=_t, not_before=_a, not_after=_b)
     E(CE[_k], "actsOn", MS, W_CSHIST)
+    if _k in ("1844", "1975"):
+        E(CE[_k], "locatedAt", "place.sinai", W_CSHIST)
     if _prev:
         E(_prev, "precedes", CE[_k], W_CSHIST)
     _prev = CE[_k]
@@ -844,7 +870,10 @@ E(LEAF["london"], "keptAt", "repo.nlr", W_CSHIST, valid_during=PER(1869, 1933))
 E(LEAF["london"], "keptAt", "repo.british_museum", W_CSHIST, valid_during=PER(1933, 1972))
 E(LEAF["london"], "keptAt", "repo.british_library", W_CSHIST, valid_during=PER(1973, NOW))
 E(LEAF["leipzig"], "keptAt", "repo.leipzig_ub", W_CSHIST, valid_during=PER(1844, NOW))
-E(LEAF["st_petersburg"], "keptAt", "repo.nlr", W_CSHIST, valid_during=PER(1869, NOW))
+E(LEAF["st_petersburg"], "keptAt", "repo.nlr", W_CSHIST, conf="medium", valid_during=PER(1869, NOW), needs_review=True,
+  note="Acquired separately from the 1859 and 1869 transfers; the date of arrival of each lot is not checked.")
+E(MS, "keptAt", "repo.st_catherine", W_TISCH, conf="medium", valid_during=PER(1844, 1859), needs_review=True,
+  note="Before 1859 the codex was at St Catherine's. The date it arrived there is unknown; the period given is the span of Tischendorf's visits.")
 E(LEAF["sinai"], "keptAt", "repo.st_catherine", W_CSHIST, valid_during=PER(1975, NOW))
 # facsimiles and images
 FAC_LAKE = N("fac.lake_1911_new_testament", "Facsimile", "Lake, Codex Sinaiticus Petropolitanus: the New Testament (1911)", image_rights="public_domain", not_before=1911, not_after=1911,
@@ -852,6 +881,7 @@ FAC_LAKE = N("fac.lake_1911_new_testament", "Facsimile", "Lake, Codex Sinaiticus
 FAC_DIG = N("fac.codexsinaiticus_org", "Facsimile", "Codex Sinaiticus Project digital edition (codexsinaiticus.org)", image_rights="unknown", capture_date="2005-2009",
             rights_holder="Codex Sinaiticus Project partners")
 FAC_TISCH = N("fac.tischendorf_1862", "Facsimile", "Tischendorf, Bibliorum Codex Sinaiticus Petropolitanus (1862)", image_rights="public_domain", not_before=1862, not_after=1862)
+E("thinker.lake", "authorOf", FAC_LAKE, FAC_LAKE, note="Lake prepared the 1911 facsimile and wrote its introduction.")
 E(FAC_LAKE, "depicts", LEAF["london"], W_CSHIST, conf="medium", note="The New Testament portion, now in London.")
 E(FAC_TISCH, "depicts", LEAF["st_petersburg"], W_TISCH, conf="medium", needs_review=True, note="Published when the main body was in St Petersburg.")
 for _k in LEAF:
@@ -921,7 +951,7 @@ W_ERANN = W("erasmus_annotationes_1522", "Erasmus, Annotations on the New Testam
 for _s, _l, _a, _b in [("erasmus_1516", "Erasmus, Novum Instrumentum (1516)", 1516, 1516), ("erasmus_1519", "Erasmus, second edition (1519)", 1519, 1519),
                        ("erasmus_1522", "Erasmus, third edition (1522)", 1522, 1522), ("stephanus_1550", "Stephanus, Editio Regia (1550)", 1550, 1550),
                        ("beza_1598", "Beza, fifth edition (1598)", 1598, 1598), ("na28", "Nestle-Aland, Novum Testamentum Graece, 28th edition (2012)", 2012, 2012)]:
-    N(f"ed.{_s}", "CriticalEdition", _l, not_before=_a, not_after=_b, writing_system="greek")
+    N(f"ed.{_s}", "CriticalEdition" if _s == "na28" else "Edition", _l, not_before=_a, not_after=_b, writing_system="greek")
 N("tr.kjv_1611", "Translation", "King James Version (1611)", translation_approach="formal", not_before=1611, not_after=1611)
 N("tr.bishops_1568", "Translation", "Bishops' Bible (1568)", translation_approach="formal", not_before=1568, not_after=1568)
 for _s, _l, _gn, _a, _b, _sy in [("ga1", "Minuscule GA 1", "1", 1100, 1199, "greek"), ("ga2", "Minuscule GA 2", "2", 1100, 1199, "greek"),
@@ -934,10 +964,12 @@ N("witness.priscillian_liber_apologeticus", "Witness", "Priscillian, Liber apolo
 VAR = N("var.1john_5_7_8", "TextualVariant", "1 John 5:7-8, the 'three heavenly witnesses'")
 RS = N("reading.1john5_7_short", "Reading", "Short text: the Spirit, the water and the blood")
 RL = N("reading.1john5_7_long", "Reading", "Long text with 'in heaven, the Father, the Word and the Holy Spirit; and these three are one'")
-E(VAR, "affects", "verse.eng.1John.5.7", W_METZ)
-E(VAR, "affects", "verse.eng.1John.5.8", W_METZ)
-E(VAR, "hasReading", RS, W_METZ, quote="ὅτι τρεῖς εἰσιν οἱ μαρτυροῦντες, τὸ πνεῦμα καὶ τὸ ὕδωρ καὶ τὸ αἷμα", quote_lang="grc")
-E(VAR, "hasReading", RL, W_METZ, quote="Quoniam tres sunt qui testimonium dant in caelo: Pater, Verbum, et Spiritus Sanctus: et hi tres unum sunt.", quote_lang="lat")
+E(VAR, "affects", "verse.eng.1John.5.7", [ED_TISCH8, ED_TRB], locator="1 John 5:7-8", evidence_checked=True)
+E(VAR, "affects", "verse.eng.1John.5.8", [ED_TISCH8, ED_TRB], locator="1 John 5:7-8", evidence_checked=True)
+E(VAR, "hasReading", RS, ED_TISCH8, quote="ὅτι τρεῖς εἰσιν οἱ μαρτυροῦντες, τὸ πνεῦμα καὶ τὸ ὕδωρ καὶ τὸ αἷμα", quote_lang="grc",
+  locator="1 John 5:7-8", evidence_checked=True, note="Read in the stored copy of Tischendorf 8: verse 7 reads 'ὅτι τρεῖς εἰσιν οἱ μαρτυροῦντες,' and verse 8 begins 'τὸ πνεῦμα καὶ τὸ ὕδωρ καὶ τὸ αἷμα'.")
+E(VAR, "hasReading", RL, ED_CLEM, quote="Quoniam tres sunt, qui testimonium dant in cælo: Pater, Verbum, et Spiritus Sanctus: et hi tres unum sunt.", quote_lang="lat",
+  locator="1 John 5:7", evidence_checked=True, note="Read in the stored copy of the Clementine Vulgate.")
 for _m in (MS, MS_VAT, MS_ALEX):
     E(_m, "attests", RS, W_METZ)
 for _m, _cf in [("ms.ga629", "high"), ("ms.ga61", "high"), ("ms.ga918", "high"), ("ms.codex_cavensis", "medium"), ("witness.priscillian_liber_apologeticus", "medium")]:
@@ -945,7 +977,7 @@ for _m, _cf in [("ms.ga629", "high"), ("ms.ga61", "high"), ("ms.ga918", "high"),
 # editions and translation
 for _e, _r, _cf in [("ed.erasmus_1516", RS, "high"), ("ed.erasmus_1519", RS, "high"), ("ed.erasmus_1522", RL, "high"), ("ed.stephanus_1550", RL, "high"),
                     ("ed.beza_1598", RL, "high"), ("ed.na28", RS, "high"), ("tr.kjv_1611", RL, "high")]:
-    E(_e, "prefersReading", _r, _e, conf=_cf, claimant=_e, tradition_scope="evangelical" if _e in ("ed.beza_1598", "tr.kjv_1611") else "academic_biblical_studies",
+    E(_e, "prefersReading", _r, _e, conf=_cf, claimant=_e, tradition_scope={"ed.beza_1598": "reformed", "tr.kjv_1611": "anglican"}.get(_e, "academic_biblical_studies"),
       note="Records what the edition prints; not a verdict.")
 E("ed.erasmus_1516", "basedOnWitness", "ms.ga1", W_METZ, conf="high")
 E("ed.erasmus_1516", "basedOnWitness", "ms.ga2", W_METZ, conf="high")
@@ -963,10 +995,16 @@ W_KJVRULES = W("kjv_translators_rules_1604", "Rules for the translators of the K
 E("tr.kjv_1611", "revisionOf", "tr.bishops_1568", W_KJVRULES, conf="high", claimant=W_KJVRULES, tradition_scope="anglican",
   note="Rule 1 names the Bishops' Bible as the base text to be altered as little as the original allows.")
 # the added words: two separate claims
-TH_PROM = N("thesis.erasmus_added_the_comma_on_a_promise", "Thesis", "Erasmus added the words in 1522 because he had promised to if a Greek manuscript showed them", about="ed.erasmus_1522")
-TH_NOPROM = N("thesis.no_promise_is_documented", "Thesis", "No promise by Erasmus is documented, and the addition has other causes", about="ed.erasmus_1522")
-E("person.erasmus", "advocates", TH_PROM, W_ERANN, conf="medium", attribution_basis="own_writing", valid_during=PER(1522), claimant="person.erasmus", tradition_scope="academic_biblical_studies",
-  needs_review=True, note="Reported as Erasmus's own explanation in his annotations; the precise text is not reproduced.")
+TH_PROM = N("thesis.erasmus_added_the_comma_on_a_promise", "Thesis", "Erasmus added the words in 1522 because he had promised to if a Greek manuscript showed them")
+TH_NOPROM = N("thesis.no_promise_is_documented", "Thesis", "No promise by Erasmus is documented, and the addition has other causes")
+TH_OWN = N("thesis.erasmus_added_the_comma_to_avoid_accusation", "Thesis", "Erasmus inserted the words from a British codex so that no one could accuse him")
+E(TH_PROM, "hasSubject", "ed.erasmus_1522", W_METZ, conf="medium")
+E(TH_NOPROM, "hasSubject", "ed.erasmus_1522", W_DEJONGE)
+E(TH_OWN, "hasSubject", "ed.erasmus_1522", W_ERANN, conf="medium")
+E("thinker.metzger", "advocates", TH_PROM, W_METZ, conf="medium", attribution_basis="later_attribution", valid_during=PER(1964, 1992), claimant="thinker.metzger", tradition_scope="academic_biblical_studies",
+  needs_review=True, note="The promise story is retold in the later handbook tradition (Metzger, earlier editions); Erasmus himself does not state a promise (de Jonge). Later editions record de Jonge's correction; the cited 2005 edition is not the place of the uncorrected story (recalled, unverified).")
+E("person.erasmus", "advocates", TH_OWN, W_ERANN, conf="medium", attribution_basis="own_writing", valid_during=PER(1522), claimant="person.erasmus", tradition_scope="roman_catholic",
+  needs_review=True, locator="Annotations on 1 John 5:7 (1522)", note="Erasmus's own stated reason in the 1522 Annotations, as recalled; the Latin wording is not reproduced.")
 E("thinker.dejonge", "advocates", TH_NOPROM, W_DEJONGE, attribution_basis="own_writing", valid_during=PER(1980), claimant="thinker.dejonge", tradition_scope="academic_biblical_studies")
 # arguments that rest on the longer reading
 DEC_L4 = N("dec.lateran_4_constitution_2_against_joachim", "Decree", "Fourth Lateran Council, constitution 2, on the error of Abbot Joachim (1215)", decree_kind="dogmatic_definition",
@@ -991,7 +1029,7 @@ CL_MUR = N("canon.muratorian", "CanonList", "Muratorian Fragment (canon list)", 
 CL_ATH = N("canon.athanasius_festal_letter_39", "CanonList", "Athanasius, Festal Letter 39 (367)", not_before=367, not_after=367)
 CL_TRENT = N("canon.trent_session_4", "CanonList", "Council of Trent, session 4 decree on the canonical Scriptures (1546)", decree_kind="canon", not_before=1546, not_after=1546)
 CL_WCF = N("canon.westminster_confession_1", "CanonList", "Westminster Confession of Faith, chapter 1 (1646)", not_before=1646, not_after=1647)
-CL_ETH = N("canon.ethiopian_orthodox", "CanonList", "Canon of the Ethiopian Orthodox Tewahedo Church", answer_status="disputed",
+CL_ETH = N("canon.ethiopian_orthodox", "CanonList", "Canon of the Ethiopian Orthodox Tewahedo Church", list_completeness="enumeration_disputed",
            note="The exact enumeration of the broader canon (commonly given as 81 books) is not given here; sources differ.")
 E("person.athanasius", "issues", CL_ATH, CL_ATH)
 E("council.trent", "issues", CL_TRENT, CL_TRENT)
@@ -1023,7 +1061,7 @@ for _b in _MUR_NOT:
     LB(CL_MUR, _b, "not_mentioned", "medium")
 LB(CL_MUR, "work.wisdom", "accepted", "high", note="Named as written by friends of Solomon in his honour.")
 LB(CL_MUR, "work.apoc_peter", "disputed", "high", note="Accepted, with the note that some do not want it read in church.")
-LB(CL_MUR, "work.shepherd", "disputed", "high", note="Allowed for private reading, not for public reading in church.")
+LB(CL_MUR, "work.shepherd", "accepted_secondary", "high", note="Allowed for private reading, not for public reading in church.")
 LB(CL_MUR, "work.laodiceans", "rejected", "high")
 LB(CL_MUR, "work.alexandrians", "rejected", "high")
 for _b in _NT:
@@ -1053,11 +1091,14 @@ for _b in ("work.tobit", "work.judith", "work.wisdom", "work.sirach", "work.baru
 LB(CL_ETH, "work.1enoch", "accepted", "high")
 LB(CL_ETH, "work.jubilees", "accepted", "high")
 # stated totals (only where the list itself states or enumerates a total)
-nodes[CL_WCF]["book_count_stated"] = 66
-nodes[CL_ATH]["book_count_stated"] = 49
+nodes[CL_WCF]["stated_book_count"] = 66
+nodes[CL_WCF]["note"] = "Chapter 1 names each book; 66 is the count of the names, not a figure the confession states."
+nodes[CL_ATH]["stated_book_count"] = 22
+nodes[CL_ATH]["note"] = "The letter states 22 books of the Old Testament and lists the 27 of the New; the figure here is the stated Old Testament count."
 
 # ================================================================ RELIABILITY OF THE NEW TESTAMENT TEXT; P52; TR
 TH_REL = N("thesis.nt_text_reliably_transmitted", "Thesis", "The New Testament text has been transmitted reliably enough that the original wording can be recovered")
+W_EHRMAN = W("ehrman_orthodox_corruption_1993", "B. D. Ehrman, The Orthodox Corruption of Scripture (1993)", "thinker.ehrman", "extant_direct", nb=1993)
 ARGS_SUP = [("arg.number_and_age_of_witnesses", "Argument", "The New Testament has far more, and earlier, witnesses than other ancient texts", "thinker.wallace", W_METZ),
             ("arg.patristic_citation", "Argument", "The fathers quote the text so widely that most of it could be rebuilt from their citations", "thinker.metzger", W_METZ),
             ("arg.most_variants_are_trivial", "Argument", "Most variants are spelling and word order and affect no teaching", "thinker.westcott_hort", W_METZ)]
@@ -1066,8 +1107,12 @@ ARGS_CH = [("arg.earliest_period_least_controlled", "Argument", "Copying in the 
            ("arg.most_witnesses_are_late", "Argument", "The great majority of the witnesses are medieval and tell little about the earliest text", "thinker.parker", W_METZ)]
 for _id, _c, _l, _who, _w in ARGS_SUP + ARGS_CH:
     N(_id, _c, _l)
-    E(_who, "advocates", _id, _w, conf="medium", attribution_basis="later_attribution", valid_during=PER(1881, NOW), claimant=_who, tradition_scope="academic_biblical_studies",
-      note="Position as stated by the scholar named; the wording is the graph's summary.")
+    if _who == "thinker.ehrman":
+        E(_who, "advocates", _id, W_EHRMAN, conf="medium", attribution_basis="own_writing", valid_during=PER(1993), claimant=_who, tradition_scope="academic_biblical_studies",
+          note="Position as stated by the scholar named; the wording is the graph's summary.")
+    else:
+        E(_who, "advocates", _id, _w, conf="medium", attribution_basis="later_attribution", valid_during=PER(1964, 2005), claimant=_who, tradition_scope="academic_biblical_studies",
+          needs_review=True, note="Position as reported in Metzger's handbook; the wording is the graph's summary, and the scholar's own work is not cited.")
 for _id, *_r in ARGS_SUP:
     E(_id, "supportsThesis", TH_REL, W_METZ, conf="medium", argument_strength="moderate", claimant="thinker.metzger", tradition_scope="academic_biblical_studies")
 for _id, *_r in ARGS_CH:
@@ -1078,7 +1123,6 @@ THINK("roberts", "C. H. Roberts")
 THINK("nongbri", "Brent Nongbri")
 W_ROBERTS = W("roberts_an_unpublished_fragment_1935", "C. H. Roberts, An Unpublished Fragment of the Fourth Gospel (1935)", "thinker.roberts", "extant_direct", nb=1935)
 W_NONGBRI = W("nongbri_use_and_abuse_of_p52_2005", "B. Nongbri, 'The Use and Abuse of P52' (2005)", "thinker.nongbri", "extant_direct", nb=2005)
-W_EHRMAN = W("ehrman_orthodox_corruption_1993", "B. D. Ehrman, The Orthodox Corruption of Scripture (1993)", "thinker.ehrman", "extant_direct", nb=1993)
 E(MS_P52, "datedTo", PER(100, 150), W_ROBERTS, conf="medium", chronology="chronology.ce", **SC("thinker.roberts"), note="First half of the second century.")
 E(MS_P52, "datedTo", PER(125, 225), W_NONGBRI, conf="medium", chronology="chronology.ce", **SC("thinker.nongbri"), note="Comparison hands allow a wider range, to about 200.")
 for _id, _m in [("arg.number_and_age_of_witnesses", MS_P52), ("arg.number_and_age_of_witnesses", MS_P75), ("arg.number_and_age_of_witnesses", MS), ("arg.number_and_age_of_witnesses", MS_VAT),
@@ -1100,7 +1144,8 @@ ARG_TRSUP = N("arg.providential_preservation", "Argument", "God's providence has
 ARG_TRCH = N("arg.tr_rests_on_few_late_manuscripts", "Argument", "The Textus Receptus rests on a handful of late manuscripts and was edited by humanists")
 W_WCF = W("westminster_confession_of_faith_1646", "Westminster Confession of Faith (1646)", None, "extant_direct", nb=1646, na=1647)
 W_HILLS = W("hills_king_james_version_defended_1956", "E. F. Hills, The King James Version Defended (1956)", "thinker.hills", "extant_direct", nb=1956)
-E(W_WCF, "advocates", ARG_TRSUP, W_WCF, conf="medium", attribution_basis="own_writing", valid_during=PER(1646, NOW), claimant=W_WCF, tradition_scope="reformed", locator="1.8")
+E(ARG_TRSUP, "citesAuthority", W_WCF, W_HILLS, conf="medium", claimant="thinker.hills", tradition_scope="evangelical", needs_review=True,
+  note="The argument appeals to the Westminster Confession (chapter 1) on the providential preservation of the Scriptures; a confession cannot advocate an argument written three centuries later.")
 E("thinker.hills", "advocates", ARG_TRSUP, W_HILLS, attribution_basis="own_writing", valid_during=PER(1956, 1981), claimant="thinker.hills", tradition_scope="evangelical")
 E("thinker.metzger", "advocates", ARG_TRCH, W_METZ, attribution_basis="own_writing", valid_during=PER(1964, 2005), claimant="thinker.metzger", tradition_scope="academic_biblical_studies")
 E(ARG_TRSUP, "supportsThesis", TH_TR, W_HILLS, conf="medium", argument_strength="contested", claimant="thinker.hills", tradition_scope="evangelical")
@@ -1132,7 +1177,6 @@ N("witness.hebrew_text_known_to_jerome", "Witness", "The Hebrew Scriptures as Je
 N("witness.hexaplaric_septuagint", "Witness", "The Hexaplaric Septuagint text used for the Gallican Psalter", writing_system="greek")
 W_JPREF = W("jerome_preface_to_the_gospels", "Jerome, Preface to the Gospels (to Damasus)", "person.jerome", "extant_direct", nb=383, na=384)
 W_JGALL = W("jerome_prologus_galeatus", "Jerome, Prologus galeatus (preface to Samuel and Kings)", "person.jerome", "extant_direct", nb=391, na=392)
-THINK("metzger_versions", "Bruce M. Metzger (as author of The Early Versions of the New Testament)")
 W_METZV = W("metzger_early_versions_1977", "B. M. Metzger, The Early Versions of the New Testament (1977)", "thinker.metzger", "extant_direct", nb=1977)
 E("person.jerome", "translatorOf", "tr.vulgate", W_JPREF, conf="high")
 E("tr.vulgate", "translatedFrom", "witness.hebrew_text_known_to_jerome", W_JGALL, conf="high", note="Old Testament books other than the Psalter in common use.")
@@ -1189,10 +1233,12 @@ E("interp.ps22_david_type_of_christ", "interprets", V1, W_THDRT_PS, conf="medium
 W_MEG = W("bavli_megillah", "Babylonian Talmud, Megillah", None, "extant_direct", nb=400, na=600)
 E("interp.ps22_esther", "interprets", V1, W_MEG, conf="high", claimant=W_MEG, tradition_scope="jewish_rabbinic", locator="Megillah 15b")
 W_JUSTIN = W("justin_dialogue_with_trypho", "Justin Martyr, Dialogue with Trypho", "person.justin", "extant_direct", nb=155, na=165)
+THINK("flint", "Peter W. Flint")
+W_FLINT = W("flint_dead_sea_psalms_scrolls_1997", "P. W. Flint, The Dead Sea Psalms Scrolls and the Book of Psalms (1997)", "thinker.flint", "extant_direct", nb=1997)
 E("interp.ps22_16_passion_proof", "interprets", V16, W_JUSTIN, conf="high", claimant=W_JUSTIN, tradition_scope="pre_division_patristic", locator="Dialogue 97")
-for _i, _h in [("interp.ps22_christ_speaks", HERM_PROS), ("interp.ps22_david_in_distress", HERM_HIST), ("interp.ps22_david_type_of_christ", HERM_TYPO), ("interp.ps22_esther", HERM_MID),
-               ("interp.ps22_16_passion_proof", HERM_TYPO)]:
-    E(_i, "usesHermeneutic", _h, W_CAL, conf="medium")
+for _i, _h, _w in [("interp.ps22_christ_speaks", HERM_PROS, W_DID), ("interp.ps22_david_in_distress", HERM_HIST, W_THEOD_PS), ("interp.ps22_david_type_of_christ", HERM_TYPO, W_THDRT_PS),
+                   ("interp.ps22_esther", HERM_MID, W_MEG), ("interp.ps22_16_passion_proof", HERM_TYPO, W_JUSTIN)]:
+    E(_i, "usesHermeneutic", _h, _w, conf="medium", needs_review=True, note="Method classified by the builder from the work cited; the work is not quoted.")
 E("interp.ps22_christ_speaks", "heldBy", "thinker.didymus", W_DID, conf="medium", claimant=W_DID, tradition_scope="pre_division_patristic", needs_review=True)
 E("interp.ps22_christ_speaks", "heldBy", "school.alexandrian", W_DID, conf="medium", claimant="thinker.kelly", tradition_scope="academic_biblical_studies", needs_review=True)
 E("interp.ps22_david_in_distress", "heldBy", "thinker.theodore_mopsuestia", W_THEOD_PS, conf="medium", claimant=W_THEOD_PS, tradition_scope="pre_division_patristic")
@@ -1212,13 +1258,13 @@ TH_SCH = N("thesis.alexandria_and_antioch_were_two_opposed_schools", "Thesis", "
 ARG_SCH_Y = N("arg.school_contrast_is_real", "Argument", "The two cities taught distinct methods, allegory against the historical sense")
 ARG_SCH_N = N("arg.school_contrast_is_overdrawn", "Argument", "The contrast is a later construction; exegetes in both cities used both methods")
 E("thinker.kelly", "advocates", ARG_SCH_Y, W_KELLYCD, conf="medium", attribution_basis="own_writing", valid_during=PER(1958, 1978), claimant="thinker.kelly", tradition_scope="academic_biblical_studies")
-E("thinker.young", "advocates", ARG_SCH_N, W_YOUNG, attribution_basis="own_writing", valid_during=PER(1997, NOW), claimant="thinker.young", tradition_scope="academic_biblical_studies")
+E("thinker.young", "advocates", ARG_SCH_N, W_YOUNG, attribution_basis="own_writing", valid_during=PER(1997), claimant="thinker.young", tradition_scope="academic_biblical_studies")
 E(ARG_SCH_Y, "supportsThesis", TH_SCH, W_KELLYCD, conf="medium", argument_strength="moderate", claimant="thinker.kelly", tradition_scope="academic_biblical_studies")
 E(ARG_SCH_N, "challengesThesis", TH_SCH, W_YOUNG, conf="medium", argument_strength="moderate", claimant="thinker.young", tradition_scope="academic_biblical_studies")
 E(ARG_SCH_N, "counters", ARG_SCH_Y, W_YOUNG, conf="medium", claimant="thinker.young", tradition_scope="academic_biblical_studies")
 E(ARG_SCH_Y, "counters", ARG_SCH_N, W_KELLYCD, conf="medium", claimant="thinker.kelly", tradition_scope="academic_biblical_studies")
-E("interp.ps22_christ_speaks", "contrastsWith", "interp.ps22_david_in_distress", W_CAL, conf="medium")
-E("interp.ps22_christ_speaks", "contrastsWith", "interp.ps22_esther", W_CAL, conf="medium")
+E("interp.ps22_christ_speaks", "contrastsWith", "interp.ps22_david_in_distress", [W_DID, W_THEOD_PS], conf="medium", needs_review=True, note="Each reading is attested in the work cited for it; the contrast is the builder's.")
+E("interp.ps22_christ_speaks", "contrastsWith", "interp.ps22_esther", [W_DID, W_MEG], conf="medium", needs_review=True, note="Each reading is attested in the work cited for it; the contrast is the builder's.")
 # read-back claims
 E("interp.ps22_christ_speaks", "readsBackInto", V1, W_THEOD_PS, conf="medium", claimant="thinker.theodore_mopsuestia", tradition_scope="pre_division_patristic",
   note="Theodore's view: the psalm is David's, and a Christ-voiced reading adds later doctrine.", needs_review=True)
@@ -1229,17 +1275,24 @@ E("interp.ps22_christ_speaks", "readsBackInto", V1, W_GUNKEL, conf="medium", cla
 VAR22 = N("var.ps22_16", "TextualVariant", "Psalm 22:16, 'like a lion' or 'they dug (pierced)'")
 RK = N("reading.ps22_16_kaari", "Reading", "'Like a lion my hands and feet'")
 RP = N("reading.ps22_16_karu", "Reading", "'They dug (pierced) my hands and feet'")
-E(VAR22, "affects", V16, W_METZ, conf="medium")
-E(VAR22, "hasReading", RK, W_METZ, conf="medium")
-E(VAR22, "hasReading", RP, W_METZ, conf="medium")
+E(VAR22, "affects", V16, [ED_UXLC, ED_LXXB], locator="Psalms 22:17 (Hebrew numbering)", evidence_checked=True,
+  note="The Hebrew verse 22:17 of the stored Leningrad Codex text is the verse whose reading is in question; the English verse number is 22:16.")
+E(VAR22, "hasReading", RK, ED_UXLC, locator="Psalms 22:17 (Hebrew numbering)", evidence_checked=True, quote_lang="hbo",
+  quote="כָּ֝אֲרִ֗י יָדַ֥י וְרַגְלָֽי׃", note="Read in the stored UXLC text: the word before 'my hands' is כָּאֲרִי.")
+E(VAR22, "hasReading", RP, ED_LXXB, locator="Psalm 21:17 (Septuagint numbering)", evidence_checked=True, quote_lang="grc",
+  quote="ὤρυξαν χεῖράς μου, καὶ πόδας", note="Read in the stored Brenton Septuagint text. The Hebrew-text form of this reading (כארו) is not in the stored Leningrad text.")
 N("ms.leningrad_codex", "Manuscript", "Leningrad Codex (Masoretic text)", siglum="B 19a (L)", not_before=1008, not_after=1009, writing_system="hebrew_square", writing_material="parchment")
 N("witness.septuagint_psalter", "Witness", "Septuagint Psalter", writing_system="greek")
 N("ms.5_6hev_psalms", "Manuscript", "Nahal Hever Psalms scroll (5/6HevPs)", writing_system="hebrew_square", not_before=50, not_after=135)
 N("witness.vulgate_psalter", "Witness", "Latin Psalter (Gallican and Roman forms)", writing_system="latin")
-E("ms.leningrad_codex", "attests", RK, W_METZ, conf="high")
-E("witness.septuagint_psalter", "attests", RP, W_JUSTIN, conf="high")
-E("witness.vulgate_psalter", "attests", RP, W_JUSTIN, conf="medium", needs_review=True)
-E("ms.5_6hev_psalms", "attests", RP, W_METZ, conf="low", needs_review=True, note="The reading is a matter of how the consonants are read.")
+E("ms.leningrad_codex", "attests", RK, ED_UXLC, conf="high", locator="Psalms 22:17 (Hebrew numbering)", evidence_checked=True, quote_lang="hbo",
+  quote="כָּ֝אֲרִ֗י יָדַ֥י וְרַגְלָֽי׃", note="Read in the stored UXLC text, a transcription of the Leningrad Codex.")
+E("witness.septuagint_psalter", "attests", RP, ED_LXXB, conf="high", locator="Psalm 21:17 (Septuagint numbering)", evidence_checked=True, quote_lang="grc",
+  quote="ὤρυξαν χεῖράς μου, καὶ πόδας", note="Read in the stored Brenton Septuagint text.")
+E("witness.vulgate_psalter", "attests", RP, ED_CLEM, conf="high", locator="Psalm 21:17 (Vulgate numbering)", evidence_checked=True, quote_lang="lat",
+  quote="Foderunt manus meas et pedes meos", note="Read in the stored Clementine Vulgate.")
+E("ms.5_6hev_psalms", "attests", RP, W_FLINT, conf="low", needs_review=True,
+  note="Reported in the literature on the Dead Sea Psalms scrolls; not read in any stored text. The reading is a matter of how the consonants are read.")
 E("interp.ps22_16_passion_proof", "dependsOnReading", RP, W_JUSTIN, claimant=W_JUSTIN, tradition_scope="pre_division_patristic", has_independent_support=True,
   note="The crucifixion narratives and the other verses of the psalm cited in them stand without this reading.")
 
@@ -1272,12 +1325,101 @@ E(SCH1054, "occasionedBy", CTRV_AZ, W_CHADW, conf="medium", claimant="thinker.ch
 E("person.humbert", "advocates", DP_PROC_FS, W_HUMB, conf="low", attribution_basis="own_writing", valid_during=PER(1053, 1054), claimant="person.humbert", tradition_scope="roman_catholic", needs_review=True)
 E("person.cerularius", "advocates", DP_PROC_F, W_CERLET, conf="low", attribution_basis="own_writing", valid_during=PER(1053, 1054), claimant="person.cerularius", tradition_scope="eastern_orthodox", needs_review=True)
 
+
+# ================================================================ late additions (G2 orphans, G1 locations, section 3 provenance)
+# Where each council met: a real source for each place, not the calendar convention.
+for _c, _p, _w, _cf in [(C_NICAEA, "nicaea", W_SOC, "high"), (C_CP1, "constantinople", W_SOZ, "high"), (C_EPH, "ephesus", W_SOC, "high"),
+                        (C_CHAL, "chalcedon", W_CHAL_ACTS, "high"), (C_CP2, "constantinople", W_PRICE, "high"), (C_TOLEDO3, "toledo", W_SIEC, "high"),
+                        (C_AACHEN, "aachen", W_SIEC, "high"), (C_WESTM, "westminster", W_WCF, "medium"), ("council.trent", "trent", W_COD, "high"),
+                        ("council.florence", "florence", DEC_FLOR, "high")]:
+    E(_c, "locatedAt", f"place.{_p}", _w, conf=_cf)
+E("person.leo_9", "memberOf", "communion.church_of_rome", W_RUNC, conf="medium", note="Bishop of Rome until his death on 19 April 1054, before the legates' bull.")
+for _p, _t in [("person.stephanus", "reformed"), ("person.beza", "reformed")]:
+    E(_p, "belongsToTradition", f"tradition.{_t}", W_METZ, conf="medium", valid_during=PER(1550 if _p.endswith("stephanus") else 1548, nodes[_p]["not_after"]),
+      claimant=f"tradition.{_t}", tradition_scope=_t, needs_review=True,
+      note="Recalled from the handbook's account of the editors; the date given is when each is said to have joined the Reformed church at Geneva or Lausanne.")
+E("person.erasmus", "belongsToTradition", "tradition.roman_catholic", W_METZ, conf="medium", valid_during=PER(1466, 1536), claimant="tradition.roman_catholic",
+  tradition_scope="roman_catholic", needs_review=True, note="Remained in communion with Rome; recalled, not checked.")
+
+# ---- provenance: one SourceCopy per stored source, built from the manifests (via load_provenance), never hard-coded
+THINK("scrivener", "F. H. A. Scrivener")
+W_SCRIV = W("scrivener_authorized_edition_1884", "F. H. A. Scrivener, The Authorized Edition of the English Bible (1611), its subsequent reprints and modern representatives (1884)",
+            "thinker.scrivener", "extant_direct", nb=1884)
+E("tr.kjv_1769", "revisionOf", "tr.kjv_1611", W_SCRIV, conf="medium", claimant=W_SCRIV, tradition_scope="academic_biblical_studies", needs_review=True,
+  note="The 1769 Oxford text is a later standardised revision of the 1611 text; recalled, not checked in a copy.")
+N("repo.logos_scripture_graph", "Repository", "Logos Scripture Graph repository (data/raw)")
+_PROV = load_provenance(Path(REPO))
+_COPIES = [("grc-tischendorf8", ED_TISCH8), ("eng-kjv1769", "tr.kjv_1769"), ("lat-vulgate-clementine", ED_CLEM), ("tanach_us_uxlc", ED_UXLC),
+           ("grc-lxx-brenton", ED_LXXB), ("sblgnt", ED_SBL), ("grc-tr-boyd", ED_TRB)]
+_MIRROR = ["citation", "source_url", "download_url", "publisher", "downloaded_at", "sha256", "license", "license_url", "attribution", "manifest_path",
+           "size_bytes", "resolved_commit", "rights_decision_ref"]
+for _mid, _target in _COPIES:
+    _r = _PROV[_mid]
+    _cid = f"copy.{_mid}"
+    N(_cid, "SourceCopy", f"Stored copy of {_r['title']}", **{k: _r[k] for k in _MIRROR if _r.get(k) is not None})
+    _pslug = re.sub(r"[^a-z0-9]+", "_", _r["publisher"].lower()).strip("_")
+    N(f"provider.{_pslug}", "Repository", _r["publisher"])
+    _yr = int(str(_r["downloaded_at"])[:4])
+    _loc = _r["manifest_path"]
+    E(_cid, "reproduces", _target, W_REPO, locator=_loc)
+    E(_cid, "obtainedFrom", f"provider.{_pslug}", W_REPO, locator=_loc)
+    E(_cid, "keptAt", "repo.logos_scripture_graph", W_REPO, valid_during=PER(_yr, NOW), locator=_loc)
+    _ce = N(f"ce.download_{_mid}", "CustodyEvent", f"Download of {_r['title']} on {str(_r['downloaded_at'])[:10]}", custody_event_type="downloaded", not_before=_yr, not_after=_yr)
+    E(_ce, "actsOn", _cid, W_REPO, locator=_loc)
+# editions behind the copies, each with its own witness chain
+E(ED_TISCH8, "basedOnWitness", "ms.codex_sinaiticus", W_REPO, conf="medium", locator=_PROV["grc-tischendorf8"]["manifest_path"],
+  note="The manifest notes read 'Major 19th-century critical edition, strongly based on Codex Sinaiticus.'")
+E(ED_UXLC, "basedOnWitness", "ms.leningrad_codex", W_REPO, locator=_PROV["tanach_us_uxlc"]["manifest_path"], note="The manifest title is 'Unicode/XML Leningrad Codex'.")
+E(ED_LXXB, "basedOnWitness", MS_VAT, W_REPO, conf="medium", locator=_PROV["grc-lxx-brenton"]["manifest_path"],
+  note="The manifest notes read 'based mainly on Codex Vaticanus via the Sixtine edition'.")
+E(ED_CLEM, "basedOnWitness", "tr.vulgate", W_REPO, locator=_PROV["lat-vulgate-clementine"]["manifest_path"], note="The manifest title is 'Clementine Vulgate (1592/1598)'.")
+# what each stored copy prints at 1 John 5:7-8 (read in the stored copy)
+_SHORT_GR = "ὅτι τρεῖς εἰσιν οἱ μαρτυροῦντες, τὸ πνεῦμα καὶ τὸ ὕδωρ καὶ τὸ αἷμα"
+for _e, _r, _q, _lang, _sc, _loc in [
+        (ED_TISCH8, RS, _SHORT_GR, "grc", "academic_biblical_studies", "1 John 5:7-8"), (ED_SBL, RS, _SHORT_GR, "grc", "academic_biblical_studies", "1 John 5:7-8"),
+        (ED_TRB, RL, "Ὅτι τρεῖς εἰσὶν οἱ μαρτυροῦντες ἐν τῷ οὐρανῷ, ὁ πατήρ, ὁ λόγος, καὶ τὸ ἅγιον πνεῦμα· καὶ οὗτοι οἱ τρεῖς ἕν εἰσι.", "grc", "academic_biblical_studies", "1 John 5:7"),
+        (ED_CLEM, RL, "Quoniam tres sunt, qui testimonium dant in cælo: Pater, Verbum, et Spiritus Sanctus: et hi tres unum sunt.", "lat", "roman_catholic", "1 John 5:7"),
+        ("tr.kjv_1769", RL, "For there are three that bear record in heaven, the Father, the Word, and the Holy Ghost: and these three are one.", "eng", "anglican", "1 John 5:7")]:
+    E(_e, "prefersReading", _r, _e, claimant=_e, tradition_scope=_sc, locator=_loc, quote=_q, quote_lang=_lang, evidence_checked=True,
+      note="Records what the stored copy prints; not a verdict.")
+
+
+# ---- every source-class node gets a citation and a source_access (the pack's required_node_properties, following broader).
+# Citations are the node's own label (author, title, date as the builder wrote it); nothing is added that the builder did not recall.
+# held_copy is set only for nodes a SourceCopy reproduces; everything else the builder wrote from memory is recalled_unverified.
+_spec = importlib.util.spec_from_file_location("custody_validator_for_builder", os.path.join(HERE, "validate_custody_graph.py"))
+_VM = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(_VM)
+_VOC = _VM.load_vocab()
+_SRC = set(_VOC["provenance"]["source_classes"])
+_HELD = {e["o"] for e in edges if e["p"] == "reproduces"}
+_CITE = {"work.conciliorum_oecumenicorum_decreta": "Conciliorum Oecumenicorum Decreta (1962)",
+         "work.seven_ecumenical_councils_npnf": "The Seven Ecumenical Councils (Nicene and Post-Nicene Fathers, series 2, vol. 14)"}
+for _nid, _n in nodes.items():
+    if not (set(_VM.ancestors(_VOC["classes"], _n["class"])) & _SRC):
+        continue
+    if _nid in _CITE:
+        _n["citation"] = _CITE[_nid]
+    if "citation" not in _n:
+        _c = _n["preferred_label"]
+        if _n.get("siglum"):
+            _c += f"; siglum {_n['siglum']}"
+        if _n.get("shelfmark"):
+            _c += f"; shelfmark {_n['shelfmark']}"
+        _n["citation"] = _c
+    if "source_access" not in _n:
+        _n["source_access"] = "held_copy" if _nid in _HELD else "recalled_unverified"
+
 # ================================================================ left out on purpose (unsure, or outside the test)
 SKIPPED = [
     "Matthew and Mark in the Muratorian list: the fragment begins mid-text, so no status edge is recorded.",
     "3 John in the Muratorian list: 'two epistles of John' could mean 2 and 3 John or 1 and 2 John.",
-    "Exact 81-book Ethiopian list: sources differ; only 1 Enoch and Jubilees are recorded (the node carries answer_status disputed).",
-    "Trent's total (the decree enumerates 44 or 45 Old Testament books depending on how Lamentations and Baruch are counted): no book_count_stated.",
+    "Exact 81-book Ethiopian list: sources differ; only 1 Enoch and Jubilees are recorded (the node carries list_completeness enumeration_disputed).",
+    "Trent's total (the decree enumerates 44 or 45 Old Testament books depending on how Lamentations and Baruch are counted): no stated_book_count.",
+    "The date Codex Sinaiticus reached St Catherine's: unknown; the keptAt edge before 1859 uses the span of Tischendorf's visits and is marked needs_review.",
+    "The Hebrew-text form of the 'they dug' reading (כארו) in a stored text: the stored Leningrad text has only the 'like a lion' form, so the Nahal Hever attestation rests on a recalled work and is not checked.",
+    "Page, chapter or section numbers for works recalled from memory: only the locators already in the graph (for example Panarion 69.7) are given, and they are recalled, not checked.",
+    "A confessional statement on Nicaea II for the Reformed beyond a recalled link to their rejection of images: the edge is needs_review.",
     "A Council of Ephesus 449 node: the Oriental Orthodox and Chalcedonian stances on it are not settled enough to record for five traditions.",
     "Own writings by Eutyches: the survival of his letters to Leo is not confirmed, so his position is recorded only through his opponents.",
     "Whether Hosius, Eustathius of Antioch or Eusebius of Caesarea presided at Nicaea beyond the Athanasian claim: no second claimant recorded.",
@@ -1297,19 +1439,14 @@ SKIPPED = [
 
 # What the vocabulary could not say (feeds REPORT.md)
 GAPS = [
-    "No claimant class for a convention or a consensus (the 1054 date, the 'Caesarean text type'); a Work stands in.",
-    "No predicate for 'a claim is about a node' (Thesis about a Council or an Edition); node property `about` used.",
-    "No node property slot for note, quote, answer_status, book_count_stated, about, shelfmark on an edge; used as free fields.",
-    "work_survival has no value for 'preserved whole, but only inside another work' (Arius's letters); fragments_in_quotation used.",
-    "tradition_scope has no academic_historical value; academic_biblical_studies used for historians.",
-    "No Tradition subject allowed on rejects (domain is Agent); Protestant non-reception cannot be expressed.",
+    "No claimant class for a convention or a consensus (the 1054 date, the 'Caesarean text type'): the owner declined a claimant for a convention; a reference Work is cited instead.",
+    "tradition_scope has no academic_historical value (owner-gated); academic_biblical_studies is used for historians.",
     "Persons are Person (Agent) or Thinker, not both; Thinker is not an Agent, so a scholar cannot be a participant and a Person cannot be heldBy a reading.",
-    "datedTo does not accept Thinker, so a Thinker cannot be dated; death of Origen is recorded on a Person.",
-    "Work covers deuterocanonical books for no tradition's verdict, but its core definition says 'outside Scripture', which is itself a stance.",
-    "CriticalEdition is the only edition class that can prefersReading, so printed Textus Receptus editions are classed CriticalEdition.",
-    "Repository subclass of PeopleGroup makes a library a possible claimant (useful for St Catherine's) but is odd for the British Museum.",
-    "No qualifier for a document's date versus the date of the events it reports (Eusebius c. 337 vs Nicaea 325).",
-    "'remaining difference' on partiallyAlignsWith has no qualifier; a free note is used.",
+    "datedTo does not accept Thinker, so a Thinker cannot be dated; the death of Origen is recorded on a Person.",
+    "The core class Work is defined as outside the core's 66-book Book class; this pack reads that as 'not a Book', not as a canon verdict. A core wording change is owner-gated.",
+    "Repository is a subclass of PeopleGroup, so a library is a possible claimant (useful for St Catherine's) but the wording is odd for a download site.",
+    "No qualifier for a document's date versus the date of the events it reports (Eusebius c. 337 vs Nicaea 325): not_before and not_after on the Work are used.",
+    "Interpretation cannot be the subject of belongsToTradition; the core heldBy edge covers it.",
 ]
 
 

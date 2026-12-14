@@ -961,6 +961,7 @@ def build_gates(*, research_ci: bool = False) -> list[tuple[str, list[str]]]:
     if (ROOT / "data" / "raw").exists():
         gates.append(("validate_raw_coverage.py", [PY, str(ROOT / "scripts" / "validate_raw_coverage.py")]))
         gates.append(("scan_raw_sources.py --check", [PY, str(ROOT / "scripts" / "scan_raw_sources.py"), "--check"]))
+        gates.append(("validate_source_provenance.py", [PY, str(ROOT / "scripts" / "validate_source_provenance.py")]))
         if (ROOT / "data" / "raw" / "library").exists():
             gates.append(("validate_source_library.py", [PY, str(ROOT / "scripts" / "validate_source_library.py")]))
     if MANIFEST.exists():

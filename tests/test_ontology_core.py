@@ -111,6 +111,9 @@ def test_legacy_map_target_must_exist(reg):
         (lambda a: a["mappings"][0].update(core_kind="predicate", core_term="relatedTo"), "banned vague verb"),
         (lambda a: a["mappings"][0].update(match_type="sort_of"), "bad match_type"),
         (lambda a: a["unmapped_terms"][0].update(reason=""), "needs a reason"),
+        (lambda a: (a["source"].update(version="unpinned; pin a commit at intake"),
+                    a["verification"].update(upstream_checked=True, checked_at="2026-12-09")), "needs a pinned source.version"),
+        (lambda a: a["verification"].update(upstream_checked=True, checked_at=None), "needs checked_at"),
     ],
 )
 def test_scholar_adapter_guards(reg, adapter_template, mutate, message):
@@ -433,3 +436,171 @@ def test_pack_dependency_cycle_and_unknown_rejected():
     rep = v.Report()
     v.validate_pack_dependencies({"a": {"depends_on_packs": ["zzz"]}}, rep)
     assert any("unknown pack" in e for e in rep.errors)
+
+
+# ---------------------------------------------------------------------------
+# Round 2: pack predicate floor, node property collisions, verdict qualifiers,
+# provenance keys and adapter provenance (T990).
+# ---------------------------------------------------------------------------
+
+def _with_provenance(p):
+    p["node_properties"] += ["mini_cite", "mini_hash"]
+    p["entity_facet_axes"].append({"id": "mini_access", "applies_to": ["Decree"], "values": ["held", "recalled"]})
+    p["required_node_properties"] = {"Decree": ["mini_cite", "mini_access"], "Repository": ["mini_hash"]}
+    p["node_property_types"] = {"mini_hash": "sha256_hex"}
+    p["provenance"] = {"copy_class": "Repository", "source_classes": ["Decree"],
+                       "citation_property": "mini_cite", "access_axis": "mini_access"}
+    return p
+
+
+def test_mini_pack_with_provenance_is_valid(reg, pack):
+    assert _pack_errors(_with_provenance(pack), reg) == []
+
+
+def test_live_custody_pack_declares_provenance(reg):
+    live = dict(v.load_packs())["custody.pack.yaml"]
+    assert live["provenance"]["copy_class"] == "SourceCopy"
+    assert "sha256" in live["required_node_properties"]["SourceCopy"]
+    assert live["node_property_types"]["sha256"] == "sha256_hex"
+    for p in live["predicates"]:
+        assert {"assertion_mode", "evidence_ref"} <= set(p["required_qualifiers"]), p["id"]
+
+
+@pytest.mark.parametrize(
+    "mutate, message",
+    [
+        # V1: every pack predicate needs assertion_mode and evidence_ref
+        (_pred_set("copiedBy", required_qualifiers=["assertion_mode"]), "must contain evidence_ref"),
+        (_pred_set("copiedBy", required_qualifiers=["evidence_ref"]), "must contain assertion_mode"),
+        # V2: pack node property may not repeat a core one (core list is under identifiers)
+        (lambda p: p["node_properties"].append("osis_ref"), "collides with the core"),
+        (lambda p: p["node_properties"].append("OsisRef"), "snake_case"),
+        (lambda p: p["node_properties"].append("osisref"), "nearly collides"),
+        # V3: a verdict word in a qualifier value needs claimant_bound
+        (lambda p: p["qualifiers"]["mini_note"].update(values=["plain", "heretical"]), "verdict word"),
+        (lambda p: p["qualifiers"]["mini_note"].update(values=["plain", "canonical"]), "verdict word"),
+    ],
+)
+def test_pack_round2_guards(reg, pack, mutate, message):
+    mutate(pack)
+    errors = _pack_errors(pack, reg)
+    assert any(message in e for e in errors), errors
+
+
+def test_verdict_word_allowed_on_claimant_bound_qualifier(reg, pack):
+    pack["qualifiers"]["mini_note"].update(values=["plain", "heretical"], claimant_bound=True)
+    assert _pack_errors(pack, reg) == []
+
+
+def test_near_collision_with_earlier_pack_rejected(reg, pack):
+    rep = v.Report()
+    seen: dict = {}
+    v.validate_pack(pack, reg, rep, "mini.pack.yaml", set(), seen)
+    other = copy.deepcopy(pack)
+    other["namespace"] = "mini2"
+    other["disciplines"] = ["other_studies"]
+    other["node_classes"] = []
+    other["predicates"] = []
+    other["entity_facet_axes"] = []
+    other["competency_questions"] = [{"id": "MIQ09", "discipline": "other_studies", "question": "q",
+                                      "needs": ["Person"], "expect": "keep_apart", "note": "n"}]
+    other["qualifiers"] = {"mi_ni_note": {"status": "proposed", "values": ["plain"]}}
+    other["node_properties"] = []
+    v.validate_pack(other, reg, rep, "mini2.pack.yaml", set(), seen)
+    assert any("nearly collides with a term in another pack" in e for e in rep.errors), rep.errors
+
+
+@pytest.mark.parametrize(
+    "mutate, message",
+    [
+        (lambda p: p["required_node_properties"].update(Spaceship=["mini_cite"]), "not a node class"),
+        (lambda p: p["required_node_properties"].update(Decree=[]), "non-empty list"),
+        (lambda p: p["required_node_properties"].update(Decree=["mini_cite", "mini_cite"]), "without duplicates"),
+        (lambda p: p["required_node_properties"].update(Decree=["mini_cite", "no_such_prop"]), "not a node property"),
+        (lambda p: p["required_node_properties"].update(Scribe=["mini_access"]), "facet axis applying to Scribe"),
+        (lambda p: p.update(required_node_properties=["mini_cite"]), "must map a class"),
+        (lambda p: p["node_property_types"].update(mini_hash="md5_hex"), "unknown type"),
+        (lambda p: p["node_property_types"].update(no_such_prop="https_url"), "is not a node property"),
+        (lambda p: p["provenance"].pop("access_axis"), "provenance needs"),
+        (lambda p: p["provenance"].update(copy_class="Spaceship"), "copy_class"),
+        (lambda p: p["provenance"].update(source_classes=[]), "non-empty list"),
+        (lambda p: p["provenance"].update(source_classes=["Decree", "Decree"]), "without duplicates"),
+        (lambda p: p["provenance"].update(source_classes=["Spaceship"]), "not a node class"),
+        (lambda p: p["provenance"].update(citation_property="no_such_prop"), "citation_property"),
+        (lambda p: p["provenance"].update(access_axis="no_such_axis"), "access_axis"),
+        (lambda p: p["required_node_properties"].update(Decree=["mini_access"]), "must require mini_cite"),
+        (lambda p: p["provenance"].update(source_classes=["Decree", "Scribe"]), "does not apply to Scribe"),
+    ],
+)
+def test_provenance_key_guards(reg, pack, mutate, message):
+    _with_provenance(pack)
+    mutate(pack)
+    errors = _pack_errors(pack, reg)
+    assert any(message in e for e in errors), errors
+
+
+def test_required_properties_inherit_through_broader(reg, pack):
+    _with_provenance(pack)
+    merged = v.merged_registry(reg, [pack])
+    required = pack["required_node_properties"]
+    required["Work"] = ["mini_cite"]
+    # Decree is broader Work: it gets its own list plus Work's
+    assert v.effective_required_properties(merged, "Decree", required) == ["mini_cite", "mini_access"]
+    assert v.effective_required_properties(merged, "Scribe", required) == []
+    # a source class that only inherits the citation requirement still satisfies the rule
+    required["Decree"] = ["mini_access"]
+    assert _pack_errors(pack, reg) == []
+
+
+def _adapter_errors(reg, ad):
+    rep = v.Report()
+    v.validate_adapter(ad, reg, rep, "t.adapter.yaml", set())
+    return rep.errors
+
+
+@pytest.mark.parametrize(
+    "mutate, message",
+    [
+        (lambda a: a["source"].pop("citation"), "source.citation required"),
+        (lambda a: a["source"].pop("retrieved_at"), "source.retrieved_at required"),
+        (lambda a: a["source"].update(retrieved_at="last Tuesday"), "ISO date or null"),
+        (lambda a: a.pop("verification"), "verification needs"),
+        (lambda a: a["verification"].update(upstream_checked="yes"), "verification needs"),
+        (lambda a: a["verification"].update(method=""), "verification needs"),
+        (lambda a: a["verification"].update(upstream_checked=True, checked_at=None), "needs checked_at"),
+        (lambda a: a.update(status="reviewed"), "pinned source.version"),
+        (lambda a: a.update(status="reviewed", source={**a["source"], "version": "v2.1"}), "source.retrieved_at"),
+        (lambda a: a.update(status="reviewed", source={**a["source"], "version": "v2.1", "retrieved_at": "2026-01-02"}),
+         "source.sha256"),
+        (lambda a: a.update(status="reviewed", source={**a["source"], "version": "v2.1", "retrieved_at": "2026-01-02",
+                                                       "sha256": "ab" * 32}), "upstream_checked true"),
+    ],
+)
+def test_adapter_provenance_guards(reg, adapter_template, mutate, message):
+    bad = copy.deepcopy(adapter_template)
+    mutate(bad)
+    assert any(message in e for e in _adapter_errors(reg, bad)), _adapter_errors(reg, bad)
+
+
+def test_reviewed_adapter_with_full_provenance_passes(reg, adapter_template):
+    ad = copy.deepcopy(adapter_template)
+    ad["status"] = "reviewed"
+    ad["source"].update(version="v2.1", retrieved_at="2026-01-02", sha256="ab" * 32)
+    ad["verification"].update(upstream_checked=True, checked_at="2026-01-02")
+    assert _adapter_errors(reg, ad) == []
+
+
+def test_every_adapter_carries_provenance_and_unverified_ones_map_nothing():
+    for path in sorted(v.ADAPTER_DIR.glob("*.adapter.yaml")):
+        ad = v.load_yaml(path)
+        assert ad["source"]["citation"], path.name
+        assert "retrieved_at" in ad["source"], path.name
+        if ad["verification"]["upstream_checked"] is not True and \
+                ad["verification"]["method"].startswith("Not verified"):
+            mapped = [m["external_term"] for m in ad.get("mappings") or [] if m["mapping_status"] == "mapped"]
+            assert mapped == [], (path.name, mapped)
+
+
+def test_main_reports_unverified_adapters(capsys):
+    assert v.main([]) == 0
+    assert "Adapters not verified against upstream: 29 of 29" in capsys.readouterr().out

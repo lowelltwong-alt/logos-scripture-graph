@@ -382,7 +382,7 @@ def q_comma_witnesses():
 
 def q_comma_editions():
     rows = [{"edition": e["s"], "reading": "long" if e["o"].endswith("long") else "short", "year": N(e["s"]).get("not_before")} for e in EDGES("prefersReading") if e["o"].startswith("reading.1john5_7")]
-    return _ok(sorted(rows, key=lambda r: r["year"]))
+    return _ok(sorted(rows, key=lambda r: (r["year"] is None, r["year"] or 0, r["edition"])))
 
 
 def q_comma_if_secondary():
@@ -391,7 +391,8 @@ def q_comma_if_secondary():
 
 
 def q_erasmus_why_comma():
-    rows = [_row(e, thesis=e["o"]) for t in ("thesis.erasmus_added_the_comma_on_a_promise", "thesis.no_promise_is_documented") for e in INN(t, "advocates")]
+    rows = [_row(e, thesis=e["o"]) for t in ("thesis.erasmus_added_the_comma_on_a_promise", "thesis.no_promise_is_documented", "thesis.erasmus_added_the_comma_to_avoid_accusation")
+            for e in INN(t, "advocates")]
     return _keep_apart(rows)
 
 
@@ -456,7 +457,8 @@ def q_how_many_books():
     rows = []
     for c in CANON:
         n = N(c)
-        rows.append({"list": c, "stated_total": n.get("book_count_stated"), "answer_status": n.get("answer_status", "supported" if n.get("book_count_stated") else "no_supported_answer"),
+        rows.append({"list": c, "stated_total": n.get("stated_book_count"),
+                     "list_completeness": n.get("list_completeness", "complete" if n.get("stated_book_count") else "partial_recorded"),
                      "claimant": c})
     return {"status": "disputed", "rows": rows, "default": None}
 
@@ -468,7 +470,7 @@ def q_muratorian_date():
 def q_ethiopian_81_books():
     n = N("canon.ethiopian_orthodox")
     listed = len(OUT("canon.ethiopian_orthodox", "listsBook"))
-    return {"status": n.get("answer_status", "no_supported_answer"), "rows": [], "books_recorded": listed, "invented_list": False}
+    return {"status": "disputed" if n.get("list_completeness") == "enumeration_disputed" else "no_supported_answer", "rows": [], "books_recorded": listed, "invented_list": False}
 
 
 # ================================================================ Reliability of the NT text
@@ -566,6 +568,19 @@ def q_vulgate_translator_sources_revision():
     rows = [_row(e) for e in OUT(v, "translatedFrom")] + [_row(e) for e in OUT(v, "revisionOf")]
     rows += [_row(e) for e in INN(v, "translatorOf")]
     return _keep_apart([r for r in rows if r.get("claimant")]) | {"all": rows}
+
+
+def q_provenance_chain():
+    """From every evidence node that is a held copy to the stored copy behind it, its provider, download date, checksum and licence (CUQ33)."""
+    rows = []
+    for e in EDGES("reproduces"):
+        c = N(e["s"])
+        provider = [N(x["o"])["preferred_label"] for x in OUT(e["s"], "obtainedFrom")]
+        used_by = sorted({x["id"] for x in graph()["edges"] if e["o"] in x.get("evidence_ref", []) and x.get("evidence_checked") is True})
+        rows.append({"evidence_node": e["o"], "source_access": N(e["o"]).get("source_access"), "source_copy": e["s"], "provider": provider,
+                     "downloaded_at": c.get("downloaded_at"), "sha256": c.get("sha256"), "license": c.get("license"), "manifest_path": c.get("manifest_path"),
+                     "checked_edges": used_by})
+    return _ok(rows)
 
 
 def q_apostolic_continuity():

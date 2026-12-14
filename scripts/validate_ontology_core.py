@@ -59,6 +59,10 @@ VERDICT_VALUES = {"orthodox", "heterodox", "heretical", "schismatic", "ecumenica
                   "canonical", "apocryphal", "authentic", "spurious", "corrupt"}
 CLAIMANT_LANES = {"orthodox_creedal_theology", "apologetic_polemic"}
 LICENCE_LANES = {1, 2, 3}
+PROPERTY_TYPES = {"sha256_hex", "iso_date_or_datetime", "https_url", "repo_path"}
+PACK_PROVENANCE_KEYS = ("copy_class", "source_classes", "citation_property", "access_axis")
+ISO_DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+UNPINNED = re.compile(r"(?i)unpinned|^\s*$|pin (a |an )?(commit|release|at)|set to the access date|v1\.0 or a commit")
 AUTHORITY_KEYS = (
     "expands_predicate_registry",
     "creates_graph_edges_or_candidate_rows",
@@ -326,9 +330,31 @@ def validate_adapter(ad: dict, reg: dict, rep: Report, name: str, namespaces: se
     if ad.get("redefines_core"):
         rep.err(f"adapter {name}: an adapter may not redefine core terms")
     src = ad.get("source") or {}
-    for f in ("url", "version", "licence"):
+    for f in ("url", "version", "licence", "citation"):
         if not src.get(f):
             rep.err(f"adapter {name}: source.{f} required")
+    if "retrieved_at" not in src:
+        rep.err(f"adapter {name}: source.retrieved_at required (an ISO date, or null)")
+    elif src["retrieved_at"] is not None and not ISO_DATE_RE.match(str(src["retrieved_at"])):
+        rep.err(f"adapter {name}: source.retrieved_at must be an ISO date or null")
+    ver = ad.get("verification")
+    if not isinstance(ver, dict) or not isinstance(ver.get("upstream_checked"), bool) \
+            or "checked_at" not in ver or not ver.get("method"):
+        rep.err(f"adapter {name}: verification needs upstream_checked (bool), checked_at and method")
+        ver = {}
+    if ver.get("upstream_checked") is True and not ver.get("checked_at"):
+        rep.err(f"adapter {name}: upstream_checked true needs checked_at")
+    if ver.get("upstream_checked") is True and (UNPINNED.search(str(src.get("version") or "")) or "unpinned" in str(src.get("version") or "").lower()):
+        rep.err(f"adapter {name}: upstream_checked true needs a pinned source.version (not unpinned)")
+    if ad.get("status") == "reviewed" or ad.get("imports_data") is True:
+        if UNPINNED.search(str(src.get("version") or "")):
+            rep.err(f"adapter {name}: a reviewed or data-importing adapter needs a pinned source.version")
+        if not src.get("retrieved_at"):
+            rep.err(f"adapter {name}: a reviewed or data-importing adapter needs source.retrieved_at")
+        if not src.get("sha256"):
+            rep.err(f"adapter {name}: a reviewed or data-importing adapter needs source.sha256")
+        if ver.get("upstream_checked") is not True:
+            rep.err(f"adapter {name}: a reviewed or data-importing adapter needs verification.upstream_checked true")
     seen_terms: set[str] = set()
     for m in ad.get("mappings") or []:
         et = str(m.get("external_term", ""))
@@ -406,17 +432,39 @@ def load_packs(pack_dir: Path = PACK_DIR) -> list[tuple[str, dict]]:
             if not p.name.startswith("_")]
 
 
+def core_node_properties(reg: dict) -> list[str]:
+    """The core's node property names (they live under identifiers)."""
+    return list((reg.get("identifiers") or {}).get("node_properties") or [])
+
+
 def merged_registry(reg: dict, packs: list[dict]) -> dict:
-    """The core with each pack's lists appended and qualifier dicts merged (inputs untouched)."""
+    """The core with each pack's lists appended and qualifier dicts merged (inputs untouched).
+    Node properties merge into identifiers.node_properties, where the core keeps them."""
     merged = dict(reg)
-    for key in ("node_classes", "predicates", "entity_facet_axes", "disciplines", "node_properties"):
+    for key in ("node_classes", "predicates", "entity_facet_axes", "disciplines"):
         merged[key] = list(reg.get(key) or [])
     merged["qualifiers"] = dict(reg.get("qualifiers") or {})
+    props = core_node_properties(reg)
     for pack in packs:
-        for key in ("node_classes", "predicates", "entity_facet_axes", "disciplines", "node_properties"):
+        for key in ("node_classes", "predicates", "entity_facet_axes", "disciplines"):
             merged[key] += list(pack.get(key) or [])
         merged["qualifiers"].update(pack.get("qualifiers") or {})
+        props += list(pack.get("node_properties") or [])
+    merged["identifiers"] = {**(reg.get("identifiers") or {}), "node_properties": props}
     return merged
+
+
+def effective_required_properties(merged: dict, cls: str, packs_required: dict[str, list[str]]) -> list[str]:
+    """Properties a node of class `cls` must carry: its own list plus every broader class's."""
+    broader = {c["id"]: c.get("broader") for c in merged.get("node_classes") or []}
+    out: list[str] = []
+    node, hops = cls, 0
+    while node and hops <= len(broader):
+        for prop in packs_required.get(node) or []:
+            if prop not in out:
+                out.append(prop)
+        node, hops = broader.get(node), hops + 1
+    return out
 
 
 def _t450_lanes() -> set[str]:
@@ -444,7 +492,7 @@ def _check_collisions(pack: dict, reg: dict, rep: Report, ns: str, seen: dict) -
         "qualifier": ("qualifier", set(reg.get("qualifiers") or {})),
         "axis": ("facet axis", core_axes),
         "discipline": ("discipline", set(reg.get("disciplines") or [])),
-        "property": ("node property", set(reg.get("node_properties") or [])),
+        "property": ("node property", set(core_node_properties(reg))),
     }
     ids: dict[str, list[str]] = {k: [] for k in kinds}
     ids["class"] = [c.get("id", "") for c in pack.get("node_classes") or []]
@@ -457,6 +505,7 @@ def _check_collisions(pack: dict, reg: dict, rep: Report, ns: str, seen: dict) -
     for kind, (label, core_ids) in kinds.items():
         earlier = seen.setdefault(kind, set())
         core_squashed = {_squash(c) for c in core_ids}
+        earlier_squashed = {_squash(c) for c in earlier}
         own: set[str] = set()
         for ident in ids[kind]:
             if ident in core_ids:
@@ -467,6 +516,8 @@ def _check_collisions(pack: dict, reg: dict, rep: Report, ns: str, seen: dict) -
                 err(f"{label} {ident!r} duplicate within pack")
             elif _squash(ident) in core_squashed:
                 err(f"{label} {ident!r} nearly collides with a core term")
+            elif _squash(ident) in earlier_squashed:
+                err(f"{label} {ident!r} nearly collides with a term in another pack")
             if kind == "predicate" and ident in reserved:
                 err(f"{label} {ident!r} is reserved for a core rename")
             own.add(ident)
@@ -571,6 +622,9 @@ def validate_pack(pack: dict, reg: dict, rep: Report, name: str, namespaces: set
         if not isinstance(req, list) or not req:
             err(f"predicate {pid}: required_qualifiers required")
             req = []
+        for needed_q in ("assertion_mode", "evidence_ref"):
+            if needed_q not in req:
+                err(f"predicate {pid}: required_qualifiers must contain {needed_q}")
         for q in req:
             if q not in qualifier_names:
                 err(f"predicate {pid}: required_qualifiers names unknown qualifier {q!r}")
@@ -582,12 +636,85 @@ def validate_pack(pack: dict, reg: dict, rep: Report, name: str, namespaces: set
         for nm in (pid, p.get("inverse") or ""):
             if VERDICT_NAME.search(nm):
                 err(f"predicate name {nm!r} states a verdict; name the act, not the judgement")
+    for qname, q in (pack.get("qualifiers") or {}).items():
+        for v in q.get("values") or []:
+            if v in VERDICT_VALUES and q.get("claimant_bound") is not True:
+                err(f"qualifier {qname}: value {v!r} is a verdict word; allowed only on a qualifier with claimant_bound: true")
+    _check_provenance_keys(pack, merged, err)
     for ax in pack.get("entity_facet_axes") or []:
         for v in ax.get("values") or []:
             if v in VERDICT_VALUES:
                 err(f"facet axis {ax.get('id')}: value {v!r} is a verdict word; use it only as a claimant-bound qualifier value")
 
     _validate_pack_questions(pack, reg, merged, rep, ns, seen)
+
+
+def _check_provenance_keys(pack: dict, merged: dict, err) -> None:
+    """required_node_properties, node_property_types and provenance (pack keys, all optional)."""
+    classes = {c["id"] for c in merged.get("node_classes") or []}
+    broader = {c["id"]: c.get("broader") for c in merged.get("node_classes") or []}
+    props = set(core_node_properties(merged))
+    axes: dict[str, set[str]] = {}
+    for a in list(merged.get("facet_axes") or []) + list(merged.get("entity_facet_axes") or []):
+        axes.setdefault(a.get("id", ""), set()).update(a.get("applies_to") or [])
+
+    def lineage(cls: str) -> set[str]:
+        out, node, hops = set(), cls, 0
+        while node and hops <= len(broader):
+            out.add(node)
+            node, hops = broader.get(node), hops + 1
+        return out
+
+    required = pack.get("required_node_properties")
+    if required is not None and not isinstance(required, dict):
+        err("required_node_properties must map a class to a list of property names")
+        required = {}
+    required = required or {}
+    for cls, names in required.items():
+        if cls not in classes:
+            err(f"required_node_properties: {cls!r} is not a node class")
+        if not isinstance(names, list) or not names or len(names) != len(set(names)):
+            err(f"required_node_properties.{cls}: must be a non-empty list without duplicates")
+            continue
+        for name in names:
+            on_axis = name in axes and bool(axes[name] & lineage(cls))
+            if name not in props and not on_axis:
+                err(f"required_node_properties.{cls}: {name!r} is not a node property or a facet axis applying to {cls}")
+    types = pack.get("node_property_types")
+    if types is not None and not isinstance(types, dict):
+        err("node_property_types must map a property name to a type name")
+        types = {}
+    for name, tname in (types or {}).items():
+        if name not in props:
+            err(f"node_property_types: {name!r} is not a node property")
+        if tname not in PROPERTY_TYPES:
+            err(f"node_property_types.{name}: unknown type {tname!r} (allowed: {', '.join(sorted(PROPERTY_TYPES))})")
+    prov = pack.get("provenance")
+    if prov is None:
+        return
+    if not isinstance(prov, dict) or any(k not in prov for k in PACK_PROVENANCE_KEYS):
+        err(f"provenance needs {', '.join(PACK_PROVENANCE_KEYS)}")
+        return
+    if prov["copy_class"] not in classes:
+        err(f"provenance.copy_class {prov['copy_class']!r} is not a node class")
+    sources = prov["source_classes"]
+    if not isinstance(sources, list) or not sources or len(sources) != len(set(sources)):
+        err("provenance.source_classes must be a non-empty list without duplicates")
+        sources = []
+    cit = prov["citation_property"]
+    if cit not in props:
+        err(f"provenance.citation_property {cit!r} is not a node property")
+    axis = prov["access_axis"]
+    if axis not in axes:
+        err(f"provenance.access_axis {axis!r} is not a facet axis")
+    for cls in sources:
+        if cls not in classes:
+            err(f"provenance.source_classes: {cls!r} is not a node class")
+            continue
+        if cit not in effective_required_properties(merged, cls, required):
+            err(f"provenance: source class {cls} must require {cit} in required_node_properties")
+        if axis in axes and not (axes[axis] & lineage(cls)):
+            err(f"provenance.access_axis {axis!r} does not apply to {cls}")
 
 
 def _validate_pack_questions(pack: dict, reg: dict, merged: dict, rep: Report, ns: str, seen: dict) -> None:
@@ -684,6 +811,9 @@ def main(argv: list[str] | None = None) -> int:
     reg = load_yaml(REGISTRY)
     idx = term_index(reg)
     packs = load_packs()
+    unverified = sum(1 for path in ADAPTER_DIR.glob("*.adapter.yaml")
+                     if (load_yaml(path).get("verification") or {}).get("upstream_checked") is not True)
+    print(f"Adapters not verified against upstream: {unverified} of {len(list(ADAPTER_DIR.glob('*.adapter.yaml')))}")
     print(f"Ontology registry OK: {len(idx['node_class'])} node classes, "
           f"{len(idx['predicate'])} predicates, {len(idx['facet_axis'])} facet axes, "
           f"{len(list(ADAPTER_DIR.glob('*.adapter.yaml')))} scheme adapters, "

@@ -1,20 +1,42 @@
 # Custody test graph: report (T990, spec section 5)
 
 Files: `build_custody_graph.py`, `out/custody_graph.json`, `validate_custody_graph.py`, `queries.py`, `expected.yaml`, `tests/test_custody_graph.py`.
-Run: `python -m pytest -q tests/test_custody_graph.py` (42 tests, all pass; the file's own time is well under a second, the repository conftest adds about 11 seconds).
+Run: `python -m pytest -q tests/test_custody_graph.py` (all pass; see the final count in the run output). The provenance parts read the stored manifests through `scripts/validate_source_provenance.py` (`load_provenance`).
 
 ## What was built
 
-- 586 nodes, 878 edges (spec target 300 / 600; the excess is 109 Period nodes, 151 canon-matrix edges and a full set of 21 Catholic councils). 66 distinct predicates, including all 48 pack predicates and all 22 pack classes.
-- Terms are loaded at run time from `ontology_core.yaml` and `packs/custody.pack.yaml` by the validator. The pack was already the real one (it contained `Facsimile` and `condemns` when I started; I re-read it at the end, unchanged since 16:10), so the graph was checked against the real pack with no renames needed.
-- 350 edges carry a claimant, 33 carry `needs_review` (never at high confidence), 20 are low confidence, 1 is `disputed` (Toledo 589). No verdict fields anywhere. 10 quotes, all 200 characters or fewer, all ancient (Greek and Latin, public domain).
-- Every fact is from the builder's recall. No network and no source was checked. Treat all 33 `needs_review` edges, every low-confidence edge, and the whole graph as unverified until a human checks it. 19 items I was not sure of are left out and listed in `SKIPPED` (builder, and in `out/custody_graph.json`).
+- 615 nodes, 942 edges, 70 distinct predicates (all 51 pack predicates are used, and every pack class has a node). Size is above the spec target because of Period nodes, the 151-edge canon matrix, the 21 Catholic councils and the provenance nodes.
+- Terms are loaded at run time from `ontology_core.yaml` and `packs/custody.pack.yaml` by the validator. The EDGE_FREE and NODE_FREE allowlists are now empty: every edge field and node field is a pack or core term (note, quote, quote_lang, needs_review, evidence_checked, agreed_point, remaining_difference are pack qualifiers; note, stated_book_count and the source-copy properties are pack node properties; list_completeness and source_access are pack facets).
+- 361 edges carry a claimant, 56 carry `needs_review` (never at high confidence), 22 are low confidence, 1 is `disputed` (Toledo 589). No verdict fields anywhere. 18 quotes, longest 114 characters, all ancient (Greek and Latin), public-domain, or from the stored public-domain copies.
+- Almost every fact is from the builder's recall. Only the 15 edges listed under "Evidence checked" were confirmed in a stored copy. Treat all 56 `needs_review` edges, every low-confidence edge and every `recalled_unverified` source as unverified until a human checks it. 23 items the builder was not sure of are left out and listed in `SKIPPED`.
+
+### Source citation and access (owner requirement: every source cites where we got it, in its metadata)
+
+- Every node of class Work, Witness, ExtraBiblicalSource and ManuscriptImage (and their subclasses) has a `citation` and a `source_access`. Counts by `source_access` over 184 source nodes: recalled_unverified 175, held_copy 7, convention 1 (the Common Era numbering), project_record 1 (the repository's source manifests). None is consulted_online, consulted_print or cited_secondhand, because the builder consulted nothing else. The citation is the node's own label (author, title, date as the builder recalled them); no editor, page or link was added.
+- 7 `SourceCopy` nodes (grc-tischendorf8, eng-kjv1769, lat-vulgate-clementine, tanach_us_uxlc, grc-lxx-brenton, sblgnt, grc-tr-boyd) are built at build time from `load_provenance()`, mirroring each manifest (citation, source_url, download_url, publisher, downloaded_at, sha256, licence, licence URL, attribution, manifest path, size, resolved commit where present, rights decision record). Each one `reproduces` an Edition, is `obtainedFrom` a provider node (eBible.org, Tanach.us Inc., Society of Biblical Literature and Logos Bible Software), is `keptAt` `repo.logos_scripture_graph`, and has a `downloaded` CustodyEvent acting on it. The editions chain to manuscripts (UXLC to the Leningrad Codex, Tischendorf 8 to Codex Sinaiticus, Brenton to Codex Vaticanus, Clementine to the Vulgate). Their evidence is `work.repo_source_manifests` with the manifest path as locator.
+- `q_provenance_chain` answers "where did we get the copy behind this evidence, when, under what licence and checksum".
+
+### Evidence checked (read in a stored copy, archives opened read-only in /tmp)
+
+15 of 942 edges have `evidence_checked: true`. What was read:
+- Tischendorf 8 (grc-tischendorf8), 1 John 5:7-8: verse 7 `ὅτι τρεῖς εἰσιν οἱ μαρτυροῦντες,` and verse 8 `τὸ πνεῦμα καὶ τὸ ὕδωρ καὶ τὸ αἷμα, καὶ οἱ τρεῖς εἰς τὸ ἕν εἰσιν.` (short reading). SBLGNT (sblgnt) reads the same.
+- Greek Textus Receptus (grc-tr-boyd), 1 John 5:7: `Ὅτι τρεῖς εἰσὶν οἱ μαρτυροῦντες ἐν τῷ οὐρανῷ, ὁ πατήρ, ὁ λόγος, καὶ τὸ ἅγιον πνεῦμα· καὶ οὗτοι οἱ τρεῖς ἕν εἰσι.` (long reading).
+- Clementine Vulgate, 1 John 5:7: `Quoniam tres sunt, qui testimonium dant in cælo: Pater, Verbum, et Spiritus Sanctus: et hi tres unum sunt.`
+- KJV 1769 (eng-kjv1769), 1 John 5:7: `For there are three that bear record in heaven, the Father, the Word, and the Holy Ghost: and these three are one.`
+- UXLC (Leningrad Codex text), Psalms 22:17 (Hebrew numbering): `כִּ֥י סְבָב֗וּנִי כְּלָ֫בִ֥ים עֲדַ֣ת מְ֭רֵעִים הִקִּיפ֑וּנִי כָּ֝אֲרִ֗י יָדַ֥י וְרַגְלָֽי׃` (the word is כָּאֲרִי, "like a lion").
+- Brenton Septuagint, Psalm 21:17 (Septuagint numbering): `Ὅτι ἐκύκλωσάν με κύνες πολλοὶ, συναγωγὴ πονηρευομένων περιέσχον με· ὤρυξαν χεῖράς μου, καὶ πόδας,`
+- Clementine Vulgate, Psalm 21:17: `Quoniam circumdederunt me canes multi; concilium malignantium obsedit me. Foderunt manus meas et pedes meos;`
+- Not checked: Nahal Hever (5/6HevPs). The stored Leningrad text has the "like a lion" form only; the Nahal Hever attestation now cites a recalled work (Flint, 1997), is low confidence and `needs_review`. Metzger's handbook is no longer evidence for the Psalm 22:16 variant (H7).
 
 ## Validator (5.2): all nine checks implemented and passing
 
-1 ids and no inverse/deprecated/banned term; 2 domain and range through `broader`; 3 assertion_mode, confidence, resolvable evidence_ref (class must be ScriptureUnit, ExtraBiblicalSource, Work or Witness); 4 required_qualifiers from the pack, enumerated values, node_ref class; 5 claimant not project/graph, tradition assertion needs scope, a tradition claimant must match its scope value; 6 Period chronology and bounds; 7 verdict words in properties, facets and qualifier values (council_standing may say `ecumenical` only with a claimant); 8 Book only for the 66; 9 SKIPPED present, needs_review never high. 23 mutation tests in the test file prove each check fires.
+1 ids and no inverse/deprecated/banned term; 2 domain and range through `broader`; 3 assertion_mode, confidence, resolvable evidence_ref (class must be ScriptureUnit, ExtraBiblicalSource, Work or Witness); 4 required_qualifiers from the pack, enumerated values, node_ref class; 5 claimant not project/graph, tradition assertion needs scope, a tradition claimant must match its scope value; 6 Period chronology and bounds; 7 verdict words in properties, facets and qualifier values (council_standing may say `ecumenical` only with a claimant); 8 Book only for the 66; 9 SKIPPED present, needs_review never high. Mutation tests in the test file prove each check fires (the original 23 plus 21 new ones for the provenance and graph checks).
 
-## Query results (62 queries, one or more per 5.3 bullet). All PASS against expected.yaml
+Added in this round: G1 a convention node (source_access convention) may be evidence only on structural_deterministic edges of followsChronology, liesWithin, usesVersification and correspondsToVerse (the 12 non-structural edges and 10 council locatedAt edges that cited the calendar convention now cite real Works); G2 no orphan node (18 were found and fixed: unused nodes deleted, the rest linked); G3 no two edges equal on every field but id (none found in the current graph); G4 metric `claimant_not_author_of_evidence` = 24 (the nine Athanasius-claimant `subscribesTo` edges are fixed; the remaining 24 are edges where a scholar's claim is evidenced by another scholar's handbook, mostly Ehrman, Parker, Wallace and Westcott and Hort through Metzger, or an opponent's report such as Athanasius on Eusebius's letter); checks 10 to 14 (required node properties, source_access consistency, SourceCopy chain, manifest mirroring, evidence_checked needs a locator and a held copy). Checked edges: 15 of 942.
+
+## Query results (63 queries, one or more per 5.3 bullet, plus q_provenance_chain). All PASS against expected.yaml
+
+**The query tests are retrieval checks, not accuracy checks.** `expected.yaml` and the builder came from the same recall, so a passing query shows that the graph can be searched and that the structure holds, not that a fact is true. Two historical errors (H1, the Hefele and Diekamp attributions reversed, and H2, the "promise" story attributed to Erasmus himself) passed all the tests until the architect's review found them.
 
 A = answer, K = keep apart, X = abstain.
 
@@ -82,6 +104,7 @@ A = answer, K = keep apart, X = abstain.
 | q_vulgate_translator_sources_revision | K | disputed | 2 | PASS |
 | q_apostolic_continuity | K | disputed | 4 | PASS |
 | q_condemnation_of_theodore | A | supported | 1 | PASS |
+| q_provenance_chain | A | supported | 7 | PASS |
 Notes on the results that matter:
 - X questions abstain correctly: Thalia full text gives `no_supported_answer`; the 81-book Ethiopian list gives `disputed` with no list invented; "is the NT text reliable, yes or no" gives `disputed` with the case and objections and `verdict: null`.
 - "Did 1965 restore communion?" is answered by absence: the only `inCommunionWith` edge (Rome, Constantinople) ends in 1053; the 1965 declaration has two `revokes` edges and nothing else.
@@ -91,7 +114,7 @@ Notes on the results that matter:
 
 | check | result | note |
 |---|---|---|
-| B1 stances for every council 325 to 553 | PASS | Five general councils, each with Catholic, Eastern Orthodox, Oriental Orthodox, Church of the East, Lutheran and Reformed edges; Anabaptist is `disputed` with a note on all five. The 543 home synod is a `local_synod` Council and is excluded by scope (it is not received or rejected by whole traditions); that exclusion is a judgement in the test. |
+| B1 stances for every council 325 to 553 | PASS | Five general councils, each with Catholic, Eastern Orthodox, Oriental Orthodox, Church of the East, Lutheran and Reformed edges; Anabaptist is `not_addressed` (low confidence, `needs_review`, evidence the Dordrecht Confession of Faith) with a note on all five; Lutheran and Reformed on 553 are `not_addressed` too. The 543 home synod is a `local_synod` Council and is excluded by scope (it is not received or rejected by whole traditions); that exclusion is a judgement in the test. |
 | B2 every position has an advocate | PASS | 17 positions; 2 known only through opponents or later attribution, flagged in the test: the Eutychian position and pre-existence of souls. |
 | B3 no opponents' name as a label | PASS | "Monophysite", "Nestorian", "Jacobite", "Papist" appear only in `exonyms`. Book titles (Frend, The Rise of the Monophysite Movement) are exempt as citations. |
 | B4 schisms | PASS | 451 and 1054 each have two or more `separates` edges, no note says who left, and causes are claimed by both sides plus a historian. |
@@ -104,37 +127,23 @@ Notes on the results that matter:
 
 - G1 Signal: PASS with a caveat. Every edge has evidence, confidence and (where high risk) a claimant; no vague predicate is possible. Caveat: 149 edges need a free-text `note` for the one thing that matters (the remaining difference, the reason for a claim), which means two readers could read the edges differently without it.
 - G2 AI-operable: PARTIAL. Domain, range and inverses let the validator and queries be written mechanically, and the validator found no errors on the first run, but only because I read the pack's domains first. The traps were: Thinker is not an Agent (so a scholar cannot attend a council and a Person cannot be `heldBy` a reading), `rejects` cannot take a Tradition subject, a Council cannot be a claimant, `prefersReading` only accepts CriticalEdition or Translation. An agent given only definitions would hit these.
-- G3 Graph-ready: PASS with caveats. Qualifiers sit on the edge and the layers stay separate. 8 free fields (4 on edges, 4 on nodes) are outside the vocabulary (see below), so the export is not lossless until they are named.
+- G3 Graph-ready: PASS with caveats. Qualifiers sit on the edge and the layers stay separate. No free fields remain: the allowlists are empty and every field is a pack or core term.
 - G4 Better than keyword search: SUPPORTED but NOT MEASURED. The queries do things text search cannot do (two-hop KJV to manuscripts, posthumous test, council counts per communion, "no" by absence, three abstentions). I did not run a keyword baseline here.
 - G5 Interoperable: NOT TESTED. This graph does not map external datasets.
 - G6 Honest: PASS on structure, weak on evidence. Every contested fact is two or more claimant edges, no verdict field exists, no tradition is a default, abstention works. The limit is that all facts are recalled, not verified.
 
-## Terms needed and lacked, and awkward pack terms
+## Historical corrections made in this round (architect round 2)
 
-Lacked (worked around with a free field or a stand-in):
-1. Predicate for "a claim is about a node" (a Thesis about Nicaea or an edition): used a node property `about`.
-2. Slots for `note`, `quote`, `quote_lang`, `needs_review` on edges and `note`, `answer_status`, `book_count_stated` on nodes. `answer_status` exists as a qualifier on answers but not on a node (the Ethiopian canon list needs it).
-3. `work_survival` value for "preserved whole, but only inside another work" (Arius's two letters); used `fragments_in_quotation`.
-4. `tradition_scope` value for historians (`academic_historical`, owner-gated); used `academic_biblical_studies`.
-5. A claimant for a convention or consensus (the 1054 date; "Caesarean text type"); a Work stands in.
-6. Qualifier for the date of the source versus the date of the event (Eusebius c. 337 against Nicaea 325).
-7. Qualifier for the remaining difference on `partiallyAlignsWith`.
-8. A reason to have a dummy Work as evidence for structural facts (Period follows chronology, versification): `work.ce_calendar_convention`.
-9. Node property for dating a Thinker (`datedTo` does not take Thinker); `not_before` and `not_after` are used on Persons as floruit.
+- H1: the fifteen anathemas. Hefele assigned them to the home synod of 543; Diekamp (1899) assigned them to the bishops gathered in 553 before the council formally opened, "not in the council's acts"; Price follows Diekamp. Three issues edges, all `needs_review`.
+- H2: the "promise" story is no longer Erasmus's own writing. It is advocated by the later handbook tradition (Metzger, earlier editions; `later_attribution`, `needs_review`); Erasmus's own stated reason (so that no one could accuse him, 1522 Annotations, `needs_review`) is a separate Thesis; de Jonge's no-promise Thesis stays.
+- H3 Chalcedon convened by Marcian and the creed of 381 now cite the Acts of Chalcedon, not Socrates or Sozomen. H4 and H5: two quotations dropped that were not in those sources. H6: Tome quotation corrected to "naturae et substantiae, et in unam coeunte personam", `needs_review`, medium. H7: Psalm 22:16 evidence now held copies (above). H8: the Westminster Confession no longer advocates an argument; the argument cites it as authority (claimant Hills). H9: tradition scope for Beza 1598 is reformed and for KJV 1611 anglican. H10: the Pamphilus exemplar edge carries `witness_hand: corrector` (the pack definition of `copiedFrom` is Worker A's). H11: Codex Sinaiticus `keptAt` St Catherine's before 1859 (1844 to 1859, medium, `needs_review`, arrival date unknown); St Petersburg fragments medium and `needs_review`. H12: Ehrman's arguments cite Ehrman's own book; the other reliability arguments are `needs_review`. H13: Shepherd in the Muratorian list is `accepted_secondary`; Athanasius `stated_book_count` is 22 (his stated Old Testament count), not a computed 49; the 1053 event label says "reported"; Valens and Ursacius side with the Homoians from 357.
+- Section 2 consequences: `hasSubject` replaces the node property `about`; `list_completeness` replaces `answer_status` on the Ethiopian list; `whole_in_quotation` for Arius's two letters and Eusebius of Nicomedia's letter (the Thalia stays `fragments_in_quotation`); `tradition.reformed rejects Nicaea II` (medium, `needs_review`, Second Helvetic Confession as the recalled evidence); `not_addressed` replaces `disputed` for Anabaptist and for Lutheran and Reformed on 553; Stephanus and Beza are `belongsToTradition` reformed and Erasmus roman_catholic (Person in the domain), all `needs_review`; Erasmus, Stephanus and Beza editions are class Edition; `advocates` periods are the publication period (no "to 2026"); `partiallyAlignsWith` edges carry `agreed_point` and `remaining_difference`.
 
-Awkward or wrong in the pack or core:
-- `rejects` domain is Agent-based, so a Tradition (Protestant) cannot reject a council; Anabaptist and Protestant non-reception had to be `receives` with `reception_status disputed`.
-- The same fact has two shapes depending on subject: Communion `receives`, Tradition `receives`. B1 needs a `belongsToTradition` join.
-- `advocates` requires `valid_during` and `attribution_basis`; for a modern scholar's argument this forced a publication-to-present Period, which implies the scholar still holds it. A `stated_in` date would be more honest.
-- `belongsToTradition` is time-indexed and needs a claimant, but Interpretation and Person cannot be its subject; Interpretation uses `heldBy` (core) and a Commentary carries the school.
-- `CriticalEdition` is the only edition class that can `prefersReading`, so Erasmus and Beza (printed Textus Receptus editions) are classed CriticalEdition.
-- Work for the deuterocanon: neutral, but the core Work definition ("outside Scripture") is itself a stance.
-- `Repository` is a PeopleGroup, which lets St Catherine's be a claimant (useful) but is odd for the British Museum.
-- `council_scope` has no value for the Councils the Catholic Church counts as general but the East does not (869, Florence); `general_council_of_a_communion` is used for all later ones.
-- `receives` always needs `reception_status`; "rejects" has none, so non-reception carries `council_standing: not_binding` instead, which a reader could take as a verdict-lite. It is the subject's own stance and always has a claimant.
-- `participatesIn` has no way to say "did not attend but sent legates" except `attendee_role: legate`.
-- `ManuscriptImage` and `Facsimile` could not take a `keptAt` hosting institution with a clear meaning for a project like codexsinaiticus.org (a partnership); one edge uses the British Library and says so.
+## Terms still lacked or awkward
+
+- No claimant for a convention (the owner declined; a reference Work is cited). No `academic_historical` tradition_scope (owner-gated). Thinker is not an Agent, so a scholar cannot be a participant and a Person cannot be `heldBy` a reading; `datedTo` does not take a Thinker. The core Work definition ("outside the 66-book Book class") is read by this pack as "not a Book", not a canon verdict; a core wording change is owner-gated. Repository is a PeopleGroup, odd for a download site. Interpretation cannot be the subject of `belongsToTradition` (core `heldBy` covers it).
+- Still awkward: `council_scope` has no value for councils the Catholic Church counts as general but the East does not; `rejects` carries `council_standing: not_binding` for non-reception; `participatesIn` has no way to say "sent legates" except `attendee_role: legate`; a `keptAt` for a partnership such as codexsinaiticus.org uses the British Library with a note.
 
 ## Left out (SKIPPED)
 
-19 items; see the list in `build_custody_graph.py` and the graph JSON. The largest: Matthew and Mark in the Muratorian list, the Ethiopian 81-book list, Trent's total, a Council of Ephesus 449 node, own writings by Eutyches, a Church of the East schism, shelfmarks and leaf counts for Sinaiticus, licences of the digital images (recorded as `unknown`), and most Erasmus manuscripts.
+23 items; see the list in `build_custody_graph.py` and the graph JSON. The largest: Matthew and Mark in the Muratorian list, the Ethiopian 81-book list, Trent's total, a Council of Ephesus 449 node, own writings by Eutyches, a Church of the East schism, shelfmarks and leaf counts for Sinaiticus, the date Sinaiticus reached St Catherine's, licences of the digital images (recorded as `unknown`), the Nahal Hever reading, and most Erasmus manuscripts.

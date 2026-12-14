@@ -65,6 +65,16 @@
 - Two rounds of fixes applied to ontology_core.yaml (now 51 classes, 66 predicates); 6 new competency questions; validator rules for decision cards, deprecations, entity facets; 30 tests.
 - Report and reusable query sets in config/ontology/evaluation/. Agent scripts stayed in scratch (/home/user/taxo_eval, not committed).
 
+## Custody pack round (2026-12-14)
+
+- Owner asked for an ontology covering faithful transmission, translation and exegesis, the history of doctrine, councils and schisms, all writings and photos, crosswalks to major Bible projects, and (later the same day) a required citation and custody record for every source.
+- Owner directed the process: Fable designs, plans and checks; lower-tier agents do the work. Fable wrote the spec and checked twice; Sonnet workers implemented.
+- Added: config/ontology/packs/custody.pack.yaml (23 classes, 51 predicates, 33 questions, SourceCopy and required provenance); pack loading and rules in scripts/validate_ontology_core.py; 28 crosswalk adapters with citation and verification blocks; 12 doctrine-genealogy legacy entries; scripts/validate_source_provenance.py with config/sources/source_provenance_supplement.yaml and stricter schemas/source_manifest.schema.json; the custody test graph in config/ontology/evaluation/custody/ (616 nodes, 943 edges, 63 queries, balance checks B1-B8); ADR-0013.
+- Fable check 1 found two reversed attributions (Hefele/Diekamp on the 553 anathemas; the Erasmus "promise" story) and about 20 smaller defects; all fixed. Check 2 passed and confirmed all 15 evidence_checked edges against the held archives (1 John 5:7-8 in Tisch8, SBLGNT, Boyd TR, Clementine, KJV 1769; Ps 22:17 UXLC, Ps 21:17 Brenton and Clementine).
+- Validation: validate_ontology_core OK; validate_source_provenance OK (31 manifests, 0 errors, 17 warnings); 215 tests in the three ontology test files pass; CI-style validate_all --ci-from passes; CI-style profiled pytest 1951 passed, 270 skipped, with 1 failure from a test racing the last fix, which passes on rerun.
+- Risks: graph facts are recalled, not verified (175 of 184 source nodes are recalled_unverified); query tests are retrieval checks, not accuracy checks. No adapter is verified upstream (network blocked those hosts).
+- Owner-gated: academic_historical tradition scope; core Work wording.
+
 ## Known risks
 
 - Proposed terms could be mistaken for usable predicates; the core file and ADR state they need an owner-gated task first, and predicate_registry.yaml is unchanged.
@@ -77,4 +87,4 @@
 
 ## Next agent instruction
 
-Read config/ontology/README.md and ADR-0012 first. Add any new node class, predicate, facet axis or qualifier to ontology_core.yaml before using it anywhere, and run python scripts/validate_ontology_core.py. Do not register proposed predicates without an owner-gated task.
+Read config/ontology/README.md, ADR-0012 and ADR-0013 first. Put domain terms in a pack, not the core. Before trusting the custody graph, verify its needs_review edges against held sources. Add any new node class, predicate, facet axis or qualifier to ontology_core.yaml before using it anywhere, and run python scripts/validate_ontology_core.py. Do not register proposed predicates without an owner-gated task.
