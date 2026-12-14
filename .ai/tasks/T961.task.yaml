@@ -1,0 +1,37 @@
+id: T961
+phase: phase_4
+title: Fetch the remaining approved Group A texts (Westcott-Hort, Nestle 1904, CNTR BHP, STEPBible) into the source
+  library
+mode: build
+status: complete_pending_merge
+owner: claude
+branch: claude/project-thread-axweye
+base_ref: origin/main
+summary: Owner approved fetching the four approved-but-missing Group A texts on 2026-12-14. Westcott-Hort, Nestle
+  1904 and CNTR BHP go into data/raw/library/; STEPBible TAHOT/TAGNT stays on the owner's laptop because STEPBible
+  asks that copies not be reposted and this repository is public.
+scope:
+  allowed_paths:
+  - .ai/tasks/T961.task.yaml
+  - .ai/handoffs/T961/handoff.md
+  - .ai/control/handoff_ledger.jsonl
+  - .ai/control/roadmap_events.jsonl
+  - .ai/control/PROJECT_STATUS.md
+  - .ai/control/DATA_MAP.md
+  - ROADMAP_STATE.yaml
+  - data/raw/library/
+  - data/candidate/source_catalog/bible_source_library_catalog.yaml
+  - docs/decisions/T960_SOURCE_LIBRARY_OWNER_DECISIONS.md
+  forbidden_paths:
+  - .ai/control/MASTER_CONTEXT.md
+  - data/raw/bible/
+  - data/raw/original_language/
+  - .ai/scratch/multi_model_bible_chunking/
+  - .github/
+acceptance_criteria:
+- Each new archive has a source_manifest.yaml whose sha256 and size match; validate_source_library.py passes.
+- Catalogue and decision record updated; STEPBible location recorded.
+- DATA_MAP.md regenerated.
+required_handoff: .ai/handoffs/T961/handoff.md
+created_at: '2026-12-14'
+updated_at: '2026-12-14'

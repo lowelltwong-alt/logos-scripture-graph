@@ -2285,3 +2285,6 @@ validator changed.
 > (John, Romans to Philemon). Stored for future use, **not pipeline input** (the raw-source
 > scan skips `library/`). Non-commercial sources stay outside Git; catalogue in
 > `data/candidate/source_catalog/bible_source_library_catalog.yaml`.
+
+> **T961 (2026-12-14):** Westcott-Hort 1881, Nestle 1904 and CNTR BHP added (25 library sources).
+> STEPBible TAHOT/TAGNT is kept on the owner's laptop, not in this public repository, at STEPBible's request not to repost copies.
