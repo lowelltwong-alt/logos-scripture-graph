@@ -6,13 +6,9 @@
 > **M8 lane A (2026-12-09):** Romans (T735, PR 211, 66 chunks), 2 Corinthians (T736, PR 213, 46), Galatians (T737, PR 215, 22), Ephesians (T738, PR 218, 20), Philippians (T739, PR 225, 17), Colossians (T740, PR 226, 16), 1 Thessalonians (T741, PR 227, 14), 2 Thessalonians (T742, PR 230, 7), 1 Timothy (T743, PR 231, 21), 2 Timothy (T744, PR 233, 14), Titus (T745, PR 234, 7), Philemon (T746, PR 235, 5), James (T747, PR 236, 18), 1 Peter (T748, PR 237, 17), 2 Peter (T749, PR 238, 9), 1 John (T750, PR 239, 15), 2 John (T751, PR 240, 4), 3 John (T752, PR 241, 5) and Jude (T753, 8) closed under LEAN_BOOK_PROCESS.v1 (all lean gates met). Writer Fable for the first three; Ephesians onward written by Opus and reviewed by Sonnet while Fable is at its usage limit (owner choice). Hebrews and Revelation are left to the desktop chats (owner decision). Cloud lane A is complete; Hebrews and Revelation remain with the desktop chats.
 **Active publication task:** -> **T612 COMPLETE, PENDING MERGE.** Status refreshed to `origin/main` at `10ec003e`. M9 is the lead research line (63/66 local candidates per `docs/architecture/M9_BOOK_INDEX.md`); M8 stands at 28/66 on main with John (29/66) waiting in PR 203. WEB licence terms confirmed by the owner 2026-12-09; John transcript census running on the orchestration workstation. The T610 line below is historical; PR 195 merged it.
 
-> **Bible source library (T960, 2026-12-09):** owner approved storing "Group A" open texts.
-> `data/raw/library/` now holds 22 sources with manifests: BSB, KJV, ASV, YLT, Darby,
-> Douay-Rheims, Geneva, LSV, Brenton (English and Greek LXX), Robinson-Pierpont, Textus
-> Receptus, Tischendorf 8, Clementine Vulgate, and CC BY IGNTP manuscript transcriptions
-> (John, Romans to Philemon). Stored for future use, **not pipeline input** (the raw-source
-> scan skips `library/`). Non-commercial sources stay outside Git; catalogue in
-> `data/candidate/source_catalog/bible_source_library_catalog.yaml`.
+> **M8 lane B, Jonah closed (T854, 2026-12-14):** 7 chunks tile all 48 WEB verses; Opus writer,
+> Sonnet full read (no boundary change, 2 factual fixes) and confirm; a blind second Sonnet pass over
+> Obadiah and Jonah found 0 seam errors (batch-audit watch item 8); 17/17 lean gates. Lane B next: Micah.
 
 > **M8 lane B, Obadiah closed (T853, 2026-12-09):** 6 chunks tile all 21 WEB verses. Fable
 > is at its usage limit until 2026-12-14, so by owner choice Opus wrote this book and Sonnet
@@ -2271,3 +2267,13 @@ tests whose prerequisites `scripts/run_profiled_pytest.py` already reports as un
 and says so in the report header. The strict release profile still runs every test.
 `README.md` opens with an overview, a quickstart and a layout table. No data, chunk or
 validator changed.
+
+## T960 Bible source library (2026-12-09)
+
+> **Bible source library (T960, 2026-12-09):** owner approved storing "Group A" open texts.
+> `data/raw/library/` now holds 22 sources with manifests: BSB, KJV, ASV, YLT, Darby,
+> Douay-Rheims, Geneva, LSV, Brenton (English and Greek LXX), Robinson-Pierpont, Textus
+> Receptus, Tischendorf 8, Clementine Vulgate, and CC BY IGNTP manuscript transcriptions
+> (John, Romans to Philemon). Stored for future use, **not pipeline input** (the raw-source
+> scan skips `library/`). Non-commercial sources stay outside Git; catalogue in
+> `data/candidate/source_catalog/bible_source_library_catalog.yaml`.
