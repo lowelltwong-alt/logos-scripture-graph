@@ -1,0 +1,377 @@
+{
+ "runs": [
+  {
+   "label": "gen_template",
+   "argv": [
+    "_gen_template.py"
+   ],
+   "rc": 0,
+   "as_expected": true,
+   "stdout_tail": "{\"template_sha256\": \"a692d4461305e3f19ca5302040d4fd275f6e1480c63c54ec0c6e1dfca7ef0988\", \"section8_strategy_sha256\": \"2f986090fc00d6dbfb72fd5cb5f6c6ab11a808d6cfbdf9c553b2ecae74d18385\", \"section8_template_sha256\": \"2f986090fc00d6dbfb72fd5cb5f6c6ab11a808d6cfbdf9c553b2ecae74d18385\", \"rules\": 12, \"placeholders\": [\"{{ATTEMPT}}\", \"{{C_SEAMS}}\", \"{{DELIVERABLE}}\", \"{{EFFICIENCY}}\", \"{{EXECUTION}}\", \"{{OUT}}\", \"{{PART_FACTS}}\", \"{{PART}}\", \"{{PINS}}\", \"{{RANGE}}\", \"{{SECTION7_LOW}}\", \"{{SP}}\"]}\n",
+   "stderr_tail": ""
+  },
+  {
+   "label": "gen_receipt_scripts",
+   "argv": [
+    "gen_receipt_scripts.py"
+   ],
+   "rc": 0,
+   "as_expected": true,
+   "stdout_tail": "6:14\\\", \\\"W4\\\": \",\n    \"count\": 1\n   },\n   {\n    \"old\": \"\\\"rom_writer_%s_a1\\\"\",\n    \"count\": 1\n   },\n   {\n    \"old\": \"\\\"Romans writer part %s (WEB %s)\",\n    \"count\": 1\n   },\n   {\n    \"old\": \"\\\"this lane (Romans writer part %s,\",\n    \"count\": 1\n   },\n   {\n    \"old\": \"_validate_writer_part_rom\",\n    \"count\": 1\n   },\n   {\n    \"old\": \"\\\"retry_reason\\\": a.retry_reason, \\\"book\\\": \\\"Rom\\\",\",\n    \"count\": 1\n   },\n   {\n    \"old\": \"\\\"brief\\\": \\\"sp_durable/Rom/writer_lanes/\\\" + brief.name\",\n    \"count\": 1\n   },\n   {\n    \"old\": \"REC = SP / \\\"Rom\\\" / \\\"rom_writer_attempt_receipts.jsonl\\\"\",\n    \"count\": 1\n   },\n   {\n    \"old\": \"\\\"--book\\\", \\\"Rom\\\"\",\n    \"count\": 2\n   },\n   {\n    \"old\": \"\\\"Rom/\\\" + REC.name\",\n    \"count\": 1\n   }\n  ],\n  \"sha256\": \"1bd79738bc40c27665da6fe36368a65dbf7e0c6177a579f93b8e263ac3763d87\"\n },\n \"append_landing_row.py\": {\n  \"replacements\": 6,\n  \"counts\": [\n   {\n    \"old\": \"\\\"\\\"\\\"Append the landing receipt of one Romans writer execution to SP/Rom\",\n    \"count\": 1\n   },\n   {\n    \"old\": \"record_kind \\\"completion\\\", book \\\"Rom\\\", an\",\n    \"count\": 1\n   },\n   {\n    \"old\": \"need = {\\\"schema\\\": \\\"m8_attempt_receipt.v1\\\", \\\"record_kind\\\": \\\"completion\\\"\",\n    \"count\": 1\n   },\n   {\n    \"old\": \"REC = SP / \\\"Rom\\\" / \\\"rom_writer_attempt_receipts.jsonl\\\"\",\n    \"count\": 1\n   },\n   {\n    \"old\": \"\\\"--book\\\", \\\"Rom\\\"\",\n    \"count\": 1\n   },\n   {\n    \"old\": \"\\\"Rom/\\\" + REC.name\",\n    \"count\": 1\n   }\n  ],\n  \"sha256\": \"bc1c05d835ed8e4191469f7ec332984d8ccc8f60c03234b10c7080b0a880d9fe\"\n }\n}\n",
+   "stderr_tail": ""
+  },
+  {
+   "label": "sync_M8",
+   "argv": [
+    "_p3_sync.py",
+    "--m8name",
+    "M8",
+    "_validate_writer_part_heb.py",
+    "_test_validate_writer_part_heb.py",
+    "BRIEF_W.template.md",
+    "build_writer_launch.py",
+    "append_launch_row.py",
+    "append_landing_row.py"
+   ],
+   "rc": 0,
+   "as_expected": true,
+   "stdout_tail": "{\"copied\": 6, \"items\": [\"mirror\\\\M8\\\\sp_durable\\\\Heb\\\\writer_lanes\\\\_validate_writer_part_heb.py f076caad354d\", \"mirror\\\\M8\\\\sp_durable\\\\Heb\\\\writer_lanes\\\\_test_validate_writer_part_heb.py 69c3f2d92797\", \"mirror\\\\M8\\\\sp_durable\\\\Heb\\\\writer_lanes\\\\BRIEF_W.template.md a692d4461305\", \"mirror\\\\M8\\\\sp_durable\\\\Heb\\\\writer_lanes\\\\build_writer_launch.py 4bd79bfc87d0\", \"mirror\\\\M8\\\\sp_durable\\\\Heb\\\\writer_lanes\\\\append_launch_row.py 1bd79738bc40\", \"mirror\\\\M8\\\\sp_durable\\\\Heb\\\\writer_lanes\\\\append_landing_row.py bc1c05d835ed\"]}\n",
+   "stderr_tail": ""
+  },
+  {
+   "label": "sync_M8_fable_twin",
+   "argv": [
+    "_p3_sync.py",
+    "--m8name",
+    "M8_fable",
+    "--full",
+    "--common",
+    "_validate_writer_part_heb.py",
+    "_test_validate_writer_part_heb.py",
+    "BRIEF_W.template.md",
+    "build_writer_launch.py",
+    "append_launch_row.py",
+    "append_landing_row.py"
+   ],
+   "rc": 0,
+   "as_expected": true,
+   "stdout_tail": "{\"copied\": 40, \"items\": [\"mirror\\\\M8_fable\\\\sp_durable\\\\Heb\\\\tools\\\\check_placeholders.py\", \"mirror\\\\M8_fable\\\\sp_durable\\\\Heb\\\\tools\\\\heb_lib.py\", \"mirror\\\\M8_fable\\\\greek_substrate\\\\tools\\\\greek_lib.py\", \"mirror\\\\M8_fable\\\\sp_durable\\\\campaign\\\\grader_models.v1.json\", \"mirror\\\\M8_fable\\\\sp_durable\\\\campaign\\\\REVIEWER_CONTINUATION_CONTRACT.v1.md\", \"mirror\\\\M8_fable\\\\ERROR_PATTERN_LEDGER.v1.md\", \"mirror\\\\M8_fable\\\\sp_durable\\\\Heb\\\\writer_lanes\\\\_validate_writer_part_heb.py f076caad354d\", \"mirror\\\\M8_fable\\\\sp_durable\\\\Heb\\\\writer_lanes\\\\_test_validate_writer_part_heb.py 69c3f2d92797\", \"mirror\\\\M8_fable\\\\sp_durable\\\\Heb\\\\writer_lanes\\\\BRIEF_W.template.md a692d4461305\", \"mirror\\\\M8_fable\\\\sp_durable\\\\Heb\\\\writer_lanes\\\\build_writer_launch.py 4bd79bfc87d0\", \"mirror\\\\M8_fable\\\\sp_durable\\\\Heb\\\\writer_lanes\\\\append_launch_row.py 1bd79738bc40\", \"mirror\\\\M8_fable\\\\sp_durable\\\\Heb\\\\writer_lanes\\\\append_landing_row.py bc1c05d835ed\"]}\n",
+   "stderr_tail": ""
+  },
+  {
+   "label": "harness_run3",
+   "argv": [
+    "_test_validate_writer_part_heb.py",
+    "--validator",
+    "_validate_writer_part_heb.py",
+    "--book-dir",
+    "Heb",
+    "--out",
+    "harness_run3"
+   ],
+   "rc": 0,
+   "as_expected": true,
+   "stdout_tail": " -> RED\nPASS W2 tiling_overlap -> RED\nPASS W2 straddle_parent_seam_3_6_3_7 -> RED\nPASS W2 parent_collection -> RED\nPASS W2 hebrew_char -> RED\nPASS W1 E65_romans_warn -> GREEN\nCASES 102 FAILED 0 GREEN\n",
+   "stderr_tail": ""
+  },
+  {
+   "label": "builder_dry_run_ALL",
+   "argv": [
+    "build_writer_launch.py",
+    "--part",
+    "ALL",
+    "--dry-run"
+   ],
+   "rc": 0,
+   "as_expected": true,
+   "stdout_tail": "8544383c707c6e2d87c75829740d696ede0e537403284da0ee84cc239526d\",\n  \"SP\\\\campaign\\\\REVIEWER_CONTINUATION_CONTRACT.v1.md\": \"4577a87363a9dc378bf07d0055b85eac70a3139f9cec97f7bfb22cbdb9ab9d66\",\n  \"SP\\\\..\\\\ERROR_PATTERN_LEDGER.v1.md\": \"0dce5c9798725f9200255667edc4e396664d3aa3fbce7eab573a82f6070ffdc4\"\n }\n}\n",
+   "stderr_tail": ""
+  },
+  {
+   "label": "builder_E65_injected_Romans",
+   "argv": [
+    "build_writer_launch.py",
+    "--part",
+    "W1",
+    "--dry-run",
+    "--template",
+    "BRIEF_W.template_E65.md"
+   ],
+   "rc": 1,
+   "as_expected": true,
+   "stdout_tail": "",
+   "stderr_tail": "REFUSED: the brief names another book, 'Romans' (E-65)\n"
+  },
+  {
+   "label": "builder_real_W1_M8",
+   "argv": [
+    "build_writer_launch.py",
+    "--part",
+    "W1"
+   ],
+   "rc": 0,
+   "as_expected": true,
+   "stdout_tail": "{\n \"part\": \"W1\",\n \"attempt\": \"heb_writer_W1_a1\",\n \"execution\": 1,\n \"range\": \"Heb.1.1-Heb.2.18\",\n \"brief\": \"BRIEF_W1.md\",\n \"brief_sha256\": \"8f0163962f8620eb58301c320f9b50f928fabdbd98d90059e658ce851bc39545\",\n \"pins\": 30,\n \"message\": \"launch_message_W1.txt\",\n \"message_sha256\": \"b4d51b67b3117f2defe8d33b31b3b7ebb42e2cb141faa711e884f3242f961322\",\n \"writer_out_to_create\": \"C:\\\\Users\\\\lowel\\\\AppData\\\\Local\\\\Temp\\\\claude\\\\s\\\\768519703158\\\\scratchpad\\\\heb_w\\\\lane_W1\",\n \"brief_pin_check\": \"MATCH\",\n \"launch_message_check\": \"REFUSED\",\n \"launch_message_gaps\": [\n  \"ledger path to verify\"\n ]\n}\n",
+   "stderr_tail": ""
+  },
+  {
+   "label": "builder_real_W1_M8_fable",
+   "argv": [
+    "build_writer_launch.py",
+    "--part",
+    "W1"
+   ],
+   "rc": 0,
+   "as_expected": true,
+   "stdout_tail": "{\n \"part\": \"W1\",\n \"attempt\": \"heb_writer_W1_a1\",\n \"execution\": 1,\n \"range\": \"Heb.1.1-Heb.2.18\",\n \"brief\": \"BRIEF_W1.md\",\n \"brief_sha256\": \"53921ad996ed5bed1ecb5ba2cd9cc22ebe1f049f222174ac8ebf31c7ae5f5362\",\n \"pins\": 30,\n \"message\": \"launch_message_W1.txt\",\n \"message_sha256\": \"7e792d64d257e174a94f190671955b555b71f1df2055ec1015f176726843b26c\",\n \"writer_out_to_create\": \"C:\\\\Users\\\\lowel\\\\AppData\\\\Local\\\\Temp\\\\claude\\\\s\\\\768519703158\\\\scratchpad\\\\heb_w\\\\lane_W1\",\n \"brief_pin_check\": \"MATCH\",\n \"launch_message_check\": \"MATCH\",\n \"launch_message_gaps\": []\n}\n",
+   "stderr_tail": ""
+  },
+  {
+   "label": "brief_pin_check_twin",
+   "argv": [
+    "campaign/_brief_pin_check.py",
+    "--brief",
+    "BRIEF_W1.md"
+   ],
+   "rc": 0,
+   "as_expected": true,
+   "stdout_tail": "{\n \"briefs\": [\n  {\n   \"brief\": \"C:\\\\Users\\\\lowel\\\\AppData\\\\Local\\\\Temp\\\\claude\\\\s\\\\768519703158\\\\scratchpad\\\\heb_p0\\\\lane_W0\\\\mirror\\\\M8_fable\\\\sp_durable\\\\Heb\\\\writer_lanes\\\\BRIEF_W1.md\",\n   \"pins\": 30,\n   \"drift\": [],\n   \"missing\": [],\n   \"verdict\": \"MATCH\"\n  }\n ],\n \"verdict\": \"MATCH\"\n}\n",
+   "stderr_tail": ""
+  },
+  {
+   "label": "launch_message_check_twin",
+   "argv": [
+    "campaign/_launch_message_check.py",
+    "--book",
+    "Heb",
+    "--message",
+    "launch_message_W1.txt"
+   ],
+   "rc": 0,
+   "as_expected": true,
+   "stdout_tail": "{\"verdict\": \"MATCH\", \"gaps\": [], \"book\": \"Heb\", \"message_sha256\": \"7e792d64d257e174a94f190671955b555b71f1df2055ec1015f176726843b26c\"}\n",
+   "stderr_tail": ""
+  },
+  {
+   "label": "launch_row_wrong_expect_before",
+   "argv": [
+    "append_launch_row.py",
+    "--part",
+    "W1",
+    "--agent-id",
+    "mirror-test-agent",
+    "--brief-sha",
+    "53921ad996ed5bed1ecb5ba2cd9cc22ebe1f049f222174ac8ebf31c7ae5f5362",
+    "--message-sha",
+    "7e792d64d257e174a94f190671955b555b71f1df2055ec1015f176726843b26c",
+    "--launched-at",
+    "2026-12-10T01:28:03Z",
+    "--expect-before",
+    "0000000000000000000000000000000000000000000000000000000000000000"
+   ],
+   "rc": 1,
+   "as_expected": true,
+   "stdout_tail": "",
+   "stderr_tail": "REFUSED: receipts are at ABSENT, not --expect-before\n"
+  },
+  {
+   "label": "launch_row_ABSENT",
+   "argv": [
+    "append_launch_row.py",
+    "--part",
+    "W1",
+    "--agent-id",
+    "mirror-test-agent",
+    "--brief-sha",
+    "53921ad996ed5bed1ecb5ba2cd9cc22ebe1f049f222174ac8ebf31c7ae5f5362",
+    "--message-sha",
+    "7e792d64d257e174a94f190671955b555b71f1df2055ec1015f176726843b26c",
+    "--launched-at",
+    "2026-12-10T01:28:03Z",
+    "--expect-before",
+    "ABSENT"
+   ],
+   "rc": 0,
+   "as_expected": true,
+   "stdout_tail": "{\"appended\": \"heb_writer_W1_a1#e1\", \"receipts\": [\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\", \"80e299eb2438be7fbf28a61e5bd05f1f7275202f7a956b78f3f0d6fa791637ee\"]}\n",
+   "stderr_tail": ""
+  },
+  {
+   "label": "landing_row_wrong_expect_before",
+   "argv": [
+    "append_landing_row.py",
+    "--row-file",
+    "landing_W1.json",
+    "--expect-before",
+    "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+   ],
+   "rc": 1,
+   "as_expected": true,
+   "stdout_tail": "",
+   "stderr_tail": "REFUSED: receipts are at 80e299eb2438, not --expect-before\n"
+  },
+  {
+   "label": "landing_row_correct",
+   "argv": [
+    "append_landing_row.py",
+    "--row-file",
+    "landing_W1.json",
+    "--expect-before",
+    "80e299eb2438be7fbf28a61e5bd05f1f7275202f7a956b78f3f0d6fa791637ee"
+   ],
+   "rc": 0,
+   "as_expected": true,
+   "stdout_tail": "{\"landed\": \"heb_writer_W1_a1#e1\", \"outcome\": \"MIRROR TEST: landing row for the W0 receipt-script proof; no\", \"receipts\": [\"80e299eb2438be7fbf28a61e5bd05f1f7275202f7a956b78f3f0d6fa791637ee\", \"d6831c267a753ad3d20d93fe7874f21856416ccd91930bd763bc9b43ca976e49\"]}\n",
+   "stderr_tail": ""
+  }
+ ],
+ "summary": {
+  "harness": "CASES 102 FAILED 0 GREEN",
+  "dry_run": [
+   {
+    "part": "W1",
+    "range": "Heb.1.1-Heb.2.18",
+    "rendered_sha256": "8f0163962f8620eb58301c320f9b50f928fabdbd98d90059e658ce851bc39545",
+    "unfilled": 0,
+    "section8_verbatim": true,
+    "section8_sha256": "2f986090fc00d6dbfb72fd5cb5f6c6ab11a808d6cfbdf9c553b2ecae74d18385",
+    "pins": 30,
+    "missing": [],
+    "pin_mismatch_vs_W0": []
+   },
+   {
+    "part": "W2",
+    "range": "Heb.3.1-Heb.4.13",
+    "rendered_sha256": "15a887f0ad49cb5567de95dab0fb489e235fec863276c279dcc27065c27284fa",
+    "unfilled": 0,
+    "section8_verbatim": true,
+    "section8_sha256": "2f986090fc00d6dbfb72fd5cb5f6c6ab11a808d6cfbdf9c553b2ecae74d18385",
+    "pins": 30,
+    "missing": [],
+    "pin_mismatch_vs_W0": []
+   },
+   {
+    "part": "W3",
+    "range": "Heb.4.14-Heb.7.10",
+    "rendered_sha256": "828e13426cca11954a789c2dea4ee5d582a1be0640f95c00de2deefcf7f96f38",
+    "unfilled": 0,
+    "section8_verbatim": true,
+    "section8_sha256": "2f986090fc00d6dbfb72fd5cb5f6c6ab11a808d6cfbdf9c553b2ecae74d18385",
+    "pins": 30,
+    "missing": [],
+    "pin_mismatch_vs_W0": []
+   },
+   {
+    "part": "W4",
+    "range": "Heb.7.11-Heb.8.13",
+    "rendered_sha256": "ed28e64868b44c652ef5a78cd4ba132fb0380c12df23a1fd63344c8d52667458",
+    "unfilled": 0,
+    "section8_verbatim": true,
+    "section8_sha256": "2f986090fc00d6dbfb72fd5cb5f6c6ab11a808d6cfbdf9c553b2ecae74d18385",
+    "pins": 30,
+    "missing": [],
+    "pin_mismatch_vs_W0": []
+   },
+   {
+    "part": "W5",
+    "range": "Heb.9.1-Heb.10.18",
+    "rendered_sha256": "32e6e804010828aeea747eadbf3f3680db2c14a239964ed4b68e07a251813f4e",
+    "unfilled": 0,
+    "section8_verbatim": true,
+    "section8_sha256": "2f986090fc00d6dbfb72fd5cb5f6c6ab11a808d6cfbdf9c553b2ecae74d18385",
+    "pins": 30,
+    "missing": [],
+    "pin_mismatch_vs_W0": []
+   },
+   {
+    "part": "W6",
+    "range": "Heb.10.19-Heb.10.39",
+    "rendered_sha256": "fbbe1175d961c7f3be85770d1c0ee6c425c464cd368390bdda9f1cc300f6df30",
+    "unfilled": 0,
+    "section8_verbatim": true,
+    "section8_sha256": "2f986090fc00d6dbfb72fd5cb5f6c6ab11a808d6cfbdf9c553b2ecae74d18385",
+    "pins": 30,
+    "missing": [],
+    "pin_mismatch_vs_W0": []
+   },
+   {
+    "part": "W7",
+    "range": "Heb.11.1-Heb.12.13",
+    "rendered_sha256": "325c182410d959a1f7aed113017a2385034eb767fd2881676459b73944595a87",
+    "unfilled": 0,
+    "section8_verbatim": true,
+    "section8_sha256": "2f986090fc00d6dbfb72fd5cb5f6c6ab11a808d6cfbdf9c553b2ecae74d18385",
+    "pins": 30,
+    "missing": [],
+    "pin_mismatch_vs_W0": []
+   },
+   {
+    "part": "W8",
+    "range": "Heb.12.14-Heb.13.25",
+    "rendered_sha256": "89fab2c8a151ae9d4f4c583300d52e9412a5e9c07f82d615acadd60fd92a76cb",
+    "unfilled": 0,
+    "section8_verbatim": true,
+    "section8_sha256": "2f986090fc00d6dbfb72fd5cb5f6c6ab11a808d6cfbdf9c553b2ecae74d18385",
+    "pins": 30,
+    "missing": [],
+    "pin_mismatch_vs_W0": []
+   }
+  ],
+  "e65": "REFUSED: the brief names another book, 'Romans' (E-65)",
+  "real_M8": {
+   "part": "W1",
+   "attempt": "heb_writer_W1_a1",
+   "execution": 1,
+   "range": "Heb.1.1-Heb.2.18",
+   "brief": "BRIEF_W1.md",
+   "brief_sha256": "8f0163962f8620eb58301c320f9b50f928fabdbd98d90059e658ce851bc39545",
+   "pins": 30,
+   "message": "launch_message_W1.txt",
+   "message_sha256": "b4d51b67b3117f2defe8d33b31b3b7ebb42e2cb141faa711e884f3242f961322",
+   "writer_out_to_create": "C:\\Users\\lowel\\AppData\\Local\\Temp\\claude\\s\\768519703158\\scratchpad\\heb_w\\lane_W1",
+   "brief_pin_check": "MATCH",
+   "launch_message_check": "REFUSED",
+   "launch_message_gaps": [
+    "ledger path to verify"
+   ]
+  },
+  "real_M8_fable": {
+   "part": "W1",
+   "attempt": "heb_writer_W1_a1",
+   "execution": 1,
+   "range": "Heb.1.1-Heb.2.18",
+   "brief": "BRIEF_W1.md",
+   "brief_sha256": "53921ad996ed5bed1ecb5ba2cd9cc22ebe1f049f222174ac8ebf31c7ae5f5362",
+   "pins": 30,
+   "message": "launch_message_W1.txt",
+   "message_sha256": "7e792d64d257e174a94f190671955b555b71f1df2055ec1015f176726843b26c",
+   "writer_out_to_create": "C:\\Users\\lowel\\AppData\\Local\\Temp\\claude\\s\\768519703158\\scratchpad\\heb_w\\lane_W1",
+   "brief_pin_check": "MATCH",
+   "launch_message_check": "MATCH",
+   "launch_message_gaps": []
+  },
+  "brief_pin_check": "MATCH",
+  "launch_message_check": {
+   "verdict": "MATCH",
+   "gaps": []
+  },
+  "receipts": {
+   "wrong_launch": "REFUSED: receipts are at ABSENT, not --expect-before",
+   "launch": "{\"appended\": \"heb_writer_W1_a1#e1\", \"receipts\": [\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\", \"80e299eb2438be7fbf28a61e5bd05f1f7275202f7a956b78f3f0d6fa791637ee\"]}",
+   "wrong_landing": "REFUSED: receipts are at 80e299eb2438, not --expect-before",
+   "landing": " landing row for the W0 receipt-script proof; no\", \"receipts\": [\"80e299eb2438be7fbf28a61e5bd05f1f7275202f7a956b78f3f0d6fa791637ee\", \"d6831c267a753ad3d20d93fe7874f21856416ccd91930bd763bc9b43ca976e49\"]}",
+   "rows": [
+    [
+     "launch",
+     "heb_writer_W1_a1#e1"
+    ],
+    [
+     "completion",
+     "heb_writer_W1_a1#e1"
+    ]
+   ],
+   "file_sha256": "d6831c267a753ad3d20d93fe7874f21856416ccd91930bd763bc9b43ca976e49"
+  },
+  "all_as_expected": true
+ }
+}
