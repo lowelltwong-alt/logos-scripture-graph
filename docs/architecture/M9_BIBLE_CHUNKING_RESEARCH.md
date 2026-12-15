@@ -2,7 +2,7 @@
 
 M9 is a research effort toward an open-source Bible knowledge graph. It develops passage candidates, retains their necessary context, and records competing interpretations and review decisions. It is an unfinished research build. The repository license and each source's terms govern reuse; open-source intent does not establish redistribution permission for every embedded layer.
 
-As of 2026-11-25, **63/66 Protestant Bible books are accepted as reviewed local research candidates, comprising 1,720 chunks. Three books remain and zero are scholar-ready.** The [canonical-order book index](M9_BOOK_INDEX.md) identifies the retained versions. Candidate acceptance is reversible and does not authorize production retrieval, public source release or canonical promotion. This documentation contains no raw candidate bundles.
+As of 2026-12-14, **64 of 66 Protestant Bible books have local research candidate maps covering 1,728 units. Four books have passed the local decision-trail check, and zero are scholar-ready.** The 2026-11-25 baseline was 63 reviewed local candidates covering 1,720 units. The new 1 Chronicles scope adds eight provisional units. The [canonical-order book index](M9_BOOK_INDEX.md) identifies the retained versions. Candidate acceptance is reversible. Production retrieval, public source release, and canonical promotion await separate review. This documentation contains no raw candidate bundles.
 
 ## Philemon decision-trail milestone
 
@@ -22,15 +22,21 @@ On 2026-12-14, 2 John became the third book to pass the local decision-trail gat
 
 The 6|7 split remains a documented alternative to the active 4–11 unit. The review corrected the chronology of the argument for the split and recorded why the joined unit remains. Fourteen documented Greek edition disagreements retain their readings alongside the separate WEB Classic alignment. Original reading, split delivery, scholarly review and release remain open.
 
+## 1 Chronicles decision-trail milestone
+
+On 2026-12-14, 1 Chronicles became the fourth book to pass the local decision-trail check. Eight provisional Hebrew anchor units, 203 hard decisions, and 89 contextual qualifications are linked to the campaign index. The independent check verified 49 literal language attachments and 17 written-and-read comparisons. WEB Classic remains a separate alignment witness.
+
+The review restored original arguments, actual escalation questions, and the documented effects of later changes. Two seam comparisons retain conditional local rulings and their strongest rivals. The gate rejected a missing unit, an undocumented boundary reason, an omitted dispute, and a broken pointer. The restored saved files passed. Nine original operations remain unapplied. Wider receiving, source selection, the whole-Bible faithfulness review, and release remain open.
+
 ## Remaining books
 
-Work paused at the November 25, 2026 checkpoint and has since resumed. The same three books remain in review. The separate campaign total is 63 reviewed local research candidates and 1,720 chunks, with zero scholar-ready books.
+2 Chronicles and Ezra remain open for a local candidate map. The eight 1 Chronicles units enter the local candidate index with the scope and holds recorded above.
 
-- **1 Chronicles.** The eight provisional units have verified native endpoint evidence. An independent reviewer has documented 44 hard-decision records and is classifying the remaining original alternatives. Book-level review remains open.
-- **2 Chronicles.** Scoped language review through the preceding passage is documented. The current language reviewer is checking the Josiah account at 34:14–33, including witness differences and preserved context. Book-level review remains open.
-- **Ezra.** Independent literary comparison has reached the restoration and dedication alternatives and is proceeding into Ezra’s commission and return. The attachment of 4:24 and the whole-book strategy remain open.
 
-These counts measure different review tasks. The canonical-order book index counts a book and its chunks only after local acceptance.
+- **2 Chronicles.** The retained language reviewer completed the local source and use checks through 36:10 and is reviewing 36:11–21. Book-level review and actual receiving remain open.
+- **Ezra.** The retained literary reviewer has verified the original alternatives and grouped comparisons through the earlier restoration and dedication work. Review of the next original alternatives is underway. The attachment of 4:24 and the whole-book strategy remain open.
+
+The index identifies the eight provisional 1 Chronicles units separately from the historical 63-book acceptance baseline. Partial review progress for 2 Chronicles and Ezra is tracked separately.
 
 ## Revelation
 
