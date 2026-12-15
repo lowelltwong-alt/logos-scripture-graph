@@ -2,7 +2,7 @@
 
 M9 is a research effort toward an open-source Bible knowledge graph. It develops passage candidates, retains their necessary context, and records competing interpretations and review decisions. It is an unfinished research build. The repository license and each source's terms govern reuse; open-source intent does not establish redistribution permission for every embedded layer.
 
-As of 2026-12-15, **All 66 Protestant Bible books have reversible local research candidate maps covering 1,789 units. Eleven books have passed the local decision-trail check, and zero are scholar-ready.** The 2026-11-25 baseline was 63 reviewed local candidates covering 1,720 units. The next snapshot covered 65 books and 1,774 units, including eight provisional units for 1 Chronicles and 46 for 2 Chronicles. Ezra adds 15 provisional units. The [canonical-order book index](M9_BOOK_INDEX.md) identifies the retained versions. Candidate acceptance is reversible. Production retrieval, public source release, and canonical promotion await separate review. This documentation contains no raw candidate bundles.
+As of 2026-12-15, **All 66 Protestant Bible books have reversible local research candidate maps covering 1,789 units. Twelve books have passed the local decision-trail check, and zero are scholar-ready.** The 2026-11-25 baseline was 63 reviewed local candidates covering 1,720 units. The next snapshot covered 65 books and 1,774 units, including eight provisional units for 1 Chronicles and 46 for 2 Chronicles. Ezra adds 15 provisional units. The [canonical-order book index](M9_BOOK_INDEX.md) identifies the retained versions. Candidate acceptance is reversible. Production retrieval, public source release, and canonical promotion await separate review. This documentation contains no raw candidate bundles.
 
 ## Philemon decision-trail milestone
 
@@ -282,6 +282,10 @@ The ordinary reader keeps all seven retained alternate responses available. For 
 An independent reviewer checked the exact alternate responses, linked ruling contexts and both source modes. Temporarily altered inputs in controlled tests withheld the affected original claim, and restoring them reproduced the ordinary output. Local acceptance remains reversible and the full-Bible faithfulness review is pending.
 
 ## Jonah
+
+Jonah became the twelfth book to pass the local decision-trail gate. The gate verified six selected units, 30 hard decisions, 24 exact opening and closing endpoints across OSHB and WEB Classic, and 64 recorded review events. It rejected four planted faults covering a missing unit, a missing boundary reason, an omitted dispute and a broken evidence pointer.
+
+The trail preserves the frozen seven-scene alternative alongside the later recommendation to read the first crisis as one unit with the required context. The selected six-unit map remains in use for reversible local research. The ending records three distinct sites, the opening of the plant question at 4:9, Jonah’s reply and its WEB layout cue within 4:9, and the start of the final divine speech at 4:10. Two WEB translation notes at 1:6 remain separate from the running text. These notes preserve translation alternatives, and the working Hebrew source remains unchanged. Source questions, appeals, scholarly review, actual receiving and release remain open. Whole-Bible faithfulness review remains pending.
 
 Jonah adds six reviewed local chunks at canonical position 32. The four-scene whole-book map and two mission panels remain available for navigation. The package preserves 48 numbered records on each separate Hebrew and WEB Classic witness, six whole-book maps and 96 directed evidence and context uses.
 
