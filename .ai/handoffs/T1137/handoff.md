@@ -26,13 +26,13 @@
 
 ## Decisions made
 
-- Document the seven local decision-trail passes, including Jude’s eight units and 22 hard decisions. Record the 66-book, 1,789-unit candidate inventory after Ezra’s 15 provisional units. Preserve the earlier 63- and 65-book snapshots and the unresolved scholarly, source, appeal, receiving and release holds.
+- Record eight local decision-trail passes, including Haggai’s five units and 11 hard decisions and Jude’s eight units and 22 hard decisions. Record the 66-book, 1,789-unit candidate inventory after Ezra’s 15 provisional units. Preserve the earlier 63- and 65-book snapshots and the unresolved scholarly, source, appeal, receiving and release holds.
 - Use the existing AI table of contents link and preserve the canonical-order index and historical project counts.
 
 ## Validation run
 
 - A nonauthor checker applied the exact documentation changes in memory against their pinned repository base and checked navigation, status wording, and counts.
-- Hosted validation passed for the preceding five-book documentation head. Hosted validation must be confirmed at the exact head for the Jude and Ezra documentation update.
+- Hosted validation passed for the preceding five-book documentation head. All 17 hosted checks passed at the Jude and Ezra documentation head before the Haggai update. Confirm hosted validation at the exact Haggai documentation head.
 
 ## Known risks
 
