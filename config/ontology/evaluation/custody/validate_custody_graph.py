@@ -56,6 +56,12 @@ Guard checks (T990 baseline guard; every list comes from the pack's baseline blo
  38 the baseline creed nodes match their pinned identity (recension, language, filioque, label, citation); the Latin Filioque text says filioque true
  39 acyclic predicates have no self loop and no cycle
  11b authorOf needs a claimant when the object has more than one author or is an ExtraBiblicalSource
+ 40 (round 2, D1) a claimant is bound to its row: subject, object, evidence or its author; an attribution_basis never binds by itself (own_writing: subject, evidence or author only;
+    reported bases: only a claimant that is not a pending or confirmed creedal body); covers every normative_position edge and every edge of a pending or confirmed body
+ 41 (round 2, D3) an asserted edge without a claimant only on the pack's closed unclaimed_fact_predicates; memberOf with a Communion, Tradition or Party end needs a claimant
+ 4  (round 2) attribution_basis only on a predicate that declares it
+ 14 (round 2, D5) a checked edge cites only held copies, carries assertion_sha256 (sha256 of [s, p, o, claimant, locator]) and USFM quotes are verified inside their ref
+ 36 (round 2, D7) versification is the node's property (default eng), a scripture label starts with its book's label, Book labels are pinned (8), divine-person labels are reserved (24)
 EDGE_FREE and NODE_FREE are empty: every field must be a pack or core term.
 Run: python validate_custody_graph.py
 """
@@ -172,7 +178,13 @@ def osis_problem(nid, node, books, idx):
     ref, cls = node.get("osis_ref"), node.get("class")
     if not isinstance(ref, str) or not ref:
         return "osis_ref missing"
-    bounded = not (set(nid.split(".")[:3]) & NON_WEB_VERSIFICATION)
+    # Round 2 (D7): the numbering comes from data (the node's versification property, default eng), never from a segment of the id. Only eng is
+    # bounded by the held WEB verse index; any other numbering still needs a book in the 66 and positive integers.
+    vers = node.get("versification", "eng")
+    bounded = vers == "eng"
+    seg = nid.split(".")
+    if len(seg) > 1 and seg[1] in (NON_WEB_VERSIFICATION | {"eng"}) and seg[1] != vers:
+        return f"id says {seg[1]} versification but the node says {vers!r}"
     if cls == "Verse":
         return _osis_point_problem(ref, "verse", books, idx, bounded)
     if cls == "Chapter":
@@ -510,6 +522,9 @@ def validate(graph=None, vocab=None, repo=None, provenance=None):
             for r in ("assertion_mode", "evidence_ref"):
                 if r not in req:
                     err["4 pack_predicate_without_" + r].append(p)
+        for dq in ((V.get("baseline") or {}).get("attribution_basis_rules") or {}).get("declared_on_predicates_only") or []:
+            if dq in e and dq not in (pd.get("required_qualifiers") or []) and dq not in (pd.get("allowed_qualifiers") or []):
+                err["4 qualifier_not_declared_on_predicate"].append(f"{eid} {p} carries {dq} but does not declare it")
         if pd.get("time_indexed") and "valid_during" not in e:
             err["4 time_indexed_without_valid_during"].append(f"{eid} {p}")
         for k, v in e.items():
@@ -613,6 +628,7 @@ def _node_identity_checks(nodes, V, repo, err):
             bad = osis_problem(nid, n, books, idx or None)
             if bad:
                 err["36 osis_ref_invalid"].append(f"{nid}: {bad}")
+    B = V.get("baseline") or {}
     labels = defaultdict(set)
     for nid, n in nodes.items():
         lab = n.get("preferred_label")
@@ -620,11 +636,40 @@ def _node_identity_checks(nodes, V, repo, err):
             labels[lab.strip().casefold()].add(nid)
             if lab.strip().casefold().replace(" ", "_") in VERDICT_WORDS:
                 err["7 verdict_label"].append(f"{nid}: {lab}")
+    clash_classes = set(B.get("book_label_clash_classes") or ["Work", "ExtraBiblicalSource"])
+    book_labels = B.get("book_labels") or {}
     for nid, n in nodes.items():
         if n.get("class") == "Book" and isinstance(n.get("preferred_label"), str):
-            clash = sorted(x for x in labels[n["preferred_label"].strip().casefold()] if nodes[x].get("class") != "Book")
+            # only a Work-like node may not share a Book's label; a Person called John does not make the Gospel ambiguous
+            clash = sorted(x for x in labels[n["preferred_label"].strip().casefold()]
+                           if x != nid and nodes[x].get("class") in classes and set(ancestors(classes, nodes[x]["class"])) & clash_classes)
             if clash:
                 err["8 book_label_shared_with_a_non_book"].append(f"{nid} {n['preferred_label']!r} is also the label of {clash}")
+            want = book_labels.get(n.get("osis_ref"))
+            if book_labels and n.get("osis_ref") in books and want is not None and n["preferred_label"] != want:
+                err["8 book_label_not_the_canon_label"].append(f"{nid}: {n['preferred_label']!r}, the canon label is {want!r}")
+    # reserved labels: Father, Son, Holy Spirit and "God the ..." belong to the three baseline divine persons only
+    reserved = {x.casefold() for x in B.get("reserved_divine_labels") or []}
+    divine = set(B.get("divine_persons") or [])
+    for nid, n in nodes.items():
+        lab = n.get("preferred_label")
+        if isinstance(lab, str) and nid not in divine:
+            low = re.sub(r"\s+", " ", lab.strip().casefold())
+            if low in reserved or low.startswith("god the "):
+                err["24 divine_person_label_reserved"].append(f"{nid}: {lab!r} is reserved for {sorted(divine)}")
+    # a Verse, Chapter or ScripturePassage label starts with its book's label (or an alias, or the OSIS book code)
+    aliases = B.get("book_label_aliases") or {}
+    for nid, n in nodes.items():
+        if n.get("class") in ("Verse", "Chapter", "ScripturePassage") and isinstance(n.get("osis_ref"), str) and isinstance(n.get("preferred_label"), str):
+            code = n["osis_ref"].split(".")[0]
+            if code in books and book_labels:
+                ok = [book_labels.get(code, ""), code + "."] + list(aliases.get(code, []))
+                lab = n["preferred_label"]
+                if not any(x and lab.startswith(x) and (len(lab) == len(x) or not lab[len(x)].isalpha()) for x in ok):
+                    err["36 scripture_label_not_its_book"].append(f"{nid}: {lab!r} does not start with {ok[:1]} or {code}.")
+    for nid, n in nodes.items():
+        if n.get("class") == "Verse" and "versification" in n and n["versification"] not in (B.get("versification_values") or [n["versification"]]):
+            err["36 versification_unknown"].append(f"{nid}: {n['versification']!r}")
     for ref, ids in per_osis.items():
         if len(ids) > 1:
             err["8 book_osis_ref_not_unique"].append(f"{ref}: {sorted(ids)}")
@@ -804,7 +849,7 @@ def _check_14(edges, nodes, reproduced, repo, provenance, err):
 
     for e in edges:
         eid, cq, checked = e["id"], e.get("checked_quotes"), e.get("evidence_checked") is True
-        if cq is not None and not checked:
+        if (cq is not None or "assertion_sha256" in e) and not checked:
             err["14 checked_quotes_without_evidence_checked"].append(eid)
         if not checked:
             continue
@@ -815,6 +860,12 @@ def _check_14(edges, nodes, reproduced, repo, provenance, err):
         held = [x for x in evs if nodes.get(x, {}).get("source_access") == "held_copy"]
         if not held:
             err["14 checked_without_held_copy"].append(eid)
+        for x in evs:
+            if x not in held:
+                err["14 checked_edge_cites_evidence_that_is_not_a_held_copy"].append(f"{eid} {x} (unrelated evidence may not ride along on a checked edge)")
+        want = eb.assertion_digest(e["s"], e["p"], e["o"], e.get("claimant"), e.get("locator"))
+        if e.get("assertion_sha256") != want:
+            err["14 assertion_sha256_does_not_match_the_edge"].append(f"{eid}: {e.get('assertion_sha256')!r}")
         if "quote" in e:
             err["14 checked_edge_has_free_quote"].append(f"{eid}: use checked_quotes")
         if not isinstance(cq, list) or not cq:
@@ -837,7 +888,7 @@ def _check_14(edges, nodes, reproduced, repo, provenance, err):
             recs = record_for(ev)
             if not recs:
                 err["14 checked_quote_no_provenance_record"].append(f"{eid}[{i}] {ev} (no held SourceCopy with a manifest reproduces it)")
-            elif not any(eb.verify_quote(r, q["member"], q["quote"], repo, q.get("markup")) for r in recs):
+            elif not any(eb.verify_quote(r, q["member"], q["quote"], repo, q.get("markup"), q.get("ref")) for r in recs):
                 err["14 checked_quote_not_in_archive"].append(f"{eid}[{i}] {ev} {q['member']}: {q['quote'][:40]!r}")
         for ev in held:
             if ev not in covered:
@@ -1016,9 +1067,24 @@ def _guard_checks(graph, V, err, anc, stats=None):
     computed_only = set(B.get("computed_only_keys") or [])
     phrases = [x.lower() for x in B["forbidden_phrases_in_labels_and_notes"]]
     # A phrase ending in ":" is a verdict prefix ("Orthodox: ..."): it matches only at the start of the text, so "Eastern Orthodox: ..." is not a verdict.
+    # Round 2: a phrase is a whole phrase at a word start; it does not fire right after a negation word ("there is no scholarly consensus") or right
+    # after a name word ("Eastern Orthodox teaching").
+    negations = {x.lower() for x in B.get("phrase_negations") or ["no", "not", "without"]}
+    name_prefixes = {x.lower() for x in B.get("phrase_name_prefixes") or []}
+
     def _has_phrase(t):
-        t = t.lower().strip()
-        return any(t.startswith(ph) if ph.endswith(":") else ph in t for ph in phrases)
+        t = re.sub(r"\s+", " ", t.lower().strip())
+        for ph in phrases:
+            if ph.endswith(":"):
+                if t.startswith(ph):
+                    return True
+                continue
+            for m in re.finditer(r"(?<!\w)" + re.escape(ph) + r"(?!\w)", t):
+                prev = re.findall(r"[\w'-]+", t[:m.start()])[-1:]
+                if prev and (prev[0] in negations or prev[0] in name_prefixes):
+                    continue
+                return True
+        return False
     std = B["standing"]
     sr = B["scope_rules"]
     bodies = creedal_bodies(nodes, edges, B, classes)
@@ -1096,6 +1162,8 @@ def _guard_checks(graph, V, err, anc, stats=None):
             continue
         if set(anc(e["s"])) & no_scope_classes:
             continue
+        if set(anc(e["s"])) & set(sr.get("membership_owner_or_reviewed_subject_classes") or []) and e["s"] not in listed and e.get("review_status") != "reviewed":
+            continue   # D4: a Communion or Party joins a tradition only when the owner lists it or the membership itself was reviewed
         memberships[e["s"]].append((e["o"].split(".", 1)[1], e.get("valid_during")))
     authors_of = defaultdict(set)
     for e in edges:
@@ -1133,8 +1201,8 @@ def _guard_checks(graph, V, err, anc, stats=None):
                 stats["pending_standing_rows"] += 1
             vd = nodes.get(e.get("valid_during"), {})
             nbs = [nodes[x]["not_before"] for x in e.get("evidence_ref") or [] if x in nodes and isinstance(nodes[x].get("not_before"), int)]
-            if isinstance(vd.get("not_before"), int) and nbs and vd["not_before"] < max(nbs):
-                err["25 standing_backdated"].append(f"{e['id']} valid from {vd['not_before']} but its evidence is not before {max(nbs)}")
+            if isinstance(vd.get("not_before"), int) and nbs and vd["not_before"] < min(nbs):
+                err["25 standing_backdated"].append(f"{e['id']} valid from {vd['not_before']} but even its earliest evidence is not before {min(nbs)}")
         if cl in nodes and e.get("tradition_scope") is not None:
             ts = e["tradition_scope"]
             cc = set(anc(cl))
@@ -1252,6 +1320,10 @@ def _guard_checks(graph, V, err, anc, stats=None):
         for k, want in pin.items():
             if n.get(k) != want:
                 err["38 creed_identity_differs"].append(f"{cid}.{k}: graph {n.get(k)!r}, pinned {want!r}")
+    for cid in creeds:
+        for k in B["creed"].get("forbidden_node_keys") or []:
+            if cid in nodes and k in nodes[cid]:
+                err["38 creed_node_carries_forbidden_key"].append(f"{cid}.{k}")
     for cid in B["creed"].get("filioque_nodes") or []:
         if cid in nodes and nodes[cid].get("filioque") is not True:
             err["38 filioque_node_not_filioque"].append(cid)
@@ -1287,20 +1359,45 @@ def _guard_checks(graph, V, err, anc, stats=None):
             if x not in state and has_cycle(x):
                 err["39 cycle_in_" + pred].append(x)
                 break
-    # ---- 40 a normative_position claim is tied to its claimant: the claimant is the subject or object, the cited evidence or an author or issuer
-    #      of it, or the edge names an attribution_basis. Otherwise one party's view could be filed under another party's name (Codex "claims reformed").
+    # ---- 40 a claimant is tied to its row (round 2, D1). A claimant is bound when it is the subject or object, the cited evidence or an author or issuer of
+    #      it. attribution_basis does not bind by itself: own_writing binds only when the claimant is the subject, the evidence or an author or issuer of
+    #      it (never merely the object); a reported basis (reported_by_ally, reported_by_opponent, later_attribution, conciliar_record) binds only when
+    #      the claimant is NOT a pending or confirmed creedal body. The test covers every normative_position edge and every edge whose claimant is a
+    #      pending or confirmed body.
     authors = defaultdict(set)
     for e in edges:
         if e["p"] in ("authorOf", "issues", "translatorOf", "editorOf"):
             authors[e["o"]].add(e["s"])
+    rules = B.get("attribution_basis_rules") or {}
+    own_bases, reported = set(rules.get("own_writing_bases") or ["own_writing"]), set(rules.get("reported_bases") or [])
+    body_set = set(creedal_states(nodes, edges, B, classes))
     for e in edges:
         cl = e.get("claimant")
-        if e.get("claim_role") != "normative_position" or not cl or e.get("attribution_basis"):
+        if not cl or not (e.get("claim_role") == "normative_position" or cl in body_set):
             continue
         ev = set(e.get("evidence_ref") or [])
-        if cl in (e["s"], e["o"]) or cl in ev or any(cl in authors.get(x, ()) for x in ev):
+        tied = cl in ev or any(cl in authors.get(x, ()) for x in ev)
+        basis = e.get("attribution_basis")
+        if basis in own_bases:
+            ok = cl == e["s"] or tied
+        elif basis in reported:
+            ok = (cl in (e["s"], e["o"]) or tied or cl not in body_set)
+        else:
+            ok = cl in (e["s"], e["o"]) or tied
+        if not ok:
+            err["40 normative_position_claimant_unbound" if e.get("claim_role") == "normative_position" else "40 body_claimant_unbound"].append(
+                f"{e['id']} claimant {cl} on {e['s']} {e['p']} {e['o']} (attribution_basis {basis})")
+    # ---- 41 an asserted edge without a claimant is allowed only for the pack's closed fact predicates (round 2, D3); memberOf with a Communion,
+    #      Tradition or Party at an end names a body and needs a claimant
+    facts = set(B.get("unclaimed_fact_predicates") or [])
+    mr = B.get("membership_needs_claimant") or {}
+    for e in edges:
+        if e.get("claimant") or e.get("assertion_mode") in ("structural_deterministic", "model_inferred_candidate"):
             continue
-        err["40 normative_position_claimant_unbound"].append(f"{e['id']} claimant {cl} on {e['s']} {e['p']} {e['o']}")
+        if e["p"] not in facts:
+            err["41 unclaimed_edge_outside_the_fact_predicates"].append(f"{e['id']} {e['s']} {e['p']} {e['o']}")
+        elif mr and e["p"] == mr.get("predicate") and (set(anc(e["s"])) | set(anc(e["o"]))) & set(mr.get("endpoint_classes") or []):
+            err["41 membership_of_a_body_without_claimant"].append(e["id"])
     # ---- 11b authorOf needs a claimant when contested or when the work is an ExtraBiblicalSource
     n_auth = Counter(e["o"] for e in edges if e["p"] == "authorOf")
     for e in edges:

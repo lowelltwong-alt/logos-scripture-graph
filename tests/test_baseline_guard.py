@@ -146,7 +146,7 @@ def test_T3_a_standing_needs_a_creedal_claimant_with_a_pending_or_confirmed_rece
     states = validator.creedal_states(graph["nodes"], graph["edges"], baseline, vocab["classes"])
     assert set(states.values()) == {"pending_owner_confirmation"} and validator.creedal_state(states, LDS) == "not_creedal"
     assert validator.validate(graph, vocab)["pending_standing_rows"] == len(standing)
-    e0 = next(e for e in standing if e["p"] == "receives")
+    e0 = standing[0]   # round 2: the only committed standing row is the Eastern Orthodox rejection of the Eutychian position
     r = _one(graph, s=e0["claimant"], p="receives", o=CREED)
     assert r["review_status"] == "review_pending" and r["claimant"] == e0["claimant"] and r["reception_status"] == "received"
     assert all(graph["nodes"][x]["class"] in ("CreedalText", "Decree") for x in r["evidence_ref"])
@@ -158,7 +158,8 @@ def test_T3_a_standing_needs_a_creedal_claimant_with_a_pending_or_confirmed_rece
 
 def test_communions_without_their_own_creed_evidence_are_not_creedal_tested(graph, vocab, baseline):
     bodies = validator.creedal_bodies(graph["nodes"], graph["edges"], baseline, vocab["classes"])
-    assert bodies == {"communion.catholic_church", "communion.eastern_orthodox", "communion.oriental_orthodox", "tradition.lutheran", "tradition.reformed"}
+    # round 2 (data 1): the Oriental Orthodox edge no longer cites the creed itself and is unreviewed, so the body is listed (pending) but outside the creedal test
+    assert bodies == {"communion.catholic_church", "communion.eastern_orthodox", "tradition.lutheran", "tradition.reformed"}
     for b in ("communion.church_of_the_east", "communion.ethiopian_orthodox", LDS):
         assert not [e for e in graph["edges"] if e["s"] == b and e.get("doctrinal_standing")]
 
@@ -171,7 +172,7 @@ def test_F1_baseline_marker_on_the_lds_position(graph, vocab):
 
 
 def test_F2_orthodox_core_without_a_claimant(graph, vocab):
-    _caught(graph, vocab, lambda g: _one(g, s="communion.eastern_orthodox", p="receives", o="dp.one_incarnate_nature").pop("claimant"), "19 standing_missing_claimant")
+    _caught(graph, vocab, lambda g: _one(g, s="communion.eastern_orthodox", p="rejects", o="dp.humanity_absorbed_one_nature_after_union").pop("claimant"), "19 standing_missing_claimant")
 
 
 def _lds_orthodox_core(g, scope):
@@ -362,6 +363,9 @@ def test_creedal_list_is_owner_gated_and_pending(graph, baseline, vocab):
     assert t["review_status"] == ["reviewed", "review_pending"]
     for b in t["fixture_pending_bodies"]:
         r = _one(graph, s=b, p="receives", o=CREED)
+        if b == "communion.oriental_orthodox":   # round 2 (data 1): no Oriental Orthodox creedal text is held, so the edge is unreviewed and outside the creedal test
+            assert r["review_status"] == "unreviewed" and r["needs_review"] is True and CREED not in r["evidence_ref"]
+            continue
         assert r["review_status"] == "review_pending" and r["needs_review"] is True and "reviewed_at" not in r
         assert r["reviewer_ref"] == "none; builder fixture, awaiting owner (OD-6)"
 

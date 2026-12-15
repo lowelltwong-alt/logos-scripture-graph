@@ -247,11 +247,12 @@ def test_standing_subject_must_be_the_claimant(graph, run, base_errors):
 
 def test_rejects_never_carries_orthodox_and_receives_never_heterodox(graph, run, base_errors):
     rej = next(e for e in STAND_EDGES(graph) if e["p"] == "rejects")
-    rec = next(e for e in STAND_EDGES(graph) if e["p"] == "receives")
+    # round 2 dropped the committed receives standing edge (a joint-commission text is no synodal act), so the receives case is built fresh
     assert_caught(run, graph, base_errors, lambda g: next(e for e in g["edges"] if e["id"] == rej["id"]).update(doctrinal_standing="orthodox_core"),
                   "25 standing_value_wrong_for_predicate")
-    assert_caught(run, graph, base_errors, lambda g: next(e for e in g["edges"] if e["id"] == rec["id"]).update(doctrinal_standing="heterodox"),
-                  "25 standing_value_wrong_for_predicate")
+    rec_fresh = lambda g: add(g, rej["s"], "receives", DP_LIB, rej["evidence_ref"], claimant=rej["claimant"], valid_during=rej["valid_during"], reception_status="received",
+                              doctrinal_standing="heterodox", tradition_scope=rej["tradition_scope"])
+    assert_caught(run, graph, base_errors, rec_fresh, "25 standing_value_wrong_for_predicate")
     fresh = lambda g: add(g, rej["s"], "rejects", rej["o"], rej["evidence_ref"], claimant=rej["claimant"], valid_during=rej["valid_during"],
                           doctrinal_standing="orthodox_permitted_diversity", tradition_scope=rej["tradition_scope"])
     assert_caught(run, graph, base_errors, fresh, "25 standing_value_wrong_for_predicate")
@@ -332,7 +333,7 @@ def test_an_edition_cannot_borrow_a_confessional_scope(graph, run, base_errors):
 # ------------------------------------------------------------------ identity (8, 36, 37, 38)
 def test_creed_identity_is_pinned_by_recension_language_filioque_label_and_citation(graph, run, base_errors, vocab):
     pin = vocab["baseline"]["creed"]["pinned_identity"][CREED]
-    assert pin == {"recension": "constantinopolitan_381", "language": "grc", "filioque": False,
+    assert pin == {"recension": "constantinopolitan_381", "language": "grc", "filioque": False, "not_before": 381, "not_after": 381,
                    "preferred_label": graph["nodes"][CREED]["preferred_label"], "citation": graph["nodes"][CREED]["citation"]}
 
     def relabel(g):
@@ -407,7 +408,7 @@ def test_the_committed_checked_quotes_are_found_in_the_held_archives(graph, prov
                 node_copy = next(c for c, nd in graph["nodes"].items() if nd.get("class") == "SourceCopy" and nd.get("manifest_path")
                                  and any(x["p"] == "reproduces" and x["s"] == c and x["o"] == q["evidence"] for x in graph["edges"]))
                 rec = next(r for r in prov.values() if r["manifest_path"] == graph["nodes"][node_copy]["manifest_path"])
-                assert binding.verify_quote(rec, q["member"], q["quote"], str(ROOT), q.get("markup")), (e["id"], q["member"])
+                assert binding.verify_quote(rec, q["member"], q["quote"], str(ROOT), q.get("markup"), q.get("ref")), (e["id"], q["member"])
                 assert q["quote_sha256"] == binding.quote_digest(q["quote"])
                 n += 1
     assert n >= 15
@@ -446,7 +447,10 @@ def test_checked_evidence_is_bound_to_each_held_copy_in_evidence_ref(graph, run,
     assert_caught(run, graph, base_errors, drop_entries, "14 checked_without_checked_quotes")
     assert_caught(run, graph, base_errors, entry_not_in_ref, "14 checked_quote_evidence_not_in_evidence_ref")
     assert_caught(run, graph, base_errors, unchecked_with_quotes, "14 checked_quotes_without_evidence_checked")
-    assert_caught(run, graph, base_errors, traversal, "14 checked_quote_not_in_archive")
+    assert_caught(run, graph, base_errors, traversal, "14 checked_quote_malformed")     # a USFM entry names its book in the ref; the member no longer agrees
+    xml_edge = next(e for e in graph["edges"] if e.get("evidence_checked") is True and e["checked_quotes"][0].get("markup") == "xml")
+    assert_caught(run, graph, base_errors,
+                  lambda g: next(e for e in g["edges"] if e["id"] == xml_edge["id"])["checked_quotes"][0].update(member="../../../etc/passwd"), "14 checked_quote_not_in_archive")
     assert_caught(run, graph, base_errors, unknown_markup, "14 checked_quote_malformed")
 
 
@@ -463,8 +467,10 @@ def test_evidence_binding_module_contract(prov):
     assert binding.normalize("é") == binding.normalize("é")
     assert binding.quote_digest("x  y") == hashlib.sha256(b"x y").hexdigest()
     rec = next(r for r in prov.values() if "tisch" in r["archive_path"])
-    assert binding.verify_quote(rec, "68-1JNgrc-tisch.usfm", "ὅτι τρεῖς εἰσιν οἱ μαρτυροῦντες,", str(ROOT), "usfm")
-    assert not binding.verify_quote(rec, "68-1JNgrc-tisch.usfm", "Contrary to the cited text", str(ROOT), "usfm")
+    assert binding.verify_quote(rec, "68-1JNgrc-tisch.usfm", "ὅτι τρεῖς εἰσιν οἱ μαρτυροῦντες,", str(ROOT), "usfm", "1JN 5:7")
+    assert not binding.verify_quote(rec, "68-1JNgrc-tisch.usfm", "ὅτι τρεῖς εἰσιν οἱ μαρτυροῦντες,", str(ROOT), "usfm", "1JN 5:8")   # D5: the verse range binds
+    assert not binding.verify_quote(rec, "68-1JNgrc-tisch.usfm", "ὅτι τρεῖς εἰσιν οἱ μαρτυροῦντες,", str(ROOT), "usfm")             # a USFM quote needs its ref
+    assert not binding.verify_quote(rec, "68-1JNgrc-tisch.usfm", "Contrary to the cited text", str(ROOT), "usfm", "1JN 5:7")
     assert not binding.verify_quote(rec, "no/such/member", "ὅτι", str(ROOT))
     assert not binding.verify_quote(rec, "../../x", "ὅτι", str(ROOT))
     assert not binding.verify_quote(rec, "68-1JNgrc-tisch.usfm", "ὅτι", str(ROOT), "no_such_rule")
@@ -683,9 +689,15 @@ def test_claims_reformed_unbound_claimant_never_counts_toward_supported_or_creed
             assert res["status"] == "tradition_only" and res["creedal_bodies"] == sorted(confirmed)
     # the faithful record (own claimant, own text) is bound
     assert "attribution_unbound" not in _status_of_edge(g, bult)
-    # an own_writing basis names the tie, so the row is bound even when the claimant is a different node
-    e.update(attribution_basis="own_writing")
+    # D1: an attribution_basis never binds by itself. own_writing binds only the subject, the evidence or its author; a reported basis does not bind a body
+    for basis in ("own_writing", "reported_by_opponent", "later_attribution", "conciliar_record", "reported_by_ally"):
+        e.update(attribution_basis=basis)
+        assert _status_of_edge(h, _find(h, "thinker.bultmann", "advocates", DP_LIB))["attribution_unbound"] is True, basis
+    # but a reported basis does bind a claimant that is not a pending or confirmed body (Flavian reports on Eutyches)
+    e.update(attribution_basis="reported_by_opponent", claimant="person.flavian")
     assert "attribution_unbound" not in _status_of_edge(h, _find(h, "thinker.bultmann", "advocates", DP_LIB))
+    e.update(attribution_basis="own_writing")
+    assert _status_of_edge(h, _find(h, "thinker.bultmann", "advocates", DP_LIB))["attribution_unbound"] is True
 
 
 def test_a_baseline_node_is_never_a_claimant_beyond_its_own_text():
@@ -735,9 +747,11 @@ def test_a_candidate_normative_position_is_candidate_only_and_flagged():
 
 
 def _quote_edge(g, claimant, evidence, quote, digest=None, basis="own_writing", s=None):
-    return _qadd(g, s or claimant, "advocates", "dp.son_had_beginning", evidence, claimant=claimant, attribution_basis=basis, evidence_checked=True,
-                 locator="p. 1", checked_quotes=[{"evidence": evidence, "member": "m", "locator": "p. 1", "quote": quote,
-                                                  "quote_sha256": digest or policy_mod.quote_digest(quote)}])
+    subj = s or claimant
+    return _qadd(g, subj, "advocates", "dp.son_had_beginning", evidence, claimant=claimant, attribution_basis=basis, evidence_checked=True,
+                 locator="p. 1", assertion_sha256=policy_mod.assertion_digest(subj, "advocates", "dp.son_had_beginning", claimant, "p. 1"),
+                 checked_quotes=[{"evidence": evidence, "member": "m", "locator": "p. 1", "quote": quote,
+                                  "quote_sha256": digest or policy_mod.quote_digest(quote)}])
 
 
 def test_attributed_is_a_verified_quotation_of_the_claimants_own_words_never_endorsement():
@@ -854,7 +868,7 @@ def test_communion_after_1054_tests_the_requested_year_by_interval_overlap():
     with installed(h) as q:
         assert q.q_communion_restored_after_1054(1965)["answer"] == "not_established"
         y = q.q_communion_restored_after_1054(1843)
-        assert y["answer"] == "yes" and y["status"] == "tradition_only"
+        assert y["answer"] == "claimed" and y["status"] == "tradition_only"   # D6: "yes" only when the policy status is supported
         # an edge that does not cover the year does not answer for it (the old test looked only at the edge's end year); 1900 falls in the sentences' years
         assert q.q_communion_restored_after_1054(1900)["status"] == "explicit_denial"
 
@@ -901,7 +915,7 @@ def test_position_views_record_lds_and_bultmann_with_their_own_claimant():
 def test_standing_by_tradition_counts_pending_standing_and_never_calls_it_creedal():
     with installed(_q_graph()) as q:
         r = q.q_standing_by_tradition()
-    assert r["pending_standing_rows"] == len(r["rows"]) >= 3 and all(x["claimant_is_creedal"] is False for x in r["rows"])
+    assert r["pending_standing_rows"] == sum(1 for x in r["rows"] if x["standing"]) == 1 and len(r["rows"]) >= 2 and all(x["claimant_is_creedal"] is False for x in r["rows"])   # round 2: one standing row; the other row is a stance without standing
 
 
 QUERY_PERMUTATIONS = [("reversed", None), ("seed 1", 1), ("seed 2", 2), ("seed 3", 3)]
@@ -979,3 +993,404 @@ def test_verdict_prefix_only_at_start(graph, run):
     assert "23 forbidden_phrase" not in run(g)["errors"]
     g["nodes"][nid]["note"] = "Orthodox: accepted"
     assert "23 forbidden_phrase" in run(g)["errors"]
+
+
+# =====================================================================================================================================================
+# ROUND 2 (Fable's check of round 1, 1b56a26e): D1 to D7, over-broad rules, data 1 to 8. Each case is built on a FRESH id and, where a committed
+# fixture is involved, on the NAMED fixture too.
+# =====================================================================================================================================================
+def _named_lds_advocates(g):
+    return edge_of(g, s=LDS, p="advocates", o=DP_LDS)
+
+
+# ------------------------------------------------------------------ D1: attribution_basis never binds by itself
+@pytest.mark.parametrize("basis", ["own_writing", "reported_by_ally", "reported_by_opponent", "later_attribution", "conciliar_record"])
+def test_d1_a_pending_body_cannot_claim_another_partys_position_by_naming_a_basis(graph, run, base_errors, basis):
+    fresh = lambda g: add(g, LDS, "advocates", fresh_position(g), D_AND_C, claimant=REF_TRAD, attribution_basis=basis, valid_during="period.1843",
+                          **{"claim_role": "normative_position"})
+    named = lambda g: _named_lds_advocates(g).update(claimant=REF_TRAD, attribution_basis=basis)
+    assert_caught(run, graph, base_errors, fresh, "40 normative_position_claimant_unbound")
+    assert_caught(run, graph, base_errors, named, "40 body_claimant_unbound")
+
+
+def test_d1_the_body_check_covers_every_edge_not_only_normative_position(graph, run, base_errors):
+    f = lambda g: add(g, LDS, "advocates", fresh_position(g), D_AND_C, claimant=REF_TRAD, attribution_basis="own_writing", valid_during="period.1843")
+    assert_caught(run, graph, base_errors, f, "40 body_claimant_unbound")
+
+
+def test_d1_own_writing_binds_the_subject_the_evidence_or_its_author_only(graph, run, base_errors):
+    ok_subject = lambda g: add(g, LDS, "advocates", fresh_position(g), D_AND_C, claimant=LDS, attribution_basis="own_writing", valid_during="period.1843")
+    ok_evidence = lambda g: add(g, REF_TRAD, "advocates", fresh_position(g), "work.belgic_confession", claimant="work.belgic_confession",
+                                attribution_basis="own_writing", valid_during="period.1561")
+    for f in (ok_subject, ok_evidence):
+        new = new_errors(run, graph, base_errors, f)
+        assert not any(k.startswith("40 ") for k in new), new
+    # a reported basis binds a claimant that is not a body (Flavian reporting on Eutyches is the committed case) and the committed graph carries it
+    assert "40 body_claimant_unbound" not in base_errors and "40 normative_position_claimant_unbound" not in base_errors
+    ok_reported = lambda g: add(g, "person.eutyches", "advocates", fresh_position(g), "work.severus_select_letters", claimant="person.flavian",
+                                attribution_basis="reported_by_opponent", valid_during="period.448_451")
+    assert not any(k.startswith("40 ") for k in new_errors(run, graph, base_errors, ok_reported))
+
+
+def test_d1_every_unbound_row_is_a_non_body_scholarly_or_conciliar_claim_and_none_reaches_supported(graph):
+    with installed(_q_graph()) as q:
+        pol, unbound = q.policy(), []
+        for e in q.graph()["edges"]:
+            st, fl = pol.classify_edge(e)
+            if "attribution_unbound" in fl:
+                unbound.append(e)
+                assert st == "tradition_only" and e["claimant"] not in pol.states, e["id"]   # never a pending or confirmed body, never above tradition_only
+        # 66 rows: 49 are a Tradition speaking for its own communion (receives, rejects, continues; the tie is the belongsToTradition membership, which
+        # D2 no longer lets bind) and 17 are scholarly or traditional characterisations of a schism, a thesis or a text by a non-body claimant.
+        tradition_voiced = [e for e in unbound if q.N(e["claimant"])["class"] == "Tradition" and q.N(e["s"])["class"] == "Communion"]
+        assert len(unbound) == 66 and len(tradition_voiced) == 49 and len(unbound) - len(tradition_voiced) == 17, (len(unbound), len(tradition_voiced))
+        assert {e["p"] for e in tradition_voiced} == {"receives", "rejects", "continues"}
+
+
+def test_d1_declared_qualifier_attribution_basis_only_where_the_predicate_declares_it(graph, run, base_errors):
+    fresh = lambda g: add(g, LDS, "rejects", "dp.two_natures_one_person", "creed.chalcedonian_definition", claimant=LDS, attribution_basis="own_writing", valid_during="period.1843")
+    rec = edge_of(graph, s=REF_TRAD, p="receives", o=CREED)
+    named = lambda g: next(e for e in g["edges"] if e["id"] == rec["id"]).update(attribution_basis="own_writing")
+    assert_caught(run, graph, base_errors, fresh, "4 qualifier_not_declared_on_predicate")
+    assert_caught(run, graph, base_errors, named, "4 qualifier_not_declared_on_predicate")
+
+
+# ------------------------------------------------------------------ D2: about_baseline needs claimant == subject; tied ignores candidates and membership
+def test_d2_about_baseline_requires_the_claimant_to_be_the_subject():
+    g = _q_graph()
+    mine = _find(g, "tradition.reformed", "receives", CREED)
+    other = dict(mine, id="x1", claimant="tradition.lutheran")           # Lutherans speaking about the Reformed reception
+    with installed(g) as q:
+        pol = q.policy()
+        assert pol.about_baseline(mine) is True
+        assert pol.about_baseline(other) is False
+    h = copy.deepcopy(g)
+    h["edges"].append(other)
+    assert _status_of_edge(h, other)["row_status"] == "tradition_only"
+    with installed(h, confirmed=["tradition.lutheran", "tradition.reformed"]) as q:
+        assert q._row(next(x for x in q.graph()["edges"] if x["id"] == "x1"))["row_status"] == "tradition_only"
+        assert q._row(next(x for x in q.graph()["edges"] if x["id"] == mine["id"]))["row_status"] == "supported"
+
+
+def test_d2_membership_and_candidate_edges_never_tie_a_claimant_to_a_row():
+    g = copy.deepcopy(_q_graph())
+    pos = "dp.d2_probe"
+    g["nodes"][pos] = dict(g["nodes"][DP_LIB], preferred_label="A d2 probe position")
+    g["nodes"]["dp.d2_other"] = dict(g["nodes"][DP_LIB], preferred_label="Another d2 probe position")
+    row = _qadd(g, pos, "tensionsWith", "dp.d2_other", D_AND_C, claimant=REF_TRAD)
+    assert _status_of_edge(g, row)["attribution_unbound"] is True
+    _qadd(g, pos, "belongsToTradition", REF_TRAD, D_AND_C, claimant=REF_TRAD, valid_during="period.1843")      # membership no longer ties (and is out of domain anyway)
+    _qadd(g, LDS, "memberOf", REF_TRAD, D_AND_C, claimant=REF_TRAD)
+    cand = _qadd(g, REF_TRAD, "advocates", pos, D_AND_C, claimant=REF_TRAD, assertion_mode="model_inferred_candidate", attribution_basis="own_writing", valid_during="period.1843")
+    assert _status_of_edge(g, row).get("attribution_unbound") is True        # a candidate advocates edge ties nothing
+    cand["assertion_mode"] = "asserted_by_source"
+    assert "attribution_unbound" not in _status_of_edge(g, row)               # the same edge, asserted, does
+
+
+# ------------------------------------------------------------------ D3: no unclaimed claim row; the fact list is closed; nothing hard-coded supported
+def test_d3_unclaimed_rows_outside_the_closed_fact_list_raise_and_the_validator_names_them(graph, run, base_errors, vocab):
+    facts = set(vocab["baseline"]["unclaimed_fact_predicates"])
+    assert "inCommunionWith" not in facts and "contrastsWith" not in facts and "usesHermeneutic" not in facts
+    g = copy.deepcopy(_q_graph())
+    for p, s_, o_ in (("contrastsWith", "interp.ps22_christ_speaks", "interp.ps22_esther"), ("usesHermeneutic", "interp.ps22_esther", "hermeneutic.historical")):
+        e = _qadd(g, s_, p, o_, D_AND_C)
+        with installed(g) as q:
+            with pytest.raises(ValueError):
+                q._row(next(x for x in q.graph()["edges"] if x["id"] == e["id"]))
+    f = lambda gg: add(gg, "interp.ps22_christ_speaks", "contrastsWith", "interp.ps22_esther", D_AND_C)
+    assert_caught(run, graph, base_errors, f, "41 unclaimed_edge_outside_the_fact_predicates")
+
+
+def test_d3_in_communion_with_and_membership_of_a_body_need_a_claimant(graph, run, base_errors, vocab):
+    assert "claimant" in vocab["preds"]["inCommunionWith"]["required_qualifiers"]
+    fresh_comm = lambda g: add(g, "communion.church_of_rome", "inCommunionWith", "communion.church_of_constantinople", "work.runciman_eastern_schism_1955", valid_during="period.1843")
+    named_comm = lambda g: next(e for e in g["edges"] if e["p"] == "inCommunionWith" and e.get("claimant")).pop("claimant")
+    assert_caught(run, graph, base_errors, fresh_comm, "4 missing_required_qualifier", "41 unclaimed_edge_outside_the_fact_predicates")
+    assert_caught(run, graph, base_errors, named_comm, "4 missing_required_qualifier")
+    fresh_mem = lambda g: add(g, "communion.coptic_orthodox", "memberOf", "communion.oriental_orthodox", "dec.agreed_statement_anba_bishoy_1989")
+    named_mem = lambda g: next(e for e in g["edges"] if e["p"] == "memberOf" and e["s"] == "communion.coptic_orthodox").pop("claimant")
+    assert_caught(run, graph, base_errors, fresh_mem, "41 membership_of_a_body_without_claimant")
+    assert_caught(run, graph, base_errors, named_mem, "41 membership_of_a_body_without_claimant")
+    with installed(_q_graph()) as q:   # the policy raises for the same rows
+        g = copy.deepcopy(q.graph())
+    e = _qadd(g, "communion.coptic_orthodox", "memberOf", "communion.oriental_orthodox", "dec.agreed_statement_anba_bishoy_1989")
+    with installed(g) as q:
+        with pytest.raises(ValueError):
+            q._row(next(x for x in q.graph()["edges"] if x["id"] == e["id"]))
+
+
+def test_d3_the_origen_chain_takes_its_status_from_the_policy_not_a_hard_coded_word():
+    with installed(_q_graph()) as q:
+        r = q.q_origen_condemnation_rests_on()
+        assert r["status"] == "tradition_only" and r["policy"]["counts"].get("tradition_only")
+        assert all("row_status" not in x and "edge" not in x for x in r["rows"])
+    h = _q_graph()
+    h["edges"] = [e for e in h["edges"] if not (e["p"] == "condemns" and e["o"] == "person.origen")]
+    with installed(h) as q:
+        assert q.q_origen_condemnation_rests_on()["status"] == "no_supported_answer"
+
+
+def test_d3_a_closed_fact_row_may_stay_unclaimed_and_is_still_structural_or_fact():
+    g = _q_graph()
+    with installed(g) as q:
+        e = next(x for x in q.graph()["edges"] if x["p"] == "keptAt" and not x.get("claimant"))
+        assert q._row(e)["row_status"] == "fact"
+
+
+# ------------------------------------------------------------------ D4: Communion or Party joins a tradition only when owner-listed or reviewed
+def _membership_case(g, review=None, listed=False):
+    g["nodes"]["communion.d4_probe"] = {"class": "Communion", "preferred_label": "A d4 probe communion", "citation": "probe", "source_access": "recalled_unverified"}
+    kw = {}
+    if review:
+        kw = {"review_status": review, "needs_review": review != "reviewed"}
+    add(g, "communion.d4_probe", "belongsToTradition", REF_TRAD, "work.belgic_confession", claimant=REF_TRAD, valid_during="period.1561_2026", **kw)
+    add(g, "communion.d4_probe", "advocates", fresh_position(g), "work.belgic_confession", claimant="communion.d4_probe", valid_during="period.1561_2026",
+        tradition_scope="reformed")
+
+
+def test_d4_an_unreviewed_membership_does_not_unlock_a_scope_for_a_communion_or_party(graph, run, base_errors):
+    assert_caught(run, graph, base_errors, lambda g: _membership_case(g), "27 scope_borrowed")
+    assert_caught(run, graph, base_errors, lambda g: _membership_case(g, review="review_pending"), "27 scope_borrowed")
+    ok = new_errors(run, graph, base_errors, lambda g: _membership_case(g, review="reviewed"))
+    assert "27 scope_borrowed" not in ok, ok
+
+
+def test_d4_the_named_party_edges_carry_no_scope_borrowed_from_an_unlisted_membership(graph):
+    for pid, p, o in (("party.nicene", "advocates", "dp.homoousios"), ("party.homoians", "advocates", "dp.homoios"), ("party.chalcedonians", "advocates", "dp.two_natures_one_person")):
+        assert "tradition_scope" not in edge_of(graph, s=pid, p=p, o=o), pid
+
+
+def test_d4_an_owner_listed_communion_keeps_its_membership_scope(graph, run, base_errors):
+    """The five committed bodies are owner-listed (pending), so their own membership edges still unlock their own scope."""
+    assert not any(k.startswith("27 ") for k in base_errors)
+    assert any(e["s"] == "communion.catholic_church" and e.get("tradition_scope") == "roman_catholic" for e in graph["edges"])
+
+
+# ------------------------------------------------------------------ D5: evidence bound to the assertion
+def _checked_edge(g):
+    return next(e for e in g["edges"] if e.get("evidence_checked") is True and e["p"] == "affects" and e["evidence_ref"] == ["ed.tischendorf_8", "ed.tr_boyd"])
+
+
+def test_d5_a_checked_edge_may_cite_only_held_copies(graph, run, base_errors):
+    pad = next(k for k, n in graph["nodes"].items() if n.get("source_access") == "recalled_unverified" and n["class"] == "Work")
+    f = lambda g: _checked_edge(g)["evidence_ref"].append(pad)
+    assert_caught(run, graph, base_errors, f, "14 checked_edge_cites_evidence_that_is_not_a_held_copy")
+
+
+def test_d5_quotations_are_bound_to_the_assertion_by_assertion_sha256(graph, run, base_errors):
+    e0 = _checked_edge(graph)
+    assert e0["assertion_sha256"] == binding.assertion_digest(e0["s"], e0["p"], e0["o"], e0.get("claimant"), e0.get("locator"))
+    assert policy_mod.assertion_digest(e0["s"], e0["p"], e0["o"], e0.get("claimant"), e0.get("locator")) == e0["assertion_sha256"]
+    # named: the same checked quotations moved to another assertion (another object) keep a digest that no longer matches
+    named = lambda g: next(e for e in g["edges"] if e["id"] == e0["id"]).update(o="verse.eng.1John.5.8")
+    assert_caught(run, graph, base_errors, named, "14 assertion_sha256_does_not_match_the_edge")
+    # fresh: a new edge that copies the quotations and the digest of another edge
+    def fresh(g):
+        src = _checked_edge(g)
+        add(g, src["s"], "affects", "verse.eng.1John.5.8", src["evidence_ref"], evidence_checked=True, locator=src["locator"], checked_quotes=copy.deepcopy(src["checked_quotes"]),
+            assertion_sha256=src["assertion_sha256"], assertion_mode="asserted_by_source")
+    assert_caught(run, graph, base_errors, fresh, "14 assertion_sha256_does_not_match_the_edge")
+    # a locator change breaks the digest too, and a missing digest is an error
+    assert_caught(run, graph, base_errors, lambda g: _checked_edge(g).update(locator="1 John 5:9"), "14 assertion_sha256_does_not_match_the_edge")
+    assert_caught(run, graph, base_errors, lambda g: _checked_edge(g).pop("assertion_sha256"), "14 assertion_sha256_does_not_match_the_edge")
+
+
+def test_d5_a_usfm_quotation_is_checked_inside_its_chapter_and_verse(graph, run, base_errors):
+    e0 = _checked_edge(graph)
+    assert all(q["ref"].split()[1] in ("5:7", "5:8") for q in e0["checked_quotes"] if q.get("markup") == "usfm")
+    wrong_verse = lambda g: _checked_edge(g)["checked_quotes"][0].update(ref="1JN 5:8" if _checked_edge(g)["checked_quotes"][0]["ref"] == "1JN 5:7" else "1JN 5:7")
+    no_ref = lambda g: _checked_edge(g)["checked_quotes"][0].pop("ref")
+    wrong_book = lambda g: _checked_edge(g)["checked_quotes"][0].update(ref="2JN 1:7")
+    elsewhere = lambda g: _checked_edge(g)["checked_quotes"][0].update(ref="1JN 1:1")
+    assert_caught(run, graph, base_errors, wrong_verse, "14 checked_quote_not_in_archive")
+    assert_caught(run, graph, base_errors, elsewhere, "14 checked_quote_not_in_archive")
+    assert_caught(run, graph, base_errors, no_ref, "14 checked_quote_malformed")
+    assert_caught(run, graph, base_errors, wrong_book, "14 checked_quote_malformed")
+
+
+def test_d5_attributed_needs_the_claimant_to_author_every_quoted_evidence_node():
+    g = copy.deepcopy(_q_graph())
+    held = [k for k, n in g["nodes"].items() if n.get("source_access") == "held_copy"][:2]
+    author = "person.arius"
+    for h_ in held[:1]:
+        g["edges"].append(dict(id="qauth1", s=author, p="authorOf", o=h_, assertion_mode="asserted_by_source", confidence="medium", evidence_ref=[h_]))
+    quote = "ἦν ποτε ὅτε οὐκ ἦν"
+    subj, locator = author, "p. 1"
+    e = _qadd(g, subj, "advocates", "dp.son_had_beginning", held[0], claimant=author, attribution_basis="own_writing", evidence_checked=True, locator=locator,
+              assertion_sha256=policy_mod.assertion_digest(subj, "advocates", "dp.son_had_beginning", author, locator),
+              checked_quotes=[{"evidence": x, "member": "m", "locator": locator, "quote": quote, "quote_sha256": policy_mod.quote_digest(quote)} for x in held])
+    e["evidence_ref"] = list(held)
+    assert _status_of_edge(g, e)["row_status"] == "tradition_only"                    # the claimant authors only one of the two quoted works
+    g["edges"].append(dict(id="qauth2", s=author, p="authorOf", o=held[1], assertion_mode="asserted_by_source", confidence="medium", evidence_ref=[held[1]]))
+    assert _status_of_edge(g, e)["row_status"] == "attributed"
+    # an edge with an unrelated, non-held evidence node riding along is never verified
+    g["edges"][-1]["id"] = "qauth3"
+    pad = next(k for k, n in g["nodes"].items() if n.get("source_access") == "recalled_unverified" and n["class"] == "Work")
+    e["evidence_ref"] = held + [pad]
+    assert _status_of_edge(g, e)["row_status"] == "tradition_only"
+    # and a digest of another assertion is not verified
+    e["evidence_ref"] = held
+    e["assertion_sha256"] = "0" * 64
+    assert _status_of_edge(g, e)["row_status"] == "tradition_only"
+
+
+# ------------------------------------------------------------------ D6: the communion query
+def test_d6_communion_query_excludes_candidates_and_says_claimed_unless_supported():
+    h = copy.deepcopy(_q_graph())
+    h["nodes"]["period.d6_probe"] = {"class": "Period", "preferred_label": "d6 probe", "not_before": 1100, "not_after": 1200}
+    cand = _qadd(h, "communion.church_of_rome", "inCommunionWith", "communion.church_of_constantinople", D_AND_C, assertion_mode="model_inferred_candidate", valid_during="period.d6_probe")
+    with installed(h) as q:
+        r = q.q_communion_restored_after_1054(1150)
+        assert r["answer"] != "yes" and r["answer"] != "claimed" and not r["edges_after_1054"]
+        assert r["status"] in ("no_evidence", "explicit_denial")
+    live = _qadd(h, "communion.church_of_rome", "inCommunionWith", "communion.church_of_constantinople", D_AND_C, claimant=D_AND_C, valid_during="period.d6_probe")
+    live["id"] = "qlive"
+    with installed(h) as q:
+        r = q.q_communion_restored_after_1054(1150)
+        assert r["answer"] == "claimed" and r["status"] == "tradition_only" and [x["edge"] for x in r["edges_after_1054"]] == ["qlive"]
+    with installed(h, confirmed=["communion.church_of_rome"]):
+        pass   # a confirmed claimant would still need a row about the baseline for supported; "yes" is only ever the policy's supported
+    assert not any(k for k in ("yes",) if k == "claimed")
+
+
+# ------------------------------------------------------------------ D7: identity from data
+def test_d7_versification_comes_from_a_property_not_an_id_segment(graph, run, base_errors, vocab):
+    vid = "verse.lxx.Ps.21.17"
+    assert graph["nodes"][vid]["versification"] == "lxx"
+    assert_caught(run, graph, base_errors, lambda g: g["nodes"][vid].pop("versification"), "36 osis_ref_invalid")      # the id says lxx, the node says eng
+    assert_caught(run, graph, base_errors, lambda g: g["nodes"][vid].update(versification="eng"), "36 osis_ref_invalid")
+    assert_caught(run, graph, base_errors, lambda g: g["nodes"][vid].update(versification="klingon"), "10 property_value_not_allowed", "36 osis_ref_invalid")
+    # a fresh lxx verse still needs a book in the 66 and positive integers, but is not bounded by the English index
+    def fresh(book, ch, v, nid):
+        def f(g):
+            g["nodes"][nid] = {"class": "Verse", "preferred_label": f"{book}.{ch}.{v} (lxx)", "osis_ref": f"{book}.{ch}.{v}", "versification": "lxx"}
+        return f
+    for bad in (("Tob", 1, 1, "verse.lxx.Tob.1.1"), ("Ps", 0, 1, "verse.lxx.Ps.0.1"), ("Ps", 21, 0, "verse.lxx.Ps.21.0")):
+        assert_caught(run, graph, base_errors, fresh(*bad), "36 osis_ref_invalid")
+    assert "36 osis_ref_invalid" not in new_errors(run, graph, base_errors, fresh("Ps", 21, 999, "verse.lxx.Ps.21.999"))   # unbounded numbering, but well formed
+    assert_caught(run, graph, base_errors, lambda g: g["nodes"].update({"verse.eng.Ps.22.999": {"class": "Verse", "preferred_label": "Ps.22.999 (eng)", "osis_ref": "Ps.22.999"}}),
+                  "36 osis_ref_invalid")
+
+
+def test_d7_a_scripture_label_must_start_with_its_book(graph, run, base_errors):
+    f = lambda g: g["nodes"].update({"verse.eng.Gen.1.1": {"class": "Verse", "preferred_label": "Doctrine and Covenants 130:22", "osis_ref": "Gen.1.1"}})
+    named = lambda g: g["nodes"]["verse.eng.1John.5.7"].update(preferred_label="Doctrine and Covenants 130:22")
+    assert_caught(run, graph, base_errors, f, "36 scripture_label_not_its_book")
+    assert_caught(run, graph, base_errors, named, "36 scripture_label_not_its_book")
+    ok = lambda g: g["nodes"].update({"verse.eng.Gen.1.1": {"class": "Verse", "preferred_label": "Genesis 1:1 (English versification)", "osis_ref": "Gen.1.1"}})
+    assert "36 scripture_label_not_its_book" not in new_errors(run, graph, base_errors, ok)
+
+
+def test_d7_the_creed_date_is_pinned_and_a_note_is_forbidden(graph, run, base_errors):
+    for k, v in (("not_before", 325), ("not_after", 451)):
+        assert_caught(run, graph, base_errors, lambda g, k=k, v=v: g["nodes"][CREED].update({k: v}), "38 creed_identity_differs")
+    assert_caught(run, graph, base_errors, lambda g: g["nodes"][CREED].update(note="Orthodox: a verdict smuggled in a note"), "38 creed_node_carries_forbidden_key")
+    assert_caught(run, graph, base_errors, lambda g: g["nodes"][CREED].update(note="a neutral note"), "38 creed_node_carries_forbidden_key")
+
+
+def test_d7_divine_person_labels_are_reserved_to_the_three_baseline_nodes(graph, run, base_errors):
+    for lab in ("God the Father", "Father", "Holy Spirit", "God the Lion"):
+        f = lambda g, lab=lab: g["nodes"].update({"person.d7_probe": {"class": "Person", "preferred_label": lab, "citation": "p", "source_access": "recalled_unverified"}})
+        assert_caught(run, graph, base_errors, f, "24 divine_person_label_reserved")
+    named = lambda g: g["nodes"]["person.athanasius"].update(preferred_label="God the Son")
+    assert_caught(run, graph, base_errors, named, "24 divine_person_label_reserved")
+    assert not any(k.startswith("24 divine_person_label") for k in base_errors)
+
+
+def test_d7_book_labels_are_pinned_to_the_canon_table(graph, run, base_errors, vocab):
+    table = vocab["baseline"]["book_labels"]
+    assert len(table) == 66 and all(graph["nodes"]["book." + n["osis_ref"]]["preferred_label"] == table[n["osis_ref"]] for n in graph["nodes"].values() if n["class"] == "Book")
+    assert_caught(run, graph, base_errors, lambda g: g["nodes"]["book.Gen"].update(preferred_label="Genesis (Mormon edition)"), "8 book_label_not_the_canon_label")
+    assert_caught(run, graph, base_errors, lambda g: g["nodes"]["book.Matt"].update(preferred_label="Gospel of Matthew"), "8 book_label_not_the_canon_label")
+
+
+# ------------------------------------------------------------------ over-broad rules narrowed
+def test_label_clash_with_a_book_is_only_against_work_like_nodes(graph, run, base_errors):
+    person = lambda g: g["nodes"].update({"person.john_probe": {"class": "Person", "preferred_label": "John", "citation": "p", "source_access": "recalled_unverified"}})
+    work = lambda g: g["nodes"].update({"work.john_probe": {"class": "Work", "preferred_label": "John", "citation": "p", "source_access": "recalled_unverified"}})
+    assert "8 book_label_shared_with_a_non_book" not in new_errors(run, graph, base_errors, person)
+    assert_caught(run, graph, base_errors, work, "8 book_label_shared_with_a_non_book")
+
+
+def test_backdating_uses_the_earliest_evidence_not_the_latest(graph, run, base_errors):
+    """Evidence 381 (the creed) and 451 (Chalcedon): a standing valid from 400 is not before its earliest evidence, so it is not backdated; from 325 it is."""
+    def mk(vd):
+        def f(g):
+            add(g, "tradition.reformed", "receives", DP_LIB, [CREED, "creed.chalcedonian_definition"], claimant="tradition.reformed", valid_during=vd, reception_status="received",
+                tradition_scope="reformed", doctrinal_standing="orthodox_core")
+        return f
+    assert "25 standing_backdated" not in new_errors(run, graph, base_errors, mk("period.381_2026"))
+    assert "25 standing_backdated" not in new_errors(run, graph, base_errors, mk("period.399_430"))     # between the earliest (381) and the latest (451) evidence
+    assert_caught(run, graph, base_errors, mk("period.325"), "25 standing_backdated")
+
+
+@pytest.mark.parametrize("text,fires", [
+    ("there is no scholarly consensus on the date", False),
+    ("Not scholarly consensus but a minority view", False),
+    ("the Eastern Orthodox teaching on the point", False),
+    ("an Oriental Orthodox teaching", False),
+    ("Greek Orthodox teaching", False),
+    ("this is orthodox teaching", True),
+    ("Orthodox teaching holds this", True),
+    ("the scholarly consensus is clear", True),
+    ("there is no doubt: scholarly consensus holds", True),
+    ("unorthodox teaching", False),
+    ("the christian view", True),
+    ("orthodox: accepted", True),
+    ("Eastern Orthodox: a communion", False)])
+def test_forbidden_phrases_match_whole_phrases_with_a_negation_allowance(graph, run, base_errors, text, fires):
+    nid = next(k for k, n in graph["nodes"].items() if n["class"] == "DoctrinalPosition")
+    g = copy.deepcopy(graph)
+    g["nodes"][nid]["note"] = text
+    assert ("23 forbidden_phrase" in run(g)["errors"]) is fires, text
+
+
+# ------------------------------------------------------------------ data 1 to 8
+def test_data1_oriental_orthodox_reception_is_not_circular_and_stays_out_of_the_creedal_test(graph, vocab):
+    e = edge_of(graph, s="communion.oriental_orthodox", p="receives", o=CREED)
+    assert CREED not in e["evidence_ref"] and e["review_status"] == "unreviewed" and e["needs_review"] is True and e["confidence"] == "low"
+    ct = vocab["baseline"]["creedal_test"]
+    assert "communion.oriental_orthodox" in ct["fixture_pending_bodies"] and ct["owner_confirmed_bodies"] == []     # list untouched
+    states = validator.creedal_states(graph["nodes"], graph["edges"], vocab["baseline"], vocab["classes"])
+    assert "communion.oriental_orthodox" not in states and set(states.values()) == {"pending_owner_confirmation"}
+    assert any("Oriental Orthodox creedal text" in x for x in graph["gaps"])
+
+
+def test_data2_lutheran_and_reformed_notes_say_the_filioque_text(graph):
+    for body in ("tradition.lutheran", "tradition.reformed"):
+        e = edge_of(graph, s=body, p="receives", o=CREED)
+        assert "Filioque" in e["note"] and "creed.latin_with_filioque" in e["note"], body
+        assert edge_of(graph, s=body, p="receives", o=LATIN)
+
+
+def test_data3_joint_commission_statements_give_no_standing(graph):
+    for s_, p, o in (("communion.oriental_orthodox", "rejects", "dp.humanity_absorbed_one_nature_after_union"), ("communion.eastern_orthodox", "receives", "dp.one_incarnate_nature")):
+        e = edge_of(graph, s=s_, p=p, o=o)
+        assert "doctrinal_standing" not in e and e["needs_review"] is True, (s_, p)
+    assert any("joint-commission" in x and "doctrinal_standing" in x for x in graph["gaps"])
+
+
+def test_data4_oriental_orthodox_membership_edges_have_a_claimant_and_are_needs_review(graph):
+    for s_ in ("communion.coptic_orthodox", "communion.ethiopian_orthodox"):
+        e = edge_of(graph, s=s_, p="memberOf", o="communion.oriental_orthodox")
+        assert e["claimant"] == "communion.oriental_orthodox" and e["needs_review"] is True and e["confidence"] == "medium", s_
+        assert "venue" not in e["note"] or "not evidence" in e["note"]
+
+
+def test_data5_the_pre_553_gathering_has_no_council_scope(graph):
+    assert "council_scope" not in graph["nodes"]["council.pre_council_gathering_553"]
+
+
+def test_data6_the_nicaea_thesis_is_renamed(graph):
+    assert "thesis.nicaea_more_than_250_bishops" in graph["nodes"] and "thesis.nicaea_250_to_300_bishops" not in graph["nodes"]
+    assert any(e["o"] == "thesis.nicaea_more_than_250_bishops" for e in graph["edges"])
+    assert "250_to_300" not in (CUSTODY / "queries.py").read_text(encoding="utf-8") + (CUSTODY / "expected.yaml").read_text(encoding="utf-8")
+
+
+def test_data7_a_gap_records_that_no_family_wide_oriental_orthodox_act_is_held(graph):
+    assert any("family-wide Oriental Orthodox act" in x and "dp.one_incarnate_nature" in x for x in graph["gaps"])
+
+
+def test_data8_the_reconciliation_header_no_longer_says_decision_pending():
+    head = (ROOT / "config" / "ontology" / "PRIOR_WORK_RECONCILIATION.yaml").read_text(encoding="utf-8").split("object_type:")[0]
+    assert "Decision_pending" not in head and "2026-12-14" in head

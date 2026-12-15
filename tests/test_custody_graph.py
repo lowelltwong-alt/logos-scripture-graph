@@ -364,7 +364,7 @@ PROTESTANT = {"lutheran", "reformed", "anglican", "presbyterian", "baptist", "me
 
 def test_B1_every_council_325_to_553_has_a_stance_from_each_tradition(graph):
     # general councils only: local synods (council_scope local_synod, e.g. the 543 home synod) are not received or rejected by whole traditions
-    councils = [c for c, n in graph["nodes"].items() if n["class"] == "Council" and n["council_scope"] == "imperial_council" and 325 <= n["not_before"] <= 553]
+    councils = [c for c, n in graph["nodes"].items() if n["class"] == "Council" and n.get("council_scope") == "imperial_council" and 325 <= n["not_before"] <= 553]
     assert set(councils) == set(EARLY)
     for c in councils:
         stance = defaultdict(list)
@@ -602,8 +602,7 @@ def test_lake_facsimile_is_hosted_not_kept(graph):
 
 def test_standing_is_claimed_not_labelled(graph):
     st = [e for e in graph["edges"] if "doctrinal_standing" in e]
-    assert len(st) >= 3 and {e["p"] for e in st} <= {"receives", "rejects"}      # W2 removed the church-voiced rejects no held act supports
-    assert len({e["claimant"] for e in st}) >= 2
+    assert len(st) >= 1 and {e["p"] for e in st} <= {"receives", "rejects"}      # round 2 dropped the standing that rested on 1989/1990 joint-commission texts
     for e in st:
         assert e["needs_review"] is True and e["review_status"] == "unreviewed" and e["claimant"] and e["tradition_scope"] and e["evidence_ref"]
         assert graph["nodes"][e["o"]]["class"] == "DoctrinalPosition"
@@ -611,7 +610,8 @@ def test_standing_is_claimed_not_labelled(graph):
     pos = defaultdict(set)
     for e in st:
         pos[e["o"]].add(e["doctrinal_standing"])
-    assert {e["claimant"] for e in st if e["o"] == "dp.humanity_absorbed_one_nature_after_union"} >= {"communion.oriental_orthodox", "communion.eastern_orthodox"}
+    assert {e["claimant"] for e in st if e["o"] == "dp.humanity_absorbed_one_nature_after_union"} == {"communion.eastern_orthodox"}
+    assert not [e for e in graph["edges"] if e["s"] == "communion.oriental_orthodox" and e["p"] == "rejects" and e["o"] == "dp.humanity_absorbed_one_nature_after_union" and "doctrinal_standing" in e]
 
 
 def test_condemns_subjects_are_councils_or_decrees(graph):
@@ -732,8 +732,8 @@ def test_the_new_queries_answer_and_keep_apart(results):
     assert results["q_host_vs_holder_scan"]["rows"][0]["physical_copy_held_by"] == "Wellesley College Library"
     assert {r["copy"]: r["rights_class"] for r in results["q_licence_layers"]["rows"]}["copy.ccel_anf01_pdf"] == "personal_use"
     r = results["q_standing_by_tradition"]
-    assert r["status"] == "tradition_only" and r["node_labels"] == [] and r["pending_standing_rows"] == len(r["rows"])      # every standing row is a pending body's own claim
-    assert all(not x["claimant_is_creedal"] and x["claimant_creedal_state"] == "pending_owner_confirmation" for x in r["rows"])
+    assert r["status"] == "tradition_only" and r["node_labels"] == [] and r["pending_standing_rows"] == sum(1 for x in r["rows"] if x["standing"])      # every standing row is a pending body's own claim (round 2: a stance without standing is listed beside it)
+    assert all(not x["claimant_is_creedal"] for x in r["rows"]) and all(x["claimant_creedal_state"] == "pending_owner_confirmation" for x in r["rows"] if x["standing"])
 
 
 # ---------------------------------------------------------------- T990 baseline guard: queries and importer

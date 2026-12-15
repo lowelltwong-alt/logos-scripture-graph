@@ -308,7 +308,7 @@ E("person.athanasius", "advocates", DP_HOMOOUSIOS, W_ADECR, attribution_basis="o
 E("person.alexander_alexandria", "advocates", DP_HOMOOUSIOS, W_ASYN, conf="medium", attribution_basis="reported_by_ally", valid_during=PER(318, 328),
   claimant="person.athanasius", tradition_scope="pre_division_patristic")
 E("party.nicene", "advocates", DP_HOMOOUSIOS, CR325, attribution_basis="conciliar_record", valid_during=PER(325, 381),
-  claimant="party.nicene", tradition_scope="pre_division_patristic")
+  claimant="party.nicene")   # round 2 (D4): no tradition_scope; a party joins a tradition only by an owner-listed or reviewed membership edge
 E("person.basil_ancyra", "advocates", DP_HOMOIOUSIOS, W_EPIPH, conf="medium", attribution_basis="conciliar_record", valid_during=PER(358, 360),
   claimant="person.epiphanius", tradition_scope="pre_division_patristic", locator="Panarion 73 (letter of the synod of Ancyra, 358)")
 E("person.valens_mursa", "advocates", DP_HOMOIOS, W_ASYN, attribution_basis="reported_by_opponent", valid_during=PER(357, 366),
@@ -316,7 +316,7 @@ E("person.valens_mursa", "advocates", DP_HOMOIOS, W_ASYN, attribution_basis="rep
 E("person.ursacius", "advocates", DP_HOMOIOS, W_ASYN, attribution_basis="reported_by_opponent", valid_during=PER(357, 366),
   claimant="person.athanasius", tradition_scope="pre_division_patristic")
 E("party.homoians", "advocates", DP_HOMOIOS, CRDATED, attribution_basis="conciliar_record", valid_during=PER(357, 381),
-  claimant="party.homoians", tradition_scope="pre_division_patristic")
+  claimant="party.homoians")   # round 2 (D4): no tradition_scope
 E("person.eunomius", "advocates", DP_ANOMOIOS, W_EUNOM, attribution_basis="own_writing", valid_during=PER(360, 394),
   claimant="person.eunomius", tradition_scope="pre_division_patristic")
 E("party.eusebians", "advocates", DP_BEGIN, W_EUSNIC, conf="low", attribution_basis="reported_by_opponent", valid_during=PER(318, 337),
@@ -324,7 +324,7 @@ E("party.eusebians", "advocates", DP_BEGIN, W_EUSNIC, conf="low", attribution_ba
   note="Group-level attribution comes from opponents; individual members differed.")
 # relations among positions
 E(DP_HOMOOUSIOS, "tensionsWith", DP_HOMOIOS, W_ASYN, claimant="person.athanasius", tradition_scope="pre_division_patristic")
-E(DP_HOMOIOS, "tensionsWith", DP_HOMOOUSIOS, CRDATED, conf="medium", claimant="party.homoians", tradition_scope="pre_division_patristic",
+E(DP_HOMOIOS, "tensionsWith", DP_HOMOOUSIOS, CRDATED, conf="medium", claimant="party.homoians",
   note="The Dated Creed forbids the word 'substance' (ousia) as unscriptural.")
 E(DP_HOMOIOUSIOS, "partiallyAlignsWith", DP_HOMOOUSIOS, W_ASYN, claimant="person.athanasius", tradition_scope="pre_division_patristic",
   agreed_point="Athanasius (De Synodis 41) treats those who accept all but the word homoousios as brothers.",
@@ -382,7 +382,7 @@ E(C_NICAEA, "occasionedBy", CTRV_ARIAN, W_VC, conf="high", claimant="person.euse
 
 # number of bishops: later tradition vs reports close to the time (two claimants)
 TH318 = N("thesis.nicaea_318_bishops", "Thesis", "318 bishops attended Nicaea")
-TH250 = N("thesis.nicaea_250_to_300_bishops", "Thesis", "More than 250 bishops attended Nicaea (a lower bound only)",
+TH250 = N("thesis.nicaea_more_than_250_bishops", "Thesis", "More than 250 bishops attended Nicaea (a lower bound only)",
           note="Node id kept from an earlier build that read the figure as 250 to 300; Eusebius gives a lower bound and no ceiling. The 318 of Athanasius is a separate attributed tradition.")
 E(TH318, "hasSubject", C_NICAEA, W_AAFR)
 E(TH250, "hasSubject", C_NICAEA, W_VC, conf="medium", locator="Life of Constantine III.8", needs_review=True)
@@ -559,7 +559,7 @@ E("person.nestorius", "advocates", DP_CHRISTOTOKOS, W_NESTLET, attribution_basis
 E("person.leo_1", "advocates", DP_TWONAT, W_TOME, conf="medium", attribution_basis="own_writing", valid_during=PER(449, 461), claimant="person.leo_1", tradition_scope="roman_catholic",
   quote="salva igitur proprietate utriusque naturae et substantiae, et in unam coeunte personam", quote_lang="lat", needs_review=True,
   note="Quotation recalled, not checked against a text.")
-E("party.chalcedonians", "advocates", DP_TWONAT, CRCHAL, attribution_basis="conciliar_record", valid_during=PER(451, NOW), claimant="party.chalcedonians", tradition_scope="eastern_orthodox",
+E("party.chalcedonians", "advocates", DP_TWONAT, CRCHAL, attribution_basis="conciliar_record", valid_during=PER(451, NOW), claimant="party.chalcedonians",
   quote="ἐν δύο φύσεσιν ἀσυγχύτως, ἀτρέπτως, ἀδιαιρέτως, ἀχωρίστως", quote_lang="grc")
 E("person.babai", "advocates", DP_TWOQ, W_BABAI, attribution_basis="own_writing", valid_during=PER(600, 628), claimant="person.babai", tradition_scope="church_of_the_east")
 E("person.eutyches", "advocates", DP_EUTYCH, W_FLAV448, conf="medium", attribution_basis="reported_by_opponent", valid_during=PER(448, 451), claimant="person.flavian",
@@ -568,9 +568,9 @@ E("person.eutyches", "advocates", DP_EUTYCH, W_FLAV448, conf="medium", attributi
 E(DP_MIAPHYSIS, "tensionsWith", DP_EUTYCH, W_SEVLET, conf="medium", claimant="person.severus", tradition_scope="oriental_orthodox",
   note="Severus holds that Christ's humanity is consubstantial with ours, which Eutyches is reported to have denied.")
 # The Oriental Orthodox refusal of Eutyches: a communion has no decree here, so it is a dated rejection with a standing claim (OD-1), not a condemns edge.
-E("communion.oriental_orthodox", "rejects", DP_EUTYCH, DEC_CHRISTOLOGICAL_1990, conf="medium", valid_during=PER(1990, NOW), doctrinal_standing="heterodox",
+E("communion.oriental_orthodox", "rejects", DP_EUTYCH, DEC_CHRISTOLOGICAL_1990, conf="medium", valid_during=PER(1990, NOW),
   review_status="unreviewed", claim_role="normative_position", claimant="communion.oriental_orthodox", tradition_scope="oriental_orthodox", needs_review=True,
-  note="Recalled: the 1990 agreed statement records both families refusing Eutyches. Severus of Antioch had anathematised him earlier (see his letters). Modelled as a rejection with the claimant's own standing, not as a decree.")
+  note="Recalled: the 1990 agreed statement of the Eastern and Oriental Orthodox joint commission records both families refusing Eutyches. A joint-commission text is not a synodal act of either communion, so no doctrinal_standing is recorded (round 2, see GAPS). Severus of Antioch had anathematised him earlier (see his letters).")
 E(C_CHAL, "condemns", DP_EUTYCH, CRCHAL, conf="medium", valid_during=PER(451), condemnation_kind="anathema", claimant=CRCHAL, tradition_scope="eastern_orthodox")
 DEC_FLAV = N("dec.flavian_synod_448_deposition_of_eutyches", "Decree", "Sentence of the synod of Flavian deposing Eutyches (448)", decree_kind="deposition",
              not_before=448, not_after=448)
@@ -621,9 +621,12 @@ _BT = [("communion.catholic_church", "roman_catholic", W_COD), ("communion.churc
 for _s, _t, _ev in _BT:
     E(_s, "belongsToTradition", f"tradition.{_t}", _ev, valid_during=PER(451, NOW), claimant=f"tradition.{_t}", tradition_scope=_t,
       conf="high" if not _s.startswith("party.") else "medium")
-E("communion.ethiopian_orthodox", "memberOf", "communion.oriental_orthodox", DEC_ANBA_1989, conf="high")
-E("communion.coptic_orthodox", "memberOf", "communion.oriental_orthodox", DEC_ANBA_1989, conf="medium", needs_review=True,
-  note="Recalled: the Coptic Orthodox Church is one of the Oriental Orthodox churches; the agreed statement was made at a Coptic monastery.")
+# Round 2 (data 4): a membership of a church in the Oriental Orthodox family names a body, so it has a claimant (the family's own self-understanding) and is needs_review;
+# the 1989 agreed statement is a joint text cited as the nearest recalled source, not as proof (its venue is not evidence).
+E("communion.ethiopian_orthodox", "memberOf", "communion.oriental_orthodox", DEC_ANBA_1989, conf="medium", needs_review=True, claimant="communion.oriental_orthodox",
+  note="Recalled: the Ethiopian Orthodox Church is one of the Oriental Orthodox churches. No held Oriental Orthodox text states the membership.")
+E("communion.coptic_orthodox", "memberOf", "communion.oriental_orthodox", DEC_ANBA_1989, conf="medium", needs_review=True, claimant="communion.oriental_orthodox",
+  note="Recalled: the Coptic Orthodox Church is one of the Oriental Orthodox churches. No held Oriental Orthodox text states the membership; the 1989 statement is a joint text and its Coptic venue is not evidence.")
 
 # ---- stance of each tradition toward each council (B1, K: ecumenical counts)
 _COUNCILS_EARLY = {"325": C_NICAEA, "381": C_CP1, "431": C_EPH, "451": C_CHAL, "553": C_CP2}
@@ -705,13 +708,13 @@ E("person.humbert", "issues", DEC_HUMB, DEC_HUMB, note="Issued as legate of Rome
 E("person.cerularius", "issues", DEC_KER, DEC_KER)
 E("person.paul_6", "issues", DEC_1965, DEC_1965)
 E("person.athenagoras_1", "issues", DEC_1965, DEC_1965)
-E("person.humbert", "memberOf", "communion.church_of_rome", DEC_HUMB)
-E("person.frederick_lotharingia", "memberOf", "communion.church_of_rome", DEC_HUMB)
-E("person.peter_amalfi", "memberOf", "communion.church_of_rome", DEC_HUMB)
-E("person.cerularius", "memberOf", "communion.church_of_constantinople", DEC_KER)
-E("person.leo_ohrid", "memberOf", "communion.church_of_constantinople", DEC_KER, conf="medium")
-E("person.paul_6", "memberOf", "communion.church_of_rome", DEC_1965)
-E("person.athenagoras_1", "memberOf", "communion.church_of_constantinople", DEC_1965)
+E("person.humbert", "memberOf", "communion.church_of_rome", DEC_HUMB, claimant=DEC_HUMB)
+E("person.frederick_lotharingia", "memberOf", "communion.church_of_rome", DEC_HUMB, claimant=DEC_HUMB)
+E("person.peter_amalfi", "memberOf", "communion.church_of_rome", DEC_HUMB, claimant=DEC_HUMB)
+E("person.cerularius", "memberOf", "communion.church_of_constantinople", DEC_KER, claimant=DEC_KER)
+E("person.leo_ohrid", "memberOf", "communion.church_of_constantinople", DEC_KER, conf="medium", claimant=DEC_KER)
+E("person.paul_6", "memberOf", "communion.church_of_rome", DEC_1965, claimant=DEC_1965)
+E("person.athenagoras_1", "memberOf", "communion.church_of_constantinople", DEC_1965, claimant=DEC_1965)
 E(DEC_HUMB, "condemns", "person.cerularius", DEC_HUMB, valid_during=PER(1054, 1965), condemnation_kind="excommunication", claimant=DEC_HUMB, tradition_scope="roman_catholic")
 E(DEC_HUMB, "condemns", "person.leo_ohrid", DEC_HUMB, conf="medium", valid_during=PER(1054, 1965), condemnation_kind="excommunication", claimant=DEC_HUMB, tradition_scope="roman_catholic")
 for _p in ("person.humbert", "person.frederick_lotharingia", "person.peter_amalfi"):
@@ -720,7 +723,7 @@ E(DEC_1965, "revokes", DEC_HUMB, DEC_1965, claimant=DEC_1965, tradition_scope="r
   note="Removes the sentences from memory and consigns them to oblivion; it does not restore communion.")
 E(DEC_1965, "revokes", DEC_KER, DEC_1965, claimant=DEC_1965, tradition_scope="eastern_orthodox",
   note="Removes the sentences from memory and consigns them to oblivion; it does not restore communion.")
-E("communion.church_of_rome", "inCommunionWith", "communion.church_of_constantinople", W_RUNC, conf="medium", valid_during=PER(519, 1053),
+E("communion.church_of_rome", "inCommunionWith", "communion.church_of_constantinople", W_RUNC, conf="medium", valid_during=PER(519, 1053), claimant=W_RUNC,
   note="Interruptions (Acacian 484-519, Photian 863-867) are not modelled; the date of the last common communion is itself disputed.")
 
 # the 1054 schism
@@ -816,7 +819,7 @@ E(C_CP2, "condemns", W_IBAS, DEC553, conf="high", valid_during=PER(553), condemn
 # the fifteen anathemas: whose are they? (disputed)
 E(C_HOME543, "issues", DEC15, W_HEFELE, conf="medium", claimant="thinker.hefele", tradition_scope="academic_biblical_studies", note="Claim (Hefele): the fifteen anathemas belong to the home synod of 543.", needs_review=True)
 C_PRE553 = N("council.pre_council_gathering_553", "Council", "Gathering of bishops at Constantinople before the formal opening of the council of 553 (as claimed; not in the council's acts)",
-             not_before=553, not_after=553, council_scope="local_synod",
+             not_before=553, not_after=553,
              note="Named apart from the Council of Constantinople (553) because the claim is that these bishops acted before the council opened; whether this was a distinct body is part of the claim, not settled here.")
 E(C_PRE553, "issues", DEC15, W_DIEK, conf="medium", claimant="thinker.diekamp", tradition_scope="academic_biblical_studies", note="Claim (Diekamp, 1899): the bishops gathered in 553 drew them up before the council formally opened; not in the council's acts.", needs_review=True)
 E(C_PRE553, "issues", DEC15, W_PRICE, conf="low", claimant="thinker.price", tradition_scope="academic_biblical_studies", needs_review=True, note="Price follows Diekamp: the anathemas were drawn up by the bishops in 553 before the opening and are not in the council's acts.")
@@ -1254,14 +1257,14 @@ N("vprofile.eng", "VersificationProfile", "English versification")
 N("vprofile.bhs", "VersificationProfile", "Hebrew versification (BHS)")
 N("vprofile.lxx", "VersificationProfile", "Septuagint versification")
 N("chapter.eng.Ps.22", "Chapter", "Psalm 22 (English and Hebrew chapter number)", osis_ref="Ps.22")
-N("chapter.lxx.Ps.21", "Chapter", "Psalm 21 (Septuagint chapter number)", osis_ref="Ps.21")
+N("chapter.lxx.Ps.21", "Chapter", "Psalm 21 (Septuagint chapter number)", osis_ref="Ps.21", versification="lxx")
 E("chapter.eng.Ps.22", "liesWithin", "book.Ps", W_CAL, am="structural_deterministic")
 _VP = {}
 for _k, (_e, _h, _l) in {"1": ("Ps.22.1", "Ps.22.2", "Ps.21.2"), "16": ("Ps.22.16", "Ps.22.17", "Ps.21.17"), "18": ("Ps.22.18", "Ps.22.19", "Ps.21.19")}.items():
     _VP[_k] = []
     for _prof, _ref in [("eng", _e), ("bhs", _h), ("lxx", _l)]:
         _vid = f"verse.{_prof}.{_ref}"
-        N(_vid, "Verse", f"{_ref} ({_prof})", osis_ref=_ref)
+        N(_vid, "Verse", f"{_ref} ({_prof})", osis_ref=_ref, **({} if _prof == "eng" else {"versification": _prof}))   # D7: the numbering is data, not an id segment
         E(_vid, "usesVersification", f"vprofile.{_prof}", W_CAL, am="structural_deterministic")
         E(_vid, "liesWithin", "chapter.lxx.Ps.21" if _prof == "lxx" else "chapter.eng.Ps.22", W_CAL, am="structural_deterministic")
         _VP[_k].append(_vid)
@@ -1301,7 +1304,8 @@ W_FLINT = W("flint_dead_sea_psalms_scrolls_1997", "P. W. Flint, The Dead Sea Psa
 E("interp.ps22_16_passion_proof", "interprets", V16, W_JUSTIN, conf="high", claimant=W_JUSTIN, tradition_scope="pre_division_patristic", locator="Dialogue 97")
 for _i, _h, _w in [("interp.ps22_christ_speaks", HERM_PROS, W_DID), ("interp.ps22_david_in_distress", HERM_HIST, W_THEOD_PS), ("interp.ps22_david_type_of_christ", HERM_TYPO, W_THDRT_PS),
                    ("interp.ps22_esther", HERM_MID, W_MEG), ("interp.ps22_16_passion_proof", HERM_TYPO, W_JUSTIN)]:
-    E(_i, "usesHermeneutic", _h, _w, conf="medium", needs_review=True, note="Method classified by the builder from the work cited; the work is not quoted.")
+    # round 2 (D3): the method is the builder's classification, not a claim of the work's author, so the edge is a model candidate and carries no claimant
+    E(_i, "usesHermeneutic", _h, _w, conf="medium", am="model_inferred_candidate", needs_review=True, note="Method classified by the builder from the work cited; the work is not quoted.")
 E("interp.ps22_christ_speaks", "heldBy", "thinker.didymus", W_DID, conf="medium", claimant=W_DID, tradition_scope="pre_division_patristic", needs_review=True)
 # (dropped: heldBy a Tradition needs a creed, decree or canon list; see SKIPPED)
 E("interp.ps22_david_in_distress", "heldBy", "thinker.theodore_mopsuestia", W_THEOD_PS, conf="medium", claimant=W_THEOD_PS, tradition_scope="pre_division_patristic")
@@ -1326,8 +1330,8 @@ E(ARG_SCH_Y, "supportsThesis", TH_SCH, W_KELLYCD, conf="medium", argument_streng
 E(ARG_SCH_N, "challengesThesis", TH_SCH, W_YOUNG, conf="medium", argument_strength="moderate", claimant="thinker.young", tradition_scope="academic_biblical_studies")
 E(ARG_SCH_N, "counters", ARG_SCH_Y, W_YOUNG, conf="medium", claimant="thinker.young", tradition_scope="academic_biblical_studies")
 E(ARG_SCH_Y, "counters", ARG_SCH_N, W_KELLYCD, conf="medium", claimant="thinker.kelly", tradition_scope="academic_biblical_studies")
-E("interp.ps22_christ_speaks", "contrastsWith", "interp.ps22_david_in_distress", [W_DID, W_THEOD_PS], conf="medium", needs_review=True, note="Each reading is attested in the work cited for it; the contrast is the builder's.")
-E("interp.ps22_christ_speaks", "contrastsWith", "interp.ps22_esther", [W_DID, W_MEG], conf="medium", needs_review=True, note="Each reading is attested in the work cited for it; the contrast is the builder's.")
+E("interp.ps22_christ_speaks", "contrastsWith", "interp.ps22_david_in_distress", [W_DID, W_THEOD_PS], conf="medium", am="model_inferred_candidate", needs_review=True, note="Each reading is attested in the work cited for it; the contrast is the builder's (a model candidate).")
+E("interp.ps22_christ_speaks", "contrastsWith", "interp.ps22_esther", [W_DID, W_MEG], conf="medium", am="model_inferred_candidate", needs_review=True, note="Each reading is attested in the work cited for it; the contrast is the builder's (a model candidate).")
 # read-back claims
 E("interp.ps22_christ_speaks", "readsBackInto", V1, W_THEOD_PS, conf="medium", claimant="thinker.theodore_mopsuestia", tradition_scope="pre_division_patristic",
   note="Theodore's view: the psalm is David's, and a Christ-voiced reading adds later doctrine.", needs_review=True)
@@ -1374,7 +1378,7 @@ E(W_AUGTRIN, "systematizes", DP_PROC_FS, W_AUGTRIN, conf="medium", claimant="thi
 # ---- late additions: side membership and one own-writing position per side of the 1054 break
 E("person.leo_1", "sidesWith", "party.chalcedonians", W_TOME, valid_during=PER(449, 461), claimant="person.leo_1", tradition_scope="roman_catholic")
 E("person.severus", "sidesWith", "party.miaphysites", W_SEVLET, valid_during=PER(512, 538), claimant="person.severus", tradition_scope="oriental_orthodox")
-E("person.babai", "memberOf", "communion.church_of_the_east", W_BABAI)
+E("person.babai", "memberOf", "communion.church_of_the_east", W_BABAI, claimant=W_BABAI)
 CTRV_AZ = N("controversy.unleavened_bread", "Controversy", "Controversy over leavened and unleavened bread in the Eucharist (11th century)", not_before=1050, not_after=1054)
 DP_AZ_YES = N("dp.unleavened_bread_is_valid", "DoctrinalPosition", "Unleavened bread is valid matter for the Eucharist")
 DP_AZ_NO = N("dp.leavened_bread_is_required", "DoctrinalPosition", "Only leavened bread is valid matter for the Eucharist")
@@ -1398,7 +1402,7 @@ for _c, _p, _w, _cf in [(C_NICAEA, "nicaea", W_SOC, "high"), (C_CP1, "constantin
                         (C_AACHEN, "aachen", W_SIEC, "high"), (C_WESTM, "westminster", W_WCF, "medium"), ("council.trent", "trent", W_COD, "high"),
                         ("council.florence", "florence", DEC_FLOR, "high")]:
     E(_c, "locatedAt", f"place.{_p}", _w, conf=_cf)
-E("person.leo_9", "memberOf", "communion.church_of_rome", W_RUNC, conf="medium", note="Bishop of Rome until his death on 19 April 1054, before the legates' bull.")
+E("person.leo_9", "memberOf", "communion.church_of_rome", W_RUNC, conf="medium", claimant=W_RUNC, note="Bishop of Rome until his death on 19 April 1054, before the legates' bull.")
 for _p, _t in [("person.stephanus", "reformed"), ("person.beza", "reformed")]:
     E(_p, "belongsToTradition", f"tradition.{_t}", W_METZ, conf="medium", valid_during=PER(1550 if _p.endswith("stephanus") else 1548, nodes[_p]["not_after"]),
       claimant=f"tradition.{_t}", tradition_scope=_t, needs_review=True,
@@ -1588,11 +1592,13 @@ E("communion.coptic_orthodox", "receives", DP_MIAPHYSIS, DEC_COMMON_1973, conf="
   note="Coptic Orthodox only (Shenouda III with Paul VI, 1973); not generalised to the other Oriental Orthodox churches.")
 
 # ---- 5. How each tradition judges a position (OD-1, CUQ37): dated claims with a claimant, never a label on a node
-for _sub, _pred, _pos, _ev, _stand, _sc, _conf, _extra in [
-        ("communion.eastern_orthodox", "receives", DP_MIAPHYSIS, DEC_ANBA_1989, "orthodox_permitted_diversity", "eastern_orthodox", "low", {"reception_status": "received"}),
-        ("communion.eastern_orthodox", "rejects", DP_EUTYCH, CRCHAL, "heterodox", "eastern_orthodox", "medium", {})]:
-    E(_sub, _pred, _pos, _ev, conf=_conf, valid_during=PER(451 if _pos == DP_EUTYCH else 1989, NOW), doctrinal_standing=_stand, review_status="unreviewed", needs_review=True,
-      claim_role="normative_position", claimant=_sub, tradition_scope=_sc, **_extra)
+# Round 2 (data 3 and 7): the 1989 agreed statement is a joint-commission text without full synodal reception by either family, so the Eastern Orthodox
+# reception of the narrowed formula carries no doctrinal_standing; the Eutychian rejection keeps its Chalcedonian Definition evidence and standing.
+E("communion.eastern_orthodox", "receives", DP_MIAPHYSIS, DEC_ANBA_1989, conf="low", valid_during=PER(1989, NOW), review_status="unreviewed", needs_review=True,
+  claim_role="normative_position", claimant="communion.eastern_orthodox", tradition_scope="eastern_orthodox", reception_status="received",
+  note="Recalled: the 1989 joint-commission statement is not a synodal act of the Eastern Orthodox communion, so no doctrinal_standing is recorded (see GAPS).")
+E("communion.eastern_orthodox", "rejects", DP_EUTYCH, CRCHAL, conf="medium", valid_during=PER(451, NOW), doctrinal_standing="heterodox", review_status="unreviewed",
+  needs_review=True, claim_role="normative_position", claimant="communion.eastern_orthodox", tradition_scope="eastern_orthodox")
 
 
 # ---- 6. Baseline guard (T990, GUARD.md). Views outside the creedal baseline are RECORDED (attributed, dated, sourced, needs_review), never made the
@@ -1601,10 +1607,11 @@ CR_LATIN = "creed.latin_with_filioque"
 _REV = dict(review_status="review_pending", needs_review=True, reviewer_ref="none; builder fixture, awaiting owner (OD-6)")
 
 
-def _receives_creed(body, scope, ev, label, vd, conf="medium"):
+def _receives_creed(body, scope, ev, label, vd, conf="medium", review="review_pending"):
     """The body's own reception of the 381 creed (baseline). Evidence is its own CreedalText or Decree, claimant the body itself."""
+    rv = _REV if review == "review_pending" else dict(review_status=review, needs_review=True)
     E(body, "receives", CR381, ev, conf=conf, reception_status="received", valid_during=vd, claimant=body, tradition_scope=scope,
-      note=label, **_REV)
+      note=label, **rv)
 
 
 # Reasoning of each edge (codex review section 5, owner decision OD-6 still pending; all five stay review_pending):
@@ -1618,12 +1625,21 @@ _receives_creed("communion.catholic_church", "roman_catholic", CRCHAL,
                 PER(451, NOW))
 _receives_creed("communion.eastern_orthodox", "eastern_orthodox", CRCHAL,
                 "The Chalcedonian Definition (451) recites the creed of the 381 council, and the Eastern Orthodox receive that Definition.", PER(451, NOW))
-_receives_creed("communion.oriental_orthodox", "oriental_orthodox", CR381,
+# Round 2 (data 1): the earlier evidence of this edge was the creed itself, which proves nothing. No Oriental Orthodox creedal text or decree is held, so the edge
+# cites a recalled Oriental Orthodox writer, is unreviewed (not review_pending) and therefore stays OUT of the creedal test; the body stays in fixture_pending_bodies.
+_receives_creed("communion.oriental_orthodox", "oriental_orthodox", W_SEVLET,
                 "Recalled, not checked in a held text: the Oriental Orthodox churches accept the first three ecumenical councils (Nicaea, Constantinople I, Ephesus) and use this creed. "
+                "The cited Severus letters are a recalled Oriental Orthodox writing, not a synodal act; no Oriental Orthodox creedal text or decree is held (see GAPS). "
                 "Not dated from 1990 and no Eastern and Oriental Orthodox joint document is cited as their act; the start of 451 marks only the divide, not a first reception.",
-                PER(451, NOW), conf="low")
-_receives_creed("tradition.lutheran", "lutheran", W_BOC, "The Book of Concord (1580) prints the three ecumenical creeds, the Nicene among them.", PER(1580, NOW))
-_receives_creed("tradition.reformed", "reformed", W_BELGIC, "Recalled: Belgic Confession art. 9 receives the three creeds, the Nicene among them.", PER(1561, NOW))
+                PER(451, NOW), conf="low", review="unreviewed")
+_receives_creed("tradition.lutheran", "lutheran", W_BOC,
+                "The Book of Concord (1580) prints the three ecumenical creeds, the Nicene among them. The Lutheran confessions receive the Western text of that creed with the Filioque "
+                "(see their edge to creed.latin_with_filioque); this edge records reception of the 381 creed as the Western churches carry it, not of the Greek text without the Filioque.",
+                PER(1580, NOW))
+_receives_creed("tradition.reformed", "reformed", W_BELGIC,
+                "Recalled: Belgic Confession art. 9 receives the three creeds, the Nicene among them. The Reformed confessions receive the Western text with the Filioque "
+                "(see their edge to creed.latin_with_filioque); this edge records reception of the 381 creed as the Western churches carry it, not of the Greek text without the Filioque.",
+                PER(1561, NOW))
 
 # The three divine persons: exactly three nodes, each tied to a controversy about them by an attributed edge.
 for _id, _lab in [("divine.father", "God the Father"), ("divine.son", "God the Son"), ("divine.holy_spirit", "God the Holy Spirit")]:
@@ -1780,6 +1796,7 @@ _MEMBER_OF = {
     (ED_UXLC, "Psalms"): ("tanach_us_uxlc", "Books/Psalms.xml", "xml"),
     (ED_LXXB, "Psalm"): ("grc-lxx-brenton", "20-PSAgrcbrent.usfm", "usfm"),
 }
+_USFM_CODE = {"1 John": "1JN", "Psalm": "PSA", "Psalms": "PSA"}
 CHECKED_DOWNGRADED = []
 for _e in edges:
     _spec = _CQ.get(_e["id"])
@@ -1789,15 +1806,22 @@ for _e in edges:
     for _ev, _loc, _qt in _spec:
         _key = (_ev, "1 John" if _loc.startswith("1 John") else _loc.split(" (")[0].split(" ")[0])
         _mid, _member, _markup = _MEMBER_OF[_key]
-        if not EB.verify_quote(_PROV[_mid], _member, _qt, markup=_markup):
+        if _markup != "usfm" and not EB.verify_quote(_PROV[_mid], _member, _qt, markup=_markup):
             _ok = False
             break
         _ent = {"evidence": _ev, "member": _member, "locator": _loc, "quote": _qt, "quote_sha256": EB.quote_digest(_qt)}
         if _markup:
             _ent["markup"] = _markup
+        if _markup == "usfm":   # D5: a USFM quotation is bound to its chapter and verse, not to the book
+            _cv = re.search(r"(\d+):(\d+)", _loc)
+            _ent["ref"] = f"{_USFM_CODE[_key[1]]} {_cv.group(1)}:{_cv.group(2)}"
+            if not EB.verify_quote(_PROV[_mid], _member, _qt, markup=_markup, ref=_ent["ref"]):
+                _ok = False
+                break
         _entries.append(_ent)
     if _ok:
         _e["checked_quotes"] = _entries
+        _e["assertion_sha256"] = EB.assertion_digest(_e["s"], _e["p"], _e["o"], _e.get("claimant"), _e.get("locator"))
     else:
         _e["evidence_checked"] = False
         CHECKED_DOWNGRADED.append(_e["id"])
@@ -1842,6 +1866,9 @@ SKIPPED = [
 
 # What the vocabulary could not say (feeds REPORT.md)
 GAPS = [
+    "No held Oriental Orthodox creedal text or decree on the 381 creed: the Oriental Orthodox reception edge cites a recalled Oriental Orthodox writer, is unreviewed, and stays outside the creedal test (the body remains in fixture_pending_bodies, OD-6).",
+    "The 1989 and 1990 Eastern and Oriental Orthodox joint-commission statements are not synodal acts of either family, so the edges that used them (the Eastern Orthodox reception of one incarnate nature, the Oriental Orthodox rejection of Eutyches) carry no doctrinal_standing.",
+    "No family-wide Oriental Orthodox act is held for the narrowed dp.one_incarnate_nature formula: the Coptic edge cites the 1973 declaration of Shenouda III with Paul VI, which is Coptic only, and the Eastern Orthodox edge cites a joint-commission text; neither is generalised to the Oriental Orthodox family.",
     "The held archive behind tr.kjv_1769 (data/raw/library/eng-kjv1769) holds the file eng-kjv2006_usfm.zip, a KJV text with the 2006 name; whether its wording equals the 1769 Oxford standard text is not checked, so the checked quotation of 1 John 5:7 shows only what that archive prints.",
     "The Sinaiticus custody events of 1862 (presentation to the Tsar; Ministry of Foreign Affairs), the 1869 move to the Imperial Public Library, and the separate lots of 1883 and 1911 are recalled from the codexsinaiticus.org history, which this project does not hold; they are needs_review, and which leaves belong to which lot is not recorded.",
     "The boundary-literature wikitext of Irenaeus is held in a sibling repository and has no source manifest in this one, so it is recorded as an upstream copy, not a held copy, until a manifest of this repository names it.",

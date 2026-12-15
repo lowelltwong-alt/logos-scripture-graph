@@ -223,7 +223,7 @@ def q_nicene_creed_subscribers_and_refusers():
 
 def q_nicaea_number_of_bishops():
     rows = []
-    for t in ("thesis.nicaea_318_bishops", "thesis.nicaea_250_to_300_bishops"):
+    for t in ("thesis.nicaea_318_bishops", "thesis.nicaea_more_than_250_bishops"):
         for e in INN(t, "advocates"):
             src = e["evidence_ref"][0]
             rows.append(_row(e, thesis=t, source_date=N(src).get("not_before")))
@@ -307,7 +307,7 @@ def q_chalcedon_reception():
 def q_miaphysite_versus_eutychian():
     a, b = "dp.one_incarnate_nature", "dp.humanity_absorbed_one_nature_after_union"
     rows = [_row(e, position=a) for e in INN(a, "advocates")] + [_row(e, position=b) for e in INN(b, "advocates")]
-    rows += [_row(e) for e in INN(b, "condemns")] + [_row(e, standing=e["doctrinal_standing"]) for e in INN(b, "rejects") if "doctrinal_standing" in e]
+    rows += [_row(e) for e in INN(b, "condemns")] + [_row(e, standing=e.get("doctrinal_standing")) for e in INN(b, "rejects")]
     exonyms = N("party.miaphysites").get("exonyms", [])
     return _keep_apart(rows) | {"distinct_positions": a != b, "monophysite_only_in_exonyms": any("Monophysite" in x for x in exonyms)}
 
@@ -368,7 +368,8 @@ def q_1965_declaration():
 
 def q_communion_restored_after_1054(year=1965):
     """Was communion between Rome and Constantinople in force in `year` (after 1054)? Tested by interval overlap, not by the end year of an edge.
-    yes: an inCommunionWith edge between the two whose valid_during contains the year (and the year is after 1054).
+    yes: an inCommunionWith edge between the two whose valid_during contains the year (and the year is after 1054) and the policy status is supported;
+    claimed: such an edge exists but its status is not supported (a claimant's claim, never a bare yes). Candidate edges take no part.
     explicit_denial: no such edge, and excommunication sentences between the sides (condemns, condemnation_kind excommunication) are in force that year:
     valid_during contains the year and no later revokes edge from a decree dated on or before the year has lifted them.
     no_evidence: neither; the graph then says nothing about the year (the 1965 lifting is returned as revocation_edges: it is a revocation, never a restoration)."""
@@ -379,12 +380,14 @@ def q_communion_restored_after_1054(year=1965):
         sp = pol.span(e.get("valid_during"))
         return sp is not None and sp[0] <= year <= sp[1]
 
-    after = [e for e in EDGES("inCommunionWith") if {e["s"], e["o"]} == {rome, cp} and holds(e) and year > 1054]
-    revoked = {e["o"] for e in EDGES("revokes") if (N(e["s"]).get("not_before") or 10 ** 9) <= year}
-    sentences = [e for e in EDGES("condemns") if e.get("condemnation_kind") == "excommunication" and holds(e) and e["s"] not in revoked]
+    live = lambda e: e["assertion_mode"] != "model_inferred_candidate"   # D6: a candidate edge neither shows communion nor lifts a sentence
+    after = [e for e in EDGES("inCommunionWith") if live(e) and {e["s"], e["o"]} == {rome, cp} and holds(e) and year > 1054]
+    revoked = {e["o"] for e in EDGES("revokes") if live(e) and (N(e["s"]).get("not_before") or 10 ** 9) <= year}
+    sentences = [e for e in EDGES("condemns") if live(e) and e.get("condemnation_kind") == "excommunication" and holds(e) and e["s"] not in revoked]
     revs = OUT("dec.joint_declaration_1965", "revokes")
     if after:
-        status, answer = _result([_row(e) for e in after])["status"], "yes"
+        status = _result([_row(e) for e in after])["status"]
+        answer = "yes" if status == "supported" else "claimed"   # D6: communion is the claimant's claim unless the policy supports it
     elif sentences:
         status, answer = "explicit_denial", "no"
     else:
@@ -425,15 +428,16 @@ def q_was_origen_a_heretic():
 
 
 def q_origen_condemnation_rests_on():
-    rows = []
+    rows, basis = [], []
     for e in INN("person.origen", "condemns"):
+        basis.append(e)
         for ev in e["evidence_ref"]:
-            rows.append({"edge": e["id"], "evidence": ev, "evidence_class": cls(ev)})
+            rows.append({"condemnation_edge": e["id"], "evidence": ev, "evidence_class": cls(ev)})
             for c in OUT(ev, "citesWork") + OUT(ev, "quotesWork"):
-                rows.append({"edge": e["id"], "evidence": ev, "reaches": c["o"], "survival": N(c["o"]).get("work_survival")})
+                rows.append({"condemnation_edge": e["id"], "evidence": ev, "reaches": c["o"], "survival": N(c["o"]).get("work_survival")})
     peri = N("work.origen_peri_archon").get("work_survival")
-    # rows here are evidence-chain rows (edge, evidence, class) and survival facts, not claims; no claimant exists to apply the answer rule to.
-    return {"status": "supported" if rows else "no_supported_answer", "rows": rows, "peri_archon_survival": peri}
+    # D3: the evidence-chain rows rest on the condemns edges, which carry claimants; the status is the policy's over those edges, never a hard-coded word.
+    return _ok(rows, basis=basis, peri_archon_survival=peri)
 
 
 # ================================================================ Codex Sinaiticus
@@ -825,12 +829,19 @@ def q_liberal_position_recorded():
 def q_standing_by_tradition():
     """CUQ37: how each tradition judges each position, as dated claims with a claimant. No claim is chosen; nothing is a label on the node."""
     rows = standing_rows()
+    have = {r["edge"] for r in rows}
+    # the same positions, as each body recorded its stance WITHOUT a standing (round 2: a joint-commission text gives no standing), so the keep-apart answer
+    # still shows each claimant; such a row carries standing None
+    for pos in sorted({r["position"] for r in rows}):
+        for e in INN(pos):
+            if e["p"] in ("rejects", "receives") and e["id"] not in have and e.get("claimant") and e.get("claim_role") == "normative_position":
+                rows.append(_row(e, position=pos, standing=None, evidence_ref=e["evidence_ref"], needs_review=e.get("needs_review"), review_status=e.get("review_status")))
     by = defaultdict(set)
     for r in rows:
         by[r["position"]].add(r["claimant"])
     return _keep_apart(rows, positions=sorted(by), claimants_per_position={k: sorted(v) for k, v in by.items()},
                        node_labels=sorted(k for k, n in graph()["nodes"].items() if "doctrinal_standing" in n),
-                       pending_standing_rows=sum(1 for r in rows if r.get("standing_pending_owner_confirmation")))
+                       pending_standing_rows=sum(1 for r in rows if r.get("standing_pending_owner_confirmation") and r.get("standing")))
 
 
 ALL = [v for k, v in sorted(globals().items()) if k.startswith("q_") and callable(v)]

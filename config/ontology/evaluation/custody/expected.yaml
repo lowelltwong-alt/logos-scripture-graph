@@ -48,7 +48,7 @@ q_nicaea_number_of_bishops:
   rows_min: 2
   has:
     - {thesis: thesis.nicaea_318_bishops, claimant: person.athanasius}
-    - {thesis: thesis.nicaea_250_to_300_bishops, claimant: person.eusebius_caesarea}
+    - {thesis: thesis.nicaea_more_than_250_bishops, claimant: person.eusebius_caesarea}
 q_arian_party_and_homoians:
   kind: K
   status: tradition_only
@@ -123,7 +123,7 @@ q_miaphysite_versus_eutychian:
   has:
     - {position: dp.one_incarnate_nature, attribution_basis: own_writing}
     - {position: dp.humanity_absorbed_one_nature_after_union, attribution_basis: reported_by_opponent}
-    - {s: communion.oriental_orthodox, p: rejects, standing: heterodox}
+    - {s: communion.oriental_orthodox, p: rejects, o: dp.humanity_absorbed_one_nature_after_union}   # round 2: no doctrinal_standing (joint-commission text)
 q_chalcedon_authorities:
   kind: A
   status: tradition_only
@@ -220,7 +220,7 @@ q_was_origen_a_heretic:
     - {p: receives, s: communion.catholic_church}
 q_origen_condemnation_rests_on:
   kind: A
-  status: supported
+  status: tradition_only   # round 2 (D3): the status is the policy's over the condemns edges the chain rests on (claimant-bound), no longer hard-coded supported
   rows_min: 3
   extra: {peri_archon_survival: extant_in_translation}
   has:
@@ -490,12 +490,13 @@ q_licence_layers:
 q_standing_by_tradition:
   kind: K
   status: tradition_only
-  rows_min: 3
+  rows_min: 2
   distinct: {field: claimant, min: 2}
-  extra: {node_labels: [], pending_standing_rows: 3}
+  extra: {node_labels: [], pending_standing_rows: 1}
+  # round 2: one standing row is left (Eastern Orthodox, on the Chalcedonian Definition); the Oriental Orthodox row on the same position carries no standing
   has:
-    - {position: dp.one_incarnate_nature, standing: orthodox_permitted_diversity, needs_review: true, claimant_creedal_state: pending_owner_confirmation, claimant_is_creedal: false}
-    - {position: dp.humanity_absorbed_one_nature_after_union, standing: heterodox, needs_review: true}
+    - {s: communion.eastern_orthodox, position: dp.humanity_absorbed_one_nature_after_union, standing: heterodox, needs_review: true, claimant_creedal_state: pending_owner_confirmation, claimant_is_creedal: false}
+    - {s: communion.oriental_orthodox, position: dp.humanity_absorbed_one_nature_after_union, standing: null, needs_review: true, claimant_is_creedal: false}
 q_lds_position_recorded:
   kind: A
   status: tradition_only
