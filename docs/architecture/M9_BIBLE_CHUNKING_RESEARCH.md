@@ -2,7 +2,7 @@
 
 M9 is a research effort toward an open-source Bible knowledge graph. It develops passage candidates, retains their necessary context, and records competing interpretations and review decisions. It is an unfinished research build. The repository license and each source's terms govern reuse; open-source intent does not establish redistribution permission for every embedded layer.
 
-As of 2026-12-15, **All 66 Protestant Bible books have reversible local research candidate maps covering 1,789 units. Eight books have passed the local decision-trail check, and zero are scholar-ready.** The 2026-11-25 baseline was 63 reviewed local candidates covering 1,720 units. The next snapshot covered 65 books and 1,774 units, including eight provisional units for 1 Chronicles and 46 for 2 Chronicles. Ezra adds 15 provisional units. The [canonical-order book index](M9_BOOK_INDEX.md) identifies the retained versions. Candidate acceptance is reversible. Production retrieval, public source release, and canonical promotion await separate review. This documentation contains no raw candidate bundles.
+As of 2026-12-15, **All 66 Protestant Bible books have reversible local research candidate maps covering 1,789 units. Nine books have passed the local decision-trail check, and zero are scholar-ready.** The 2026-11-25 baseline was 63 reviewed local candidates covering 1,720 units. The next snapshot covered 65 books and 1,774 units, including eight provisional units for 1 Chronicles and 46 for 2 Chronicles. Ezra adds 15 provisional units. The [canonical-order book index](M9_BOOK_INDEX.md) identifies the retained versions. Candidate acceptance is reversible. Production retrieval, public source release, and canonical promotion await separate review. This documentation contains no raw candidate bundles.
 
 ## Philemon decision-trail milestone
 
@@ -254,6 +254,8 @@ Six interpretive questions remain open, including speaker and referent attributi
 The independent recheck exercised 462 map-only appeal selections and verified complete current coverage on both witnesses. Controlled tests withheld affected original-evidence claims for missing or out-of-scope evidence and separately checked when verified copies remained available. Local acceptance remains reversible and the full-Bible faithfulness review is pending.
 
 ## Nahum
+
+Nahum became the ninth book to pass the local decision-trail gate. The gate verified eight selected OSHB units and 18 hard decisions. It rejected four planted faults covering a missing unit, a missing boundary reason, an omitted dispute and a broken evidence pointer. The trail records how two proposed boundaries changed during scholarly review. The selected map remains as previously accepted for reversible local research. Source questions, appeals, scholarly review, actual receiving and release remain open. Whole-Bible faithfulness review remains pending.
 
 Nahum adds eight reviewed local chunks at canonical position 34. The research package keeps 47 numbered records on each separate Hebrew and WEB Classic witness, six whole-book maps, 222 distinct source scopes and ten groups of adjudicated local cases.
 
