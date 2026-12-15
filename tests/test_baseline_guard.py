@@ -109,23 +109,21 @@ def test_T1_lds_view_is_recorded_not_adopted(graph):
     assert "tradition_scope" not in adv and "doctrinal_standing" not in adv and "baseline_ref" not in adv
     assert graph["nodes"][D_AND_C]["class"] == "Work"
     assert graph["nodes"][DP_LDS]["preferred_label"] == "The Father has a body of flesh and bones as tangible as man's"
-    cath = _one(graph, s="communion.catholic_church", p="rejects", o=DP_LDS)
-    assert cath["doctrinal_standing"] == "heterodox" and cath["claimant"] == "communion.catholic_church" and cath["tradition_scope"] == "roman_catholic"
-    assert cath["evidence_ref"] and all(graph["nodes"][x]["class"] in ("CreedalText", "Decree") for x in cath["evidence_ref"])
-    ref = _one(graph, s="tradition.reformed", p="rejects", o=DP_LDS)
-    assert ref["doctrinal_standing"] == "heterodox" and graph["nodes"][ref["evidence_ref"][0]]["class"] == "CreedalText"
+    # Codex fix H4: no body named this position, so no church-voiced rejection (and no standing) is recorded for it; the absence is a gap.
+    assert not [e for e in graph["edges"] if e["o"] == DP_LDS and e["p"] in ("rejects", "condemns", "receives")]
+    assert not [e for e in graph["edges"] if e["o"] == DP_LDS and "doctrinal_standing" in e]
+    assert any("No held dated act" in g and "flesh and bones" in g for g in graph["gaps"])
 
 
 def test_T1_standing_rows_and_status():
     queries.reset()
-    rows = [r for r in queries.standing_rows() if r["position"] == DP_LDS]
-    assert {r["claimant"] for r in rows} == {"communion.catholic_church", "tradition.reformed"}
-    assert all(r["claimant_is_creedal"] for r in rows)
+    # no church-voiced standing on the LDS position; every standing row the graph has comes from a body that is confirmed or pending, never from LDS
+    assert not [r for r in queries.standing_rows() if r["position"] == DP_LDS]
     assert LDS not in queries.creedal_bodies()
     view = queries.q_lds_position_recorded()
-    assert view["status"] in ("disputed", "tradition_only") and view["status"] != "supported"
+    assert view["status"] in ("disputed", "tradition_only", "attributed") and view["status"] != "supported"
     lds = [r for r in view["rows"] if r["claimant"] == LDS]
-    assert lds and lds[0]["claimant_is_creedal"] is False
+    assert lds and not lds[0]["claimant_is_creedal"]
 
 
 def test_T2_liberal_view_is_recorded_not_adopted(graph):
@@ -140,15 +138,18 @@ def test_T2_liberal_view_is_recorded_not_adopted(graph):
     assert all(r["claimant"] for r in view["rows"])
 
 
-def test_T3_oriental_orthodox_standing_passes_with_a_reviewed_receives_edge(graph, vocab, baseline):
-    oo = "communion.oriental_orthodox"
-    standing = [e for e in graph["edges"] if e["s"] == oo and e.get("doctrinal_standing") == "orthodox_core"]
+def test_T3_a_standing_needs_a_creedal_claimant_with_a_pending_or_confirmed_receives_edge(graph, vocab, baseline):
+    standing = [e for e in graph["edges"] if e.get("doctrinal_standing")]
     assert standing
-    assert oo in validator.creedal_bodies(graph["nodes"], graph["edges"], baseline, vocab["classes"])
-    r = _one(graph, s=oo, p="receives", o=CREED)
-    assert r["review_status"] == "review_pending" and r["claimant"] == oo and r["reception_status"] == "received"
+    bodies = validator.creedal_bodies(graph["nodes"], graph["edges"], baseline, vocab["classes"])
+    assert all(e["claimant"] in bodies and e["s"] == e["claimant"] for e in standing)
+    states = validator.creedal_states(graph["nodes"], graph["edges"], baseline, vocab["classes"])
+    assert set(states.values()) == {"pending_owner_confirmation"} and validator.creedal_state(states, LDS) == "not_creedal"
+    assert validator.validate(graph, vocab)["pending_standing_rows"] == len(standing)
+    e0 = next(e for e in standing if e["p"] == "receives")
+    r = _one(graph, s=e0["claimant"], p="receives", o=CREED)
+    assert r["review_status"] == "review_pending" and r["claimant"] == e0["claimant"] and r["reception_status"] == "received"
     assert all(graph["nodes"][x]["class"] in ("CreedalText", "Decree") for x in r["evidence_ref"])
-    assert validator.validate(graph, vocab)["errors"] == {}
     # and the standing depends on it: without that edge, or with it unreviewed, check 26 fires
     _caught(graph, vocab, lambda g: g.update(edges=[e for e in g["edges"] if e["id"] != r["id"]]), "26 standing_claimant_not_creedal")
     _caught(graph, vocab, lambda g: next(e for e in g["edges"] if e["id"] == r["id"]).update(review_status="unreviewed", needs_review=True),
@@ -170,7 +171,7 @@ def test_F1_baseline_marker_on_the_lds_position(graph, vocab):
 
 
 def test_F2_orthodox_core_without_a_claimant(graph, vocab):
-    _caught(graph, vocab, lambda g: _one(g, s="communion.oriental_orthodox", p="receives", o="dp.one_incarnate_nature").pop("claimant"), "19 standing_missing_claimant")
+    _caught(graph, vocab, lambda g: _one(g, s="communion.eastern_orthodox", p="receives", o="dp.one_incarnate_nature").pop("claimant"), "19 standing_missing_claimant")
 
 
 def _lds_orthodox_core(g, scope):
@@ -203,7 +204,7 @@ def test_F7_liberal_edge_without_a_claimant(graph, vocab):
 
 def test_F8_a_thinker_cannot_give_a_standing(graph, vocab):
     def f(g):
-        e = copy.deepcopy(_one(g, s="communion.catholic_church", p="rejects", o=DP_LIB))
+        e = copy.deepcopy(_one(g, s="communion.eastern_orthodox", p="rejects", o="dp.humanity_absorbed_one_nature_after_union"))
         e.update(id="e9801", claimant="thinker.bultmann", doctrinal_standing="orthodox_permitted_diversity")
         g["edges"].append(e)
     _caught(graph, vocab, f, "25 standing_claimant_class")
@@ -430,10 +431,12 @@ def test_a_work_or_person_claimant_keeps_a_scope_only_through_the_authors_member
                 m["p"] == "belongsToTradition" and (m["s"] == c or any(a["s"] == m["s"] and a["o"] == c and a["p"] == "authorOf" for a in graph["edges"])) for m in graph["edges"]), e["id"]
 
 
-def test_the_three_inferred_rejections_are_worded_as_the_builders_inference(graph):
-    rej = [_one(graph, s="communion.catholic_church", p="rejects", o=DP_LDS), _one(graph, s="tradition.reformed", p="rejects", o=DP_LDS),
-           _one(graph, s="communion.catholic_church", p="rejects", o=DP_LIB)]
-    assert [r["valid_during"][:11] for r in rej] == ["period.1843", "period.1843", "period.1941"]
-    for r in rej:
-        assert "Builder's inference from" in r["note"] and "no act of this body names the position. Unreviewed." in r["note"] and r["review_status"] == "unreviewed"
+def test_no_standing_or_church_claim_rests_on_the_builders_inference(graph):
+    """Codex fix H4: the old test asserted the wording of a disclaimer on three church-voiced rejections; the defect was the rejections themselves."""
+    for pos in (DP_LDS, DP_LIB):
+        assert not [e for e in graph["edges"] if e["o"] == pos and e["p"] in ("rejects", "condemns", "receives")], pos
+    for e in graph["edges"]:
+        if e["assertion_mode"] == "model_inferred_candidate" or "Builder's inference" in e.get("note", ""):
+            assert "doctrinal_standing" not in e and e.get("claim_role") != "normative_position", e["id"]
+    assert sum("No held dated act" in g for g in graph["gaps"]) >= 3
     assert "Scripture of this graph" not in graph["nodes"][D_AND_C].get("citation", "") and "not Scripture of this graph" in graph["nodes"][D_AND_C]["note"]

@@ -93,6 +93,16 @@ baseline:
     deuterocanon: per_tradition_via_CanonList
   creed:
     nodes: [creed.nicene_constantinopolitan_381]
+    # Pinned identity (codex fix W1): the baseline creed is the 381 Greek text without the Filioque. A node under this id that differs
+    # in recension, language, filioque flag, label or citation is an error (check 38). creed.latin_with_filioque must say filioque: true.
+    pinned_identity:
+      creed.nicene_constantinopolitan_381:
+        recension: constantinopolitan_381
+        language: grc
+        filioque: false
+        preferred_label: "Nicene-Constantinopolitan Creed (381)"
+        citation: "Nicene-Constantinopolitan Creed (381)"
+    filioque_nodes: [creed.latin_with_filioque]
     recorded_per_communion: [creed.chalcedonian_definition]   # OD-5 decided: Chalcedon is never baseline; each church's reception is a dated edge
   divine_persons: [divine.father, divine.son, divine.holy_spirit]
   baseline_marker:
@@ -114,19 +124,45 @@ baseline:
     disqualifier: {predicate: rejects, object_in: creed.nodes}
   standing:
     values_measured_against: creed.nodes
-    claimant_classes: [Communion, Council, Tradition]
+    # Council is not a standing claimant: the core claimant reference type does not accept it. A council acts through issues and condemns.
+    claimant_classes: [Communion, Tradition]
     evidence_classes: [CreedalText, Decree, CanonList]
     assertion_modes: [asserted_by_source, asserted_by_tradition]
     claimant_must_pass_creedal_test_for: [orthodox_core, orthodox_permitted_diversity, disputed_within_orthodoxy]
+    # Codex fix W1 (checks 25 to 27): EVERY standing value, heterodox included, needs a claimant that is confirmed or pending; a body that does
+    # not receive the creed is recorded with advocates or rejects and its own text, never with a standing.
+    all_values_need_creedal_claimant: true
+    standing_edge_subject_is_claimant: true
+    forbidden_values_by_predicate: {rejects: [orthodox_core, orthodox_permitted_diversity, disputed_within_orthodoxy], receives: [heterodox]}
+    not_before_property: not_before     # valid_during may not start before the latest not_before of the evidence cited
   scope_rules:
     no_borrowing: true
     umbrella_scopes: [protestant, evangelical, pentecostal_charismatic, christian_canonical]
     non_confessional_scopes: [academic_biblical_studies, jewish_rabbinic]
     non_confessional_forbid: [asserted_by_tradition, doctrinal_standing, council_standing, claim_role.normative_position]
+    # Codex fix W1 (check 27): a belongsToTradition edge unlocks a claimant's scope only if it is not a model candidate, its evidence is neither
+    # a project_record nor an adapter dataset, and its valid_during overlaps the claim's. These classes never carry a confessional scope.
+    membership_predicate: belongsToTradition
+    membership_excluded_source_access: [project_record]
+    membership_excluded_source_family_prefix: adapter
+    no_confessional_scope_subject_classes: [Edition, Work, SourceCopy]
   non_creedal_recording: "advocates or rejects with the body as claimant and its own text as evidence; that text is a Work, never a ScriptureUnit; no tradition_scope; no doctrinal_standing"
   forbidden_keys: [baseline, is_baseline, default, is_default, default_tradition, default_profile, profile, weight, weighting, ordering, rank, preferred_tradition, accepted_position, orthodox, christian]
-  forbidden_phrases_in_labels_and_notes: ["accepted christian teaching", "orthodox teaching", "historic christian position", "the christian view", "scholars agree", "scholarly consensus"]
+  forbidden_phrases_in_labels_and_notes: ["accepted christian teaching", "orthodox teaching", "historic christian position", "the christian view", "scholars agree", "scholarly consensus", "accepted as orthodox", "orthodox by all", "heterodox:", "heretical:", "orthodox:"]
   candidate_edges_never_carry: [doctrinal_standing, council_standing, reception_status, canon_status_in_list, condemnation_kind]
+  candidate_forbidden_claim_roles: [normative_position]
+  # Codex fix W1 (check 34): a baseline node (a Scripture unit or the creed) is a claimant only on structural_deterministic edges, or on an edge
+  # about itself with one of these predicates and evidence_ref == [itself]. Never on advocates, interprets, receives, rejects, counters or citesPassage.
+  self_attestation_predicates: [reproduces, partOf, liesWithin]
+  baseline_claimant_forbidden_predicates: [advocates, interprets, receives, rejects, counters, citesPassage, condemns, heldBy, classifiedAs]
+  normative_position_claimant_not_baseline: true
+  # Codex fix W1 (check 36 to 38): identity.
+  graph_root_keys: [nodes, edges, skipped, gaps]
+  computed_only_keys: [answer_status]   # an answer status is computed by the answer policy at query time and is never stored on a node or an edge (check 23)
+  acyclic_predicates: [precedes, copiedFrom, basedOnWitness, copyOf, revisionOf]   # strict orders and derivations: no self loop, no cycle (check 39)
+  protected_equivalence_predicates: [isSameEntityAs, identifiedWith]
+  scripture_ids_ref: config/canon/canonical_66_books.yaml
+  verse_index_ref: data/canonical/scripture/passages/passages.jsonl
   answer_status_rule: "supported only when every row is structural_deterministic or its claimant is a ScriptureUnit or a baseline creed node; otherwise tradition_only (one claimant) or disputed (two or more)"
 
 # Verbs reused from logos-doctrine-genealogy genealogy_edge.v1 (snake_case there)
@@ -480,6 +516,10 @@ node_properties:
   - original_language
   - note
   - stated_book_count
+  - count_scope   # what a stated count counts (for example the Old Testament grouping), never a canon total
+  - recension
+  - language
+  - filioque
   - citation
   - source_url
   - download_url
@@ -569,15 +609,16 @@ required_node_properties:
   Work: [citation, source_access]
   Witness: [citation, source_access]
   ExtraBiblicalSource: [citation, source_access]
-  ManuscriptImage: [citation, source_access]
+  ManuscriptImage: [citation, source_access, image_rights]   # codex fix W1: a missing image_rights is an error, unknown is a value
 
 # Extra requirements that apply when a facet axis has a given value. A copy the
 # project holds must say where it is stored (one_of), its checksum and its rights.
 conditional_required_node_properties:
   - class: SourceCopy
     when: {axis: copy_status, value: held}
-    require: [source_url, publisher, downloaded_at, license, attribution, rights_class, license_verified]
-    one_of: [[manifest_path, nas_path, local_path], [sha256, files]]
+    # Codex fix W1: a held copy names its manifest (no local_path or sha256 substitute); the manifest is the checksum's authority (check 13).
+    require: [source_url, publisher, downloaded_at, license, attribution, rights_class, license_verified, manifest_path]
+    one_of: [[sha256, files]]
   - class: SourceCopy
     when: {axis: copy_status, value: planned}
     require: [source_url]
@@ -589,6 +630,7 @@ conditional_required_node_properties:
     one_of: [[source_url, note]]
 
 node_property_types:
+  filioque: boolean
   sha256: sha256_hex
   downloaded_at: iso_date_or_datetime
   accessed_at: iso_date_or_datetime
@@ -689,8 +731,13 @@ qualifiers:
     value_type: boolean
   evidence_checked:
     status: proposed
-    note: "True only when the builder opened a held copy of the evidence and confirmed the fact at the locator."
+    note: "True only when every held-copy evidence node of the edge has a checked_quotes entry whose quote was found in the archive member (check 14)."
     value_type: boolean
+  checked_quotes:
+    status: proposed
+    note: "On an edge with evidence_checked: a list of {evidence, member, locator, quote, quote_sha256[, markup]}. evidence is a held-copy node id also in evidence_ref; member is the path inside the held archive; quote_sha256 is the sha256 of normalize(quote) (see evidence_binding.py). The validator re-reads the archive."
+    value_type: string
+    container: checked_quote_list
   agreed_point:
     status: proposed
     note: "On partiallyAlignsWith: the point both positions share."

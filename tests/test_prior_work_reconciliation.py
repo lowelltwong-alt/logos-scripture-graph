@@ -38,7 +38,7 @@ def test_main_reports_ok(capsys):
 def test_too_few_artifacts_rejected(good):
     rec, lm, merged = copy.deepcopy(good[0]), good[1], good[2]
     rec["artifacts"] = rec["artifacts"][:20]
-    assert any("at least 31" in e or "is missing" in e for e in _errors(rec, lm, merged))
+    assert any("inventory_ref says 34" in e or "is missing" in e for e in _errors(rec, lm, merged))
 
 
 def test_missing_artifact_id_rejected(good):
@@ -227,3 +227,35 @@ def test_record_carries_owner_decisions_od1_to_od6(good):
 def test_core_gaps_deferred_lists_authority_use_not_academic_historical(good):
     listed = set(good[0]["core_gaps_deferred"])
     assert "authority_use_by_tradition" in listed and "academic_historical" not in listed
+
+
+@pytest.mark.parametrize("n", [1, 17, 31, 32, 34])
+def test_removing_any_inventory_artifact_fails(good, n):
+    rec = copy.deepcopy(good[0])
+    pid = f"PW{n:02d}"
+    rec["artifacts"] = [a for a in rec["artifacts"] if a["id"] != pid]
+    assert any(f"{pid} is missing" in e for e in _errors(rec, good[1], good[2]))
+
+
+def test_inventory_ref_count_must_match(good):
+    rec = copy.deepcopy(good[0])
+    rec["inventory_ref"] = "T990 prior-work inventory (31 artifacts)"
+    assert any("inventory_ref says 31" in e for e in _errors(rec, good[1], good[2]))
+
+
+def test_extra_artifact_outside_inventory_rejected(good):
+    rec = copy.deepcopy(good[0])
+    extra = copy.deepcopy(rec["artifacts"][0])
+    extra["id"] = "PW35"
+    rec["artifacts"].append(extra)
+    errs = _errors(rec, good[1], good[2])
+    assert any("outside the inventory" in e for e in errs)
+
+
+def test_stale_decision_pending_on_decided_od_rejected(good):
+    rec = copy.deepcopy(good[0])
+    rec["owner_decisions"][0]["decision_pending"] = "OD-1"
+    rec["artifacts"][0]["decision_pending"] = "OD-1"
+    errs = _errors(rec, good[1], good[2])
+    assert any("OD-1 is decided but still carries decision_pending" in e for e in errs)
+    assert any("stale decision_pending OD-1" in e for e in errs)

@@ -11,7 +11,7 @@ schema_version: logos_prior_work_reconciliation.v1
 task_id: T990
 status: proposed
 non_authorizing: true
-inventory_ref: T990 prior-work inventory, 2026-12-14 (31 artifacts)
+inventory_ref: T990 prior-work inventory, 2026-12-14 (34 artifacts, PW01-PW34)
 owner_decisions:
 - id: OD-1
   question: How should the graph record whether a position is orthodox, permitted diversity, disputed within orthodoxy or heterodox?
@@ -23,7 +23,6 @@ owner_decisions:
   status: decided
   decided: {by: owner, date: '2026-12-14', choice: 'As dated claims with a claimant', via: decision card}
   reversible_in: doctrinal_standing qualifier, CUQ37 and the four orthodoxy_status rows in legacy_term_map.yaml
-  decision_pending: OD-1
 - id: OD-2
   question: What should happen to the condemns predicate, which logos-doctrine-genealogy forbids as a hand-authored edge?
   options:
@@ -34,7 +33,6 @@ owner_decisions:
   status: decided
   decided: {by: owner, date: '2026-12-14', choice: 'Keep, tied to a council or decree', via: decision card}
   reversible_in: condemns predicate, condemnation_kind and the condemns rows in legacy_term_map.yaml
-  decision_pending: OD-2
 - id: OD-3
   question: What becomes of the broad evangelical non-denominational default profile in the fractal repository?
   options:
@@ -45,7 +43,6 @@ owner_decisions:
   status: decided
   decided: {by: owner, date: '2026-12-14', choice: 'Keep only as an app profile, outside the graph', via: decision card}
   reversible_in: the tradition.broad_evangelical.non_denom_default row in legacy_term_map.yaml
-  decision_pending: OD-3
 - id: OD-4
   question: Should tradition_scope gain an academic_historical value for scholars who write about a book or doctrine without a communion's standing?
   options:
@@ -56,7 +53,6 @@ owner_decisions:
   status: decided
   decided: {by: owner, date: '2026-12-14', choice: 'No academic_historical tag; always name the scholar or Work as claimant', via: decision card}
   reversible_in: the historical_only row in legacy_term_map.yaml and the gap note in custody.pack.yaml
-  decision_pending: OD-4
 - id: OD-5
   question: What does "Nicene core" mean as the baseline creed?
   options:
@@ -68,7 +64,6 @@ owner_decisions:
   status: decided
   decided: {by: owner, date: '2026-12-14', choice: 'Baseline is the 381 creed without the Filioque; Chalcedon recorded per church', via: decision card}
   reversible_in: baseline.creed in custody.pack.yaml
-  decision_pending: OD-5
 - id: OD-6
   question: Owner confirms the list of creedal bodies
   options:
@@ -80,7 +75,6 @@ owner_decisions:
   status: decided
   decided: {by: owner, date: '2026-12-14', choice: 'Confirm the five after a source check', via: decision card, follow_up: 'Each body moves from fixture_pending_bodies to owner_confirmed_bodies only after its confession is checked against a held printed source; until then OD-6 stays in baseline.pending_decisions.'}
   reversible_in: baseline.creedal_test.owner_confirmed_bodies and fixture_pending_bodies in custody.pack.yaml
-  decision_pending: OD-6
 artifacts:
 - id: PW01
   title: Predicate registry (11 registered predicates, allowed assertion modes, trust zones, gates)
@@ -266,12 +260,11 @@ artifacts:
   - date_precision
   - date_basis
   - date_label
-  decision_ref: &id001
+  decision_ref: 
   - OD-1
   - OD-2
   note: 'Adopted: the 13 verbs (earlier), date block, claim_role, doctrinal_standing (OD-1), condemns tied to Council or Decree and never exported
     (OD-2). Authority rungs, evidence_utility_flags, trust_zone, lifecycle mapped only.'
-  decision_pending: *id001
 - id: PW15
   title: Relationship registry and provenance-and-appropriation (structural, comparison, development, provenance verbs)
   paths:
@@ -304,7 +297,6 @@ artifacts:
   legacy_sources:
   - governance_heresy_classification
   decision_ref: OD-1
-  decision_pending: OD-1
 - id: PW18
   title: Translation trust and sectarian classification (eight translation_philosophy values and seven judgement fields)
   paths:
@@ -429,7 +421,6 @@ artifacts:
   decision_ref: OD-3
   superseded_in_part_by: docs/decisions/OWNER_DECISIONS_2026-12-09.md section 2 (no default tradition); one evangelical profile is kept as a close
     map (OD-3).
-  decision_pending: OD-3
 - id: PW26
   title: Fractal claim files (data/claims, 16 files)
   paths:
@@ -599,14 +590,12 @@ conflicts:
   - PW17
   - PW22
   decision_ref: OD-1
-  decision_pending: OD-1
 - id: C2
   resolution: 'OD-2: condemns kept with domain Council or Decree, do_not_export; the pack act anchored to a Decree or Council is the scoped assessment
     object the genealogy rule asks for.'
   refs:
   - PW14
   decision_ref: OD-2
-  decision_pending: OD-2
 - id: C3
   resolution: source_tier and evidence_grade adopted as optional qualifiers; S0-S7 and boundary trust_level mapped only (separate axes per AUTHORITY_LADDER_CROSSWALK.md).
   refs:
@@ -651,7 +640,6 @@ conflicts:
   - PW27
   - PW32
   decision_ref: OD-3
-  decision_pending: OD-3
 - id: C10
   resolution: Axis 9 CanonStatus maps to canon_status_in_list through a CanonList; lairca canon_status is none (false friend).
   refs:
@@ -717,7 +705,6 @@ gaps:
   - PW14
   - PW17
   decision_ref: OD-1
-  decision_pending: OD-1
 - id: G3
   resolution: source_tier and evidence_grade adopted; S0-S7 and trust_level mapped only.
   refs:
@@ -754,7 +741,6 @@ gaps:
   - PW25
   - PW27
   decision_ref: OD-3
-  decision_pending: OD-3
 - id: G9
   resolution: Node types mapped; spine objects Claim, EvidenceItem, ProvenanceEvent, ReviewState mapped; Expectation, ObservationEvent, ExceptionEvent,
     ResolutionAction, PromotionLog out_of_scope (governance operations log, not Bible-graph content).

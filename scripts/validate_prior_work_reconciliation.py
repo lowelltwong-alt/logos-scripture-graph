@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Validate the T990 prior-work reconciliation record against the legacy term map and the ontology.
 
-Reads config/ontology/PRIOR_WORK_RECONCILIATION.yaml. Checks that PW01-PW31 are all present
-and unique, that every artifact has a valid disposition and was examined, that mapped or adopted
+Reads config/ontology/PRIOR_WORK_RECONCILIATION.yaml. Checks that every artifact in the inventory (count read from inventory_ref, PW01-PW34) is present
+and unique, and that no decided OD keeps decision_pending, that every artifact has a valid disposition and was examined, that mapped or adopted
 work points at a legacy source with terms or at a real core or pack term, that out_of_scope and
 superseded rows say why, that every legacy-map source names an artifact and every artifact's
 legacy_sources exist, that every conflict and gap carries a resolution, that every decision_ref
@@ -43,6 +43,11 @@ def _refs(row: dict) -> list[str]:
     return [str(x) for x in (ref if isinstance(ref, list) else [ref])] if ref else []
 
 
+def _pending_refs(row: dict) -> list[str]:
+    ref = row.get("decision_pending")
+    return [str(x) for x in (ref if isinstance(ref, list) else [ref])] if ref else []
+
+
 OD_IN_TEXT = re.compile(r"OD-\d+")
 
 
@@ -60,14 +65,34 @@ def validate_record(rec: dict, lm: dict, merged: dict, rep: Any, packs: list[dic
     err = rep.err
     arts = rec.get("artifacts") or []
     ids = [str(a.get("id")) for a in arts]
-    if len(arts) < 31:
-        err(f"reconciliation: needs at least 31 artifacts, found {len(arts)}")
     if len(ids) != len(set(ids)):
         err("reconciliation: duplicate artifact ids")
-    for n in range(1, 32):
+    # The expected set comes from the record's own inventory_ref count (e.g. "(34 artifacts, PW01-PW34)").
+    m = re.search(r"\((\d+) artifacts", str(rec.get("inventory_ref") or ""))
+    if not m:
+        err("reconciliation: inventory_ref must state the artifact count, e.g. '(34 artifacts, PW01-PW34)'")
+        expected_n = 0
+    else:
+        expected_n = int(m.group(1))
+    if expected_n and len(arts) != expected_n:
+        err(f"reconciliation: inventory_ref says {expected_n} artifacts, found {len(arts)}")
+    for n in range(1, expected_n + 1):
         if f"PW{n:02d}" not in ids:
             err(f"reconciliation: PW{n:02d} is missing")
+    for i in ids:
+        mm = re.fullmatch(r"PW(\d+)", i)
+        if not mm or not 1 <= int(mm.group(1)) <= expected_n:
+            err(f"reconciliation: artifact id {i!r} is outside the inventory PW01-PW{expected_n:02d}")
     decisions = {str(d.get("id")) for d in rec.get("owner_decisions") or []}
+    for d in rec.get("owner_decisions") or []:
+        if d.get("status") == "decided" and "decision_pending" in d:
+            err(f"reconciliation: {d.get('id')} is decided but still carries decision_pending")
+    for coll in ("artifacts", "conflicts", "gaps"):
+        decided = {str(d.get("id")) for d in rec.get("owner_decisions") or [] if d.get("status") == "decided"}
+        for row in rec.get(coll) or []:
+            for ref in _pending_refs(row):
+                if ref in decided:
+                    err(f"reconciliation: {row.get('id')} has stale decision_pending {ref} (decided)")
     for pack in packs or []:
         for od in sorted(baseline_decision_ids(pack)):
             if od not in decisions:

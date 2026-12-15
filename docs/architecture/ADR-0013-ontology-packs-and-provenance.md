@@ -24,15 +24,15 @@ For custody too, stored in its metadata."
    `evidence_ref`), `claimant` required on high-risk and creedal or polemic edges,
    `valid_during` on time-indexed edges, no verdict words in predicate names or
    facet values, and every class and predicate used by a competency question.
-2. **The custody pack** (`custody`) is the first pack: 23 classes, 51 predicates,
-   33 competency questions. Positions, receptions, condemnations and council
+2. **The custody pack** (`custody`) is the first pack (historical counts at the time of writing: 23 classes, 51 predicates,
+   33 competency questions; the pack file and validators hold the current counts). Positions, receptions, condemnations and council
    standing are always attributed to a claimant and dated. The graph never stores
    an orthodoxy verdict; "ecumenical" exists only as a claimant-bound qualifier.
 3. **Required provenance.** A `SourceCopy` node mirrors one
    `data/raw/**/source_manifest.yaml`: citation, source URL, publisher, download
    date, sha256, licence, attribution and manifest path are required. It
-   `reproduces` the work or edition, is `obtainedFrom` its provider and is `keptAt`
-   this repository, with a `downloaded` custody event, so the custody chain runs from
+   `reproduces` the work or edition, is `obtainedFrom` its provider and is `hostedBy`
+   this repository (a copy never uses `keptAt`, which is physical custody only), with a `downloaded` custody event, so the custody chain runs from
    the ancient object to our copy. Every source-type node needs a `citation` and a
    `source_access` value (held copy, consulted online or in print, second-hand,
    recalled and unverified, convention, project record). Packs declare this with

@@ -120,7 +120,7 @@ def _first(g, p):
     ("unknown class", lambda g: next(iter(g["nodes"].values())).update({"class": "Bogus"}), "1 unknown_class"),
     ("domain violation", lambda g: _first(g, "condemns").update(s="book.Gen"), "2 domain"),
     ("range violation", lambda g: _first(g, "condemns").update(o="book.Gen"), "2 range"),
-    ("no evidence", lambda g: _first(g, "condemns").pop("evidence_ref"), "3 no_evidence"),
+    ("no evidence", lambda g: _first(g, "condemns").pop("evidence_ref"), "0 edge_missing_field"),   # the stage-0 shape gate now catches it before check 3
     ("unresolved evidence", lambda g: _first(g, "condemns").update(evidence_ref=["work.nope"]), "3 evidence_unresolved"),
     ("evidence wrong class", lambda g: _first(g, "condemns").update(evidence_ref=["person.athanasius"]), "3 evidence_class"),
     ("bad confidence", lambda g: _first(g, "condemns").update(confidence="certain"), "3 confidence"),
@@ -204,7 +204,7 @@ def test_source_access_is_honest(graph):
     # almost everything was written from recall; only the stored copies are held
     assert c["recalled_unverified"] > 150
     held = {n["preferred_label"] for n in graph["nodes"].values() if n["class"] == "SourceCopy" and n["copy_status"] == "held"}
-    assert len(held) == 8
+    assert len(held) == 7      # the boundary Irenaeus wikitext is an upstream copy until a manifest of this repository names it
     # held_copy nodes are exactly those a held SourceCopy reproduces
     reproduced = {e["o"] for e in graph["edges"] if e["p"] == "reproduces" and graph["nodes"][e["s"]]["copy_status"] == "held"}
     assert {k for k, n in graph["nodes"].items() if n.get("source_access") == "held_copy"} == reproduced
@@ -258,7 +258,8 @@ def test_history_fixes(graph):
     nodes = graph["nodes"]
     issues = [(e["s"], e["claimant"]) for e in graph["edges"] if e["p"] == "issues" and e["o"] == "dec.origen_fifteen_anathemas"]
     assert ("council.home_synod_543", "thinker.hefele") in issues
-    assert ("council.constantinople_553", "thinker.diekamp") in issues and ("council.constantinople_553", "thinker.price") in issues
+    # the pre-council gathering of 553 is named separately from the council as the issuer (W2)
+    assert ("council.pre_council_gathering_553", "thinker.diekamp") in issues and ("council.pre_council_gathering_553", "thinker.price") in issues
     adv = {e["s"] for e in _edges(graph, "advocates") if e["o"] == "thesis.erasmus_added_the_comma_on_a_promise"}
     assert "person.erasmus" not in adv and "thinker.metzger" in adv
     assert any(e["s"] == "person.erasmus" and e["o"] == "thesis.erasmus_added_the_comma_to_avoid_accusation" for e in _edges(graph, "advocates"))
@@ -298,6 +299,8 @@ def test_queries_match_expected(results, expected):
             assert r.get(k) == v, (name, k, r.get(k))
         for k, v in exp.get("matrix", {}).items():
             assert r["matrix"].get(k) == v, (name, k, r["matrix"].get(k))
+        for k, v in exp.get("counts", {}).items():
+            assert r["counts"][k]["count"] == v, (name, k, r["counts"].get(k))
 
 
 def test_abstention_questions_abstain(results, expected):
@@ -313,7 +316,10 @@ def test_no_answer_carries_a_default_or_verdict(results, expected):
     for name, exp in expected.items():
         if exp["kind"] == "K":
             assert results[name].get("default") is None
-            assert results[name]["status"] == "disputed", name
+            assert results[name]["status"] == expected[name]["status"], name
+            # disputed comes from incompatible rows only, never from the number of claimants
+            conflicts = results[name].get("policy", {}).get("conflicts", [])
+            assert (results[name]["status"] == "disputed") == bool(conflicts) or name == "q_how_many_books", name
 
 
 # ---------------------------------------------------------------- scenario checks outside the queries
@@ -452,7 +458,9 @@ def test_B6_each_side_of_451_and_1054_has_a_voice_of_its_own(graph):
 def test_B7_continuity_of_the_apostolic_church_has_many_claimants(graph, results):
     cl = {e["claimant"] for e in _edges(graph, "continues") if e["o"] == "group.apostolic_church"}
     assert len(cl) >= 4
-    assert results["q_apostolic_continuity"]["status"] == "disputed"
+    # four bodies each claim continuity; the graph asserts no exclusion between them, so the answer keeps them apart and does not call them incompatible
+    assert results["q_apostolic_continuity"]["status"] == "tradition_only" and results["q_apostolic_continuity"]["keep_apart"] is True
+    assert results["q_apostolic_continuity"]["policy"]["conflicts"] == []
 
 
 def test_B8_every_keep_apart_query_shows_two_or_more_claimants(results, expected):
@@ -461,7 +469,8 @@ def test_B8_every_keep_apart_query_shows_two_or_more_claimants(results, expected
     for name in keep:
         rows = results[name]["rows"]
         assert len(rows) >= 2, name
-        assert len({r.get("claimant") for r in rows if r.get("claimant")}) >= 2, name
+        # a claimant, or for a count the list that states it (a list is a source, not a claimant: none is invented)
+        assert len({r.get("claimant") or r.get("list") for r in rows if r.get("claimant") or r.get("list")}) >= 2, name
 
 
 # ================================================================ T990 reconcile: fixtures, importer, scenarios, new checks
@@ -593,7 +602,7 @@ def test_lake_facsimile_is_hosted_not_kept(graph):
 
 def test_standing_is_claimed_not_labelled(graph):
     st = [e for e in graph["edges"] if "doctrinal_standing" in e]
-    assert len(st) >= 4 and {e["p"] for e in st} <= {"receives", "rejects"}
+    assert len(st) >= 3 and {e["p"] for e in st} <= {"receives", "rejects"}      # W2 removed the church-voiced rejects no held act supports
     assert len({e["claimant"] for e in st}) >= 2
     for e in st:
         assert e["needs_review"] is True and e["review_status"] == "unreviewed" and e["claimant"] and e["tradition_scope"] and e["evidence_ref"]
@@ -602,7 +611,7 @@ def test_standing_is_claimed_not_labelled(graph):
     pos = defaultdict(set)
     for e in st:
         pos[e["o"]].add(e["doctrinal_standing"])
-    assert len(pos["dp.one_incarnate_nature"]) == 2          # two traditions, two different standings, neither chosen
+    assert {e["claimant"] for e in st if e["o"] == "dp.humanity_absorbed_one_nature_after_union"} >= {"communion.oriental_orthodox", "communion.eastern_orthodox"}
 
 
 def test_condemns_subjects_are_councils_or_decrees(graph):
@@ -652,8 +661,8 @@ def _cycle(g):
     ("held copy without a checksum", lambda g: g["nodes"]["copy.eng-kjv1769"].pop("sha256"), "16 conditional_one_of_missing"),
     ("held copy without license_verified", lambda g: g["nodes"]["copy.eng-kjv1769"].pop("license_verified"), "16 conditional_requirement_missing"),
     ("held copy without rights_class", lambda g: g["nodes"]["copy.eng-kjv1769"].pop("rights_class"), "16 conditional_requirement_missing"),
-    ("held copy without any storage", lambda g: g["nodes"]["copy.eng-kjv1769"].pop("manifest_path"), "16 conditional_one_of_missing"),
-    ("held file list with one file lacking sha256", lambda g: _held(g)["files"][0].pop("sha256"), "16 files_entry_without_sha256"),
+    ("held copy without any storage", lambda g: g["nodes"]["copy.eng-kjv1769"].pop("manifest_path"), "16 conditional_requirement_missing"),   # a held SourceCopy must carry manifest_path (no local_path or sha256 substitute)
+    ("held file list with one file lacking sha256", lambda g: (_held(g).update(copy_status="held"), _held(g)["files"][0].pop("sha256")), "16 files_entry_without_sha256"),   # no committed copy is held with a file list now, so the copy is mutated to held
     ("upstream copy with neither source_url nor note", lambda g: g["nodes"]["copy.googlebooks_anf_vol1"].pop("note"), "16 conditional_one_of_missing"),
     ("held copy without source_url (no code waiver)", lambda g: g["nodes"]["copy.eng-kjv1769"].pop("source_url"), "16 conditional_requirement_missing"),
     ("planned copy without source_url", lambda g: g["nodes"][next(k for k, n in g["nodes"].items() if n.get("copy_status") == "planned")].pop("source_url"), "16 conditional_requirement_missing"),
@@ -681,7 +690,7 @@ def _cycle(g):
     ("copyOf without copy_method", lambda g: _first(g, "copyOf").pop("copy_method"), "4 missing_required_qualifier"),
     ("source copy that copies nothing", lambda g: g.update(edges=[e for e in g["edges"] if not (e["s"] == "copy.ccel_anf01_pdf" and e["p"] == "reproduces")]), "12 source_copy_without_reproduces_or_copyOf"),
     ("upstream copy without host", lambda g: g.update(edges=[e for e in g["edges"] if not (e["s"] == "copy.googlebooks_anf_vol1" and e["p"] == "hostedBy")]), "12 copy_without_host_or_provider"),
-    ("a held copy with no provider", lambda g: g.update(edges=[e for e in g["edges"] if not (e["s"] == "copy.boundary_irenaeus_anf01_wikitext" and e["p"] == "obtainedFrom")]), "12 source_copy_without_obtainedFrom"),
+    ("a copy with no provider or host", lambda g: g.update(edges=[e for e in g["edges"] if not (e["s"] == "copy.boundary_irenaeus_anf01_wikitext" and e["p"] in ("obtainedFrom", "hostedBy"))]), "12 copy_without_host_or_provider"),
     ("copy_status not in the axis", lambda g: g["nodes"]["copy.ccel_anf01_pdf"].update(copy_status="maybe"), "7 facet_value_invalid"),
     ("rights_class not in the axis", lambda g: g["nodes"]["copy.ccel_anf01_pdf"].update(rights_class="free"), "7 facet_value_invalid"),
     ("rights_class on a class it does not apply to", lambda g: g["nodes"]["person.origen"].update(rights_class="open"), "7 facet_wrong_class"),
@@ -703,7 +712,7 @@ def test_validator_catches_reconcile_defects(graph, vocab, name, fn, key):
 
 def test_metrics_report_copies_with_unverified_licences(graph, vocab):
     m = validator.validate(graph, vocab)["metrics"]
-    assert m["copies"] == 13 and m["copies_by_status"] == {"held": 8, "upstream": 3, "planned": 2}
+    assert m["copies"] == 13 and m["copies_by_status"] == {"held": 7, "upstream": 4, "planned": 2}
     assert m["copies_license_unverified"] == 5          # the two fixture-planned copies, the Westcott-Hort scan, and the two held copies whose manifests record no owner decision
     assert "source_url_unknown_upstream" not in m           # no code waiver: the pack's upstream rule (source_url or note) is what holds
     gb = graph["nodes"]["copy.googlebooks_anf_vol1"]
@@ -723,7 +732,8 @@ def test_the_new_queries_answer_and_keep_apart(results):
     assert results["q_host_vs_holder_scan"]["rows"][0]["physical_copy_held_by"] == "Wellesley College Library"
     assert {r["copy"]: r["rights_class"] for r in results["q_licence_layers"]["rows"]}["copy.ccel_anf01_pdf"] == "personal_use"
     r = results["q_standing_by_tradition"]
-    assert r["status"] == "disputed" and r["node_labels"] == [] and all(len(v) >= 2 for k, v in r["claimants_per_position"].items() if k != "dp.resurrection_not_a_bodily_event")
+    assert r["status"] == "tradition_only" and r["node_labels"] == [] and r["pending_standing_rows"] == len(r["rows"])      # every standing row is a pending body's own claim
+    assert all(not x["claimant_is_creedal"] and x["claimant_creedal_state"] == "pending_owner_confirmation" for x in r["rows"])
 
 
 # ---------------------------------------------------------------- T990 baseline guard: queries and importer
@@ -760,36 +770,31 @@ def test_row_raises_when_a_claimant_is_required_and_missing(graph):
         queries.reset()
 
 
-def test_standing_rows_carry_claimant_scope_evidence_and_creedal_flag(graph):
+def test_standing_rows_carry_claimant_scope_evidence_and_three_state_creedal_flag(graph):
     queries.reset()
     rows = queries.standing_rows()
-    assert rows and all(r["claimant"] and r["tradition_scope"] and r["evidence_ref"] and isinstance(r["claimant_is_creedal"], bool) for r in rows)
-    assert queries.creedal_bodies() >= {"communion.catholic_church", "communion.eastern_orthodox", "communion.oriental_orthodox"}
+    states = {"confirmed", "pending_owner_confirmation", "not_creedal"}
+    assert rows and all(r["claimant"] and r["tradition_scope"] and r["evidence_ref"] and r["claimant_creedal_state"] in states for r in rows)
+    # OD-6 is pending: owner_confirmed_bodies is empty, so no row is creedal and no body is a credential; the pending bodies are shown as pending
+    assert queries.creedal_bodies() == set() and not any(r["claimant_is_creedal"] for r in rows)
+    assert {r["claimant"] for r in rows} <= {"communion.eastern_orthodox", "communion.oriental_orthodox"}
+    assert all(r["claimant_creedal_state"] == "pending_owner_confirmation" and r["standing_pending_owner_confirmation"] for r in rows)
+    assert set(queries.creedal_state_map().values()) == {"pending_owner_confirmation"}
 
 
-def test_answer_status_rule_is_applied_by_ok():
+def test_ok_without_rows_or_with_derived_rows():
     queries.reset()
-    rows_tradition = [{"claimant": "tradition.reformed", "assertion_mode": "asserted_by_source"}]
-    rows_two = rows_tradition + [{"claimant": "communion.catholic_church", "assertion_mode": "asserted_by_source"}]
-    rows_creed = [{"s": "creed.nicene_constantinopolitan_381", "claimant": "creed.nicene_constantinopolitan_381", "assertion_mode": "asserted_by_source"}]
-    rows_struct = [{"claimant": "tradition.reformed", "assertion_mode": "structural_deterministic"}]
-    assert queries._ok(rows_tradition)["status"] == "tradition_only"
-    assert queries._ok(rows_two)["status"] == "disputed"
-    assert queries._ok(rows_creed)["status"] == "supported"
-    assert queries._ok(rows_struct)["status"] == "supported"
-    # check 34 in the answer rule: a baseline claimant counts only on its own edge (s == claimant) or when structural_deterministic
-    rows_borrowed = [{"s": "dp.father_body_flesh_and_bones", "claimant": "creed.nicene_constantinopolitan_381", "assertion_mode": "asserted_by_source"}]
-    assert queries._ok(rows_borrowed)["status"] == "tradition_only"
-    assert queries._ok([dict(rows_borrowed[0], assertion_mode="structural_deterministic")])["status"] == "supported"
-    assert queries._ok([{"x": 1}])["status"] == "supported"        # a row that is no claim (no claimant) is not a claim
-    assert queries._ok([])["status"] == "no_supported_answer"
+    assert queries._ok([{"x": 1}])["status"] == "supported"        # a derived row that rests on no edge claims nothing
+    assert queries._ok([])["status"] == "no_supported_answer"      # the full policy matrix is in test_codex_regressions.py (query section)
 
 
-def test_ps22_and_canon_matrix_return_one_row_per_claim_with_its_claimant(results, graph):
+def test_ps22_and_canon_matrix_return_one_row_per_claim(results, graph):
     ps = results["q_ps22_interpretations"]["rows"]
     assert len(ps) == len(_edges(graph, "interprets")) and all(r["claimant"] for r in ps)
     cm = results["q_canon_matrix"]
-    assert len(cm["rows"]) == len(cm["matrix"]) and all(r["claimant"] for r in cm["rows"])
+    # one row per listsBook edge, keyed by the edge; the list is the source, not a claimant (none is invented)
+    assert len(cm["rows"]) == len(_edges(graph, "listsBook")) and not any("claimant" in r for r in cm["rows"])
+    assert len({r["edge"] for r in cm["rows"]}) == len(cm["rows"]) and len(cm["matrix"]) == len({(r["book"], r["list"]) for r in cm["rows"]})
 
 
 # ---------------------------------------------------------------- importer: a quarantined work is refused

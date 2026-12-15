@@ -23,7 +23,7 @@ Checks (spec 5.2):
  11 source_access held_copy holds exactly when a SourceCopy reproduces the node; consulted_online needs source_url and accessed_at
  12 every SourceCopy has reproduces, obtainedFrom, keptAt and a downloaded CustodyEvent acting on it
  13 manifest_path exists under data/raw and the mirrored fields equal the manifest (with its supplement), read through load_provenance
- 14 evidence_checked true needs a locator and a held_copy evidence node; prints checked edges against all edges
+ 14 evidence_checked true needs a locator, non-empty checked_quotes, one entry per held-copy evidence node and no other; every quote is re-read from the archive and its quote_sha256 recomputed (evidence_binding.py)
  15 keptAt subject is never a ManuscriptImage, Facsimile or SourceCopy (hostedBy or a storage property instead)
  16 a SourceCopy with copy_status held meets the pack's conditional_required_node_properties (a one_of group with files: every files entry has its own sha256)
  17 rights_class equals the most restrictive license_layers entry (unknown on any layer: unknown)
@@ -45,7 +45,16 @@ Guard checks (T990 baseline guard; every list comes from the pack's baseline blo
  31 ScriptureUnit evidence or claimant resolves to one of the 66; a list of a non-creedal issuer lists Work or ExtraBiblicalSource nodes
  32 every Translation has a translatorOf edge, and a translatedFrom edge or a note
  33 an edge on a project-record or adapter-dataset source is never reviewed_semantic
- 34 a ScriptureUnit or baseline creed node is a claimant only on its own edges (or structural_deterministic ones)
+ 34 a ScriptureUnit or baseline creed node is a claimant only on structural_deterministic edges, or on an edge about itself whose predicate is in the pack's
+    baseline.self_attestation_predicates with evidence_ref == [itself]; never on advocates, interprets, receives, rejects, counters, citesPassage; a normative_position
+    edge never has a baseline claimant and is never a model candidate
+ 0 stage-0 shape gate (closed graph root, edge fields, duplicate ids) before every other check
+ 35 every FacetValue names a known axis and a value of that axis; no verdict word as a facet label
+ 36 identity: Book osis_ref unique and canonical id book.<osis>; Verse, Chapter and ScripturePassage osis_ref well formed, book in the 66, chapter and verse in the
+    held verse index (data/canonical/scripture/passages); liesWithin parent matches the osis prefix
+ 37 an equivalence predicate (isSameEntityAs, identifiedWith) never touches a baseline divine person
+ 38 the baseline creed nodes match their pinned identity (recension, language, filioque, label, citation); the Latin Filioque text says filioque true
+ 39 acyclic predicates have no self loop and no cycle
  11b authorOf needs a claimant when the object has more than one author or is an ExtraBiblicalSource
 EDGE_FREE and NODE_FREE are empty: every field must be a pack or core term.
 Run: python validate_custody_graph.py
@@ -65,6 +74,15 @@ CORE = os.path.join(ONT_DIR, "ontology_core.yaml")
 PACK_GLOB = os.path.join(ONT_DIR, "packs", "*.pack.yaml")
 GRAPH = os.path.join(HERE, "out", "custody_graph.json")
 REPO = os.path.abspath(os.path.join(HERE, "..", "..", "..", ".."))
+sys.path.insert(0, HERE)
+try:
+    import evidence_binding as eb
+finally:
+    sys.path.pop(0)
+ROOT_KEYS_DEFAULT = ["nodes", "edges", "skipped", "gaps"]
+EDGE_REQUIRED_KEYS = ("id", "s", "p", "o", "assertion_mode", "confidence", "evidence_ref")
+NON_WEB_VERSIFICATION = {"bhs", "lxx", "mt", "heb", "vul", "vulg"}   # ids such as verse.lxx.Ps.21.17: verse numbers may exceed the English index
+CANON66_FILE = os.path.join(REPO, "config", "canon", "canonical_66_books.yaml")
 
 EDGE_STRUCT = {"id", "s", "p", "o", "assertion_mode", "confidence", "evidence_ref"}
 EDGE_FREE = set()   # empty on purpose: every edge field must be a pack or core qualifier
@@ -86,6 +104,91 @@ def _y(path):
         return yaml.safe_load(f)
 
 
+def _canon66():
+    """The 66 canonical book codes, from config/canon/canonical_66_books.yaml (the constant above is the fallback and is checked against it)."""
+    try:
+        codes = _y(CANON66_FILE)["canonical_66_books"]
+        if len(codes) == 66 and len(set(codes)) == 66:
+            return set(codes)
+    except Exception:  # pragma: no cover
+        pass
+    return set(OSIS66)
+
+
+_VERSE_INDEX = {}
+
+
+def verse_index(repo=None, rel=None):
+    """{book: {chapter: highest verse}} from the held WEB verse index (data/canonical/scripture/passages/passages.jsonl), or None when the file is absent.
+    That index is English (WEB) versification only; see NON_WEB_VERSIFICATION."""
+    rel = rel or "data/canonical/scripture/passages/passages.jsonl"
+    path = os.path.join(repo or REPO, rel)
+    if path in _VERSE_INDEX:
+        return _VERSE_INDEX[path]
+    idx = None
+    if os.path.isfile(path):
+        idx = {}
+        with open(path, encoding="utf-8") as f:
+            for line in f:
+                try:
+                    r = json.loads(line)
+                except ValueError:
+                    continue
+                b, c = r.get("book"), r.get("chapter")
+                vs = r.get("verse_end") or r.get("verse_start")
+                if b and isinstance(c, int) and isinstance(vs, int):
+                    d = idx.setdefault(b, {})
+                    d[c] = max(d.get(c, 0), vs)
+    _VERSE_INDEX[path] = idx
+    return idx
+
+
+_OSIS_VERSE = re.compile(r"^([1-3]?[A-Za-z]+)\.(\d+)\.(\d+)$")
+_OSIS_CHAPTER = re.compile(r"^([1-3]?[A-Za-z]+)\.(\d+)$")
+
+
+def _osis_point_problem(ref, want, books, idx, bounded):
+    """None when ref is a well formed Book.C.V (want 'verse') or Book.C (want 'chapter') in the 66 within the held index."""
+    m = (_OSIS_VERSE if want == "verse" else _OSIS_CHAPTER).match(ref)
+    if not m:
+        return f"{ref!r} is not {'Book.C.V' if want == 'verse' else 'Book.C'}"
+    book, ch = m.group(1), int(m.group(2))
+    vs = int(m.group(3)) if want == "verse" else None
+    if book not in books:
+        return f"book {book!r} is not one of the 66"
+    if ch < 1 or (vs is not None and vs < 1):
+        return f"{ref!r} has a zero coordinate"
+    if bounded and idx is not None:
+        chs = idx.get(book, {})
+        if ch not in chs:
+            return f"{book} has no chapter {ch} in the held verse index"
+        if vs is not None and vs > chs[ch]:
+            return f"{book} {ch} has {chs[ch]} verses in the held verse index, not {vs}"
+    return None
+
+
+def osis_problem(nid, node, books, idx):
+    """Reason a Verse, Chapter or ScripturePassage osis_ref is not valid, or None. A ScripturePassage is Book.C.V-Book.C.V or Book.C.V-V."""
+    ref, cls = node.get("osis_ref"), node.get("class")
+    if not isinstance(ref, str) or not ref:
+        return "osis_ref missing"
+    bounded = not (set(nid.split(".")[:3]) & NON_WEB_VERSIFICATION)
+    if cls == "Verse":
+        return _osis_point_problem(ref, "verse", books, idx, bounded)
+    if cls == "Chapter":
+        return _osis_point_problem(ref, "chapter", books, idx, bounded)
+    if cls == "ScripturePassage":
+        a, _, b = ref.partition("-")
+        pa = _osis_point_problem(a, "verse", books, idx, bounded)
+        if pa:
+            return pa
+        if b:
+            if re.fullmatch(r"\d+", b):
+                b = a.rsplit(".", 1)[0] + "." + b
+            return _osis_point_problem(b, "verse", books, idx, bounded)
+    return None
+
+
 def load_vocab():
     """Merge the core and every pack into one vocabulary."""
     core = _y(CORE)
@@ -98,6 +201,7 @@ def load_vocab():
     preds = {p["id"]: dict(p, _origin="core") for p in core["predicates"]}
     quals = dict(core["qualifiers"])
     axes = {a["id"]: a for a in core.get("entity_facet_axes", [])}
+    class_axes = {a["id"]: a for a in core.get("facet_axes", [])}
     node_props = set(core["identifiers"]["node_properties"])
     req_props, prop_types, provenance = {}, {}, {}
     cond_req, prop_values, id_schemes = [], {}, None
@@ -128,7 +232,7 @@ def load_vocab():
     for pid, p in preds.items():
         if p.get("inverse") and p["inverse"] != pid:
             inverses[p["inverse"]] = pid
-    return {"core": core, "packs": packs, "classes": classes, "preds": preds, "quals": quals, "axes": axes, "node_props": node_props,
+    return {"core": core, "packs": packs, "classes": classes, "preds": preds, "quals": quals, "axes": axes, "class_axes": class_axes, "node_props": node_props,
             "inverses": inverses, "banned": set(core.get("banned_predicate_names", [])),
             "required_node_properties": req_props, "node_property_types": prop_types, "provenance": provenance,
             "conditional_required": cond_req, "node_property_values": prop_values, "external_id_schemes": id_schemes,
@@ -233,12 +337,73 @@ def _load_provenance(repo):
     return load_provenance(Path(repo))
 
 
+def shape_gate(graph, V):
+    """Stage 0: the graph has a closed root and every node and edge is an object with its structural fields, so no later check can raise a KeyError.
+    Returns a dict of errors (empty when the shape is sound)."""
+    err = defaultdict(list)
+    B = V.get("baseline") or {}
+    allowed_root = set(B.get("graph_root_keys") or ROOT_KEYS_DEFAULT)
+    if not isinstance(graph, dict):
+        err["0 graph_not_an_object"].append(type(graph).__name__)
+        return err
+    forbidden = set(B.get("forbidden_keys") or [])
+    for k in graph:
+        if k not in allowed_root:
+            err["0 root_key_not_allowed"].append(str(k))
+        if k in forbidden:
+            err["23 forbidden_key_on_root"].append(str(k))
+    for k in ("nodes", "edges"):
+        if k not in graph:
+            err["0 root_key_missing"].append(k)
+    if not isinstance(graph.get("nodes"), dict):
+        err["0 nodes_not_an_object"].append(type(graph.get("nodes")).__name__)
+    if not isinstance(graph.get("edges"), list):
+        err["0 edges_not_a_list"].append(type(graph.get("edges")).__name__)
+    for k in ("skipped", "gaps"):
+        if k in graph and not isinstance(graph[k], list):
+            err["0 root_value_not_a_list"].append(k)
+    if err.get("0 nodes_not_an_object") or err.get("0 edges_not_a_list"):
+        return err
+    for nid, n in graph["nodes"].items():
+        if not isinstance(n, dict) or not isinstance(n.get("class"), str):
+            err["0 node_shape"].append(f"{nid}: needs an object with a string class")
+    seen = set()
+    for i, e in enumerate(graph["edges"]):
+        if not isinstance(e, dict):
+            err["0 edge_not_an_object"].append(f"#{i}")
+            continue
+        eid = e.get("id", f"#{i}")
+        for k in EDGE_REQUIRED_KEYS:
+            if k not in e or e[k] is None or e[k] == "" or e[k] == []:
+                err["0 edge_missing_field"].append(f"{eid} {k}")
+        for k in ("id", "s", "p", "o", "assertion_mode", "confidence"):
+            if k in e and e[k] is not None and not isinstance(e[k], str):
+                err["0 edge_field_type"].append(f"{eid} {k}")
+        if isinstance(e.get("evidence_ref"), list) and not all(isinstance(x, str) for x in e["evidence_ref"]):
+            err["0 edge_field_type"].append(f"{eid} evidence_ref")
+        elif "evidence_ref" in e and not isinstance(e["evidence_ref"], (list, type(None))):
+            err["0 edge_field_type"].append(f"{eid} evidence_ref")
+        if "claimant" in e and e["claimant"] is not None and not isinstance(e["claimant"], str):
+            err["0 edge_field_type"].append(f"{eid} claimant")
+        if isinstance(e.get("id"), str):
+            if e["id"] in seen:
+                err["0 duplicate_edge_id"].append(e["id"])
+            seen.add(e["id"])
+    return err
+
+
 def validate(graph=None, vocab=None, repo=None, provenance=None):
     V = vocab or load_vocab()
     repo = repo or REPO
     if graph is None:
         with open(GRAPH, encoding="utf-8") as f:
             graph = json.load(f)
+    shape = shape_gate(graph, V)
+    if shape:
+        ng, ne = (graph.get("nodes"), graph.get("edges")) if isinstance(graph, dict) else (None, None)
+        return {"errors": dict(shape), "gaps": {}, "n_nodes": len(ng) if isinstance(ng, dict) else 0, "n_edges": len(ne) if isinstance(ne, list) else 0,
+                "metrics": {"claimant_not_author_of_evidence": 0, "checked_edges": 0, "total_edges": 0, "source_access_counts": {}, "copies": 0,
+                            "copies_license_unverified": 0, "copies_by_status": {}, "pending_standing_rows": 0}, "pending_standing_rows": 0}
     nodes, edges = graph["nodes"], graph["edges"]
     classes, preds, quals, axes = V["classes"], V["preds"], V["quals"], V["axes"]
     err = defaultdict(list)
@@ -262,6 +427,8 @@ def validate(graph=None, vocab=None, repo=None, provenance=None):
         for k, v in n.items():
             if k in NODE_STRUCT:
                 continue
+            if k == ((V.get("baseline") or {}).get("baseline_marker") or {}).get("property"):
+                continue   # a declared baseline marker: check 23 decides whether this node may carry it
             if k in VERDICT_KEYS:
                 err["7 verdict_property"].append(f"{nid}.{k}")
             if k in axes:
@@ -279,10 +446,11 @@ def validate(graph=None, vocab=None, repo=None, provenance=None):
             else:
                 err["7 unknown_node_property"].append(f"{nid}.{k}")
         if n["class"] == "Book":
-            if n.get("osis_ref") not in OSIS66:
+            if n.get("osis_ref") not in _canon66():
                 err["8 book_outside_the_66"].append(nid)
         if "preferred_label" not in n:
             err["1 no_preferred_label"].append(nid)
+    _node_identity_checks(nodes, V, repo, err)
     # ---- edges
     seen_ids = set()
     ev_classes = quals["evidence_ref"]["node_class"]
@@ -336,7 +504,7 @@ def validate(graph=None, vocab=None, repo=None, provenance=None):
             if p == "datedTo":
                 req.append("chronology")
         for r in req:
-            if r not in e:
+            if r not in e or e[r] is None or e[r] == "" or e[r] == []:
                 err["4 missing_required_qualifier"].append(f"{eid} {p} needs {r}")
         if pd["_origin"] != "core":
             for r in ("assertion_mode", "evidence_ref"):
@@ -355,6 +523,10 @@ def validate(graph=None, vocab=None, repo=None, provenance=None):
                 err["4 qualifier_value"].append(f"{eid} {k}={v}")
             if spec.get("value_type") == "boolean" and not isinstance(v, bool):
                 err["4 qualifier_type"].append(f"{eid} {k}")
+            if spec.get("container") == "checked_quote_list":
+                if not isinstance(v, list) or not v:
+                    err["4 qualifier_type"].append(f"{eid} {k} must be a non-empty list")
+                continue   # the entries are checked by 14
             if spec.get("value_type") == "string" and not isinstance(v, str):
                 err["4 qualifier_type"].append(f"{eid} {k}")
             if spec.get("max_length") and isinstance(v, str) and len(v) > spec["max_length"]:
@@ -364,8 +536,10 @@ def validate(graph=None, vocab=None, repo=None, provenance=None):
                     err["4 qualifier_ref_unresolved"].append(f"{eid} {k}={v}")
                 elif not isa(v, spec["node_class"]):
                     err["4 qualifier_ref_class"].append(f"{eid} {k}={v} ({nodes[v]['class']})")
-            if isinstance(v, str) and v in VERDICT_WORDS and not (spec.get("claimant_bound") and "claimant" in e):
+            if isinstance(v, str) and v in VERDICT_WORDS and not (spec.get("claimant_bound") and e.get("claimant")):
                 err["7 verdict_qualifier_value"].append(f"{eid} {k}={v}")
+            if spec.get("claimant_bound") and not e.get("claimant"):
+                err["4 claimant_bound_qualifier_without_claimant"].append(f"{eid} {k}")
         if "council_standing" in e and not (nodes[o]["class"] == "Council" or "Council" in ancestors(classes, nodes[o]["class"])):
             err["4 council_standing_on_non_council"].append(eid)
         if isinstance(e.get("quote"), str) and len(e["quote"]) > 200:
@@ -397,7 +571,63 @@ def validate(graph=None, vocab=None, repo=None, provenance=None):
     if not graph.get("skipped"):
         err["9 no_skipped_list"].append("graph has no SKIPPED list")
     metrics = _provenance_checks(graph, V, repo, provenance, err)
-    return {"errors": dict(err), "gaps": dict(gaps), "n_nodes": len(nodes), "n_edges": len(edges), "metrics": metrics}
+    return {"errors": dict(err), "gaps": dict(gaps), "n_nodes": len(nodes), "n_edges": len(edges), "metrics": metrics,
+            "pending_standing_rows": metrics["pending_standing_rows"]}
+
+
+def _facet_value_of(nid, n):
+    """The facet value a FacetValue node stands for: its value property, else the last segment of facet.<axis>.<value>."""
+    if isinstance(n.get("value"), str):
+        return n["value"]
+    parts = nid.split(".")
+    return parts[-1] if len(parts) >= 3 and parts[0] == "facet" else None
+
+
+def _node_identity_checks(nodes, V, repo, err):
+    """Checks 8 (unique Book), 35 (facet values belong to their axis) and 36 (coordinates of Verse, Chapter and ScripturePassage)."""
+    classes, axes, class_axes = V["classes"], V["axes"], V.get("class_axes", {})
+    books, idx = _canon66(), None
+    per_osis = defaultdict(list)
+    for nid, n in nodes.items():
+        c = n["class"]
+        if c not in classes:
+            continue
+        if c == "Book" and isinstance(n.get("osis_ref"), str):
+            per_osis[n["osis_ref"]].append(nid)
+            if n["osis_ref"] in books and nid != "book." + n["osis_ref"]:
+                err["8 book_id_not_canonical"].append(f"{nid} (osis_ref {n['osis_ref']}; the canonical id is book.{n['osis_ref']})")
+        if c == "FacetValue":
+            axis = n.get("axis")
+            if not isinstance(axis, str) or (axis not in axes and axis not in class_axes):
+                err["35 facet_value_without_known_axis"].append(f"{nid} axis={axis!r}")
+            else:
+                val = _facet_value_of(nid, n)
+                if axis in axes and "values" in axes[axis] and val not in axes[axis]["values"]:
+                    err["35 facet_value_not_in_axis"].append(f"{nid}: {val!r} not in {axis}")
+            for t in (n.get("preferred_label"), _facet_value_of(nid, n)):
+                if isinstance(t, str) and t.strip().lower().replace(" ", "_") in VERDICT_WORDS:
+                    err["7 verdict_facet_value"].append(f"{nid}: {t}")
+        if c in ("Verse", "Chapter", "ScripturePassage"):
+            if idx is None:
+                idx = verse_index(repo) or False
+            bad = osis_problem(nid, n, books, idx or None)
+            if bad:
+                err["36 osis_ref_invalid"].append(f"{nid}: {bad}")
+    labels = defaultdict(set)
+    for nid, n in nodes.items():
+        lab = n.get("preferred_label")
+        if isinstance(lab, str):
+            labels[lab.strip().casefold()].add(nid)
+            if lab.strip().casefold().replace(" ", "_") in VERDICT_WORDS:
+                err["7 verdict_label"].append(f"{nid}: {lab}")
+    for nid, n in nodes.items():
+        if n.get("class") == "Book" and isinstance(n.get("preferred_label"), str):
+            clash = sorted(x for x in labels[n["preferred_label"].strip().casefold()] if nodes[x].get("class") != "Book")
+            if clash:
+                err["8 book_label_shared_with_a_non_book"].append(f"{nid} {n['preferred_label']!r} is also the label of {clash}")
+    for ref, ids in per_osis.items():
+        if len(ids) > 1:
+            err["8 book_osis_ref_not_unique"].append(f"{ref}: {sorted(ids)}")
 
 
 def _provenance_checks(graph, V, repo, provenance, err):
@@ -534,22 +764,85 @@ def _provenance_checks(graph, V, repo, provenance, err):
                     continue
                 if have != want:
                     err["13 mirrored_field_differs"].append(f"{nid}.{k}: graph {have!r} vs manifest {want!r}")
-    # ---- 14 evidence_checked
-    n_checked = 0
-    for e in edges:
-        if e.get("evidence_checked") is True:
-            n_checked += 1
-            if not e.get("locator"):
-                err["14 checked_without_locator"].append(e["id"])
-            if not any(nodes.get(x, {}).get("source_access") == "held_copy" for x in e.get("evidence_ref", []) or []):
-                err["14 checked_without_held_copy"].append(e["id"])
+    # ---- 14 evidence_checked: bound to the bytes of a held copy through checked_quotes (evidence_binding.py)
+    n_checked = _check_14(edges, nodes, reproduced, repo, provenance, err)
     sa_count = Counter(n["source_access"] for n in nodes.values() if "source_access" in n)
     _reconcile_checks(graph, V, err, anc)
-    _guard_checks(graph, V, err, anc)
+    stats = {"pending_standing_rows": 0}
+    _guard_checks(graph, V, err, anc, stats)
     copies_all = [n for n in nodes.values() if n.get("class") == cls_name]
     return {"claimant_not_author_of_evidence": not_author, "checked_edges": n_checked, "total_edges": len(edges), "source_access_counts": dict(sa_count),
             "copies": len(copies_all), "copies_license_unverified": sum(1 for n in copies_all if n.get("license_verified") is False),
-            "copies_by_status": dict(Counter(n.get("copy_status") for n in copies_all))}
+            "copies_by_status": dict(Counter(n.get("copy_status") for n in copies_all)),
+            "pending_standing_rows": stats["pending_standing_rows"]}
+
+
+def _check_14(edges, nodes, reproduced, repo, provenance, err):
+    """evidence_checked true needs a locator, non-empty checked_quotes with exactly one well formed entry per held-copy evidence node, every quote found in
+    its archive member and its quote_sha256 equal to the digest of normalize(quote). A checked_quotes list without evidence_checked, or a free quote on a
+    checked edge, is an error. Returns the number of checked edges."""
+    n_checked, by_path, loaded = 0, {}, False
+
+    def record_for(evid):
+        nonlocal by_path, loaded
+        recs = []
+        for c in reproduced.get(evid, []):
+            mp = nodes.get(c, {}).get("manifest_path")
+            if nodes.get(c, {}).get("class") == "SourceCopy" and nodes[c].get("copy_status", "held") == "held" and mp:
+                recs.append(mp)
+        if not recs:
+            return []
+        if not loaded:
+            loaded = True
+            try:
+                records = provenance if provenance is not None else _load_provenance(repo)
+            except Exception as ex:  # pragma: no cover
+                err["14 provenance_unreadable"].append(str(ex))
+                records = {}
+            by_path = {r["manifest_path"]: r for r in records.values()}
+        return [by_path[m] for m in recs if m in by_path]
+
+    for e in edges:
+        eid, cq, checked = e["id"], e.get("checked_quotes"), e.get("evidence_checked") is True
+        if cq is not None and not checked:
+            err["14 checked_quotes_without_evidence_checked"].append(eid)
+        if not checked:
+            continue
+        n_checked += 1
+        evs = e.get("evidence_ref") or []
+        if not e.get("locator"):
+            err["14 checked_without_locator"].append(eid)
+        held = [x for x in evs if nodes.get(x, {}).get("source_access") == "held_copy"]
+        if not held:
+            err["14 checked_without_held_copy"].append(eid)
+        if "quote" in e:
+            err["14 checked_edge_has_free_quote"].append(f"{eid}: use checked_quotes")
+        if not isinstance(cq, list) or not cq:
+            err["14 checked_without_checked_quotes"].append(eid)
+            continue
+        covered = set()
+        for i, q in enumerate(cq):
+            bad = eb.check_entry_shape(q)
+            if bad:
+                err["14 checked_quote_malformed"].append(f"{eid}[{i}]: {'; '.join(bad)}")
+                continue
+            ev = q["evidence"]
+            if ev not in evs:
+                err["14 checked_quote_evidence_not_in_evidence_ref"].append(f"{eid}[{i}] {ev}")
+                continue
+            if ev not in held:
+                err["14 checked_quote_evidence_not_held_copy"].append(f"{eid}[{i}] {ev}")
+                continue
+            covered.add(ev)
+            recs = record_for(ev)
+            if not recs:
+                err["14 checked_quote_no_provenance_record"].append(f"{eid}[{i}] {ev} (no held SourceCopy with a manifest reproduces it)")
+            elif not any(eb.verify_quote(r, q["member"], q["quote"], repo, q.get("markup")) for r in recs):
+                err["14 checked_quote_not_in_archive"].append(f"{eid}[{i}] {ev} {q['member']}: {q['quote'][:40]!r}")
+        for ev in held:
+            if ev not in covered:
+                err["14 held_copy_evidence_without_checked_quote"].append(f"{eid} {ev}")
+    return n_checked
 
 
 def _reconcile_checks(graph, V, err, anc):
@@ -668,19 +961,47 @@ def creedal_bodies(nodes, edges, baseline, classes):
     return (good - bad) & listed
 
 
+def creedal_states(nodes, edges, baseline, classes):
+    """Three creedal states for every body that passes the creedal test's edge (contract 3): 'confirmed' (in owner_confirmed_bodies),
+    'pending_owner_confirmation' (in fixture_pending_bodies). Any other subject is 'not_creedal' and is not in the result; use
+    creedal_state(states, id). Only 'confirmed' is a creedal credential."""
+    t = baseline["creedal_test"]
+    confirmed, pending = set(t.get("owner_confirmed_bodies") or []), set(t.get("fixture_pending_bodies") or [])
+    good, bad = creedal_receivers(nodes, edges, baseline, classes)
+    ok = good - bad
+    out = {b: "confirmed" for b in ok & confirmed}
+    out.update({b: "pending_owner_confirmation" for b in (ok & pending) - confirmed})
+    return out
+
+
+def creedal_state(states, body):
+    return states.get(body, "not_creedal")
+
+
 def scripture_ids(nodes):
-    """Ids of the baseline Scripture: Book nodes whose osis_ref is one of the 66."""
-    return {k for k, n in nodes.items() if n.get("class") == "Book" and n.get("osis_ref") in OSIS66}
+    """Ids of the baseline Scripture: the one canonical Book node per one of the 66 codes (id book.<osis_ref>). A second Book node with the same
+    osis_ref is never baseline Scripture (check 8)."""
+    books = _canon66()
+    return {k for k, n in nodes.items() if n.get("class") == "Book" and n.get("osis_ref") in books and k == "book." + n["osis_ref"]}
 
 
 def _resolves_to_66(nid, nodes):
     """A ScriptureUnit resolves to one of the 66 when it is such a Book, or its osis_ref starts with one of the 66 ids."""
     n = nodes.get(nid, {})
     ref = n.get("osis_ref")
-    return isinstance(ref, str) and ref.split(".")[0] in OSIS66
+    return isinstance(ref, str) and ref.split(".")[0] in _canon66()
 
 
-def _guard_checks(graph, V, err, anc):
+def _periods_overlap(nodes, a, b):
+    """True when the two Period nodes overlap (or either interval is unknown, which cannot be tested)."""
+    pa, pb = nodes.get(a, {}), nodes.get(b, {})
+    try:
+        return pa["not_before"] <= pb["not_after"] and pb["not_before"] <= pa["not_after"]
+    except (KeyError, TypeError):
+        return True
+
+
+def _guard_checks(graph, V, err, anc, stats=None):
     """Checks 23 to 34, 11b and condemns_mode. All sets come from the pack's baseline block; a missing block is an error."""
     nodes, edges = graph["nodes"], graph["edges"]
     B = V.get("baseline")
@@ -692,7 +1013,12 @@ def _guard_checks(graph, V, err, anc):
     refs = set(B["decision_refs"])
     marker = B["baseline_marker"]
     forbidden = set(B["forbidden_keys"])
+    computed_only = set(B.get("computed_only_keys") or [])
     phrases = [x.lower() for x in B["forbidden_phrases_in_labels_and_notes"]]
+    # A phrase ending in ":" is a verdict prefix ("Orthodox: ..."): it matches only at the start of the text, so "Eastern Orthodox: ..." is not a verdict.
+    def _has_phrase(t):
+        t = t.lower().strip()
+        return any(t.startswith(ph) if ph.endswith(":") else ph in t for ph in phrases)
     std = B["standing"]
     sr = B["scope_rules"]
     bodies = creedal_bodies(nodes, edges, B, classes)
@@ -719,15 +1045,19 @@ def _guard_checks(graph, V, err, anc):
                     err["23 baseline_ref_value_not_a_decision_ref"].append(f"{nid}: {v!r}")
             elif k in forbidden:
                 err["23 forbidden_key_on_node"].append(f"{nid}.{k}")
+            if k in computed_only:
+                err["23 computed_key_stored_on_node"].append(f"{nid}.{k}")
         for t in strings({k: v for k, v in n.items() if k != "class"}):
-            if any(ph in t.lower() for ph in phrases):
+            if _has_phrase(t):
                 err["23 forbidden_phrase"].append(f"{nid}: {t[:80]}")
     for e in edges:
         for k in e:
             if k in forbidden or k == marker["property"]:
                 err["23 forbidden_key_on_edge"].append(f"{e['id']}.{k}")
+            if k in computed_only:
+                err["23 computed_key_stored_on_edge"].append(f"{e['id']}.{k}")
         for t in strings({k: v for k, v in e.items() if k not in ("id",)}):
-            if any(ph in t.lower() for ph in phrases):
+            if _has_phrase(t):
                 err["23 forbidden_phrase"].append(f"{e['id']}: {t[:80]}")
     # ---- 24 the divine persons
     dps = [k for k, n in nodes.items() if n.get("class") == "DivinePerson"]
@@ -745,17 +1075,44 @@ def _guard_checks(graph, V, err, anc):
     listed = set(ct.get("owner_confirmed_bodies") or []) | set(ct.get("fixture_pending_bodies") or [])
     for who in sorted(qualifying - listed):
         err["26 creedal_reception_not_owner_listed"].append(f"{who} has a qualifying receives edge to a creed node but is not in owner_confirmed_bodies or fixture_pending_bodies ({ct.get('owner_confirmed_decision')})")
-    # belongsToTradition counts toward a claimant's own scope only when its claimant is the Tradition (the object) or a creedal body, never the subject itself.
-    tradition_of = defaultdict(set)
+    # belongsToTradition counts toward a claimant's own scope only when ALL hold: its claimant is the Tradition (the object) or a creedal body, never the
+    # subject itself; it is not a model candidate; no evidence is a project record or an adapter dataset; its subject is not an Edition, Work or SourceCopy
+    # (such a node never confers or carries a confessional scope); and its valid_during overlaps the valid_during of the claim it would unlock.
+    mem_pred = sr.get("membership_predicate", "belongsToTradition")
+    ex_access = set(sr.get("membership_excluded_source_access") or [])
+    ex_prefix = sr.get("membership_excluded_source_family_prefix")
+    no_scope_classes = set(sr.get("no_confessional_scope_subject_classes") or [])
+    memberships = defaultdict(list)
     for e in edges:
-        if e["p"] == "belongsToTradition" and e["o"].startswith("tradition."):
-            c = e.get("claimant")
-            if c is not None and c != e["s"] and (c == e["o"] or c in bodies):
-                tradition_of[e["s"]].add(e["o"].split(".", 1)[1])
+        if e["p"] != mem_pred or not e["o"].startswith("tradition.") or e["s"] not in nodes:
+            continue
+        c = e.get("claimant")
+        if c is None or c == e["s"] or not (c == e["o"] or c in bodies):
+            continue
+        if e.get("assertion_mode") == "model_inferred_candidate":
+            continue
+        if any(nodes.get(x, {}).get("source_access") in ex_access or (ex_prefix and str(nodes.get(x, {}).get("source_family", "")).startswith(ex_prefix))
+               for x in e.get("evidence_ref") or []):
+            continue
+        if set(anc(e["s"])) & no_scope_classes:
+            continue
+        memberships[e["s"]].append((e["o"].split(".", 1)[1], e.get("valid_during")))
     authors_of = defaultdict(set)
     for e in edges:
         if e["p"] == "authorOf":
             authors_of[e["o"]].add(e["s"])
+
+    def own_scopes(cl, vd, authors=True):
+        out = {sc for sc, mvd in memberships.get(cl, []) if vd is None or mvd is None or _periods_overlap(nodes, vd, mvd)}
+        if "Tradition" in anc(cl) and cl.startswith("tradition."):
+            out.add(cl.split(".", 1)[1])
+        if authors and "Work" in anc(cl):   # a Work speaks only for a tradition its author belongs to
+            for au in authors_of.get(cl, ()):
+                out |= own_scopes(au, vd, authors=False)
+        return out
+    states = creedal_states(nodes, edges, B, classes)
+    stand_forbid = std.get("forbidden_values_by_predicate") or {}
+    all_need = std.get("all_values_need_creedal_claimant", True)
     for e in edges:
         st = e.get("doctrinal_standing")
         cl = e.get("claimant")
@@ -766,19 +1123,26 @@ def _guard_checks(graph, V, err, anc):
                 err["25 standing_evidence_class"].append(f"{e['id']} {e.get('evidence_ref')}")
             if e.get("assertion_mode") not in std["assertion_modes"]:
                 err["25 standing_assertion_mode"].append(f"{e['id']} {e.get('assertion_mode')}")
-            if st in std["claimant_must_pass_creedal_test_for"] and cl not in bodies:
+            if e["s"] != cl:
+                err["25 standing_subject_is_not_the_claimant"].append(f"{e['id']} subject {e['s']} claimant {cl}")
+            if st in (stand_forbid.get(e["p"]) or []):
+                err["25 standing_value_wrong_for_predicate"].append(f"{e['id']} {e['p']} carries {st}")
+            if (all_need or st in std["claimant_must_pass_creedal_test_for"]) and cl not in bodies:
                 err["26 standing_claimant_not_creedal"].append(f"{e['id']} {cl} gives {st} without passing the creedal test")
+            elif creedal_state(states, cl) == "pending_owner_confirmation" and stats is not None:
+                stats["pending_standing_rows"] += 1
+            vd = nodes.get(e.get("valid_during"), {})
+            nbs = [nodes[x]["not_before"] for x in e.get("evidence_ref") or [] if x in nodes and isinstance(nodes[x].get("not_before"), int)]
+            if isinstance(vd.get("not_before"), int) and nbs and vd["not_before"] < max(nbs):
+                err["25 standing_backdated"].append(f"{e['id']} valid from {vd['not_before']} but its evidence is not before {max(nbs)}")
         if cl in nodes and e.get("tradition_scope") is not None:
             ts = e["tradition_scope"]
             cc = set(anc(cl))
-            if cc & {"Communion", "Party", "Thinker", "Tradition", "Work", "Person", "Agent"} and ts not in sr["non_confessional_scopes"]:
-                own = tradition_of.get(cl, set()) | ({cl.split(".", 1)[1]} if "Tradition" in cc and cl.startswith("tradition.") else set())
-                if "Work" in cc:  # a Work speaks only for a tradition its author belongs to
-                    for au in authors_of.get(cl, ()):
-                        own |= tradition_of.get(au, set())
+            if ts not in sr["non_confessional_scopes"]:
+                own = own_scopes(cl, e.get("valid_during"))
                 if sr.get("no_borrowing") and ts not in own:
                     err["27 scope_borrowed"].append(f"{e['id']} claimant {cl} uses scope {ts}; its own: {sorted(own) or 'none'}")
-            if ts in sr["umbrella_scopes"] and cc & {"Communion", "Party", "Thinker", "Tradition", "Council", "Work", "Person", "Agent"} and cl not in bodies:
+            if ts in sr["umbrella_scopes"] and cl not in bodies:
                 err["27 umbrella_scope_without_creedal_claimant"].append(f"{e['id']} {cl} uses umbrella scope {ts} without passing the creedal test")
         # ---- 28 non-confessional scopes
         if e.get("tradition_scope") in sr["non_confessional_scopes"]:
@@ -804,6 +1168,8 @@ def _guard_checks(graph, V, err, anc):
                     err["29 candidate_carries_" + q].append(e["id"])
             if e["p"] in ("condemns", "receives", "rejects", "heldBy"):
                 err["29 candidate_" + e["p"]].append(e["id"])
+            if e.get("claim_role") in (B.get("candidate_forbidden_claim_roles") or []):
+                err["29 candidate_claim_role_" + e["claim_role"]].append(e["id"])
         if e["p"] == "condemns" and e.get("assertion_mode") not in ("asserted_by_source", "reviewed_semantic"):
             err["29 condemns_mode"].append(f"{e['id']} {e.get('assertion_mode')}")
     # ---- 30 heldBy a Tradition, classifiedAs on doctrine, typology or canon_status
@@ -854,11 +1220,87 @@ def _guard_checks(graph, V, err, anc):
                 nx = nodes.get(x, {})
                 if nx.get("source_access") == "project_record" or str(nx.get("source_family", "")).startswith("adapter"):
                     err["33 imported_edge_marked_reviewed"].append(f"{e['id']} cites {x}")
-    # ---- 34 a ScriptureUnit or baseline creed node is a claimant only for its own edges (s == claimant) or for structural_deterministic edges
+    # ---- 34 a ScriptureUnit or baseline creed node is a claimant only on structural_deterministic edges, or on an edge about itself with a predicate of the
+    #      pack's self_attestation_predicates and evidence_ref == [itself]. Never on advocates, interprets, receives, rejects, counters, citesPassage.
+    selfp = set(B.get("self_attestation_predicates") or [])
+    never_p = set(B.get("baseline_claimant_forbidden_predicates") or [])
     for e in edges:
         c = e.get("claimant")
-        if c in nodes and (c in creeds or "ScriptureUnit" in anc(c)) and e["s"] != c and e.get("assertion_mode") != "structural_deterministic":
+        if c in nodes and (c in creeds or "ScriptureUnit" in anc(c)):
+            if e.get("assertion_mode") == "structural_deterministic" and e["p"] not in never_p:
+                continue
+            if e["s"] == c and e["p"] in selfp and e["p"] not in never_p and e.get("evidence_ref") == [c]:
+                continue
             err["34 baseline_node_claimant_on_another_subjects_edge"].append(f"{e['id']} {e['s']} {e['p']} {e['o']} claimant {c}")
+            if e["p"] in never_p:
+                err["34 baseline_node_claimant_on_forbidden_predicate"].append(f"{e['id']} {e['p']}")
+        if e.get("claim_role") == "normative_position" and B.get("normative_position_claimant_not_baseline", True):
+            if not c:
+                err["34 normative_position_without_claimant"].append(e["id"])
+            elif c in nodes and (c in creeds or "ScriptureUnit" in anc(c)):
+                err["34 normative_position_claimant_is_baseline"].append(f"{e['id']} {c}")
+    # ---- 37 protected identity: an equivalence predicate never touches a baseline divine person
+    for e in edges:
+        if e["p"] in (B.get("protected_equivalence_predicates") or []) and (e["s"] in B["divine_persons"] or e["o"] in B["divine_persons"]):
+            err["37 equivalence_touches_a_divine_person"].append(f"{e['id']} {e['s']} {e['p']} {e['o']}")
+    # ---- 38 the baseline creed is the 381 Greek text without the Filioque, by pinned identity and not by label
+    for cid, pin in ((B["creed"].get("pinned_identity")) or {}).items():
+        n = nodes.get(cid)
+        if n is None:
+            err["38 pinned_creed_node_missing"].append(cid)
+            continue
+        for k, want in pin.items():
+            if n.get(k) != want:
+                err["38 creed_identity_differs"].append(f"{cid}.{k}: graph {n.get(k)!r}, pinned {want!r}")
+    for cid in B["creed"].get("filioque_nodes") or []:
+        if cid in nodes and nodes[cid].get("filioque") is not True:
+            err["38 filioque_node_not_filioque"].append(cid)
+    for cid in creeds:
+        if cid in nodes and cid not in (B["creed"].get("pinned_identity") or {}):
+            err["38 baseline_creed_without_pinned_identity"].append(cid)
+    # ---- liesWithin: the parent's osis_ref is a prefix of the child's (36)
+    for e in edges:
+        if e["p"] == "liesWithin" and e["s"] in nodes and e["o"] in nodes:
+            cs, co = nodes[e["s"]].get("osis_ref"), nodes[e["o"]].get("osis_ref")
+            if isinstance(cs, str) and isinstance(co, str):
+                head = cs.split("-")[0]
+                if not (head == co or head.startswith(co + ".")):
+                    err["36 liesWithin_parent_does_not_match_osis_prefix"].append(f"{e['id']} {cs} liesWithin {co}")
+    # ---- 39 strict orders and derivations have no self loop and no cycle
+    for pred in B.get("acyclic_predicates") or []:
+        nxt = defaultdict(list)
+        for e in edges:
+            if e["p"] == pred:
+                if e["s"] == e["o"]:
+                    err["39 self_loop_on_" + pred].append(e["id"])
+                else:
+                    nxt[e["s"]].append(e["o"])
+        state = {}
+        def has_cycle(x):
+            state[x] = 1
+            for y in nxt.get(x, []):
+                if state.get(y) == 1 or (y not in state and has_cycle(y)):
+                    return True
+            state[x] = 2
+            return False
+        for x in list(nxt):
+            if x not in state and has_cycle(x):
+                err["39 cycle_in_" + pred].append(x)
+                break
+    # ---- 40 a normative_position claim is tied to its claimant: the claimant is the subject or object, the cited evidence or an author or issuer
+    #      of it, or the edge names an attribution_basis. Otherwise one party's view could be filed under another party's name (Codex "claims reformed").
+    authors = defaultdict(set)
+    for e in edges:
+        if e["p"] in ("authorOf", "issues", "translatorOf", "editorOf"):
+            authors[e["o"]].add(e["s"])
+    for e in edges:
+        cl = e.get("claimant")
+        if e.get("claim_role") != "normative_position" or not cl or e.get("attribution_basis"):
+            continue
+        ev = set(e.get("evidence_ref") or [])
+        if cl in (e["s"], e["o"]) or cl in ev or any(cl in authors.get(x, ()) for x in ev):
+            continue
+        err["40 normative_position_claimant_unbound"].append(f"{e['id']} claimant {cl} on {e['s']} {e['p']} {e['o']}")
     # ---- 11b authorOf needs a claimant when contested or when the work is an ExtraBiblicalSource
     n_auth = Counter(e["o"] for e in edges if e["p"] == "authorOf")
     for e in edges:
@@ -890,6 +1332,7 @@ def main():
     m = r["metrics"]
     print(f"claimant_not_author_of_evidence: {m['claimant_not_author_of_evidence']}")
     print(f"evidence_checked edges: {m['checked_edges']} of {m['total_edges']}")
+    print(f"pending_standing_rows: {r['pending_standing_rows']}")
     print(f"source_access counts: {m['source_access_counts']}")
     print(f"SourceCopy nodes: {m['copies']} {m['copies_by_status']}; license_verified false: {m['copies_license_unverified']}")
     for k, v in sorted(r["errors"].items()):

@@ -26,7 +26,7 @@ facsimiles, editions, translations, canon lists, doctrinal positions, councils,
 creeds, controversies, schisms and arguments. Positions and verdicts are always
 attributed to a claimant and dated. `SourceCopy` records where each held source came
 from (citation, URL, publisher, date, checksum, licence) and links it to the work it
-reproduces, so custody runs from the ancient object to our copy. Its test graph and
+reproduces (a copy is `hostedBy` its host, never `keptAt`), so custody runs from the ancient object to our copy. Its test graph and
 report are in `evaluation/custody/`.
 
 ## Built on prior work
@@ -36,11 +36,10 @@ taxonomy work across the Logos repos (the scripture predicate registry, T450 edg
 proposals, governance node types and heresy classification, the logos-doctrine-genealogy
 verbs, the evidence-provenance spine, the translation-trust fields, the boundary
 literature PROVENANCE files, and the trust, photo and church-fathers archives). Each
-artifact has an id (`PW01` and on) in `PRIOR_WORK_RECONCILIATION.yaml`, with its
+artifact has an id (`PW01` to `PW34`) in `PRIOR_WORK_RECONCILIATION.yaml`, with its
 disposition (adopted, partly adopted, mapped, out of scope, superseded or owner
 decision). Nothing is adopted silently: a term the pack did not adopt is mapped, or
-mapped to `none` with a stated reason. Three owner decisions are pending, each with its
-recommended option applied and reversible in one place: OD-1 (a position's standing is a
+mapped to `none` with a stated reason. Six owner decisions (OD-1 to OD-6) are recorded as decided in the reconciliation file; the first three, as first stated (historical wording), are each reversible in one place: OD-1 (a position's standing is a
 dated claim, the `doctrinal_standing` qualifier on `receives` and `rejects`, never a node
 label), OD-2 (`condemns` is kept, tied to a Council or Decree, never exported as a
 genealogy edge) and OD-3 (the broad evangelical default profile is retired).

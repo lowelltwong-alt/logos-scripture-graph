@@ -1,5 +1,5 @@
 # Expected status and key rows for every query in queries.py.
-# kind: A answer, K keep apart (no default; >= 2 rows with different claimants), X abstain.
+# kind: A answer, K keep apart (no default; >= 2 rows from different claimants or sources; the status is the policy's, disputed only on incompatible rows), X abstain.
 # rows_min: least number of rows. has: each entry must match (as a subset) at least one row.
 # distinct: {field, min}: the rows must show at least `min` different values of the field.
 # extra: top-level keys of the result that must equal the value.
@@ -21,7 +21,7 @@ q_nicaea_positions_and_advocates:
     - {position: dp.homoios, attribution_basis: reported_by_opponent}
 q_arius_position_cites_own_letters:
   kind: A
-  status: disputed
+  status: tradition_only
   rows_min: 2
   has:
     - {evidence: [work.arius_letter_to_alexander]}
@@ -51,7 +51,7 @@ q_nicaea_number_of_bishops:
     - {thesis: thesis.nicaea_250_to_300_bishops, claimant: person.eusebius_caesarea}
 q_arian_party_and_homoians:
   kind: K
-  status: disputed
+  status: tradition_only
   rows_min: 6
   has:
     - {o: party.homoians}
@@ -87,7 +87,7 @@ q_filioque_clarification_or_alteration:
     default: null
 q_381_revises_325:
   kind: K
-  status: disputed
+  status: tradition_only
   rows_min: 2
   has:
     - {p: revisionOf}
@@ -134,7 +134,7 @@ q_chalcedon_authorities:
     - {p: derivesFrom, o: work.cyril_second_letter_to_nestorius}
 q_church_of_the_east_stance:
   kind: K
-  status: disputed
+  status: tradition_only
   rows_min: 2
   extra: {chalcedon_edge_is_own: true}
   has:
@@ -142,7 +142,7 @@ q_church_of_the_east_stance:
     - {s: communion.church_of_the_east, o: council.chalcedon_451, p: rejects}
 q_christological_agreements:
   kind: A
-  status: disputed
+  status: tradition_only
   rows_min: 3
   has:
     - {claimant: dec.agreed_statement_anba_bishoy_1989}
@@ -152,10 +152,13 @@ q_ecumenical_council_counts:
   status: disputed
   rows_min: 4
   has:
-    - {communion: communion.church_of_the_east, count: 2}
-    - {communion: communion.oriental_orthodox, count: 3}
-    - {communion: communion.eastern_orthodox, count: 7}
-    - {communion: communion.catholic_church, count: 21}
+    - {s: communion.church_of_the_east, p: receives, council_standing: ecumenical}
+    - {s: communion.oriental_orthodox, p: rejects, o: council.chalcedon_451, council_standing: not_binding}
+  counts:
+    communion.church_of_the_east: 2
+    communion.oriental_orthodox: 3
+    communion.eastern_orthodox: 7
+    communion.catholic_church: 21
 q_east_west_split_date:
   kind: K
   status: disputed
@@ -165,7 +168,7 @@ q_east_west_split_date:
     - {period: [1054, 1204]}
 q_1054_sentences:
   kind: A
-  status: disputed
+  status: tradition_only
   rows_min: 5
   has:
     - {decree_kind: excommunication, target_class: Person, kind: excommunication}
@@ -179,26 +182,26 @@ q_1965_declaration:
     - {p: revokes, o: dec.synodal_sentence_constantinople_1054}
 q_communion_restored_after_1054:
   kind: A
-  status: supported
+  status: no_evidence
   rows_min: 0
-  extra: {answer: "no", edges_after_1054: []}
+  extra: {answer: not_established, year: 1965, edges_after_1054: []}
 q_1054_causes:
   kind: K
-  status: disputed
+  status: tradition_only
   rows_min: 2
   has:
     - {tradition_scope: roman_catholic}
     - {tradition_scope: eastern_orthodox}
 q_451_causes:
   kind: K
-  status: disputed
+  status: tradition_only
   rows_min: 2
   has:
     - {tradition_scope: eastern_orthodox}
     - {tradition_scope: oriental_orthodox}
 q_origen_condemnations_and_posthumous:
   kind: A
-  status: disputed
+  status: tradition_only
   rows_min: 3
   has:
     - {s: dec.justinian_edict_against_origen_543, from_year: 543, posthumous: true}
@@ -209,9 +212,9 @@ q_was_origen_a_heretic:
   rows_min: 10
   has:
     - {p: condemns}
-    - {p: issues, claimant: thinker.diekamp, s: council.constantinople_553}
+    - {p: issues, claimant: thinker.diekamp, s: council.pre_council_gathering_553}
     - {p: issues, claimant: thinker.hefele, s: council.home_synod_543}
-    - {p: issues, claimant: thinker.price, s: council.constantinople_553}
+    - {p: issues, claimant: thinker.price, s: council.pre_council_gathering_553}
     - {p: advocates, attribution_basis: reported_by_opponent}
     - {p: advocates, attribution_basis: later_attribution}
     - {p: receives, s: communion.catholic_church}
@@ -261,7 +264,7 @@ q_comma_witnesses:
   kind: A
   status: supported
   rows_min: 6
-  extra: {earliest_greek_witness_to_long_reading: 1300}
+  extra: {earliest_greek_witness_to_long_reading: {witness: ms.ga629, not_before: 1300, not_after: 1399, interval: [1300, 1399]}}
   has:
     - {reading: short, witness: ms.codex_sinaiticus}
     - {reading: long, witness: ms.codex_cavensis}
@@ -341,12 +344,12 @@ q_canon_matrix:
     "work.jubilees|canon.ethiopian_orthodox": accepted
 q_how_many_books:
   kind: K
-  status: disputed
+  status: tradition_only
   rows_min: 5
-  extra: {default: null}
+  extra: {default: null, canon_totals: [66]}
   has:
-    - {list: canon.westminster_confession_1, stated_total: 66}
-    - {list: canon.athanasius_festal_letter_39, stated_total: 22}
+    - {list: canon.westminster_confession_1, stated_total: 66, count_scope: computed_from_enumeration_not_a_stated_total, is_canon_total: true}
+    - {list: canon.athanasius_festal_letter_39, stated_total: 22, count_scope: old_testament_grouping_only_not_a_canon_total, is_canon_total: false}
     - {list: canon.ethiopian_orthodox, list_completeness: enumeration_disputed}
 q_muratorian_date:
   kind: K
@@ -357,7 +360,7 @@ q_muratorian_date:
     - {period: [300, 400]}
 q_ethiopian_81_books:
   kind: X
-  status: disputed
+  status: no_supported_answer
   rows_min: 0
   extra: {invented_list: false}
 q_reliability_case_and_objections:
@@ -392,7 +395,7 @@ q_reliability_presupposes:
   rows_min: 1
 q_ps22_interpretations:
   kind: A
-  status: disputed
+  status: tradition_only
   rows_min: 4
   has:
     - {interpretation: interp.ps22_christ_speaks, hermeneutic: [hermeneutic.prosopological]}
@@ -428,18 +431,18 @@ q_ps22_versification:
     - {a: verse.bhs.Ps.22.2, b: verse.lxx.Ps.21.2}
 q_ps22_reads_back:
   kind: K
-  status: disputed
+  status: tradition_only
   rows_min: 2
   has:
     - {claimant: thinker.gunkel}
     - {claimant: thinker.theodore_mopsuestia}
 q_vulgate_translator_sources_revision:
   kind: K
-  status: disputed
+  status: tradition_only
   rows_min: 2
 q_apostolic_continuity:
   kind: K
-  status: disputed
+  status: tradition_only
   rows_min: 4
   distinct: {field: claimant, min: 4}
 q_condemnation_of_theodore:
@@ -460,7 +463,7 @@ q_copy_chain:
   rows_min: 3
   extra: {edition: ed.anf_vol1_1885, methods: [download, transcription]}
   has:
-    - {copy: copy.boundary_irenaeus_anf01_wikitext, copy_status: held, made_from: copy.wikisource_anf_vol1_irenaeus, copy_method: download}
+    - {copy: copy.boundary_irenaeus_anf01_wikitext, copy_status: upstream, made_from: copy.wikisource_anf_vol1_irenaeus, copy_method: download}
     - {copy: copy.wikisource_anf_vol1_irenaeus, copy_status: upstream, made_from: copy.googlebooks_anf_vol1, copy_method: transcription}
     - {copy: copy.googlebooks_anf_vol1, copy_status: upstream, reproduces: [ed.anf_vol1_1885]}
 q_host_vs_holder:
@@ -486,26 +489,25 @@ q_licence_layers:
     - {copy: copy.ia_newtestamentinor82west, rights_class: open, license_verified: false}
 q_standing_by_tradition:
   kind: K
-  status: disputed
-  rows_min: 4
+  status: tradition_only
+  rows_min: 3
   distinct: {field: claimant, min: 2}
-  extra: {node_labels: []}
+  extra: {node_labels: [], pending_standing_rows: 3}
   has:
-    - {position: dp.one_incarnate_nature, standing: orthodox_core, needs_review: true}
-    - {position: dp.one_incarnate_nature, standing: orthodox_permitted_diversity, needs_review: true}
+    - {position: dp.one_incarnate_nature, standing: orthodox_permitted_diversity, needs_review: true, claimant_creedal_state: pending_owner_confirmation, claimant_is_creedal: false}
     - {position: dp.humanity_absorbed_one_nature_after_union, standing: heterodox, needs_review: true}
 q_lds_position_recorded:
   kind: A
-  status: disputed
-  rows_min: 3
+  status: tradition_only
+  rows_min: 1
+  # W2 removed the church-voiced rejects (no held dated act names the position); only the body's own record remains, and no row is creedal.
+  extra: {creedal_bodies: []}
   has:
-    - {s: communion.church_of_jesus_christ_of_latter_day_saints, p: advocates, claimant: communion.church_of_jesus_christ_of_latter_day_saints, attribution_basis: own_writing, claimant_is_creedal: false}
-    - {s: communion.catholic_church, p: rejects, standing: heterodox, claimant_is_creedal: true}
-    - {s: tradition.reformed, p: rejects, standing: heterodox, claimant_is_creedal: true}
+    - {s: communion.church_of_jesus_christ_of_latter_day_saints, p: advocates, claimant: communion.church_of_jesus_christ_of_latter_day_saints, attribution_basis: own_writing, claimant_creedal_state: not_creedal, claimant_is_creedal: false, row_status: tradition_only}
 q_liberal_position_recorded:
   kind: A
-  status: disputed
-  rows_min: 2
+  status: tradition_only
+  rows_min: 1
+  extra: {creedal_bodies: []}
   has:
-    - {s: thinker.bultmann, p: advocates, claimant: work.bultmann_neues_testament_und_mythologie_1941, attribution_basis: own_writing}
-    - {s: communion.catholic_church, p: rejects, standing: heterodox, claimant_is_creedal: true}
+    - {s: thinker.bultmann, p: advocates, claimant: work.bultmann_neues_testament_und_mythologie_1941, attribution_basis: own_writing, claimant_is_creedal: false, row_status: tradition_only}
