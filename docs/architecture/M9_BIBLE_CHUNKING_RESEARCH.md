@@ -2,7 +2,7 @@
 
 M9 is a research effort toward an open-source Bible knowledge graph. It develops passage candidates, retains their necessary context, and records competing interpretations and review decisions. It is an unfinished research build. The repository license and each source's terms govern reuse; open-source intent does not establish redistribution permission for every embedded layer.
 
-As of 2026-12-15, **All 66 Protestant Bible books have reversible local research candidate maps covering 1,789 units. Ten books have passed the local decision-trail check, and zero are scholar-ready.** The 2026-11-25 baseline was 63 reviewed local candidates covering 1,720 units. The next snapshot covered 65 books and 1,774 units, including eight provisional units for 1 Chronicles and 46 for 2 Chronicles. Ezra adds 15 provisional units. The [canonical-order book index](M9_BOOK_INDEX.md) identifies the retained versions. Candidate acceptance is reversible. Production retrieval, public source release, and canonical promotion await separate review. This documentation contains no raw candidate bundles.
+As of 2026-12-15, **All 66 Protestant Bible books have reversible local research candidate maps covering 1,789 units. Eleven books have passed the local decision-trail check, and zero are scholar-ready.** The 2026-11-25 baseline was 63 reviewed local candidates covering 1,720 units. The next snapshot covered 65 books and 1,774 units, including eight provisional units for 1 Chronicles and 46 for 2 Chronicles. Ezra adds 15 provisional units. The [canonical-order book index](M9_BOOK_INDEX.md) identifies the retained versions. Candidate acceptance is reversible. Production retrieval, public source release, and canonical promotion await separate review. This documentation contains no raw candidate bundles.
 
 ## Philemon decision-trail milestone
 
@@ -226,6 +226,10 @@ Matthew adds 14 reviewed local chunks at canonical position 40. Six original map
 Three WEB-only addresses remain held for comparison. At 23:13–15 the receiver preserves the distinct positions of the charges in the two running witnesses, the edition apparatus and the WEB documentary note. The independent recheck verified source wording and attribution across the corrected receiving routes, including the original author’s observation and appeal. The MorphGNT annotation gap remains. The candidate remains reversible, and whole-Bible faithfulness review is pending.
 
 ## Malachi
+
+Malachi became the eleventh book to pass the local decision-trail gate. The gate verified seven selected units, 24 hard decisions, and 28 opening and closing endpoints across the three-chapter OSHB and four-chapter WEB Classic witnesses. The trail preserves 36 recorded review events, six separately scoped canonical questions, and six language comparison records. The gate rejected four planted faults covering a missing unit, a missing boundary reason, an omitted dispute and a broken evidence pointer.
+
+The trail restores the original rationale from the frozen proposal. At 2:12, the review leaves open whether the Hebrew expresses a prayer or announces a sanction. The separate WEB Classic rendering uses an announced sanction. The existing boundary works with either Hebrew reading. The prior selection and witness coverage are preserved. Open readings, appeals, scholarly review, actual receiving and release remain pending, as does the whole-Bible faithfulness review.
 
 Malachi adds seven reviewed local chunks at canonical position 39. Six whole-book maps independently cover 55 numbered records on each witness. The Hebrew and WEB Classic chapter structures differ at the close. The preferred map requires 2:17–3:12 as context on both sides of its 3:6 boundary and retains the complete closing sequence for interpretation, Hebrew 3:13–24 and WEB 3:13–4:6. All six maps and their arguments remain available for review and appeal.
 

@@ -26,13 +26,13 @@
 
 ## Decisions made
 
-- Record ten local decision-trail passes, including Exodus’s 21 units and 39 hard decisions, Nahum’s eight units and 18 hard decisions, Haggai’s five units and 11 hard decisions, and Jude’s eight units and 22 hard decisions. Record the 66-book, 1,789-unit candidate inventory after Ezra’s 15 provisional units. Preserve the earlier 63- and 65-book snapshots and the unresolved scholarly, source, appeal, receiving and release holds.
+- Record eleven local decision-trail passes, including Malachi’s seven units and 24 hard decisions, Exodus’s 21 units and 39 hard decisions, Nahum’s eight units and 18 hard decisions, Haggai’s five units and 11 hard decisions, and Jude’s eight units and 22 hard decisions. Record the 66-book, 1,789-unit candidate inventory after Ezra’s 15 provisional units. Preserve the earlier 63- and 65-book snapshots and the unresolved scholarly, source, appeal, receiving and release holds.
 - Use the existing AI table of contents link and preserve the canonical-order index and historical project counts.
 
 ## Validation run
 
 - A nonauthor checker applied the exact documentation changes in memory against their pinned repository base and checked navigation, status wording, and counts.
-- Hosted validation passed for the preceding five-book documentation head. All 17 hosted checks passed at the Jude and Ezra documentation head before the Haggai update. All 17 hosted checks also passed at the Haggai documentation head. Record hosted validation for the Nahum documentation head and confirm hosted validation at the exact Exodus documentation head.
+- Hosted validation passed for the preceding five-book documentation head. All 17 hosted checks passed at the Jude and Ezra documentation head before the Haggai update. All 17 hosted checks also passed at the Haggai documentation head. Record hosted validation for the Nahum documentation head. The Exodus documentation head passed all 17 hosted steps in run 49523552516. Confirm hosted validation at the exact Malachi documentation head.
 
 ## Known risks
 
