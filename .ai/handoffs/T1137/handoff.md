@@ -26,7 +26,7 @@
 
 ## Decisions made
 
-- Document the Philemon and Obadiah decision-trail passes and keep scholarly, receiving and release holds visible.
+- Document the Philemon, Obadiah and 2 John decision-trail passes and keep scholarly, receiving and release holds visible.
 - Use the existing AI table of contents link and preserve the canonical-order index and historical project counts.
 
 ## Validation run

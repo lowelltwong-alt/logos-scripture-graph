@@ -16,6 +16,12 @@ On 2026-12-14, Obadiah became the second book to pass the local decision-trail g
 
 The record preserves the genuine rival split after 1:18, which led the independent reviewer to assign medium confidence to 1:17–21. The source trail preserves the written and read forms at 1:11, the disputed drinkers and location at 1:16, and the native singular and separate WEB Classic plural rendering at 1:21. Source preference and open historical questions remain unresolved. The decision trail preserves accountable summaries of stated decisions, marks unrecorded historical details as unavailable and keeps the independent receiving result separate from the later private acceptance. The final 66-book faithfulness review, scholarly qualification, release and promotion remain pending.
 
+## 2 John decision-trail milestone
+
+On 2026-12-14, 2 John became the third book to pass the local decision-trail gate. The check verified three native units (1:1–3, 1:4–11 and 1:12–13), 22 hard-decision groups and exact evidence links. The separate command-and-love qualification at 1:5–6 remains indexed. The gate rejected a missing unit, a missing boundary reason, an omitted dispute and a broken pointer, then verified the restored files.
+
+The 6|7 split remains a documented alternative to the active 4–11 unit. The review corrected the chronology of the argument for the split and recorded why the joined unit remains. Fourteen documented Greek edition disagreements retain their readings alongside the separate WEB Classic alignment. Original reading, split delivery, scholarly review and release remain open.
+
 ## Remaining books
 
 Work paused at the November 25, 2026 checkpoint and has since resumed. The same three books remain in review. The separate campaign total is 63 reviewed local research candidates and 1,720 chunks, with zero scholar-ready books.
