@@ -1,0 +1,37 @@
+# STEPBible TIPNR (Translators Individualised Proper Names with all References) adapter (T990). Data-free.
+# Upstream file and field names not verified in this session (GitHub access was refused); every row stays as drafted from recall. Confirm at intake.
+# Pin guidance: no commit looked at; keep unpinned until intake.
+object_type: logos_scheme_adapter
+schema_version: logos_scheme_adapter.v1
+namespace: stepbible_tipnr
+title: "STEPBible TIPNR (Translators Individualised Proper Names with all References)"
+discipline: biblical_studies
+steward: "STEPBible (Tyndale House, Cambridge)"
+source:
+  url: "https://github.com/STEPBible/STEPBible-Data"
+  version: "unpinned; pin a commit or release at intake"
+  licence: "CC-BY-4.0"
+  sha256: null
+  citation: "STEPBible (Tyndale House, Cambridge). STEPBible TIPNR (Translators Individualised Proper Names with all References). https://github.com/STEPBible/STEPBible-Data (unpinned; pin a commit or release at intake)"
+  retrieved_at: null
+licence_lane: 1
+verification:
+  upstream_checked: false
+  checked_at: null
+  method: "Not verified against upstream; drafted from recall. Confirm at intake."
+status: proposed
+non_authorizing: true
+imports_data: false
+mappings:
+  - {external_term: "Person record", external_label: "Person records", core_term: Person, core_kind: node_class, match_type: exact_match, mapping_status: needs_review, rationale: "Individuals named in the text."}
+  - {external_term: "Place record", external_label: "Place records", core_term: Place, core_kind: node_class, match_type: exact_match, mapping_status: needs_review, rationale: "Named locations."}
+  - {external_term: "Other record", external_label: "Other named entities", core_term: Agent, core_kind: node_class, match_type: broad_match, mapping_status: needs_review, rationale: "Non-person, non-place names; may include groups or beings. Check."}
+  - {external_term: "name spellings by translation", external_label: "Names as rendered per translation", core_term: hasName, core_kind: predicate, match_type: close_match, mapping_status: needs_review, rationale: "Maps a name form to its entity."}
+  - {external_term: "references", external_label: "Verse references per name", core_term: mentionedIn, core_kind: predicate, match_type: close_match, mapping_status: partial, rationale: "Evidence for a candidate mention edge, not fact."}
+  - {external_term: "parents", external_label: "Parents field", core_term: childOf, core_kind: predicate, match_type: exact_match, mapping_status: needs_review, rationale: "Field name and direction to confirm."}
+  - {external_term: "siblings", external_label: "Siblings field", core_term: siblingOf, core_kind: predicate, match_type: exact_match, mapping_status: needs_review, rationale: "Field name to confirm."}
+  - {external_term: "partners", external_label: "Partners field", core_term: spouseOf, core_kind: predicate, match_type: close_match, mapping_status: needs_review, rationale: "Partner may not mean spouse in every case."}
+unmapped_terms:
+  - {external_term: "Name@Ref", external_label: "Name@Ref", reason: "Unique-name key; keep as an external id."}
+  - {external_term: "Strong's links", external_label: "Strong's links", reason: "Lexical links; handled by lexicon adapters."}
+  - {external_term: "significance and description text", external_label: "significance and description text", reason: "Prose commentary; not a graph class."}
