@@ -26,13 +26,13 @@
 
 ## Decisions made
 
-- Document the decision-trail passes for Philemon, Obadiah, 2 John, 1 Chronicles, 3 John and Genesis. Distinguish the eight provisional 1 Chronicles units and 46 provisional 2 Chronicles units from the prior 63-book acceptance baseline. Keep scholarly, receiving and release holds visible.
+- Document the seven local decision-trail passes, including Jude’s eight units and 22 hard decisions. Record the 66-book, 1,789-unit candidate inventory after Ezra’s 15 provisional units. Preserve the earlier 63- and 65-book snapshots and the unresolved scholarly, source, appeal, receiving and release holds.
 - Use the existing AI table of contents link and preserve the canonical-order index and historical project counts.
 
 ## Validation run
 
 - A nonauthor checker applied the exact documentation changes in memory against their pinned repository base and checked navigation, status wording, and counts.
-- Hosted validation passed for the preceding five-book documentation head. The Genesis and 2 Chronicles documentation update requires hosted validation at its own exact head.
+- Hosted validation passed for the preceding five-book documentation head. Hosted validation must be confirmed at the exact head for the Jude and Ezra documentation update.
 
 ## Known risks
 

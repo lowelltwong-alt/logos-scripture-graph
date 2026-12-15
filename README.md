@@ -132,7 +132,7 @@ Every human or AI contributor must follow this read order:
 | 9 | [`HANDOFF_PROTOCOL.md`](HANDOFF_PROTOCOL.md) | Deterministic agent handoffs |
 | 10 | [`docs/chunking/CHUNKING_DESIGN.md`](docs/chunking/CHUNKING_DESIGN.md) | Chunking architecture |
 
-M9 research covers 65 of 66 books in 1,774 local candidate units as of 2026-12-15. Six books have passed the local decision-trail check, including Genesis. 1 Chronicles and 2 Chronicles contribute eight and 46 provisional units respectively. Ezra remains open for a candidate map. Scholarly review, production retrieval, source release and promotion remain pending. [Research status and review limits](docs/architecture/M9_BIBLE_CHUNKING_RESEARCH.md) · [Canonical-order book index](docs/architecture/M9_BOOK_INDEX.md).
+As of 2026-12-15, M9 has reversible local candidate maps for all 66 books, covering 1,789 units. Seven books have passed the local decision-trail check, including Jude. Ezra adds 15 provisional units. Whole-Bible faithfulness review, scholarly qualification, production retrieval, source release and canonical promotion remain pending. [Research status and review limits](docs/architecture/M9_BIBLE_CHUNKING_RESEARCH.md) · [Canonical-order book index](docs/architecture/M9_BOOK_INDEX.md).
 
 **Validation (CI green/red):**
 

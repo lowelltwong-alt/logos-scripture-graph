@@ -2,7 +2,7 @@
 
 M9 is a research effort toward an open-source Bible knowledge graph. It develops passage candidates, retains their necessary context, and records competing interpretations and review decisions. It is an unfinished research build. The repository license and each source's terms govern reuse; open-source intent does not establish redistribution permission for every embedded layer.
 
-As of 2026-12-15, **65 of 66 Protestant Bible books have local research candidate maps covering 1,774 units. Six books have passed the local decision-trail check, and zero are scholar-ready.** The 2026-11-25 baseline was 63 reviewed local candidates covering 1,720 units. 1 Chronicles adds eight provisional units and 2 Chronicles adds 46. The [canonical-order book index](M9_BOOK_INDEX.md) identifies the retained versions. Candidate acceptance is reversible. Production retrieval, public source release, and canonical promotion await separate review. This documentation contains no raw candidate bundles.
+As of 2026-12-15, **All 66 Protestant Bible books have reversible local research candidate maps covering 1,789 units. Seven books have passed the local decision-trail check, and zero are scholar-ready.** The 2026-11-25 baseline was 63 reviewed local candidates covering 1,720 units. The next snapshot covered 65 books and 1,774 units, including eight provisional units for 1 Chronicles and 46 for 2 Chronicles. Ezra adds 15 provisional units. The [canonical-order book index](M9_BOOK_INDEX.md) identifies the retained versions. Candidate acceptance is reversible. Production retrieval, public source release, and canonical promotion await separate review. This documentation contains no raw candidate bundles.
 
 ## Philemon decision-trail milestone
 
@@ -44,9 +44,13 @@ The recorded review kept original positions separate from rivals that reviewers 
 
 An independent check verified 46 provisional units for consecutive reading, covering 822 native and 822 separate WEB Classic occurrences in source order. The map joins two dedication passages and preserves wider and finer alternatives with their necessary context. The provisional selection is reversible. The full historical decision trail, scholarly review and actual receiving remain open.
 
-## Remaining books
+## Jude decision-trail milestone
 
-Ezra is the remaining book without a selected local candidate map. Its three frozen alternatives agree on 11 native seams and differ at 13. The retained literary and canonical reviewers are checking the different spans and their required context, including the attachment of 4:24 and the transition at 7:27–28. Whole-book selection, source and receiving holds remain open.
+On 2026-12-15, Jude became the seventh book to pass the local decision-trail gate. The gate verified eight selected SBLGNT units and 22 hard decisions. It rejected four planted faults covering a missing unit, a missing boundary reason, an omitted dispute and a broken evidence pointer. The existing reversible selection stands. Unselected appeals, source and annotation questions, and actual receiving remain open. The [Jude research summary](#jude) describes the earlier witness-specific findings and their local scope.
+
+## Ezra provisional map
+
+An independent check verified Ezra’s reversible 15-unit A map for continuous reading, with explicit voices and required context. The map covers 280 numbered occurrences on the OSHB axis and 280 on the separately checked WEB Classic axis. The earlier comparison of the three original maps found agreement on 11 native seams and differences at 13, including the attachment of 4:24 and the transition at 7:27–28. Full decision-trail closure, source and annotation questions, appeals, and actual receiving remain open.
 
 ## Revelation
 
@@ -403,4 +407,4 @@ The [T610 architecture report](../../.ai/audits/reports/20260818-T610-public-ent
 
 Scholars, translators, textual critics, literary and historical researchers, theologians and graph engineers can contribute through the [repository contribution process](../../CONTRIBUTING.md) and [review workflow](../workflows/AGENT_COORDINATION_WORKFLOW.md). Identify the book, exact artifact revision, source coordinates, challenged claim or boundary, supporting evidence, strongest counterargument and proposed correction. Existing holds and alternatives are legitimate review targets; publication does not settle them.
 
-Start from the [repository README](../../README.md) and [AI table of contents](../../AI_TABLE_OF_CONTENTS.md). This project page links the [book index](M9_BOOK_INDEX.md) and the existing proposed [1 Corinthians status page](M9_1COR_RESEARCH.md), and includes the Job, Second Kings and Esther summaries. Those routes must be present together when integrated. Follow the [source-license policy](../../LICENSE_POLICY.md) for rights and attribution. Publication requires an independently reviewed, version-bound public surface, repository validation, CODEOWNER review and the applicable owner release decision. No complete 66-book, scholar-ready or production knowledge graph is qualified here.
+Start from the [repository README](../../README.md) and [AI table of contents](../../AI_TABLE_OF_CONTENTS.md). This project page links the [book index](M9_BOOK_INDEX.md) and the existing proposed [1 Corinthians status page](M9_1COR_RESEARCH.md), and includes the Job, Second Kings and Esther summaries. Those routes must be present together when integrated. Follow the [source-license policy](../../LICENSE_POLICY.md) for rights and attribution. Publication requires an independently reviewed, version-bound public surface, repository validation, CODEOWNER review and the applicable owner release decision. The 66-book candidate inventory supports local research. Whole-Bible biblical-faithfulness review, scholarly qualification, production retrieval, and canonical promotion remain pending. Source release also requires the applicable licensing and privacy review.
