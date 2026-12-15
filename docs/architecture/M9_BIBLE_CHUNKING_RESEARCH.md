@@ -2,7 +2,7 @@
 
 M9 is a research effort toward an open-source Bible knowledge graph. It develops passage candidates, retains their necessary context, and records competing interpretations and review decisions. It is an unfinished research build. The repository license and each source's terms govern reuse; open-source intent does not establish redistribution permission for every embedded layer.
 
-As of 2026-12-15, **All 66 Protestant Bible books have reversible local research candidate maps covering 1,789 units. Eighteen books have passed the local decision-trail check, 48 remain open, and zero are scholar-ready.** The 2026-11-25 baseline was 63 reviewed local candidates covering 1,720 units. The next snapshot covered 65 books and 1,774 units, including eight provisional units for 1 Chronicles and 46 for 2 Chronicles. Ezra adds 15 provisional units. The [canonical-order book index](M9_BOOK_INDEX.md) identifies the retained versions. Candidate acceptance is reversible. Production retrieval, public source release, and canonical promotion await separate review. This documentation contains no raw candidate bundles.
+As of 2026-12-15, **All 66 Protestant Bible books have reversible local research candidate maps covering 1,789 units. Nineteen books have passed the local decision-trail check, 47 remain open, and zero are scholar-ready.** The 2026-11-25 baseline was 63 reviewed local candidates covering 1,720 units. The next snapshot covered 65 books and 1,774 units, including eight provisional units for 1 Chronicles and 46 for 2 Chronicles. Ezra adds 15 provisional units. The [canonical-order book index](M9_BOOK_INDEX.md) identifies the retained versions. Candidate acceptance is reversible. Production retrieval, public source release, and canonical promotion await separate review. This documentation contains no raw candidate bundles.
 
 ## Philemon decision-trail milestone
 
@@ -75,6 +75,12 @@ The trail records a changed literary preference for a boundary at 3:17. The sele
 2 Thessalonians became the eighteenth book to pass the local decision-trail gate. The gate verified seven selected units and 34 hard-decision groups covering 26 difficult decisions between adjacent verses, seven scoped rulings and one referral of the whole letter. It also verified 28 exact opening and closing endpoints across SBLGNT and WEB Classic. It rejected four planted faults covering a missing unit, a missing boundary reason, an omitted dispute and a broken evidence pointer.
 
 The trail preserves the distinct rationales of two proposals that use the same boundaries, alongside 31 formal Greek comparisons. The selected boundaries remain in place for reversible local research. Source and receiving holds, appeals, scholarly qualification and release remain open. Whole-Bible faithfulness review remains pending. See the [2 Thessalonians research summary](#2-thessalonians) for the selected map and alternatives.
+
+## Galatians decision-trail milestone
+
+Galatians became the nineteenth book to pass the local decision-trail gate. The gate verified ten selected units, 63 hard-decision groups and 40 exact opening and closing endpoints across SBLGNT and WEB Classic. It rejected four planted faults covering a missing unit, a missing boundary reason, an omitted dispute and a broken evidence pointer.
+
+The trail records 29 edition comparison entries and four separate grammatical comparisons. The scope of Paul's speech at Antioch and the interpretation of the wording about faith remain open. The ten-unit map remains available for reversible local research. Source and receiving holds, appeals, scholarly qualification and release remain open. Whole-Bible faithfulness review remains pending. See the [Galatians research summary](#galatians) for the selected map and alternatives.
 
 ## 2 Chronicles provisional map
 
