@@ -26,13 +26,13 @@
 
 ## Decisions made
 
-- Record fourteen local decision-trail passes, including Ruth’s 11 units and 32 hard decisions, Habakkuk’s six units and 38 hard decisions, Jonah’s six units and 30 hard decisions, Malachi’s seven units and 24 hard decisions, Exodus’s 21 units and 39 hard decisions, Nahum’s eight units and 18 hard decisions, Haggai’s five units and 11 hard decisions, and Jude’s eight units and 22 hard decisions. Record the 66-book, 1,789-unit candidate inventory after Ezra’s 15 provisional units. Preserve the earlier 63- and 65-book snapshots and the unresolved scholarly, source, appeal, receiving and release holds.
+- Record fifteen local decision-trail passes, including 2 Peter’s six units and 13 hard decisions, and 51 open trails. Preserve the accounts of Ruth’s 11 units and 32 hard decisions, Habakkuk’s six units and 38 hard decisions, Jonah’s six units and 30 hard decisions, Malachi’s seven units and 24 hard decisions, Exodus’s 21 units and 39 hard decisions, Nahum’s eight units and 18 hard decisions, Haggai’s five units and 11 hard decisions, and Jude’s eight units and 22 hard decisions. Record the 66-book, 1,789-unit candidate inventory after Ezra’s 15 provisional units. Preserve the earlier 63- and 65-book snapshots and the unresolved scholarly, source, appeal, receiving and release holds.
 - Use the existing AI table of contents link and preserve the canonical-order index and historical project counts.
 
 ## Validation run
 
 - A nonauthor checker applied the exact documentation changes in memory against their pinned repository base and checked navigation, status wording, and counts.
-- Hosted validation passed for the preceding five-book documentation head. All 17 hosted checks passed at the Jude and Ezra documentation head before the Haggai update. All 17 hosted checks also passed at the Haggai documentation head. Record hosted validation for the Nahum documentation head. The Exodus documentation head passed all 17 hosted steps in run 49523552516. The Malachi documentation head passed all 17 hosted checks in run 49529709274. The Jonah documentation head passed all 17 hosted checks in run 49532016668. The Habakkuk documentation head passed all 17 hosted checks in run 49538914369. Confirm hosted validation at the exact Ruth documentation head.
+- Hosted validation passed for the preceding five-book documentation head. All 17 hosted checks passed at the Jude and Ezra documentation head before the Haggai update. All 17 hosted checks also passed at the Haggai documentation head. Record hosted validation for the Nahum documentation head. The Exodus documentation head passed all 17 hosted steps in run 49523552516. The Malachi documentation head passed all 17 hosted checks in run 49529709274. The Jonah documentation head passed all 17 hosted checks in run 49532016668. The Habakkuk documentation head passed all 17 hosted checks in run 49538914369. Record hosted validation for the Ruth documentation head and confirm hosted validation at the exact 2 Peter documentation head.
 
 ## Known risks
 
