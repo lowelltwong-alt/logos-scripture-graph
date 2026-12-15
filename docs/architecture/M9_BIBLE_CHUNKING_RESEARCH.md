@@ -2,7 +2,7 @@
 
 M9 is a research effort toward an open-source Bible knowledge graph. It develops passage candidates, retains their necessary context, and records competing interpretations and review decisions. It is an unfinished research build. The repository license and each source's terms govern reuse; open-source intent does not establish redistribution permission for every embedded layer.
 
-As of 2026-12-14, **64 of 66 Protestant Bible books have local research candidate maps covering 1,728 units. Four books have passed the local decision-trail check, and zero are scholar-ready.** The 2026-11-25 baseline was 63 reviewed local candidates covering 1,720 units. The new 1 Chronicles scope adds eight provisional units. The [canonical-order book index](M9_BOOK_INDEX.md) identifies the retained versions. Candidate acceptance is reversible. Production retrieval, public source release, and canonical promotion await separate review. This documentation contains no raw candidate bundles.
+As of 2026-12-15, **64 of 66 Protestant Bible books have local research candidate maps covering 1,728 units. Five books have passed the local decision-trail check, and zero are scholar-ready.** The 2026-11-25 baseline was 63 reviewed local candidates covering 1,720 units. The new 1 Chronicles scope adds eight provisional units. The [canonical-order book index](M9_BOOK_INDEX.md) identifies the retained versions. Candidate acceptance is reversible. Production retrieval, public source release, and canonical promotion await separate review. This documentation contains no raw candidate bundles.
 
 ## Philemon decision-trail milestone
 
@@ -27,6 +27,12 @@ The 6|7 split remains a documented alternative to the active 4–11 unit. The re
 On 2026-12-14, 1 Chronicles became the fourth book to pass the local decision-trail check. Eight provisional Hebrew anchor units, 203 hard decisions, and 89 contextual qualifications are linked to the campaign index. The independent check verified 49 literal language attachments and 17 written-and-read comparisons. WEB Classic remains a separate alignment witness.
 
 The review restored original arguments, actual escalation questions, and the documented effects of later changes. Two seam comparisons retain conditional local rulings and their strongest rivals. The gate rejected a missing unit, an undocumented boundary reason, an omitted dispute, and a broken pointer. The restored saved files passed. Nine original operations remain unapplied. Wider receiving, source selection, the whole-Bible faithfulness review, and release remain open.
+
+## 3 John decision-trail milestone
+
+On 2026-12-15, 3 John became the fifth book to pass the local decision-trail check. The check verified five units, 27 hard cases, ten edition disagreements, and 20 separately recorded contextual qualifications. An independent reviewer compared all 50 original alternatives and 37 qualified fields. The gate rejected a missing unit, a missing boundary reason, an omitted dispute, and a broken pointer, then reopened and verified the restored files.
+
+The split between 1:10 and 1:11 remains conditional on carrying complete 1:5–12 context on both witness axes and keeping the five separate edition-note sites with either entry. When those conditions cannot be met, retain the joined 1:9–12 unit with its positive context or use the whole-letter presentation. The source trail preserves SBLGNT’s numbered 1:15 and the unnumbered WEB Classic farewell within its 1:14 carrier. The edition disagreements, source limits, wider receiving, scholarly review, and release remain open.
 
 ## Remaining books
 
