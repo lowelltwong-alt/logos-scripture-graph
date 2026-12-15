@@ -2,7 +2,7 @@
 
 M9 is a research effort toward an open-source Bible knowledge graph. It develops passage candidates, retains their necessary context, and records competing interpretations and review decisions. It is an unfinished research build. The repository license and each source's terms govern reuse; open-source intent does not establish redistribution permission for every embedded layer.
 
-As of 2026-12-15, **All 66 Protestant Bible books have reversible local research candidate maps covering 1,789 units. Twenty-two books have passed the local decision-trail check, 44 remain open, and zero are scholar-ready.** The 2026-11-25 baseline was 63 reviewed local candidates covering 1,720 units. The next snapshot covered 65 books and 1,774 units, including eight provisional units for 1 Chronicles and 46 for 2 Chronicles. Ezra adds 15 provisional units. The [canonical-order book index](M9_BOOK_INDEX.md) identifies the retained versions. Candidate acceptance is reversible. Production retrieval, public source release, and canonical promotion await separate review. This documentation contains no raw candidate bundles.
+As of 2026-12-15, **All 66 Protestant Bible books have reversible local research candidate maps covering 1,789 units. Twenty-three books have passed the local decision-trail check, 43 remain open, and zero are scholar-ready.** The 2026-11-25 baseline was 63 reviewed local candidates covering 1,720 units. The next snapshot covered 65 books and 1,774 units, including eight provisional units for 1 Chronicles and 46 for 2 Chronicles. Ezra adds 15 provisional units. The [canonical-order book index](M9_BOOK_INDEX.md) identifies the retained versions. Candidate acceptance is reversible. Production retrieval, public source release, and canonical promotion await separate review. This documentation contains no raw candidate bundles.
 
 ## Philemon decision-trail milestone
 
@@ -99,6 +99,12 @@ The trail preserves the arguments for the selected map and the alternatives. The
 1 Timothy became the twenty-second book to pass the local decision-trail gate. The gate verified 12 selected Greek units and 46 hard decisions. The separate WEB Classic map also has 12 units. The gate rejected four planted faults covering a missing unit, a missing boundary reason, an omitted dispute and a broken evidence pointer.
 
 Independent review checked corrections to source attribution and the distinction between readings printed in the running text and evidence recorded in the apparatus. The selected map remains available for reversible local research. Source and receiving holds, appeals, scholarly qualification and release remain open. Whole-Bible faithfulness review remains pending. See the [1 Timothy research summary](#1-timothy) for the selected map and alternatives.
+
+## 2 Timothy decision-trail milestone
+
+2 Timothy became the twenty-third book to pass the local decision-trail gate. The gate verified 13 selected B-map1 units and 55 hard decisions. It rejected four planted faults covering a missing unit, a missing boundary reason, an omitted dispute and a broken evidence pointer.
+
+Independent review checked corrections to four historical attributions and two evidence links. The selected map remains available for reversible local research. Source and receiving holds, appeals, scholarly qualification and release remain open. Whole-Bible faithfulness review remains pending. See the [2 Timothy research summary](#2-timothy) for the selected map and alternatives.
 
 ## 2 Chronicles provisional map
 
