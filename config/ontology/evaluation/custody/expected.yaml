@@ -1,11 +1,12 @@
 # Expected status and key rows for every query in queries.py.
+# Round 3 (M1): recorded_unverified = only unclaimed fact rows, not all quote-verified (recorded from recalled or unverified sources; not a supported answer).
 # kind: A answer, K keep apart (no default; >= 2 rows from different claimants or sources; the status is the policy's, disputed only on incompatible rows), X abstain.
 # rows_min: least number of rows. has: each entry must match (as a subset) at least one row.
 # distinct: {field, min}: the rows must show at least `min` different values of the field.
 # extra: top-level keys of the result that must equal the value.
 q_nicaea_convener_and_attendees:
   kind: A
-  status: supported
+  status: recorded_unverified
   rows_min: 14
   has:
     - {p: convenedBy, o: person.constantine}
@@ -28,7 +29,7 @@ q_arius_position_cites_own_letters:
     - {evidence: [work.arius_letter_to_eusebius_of_nicomedia]}
 q_thalia_reached_through_athanasius:
   kind: A
-  status: supported
+  status: recorded_unverified
   rows_min: 2
   has:
     - {via: work.athanasius_orations_against_the_arians, survival: fragments_in_quotation}
@@ -262,7 +263,7 @@ q_sinaiticus_images_and_rights:
   rows_min: 4
 q_comma_witnesses:
   kind: A
-  status: supported
+  status: recorded_unverified
   rows_min: 6
   extra: {earliest_greek_witness_to_long_reading: {witness: ms.ga629, not_before: 1300, not_after: 1399, interval: [1300, 1399]}}
   has:
@@ -304,7 +305,7 @@ q_kjv_sources_and_base:
     - {p: revisionOf, o: tr.bishops_1568}
 q_erasmus_1516_witnesses:
   kind: A
-  status: supported
+  status: recorded_unverified
   rows_min: 3
   extra: {revelation_rests_on: [ms.ga2814]}
 q_kjv_to_manuscripts_two_hop:

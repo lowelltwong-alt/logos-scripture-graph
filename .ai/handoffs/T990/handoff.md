@@ -83,6 +83,15 @@
 - Pending owner decisions OD-1 to OD-6 (orthodoxy status, condemns, evangelical default profile, academic_historical tag, meaning of Nicene core, list of creedal bodies), recommended options implemented and marked pending.
 - Validation: the five ontology test files 487 passed; validate_all --ci-from passes; profiled pytest 2211 passed, 270 skipped, 5 failures from tests racing an in-flight edit, all passing on rerun.
 
+## Codex review response (2026-12-15)
+
+- Owner asked to review every finding of the Codex second review of 4076b522 (four files), reproduce the adversarial tests, evaluate the proposed architecture, explain disagreements, and fix baseline and evidence-integrity defects before any specialist pack. A Fable subagent reviewed the same findings independently.
+- The packet's replay matched its captured output byte for byte; H1-H6 reproduced. Fable agreed and found further holes (ungated heterodox standing, wrong creed-reception evidence, unclaimed facts as supported, attribution_basis escape, Bible verse as checked evidence for a doctrine).
+- Three fix rounds (1b56a26e, 566693ea, round 3), each re-attacked by Fable; Fable's attack scripts were replayed as acceptance. New: answer_policy.py (one answer policy for all queries), evidence_binding.py (checked_quotes and assertion_sha256 re-read from held archives), validator checks 0 and 35-42, tests/test_codex_regressions.py.
+- Full write-up with per-finding status, disagreements and open items: config/ontology/evaluation/custody/CODEX_REVIEW_RESPONSE.md.
+- OD-1 to OD-6 unchanged; owner_confirmed_bodies empty; five bodies pending. Frozen files untouched.
+- Open for the owner at the OD-6 source check: Lutheran, Reformed and Catholic receive the Western text with the Filioque; decide whether that passes the creedal test for the no-Filioque 381 node.
+
 ## Known risks
 
 - Proposed terms could be mistaken for usable predicates; the core file and ADR state they need an owner-gated task first, and predicate_registry.yaml is unchanged.
@@ -95,4 +104,4 @@
 
 ## Next agent instruction
 
-Read config/ontology/README.md, ADR-0012 and ADR-0013 first. Put domain terms in a pack, not the core. Before trusting the custody graph, verify its needs_review edges against held sources. Add any new node class, predicate, facet axis or qualifier to ontology_core.yaml before using it anywhere, and run python scripts/validate_ontology_core.py. Do not register proposed predicates without an owner-gated task.
+Read config/ontology/README.md, ADR-0012 and ADR-0013 first. Put domain terms in a pack, not the core. Read config/ontology/evaluation/custody/CODEX_REVIEW_RESPONSE.md before extending the custody graph; route every new query through answer_policy.py. Before trusting the custody graph, verify its needs_review edges against held sources. Add any new node class, predicate, facet axis or qualifier to ontology_core.yaml before using it anywhere, and run python scripts/validate_ontology_core.py. Do not register proposed predicates without an owner-gated task.

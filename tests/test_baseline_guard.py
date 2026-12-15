@@ -144,7 +144,7 @@ def test_T3_a_standing_needs_a_creedal_claimant_with_a_pending_or_confirmed_rece
     bodies = validator.creedal_bodies(graph["nodes"], graph["edges"], baseline, vocab["classes"])
     assert all(e["claimant"] in bodies and e["s"] == e["claimant"] for e in standing)
     states = validator.creedal_states(graph["nodes"], graph["edges"], baseline, vocab["classes"])
-    assert set(states.values()) == {"pending_owner_confirmation"} and validator.creedal_state(states, LDS) == "not_creedal"
+    assert set(states.values()) <= {"pending_owner_confirmation", "pending_evidence_gap"} and validator.creedal_state(states, LDS) == "not_creedal"   # round 3 (M4)
     assert validator.validate(graph, vocab)["pending_standing_rows"] == len(standing)
     e0 = standing[0]   # round 2: the only committed standing row is the Eastern Orthodox rejection of the Eutychian position
     r = _one(graph, s=e0["claimant"], p="receives", o=CREED)

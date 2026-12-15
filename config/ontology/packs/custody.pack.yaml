@@ -138,6 +138,10 @@ baseline:
     all_values_need_creedal_claimant: true
     standing_edge_subject_is_claimant: true
     forbidden_values_by_predicate: {rejects: [orthodox_core, orthodox_permitted_diversity, disputed_within_orthodoxy], receives: [heterodox]}
+    # Round 3 (M2): an orthodox_* standing is an error unless the edge itself is review_status reviewed (a pending body may still carry heterodox or
+    # disputed rows with review_pending).
+    orthodox_value_prefix: orthodox_
+    orthodox_requires_review_status: reviewed
     not_before_property: not_before     # valid_during may not start before the earliest not_before of the evidence cited (round 2: minimum, not maximum)
   scope_rules:
     no_borrowing: true
@@ -179,8 +183,8 @@ baseline:
   versification_values: [eng, bhs, heb, mt, lxx, vul, vulg]   # a Verse id segment (verse.<versification>.Book.C.V) must equal the node's versification property (default eng)
   book_label_clash_classes: [Work, ExtraBiblicalSource]       # a Book label may be shared with a Person ("John") but not with a Work-like node
   book_label_aliases: {Ps: [Psalm]}
-  # Reserved: these labels, and any label beginning "God the ", belong to the three baseline divine persons only.
-  reserved_divine_labels: [father, son, holy spirit, holy ghost, god the father, god the son, god the holy spirit, god the holy ghost]
+  # Reserved: exactly these labels (case-insensitive, whole label) belong to the three baseline divine persons only.
+  reserved_divine_labels: [father, son, holy spirit, holy ghost, god the father, god the son, god the holy spirit]
   book_labels:
     Gen: Genesis
     Exod: Exodus
@@ -251,6 +255,8 @@ baseline:
   # Round 2 (check 23): a forbidden phrase matches only as a whole phrase at a word start. It does not fire right after a negation word, nor right
   # after a name word that makes it a proper name ("Eastern Orthodox teaching").
   phrase_negations: ["no", "not", "without", "never"]
+  phrase_negation_phrases: ["not the", "deny any", "denies any"]   # round 3
+  scripture_forbidden_node_keys: [note]   # round 3: no free note on a Book, Chapter, Verse or Passage
   phrase_name_prefixes: [eastern, oriental, greek, russian, ukrainian, serbian, antiochian, syriac, coptic, ethiopian, armenian, malankara, indian]
   self_attestation_predicates: [reproduces, partOf, liesWithin]
   baseline_claimant_forbidden_predicates: [advocates, interprets, receives, rejects, counters, citesPassage, condemns, heldBy, classifiedAs]

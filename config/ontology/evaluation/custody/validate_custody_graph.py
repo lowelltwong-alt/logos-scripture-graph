@@ -655,7 +655,7 @@ def _node_identity_checks(nodes, V, repo, err):
         lab = n.get("preferred_label")
         if isinstance(lab, str) and nid not in divine:
             low = re.sub(r"\s+", " ", lab.strip().casefold())
-            if low in reserved or low.startswith("god the "):
+            if low in reserved:
                 err["24 divine_person_label_reserved"].append(f"{nid}: {lab!r} is reserved for {sorted(divine)}")
     # a Verse, Chapter or ScripturePassage label starts with its book's label (or an alias, or the OSIS book code)
     aliases = B.get("book_label_aliases") or {}
@@ -810,7 +810,7 @@ def _provenance_checks(graph, V, repo, provenance, err):
                 if have != want:
                     err["13 mirrored_field_differs"].append(f"{nid}.{k}: graph {have!r} vs manifest {want!r}")
     # ---- 14 evidence_checked: bound to the bytes of a held copy through checked_quotes (evidence_binding.py)
-    n_checked = _check_14(edges, nodes, reproduced, repo, provenance, err)
+    n_checked = _check_14(edges, nodes, reproduced, repo, provenance, err, V["preds"])
     sa_count = Counter(n["source_access"] for n in nodes.values() if "source_access" in n)
     _reconcile_checks(graph, V, err, anc)
     stats = {"pending_standing_rows": 0}
@@ -822,7 +822,7 @@ def _provenance_checks(graph, V, repo, provenance, err):
             "pending_standing_rows": stats["pending_standing_rows"]}
 
 
-def _check_14(edges, nodes, reproduced, repo, provenance, err):
+def _check_14(edges, nodes, reproduced, repo, provenance, err, preds=None):
     """evidence_checked true needs a locator, non-empty checked_quotes with exactly one well formed entry per held-copy evidence node, every quote found in
     its archive member and its quote_sha256 equal to the digest of normalize(quote). A checked_quotes list without evidence_checked, or a free quote on a
     checked edge, is an error. Returns the number of checked edges."""
@@ -847,6 +847,16 @@ def _check_14(edges, nodes, reproduced, repo, provenance, err):
             by_path = {r["manifest_path"]: r for r in records.values()}
         return [by_path[m] for m in recs if m in by_path]
 
+    def needs_claimant(pred):
+        pd = (preds or {}).get(pred, {})
+        if pd.get("_origin") == "core":
+            return pd.get("risk") in ("high", "medium_to_high")
+        return "claimant" in (pd.get("required_qualifiers") or [])
+    authors_of = defaultdict(set)
+    for e in edges:
+        if e["p"] in ("authorOf", "issues") and e.get("assertion_mode") != "model_inferred_candidate":
+            authors_of[e["o"]].add(e["s"])
+
     for e in edges:
         eid, cq, checked = e["id"], e.get("checked_quotes"), e.get("evidence_checked") is True
         if (cq is not None or "assertion_sha256" in e) and not checked:
@@ -863,6 +873,13 @@ def _check_14(edges, nodes, reproduced, repo, provenance, err):
         for x in evs:
             if x not in held:
                 err["14 checked_edge_cites_evidence_that_is_not_a_held_copy"].append(f"{eid} {x} (unrelated evidence may not ride along on a checked edge)")
+        # Round 3 (M3): on a predicate that needs a claimant, a checked quotation is the claimant's own words: the claimant is the evidence itself or an
+        # author or issuer of every evidence node (a Bible verse is never the proof that LDS or Bultmann advocates a position).
+        if needs_claimant(e["p"]):
+            cl = e.get("claimant")
+            for x in evs:
+                if not cl or not (cl == x or cl in authors_of.get(x, ())):
+                    err["14 checked_claimant_not_the_evidence_or_its_author"].append(f"{eid} claimant {cl} is not {x} or its author or issuer")
         want = eb.assertion_digest(e["s"], e["p"], e["o"], e.get("claimant"), e.get("locator"))
         if e.get("assertion_sha256") != want:
             err["14 assertion_sha256_does_not_match_the_edge"].append(f"{eid}: {e.get('assertion_sha256')!r}")
@@ -1014,7 +1031,8 @@ def creedal_bodies(nodes, edges, baseline, classes):
 
 def creedal_states(nodes, edges, baseline, classes):
     """Three creedal states for every body that passes the creedal test's edge (contract 3): 'confirmed' (in owner_confirmed_bodies),
-    'pending_owner_confirmation' (in fixture_pending_bodies). Any other subject is 'not_creedal' and is not in the result; use
+    'pending_owner_confirmation' (in fixture_pending_bodies). Round 3 (M4): a fixture_pending_bodies member WITHOUT a qualifying edge is shown as
+    'pending_evidence_gap' (still no credit). Any other subject is 'not_creedal' and is not in the result; use
     creedal_state(states, id). Only 'confirmed' is a creedal credential."""
     t = baseline["creedal_test"]
     confirmed, pending = set(t.get("owner_confirmed_bodies") or []), set(t.get("fixture_pending_bodies") or [])
@@ -1022,6 +1040,8 @@ def creedal_states(nodes, edges, baseline, classes):
     ok = good - bad
     out = {b: "confirmed" for b in ok & confirmed}
     out.update({b: "pending_owner_confirmation" for b in (ok & pending) - confirmed})
+    # Round 3 (M4): an owner-listed fixture body with no qualifying reception edge is a display state, never 'not_creedal'; it earns no credit.
+    out.update({b: "pending_evidence_gap" for b in pending - confirmed - ok})
     return out
 
 
@@ -1071,6 +1091,7 @@ def _guard_checks(graph, V, err, anc, stats=None):
     # after a name word ("Eastern Orthodox teaching").
     negations = {x.lower() for x in B.get("phrase_negations") or ["no", "not", "without"]}
     name_prefixes = {x.lower() for x in B.get("phrase_name_prefixes") or []}
+    neg_phrases = [x.lower() for x in B.get("phrase_negation_phrases") or ["not the", "deny any", "denies any"]]
 
     def _has_phrase(t):
         t = re.sub(r"\s+", " ", t.lower().strip())
@@ -1082,6 +1103,8 @@ def _guard_checks(graph, V, err, anc, stats=None):
             for m in re.finditer(r"(?<!\w)" + re.escape(ph) + r"(?!\w)", t):
                 prev = re.findall(r"[\w'-]+", t[:m.start()])[-1:]
                 if prev and (prev[0] in negations or prev[0] in name_prefixes):
+                    continue
+                if any(re.search(r"(?<!\w)" + re.escape(x) + r"\s*$", t[:m.start()]) for x in neg_phrases):   # round 3: "not the <phrase>", "denies any <phrase>"
                     continue
                 return True
         return False
@@ -1195,6 +1218,9 @@ def _guard_checks(graph, V, err, anc, stats=None):
                 err["25 standing_subject_is_not_the_claimant"].append(f"{e['id']} subject {e['s']} claimant {cl}")
             if st in (stand_forbid.get(e["p"]) or []):
                 err["25 standing_value_wrong_for_predicate"].append(f"{e['id']} {e['p']} carries {st}")
+            pref = std.get("orthodox_value_prefix", "orthodox_")
+            if isinstance(st, str) and st.startswith(pref) and e.get("review_status") != std.get("orthodox_requires_review_status", "reviewed"):
+                err["25 orthodox_standing_not_reviewed"].append(f"{e['id']} {cl} gives {st} with review_status {e.get('review_status')!r}")
             if (all_need or st in std["claimant_must_pass_creedal_test_for"]) and cl not in bodies:
                 err["26 standing_claimant_not_creedal"].append(f"{e['id']} {cl} gives {st} without passing the creedal test")
             elif creedal_state(states, cl) == "pending_owner_confirmation" and stats is not None:
@@ -1324,6 +1350,11 @@ def _guard_checks(graph, V, err, anc, stats=None):
         for k in B["creed"].get("forbidden_node_keys") or []:
             if cid in nodes and k in nodes[cid]:
                 err["38 creed_node_carries_forbidden_key"].append(f"{cid}.{k}")
+    for nid, n in nodes.items():   # round 3: a Book, Chapter, Verse or Passage carries no free note (a verdict or a changed text could hide there), like the creed
+        if "ScriptureUnit" in anc(nid):
+            for k in B.get("scripture_forbidden_node_keys") or ["note"]:
+                if k in n:
+                    err["38 scripture_unit_carries_forbidden_key"].append(f"{nid}.{k}")
     for cid in B["creed"].get("filioque_nodes") or []:
         if cid in nodes and nodes[cid].get("filioque") is not True:
             err["38 filioque_node_not_filioque"].append(cid)
@@ -1370,7 +1401,7 @@ def _guard_checks(graph, V, err, anc, stats=None):
             authors[e["o"]].add(e["s"])
     rules = B.get("attribution_basis_rules") or {}
     own_bases, reported = set(rules.get("own_writing_bases") or ["own_writing"]), set(rules.get("reported_bases") or [])
-    body_set = set(creedal_states(nodes, edges, B, classes))
+    body_set = {b for b, st in creedal_states(nodes, edges, B, classes).items() if st in ("confirmed", "pending_owner_confirmation")}
     for e in edges:
         cl = e.get("claimant")
         if not cl or not (e.get("claim_role") == "normative_position" or cl in body_set):
@@ -1398,6 +1429,14 @@ def _guard_checks(graph, V, err, anc, stats=None):
             err["41 unclaimed_edge_outside_the_fact_predicates"].append(f"{e['id']} {e['s']} {e['p']} {e['o']}")
         elif mr and e["p"] == mr.get("predicate") and (set(anc(e["s"])) | set(anc(e["o"]))) & set(mr.get("endpoint_classes") or []):
             err["41 membership_of_a_body_without_claimant"].append(e["id"])
+    # ---- 42 round 3 (M1): no unclaimed edge has a baseline creed node as its object (the creed is never the object of an unattributed assertion), and
+    #      an `issues` edge below high confidence needs a claimant (the attribution is somebody's report)
+    for e in edges:
+        if not e.get("claimant"):
+            if e["o"] in creeds:
+                err["42 unclaimed_edge_into_baseline_creed"].append(f"{e['id']} {e['s']} {e['p']} {e['o']}")
+            if e["p"] == "issues" and e.get("confidence") != "high":
+                err["42 issues_below_high_confidence_without_claimant"].append(f"{e['id']} {e['s']} issues {e['o']} ({e.get('confidence')})")
     # ---- 11b authorOf needs a claimant when contested or when the work is an ExtraBiblicalSource
     n_auth = Counter(e["o"] for e in edges if e["p"] == "authorOf")
     for e in edges:

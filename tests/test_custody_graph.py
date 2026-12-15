@@ -773,13 +773,13 @@ def test_row_raises_when_a_claimant_is_required_and_missing(graph):
 def test_standing_rows_carry_claimant_scope_evidence_and_three_state_creedal_flag(graph):
     queries.reset()
     rows = queries.standing_rows()
-    states = {"confirmed", "pending_owner_confirmation", "not_creedal"}
+    states = {"confirmed", "pending_owner_confirmation", "pending_evidence_gap", "not_creedal"}
     assert rows and all(r["claimant"] and r["tradition_scope"] and r["evidence_ref"] and r["claimant_creedal_state"] in states for r in rows)
     # OD-6 is pending: owner_confirmed_bodies is empty, so no row is creedal and no body is a credential; the pending bodies are shown as pending
     assert queries.creedal_bodies() == set() and not any(r["claimant_is_creedal"] for r in rows)
     assert {r["claimant"] for r in rows} <= {"communion.eastern_orthodox", "communion.oriental_orthodox"}
     assert all(r["claimant_creedal_state"] == "pending_owner_confirmation" and r["standing_pending_owner_confirmation"] for r in rows)
-    assert set(queries.creedal_state_map().values()) == {"pending_owner_confirmation"}
+    assert set(queries.creedal_state_map().values()) <= {"pending_owner_confirmation", "pending_evidence_gap"}   # round 3 (M4)
 
 
 def test_ok_without_rows_or_with_derived_rows():

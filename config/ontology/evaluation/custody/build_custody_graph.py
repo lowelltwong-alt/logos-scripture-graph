@@ -276,7 +276,7 @@ CRDATED = N("creed.sirmium_359_dated_creed", "CreedalText", "Dated Creed of Sirm
 W_CHAL_ACTS = W("acts_of_chalcedon", "Acts of the Council of Chalcedon", None, "extant_direct", nb=451, na=452)
 # the councils issue the creeds
 E(C_NICAEA, "issues", CR325, W_ADECR)
-E(C_CP1, "issues", CR381, W_CHAL_ACTS, conf="medium", note="The creed is first attested in the acts of Chalcedon (451); whether the 381 council itself issued this text is debated.")
+E(C_CP1, "issues", CR381, W_CHAL_ACTS, conf="medium", claimant=W_CHAL_ACTS, needs_review=True, note="The creed is first attested in the acts of Chalcedon (451); the attribution to the 381 council is reported there (conciliar record) and whether the 381 council itself issued this text is debated.")
 E(C_CHAL, "issues", CRCHAL, CRCHAL)
 E(C_NICAEA, "convenedBy", "person.constantine", W_VC)
 E(C_CP1, "convenedBy", PERSON("theodosius_1", "Theodosius I", nb=347, na=395), W_SOZ)
@@ -371,8 +371,8 @@ E(C_NICAEA, "condemns", "person.arius", W_SOC, conf="medium", valid_during=S325,
 DEC_EXILE_ARIUS = N("dec.constantine_exile_of_arius", "Decree", "Imperial sentence exiling Arius after Nicaea (325 to 327)", decree_kind="edict", not_before=325, not_after=327)
 DEC_BURN_ARIUS = N("dec.constantine_edict_on_the_writings_of_arius", "Decree", "Imperial edict ordering the writings of Arius to be burned (as reported by Socrates)", decree_kind="edict",
                    not_before=325, not_after=325)
-E("person.constantine", "issues", DEC_EXILE_ARIUS, W_SOC, conf="medium")
-E("person.constantine", "issues", DEC_BURN_ARIUS, W_SOC, conf="medium")
+E("person.constantine", "issues", DEC_EXILE_ARIUS, W_SOC, conf="medium", claimant=W_SOC)
+E("person.constantine", "issues", DEC_BURN_ARIUS, W_SOC, conf="medium", claimant=W_SOC)
 E(DEC_EXILE_ARIUS, "condemns", "person.arius", W_SOC, conf="medium", valid_during=PER(325, 327), condemnation_kind="exile",
   claimant="person.socrates_scholasticus", tradition_scope="pre_division_patristic")
 E(DEC_BURN_ARIUS, "condemns", W_THAL, W_SOC, conf="medium", valid_during=S325, condemnation_kind="book_condemnation",
@@ -450,7 +450,7 @@ DEC_EPH7 = N("dec.ephesus_431_canon_7", "Decree", "Council of Ephesus (431), can
 DEC_FLOR = N("dec.laetentur_caeli_1439", "Decree", "Laetentur caeli, decree of union of the Council of Florence (1439)", decree_kind="bull",
              not_before=1439, not_after=1439)
 E("council.florence", "issues", DEC_FLOR, DEC_FLOR)
-E(C_EPH, "issues", DEC_EPH7, DEC_EPH7, conf="medium", note="Canon 7 is part of the collected Ephesine canons; whether it was a canon of the council itself or a decree of the session is noted in the literature.")
+E(C_EPH, "issues", DEC_EPH7, DEC_EPH7, conf="medium", claimant=DEC_EPH7, note="Canon 7 is part of the collected Ephesine canons; whether it was a canon of the council itself or a decree of the session is noted in the literature.")
 
 CTRV_FIL = N("controversy.filioque", "Controversy", "Filioque controversy (procession of the Holy Spirit, 6th to 15th century)", not_before=589, not_after=1439)
 DP_PROC_F = N("dp.procession_from_the_father", "DoctrinalPosition", "The Spirit proceeds from the Father (as principal cause)")
@@ -493,7 +493,7 @@ E(CR381, "revisionOf", CR325, W_CHAL_ACTS, conf="medium", claimant=W_CHAL_ACTS, 
 E("thinker.kelly", "advocates", ARG_NOTREV, W_KELLYCR, attribution_basis="own_writing", valid_during=PER(1950, 1972), claimant="thinker.kelly", tradition_scope="academic_biblical_studies")
 E(ARG_NOTREV, "counters", ARG_REV, W_KELLYCR, conf="medium", claimant="thinker.kelly", tradition_scope="academic_biblical_studies")
 # timeline of the insertion
-E(C_TOLEDO3, "issues", CRLAT, W_SIEC, conf="disputed", note="Whether Toledo III (589) put the words into the creed text, or only into a profession of faith, is disputed; earlier Toledo texts are also argued.")
+E(C_TOLEDO3, "issues", CRLAT, W_SIEC, conf="disputed", claimant=W_SIEC, note="Whether Toledo III (589) put the words into the creed text, or only into a profession of faith, is disputed; earlier Toledo texts are also argued.")
 EV_ROME1014 = N("event.rome_creed_sung_1014", "Event", "Creed with Filioque sung at the coronation Mass in Rome (1014)", not_before=1014, not_after=1014)
 E("person.benedict_8", "participatesIn", EV_ROME1014, W_SIEC, conf="medium")
 E(EV_ROME1014, "locatedAt", "place.rome", W_SIEC, conf="medium")
@@ -1097,7 +1097,7 @@ CL_ETH = N("canon.ethiopian_orthodox", "CanonList", "Canon of the Ethiopian Orth
 E("person.athanasius", "issues", CL_ATH, CL_ATH)
 E("council.trent", "issues", CL_TRENT, CL_TRENT)
 E("council.westminster_assembly", "issues", CL_WCF, CL_WCF)
-E("communion.ethiopian_orthodox", "issues", CL_ETH, CL_ETH, conf="medium")
+E("communion.ethiopian_orthodox", "issues", CL_ETH, CL_ETH, conf="medium", claimant=CL_ETH)
 E(CL_ATH, "datedTo", PER(367), CL_ATH, chronology="chronology.ce", claimant=CL_ATH, tradition_scope="pre_division_patristic")
 E(CL_TRENT, "datedTo", PER(1546), CL_TRENT, chronology="chronology.ce", claimant=CL_TRENT, tradition_scope="roman_catholic")
 E(CL_WCF, "datedTo", PER(1646, 1647), CL_WCF, chronology="chronology.ce", claimant=CL_WCF, tradition_scope="reformed", conf="medium")
@@ -1651,7 +1651,7 @@ E(CTRV_FIL, "hasSubject", "divine.holy_spirit", W_SIEC, claimant="thinker.siecie
 # Vatican I, Dei Filius (24 April 1870): a Decree recorded for the council; it does not name any position of this fixture.
 DEC_VAT1 = N("dec.vatican_1_dei_filius_1870", "Decree", "Dei Filius, dogmatic constitution of the First Vatican Council (1870)",
              decree_kind="dogmatic_definition", not_before=1870, not_after=1870)
-E("council.vatican_1", "issues", DEC_VAT1, W_COD, conf="medium")
+E("council.vatican_1", "issues", DEC_VAT1, W_COD, conf="medium", claimant=W_COD)
 
 # T1: a recorded non-creedal view. The Church of Jesus Christ of Latter-day Saints states this in its own scripture; it is a view of that body, not the baseline.
 LDS = N("communion.church_of_jesus_christ_of_latter_day_saints", "Communion", "The Church of Jesus Christ of Latter-day Saints",

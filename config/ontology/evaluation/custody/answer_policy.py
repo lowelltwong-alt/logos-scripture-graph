@@ -17,7 +17,8 @@ Row statuses (one per edge row, see classify_edge):
                               baseline node outside its own text, or is not bound to the row (attribution_unbound), is tradition_only at most and is flagged.
   candidate_only              model_inferred_candidate: never counts toward supported, creedal, attributed or disputed.
 
-Answer statuses: supported, attributed, tradition_only, disputed, pending_owner_confirmation, candidate_only, no_supported_answer, no_evidence,
+Answer statuses: supported, attributed, recorded_unverified (round 3: an answer made only of unclaimed fact rows, at least one of which is not quote_verified:
+recorded in the graph from recalled or unverified sources; not a supported answer), tradition_only, disputed, pending_owner_confirmation, candidate_only, no_supported_answer, no_evidence,
 explicit_denial. "disputed" comes only from two rows that make incompatible assertions (opposite polarity, different standing, different value of a
 single-valued predicate, rival propositions the graph itself links) under comparable scope and overlapping time; the number of claimants never decides.
 
@@ -31,7 +32,7 @@ import unicodedata
 from collections import defaultdict
 
 ANSWER_STATUSES = ("supported", "attributed", "tradition_only", "disputed", "pending_owner_confirmation", "candidate_only", "no_supported_answer",
-                   "no_evidence", "explicit_denial")
+                   "no_evidence", "explicit_denial", "recorded_unverified")
 ROW_STATUSES = ("structural", "fact", "supported", "attributed", "pending_owner_confirmation", "tradition_only", "candidate_only")
 ACTIVE = ("supported", "attributed", "pending_owner_confirmation", "tradition_only")
 
@@ -213,9 +214,9 @@ class Policy:
         of the 66. A claimant speaking about someone else's reception is not about the baseline."""
         if not e.get("claimant") or e.get("claimant") != e["s"] or e["p"] not in ("receives", "subscribesTo"):
             return False
-        if e["o"] in self.creeds:
-            return e.get("reception_status", "received") == "received"
-        return e["o"] in self.scripture
+        if e["o"] in self.creeds or e["o"] in self.scripture:
+            return e.get("reception_status", "received") == "received"   # round 3: the Scripture branch honours reception_status too
+        return False
 
     # ---------------------------------------------------------------- one row
     def classify_edge(self, e):
@@ -354,7 +355,12 @@ def aggregate(policy: Policy, rows, conflict=None):
     if not active:
         if counts.get("candidate_only"):
             return "candidate_only", info
-        return "supported", info   # only structural and unclaimed fact rows
+        facts = [policy.by_id[r["edge"]] for r in edge_rows if r["row_status"] == "fact"]
+        unverified = [e for e in facts if not policy.quote_verified(e)]
+        info["recorded_unverified_fact_rows"] = len(unverified)
+        if unverified:
+            return "recorded_unverified", info   # round 3 (M1): unclaimed facts are supported only when every one passes quote_verified
+        return "supported", info   # only structural rows and quote-verified unclaimed fact rows
     states = {r["row_status"] for r in active}
     if "tradition_only" in states:
         return "tradition_only", info

@@ -1,7 +1,8 @@
 """One query function per 5.3 question. Each returns {"status": answer_status, "rows": [...]}.
 
 Every status comes from answer_policy (one policy for every query): supported, attributed, tradition_only, disputed, pending_owner_confirmation,
-candidate_only, no_supported_answer, no_evidence, explicit_denial. Keep-apart questions return one row per claim with its claimant and never choose between
+candidate_only, no_supported_answer, no_evidence, explicit_denial, recorded_unverified (round 3: only unclaimed fact rows, not all quote-verified:
+recorded from recalled or unverified sources, not a supported answer; carries recorded_unverified_fact_rows). Keep-apart questions return one row per claim with its claimant and never choose between
 claims; they are disputed only when two rows make incompatible assertions, never because two claimants appear.
 The queries read only out/custody_graph.json (no network, no text search).
 Run: python queries.py   (prints every result)
@@ -156,6 +157,8 @@ def _result(rows, basis=(), conflict=None, ordered=False, **extra):
     if not rows and not brows:
         status = "no_supported_answer"
     out = {"status": status, "rows": rows, "policy": info}
+    if status == "recorded_unverified":
+        out["recorded_unverified_fact_rows"] = info["recorded_unverified_fact_rows"]
     out.update(extra)
     return out
 

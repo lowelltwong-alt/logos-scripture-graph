@@ -20,6 +20,14 @@ All figures below come from the regenerated `out/custody_graph.json`. Every olde
 - D1: an `attribution_basis` no longer binds a claimant by itself (validator check 40 and the answer policy). `own_writing` binds only the subject, the evidence or its author or issuer; the reported bases bind only a claimant that is not a pending or confirmed creedal body; the check covers every edge of a pending or confirmed body, not only `normative_position`.
 - The 66 rows the policy now flags `attribution_unbound` (17 before D2 stopped membership from binding) are not bugs in the data; they are claims whose claimant is not tied to the row by subject, object, evidence or authorship. 49 are a Tradition speaking for its own communion (`tradition.roman_catholic` on `communion.catholic_church receives ...`, likewise Eastern and Oriental Orthodox and the Church of the East: receives, rejects, continues); the only tie there is the `belongsToTradition` membership, which D2 no longer lets bind. 17 are scholarly or traditional characterisations by a non-body claimant (for example e0352, e0353, e0358, e0359, e0361 on the schisms, Ehrman and Parker on the reliability arguments, Aquinas on Augustine, Milne on Sinaiticus). They stay recorded and attributed, carry the `attribution_unbound` flag, are never above `tradition_only`, and none has a pending or confirmed creedal body as claimant (a test fixes the count and that property). Re-claiming them to the communion would give 49 more rows to the pending bodies and would put the Church of the East (not owner-listed) under a scope it cannot unlock (D4), and re-citing the 17 would invent a source, so none was changed.
 - D2 to D7 and the narrowed rules are in `tests/test_codex_regressions.py` (round 2 section). Answers that changed in `expected.yaml`: `q_origen_condemnation_rests_on` supported -> tradition_only (its status now comes from the claimant-bound condemns edges, not a hard-coded word). Every other answer is unchanged. `q_communion_restored_after_1054` now answers `claimed`, not `yes`, unless the policy status is supported, and ignores candidate edges.
+### Round 3 (Fable's second check of 566693ea)
+
+- New answer status `recorded_unverified`: recorded in the graph from recalled or unverified sources; not a supported answer. An answer made only of unclaimed fact rows is `supported` only when every fact row passes `quote_verified`; otherwise it is `recorded_unverified` and carries `recorded_unverified_fact_rows`. Answers that changed in `expected.yaml`: `q_nicaea_convener_and_attendees`, `q_comma_witnesses`, `q_erasmus_1516_witnesses`, `q_thalia_reached_through_athanasius`, each supported -> recorded_unverified. No other answer changed.
+- M1 validator check 42: no unclaimed edge may have the baseline creed node as object (`42 unclaimed_edge_into_baseline_creed`), and an `issues` edge below high confidence needs a claimant. The 381 `issues` edge (e0016) now carries the Acts of Chalcedon as claimant (the record that reports the attribution), still `needs_review` with its debated note; six other medium or disputed `issues` edges (Constantine's two acts, Ephesus canon 7, Toledo III, the Ethiopian canon, Dei Filius) now name the cited source as claimant (the evidence reports it).
+- M2: an `orthodox_*` doctrinal_standing is an error unless the edge is `review_status: reviewed` (`25 orthodox_standing_not_reviewed`). M3: on a predicate that needs a claimant, `evidence_checked: true` requires the claimant to be the evidence or an author or issuer of every evidence node (`14 checked_claimant_not_the_evidence_or_its_author`): a Bible verse is not checked evidence for what LDS or Bultmann advocate.
+- M4: an owner-listed fixture body with no qualifying reception edge is shown as `pending_evidence_gap` (today the Oriental Orthodox body), never `not_creedal`; it earns no credit and is not a creedal body. The four other bodies stay `pending_owner_confirmation`.
+- Minor: no `note` on Book, Chapter, Verse or Passage nodes; the reserved divine labels are exactly God the Father, God the Son, God the Holy Spirit, Father, Son, Holy Spirit, Holy Ghost (whole label, case-insensitive); the phrase guard also lets through "not the <phrase>" and "deny/denies any <phrase>"; the answer policy's Scripture branch of `about_baseline` honours `reception_status`.
+
 - Renamed `thesis.nicaea_250_to_300_bishops` to `thesis.nicaea_more_than_250_bishops` (the source gives a lower bound only).
 
 ## What was built (historical, first T990 round)
@@ -61,10 +69,10 @@ A = answer, K = keep apart, X = abstain.
 
 | query | kind | status | rows | result |
 |---|---|---|---|---|
-| q_nicaea_convener_and_attendees | A | supported | 15 | PASS |
+| q_nicaea_convener_and_attendees | A | recorded_unverified | 15 | PASS |
 | q_nicaea_positions_and_advocates | A | supported | 12 | PASS |
 | q_arius_position_cites_own_letters | A | supported | 3 | PASS |
-| q_thalia_reached_through_athanasius | A | supported | 2 | PASS |
+| q_thalia_reached_through_athanasius | A | recorded_unverified | 2 | PASS |
 | q_nicene_creed_subscribers_and_refusers | A | supported | 13 | PASS |
 | q_nicaea_number_of_bishops | K | disputed | 2 | PASS |
 | q_arian_party_and_homoians | K | disputed | 11 | PASS |
@@ -95,12 +103,12 @@ A = answer, K = keep apart, X = abstain.
 | q_sinaiticus_1859_transfer | K | disputed | 4 | PASS |
 | q_sinaiticus_place_of_production | K | disputed | 2 | PASS |
 | q_sinaiticus_images_and_rights | A | supported | 4 | PASS |
-| q_comma_witnesses | A | supported | 8 | PASS |
+| q_comma_witnesses | A | recorded_unverified | 8 | PASS |
 | q_comma_editions | A | supported | 7 | PASS |
 | q_comma_if_secondary | A | supported | 1 | PASS |
 | q_erasmus_why_comma | K | disputed | 2 | PASS |
 | q_kjv_sources_and_base | A | supported | 3 | PASS |
-| q_erasmus_1516_witnesses | A | supported | 3 | PASS |
+| q_erasmus_1516_witnesses | A | recorded_unverified | 3 | PASS |
 | q_kjv_to_manuscripts_two_hop | A | supported | 5 | PASS |
 | q_tr_preserved_text | K | disputed | 2 | PASS |
 | q_canon_lists_and_metadata | A | supported | 5 | PASS |
