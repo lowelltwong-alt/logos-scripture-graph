@@ -23,6 +23,7 @@
 
 ## Files changed
 
+- .ai/control/DATA_MAP.md (five new rows)
 - data/candidate/source_catalog/master_download_list/{README.md, master_download_list.csv, image_text_pairs.csv, GROK_PROMPT.md, CODEX_PROMPT.md}
 - .ai/tasks/T972.task.yaml, .ai/control/PROJECT_STATUS.md, this handoff
 
