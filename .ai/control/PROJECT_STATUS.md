@@ -7,7 +7,7 @@
 **Active publication task:** -> **T612 COMPLETE, PENDING MERGE.** Status refreshed to `origin/main` at `10ec003e`. M9 is the lead research line (63/66 local candidates per `docs/architecture/M9_BOOK_INDEX.md`); M8 stands at 28/66 on main with John (29/66) waiting in PR 203. WEB licence terms confirmed by the owner 2026-12-09; John transcript census running on the orchestration workstation. The T610 line below is historical; PR 195 merged it.
 
 > **T972 master download list (2026-12-15):** `data/candidate/source_catalog/master_download_list/`
-> holds one living list (695 items) of every manuscript image set, facsimile, Bible text, father,
+> holds one living list (698 items) of every manuscript image set, facsimile, Bible text, father,
 > theologian, lexicon and dataset the project wants to keep locally, merged from the photo-archive,
 > NAS, trustworthiness and church-fathers lists plus the T960 and T981 catalogs, with 109 new gaps
 > and 28 image/text pairs. Pointers only. README holds the goal and rules; Codex and Grok prompts sit beside it.
