@@ -2,7 +2,7 @@
 
 M9 is a research effort toward an open-source Bible knowledge graph. It develops passage candidates, retains their necessary context, and records competing interpretations and review decisions. It is an unfinished research build. The repository license and each source's terms govern reuse; open-source intent does not establish redistribution permission for every embedded layer.
 
-As of 2026-12-15, **All 66 Protestant Bible books have reversible local research candidate maps covering 1,789 units. Twelve books have passed the local decision-trail check, and zero are scholar-ready.** The 2026-11-25 baseline was 63 reviewed local candidates covering 1,720 units. The next snapshot covered 65 books and 1,774 units, including eight provisional units for 1 Chronicles and 46 for 2 Chronicles. Ezra adds 15 provisional units. The [canonical-order book index](M9_BOOK_INDEX.md) identifies the retained versions. Candidate acceptance is reversible. Production retrieval, public source release, and canonical promotion await separate review. This documentation contains no raw candidate bundles.
+As of 2026-12-15, **All 66 Protestant Bible books have reversible local research candidate maps covering 1,789 units. Thirteen books have passed the local decision-trail check, and zero are scholar-ready.** The 2026-11-25 baseline was 63 reviewed local candidates covering 1,720 units. The next snapshot covered 65 books and 1,774 units, including eight provisional units for 1 Chronicles and 46 for 2 Chronicles. Ezra adds 15 provisional units. The [canonical-order book index](M9_BOOK_INDEX.md) identifies the retained versions. Candidate acceptance is reversible. Production retrieval, public source release, and canonical promotion await separate review. This documentation contains no raw candidate bundles.
 
 ## Philemon decision-trail milestone
 
@@ -256,6 +256,10 @@ Zephaniah adds eleven reviewed local chunks at canonical position 36. The resear
 Independent receiving review verified 155 separately owned reviewer context entries and 23 original holds. Across 167 eligible map, unit and case selections, 109 supported scoped appeals. Fifty ambiguous selections and eight inapplicable selections kept their original arguments and context available for reading. Reviewers also tested how selected source reads respond to a changed book or chapter identity. The candidate remains available for reversible local review. The full-Bible faithfulness review is pending.
 
 ## Habakkuk
+
+Habakkuk became the thirteenth book to pass the local decision-trail gate. The gate verified six selected units, 38 hard decisions, and 24 exact opening and closing endpoints across OSHB and WEB Classic. It rejected four planted faults covering a missing unit, a missing boundary reason, an omitted dispute and a broken evidence pointer.
+
+The trail recovered the evidence for 35 links between documents and the review positions they support. One later comparison records a literary echo across the Hebrew and WEB Classic witnesses as context, separate from Hebrew reading variants. Seven boundary contrasts document implications of a single preference to read the whole book first. The frozen proposals and selected six-unit map retain their original boundaries. The trail records and independently checks the history of the technical WEB Classic repair. Witness coverage remains intact. Source questions, appeals, scholarly review, actual receiving and release remain open. Whole-Bible faithfulness review remains pending.
 
 Habakkuk adds six reviewed local chunks at canonical position 35. The research package keeps 56 numbered records on each separate Hebrew and WEB Classic witness, six submitted whole-book maps, and 22 groups of adjudicated local cases. The ordinary map follows shared boundaries from two proposals and retains the distinct evidence requirements of each. The finer 13-unit proposal and all alternate maps remain available for review and appeal.
 
