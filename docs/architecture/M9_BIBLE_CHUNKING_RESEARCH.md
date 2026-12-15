@@ -10,13 +10,19 @@ On 2026-12-14, Philemon became the first M9 book whose local decision trail pass
 
 The review preserved all six selected spans and their live alternatives. The specialists retained possible emancipation as a qualified interpretation of the appeal to receive Onesimus. The letter leaves a legal change of status and its outcome open. The gate verifies the local decision trail and its evidence. The whole-Bible faithfulness review, scholarly qualification, production retrieval, and source release remain open.
 
+## Obadiah decision-trail milestone
+
+On 2026-12-14, Obadiah became the second book to pass the local decision-trail gate. The selected ranges are 1:1–9, 1:10–14, 1:15–16 and 1:17–21. The check verified the four native unit records, 11 hard-decision groups and their 17 recorded disputes or receiving-stage entries. The trail also preserves six linked source holds. The gate rejected a missing unit, a missing boundary reason, an omitted dispute and a broken pointer, then verified the restored saved files.
+
+The record preserves the genuine rival split after 1:18, which led the independent reviewer to assign medium confidence to 1:17–21. The source trail preserves the written and read forms at 1:11, the disputed drinkers and location at 1:16, and the native singular and separate WEB Classic plural rendering at 1:21. Source preference and open historical questions remain unresolved. The decision trail preserves accountable summaries of stated decisions, marks unrecorded historical details as unavailable and keeps the independent receiving result separate from the later private acceptance. The final 66-book faithfulness review, scholarly qualification, release and promotion remain pending.
+
 ## Remaining books
 
 Work paused at the November 25, 2026 checkpoint and has since resumed. The same three books remain in review. The separate campaign total is 63 reviewed local research candidates and 1,720 chunks, with zero scholar-ready books.
 
-- **1 Chronicles.** The controller verified 64 of 72 provisional alternative assessments against the saved readings and source contexts. Final merger comparisons, the whole-book rival and two boundary shifts remain open. The published totals exclude these working assessments.
-- **2 Chronicles.** The L016 language review covered 49 source and argument roles, 33 context fields, 257 dependency links and scoped applications, and 11 original-to-current function comparisons. The next passage review, L017, had 40 of 53 body roles verified. Delivery of those contexts to readers and book-level review remain open.
-- **Ezra.** Independent review verified five additional findings and open questions, including 78 recorded evidence frames. The review retained open questions about chapter 10. The whole-book strategy and its two-part rival remain under review.
+- **1 Chronicles.** The eight provisional units have verified native endpoint evidence. An independent reviewer has documented 44 hard-decision records and is classifying the remaining original alternatives. Book-level review remains open.
+- **2 Chronicles.** Scoped language review through the preceding passage is documented. The current language reviewer is checking the Josiah account at 34:14–33, including witness differences and preserved context. Book-level review remains open.
+- **Ezra.** Independent literary comparison has reached the restoration and dedication alternatives and is proceeding into Ezra’s commission and return. The attachment of 4:24 and the whole-book strategy remain open.
 
 These counts measure different review tasks. The canonical-order book index counts a book and its chunks only after local acceptance.
 
@@ -247,7 +253,7 @@ Independent receiving review confirmed the corrected word relationships around t
 
 Obadiah adds four reviewed local chunks at canonical position 31, with one whole-book frame and eight subordinate navigation units. It preserves 21 numbered records on each separate Hebrew and WEB Classic witness, six submitted maps and 89 directed dependencies. Equal verse numbers guide navigation, and the auxiliary WLC/KJV element contributes zero rows.
 
-The interpretation of prior drinkers and the location in 1:16 remain disputed. Verse 17 opens a restoration movement in the selected map, while competing joins and splits remain available for appeal. At 1:21, the object rendered singular in OSHB and plural in WEB Classic remains an edition difference. Historical identification and textual preference remain open.
+The interpretation of prior drinkers and the location in 1:16 remain disputed. Verse 17 opens a restoration movement in the selected map, while competing joins and splits remain available for appeal. At 1:21, OSHB gives a singular noun and WEB Classic uses a plural. Historical identification and textual preference remain open.
 
 Independent review required the local reader to carry the exact original evidence behind its emitted claims, including the roles and origin of nested quotations, rival ownership, the auxiliary count and specific documentary assertions. The corrected reader passed scoped tests of missing, stale and wrongly rebound evidence, unchanged sibling selections and byte-identical restoration. These checks establish reviewed local behavior in the tested scope. Scholarly and rights limits remain in force.
 

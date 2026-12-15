@@ -3,7 +3,7 @@
 ## Task
 
 - task_id: T1137
-- title: Document the first local M9 decision-trail closure
+- title: Document local M9 decision-trail closures
 - phase: phase_0
 - status: in_progress
 
@@ -26,13 +26,13 @@
 
 ## Decisions made
 
-- Document the scope of the Philemon decision-trail pass and keep scholarly and release holds visible.
+- Document the Philemon and Obadiah decision-trail passes and keep scholarly, receiving and release holds visible.
 - Use the existing AI table of contents link and preserve the canonical-order index and historical project counts.
 
 ## Validation run
 
 - A nonauthor checker applied the exact documentation changes in memory against their pinned repository base and checked navigation, status wording, and counts.
-- The draft PR uses hosted repository validation. The hosted result is pending.
+- Hosted checks passed for the earlier Philemon-only draft head. The updated head receives its own hosted checks.
 
 ## Known risks
 
