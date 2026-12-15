@@ -2,7 +2,7 @@
 
 M9 is a research effort toward an open-source Bible knowledge graph. It develops passage candidates, retains their necessary context, and records competing interpretations and review decisions. It is an unfinished research build. The repository license and each source's terms govern reuse; open-source intent does not establish redistribution permission for every embedded layer.
 
-As of 2026-12-15, **All 66 Protestant Bible books have reversible local research candidate maps covering 1,789 units. Fifteen books have passed the local decision-trail check, 51 remain open, and zero are scholar-ready.** The 2026-11-25 baseline was 63 reviewed local candidates covering 1,720 units. The next snapshot covered 65 books and 1,774 units, including eight provisional units for 1 Chronicles and 46 for 2 Chronicles. Ezra adds 15 provisional units. The [canonical-order book index](M9_BOOK_INDEX.md) identifies the retained versions. Candidate acceptance is reversible. Production retrieval, public source release, and canonical promotion await separate review. This documentation contains no raw candidate bundles.
+As of 2026-12-15, **All 66 Protestant Bible books have reversible local research candidate maps covering 1,789 units. Sixteen books have passed the local decision-trail check, 50 remain open, and zero are scholar-ready.** The 2026-11-25 baseline was 63 reviewed local candidates covering 1,720 units. The next snapshot covered 65 books and 1,774 units, including eight provisional units for 1 Chronicles and 46 for 2 Chronicles. Ezra adds 15 provisional units. The [canonical-order book index](M9_BOOK_INDEX.md) identifies the retained versions. Candidate acceptance is reversible. Production retrieval, public source release, and canonical promotion await separate review. This documentation contains no raw candidate bundles.
 
 ## Philemon decision-trail milestone
 
@@ -57,6 +57,12 @@ The trail records a provisional recommendation for two cuts alongside the origin
 2 Peter became the fifteenth book to pass the local decision-trail gate. The gate verified six selected units and 13 hard decisions. It rejected four planted faults covering a missing unit, a missing boundary reason, an omitted dispute and a broken evidence pointer.
 
 The trail preserves 28 formal Greek comparisons and records the English translator note separately. The existing boundaries and assignment of verses to units remain in place for reversible local research. Source questions, appeals, actual receiving, scholarly qualification and release remain open. Whole-Bible faithfulness review remains pending. See the [2 Peter research summary](#2-peter) for the selected map and alternatives.
+
+## Titus decision-trail milestone
+
+Titus became the sixteenth book to pass the local decision-trail gate. The gate verified six selected units, 10 hard decisions, and 24 exact opening and closing endpoints across SBLGNT and WEB Classic. It rejected four planted faults covering a missing unit, a missing boundary reason, an omitted dispute and a broken evidence pointer.
+
+The trail preserves 22 Greek comparisons, a historical objection about wording, and two case-specific gaps in the record. The six selected units retain their original boundaries. Source questions, appeals, actual receiving, scholarly qualification and release remain open. Whole-Bible faithfulness review remains pending. See the [Titus research summary](#titus) for the selected map and alternatives.
 
 ## 2 Chronicles provisional map
 
