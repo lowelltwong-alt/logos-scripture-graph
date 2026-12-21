@@ -132,7 +132,7 @@ Every human or AI contributor must follow this read order:
 | 9 | [`HANDOFF_PROTOCOL.md`](HANDOFF_PROTOCOL.md) | Deterministic agent handoffs |
 | 10 | [`docs/chunking/CHUNKING_DESIGN.md`](docs/chunking/CHUNKING_DESIGN.md) | Chunking architecture |
 
-M9 research: [project status and review limitations](docs/architecture/M9_BIBLE_CHUNKING_RESEARCH.md) · [canonical-order book index](docs/architecture/M9_BOOK_INDEX.md). As of 2026-11-25, 63/66 books (1,720 chunks) are reviewed local research candidates, with three remaining and zero scholar-ready. The latest accepted book is Revelation (14 Greek anchor chunks and 14 separate WEB units). Local acceptance does not authorize production retrieval, public source release or canonical promotion. The research overview also tracks partial review for 1 Chronicles, 2 Chronicles, and Ezra.
+As of 2026-12-15, M9 has reversible local candidate maps for all 66 books, covering 1,789 units. Twenty-six books have passed the local decision-trail check, including Zephaniah. Ezra adds 15 provisional units. Whole-Bible faithfulness review, scholarly qualification, production retrieval, source release and canonical promotion remain pending. [Research status and review limits](docs/architecture/M9_BIBLE_CHUNKING_RESEARCH.md) · [Canonical-order book index](docs/architecture/M9_BOOK_INDEX.md).
 
 **Validation (CI green/red):**
 
