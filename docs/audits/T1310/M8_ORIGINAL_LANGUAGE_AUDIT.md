@@ -4,7 +4,8 @@
 - Asked by: Lowell (owner), project thread "Audit M8 original-language grounding".
 - Changes nothing: no chunk, method, gate, validator or source commitment was edited.
 - Numbers marked MEASURED come from `docs/audits/T1310/measure_m8_ol_coverage.py`, whose output is
-  `coverage.v1.json` in this folder (re-run with `--check`). Others name the file they were read from.
+  `coverage.v1.json` in this folder, measured on `main` at 37d945f6 (2026-12-16). Later merges (for
+  example Habakkuk to Malachi, PR #248) change the counts, so `--check` is expected to differ after them. Others name the file they were read from.
   INFERRED means my reasoning from those facts. ASSUMED means not checked.
 - Independence: I read no M9 boundary decision, M9 chunk file or M9 book index. M9 appears below only
   through the owner's own summary and as an interoperability target. Nothing in this report should be

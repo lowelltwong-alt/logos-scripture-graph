@@ -1,0 +1,38 @@
+object_type: t1320_anchor_and_verify_pilot_manifest
+task_id: T1320
+status: candidate_pilot
+trust_zone: candidate
+follows: docs/audits/T1310/M8_ORIGINAL_LANGUAGE_AUDIT.md
+report: PILOT_REPORT.md
+passages_web:
+  Gen: Gen.1.1-Gen.2.25
+  Ps: Ps.51.1-Ps.51.19 (plus title)
+  Dan: Dan.2.1-Dan.2.49
+  Joel: Joel.2.28-Joel.3.21
+  Rom: Rom.14.23-Rom.16.27
+  Phlm: Phlm.1.1-Phlm.1.25
+editions:
+  oshb: OSHB/WLC 4.20, morphhb commit 3d15126f (canonical source view)
+  rp: Robinson-Pierpont 2018, byztxt v3.3.2 (M8 greek_substrate)
+  sbl: SBLGNT 1.2, commit c4d241a9 (canonical source view)
+  web: eng-web USFM zip (data/raw/bible/eng-web)
+pins: build_receipt.json
+reproduce:
+  - python -I tools/build_pilot.py --check
+  - python -I tools/build_correspondence.py --check
+  - python -I tools/validate_pilot.py
+  - python -I tools/compare_calibration.py
+no_text_policy:
+  anchors_store_text: false
+  calibration_briefs_store_text: true   # OSHB CC BY 4.0, RP public domain; attribution in each brief
+blindness:
+  briefs_contain_m8_spans: false
+  briefs_contain_m9_material: false
+  m9_files_read: false
+authority:
+  authorizes_chunk_boundary: false
+  authorizes_source_language_truth: false
+  authorizes_preferred_reading: false
+  authorizes_word_level_alignment_truth: false
+  authorizes_graph_or_retrieval_truth: false
+  authorizes_theology_authority: false
