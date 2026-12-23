@@ -1,7 +1,12 @@
 # Source Text Attribution and Licensing — M8_fable lane
 
-This lane quotes and, for some books, redistributes two open-licensed source
-texts. This notice supplies the attribution those licenses require.
+This lane quotes and, for some books, redistributes openly licensed source
+texts: a Hebrew Bible, two editions of the Greek New Testament and an English
+translation. It also quotes grammatical codes from an open data set. This
+notice supplies the attribution those licenses require.
+
+Corrected on 2026-12-21: until then this notice did not name the two Greek
+editions, although New Testament books in this lane already quoted them.
 
 It governs only the source-text material inside
 `.ai/scratch/multi_model_bible_chunking/M8_fable/`. It does not change the
@@ -50,17 +55,58 @@ Derived and cleaned WEB views in this lane
 modified extracts and are therefore **not** presented as "the World English
 Bible."
 
+## SBL Greek New Testament (SBLGNT) — CC BY 4.0
+
+- **Title:** The Greek New Testament: SBL Edition
+- **Attribution:** Copyright 2010 by the Society of Biblical Literature and
+  Logos Bible Software
+- **License:** Creative Commons Attribution 4.0 International (CC BY 4.0);
+  license text in `greek_substrate/sblgnt_SECONDARY/LICENSE`
+- **License URL:** https://creativecommons.org/licenses/by/4.0/
+- **Source files and pins:** `greek_substrate/STAGING_RECEIPT.v1.json`
+- **Cited in this lane as:** the `sbl:` reference prefix
+- **Changes:** the per-book extracts (`sp_durable/<Book>/<Book>_sbl.txt`) put
+  one verse on each line; some reading copies are set in small letters. The
+  edition's critical apparatus is not redistributed here.
+
+## Byzantine Textform (Robinson-Pierpont) — public domain (Unlicense)
+
+- **Title:** The New Testament in the Original Greek: Byzantine Textform
+- **Editors:** Maurice A. Robinson and William G. Pierpont
+- **License:** released into the public domain under the Unlicense; text in
+  `greek_substrate/byzantine_rp_PRIMARY/LICENSE.txt`
+- **Source files and pins:** `greek_substrate/STAGING_RECEIPT.v1.json`
+- **Cited in this lane as:** the `rp:` reference prefix
+
+## MorphGNT: SBLGNT Edition — CC BY-SA 3.0 (short quotations only)
+
+- **Title:** MorphGNT: SBLGNT Edition, version 6.12
+- **Attribution:** Tauber, J. K., ed. (2017) _MorphGNT: SBLGNT Edition_.
+  Version 6.12 [Data set]. https://github.com/morphgnt/sblgnt
+  DOI: 10.5281/zenodo.376200
+- **License:** Creative Commons Attribution-ShareAlike 3.0 (CC BY-SA 3.0), for
+  the morphology and lemmatisation
+- **License URL:** https://creativecommons.org/licenses/by-sa/3.0/
+- **Pinned commit:** `aaed91e57c8e4a8dc9a2383e129ca5e75fe6393d`
+- **What is used here:** the parsing codes of single words, quoted unchanged
+  where this lane compares how two Greek editions are parsed, and in one
+  Hebrews file (`lexical_review_lxb.json`) 42 single lines of the data set,
+  with their lemmas. The quoted codes and lines stay under CC BY-SA 3.0. The
+  data set as a whole is not in this repository.
+
 ## No restricted translations
 
-No restricted-license translation is quoted or redistributed anywhere in this
-lane. A full scan of the subtree found only the `web:` and `oshb:` source
-prefixes. NIV, ESV, NASB, NRSV, NKJV, CSB, HCSB, NLT, LEB, and NET do not
-appear.
+No restricted-license translation is knowingly quoted or redistributed in this
+lane. A full scan of the subtree, made before the New Testament books were
+added and not repeated since, found only the `web:` and `oshb:` source
+prefixes. The New Testament books add `rp:` and `sbl:`. In that scan,
+NIV, ESV, NASB, NRSV, NKJV, CSB, HCSB, NLT, LEB, and NET did not appear.
 
 ## Scope of the license
 
-CC BY 4.0 applies to the OSHB-derived source-text material identified above.
-It does **not** convert this lane's own research output — chunk boundaries,
+CC BY 4.0 applies to the OSHB-derived and SBLGNT-derived source-text material
+identified above, and CC BY-SA 3.0 to the quoted MorphGNT codes and lines.
+Neither converts this lane's own research output — chunk boundaries,
 rationales, reviews, receipts, and registers — into an authority of any kind.
 Those remain candidate-only and non-authorizing, as recorded in
 `model_manifest.yaml` and `M8_PUBLIC_TRANSPARENCY_README.md`. The upstream

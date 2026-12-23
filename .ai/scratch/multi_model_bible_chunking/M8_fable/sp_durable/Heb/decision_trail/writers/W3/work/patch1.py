@@ -1,0 +1,67 @@
+import sys
+W=sys.argv[1]
+def ed(f,subs):
+    t=open(f'{W}/{f}',encoding='utf-8').read()
+    for a,b in subs:
+        n=t.count(a); assert n==1,(f,n,a[:80]); t=t.replace(a,b)
+    open(f'{W}/{f}','w',encoding='utf-8',newline='\n').write(t)
+ed('rowlib.py',[('return f"rp:Heb.{c}.{v} "+_cut(RP,c,v,i,j)','return _cut(RP,c,v,i,j)+f" (rp:Heb.{c}.{v})"'),
+ ('return f"sbl:Heb.{c}.{v} "+_cut(SBL,c,v,i,j)','return _cut(SBL,c,v,i,j)+f" (sbl:Heb.{c}.{v})"')])
+ed('rows_a.py',[
+ ("an inclusio closes there on the statement about the word of God (INFERRED)","an inclusio closes there on the statement about God's word (INFERRED)"),
+ ("and the parsed text of RP has no first person plural form from 5:1 to 5:10 (REPORTED).","and a sweep of RP's parsing finds 0 first person plural forms in 5:1-5:10 (REPORTED)."),
+ ("leave the appeal for a statement about the word of God, and 4:14","leave the appeal for a statement about God's word, and 4:14"),
+ ("At 4:15 the participle differs in form","At 4:15 one word differs in form"),
+ ('"WEB paragraph starts at 4:14 and 5:1, layout weighed for nothing (EXTRACTED)"','"WEB paragraph starts at 4:14 and 5:1, given no weight (EXTRACTED)"'),
+ ("The verb G2902 stands 2 times in the letter in RP, at 4:14 with the confession and at 6:18 with the hope (MEASURED)","RP has the verb G2902 at 4:14, with the confession, and at 6:18, with the hope, 2 occurrences in Hebrews (MEASURED)"),
+ ("The verb G4334 stands 7 times in the letter in RP, at 4:16,","The verb of drawing near, G4334, has 7 occurrences in RP's Hebrews, 4:16,"),
+ ("What separates the unit is a change of subject on each side,","What separates the unit is a change of subject on both sides,"),
+ ('"no listed device family at 5:1, 5:2, 5:3 or 5:4 (EXTRACTED)"','"no listed onset family in 5:1-5:4 (EXTRACTED)"'),
+ ('"WEB paragraph start at 5:1, layout weighed for nothing (EXTRACTED)"','"a WEB paragraph start at 5:1, set aside as layout (EXTRACTED)"'),
+ ("The verb G2525 stands 3 times in the letter in RP, at 5:1, 7:28 and 8:3 (MEASURED)","The appointing verb G2525 has 3 occurrences in RP's Hebrews, 5:1, 7:28 and 8:3 (MEASURED)"),
+ ('f"The opening words of 5:1 stand again at {r(8,3,0,2)}, so the same general statement about the office is made twice in the letter (INFERRED)."','f"The three opening words of 5:1 also open 8:3, {r(8,3,0,2)} (MEASURED), so the letter makes this general statement about the office 2 times (INFERRED)."'),
+ ("Inside, 5:5 and 5:6 each carry a CITATION formula,","Inside, 5:5 and 5:6 both carry a CITATION formula,"),
+ ('"rp:Heb.5.10 (the four-word run of 5:6 again) (MEASURED)",','"rp:Heb.5.9 (the obedience of the Son made the cause of rescue for those who obey) (INFERRED)",\n  "rp:Heb.5.10 (the four-word run of 5:6 again) (MEASURED)",'),
+ ('"WEB paragraph starts at 5:6, 5:7 and 5:11, layout weighed for nothing (EXTRACTED)"','"WEB paragraph starts at 5:6, 5:7 and 5:11, not weighed (EXTRACTED)"'),
+ ("The verb G4316 stands 1 time in the letter in RP, at 5:10 (MEASURED)","The naming verb G4316 is found 1 time in RP's Hebrews, at 5:10 (MEASURED)"),
+ ("and the hearers are addressed, all within 5:10-5:11 (INFERRED)","and the hearers are addressed, within 5:10-5:11 (INFERRED)"),
+ ("Apart from the two quoted texts, the parsed text of RP has no first or second person form from 5:1 to 5:10 (REPORTED)","Outside the two quoted texts, a sweep of RP's parsing finds 0 first or second person forms in 5:1-5:10 (REPORTED)"),
+ ("carry a single figure, infant food against adult food (INFERRED)","carry one figure, infant food against adult food (INFERRED)"),
+ ("Close at 5:14: the adjective G4731 stands 2 times in the letter in RP, at 5:12 and 5:14 (MEASURED)","Close at 5:14: RP uses the adjective G4731 2 times in Hebrews, at 5:12 and 5:14 (MEASURED)"),
+ ('"WEB paragraph starts at 5:11 and 6:1, layout weighed for nothing (EXTRACTED)"','"WEB paragraph starts at 5:11 and 6:1, which carry no weight here (EXTRACTED)"'),
+ ('f"The last three words of {r(4,13,17,19)} stand again in 5:11 in both witnesses (MEASURED), so 4:14-5:10 is bracketed from outside (INFERRED)."','f"The three words that end 4:13, {r(4,13,17,19)}, stand again in 5:11 in both witnesses (MEASURED), so they bracket 4:14-5:10 from outside (INFERRED)."'),
+ ("The passage argues with gar, quotes nothing, and has no hortatory subjunctive and no imperative in the parsed text (REPORTED)","The passage argues with gar and quotes nothing (INFERRED), and RP's parsing shows 0 instances of a hortatory subjunctive or an imperative in it (REPORTED)"),
+ ("so it is typed as argument, though its tone is pastoral rebuke (INFERRED)","so it is typed as exposition in the sense of argument, though its tone is pastoral rebuke (INFERRED)"),
+ ("The type is a nearest fit, which also counts against a higher grade (INFERRED).","The type is an approximate fit, which also counts against a higher grade (INFERRED)."),
+ ("The speaking changes at each of them,","The speaking changes at both of them,"),
+ ('"WEB paragraph start at 6:1, layout weighed for nothing (EXTRACTED)"','"a WEB paragraph start at 6:1, disregarded (EXTRACTED)"'),
+ ("The noun G3341 stands 3 times in the letter in RP, at 6:1, 6:6 and 12:17 (MEASURED).","RP's Hebrews has the noun for repentance, G3341, in 3 verses, 6:1, 6:6 and 12:17 (MEASURED)."),
+])
+ed('rows_b.py',[
+ ("The parsed text of RP has no first or second person form from 6:4 to 6:8, between the first person plural verbs of 6:3 and 6:9 (REPORTED).","A sweep of RP's parsing finds 0 first or second person forms in 6:4-6:8, between the first person plural verbs of 6:3 and 6:9 (REPORTED)."),
+ ("and neither the RP pilcrows nor the WEB paragraph starts mark 6:4 (EXTRACTED).","and no RP pilcrow stands at 6:4 (EXTRACTED)."),
+ ("and the proviso of 6:3 finishes the first of them (INFERRED).","and the proviso of 6:3 finishes the resolve (INFERRED)."),
+ ('"WEB paragraph start at 6:9, layout weighed for nothing (EXTRACTED)"','"a WEB paragraph start at 6:9, left out of the argument (EXTRACTED)"'),
+ ("The adjective G0102 stands 4 times in the letter in RP, at 6:4, 6:18, 10:4 and 11:6 (MEASURED)","The adjective G0102 is used 4 times in RP's Hebrews, 6:4, 6:18, 10:4 and 11:6 (MEASURED)"),
+ ("For the verb G3895, which stands 1 time in the letter in RP at 6:6 (MEASURED),","For the verb G3895, which RP's Hebrews has in 1 verse, 6:6 (MEASURED),"),
+ ("the wish that each hearer keep the same zeal to the end (INFERRED)","the wish that the hearers, one by one, keep the same zeal to the end (INFERRED)"),
+ ("and the adjective G3576 stands 2 times in the letter in RP, at 5:11 and 6:12 (MEASURED).","and RP has the adjective G3576 in 2 verses of the letter, 5:11 and 6:12 (MEASURED)."),
+ ("and outside the quotation of 6:14 the parsed text of RP has no first or second person form from 6:13 to 6:17 (REPORTED).","and outside the quotation of 6:14 a sweep of RP's parsing finds 0 first or second person forms in 6:13-6:17 (REPORTED)."),
+ ("(de; the wish for each hearer) (INFERRED)","(de; the wish for the hearers one by one) (INFERRED)"),
+ ('"WEB paragraph starts at 6:9 and 6:13, layout weighed for nothing (EXTRACTED)"','"WEB paragraph starts at 6:9 and 6:13, formatting that decides nothing (EXTRACTED)"'),
+ ("and the adjective G0027 stands 1 time in the letter in RP, at 6:9 (MEASURED).","and the adjective G0027 is found 1 time in RP's Hebrews, here (MEASURED)."),
+ ("The adjective G3576 stands 2 times in RP's New Testament, both in this letter (MEASURED)","In RP's New Testament the adjective G3576 has 2 occurrences, both in this letter (MEASURED)"),
+ ("(the quotation in which the phrase first stands) (MEASURED)","(the quotation that supplies the phrase) (MEASURED)"),
+ ('"WEB paragraph starts at 6:13 and 7:1, layout weighed for nothing (EXTRACTED)"','"WEB paragraph starts at 6:13 and 7:1, no evidence for a seam (EXTRACTED)"'),
+ ("The adjective G0276 stands 2 times in the letter in RP, at 6:17 and 6:18 (MEASURED)","RP's Hebrews has the adjective G0276 in 2 verses, 6:17 and 6:18 (MEASURED)"),
+ ("RP prints no pilcrow between 6:13 and 7:4 (EXTRACTED), so that edition runs the oath and the portrait of Melchizedek together, which informs against the close and does not decide it (INFERRED).","No RP pilcrow stands at 7:1 (EXTRACTED), which informs against the close and does not decide it (INFERRED)."),
+ ("the verb for meeting, G4876, stands 2 times in the letter in RP, at 7:1 and 7:10 (MEASURED)","the verb for meeting, G4876, occurs 2 times in RP's Hebrews, 7:1 and 7:10 (MEASURED)"),
+ ('"no listed device family at 7:1, 7:2 or 7:3 (EXTRACTED)"','"no listed onset family in 7:1-7:3 (EXTRACTED)"'),
+ ('"WEB paragraph starts at 7:1 and 7:4, layout weighed for nothing (EXTRACTED)"','"WEB paragraph starts at 7:1 and 7:4, outside the evidence (EXTRACTED)"'),
+ ("The adjective G1336 stands 4 times in the letter in RP, at 7:3, 10:1, 10:12 and 10:14 (MEASURED), so the word for this lasting priesthood returns where the letter speaks of sacrifices and of Christ's single offering (INFERRED).","The adjective G1336 is in 4 verses of Hebrews in RP, 7:3, 10:1, 10:12 and 10:14 (MEASURED), so the word for this lasting priesthood returns where the letter speaks of sacrifices and of Christ's one offering (INFERRED)."),
+ ("Abbott-Smith gives unbroken or continuous for it (REPORTED).","Abbott-Smith gives continually for the phrase (REPORTED)."),
+ ("and it announces the matter of these verses, how great this man is (INFERRED).","and it announces the matter of these verses, Melchizedek's greatness (INFERRED)."),
+ ("which stands 2 times in the letter in RP, at 7:1 and 7:10 (MEASURED), and {r(7,10,8,12)}","which is in 2 verses of Hebrews in RP, 7:1 and 7:10 (MEASURED), and {r(7,10,8,12)}"),
+ ('"WEB paragraph starts at 7:4 and 7:11, layout weighed for nothing (EXTRACTED)"','"WEB paragraph starts at 7:4 and 7:11, noted and not used (EXTRACTED)"'),
+ ("The verb G2334 stands 1 time in the letter in RP, at 7:4 (MEASURED)","RP has the verb G2334 1 time in Hebrews, at 7:4 (MEASURED)"),
+])

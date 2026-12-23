@@ -1,0 +1,543 @@
+{
+ "schema": "m8_heb_lexical_review_lxa.v1",
+ "lane": "LXA",
+ "attempt": "heb_lexical_check_lxa_a1",
+ "execution": "heb_lexical_check_lxa_a1#e1",
+ "model": "claude-opus-5-5 (recorded grader_fallback, OW-25)",
+ "subject": {
+  "candidate_sha256": "577ecdb697cf82ce24db3c060dcc211d377ce478cb2d64b4f77e7247234625be",
+  "source_sha256": "152665497ee20deb68d2d326590d2cd09adad21b6543f7fa8e3a870f9709f0bc"
+ },
+ "verdict": "fit_to_install",
+ "verdict_basis": "No DEFECT stands. Seven flags are recorded; none blocks. F1, F2 and F7 should be answered in the install receipt.",
+ "pinned_inputs": {
+  "checked": 21,
+  "matching": 21
+ },
+ "item_1": {
+  "result": "PASS",
+  "differing_hunks": 5,
+  "hunks": [
+   {
+    "change": "ROW",
+    "op": "insert",
+    "source_after_line": 66,
+    "candidate_lines": [
+     67,
+     72
+    ],
+    "added_bytes": 694,
+    "inserted_sha256": "fe606f5559503fb000867b10833cbd7c92a6f45756bc997d6671278924fe44d3",
+    "hash_basis": "the six inserted lines, each with its LF",
+    "what": "ROW: adds the one BOOKS row \"Heb\" after the Rom row (set A and set B file names, two witness pins, tier, source, align_sha256 None)"
+   },
+   {
+    "change": "LINK",
+    "op": "insert",
+    "source_lines": null,
+    "source_after_line": 842,
+    "candidate_lines": [
+     849,
+     849
+    ],
+    "added_bytes": 139,
+    "source_sha256": null,
+    "candidate_sha256": "31a4125f26b87b8eee8d2a2d6175e55a273fa116300eb202ead24c06a9e01e03",
+    "hash_basis": "the hunk's lines joined by LF, no final LF",
+    "what": "LINK attach: writes e['link'] = {tier, key} on each Abbott-Smith entry; REPORTED for K_AS_STRONG, else INFERRED"
+   },
+   {
+    "change": "LINK",
+    "op": "replace",
+    "source_lines": [
+     997,
+     997
+    ],
+    "source_after_line": null,
+    "candidate_lines": [
+     1004,
+     1004
+    ],
+    "added_bytes": 106,
+    "source_sha256": "bd2026e65bbb3b49cb17dd8c482bcb0b0b0c8352ba7772260f28d54e7f3ea394",
+    "candidate_sha256": "319a58756f4c4cfe907122fd204aedae5749cae1e345522093e0049cec6383db",
+    "hash_basis": "the hunk's lines joined by LF, no final LF",
+    "what": "LINK manifest: adds to the INFERRED tier definition the Abbott-Smith entry attached by K_AS_LEMMA_UNNUMBERED, entry text staying REPORTED"
+   },
+   {
+    "change": "LINK",
+    "op": "replace",
+    "source_lines": [
+     1203,
+     1203
+    ],
+    "source_after_line": null,
+    "candidate_lines": [
+     1210,
+     1210
+    ],
+    "added_bytes": 61,
+    "source_sha256": "3b93e3b894db1116eab1b2753de6bdb888931584dd62b71092f37e180ad670e7",
+    "candidate_sha256": "fa511324e58681e0393d18988d74709ae69226b6c70045f80b7102288b69fd7a",
+    "hash_basis": "the hunk's lines joined by LF, no final LF",
+    "what": "LINK print: the lemma command prints '(link <tier>)' after the key, only for entries that carry link"
+   },
+   {
+    "change": "LINK",
+    "op": "insert",
+    "source_lines": null,
+    "source_after_line": 1387,
+    "candidate_lines": [
+     1395,
+     1401
+    ],
+    "added_bytes": 587,
+    "source_sha256": null,
+    "candidate_sha256": "d153066a4f86938b07cd4b0c9ba7ab270edeca76865a55286b1c4c15c8953e3d",
+    "hash_basis": "the hunk's lines joined by LF, no final LF",
+    "what": "LINK selftest: one new check over every Abbott-Smith entry of the lemma rows"
+   }
+  ],
+  "existing_rows_changed": [],
+  "existing_rows_equal": {
+   "Rev": true,
+   "Rom": true
+  },
+  "rows_added": [
+   "Heb"
+  ],
+  "evidence": "Line diff of raw bytes rebuilds the candidate. Added bytes 694+139+106+61+587 = 1587 = 114206-112619. Removing the ROW block and undoing the four LINK edits gives the source byte for byte (sha256 152665497ee2...). Neither file holds a CR or a non-ASCII byte.",
+  "note": "difflib first reports ROW as candidate lines 66-71 because the line '\"align_sha256\": None},' repeats; the block that starts at the \"Heb\" key is lines 67-72. The bytes are the same."
+ },
+ "item_2": {
+  "result": "PASS",
+  "answer": "For book B, the pins rp and sbl are the sha256 of the raw bytes of SP/B/B_rp.txt and SP/B/B_sbl.txt: the staged witnesses, not the set A or set B files and not the greek_substrate originals.",
+  "code": {
+   "witness_path": "line 272: self.sp / self.book / ('%s_%s.txt' % (self.book, wit))",
+   "sp": "line 231: self.home.parents[1]; HOME defaults to the tool's own folder (line 230), so SP/<Book>/lexical gives SP",
+   "reads_pin": "line 275",
+   "reads_bytes": "line 277: read_bytes()",
+   "compares": "line 278: refuses on any difference",
+   "sha": "line 112: hashlib.sha256 of the bytes as read",
+   "callers": "lines 509, 1245, 1270, 1313, with wit only 'rp' or 'sbl'",
+   "other_use": "line 985 copies the pins into the manifest; nothing is hashed there"
+  },
+  "limit": "--home can point HOME elsewhere; the pins then still fail closed."
+ },
+ "item_3": {
+  "result": "PASS",
+  "evidence": [
+   {
+    "book": "Rev",
+    "wit": "rp",
+    "file": "SP/Rev/Rev_rp.txt",
+    "disk": "fd99547277308430ac12d16823daae05aca70b98c7ae0bc6c26e9ee6f6894319",
+    "pin": "fd99547277308430ac12d16823daae05aca70b98c7ae0bc6c26e9ee6f6894319",
+    "equal": true,
+    "source_pin_equal": true
+   },
+   {
+    "book": "Rev",
+    "wit": "sbl",
+    "file": "SP/Rev/Rev_sbl.txt",
+    "disk": "f7dbfab52dd14181e7bc7ecc6344fef4f0cada35e8248510362048dd9626b473",
+    "pin": "f7dbfab52dd14181e7bc7ecc6344fef4f0cada35e8248510362048dd9626b473",
+    "equal": true,
+    "source_pin_equal": true
+   },
+   {
+    "book": "Rom",
+    "wit": "rp",
+    "file": "SP/Rom/Rom_rp.txt",
+    "disk": "4013bb8f1b08fe296c60d8d7ef19bc2d7404231bb78e72c505f321dd5f48e203",
+    "pin": "4013bb8f1b08fe296c60d8d7ef19bc2d7404231bb78e72c505f321dd5f48e203",
+    "equal": true,
+    "source_pin_equal": true
+   },
+   {
+    "book": "Rom",
+    "wit": "sbl",
+    "file": "SP/Rom/Rom_sbl.txt",
+    "disk": "9c179cfd84670f12f1067da89a22404816e9651997039f9bfa4f34425bc316e6",
+    "pin": "9c179cfd84670f12f1067da89a22404816e9651997039f9bfa4f34425bc316e6",
+    "equal": true,
+    "source_pin_equal": true
+   }
+  ]
+ },
+ "item_4": {
+  "result": "PASS",
+  "evidence": [
+   {
+    "book": "Heb",
+    "wit": "rp",
+    "file": "SP/Heb/Heb_rp.txt",
+    "disk": "cb6f72f12f679352b26e883006f85c81b3716862abe7c79862642273e294e5de",
+    "pin": "cb6f72f12f679352b26e883006f85c81b3716862abe7c79862642273e294e5de",
+    "equal": true,
+    "stage_report": {
+     "sha256": "cb6f72f12f679352b26e883006f85c81b3716862abe7c79862642273e294e5de",
+     "bytes": 66400
+    },
+    "stage_equal": true
+   },
+   {
+    "book": "Heb",
+    "wit": "sbl",
+    "file": "SP/Heb/Heb_sbl.txt",
+    "disk": "ba30390e17c5cc6fabe15988fefcc51448dbaa5db1e4550ef666e4270edb9549",
+    "pin": "ba30390e17c5cc6fabe15988fefcc51448dbaa5db1e4550ef666e4270edb9549",
+    "equal": true,
+    "stage_report": {
+     "sha256": "ba30390e17c5cc6fabe15988fefcc51448dbaa5db1e4550ef666e4270edb9549",
+     "bytes": 66189
+    },
+    "stage_equal": true
+   }
+  ]
+ },
+ "item_5": {
+  "result": "PASS",
+  "evidence": [
+   {
+    "file": "HEB.csv",
+    "rows": 1,
+    "set": "A_rp_parsed_nt",
+    "stored_as": "A_rp_parsed_nt/HEB.csv",
+    "size": [
+     125439,
+     125439
+    ],
+    "sha": [
+     "a2978d3a0458fbf565d3a13353dd883185334f0184d4389eef3c1d385285b671",
+     "a2978d3a0458fbf565d3a13353dd883185334f0184d4389eef3c1d385285b671"
+    ],
+    "ok": true
+   },
+   {
+    "file": "79-Heb-morphgnt.txt",
+    "rows": 1,
+    "set": "B_sblgnt_morphgnt_nt",
+    "stored_as": "B_sblgnt_morphgnt_nt/79-Heb-morphgnt.txt",
+    "size": [
+     333352,
+     333352
+    ],
+    "sha": [
+     "de7d5c7efe4cdb5e9023c8571c322c3b1a5a817de1d97c3275aef5e154b2756b",
+     "de7d5c7efe4cdb5e9023c8571c322c3b1a5a817de1d97c3275aef5e154b2756b"
+    ],
+    "ok": true
+   }
+  ]
+ },
+ "item_6": {
+  "result": "PASS",
+  "evidence": {
+   "sha": "d990398b245d36f315e99409b18557c1cfd27e59ad4c210b77eeda2b00cb22e5",
+   "receipt": "d990398b245d36f315e99409b18557c1cfd27e59ad4c210b77eeda2b00cb22e5",
+   "equal_receipt": true,
+   "byte_equal_rev": true
+  }
+ },
+ "item_7": {
+  "result": "PASS",
+  "keys": {
+   "K_AS_STRONG": {
+    "where": "candidate line 839, index built at 433 and 438",
+    "matches_on": "the integer of the row key G<digits> equals the integer of a '|'-separated part, after the first, of the entry's own n attribute of the form G<digits>[a-z]; the letter is not matched, and is kept in matched and strong_suffix (lines 839, 850)",
+    "my_tier": "REPORTED",
+    "why": "The manifest defines REPORTED to include 'a Strong's number that set A or a lexicon itself states'; the entry states the number. The dropped letter does not change this: the tool's own K_HEB_STRONG treats a bare number meeting lettered rows as REPORTED, and here the letter is recorded.",
+    "candidate_writes": "REPORTED"
+   },
+   "K_AS_LEMMA_UNNUMBERED": {
+    "where": "candidate lines 840-843, index built at 441; tried only when K_AS_STRONG finds nothing",
+    "matches_on": "the entry's lemma part (before the first '|', trailing '_<digits>' removed, NFC) equals a TBESG headword or an SBLGNT lemma of the row; the entry carries no G number",
+    "my_tier": "INFERRED",
+    "why": "No file states that this entry belongs to this number. It is a join by equality of forms, which the manifest defines as INFERRED; its siblings K_HEB_FORM_TBESH and K_HEB_FORM_AS_SAME_ROW are INFERRED for the same reason.",
+    "candidate_writes": "INFERRED"
+   }
+  },
+  "agreement": {
+   "attach": "line 849 sets tier and key from kk, the same variable as the entry's key: right for both keys",
+   "entry_own_tier": "stays REPORTED (line 382); it is the tier of the copied text, as the comment and the manifest say",
+   "manifest": "line 1004 names the key, the link object and the REPORTED text; agrees. The two KEYS texts (94-95) state no tier, unlike most INFERRED keys; that is an omission, not a contradiction.",
+   "lemma_print": "line 1210 prints '[REPORTED <src>, key <key> (link <tier>), ...]': both tiers shown, for all three lexicons without error because it tests for 'link'",
+   "verse_print": "the verse command prints no Abbott-Smith entry, so it needs no change",
+   "selftest": "lines 1395-1401 demand the same mapping"
+  },
+  "selftest_can_pass_on_wrong_link": true,
+  "selftest_case": "The check compares link with a value computed from the entry's own key field. It never reads the entry's n attribute or the row key. So an unnumbered entry wrongly attached as K_AS_STRONG with link REPORTED passes (an overstated tier), and so does an entry that carries another number, G2, on row G0001. Entries lost altogether also pass while one remains (as_n > 0). No other selftest check compares an Abbott-Smith entry's key or matched value with its n attribute. It does catch a missing link and an all-REPORTED link.",
+  "synthetic_demo": {
+   "note": "the check's expression re-typed in my own script on made-up rows; no pinned code was run; each value is [passes, entries, inferred, wrong]",
+   "cases": {
+    "A right numbered": [
+     true,
+     1,
+     0,
+     0
+    ],
+    "B unnumbered entry labelled K_AS_STRONG/REPORTED": [
+     true,
+     1,
+     0,
+     0
+    ],
+    "C numbered entry of another lexeme": [
+     true,
+     1,
+     0,
+     0
+    ],
+    "D unnumbered, all REPORTED": [
+     false,
+     1,
+     1,
+     1
+    ],
+    "E no link": [
+     false,
+     1,
+     0,
+     1
+    ]
+   }
+  }
+ },
+ "item_8": {
+  "result": "PASS with flags F1, F2, F3 and F7",
+  "port_record": {
+   "source_and_candidate_identity": "VERIFIED",
+   "ROW_bytes_and_sha256": "VERIFIED",
+   "LINK_four_edits_added_bytes": "VERIFIED",
+   "diff_hunks_5": "VERIFIED",
+   "inverts_to_source": "VERIFIED",
+   "mapping_cross_check": "VERIFIED",
+   "witnesses": "VERIFIED",
+   "substrate": "VERIFIED",
+   "licences_sha256": "VERIFIED",
+   "known_limit_1": "true, incomplete (F1)",
+   "known_limit_2": "first half VERIFIED against the Revelation copy; 'Revelation planned it for a later shared version' and the other books' copies are not in my inputs",
+   "known_limit_3": "VERIFIED in code: with align_sha256 None the two checks at 1292 and 1306 are not made and a finding is written (1288-1289); Romans' row is None as well; 'as for Luke' is not in my inputs",
+   "control_source": "not in my inputs"
+  },
+  "link_test_result": {
+   "checks_27": "VERIFIED by counting check() calls in the code: 29 with alignment, less 2. The source gives 28, which is Revelation's recorded number.",
+   "undecoded_field": "VERIFIED: 455 distinct codes, A-APN-S by the suffix rule, the same three undecoded",
+   "mutants_caught": "consistent with the code: a missing link and an all-REPORTED link both make as_bad > 0",
+   "words_identical_and_lemmas_differ_only_by_link": "consistent with the code: LINK touches only lexicon.abbott_smith entries of lemma rows; the digests are missing (F3)",
+   "lemma_rows_1054": "plausible: set A has 1032 distinct numbers in Hebrews, so 22 rows would come from SBLGNT links only; not recomputed",
+   "entries_1044_inferred_5": "not recomputed: the Abbott-Smith and TBESG files are not in my inputs. G4412 is a set A number in Hebrews; G6015, G6020, G6045 and G6092 are not (set A's highest is 5623), so those rows can come only from SBLGNT lemma links."
+  },
+  "row_text": "The Hebrews row's witness_sha256_source is true in every part I can test: raw bytes, the files witness_path names, equality with the stage report, the mapping reproducing the Rev and Rom pins, refusal on a mismatch. That port_lexical_heb.py did the hashing is not in my inputs. No figure in the row belongs to another book.",
+  "E65": "No figure of another book is presented as Hebrews' in the port record or the link test result. For the manifest, see F2."
+ },
+ "item_9": {
+  "result": "PASS",
+  "undecoded": [
+   "COND-K",
+   "HEB",
+   "N-APN-S"
+  ],
+  "tokens": 5,
+  "evidence": "My own parse of the pinned HEB.csv and TEGMC: 303 verses, 4987 entries, 455 distinct codes (one alternative parse included), 1644 full codes. Four codes have no full-code line; the suffix rule reaches only A-APN-S (Heb 11:28), tier INFERRED. Every listed token matches the staged RP token at its index.",
+  "any_guessed_decode": false,
+  "correction_to_brief": "HEB does have a TEGMC line of its own (8363), but it decodes nothing (F6).",
+  "install_flags": "--accept-undecoded COND-K --accept-undecoded HEB --accept-undecoded N-APN-S"
+ },
+ "codes": {
+  "COND-K": {
+   "decoded_by_staged_TEGMC": false,
+   "own_line_in_TEGMC": "no line anywhere in the file has COND-K as its first field, and no line mentions it",
+   "suffix_rule": "not reached: base COND has a full-code line (1161, Function=Conjunction), but no TEGMC code with first segment COND ends in -K, so decode_A's delta set is empty and it returns None (lines 455-469)",
+   "token_count": 1,
+   "tokens": [
+    {
+     "id": "rp:Heb.12.20:5",
+     "ref": "Heb.12.20",
+     "staged_token": "Κἂν",
+     "strong": [
+      "G2579"
+     ],
+     "is_primary_parse": true
+    }
+   ],
+   "set_B_parse_of_same_word": [
+    {
+     "ref": "12:20",
+     "word": "Κἂν",
+     "lemma": "κἄν",
+     "pos": "D-",
+     "parse": "--------"
+    }
+   ],
+   "what_the_tool_writes": "parse_code = {value: the code, tier REPORTED, src set A}; parse_decoded = {value: null, tier UNRESOLVED, why 'no staged file decodes this code', evidence 'UNAVAILABLE'} (a_decoded, candidate lines 556-561; F/U at 218-223). strongs (REPORTED) and lemma are filled separately and are untouched. The verse command prints '<code> = - [UNRESOLVED]'. The manifest lists it in parse_codes.A_undecoded, A_undecoded_tokens and A_undecoded_detail. No decode is guessed.",
+   "guessed_decode": false,
+   "recommendation": "declare",
+   "reason": "TEGMC's own -K codes disagree across parts of speech: ADV-K and P-*-K add Extra=Comparative, D-*-K changes Function to 'Demonstrative pronoun+Conjunction', CONJ-K adds nothing. Widening the rule past the first segment would mean choosing one of these, which is a guess."
+  },
+  "HEB": {
+   "decoded_by_staged_TEGMC": false,
+   "own_line_in_TEGMC": "NOT literally 'no line': line 8363 has HEB as its first field, but the whole line is 'HEB<TAB>KJV' in an undocumented tail list (8363-8376, which also holds 'KJV' and 'Robinson'). It is no full-code line: no Function= element, no decode. parse_tegmc skips it (it needs field 2 to start 'Function=').",
+   "suffix_rule": "not reached: HEB has no BASE-X form, so the regular expression in decode_A does not match",
+   "token_count": 3,
+   "tokens": [
+    {
+     "id": "rp:Heb.9.4:17",
+     "ref": "Heb.9.4",
+     "staged_token": "μάννα,",
+     "strong": [
+      "G3131"
+     ],
+     "is_primary_parse": true
+    },
+    {
+     "id": "rp:Heb.13.21:30",
+     "ref": "Heb.13.21",
+     "staged_token": "Ἀμήν.",
+     "strong": [
+      "G0281"
+     ],
+     "is_primary_parse": true
+    },
+    {
+     "id": "rp:Heb.13.25:5",
+     "ref": "Heb.13.25",
+     "staged_token": "Ἀμήν.",
+     "strong": [
+      "G0281"
+     ],
+     "is_primary_parse": true
+    }
+   ],
+   "set_B_parse_of_same_word": [
+    {
+     "ref": "9:4",
+     "word": "μάννα",
+     "lemma": "μάννα",
+     "pos": "N-",
+     "parse": "----ASN-"
+    },
+    {
+     "ref": "13:21",
+     "word": "ἀμήν",
+     "lemma": "ἀμήν",
+     "pos": "X-",
+     "parse": "--------"
+    }
+   ],
+   "what_the_tool_writes": "parse_code = {value: the code, tier REPORTED, src set A}; parse_decoded = {value: null, tier UNRESOLVED, why 'no staged file decodes this code', evidence 'UNAVAILABLE'} (a_decoded, candidate lines 556-561; F/U at 218-223). strongs (REPORTED) and lemma are filled separately and are untouched. The verse command prints '<code> = - [UNRESOLVED]'. The manifest lists it in parse_codes.A_undecoded, A_undecoded_tokens and A_undecoded_detail. No decode is guessed.",
+   "guessed_decode": false,
+   "recommendation": "declare",
+   "reason": "The five TEGMC codes ending in -HEB all state a part of speech, and they give two different Hebrew elements ('Original language=Transcribed from Hebrew', 'Name in Original language=Title Transcribed from Hebrew'). Bare HEB states no part of speech, so any decode would add one that no file gives. The Strong's numbers (G3131, G0281) stay REPORTED, so lemma and gloss are not lost. Revelation's decision D1 named HEB too, but Hebrews needs its own declaration (flag F2)."
+  },
+  "N-APN-S": {
+   "decoded_by_staged_TEGMC": false,
+   "own_line_in_TEGMC": "no line anywhere in the file has N-APN-S as its first field, and no line mentions it",
+   "suffix_rule": "not reached: base N-APN has a full-code line (1911, Noun Accusative Plural Neuter), but no TEGMC code with first segment N ends in -S, so the delta set is empty and decode_A returns None",
+   "token_count": 1,
+   "tokens": [
+    {
+     "id": "rp:Heb.12.16:13",
+     "ref": "Heb.12.16",
+     "staged_token": "πρωτοτόκια",
+     "strong": [
+      "G4415"
+     ],
+     "is_primary_parse": true
+    }
+   ],
+   "set_B_parse_of_same_word": [
+    {
+     "ref": "12:16",
+     "word": "πρωτοτόκια",
+     "lemma": "πρωτοτόκια",
+     "pos": "N-",
+     "parse": "----APN-"
+    }
+   ],
+   "what_the_tool_writes": "parse_code = {value: the code, tier REPORTED, src set A}; parse_decoded = {value: null, tier UNRESOLVED, why 'no staged file decodes this code', evidence 'UNAVAILABLE'} (a_decoded, candidate lines 556-561; F/U at 218-223). strongs (REPORTED) and lemma are filled separately and are untouched. The verse command prints '<code> = - [UNRESOLVED]'. The manifest lists it in parse_codes.A_undecoded, A_undecoded_tokens and A_undecoded_detail. No decode is guessed.",
+   "guessed_decode": false,
+   "recommendation": "declare",
+   "reason": "In TEGMC -S occurs only on A-* (16 codes) and ADV (1), always Extra=Superlative. Carrying that to a noun would call a noun superlative, a guess. The base's case, number and gender are readable from the code, and set B parses the same word independently."
+  }
+ },
+ "defects": [],
+ "flags": [
+  {
+   "id": "F1",
+   "item": 8,
+   "kind": "disclosure",
+   "finding": "known_limits[0] is true but incomplete. RULING, RULING_2 and D1_ACCEPTED (candidate lines 41-43) also name Revelation's rulings, and the Hebrews manifest will say built_by.attempt = rev_lexical_revise_x1r2_a1#e1 beside a tool_sha256 that attempt did not write (line 988).",
+   "evidence": "candidate lines 38-43, 988-989, 1028-1030; Revelation's own INSTALL_RECEIPT carries such a note in tool_lineage.note",
+   "exact_correction": {
+    "file": "PORT_RECORD.v1.json known_limits[0], and the Hebrews install receipt",
+    "find": "ATTEMPT and PARENT in the tool still name Revelation's attempts; built_by.tool_sha256 identifies the Hebrews copy",
+    "replace": "ATTEMPT, PARENT, RULING, RULING_2 and D1_ACCEPTED in the tool still name Revelation's attempts and rulings; those attempts did not write ROW or LINK; built_by.tool_sha256 identifies the Hebrews copy"
+   }
+  },
+  {
+   "id": "F2",
+   "item": 8,
+   "kind": "disclosure",
+   "finding": "The Hebrews manifest will carry parse_codes.A_undecoded_declaration with selftest_flags '--accept-undecoded HEB' only, codes_accepted_by_D1 ['HEB','N-NPM-S'] and 'the gap is accepted for install by declaration' by D1 of ruling_x1b.json, a Revelation ruling. N-NPM-S does not occur in Hebrews. COND-K and N-APN-S are listed as not covered, honestly. So the manifest's flag list will differ from the three flags Hebrews needs, and it lends Revelation's acceptance to Hebrews' HEB.",
+   "evidence": "candidate lines 43, 1028-1030 (inherited, byte-equal to the source); set A's 455 Hebrews codes do not include N-NPM-S",
+   "judgement": "Not a DEFECT: the text names its ruling and execution, and nothing a reader is shown about a word is overstated. Recommended: the install receipt lists all three codes as accepted by Hebrews' own decision, and says the manifest's D1 text is Revelation's. Option: make D1_ACCEPTED per book in the later shared version."
+  },
+  {
+   "id": "F3",
+   "item": 8,
+   "kind": "evidence gap",
+   "finding": "link_test_result.v1.json names no digest: not the candidate's, not the two mutants', not the baseline's for 'words_identical' and 'lemmas_differ_only_by_link', not any product's. By itself it does not prove it was measured on 577ecdb6. Its check names are also cut short.",
+   "evidence": "the file's 8 top-level keys; every figure I can compute agrees (see item_8)",
+   "judgement": "Not a DEFECT in the tool. Recommended: re-issue the result with those sha256 values, or have the install receipt record a declared selftest run on the installed bytes with tool_sha256, as Revelation's does."
+  },
+  {
+   "id": "F4",
+   "item": 7,
+   "kind": "test strength",
+   "finding": "The new selftest check can pass on a wrong link (case in item_7).",
+   "evidence": "candidate lines 1395-1401; w_demo.json cases B and C",
+   "judgement": "Not a DEFECT: the candidate's code assigns key and tier from the same branch that made the match, and that branch is right. Option for the shared version: re-derive the key from the entry's own n attribute."
+  },
+  {
+   "id": "F5",
+   "item": 7,
+   "kind": "residual limit",
+   "finding": "Hebrew items named by an Abbott-Smith entry that was itself attached by K_AS_LEMMA_UNNUMBERED keep tier REPORTED (K_HEB_STRONG), because that tier covers only the step from the entry to the Hebrew number. The INFERRED first step shows only on the entry's link, found through in_entry. At most the 5 inferred rows are affected.",
+   "evidence": "candidate lines 643-700 and 856; link_test_result inferred_rows",
+   "judgement": "Not a DEFECT: outside LINK's stated scope, and traceable by in_entry's offset. Recommended: one line in known_limits telling both readers that for rows G4412, G6015, G6020, G6045 and G6092 a Hebrew item reached through Abbott-Smith rests on an INFERRED link."
+  },
+  {
+   "id": "F6",
+   "item": 9,
+   "kind": "wording, inherited",
+   "finding": "The selftest finding says 'TEGMC has no line for them'. For HEB that is literally false: line 8363 is 'HEB<TAB>KJV'. The manifest's wording ('no staged file decodes this code', with related_lines_not_a_decode) is right. The brief's own item 9 wording has the same slip.",
+   "evidence": "TEGMC line 8363; candidate line 1321; the same text is in the installed source",
+   "exact_correction": {
+    "file": "lexical_layer.py (shared version; not needed for this install)",
+    "find": "(TEGMC has no line for them and the suffix rule does not apply)",
+    "replace": "(TEGMC has no full-code line for them and the suffix rule does not apply)"
+   }
+  },
+  {
+   "id": "F7",
+   "item": 8,
+   "kind": "disclosure",
+   "finding": "PORT_RECORD.v1.json does not mention the three undecoded codes; they appear only in link_test_result.v1.json.",
+   "evidence": "PORT_RECORD known_limits (3 entries)",
+   "judgement": "Not a DEFECT: the link test result and the selftest disclose them. The install receipt must list them."
+  }
+ ],
+ "what_i_could_not_verify": [
+  "The Abbott-Smith, TBESG, TFLSJ, TBESH, BDB and LexicalIndex files and receipt F are not in my inputs: entries 1044, inferred 5, lemma rows 1054 and the five row keys are not recomputed.",
+  "Which Hebrews rows meet a lettered Abbott-Smith number, and whether any n attribute holds an upper-case letter (the pattern at line 433 would call such an entry unnumbered).",
+  "Whether the five inferred rows' entries name any Hebrew (F5).",
+  "The generator, Luke's script and copy, Revelation's plan for a shared version, and the text and scope of decision D1 (ruling_x1b.json).",
+  "No run of the candidate: by my method, no product, manifest or selftest output was produced or seen."
+ ],
+ "attribution": "Greek: Robinson-Pierpont Byzantine text (Unlicense) with its parsed set A file; set B parses: MorphGNT on SBLGNT (SBLGNT CC BY 4.0; morphology recorded as CC BY-SA 3.0). TEGMC: STEPBible.org, CC BY 4.0.",
+ "e19_selfreport": "I ran no listing, no glob, no existence check and no recursive search. Every pinned file was opened by its exact path from the brief. I wrote only in OUT, ran no pinned file and ran no git. One mkdir -p created OUT. One script of mine stopped on a console encoding error; I re-ran it with UTF-8 output and it completed. Beyond the brief: I read ledger lines 3412-3434 only.",
+ "tool_calls_used": 34,
+ "limit": "One blind lane's reading of bytes and code; same model family as the author and probably the other lane (OW-25). It is no ruling, no install authority and no statement that the products are right."
+}
