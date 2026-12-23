@@ -3,57 +3,49 @@
 ## Task
 
 - task_id: T972
-- title: M8 desktop lane - chunk Hebrews under the lean process with two blind readers
+- title: Master download list
 - phase: phase_4
 - status: complete_pending_merge
 
 ## Agent
 
-- agent_name: claude (writer claude-opus-5-5; blind full readers claude-fable-5-2 and claude-sonnet-5-5; confirm and record readers claude-sonnet-5-5)
+- agent_name: claude
 - mode: build
-- stage: final
-- updated_at: 2026-12-14T19:16:47+00:00
-- handoff_id: 3ace25c433a7894b
+- stage: complete
+- updated_at: 2026-12-15T02:50:00+00:00
 
 ## Files read
 
-- `.ai/scratch/multi_model_bible_chunking/M8_fable/LEAN_BOOK_PROCESS.v1.md`, `data/raw/bible/eng-web/usfm/eng-web_usfm.zip` (read-only)
+- Project files: manuscript-photo-archive/catalog.json (80), nas-archive-plan/logos_nas_archive_manifest.json (221), trustworthiness-archive/trust_manifest.json (122), church-fathers/nas_manifest.tsv (34)
+- data/candidate/source_catalog/bible_source_library_catalog.yaml (T960)
+- logos-boundary-literature docs/review-packets/T981_patristic_catalog/candidates*.yaml
+- "Open Bible data projects to connect" doc; download-thread status reports of 2026-12-10 to 2026-12-15
 
 ## Files changed
 
-- `.ai/scratch/multi_model_bible_chunking/M8_fable/book_strategy/Heb.md`, `.ai/scratch/multi_model_bible_chunking/M8_fable/sp_durable/Heb/` (527 files, listed with digests in `CARRY_LIST.v1.json`)
-- `.ai/scratch/multi_model_bible_chunking/M8_fable/book_chunks/Heb/chunks.jsonl` (63 passages), `.ai/scratch/multi_model_bible_chunking/M8_fable/receipts/Heb_lean_close.json`, `marathon_progress.yaml`, `model_manifest.yaml`
-- `.ai/tasks/T972.task.yaml`, `.ai/handoffs/T972/handoff.md`, `ROADMAP_STATE.yaml`, `.ai/control/roadmap_events.jsonl`, `.ai/control/PROJECT_STATUS.md`, `.ai/control/handoff_ledger.jsonl`
+- .ai/control/DATA_MAP.md (five new rows)
+- data/candidate/source_catalog/master_download_list/{README.md, master_download_list.csv, image_text_pairs.csv, GROK_PROMPT.md, CODEX_PROMPT.md}
+- .ai/tasks/T972.task.yaml, .ai/control/PROJECT_STATUS.md, this handoff
 
 ## Decisions made
 
-- 63 passages over all 303 verses: 3 high confidence, 33 medium, 26 medium-low and 1 low (13:10-13:17).
-- Claude Opus 5.5 wrote the book in 8 parts. Claude Fable 5.2 and Claude Sonnet 5.5 each read all of it without seeing each other's work.
-- The reviews changed wording and labels in 24 of the 63 rows and one confidence grade. No boundary moved, and neither reader asked to move one.
-- Both confirm readers' own verdicts were "fail", for labels and not for boundaries. The joined "pass" means that every changed row and its neighbours were found true in their final form. 13 label points wait for the final Fable review.
-- Every hard decision is in `sp_durable/Heb/disputes.json`, and in plain English in `sp_durable/Heb/DISPUTES_Heb.md`.
-- 28 words that the two Greek editions parse differently are answered one by one. One boundary question rests on such a word in part: 11:8-11:12, where the Byzantine text makes Sarah the subject at 11:11.
-- The owner approved on 2026-12-14 that these files may be published with a local folder path in them.
+- Owner chose (2026-12-15 decision card) to keep the master copy in this public repo. NAS network address, laptop paths and personal details are left out.
+- Duplicates merged on identical specific source URLs; gap and T981 work-level rows are kept even when they share a volume URL.
+- Status taken from the download threads' last reports; "Downloaded? (verify)" where the per-item log was not readable.
 
 ## Validation run
 
-- command: `lean_close_book.py --book Heb --lane desktop --close`, in a plain copy of `main` at c92deab51e55
-- result: 22/22 gates
-- a fresh Sonnet reader graded the reason of all 47 hard decisions and a sample of the rest: all real. It found 4 false entries and 8 incomplete ones in the record, and they were corrected, each change tied to its finding
-- another reader, given only the index, found the hardest decision and its reason in 3 steps. An earlier try failed because the index ranked decisions wrongly; that was fixed, and both tries are on file
-- the decision-trail check (version 1, not on `main` yet) reports no gap
-- failures: none
+- python scripts/validate_all.py; python -m pytest -q (see PR)
 
-## Known risks
+## Risks introduced
 
-- The questions for the final review are listed in `sp_durable/Heb/NOTES.md` and `DISPUTES_Heb.md`. The closest calls are 13:10-13:17, 11:40/12:1 against 12:3/12:4, and 2:10-2:18 as one passage or two.
-- The model that served each worker was not recorded, so the worker list gives the model ordered at launch.
-- The Greek and parsing source files are not carried here; the record names them.
+- Statuses go stale as downloads proceed; licence classes are AI drafts (only the owner decides rights).
+- Some gap URLs are holder landing pages rather than item pages; Grok/Codex should refine them.
 
-## Open questions
+## Unresolved questions
 
-- none
+- The 35-author theologians download list of 2026-12-10 is not in any repo; some gap theologians may already be on the NAS.
 
-## Next agent instruction
+## Exact next action for the next agent
 
-Merge this pull request. Luke, Mark, Matthew and Acts follow in the desktop lane; make a new copy of `main` for each close.
+Run CODEX_PROMPT.md against the list: verify URLs and licences, add gaps with `new.` IDs, and refresh statuses from the NAS `_manifest` logs.

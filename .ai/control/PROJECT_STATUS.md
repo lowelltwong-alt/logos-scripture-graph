@@ -6,7 +6,31 @@
 > **M8 lane A (2026-12-09):** Romans (T735, PR 211, 66 chunks), 2 Corinthians (T736, PR 213, 46), Galatians (T737, PR 215, 22), Ephesians (T738, PR 218, 20), Philippians (T739, PR 225, 17), Colossians (T740, PR 226, 16), 1 Thessalonians (T741, PR 227, 14), 2 Thessalonians (T742, PR 230, 7), 1 Timothy (T743, PR 231, 21), 2 Timothy (T744, PR 233, 14), Titus (T745, PR 234, 7), Philemon (T746, PR 235, 5), James (T747, PR 236, 18), 1 Peter (T748, PR 237, 17), 2 Peter (T749, PR 238, 9), 1 John (T750, PR 239, 15), 2 John (T751, PR 240, 4), 3 John (T752, PR 241, 5) and Jude (T753, 8) closed under LEAN_BOOK_PROCESS.v1 (all lean gates met). Writer Fable for the first three; Ephesians onward written by Opus and reviewed by Sonnet while Fable is at its usage limit (owner choice). Hebrews and Revelation are left to the desktop chats (owner decision). Cloud lane A is complete; Hebrews and Revelation remain with the desktop chats.
 **Active publication task:** -> **T612 COMPLETE, PENDING MERGE.** Status refreshed to `origin/main` at `10ec003e`. M9 is the lead research line (63/66 local candidates per `docs/architecture/M9_BOOK_INDEX.md`); M8 stands at 28/66 on main with John (29/66) waiting in PR 203. WEB licence terms confirmed by the owner 2026-12-09; John transcript census running on the orchestration workstation. The T610 line below is historical; PR 195 merged it.
 
-> **M8 desktop lane, Hebrews closed (T972, 2026-12-14):** 63 chunks; Opus writer, two blind full readers (Fable and Sonnet), no boundary moved; first book with a full decision record. 22/22 lean gates.
+> **T972 master download list (2026-12-15):** `data/candidate/source_catalog/master_download_list/`
+> holds one living list (698 items) of every manuscript image set, facsimile, Bible text, father,
+> theologian, lexicon and dataset the project wants to keep locally, merged from the photo-archive,
+> NAS, trustworthiness and church-fathers lists plus the T960 and T981 catalogs, with 109 new gaps
+> and 28 image/text pairs. Pointers only. README holds the goal and rules; Codex and Grok prompts sit beside it.
+
+> **M8 batch audit 2 (T862, 2026-12-14):** 22 lean books closed since audit 1; 182 rows sampled by judges independent of writer and reviewer;
+> 0 boundary defects; one continuation flag applied (Col 1:14/1:15, span kept).
+
+> **M8 desktop lane, Hebrews closed (T973, 2026-12-23):** 63 chunks; Opus writer, two full readers (Fable and Sonnet), no boundary moved; first book of this lane with a full decision record. 22/22 lean gates.
+
+> **M8 lane B, Malachi closed (T861, 2026-12-14):** 9 chunks tile all 55 WEB verses; Opus writer, Sonnet full read (outline matched all 8 seams, no boundary change; 2 text fixes), Opus fix pass, Sonnet confirm;
+> disputes record (8 entries, checked by a fresh Sonnet reader); 22/22 gates lean gates. Lane B ends here (owner direction 2026-12-14: stop after Malachi).
+
+> **M8 lane B, Zechariah closed (T860, 2026-12-14):** 40 chunks tile all 211 WEB verses; Opus writer, Sonnet full read (outline agreed on 38 of 40 seams; chapter 4 moved to 4:1-7 / 4:8-14; 7 text fixes), Opus fix pass, Sonnet confirm;
+> disputes record (35 entries, checked by a fresh Sonnet reader); 23/23 gates lean gates. Lane B next: Malachi.
+
+> **M8 lane B, Haggai closed (T859, 2026-12-14):** 8 chunks tile all 38 WEB verses; Opus writer, Sonnet full read (outline matched all 7 seams, no boundary change; 1 text fix), Sonnet confirm;
+> disputes record (6 entries, checked by a fresh Sonnet reader); 23/23 gates lean gates. Lane B next: Zechariah.
+
+> **M8 lane B, Zephaniah closed (T858, 2026-12-14):** 14 chunks tile all 53 WEB verses; Fable writer, Sonnet full read (outline matched 12 of 13 seams; boundary moved to 3:1-7 / 3:8-13 so WEB's 3:8-13 quotation stays whole; 5 text fixes), Opus fix pass, Sonnet confirm;
+> disputes record (19 entries, checked by a fresh Sonnet reader); 23/23 gates lean gates. Lane B next: Haggai.
+
+> **M8 lane B, Habakkuk closed (T857, 2026-12-14):** 14 chunks tile all 56 WEB verses; Fable writer, Opus full read (outline drawn blind matched all 13 seams; 5 text fixes; 5 continuation flags inside the 2:2-20 quotation accepted) and confirm;
+> disputes record (10 entries, checked by a fresh Sonnet reader, fixes applied); re-closed at 23/23 lean gates after PR 249. Lane B next: Zephaniah.
 
 > **M8 lane B, Nahum closed (T856, 2026-12-14):** 11 chunks tile all 47 WEB verses; Fable
 > writer, Opus full read (outline drawn blind matched all 10 seams; 3 text fixes) and confirm;
