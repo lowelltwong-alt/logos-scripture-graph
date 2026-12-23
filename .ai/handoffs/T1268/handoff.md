@@ -60,3 +60,7 @@ Read [CHANGES.md](../../../data/candidate/source_catalog/master_download_list/CH
 - mode: build
 - updated_at: 2026-12-15T20:49:13+00:00
 - handoff_id: fa73a98ab5b632b8
+
+## Integration follow-up · Codex · 2026-12-23
+
+Reconcile the T1268 handoff and status with main. Include the catalog change log in the generated inventory and scope. Retain all witness and permission holds. GitHub Actions will validate this revision. Check the run for its exact commit before merging. The owner retains the merge decision.
