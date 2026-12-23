@@ -16,9 +16,11 @@ usage: test_ngram7_mask.py OUT_DIR   (exit 0 = every check holds; OUT_DIR absolu
 import json, re, subprocess, sys
 from pathlib import Path
 
-SP = Path(r"C:\wt\logos-t423-m8-fable\.ai\scratch\multi_model_bible_chunking\M8_fable\sp_durable")
+SP = Path(__file__).resolve().parents[2]
 TOOLS = SP / "Heb" / "tools"
 NEW, OLD = TOOLS / "ngram7.py", TOOLS / "ngram7.py.pre_ba1f8a14003d"
+if not OLD.is_file():
+    sys.exit("UNAVAILABLE: missing authentic pre-mask comparison file " + OLD.name)
 OUT = Path(sys.argv[1])
 if not OUT.is_absolute() or OUT.resolve().is_relative_to(SP.resolve().parent):  # K2-H5 (E-67)
     sys.exit("REFUSED: OUT_DIR must be an absolute path outside M8_fable (E-67)")

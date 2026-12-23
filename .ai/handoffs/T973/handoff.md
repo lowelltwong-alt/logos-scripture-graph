@@ -70,3 +70,7 @@
 ## Next agent instruction
 
 Merge this pull request. Mark, Luke, Matthew and Acts follow in the desktop lane; make a new copy of `main` for each close.
+
+## Integration follow-up · Codex · 2026-12-23
+
+Locate the Hebrews scanner relative to the checkout. Refuse the comparison if the original pre-mask scanner is unavailable. The missing baseline remains an open replay limitation. GitHub Actions will validate this revision. Check the run for its exact commit before merging. The owner retains the merge decision.
