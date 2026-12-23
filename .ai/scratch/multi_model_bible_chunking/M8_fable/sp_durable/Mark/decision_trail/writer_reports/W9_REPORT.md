@@ -1,0 +1,42 @@
+```json
+{"attempt_id":"mark_writer_W9_a1","execution_id":"mark_writer_W9_a1#e1",
+"sources":[
+"SP below = C:\\wt\\logos-t423-m8-fable\\.ai\\scratch\\multi_model_bible_chunking\\M8_fable\\sp_durable",
+"SP\\Mark\\writer_lanes\\BRIEF_W9.md (whole; read again whole after compaction; sha256 matched both times)",
+"SP\\campaign\\REVIEWER_CONTINUATION_CONTRACT.v1.md (whole)",
+"SP\\Mark\\tools\\TOOLKIT.md (whole)",
+"SP\\Mark\\book_strategy_Mark.md (whole)",
+"SP\\..\\ERROR_PATTERN_LEDGER.v1.md (lines 4165-4224 only)",
+"SP\\Mark\\strategy_plan_Mark.json, SP\\Mark\\pmarks_Mark.json, SP\\Mark\\mark_device_inventory.json (by script)",
+"SP\\Mark\\Mark_rp.txt, SP\\Mark\\Mark_sbl.txt, SP\\Mark\\Mark_web_clean.txt",
+"SP\\Mark\\writer_lanes\\_validate_writer_part_mark.py (read in part; run on private copies)",
+"SP\\Mark\\tools\\citation_sweep.py, check_refs_mirror.py, check_role_tokens.py, check_universals.py, check_register.py, check_web_quotes.py, check_marks.py, check_placeholders.py (read in part)",
+"SP\\Mark\\tools\\check_tiling.py, SP\\Mark\\tools\\run_validator_suite.py (run on private copies)",
+"SP\\Mark\\lexical\\lexical_layer.py (run in place, verse and lemma commands only)",
+"SP\\Mark\\tools\\mark_lib.py (imported by one sweep script)",
+"All 34 pinned inputs in the brief's table were hashed; those not named above (for example verse_inventory.json, web_greek_verse_check.json, web_greek_offset_map.json, grader_models.v1.json) were hashed only, not read for content"],
+"outcome":{"changed":[{"what":"13 candidate rows for Mark 12:13-13:37 in C:\\Users\\lowel\\AppData\\Local\\Temp\\claude\\s\\811667503927\\scratchpad\\mark_w\\lane_W9\\W9_rows.jsonl: 12:13-17 high; 12:18-27 high; 12:28-34 high; 12:35-37 medium; 12:38-40 medium; 12:41-44 medium; 13:1-4 medium_low; 13:5-8 medium; 13:9-13 medium; 13:14-23 medium_low; 13:24-27 medium_low; 13:28-31 medium_low; 13:32-37 medium","why":"Chapter 12 divides at changes of cast, place or speech formula. Inside the Olivet speech the rows divide at renewed commands, time notices and new topics. The parent seam 12:44/13:1 is kept and no seam falls inside 12:29-31. Grades stay within the seam ceilings."}]},
+"verification":[
+{"claim":"The part is tiled exactly: 69 of 69 verses, no gap or overlap","how":"check_tiling.py --range Mark.12.13-Mark.13.37 on a fresh copy of the deliverable","result":"confirmed"},
+{"claim":"The part validator is GREEN with 0 problems","how":"_validate_writer_part_mark.py --part W9 --attempt mark_writer_W9_a1 on a fresh copy of the deliverable. It left 2 length warnings, for the 10-verse rows 12:18-27 and 13:14-23; each row states why it is not divided","result":"confirmed"},
+{"claim":"The suite has no HARD failure","how":"run_validator_suite.py on the last private copy and again on a fresh copy of the deliverable: hard_status GREEN, 82 triage flags","result":"confirmed"},
+{"claim":"Every Greek run is a byte substring of the verse its tag names","how":"my own work\\bytecheck.py on the deliverable: 113 of 113 runs, no Hebrew characters, no CR bytes","result":"confirmed"},
+{"claim":"The word counts and phrase recurrences cited in the rows hold","how":"lexical layer lemma output for each word cited by count, and my own phrase sweep (work\\sweep2.py) over both witnesses","result":"confirmed"},
+{"claim":"No pinned input changed during the run","how":"my own work\\verify_pins.py over the brief's table at the start and the end: 34 ok, 0 bad","result":"confirmed"}],
+"unresolved_uncertainty":[
+{"what":"13:1-4 as one row, or a cut at 13:2/13:3","why_it_matters":"13:3 has its own place, seat, four named hearers and an RP pilcrow. I kept the frame whole because 'these things' in 13:4 needs the prediction in 13:2. The two sides are close."},
+{"what":"The row edge at 13:4/13:5 separates a question from its answer, while 12:23/12:24 was not cut for that very reason","why_it_matters":"A reviewer may call this inconsistent. My ground is that 13:5 has its own narrator's onset and opens a 33-verse discourse. The row says that its question is left without its answer, but does not compare the two cases."},
+{"what":"12:35-40 as one row of temple teaching, or two","why_it_matters":"Speaker, place and the scribes carry across 12:37/12:38. The case for two rests on the new speech formula and the crowd's response."},
+{"what":"The inner edges of 13:14-31: 13:20/13:21, 13:23/13:24, 13:27/13:28, and whether the amen saying of 13:30 closes the fig-tree lesson or opens what follows","why_it_matters":"These edges lie inside one speech with no narrator to confirm them. All three rows are held at medium_low."},
+{"what":"13:5-13 as one row, or the cut at 13:8/13:9","why_it_matters":"The noun for 'end' at 13:7 and 13:13 supports a single nine-verse row."},
+{"what":"Whether 13:32 opens the last row or closes the fig-tree row","why_it_matters":"The command that heads 13:33 also heads 13:5 and 13:9, so the rival onset at 13:33 has real support."},
+{"what":"unit_type for 12:28-34 (controversy_dialogue, though the tone is approving) and for 12:35-37 (discourse_section, though it is question-shaped)","why_it_matters":"The closed vocabulary has no exact fit. The first is disclosed in its row; the second is raised only here."},
+{"what":"My context was compacted once. The row builder and its first fixes were written after that and before I re-read the brief","why_it_matters":"The brief asks for the re-read first. I then re-read it whole, rechecked the cited counts, and ran every check reported here on later builds. The seam decisions themselves came through the compaction summary and I did not re-derive them from scratch."}],
+"e19_selfreport":"ran no listing, no glob, no recursive search; read only the exact paths named",
+"rows_written":13,"span_covered":"Mark.12.13-Mark.13.37","tiling_check":"PASS","validator_verdict":"GREEN","suite_hard_status":"GREEN",
+"suite_flags_left":[
+"mark_symmetry, 1 flag (W9-011): the sentence says the WEB has no paragraph start at 13:24, which is true; the tool reads it as denying the RP pilcrow there, which the same field names. Left as a false positive.",
+"universals, 81 flags: most are ordinary uses of words such as first, last, strongest, each and none. The exclusivity claims among them (for example 'no other verse of RP's Mark') were checked against the parsed text or a phrase sweep. Left as they stand."],
+"deliverable_sha256":"d91ae7c1e05f969db7057273ce84feadbe1956b7a12e9b6d6b2e148771c0cac1",
+"limit":"accountable work summary; not chain of thought and not independent proof"}
+```
