@@ -107,6 +107,53 @@ def web_book(book: str) -> dict:
             "superscription": sup}
 
 
+# ---------------------------------------------------------------- library translations
+# Owner-approved translations stored under data/raw/library (T960; RV1909 by T1320 owner yes).
+LIBRARY = {
+    "bsb": {"zip": ROOT / "data/raw/library/eng-bsb/raw/engbsb_usfm.zip", "lang": "eng",
+            "files": {"Phlm": "87-PHMengbsb.usfm"}},
+    "rv1909": {"zip": ROOT / "data/raw/library/spa-rv1909/raw/spaRV1909_usfm.zip", "lang": "spa",
+               "files": {"Phlm": "87-PHMspaRV1909.usfm"}},
+}
+
+
+def usfm_plain(raw: str) -> str:
+    t = re.sub(r"\\f .*?\\f\*", " ", raw, flags=re.S)
+    t = re.sub(r"\\x .*?\\x\*", " ", t, flags=re.S)
+    t = re.sub(r"\\\+?w ([^|\\]*)\|[^\\]*?\\\+?w\*", r"\1", t)
+    t = re.sub(r"\\\+?[a-z0-9]+\*?", " ", t)
+    return " ".join(t.split())
+
+
+@lru_cache(maxsize=None)
+def library_book(translation: str, book: str) -> dict:
+    """Verse inventory of a stored library translation: {"verses": [(ch, v)], "text": {(ch,v): plain},
+    "sha": {(ch,v): sha256}}. Headings (\\s, \\r, \\ms) and footnotes are not verse text."""
+    spec = LIBRARY[translation]
+    with zipfile.ZipFile(spec["zip"]) as z:
+        s = z.read(spec["files"][book]).decode("utf-8-sig")
+    verses, buf, ch, cur = [], {}, 0, None
+    for line in s.splitlines():
+        m = re.match(r"\\c (\d+)", line)
+        if m:
+            ch, cur = int(m.group(1)), None
+            continue
+        if re.match(r"\\(id|h|toc\d|mt\d?|s\d?|r|ms\d?|d)\b", line):
+            continue
+        for part in re.split(r"(\\v \d+\s)", line):
+            mv = re.match(r"\\v (\d+)\s", part)
+            if mv:
+                cur = (ch, int(mv.group(1)))
+                verses.append(cur)
+                buf[cur] = []
+            elif cur is not None:
+                buf[cur].append(part)
+    text = {k: usfm_plain(" ".join(v)) for k, v in buf.items()}
+    return {"verses": verses, "text": text, "sha": {k: sha(v) for k, v in text.items()},
+            "file": str(spec["zip"].relative_to(ROOT)) + "!" + spec["files"][book],
+            "file_sha256": file_sha(spec["zip"]), "lang": spec["lang"]}
+
+
 # ---------------------------------------------------------------- OSHB
 @lru_cache(maxsize=None)
 def oshb_book(book: str) -> dict:

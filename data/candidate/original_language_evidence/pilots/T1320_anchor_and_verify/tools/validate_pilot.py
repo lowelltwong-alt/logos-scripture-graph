@@ -10,6 +10,8 @@ Checks (T1310 report section 10):
   addresses      every token address resolves in its pinned edition; a carried sha256 must match
   edition_pins   every input file sha256 in build_receipt.json matches the file on disk
   rebuild        build_pilot.py --check: every artifact reproduces byte for byte
+  correspondence_rebuild  build_correspondence.py --check reproduces the WEB, BSB and RV1909 records,
+                 and each library archive still matches the sha256 in its source manifest
   tiling         a unit set covers each token of its verses exactly once (morphology irrelevant)
   language       a unit's declared languages equal the languages of its tokens
   correspondence each record cites resolvable original-language evidence; translation-only
@@ -110,6 +112,20 @@ def check_rebuild():
         return 0, ["rebuild_tool_output_not_json"]
     errs = [] if out.get("status") == "GREEN" and p.returncode == 0 else [f"rebuild_differs:{out.get('differs')}"]
     return out.get("compared", 0), errs
+
+
+def check_correspondence_rebuild():
+    import yaml
+    errs = []
+    for tr, spec in L.LIBRARY.items():
+        m = yaml.safe_load((spec["zip"].parents[1] / "source_manifest.yaml").read_text(encoding="utf-8"))
+        if L.file_sha(spec["zip"]) != m["sha256"]:
+            errs.append(f"library_sha_drift:{tr}")
+    p = subprocess.run([sys.executable, "-I", str(PILOT / "tools/build_correspondence.py"), "--check"],
+                       capture_output=True, text=True)
+    if p.returncode != 0 or '"GREEN"' not in p.stdout:
+        errs.append("correspondence_rebuild_differs")
+    return len(L.LIBRARY) + 1, errs
 
 
 def check_tiling(case):
@@ -268,6 +284,7 @@ def run_artifacts():
     report["addresses"] = check_addresses(anchors + lifts + tokxw)
     report["edition_pins"] = check_edition_pins(receipt)
     report["rebuild"] = check_rebuild()
+    report["correspondence_rebuild"] = check_correspondence_rebuild()
     report["language"] = check_language(lifts)
     report["legacy"] = check_legacy(lifts)
     # tiling: each book's lifted M8 units over the verses they cover, per edition

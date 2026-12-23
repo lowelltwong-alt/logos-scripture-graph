@@ -33,6 +33,7 @@ too blunt.
 | Lift records | `lifts/<Book>.lift_records.jsonl` | 54 records (37 chunks; Greek chunks lifted into both editions), all `lifted_unverified`, with segments, languages and the M8 rationale hash |
 | Seam triage | `triage/seam_triage.jsonl` | 37 chunks: 23 clean, 14 re-examine |
 | Correspondence | `correspondence/Phlm.web.correspondence.jsonl` | 30 records (25 verse level, 5 unit level), all citing original-language tokens in both editions; 13 of 25 verses are marked `variant_dependent` because RP and SBLGNT differ there |
+| Second translations (added 2026-12-23) | `correspondence/Phlm.{bsb,rv1909}.correspondence.jsonl` | BSB 46 and RV1909 47 records: 25 verse, 16 edition-difference points, 5 reading units each, plus 1 extra-text record for RV1909. Attached straight to the Greek; no WEB text or record is used, and no BSB-to-RV1909 link is written (section 4.5) |
 | Validators | `tools/validate_pilot.py`, `fixtures/F01-F13` | 11 artifact checks GREEN; 13/13 planted failures RED; runs in about 1.7 s |
 | Blind calibration | `calibration/briefs`, `calibration/units`, `calibration/comparison.json` | 4 readers, 90 units, all tiling exactly |
 
@@ -123,6 +124,39 @@ in Romans 14-16.
 - **Explicit absence.** Absence is a record, not a missing row. WEB empty markers (Rom 16:25) and
   verses an edition does not print (SBLGNT Rom 14:24-26) are typed.
 
+### 4.5 Second translations attach to the Greek, and they follow different editions (MEASURED; readings UNREVIEWED)
+
+The owner approved BSB (already in the library) and Reina-Valera 1909 (downloaded 2026-12-23,
+2,384,894 bytes, sha256 `25da82e2…`, stored at `data/raw/library/spa-rv1909/`). Both have the same
+25-verse Philemon numbering as RP, which the builder checks before using a same-numbering crosswalk.
+
+At each of the 16 places where RP and SBLGNT differ in Philemon, I read both translations against
+both Greek readings (`correspondence/inputs/Phlm.variant_readings.observed.json`). Every reading
+quotes a phrase, and the builder refuses to run if the phrase is not in the verse.
+
+| | Follows RP | Follows SBLGNT | Neither | Not visible in a translation |
+|---|---|---|---|---|
+| BSB | 0 | 10 | 0 | 6 |
+| RV1909 | 9 | 0 | 1 | 6 |
+
+- **What this shows.** A translation's correspondence to "the Greek" holds only for a named edition.
+  Examples: v2 "our sister" (BSB, SBLGNT ἀδελφῇ) against "la amada" (RV1909, RP ἀγαπητῇ); v20
+  "in Christ" against "en el Señor"; v23 "sends" against "saludan". So 9 of 25 verses and all 5
+  reading units are `variant_dependent` for each translation, and each record names the edition
+  followed. (The WEB file's 13 counts every difference, spelling included, because WEB
+  has no difference-point readings yet.)
+- **One mixed reading.** In v7 RV1909 "tenemos gran gozo" has RP's plural verb but SBLGNT's "joy".
+  That is the Textus Receptus reading, which is not a pinned edition here (UNVERIFIED against a TR
+  file), so it is recorded as `neither`.
+- **Text with no Greek token.** RV1909 prints the subscription "A Filemón fué enviada de Roma por
+  Onésimo, siervo." inside verse 25 with no marker. Neither pinned edition has a token for it. It is
+  a typed `translation_extra_text` record, not a gap in the Greek.
+- **No transitive links.** BSB and RV1909 never meet through WEB or each other. Two of them pointing
+  at the same Greek range does not make them equivalent, because they render different readings in
+  it.
+- **Strong's tags are not usable as evidence here either.** The BSB file tags "a", "of" and "to" in
+  v1 as G2532 (καί) and leaves "sister" untagged. This matches finding 4.1 for WEB.
+
 ## 5. Planted failures (all caught)
 
 F01 unresolved address · F02 Joel WEB 3:1 mapped to MT 3:1 · F03 Ps 51 without the title offset ·
@@ -153,10 +187,9 @@ independent evidence is the agreement with the count-based rule described in sec
   - The triage flags numbering only at zone edges, not inside a uniformly renumbered zone.
   - The calibration measure compares M8 against both readers and reports reader-to-reader agreement
     beside it.
-- **Philemon second translations.** BSB and Reina-Valera 1909 are waiting on the owner. The
-  coordinator suggested going ahead, but two repo rules need the owner's own yes: a per-file yes for
-  any download (OW-31), and the human-only decision on a source's allowed uses (owner decisions
-  2026-12-09, section 3). The WEB correspondence records are done.
+- **Philemon second translations.** Done after the owner's yes on 2026-12-23 (section 4.5;
+  decision record `docs/decisions/T1320_RV1909_OWNER_DECISION.md`). The 32 difference-point readings
+  are my unreviewed reading and need a Greek reviewer before any use beyond this pilot.
 - **For the owner.**
   1. Change the calibration threshold to a relative one (section 4.3).
   2. Approve Hebrew and Greek review of the 3 unsupported seams and the 14 re-examine chunks.

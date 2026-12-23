@@ -6,7 +6,7 @@ status: complete_pending_merge
 owner: claude
 branch: claude/project-thread-qlnma0
 base_ref: origin/main
-summary: 'Builds edition-pinned token addresses (OSHB, RP2018, SBLGNT), WEB-to-MT and WEB-to-Greek verse crosswalks, an RP-to-SBLGNT word crosswalk, lifts of the closed M8 chunks in six passages, seam triage, Philemon WEB correspondence records, validators with 13 planted failures, and a four-reader blind calibration. Candidate only; changes no M8 chunk, method or gate.'
+summary: 'Builds edition-pinned token addresses (OSHB, RP2018, SBLGNT), WEB-to-MT and WEB-to-Greek verse crosswalks, an RP-to-SBLGNT word crosswalk, lifts of the closed M8 chunks in six passages, seam triage, Philemon correspondence records for WEB, BSB and Reina-Valera 1909 (RV1909 stored in the library after the owner''s yes on 2026-12-23), validators with 13 planted failures, and a four-reader blind calibration. Candidate only; changes no M8 chunk, method or gate.'
 scope:
   allowed_paths:
   - .ai/tasks/T1320.task.yaml
@@ -18,14 +18,22 @@ scope:
   - .ai/tasks/T1310.task.yaml
   - .ai/handoffs/T1310/
   - docs/audits/T1310/
+  - data/raw/library/spa-rv1909/
+  - data/raw/library/README.md
+  - data/candidate/source_catalog/bible_source_library_catalog.yaml
+  - docs/decisions/T1320_RV1909_OWNER_DECISION.md
   forbidden_paths:
   - .ai/control/MASTER_CONTEXT.md
-  - data/raw/
+  - data/raw/bible/
+  - data/raw/original_language/
+  - data/raw/crossrefs/
+  - data/raw/lexicon/
   - .ai/scratch/multi_model_bible_chunking/M8_fable/book_chunks/
 acceptance_criteria:
 - build_pilot.py --check and build_correspondence.py --check are GREEN.
 - validate_pilot.py is GREEN with 13/13 planted failures caught.
 - No blind brief contains M8 spans or M9 material; no M9 file read.
+- scripts/validate_source_library.py passes with spa-rv1909; no other raw file added or changed.
 required_handoff: .ai/handoffs/T1320/handoff.md
 created_at: '2026-12-22'
-updated_at: '2026-12-22'
+updated_at: '2026-12-23'
