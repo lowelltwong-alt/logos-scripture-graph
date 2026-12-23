@@ -1,4 +1,4 @@
-"""T901: archived one-off gates run in CI only when a diff touches their trigger paths."""
+"""T1901: archived one-off gates run in CI only when a diff touches their trigger paths."""
 from __future__ import annotations
 
 from scripts import validate_all

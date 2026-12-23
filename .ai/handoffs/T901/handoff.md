@@ -3,7 +3,7 @@
 ## Task
 
 - task_id: T901
-- title: Archive one-off July 2026 validation gates so CI runs them only when touched
+- title: Make a plain pytest run pass on a fresh clone and add a README overview and quickstart
 - phase: phase_0
 - status: complete_pending_merge
 
@@ -12,44 +12,46 @@
 - agent_name: claude
 - mode: implement
 - stage: start
-- updated_at: 2026-12-09T19:24:18+00:00
+- updated_at: 2026-12-09T18:49:43+00:00
 - handoff_id: 4f4aacab40567833
 
 ## Files read
 
-- scripts/validate_all.py, scripts/validate_validation_gate_lifecycle.py, .ai/control/validation_gate_lifecycle.yaml
-- every archived validator script (path literals and local imports extracted to build trigger paths)
-- /mnt/project-files/validator-review-2026-12-09/validator_review.md (the grouping the owner approved)
+- conftest.py, scripts/run_profiled_pytest.py, scripts/validate_all.py, tests/test_research_ci_profiles.py
+- .github/workflows/validate.yml, pyproject.toml, README.md, docs/bible-chunking-campaign/README.md
+- PR 214 (T900) task and handoff, and the CI log for main run 48367314350
 
 ## Files changed
 
-- .ai/control/validation_gate_lifecycle.yaml: 68 `archived` records (owner_decision, trigger_paths)
-- scripts/validate_validation_gate_lifecycle.py: `archived` status, requires owner_decision and trigger paths that include its own command
-- scripts/validate_all.py: `archived_gate_triggers`, `select_archived_gates`; research `--ci-from` runs skip untouched archived gates; duplicate T411 entry removed
-- tests/test_archived_validation_gates.py
-- docs/architecture/RESEARCH_CI_AND_PROMOTION.md, ROADMAP_STATE.yaml, PROJECT_STATUS.md, roadmap_events.jsonl, T901 task
+- conftest.py: a direct pytest run quarantines the blockers from `research_test_blockers` and reports the count in the header
+- scripts/run_profiled_pytest.py: sets `LOGOS_PYTEST_PROFILE_MANAGED=1` so conftest leaves the profile to the runner
+- tests/test_research_ci_profiles.py: three regression tests for the quarantine and the strict opt-out
+- README.md: overview, quickstart and layout table added above the existing content, which is unchanged
+- ROADMAP_STATE.yaml, PROJECT_STATUS.md, roadmap_events.jsonl, handoff_ledger.jsonl, T901 task
 
 ## Decisions made
 
-- Owner chose "Archive them (run only when touched)" on 2026-12-09.
-- Of the 71 one-off gates in the review list, 3 (apocalyptic intertext dossier queue, build_t433, build_t439) are already lifecycle-tracked generated-data gates and stay active, so 68 are archived.
-- Hub files (ROADMAP_STATE.yaml, README.md, AI_FRONT_DOOR.md, AI_TABLE_OF_CONTENTS.md, AGENTS.md, CLAUDE.md, PROJECT_STATUS.md, roadmap events, handoff ledger, MASTER_CONTEXT.md) are not trigger paths, since every PR touches some of them.
-- No validator, test or packet deleted.
+- Reproduced on a fresh clone at 75bcf4f0: `python -m pytest -q` stops with 15 collection errors (14 Hosea rematerialization test files import helper scripts under `.ai/scratch/.../M7_sol/reviews/Hos/` that were never committed; one suite needs native Windows). With those files ignored, 240 more tests fail on the archived M7 inputs and Windows cases that `run_profiled_pytest.py` already lists.
+- CI did not show this because it runs `run_profiled_pytest.py`, which defers those tests in the research profile. README, CONTRIBUTING and AGENTS all tell people to run `python -m pytest -q`, which had no such handling.
+- Fix: conftest.py reuses the runner's exact blocker list and plugin for direct runs. No test was deleted, edited or marked skip in its own file, and a test becomes active again as soon as its prerequisite exists.
+- The strict release profile is unchanged in effect. `run_profiled_pytest.py` sets the environment flag in both profiles, so strict still runs every test and still fails on a blocker, as T900 documents.
+- README: new material sits above the existing text under a "Project context" heading. Every command in the quickstart was run on a fresh clone and the counts are from that run.
 
 ## Validation run
 
-- command: python scripts/validate_all.py; python scripts/validate_all.py --ci-from origin/main; python scripts/run_profiled_pytest.py
+- command: python pipelines/ingest/usfm_importer.py --canonical-66-filter; python -m pytest -q; python scripts/validate_all.py --ci-from <origin/main sha>
 - result: see PR description
-- failures: none expected
+- failures: see PR description
 
 ## Known risks
 
-- An edit to a hub file can break an archived gate without CI noticing; local full `validate_all.py` (required by CLAUDE.md before stopping) and manual workflow runs still catch it.
+- A shallow clone (`git clone --depth 1`) still fails three T475 tests and `test_validate_all_suite`, because they look up a historical commit. A normal clone has it.
+- Lane A/B book-close PRs append to the same control ledgers; a later merge may need a keep-both conflict resolution.
 
 ## Open questions
 
-- 13 gates flagged "look closer" in the review list are still active and unreviewed.
+- None.
 
 ## Next agent instruction
 
-To reactivate a gate, delete its `archived` record from validation_gate_lifecycle.yaml.
+None required after merge. If a new test gains a prerequisite that is not in the repository, add it to `research_test_blockers` in `scripts/run_profiled_pytest.py` so both research CI and direct runs handle it.

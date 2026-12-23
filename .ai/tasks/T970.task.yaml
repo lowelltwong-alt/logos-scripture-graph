@@ -1,0 +1,31 @@
+id: T970
+phase: phase_4
+title: M8 - move Heb, Rev, Matt, Mark, Luke and Acts from the cloud lanes to the desktop track
+mode: build
+status: complete_pending_merge
+owner: claude
+branch: claude/t970-desktop-track-books
+base_ref: origin/main
+summary: The owner approved on 2026-12-09 a plan to stop M8 from chunking six books twice. Desktop sessions were already chunking Hebrews, Revelation, the Gospels and Acts under the older process while the cloud lean lanes had the same books queued. This task takes the six books off the lane lists and records the decision. The desktop Romans run was stopped because Romans had already closed on main.
+scope:
+  allowed_paths:
+  - .ai/tasks/T970.task.yaml
+  - .ai/handoffs/T970/handoff.md
+  - .ai/control/handoff_ledger.jsonl
+  - .ai/scratch/multi_model_bible_chunking/M8_fable/checks/lean_close_book.py
+  - .ai/scratch/multi_model_bible_chunking/M8_fable/LEAN_BOOK_PROCESS.v1.md
+  - .ai/scratch/multi_model_bible_chunking/M8_fable/marathon_progress.yaml
+  - docs/decisions/OWNER_DECISIONS_2026-12-09.md
+  forbidden_paths:
+  - .ai/control/MASTER_CONTEXT.md
+  - data/raw/
+  - .ai/scratch/multi_model_bible_chunking/M8_fable/sp_durable/
+  - .ai/scratch/multi_model_bible_chunking/M8_fable/book_chunks/
+  - .github/
+acceptance_criteria:
+- LANES in lean_close_book.py no longer holds Heb, Rev, Matt, Mark, Luke or Acts, and DESKTOP_TRACK lists them.
+- The lane lists in marathon_progress.yaml match what lean_close_book.py --refresh-progress produces.
+- LEAN_BOOK_PROCESS.v1.md and OWNER_DECISIONS_2026-12-09.md record the decision.
+required_handoff: .ai/handoffs/T970/handoff.md
+created_at: '2026-12-09'
+updated_at: '2026-12-09'

@@ -3,8 +3,65 @@
 **Last updated:** 2026-12-09
 **Updated by:** T612 status refresh and campaign loose-end triage
 
-> **M8 lane A (2026-12-09):** Romans (T735, PR 211, 66 chunks), 2 Corinthians (T736, PR 213, 46 chunks) and Galatians (T737, 22 chunks) closed under LEAN_BOOK_PROCESS.v1 (Fable writer, Opus full read and confirm; 17/17 lean gates each). Lane A next: Ephesians.
+> **M8 lane A (2026-12-09):** Romans (T735, PR 211, 66 chunks), 2 Corinthians (T736, PR 213, 46), Galatians (T737, PR 215, 22), Ephesians (T738, PR 218, 20), Philippians (T739, PR 225, 17), Colossians (T740, PR 226, 16), 1 Thessalonians (T741, PR 227, 14), 2 Thessalonians (T742, PR 230, 7), 1 Timothy (T743, PR 231, 21), 2 Timothy (T744, PR 233, 14), Titus (T745, PR 234, 7), Philemon (T746, PR 235, 5), James (T747, PR 236, 18), 1 Peter (T748, PR 237, 17), 2 Peter (T749, PR 238, 9), 1 John (T750, PR 239, 15), 2 John (T751, PR 240, 4), 3 John (T752, PR 241, 5) and Jude (T753, 8) closed under LEAN_BOOK_PROCESS.v1 (all lean gates met). Writer Fable for the first three; Ephesians onward written by Opus and reviewed by Sonnet while Fable is at its usage limit (owner choice). Hebrews and Revelation are left to the desktop chats (owner decision). Cloud lane A is complete; Hebrews and Revelation remain with the desktop chats.
 **Active publication task:** -> **T612 COMPLETE, PENDING MERGE.** Status refreshed to `origin/main` at `10ec003e`. M9 is the lead research line (63/66 local candidates per `docs/architecture/M9_BOOK_INDEX.md`); M8 stands at 28/66 on main with John (29/66) waiting in PR 203. WEB licence terms confirmed by the owner 2026-12-09; John transcript census running on the orchestration workstation. The T610 line below is historical; PR 195 merged it.
+
+
+> **T1901 archived gates (2026-12-09):** on the owner's choice, 68 one-off July 2026
+> packet, pilot, research-queue and multi-model ceremony validators are `archived` in
+> `.ai/control/validation_gate_lifecycle.yaml`. CI runs each only when a diff touches its
+> trigger paths; full and release runs still run all of them. The duplicate T411 entry is gone.
+> **T972 master download list (2026-12-15):** `data/candidate/source_catalog/master_download_list/`
+> holds one living list (698 items) of every manuscript image set, facsimile, Bible text, father,
+> theologian, lexicon and dataset the project wants to keep locally, merged from the photo-archive,
+> NAS, trustworthiness and church-fathers lists plus the T960 and T981 catalogs, with 109 new gaps
+> and 28 image/text pairs. Pointers only. README holds the goal and rules; Codex and Grok prompts sit beside it.
+
+> **M8 batch audit 2 (T862, 2026-12-14):** 22 lean books closed since audit 1; 182 rows sampled by judges independent of writer and reviewer;
+> 0 boundary defects; one continuation flag applied (Col 1:14/1:15, span kept).
+
+> **M8 lane B, Malachi closed (T861, 2026-12-14):** 9 chunks tile all 55 WEB verses; Opus writer, Sonnet full read (outline matched all 8 seams, no boundary change; 2 text fixes), Opus fix pass, Sonnet confirm;
+> disputes record (8 entries, checked by a fresh Sonnet reader); 22/22 gates lean gates. Lane B ends here (owner direction 2026-12-14: stop after Malachi).
+
+> **M8 lane B, Zechariah closed (T860, 2026-12-14):** 40 chunks tile all 211 WEB verses; Opus writer, Sonnet full read (outline agreed on 38 of 40 seams; chapter 4 moved to 4:1-7 / 4:8-14; 7 text fixes), Opus fix pass, Sonnet confirm;
+> disputes record (35 entries, checked by a fresh Sonnet reader); 23/23 gates lean gates. Lane B next: Malachi.
+
+> **M8 lane B, Haggai closed (T859, 2026-12-14):** 8 chunks tile all 38 WEB verses; Opus writer, Sonnet full read (outline matched all 7 seams, no boundary change; 1 text fix), Sonnet confirm;
+> disputes record (6 entries, checked by a fresh Sonnet reader); 23/23 gates lean gates. Lane B next: Zechariah.
+
+> **M8 lane B, Zephaniah closed (T858, 2026-12-14):** 14 chunks tile all 53 WEB verses; Fable writer, Sonnet full read (outline matched 12 of 13 seams; boundary moved to 3:1-7 / 3:8-13 so WEB's 3:8-13 quotation stays whole; 5 text fixes), Opus fix pass, Sonnet confirm;
+> disputes record (19 entries, checked by a fresh Sonnet reader); 23/23 gates lean gates. Lane B next: Haggai.
+
+> **M8 lane B, Habakkuk closed (T857, 2026-12-14):** 14 chunks tile all 56 WEB verses; Fable writer, Opus full read (outline drawn blind matched all 13 seams; 5 text fixes; 5 continuation flags inside the 2:2-20 quotation accepted) and confirm;
+> disputes record (10 entries, checked by a fresh Sonnet reader, fixes applied); re-closed at 23/23 lean gates after PR 249. Lane B next: Zephaniah.
+
+> **M8 lane B, Nahum closed (T856, 2026-12-14):** 11 chunks tile all 47 WEB verses; Fable
+> writer, Opus full read (outline drawn blind matched all 10 seams; 3 text fixes) and confirm;
+> 17/17 lean gates. Lane B next: Habakkuk.
+
+> **M8 lane B, Micah closed (T855, 2026-12-14):** 23 chunks tile all 105 WEB verses; Fable
+> writer, Opus full read (18 keep, no boundary change, 7 text or confidence fixes) and confirm;
+> 17/17 lean gates. Lane B next: Nahum.
+
+> **M8 lane B, Jonah closed (T854, 2026-12-14):** 7 chunks tile all 48 WEB verses; Opus writer,
+> Sonnet full read (no boundary change, 2 factual fixes) and confirm; a blind second Sonnet pass over
+> Obadiah and Jonah found 0 seam errors (batch-audit watch item 8); 17/17 lean gates. Lane B next: Micah.
+
+> **M8 lane B, Obadiah closed (T853, 2026-12-09):** 6 chunks tile all 21 WEB verses. Fable
+> is at its usage limit until 2026-12-14, so by owner choice Opus wrote this book and Sonnet
+> did the full read (4 keep, no boundary change, 1 factual fix, 1 confidence lowered) and confirm;
+> 17/17 lean gates. Lane B next book: Jonah.
+
+> **T940 manuscript image catalog (2026-12-09):** `data/candidate/manuscript_images/`
+> holds image-level records of photos of original biblical manuscripts in three tiers:
+> `open/` (24 records, 20 files: Chester Beatty P45 (Mark, Luke, Acts), P46 (1 Corinthians),
+> P47 (Revelation) and Septuagint Genesis, Numbers-Deuteronomy, Isaiah and Psalms papyri;
+> Princeton Scheide M 97 (Rahlfs 967, Ezekiel); Dresden Codex Boernerianus), `noncommercial/`
+> (6 records and files, CC BY-NC: Manchester P52, Cambridge Nash Papyrus and Codex Bezae,
+> St Gallen Cod. Sang. 48, segregated with a licence notice) and `link_only/` (3: Vaticanus,
+> Freer Gospels, Great Isaiah Scroll). Owner rights decision `OWNER-IMG-20261209-001`.
+> P66 Cologne, Michigan P46/P53 and Leipzig Sinaiticus are open-licence rows still without a
+> file (bot protection or timeouts). Display evidence only; no readings or textual claims.
 
 > **M8 batch audit 1 (T690, 2026-12-09):** five lean books (Rom, 2Cor, Gal, Hos, Joel) sampled
 > 37/189 rows with 0 boundary defects. The 41 earlier mid-sentence ends are settled: 30 flagged
@@ -40,11 +97,6 @@
 > unless a diff touches a promotion, gold, release, registry or canonical-output path;
 > manual workflow runs stay strict. The M8 manifest count (29 vs 30) was also fixed, and
 > `lean_close_book.py` now keeps it in step. No chunk or chunk-quality check changed.
-
-> **T901 archived gates (2026-12-09):** on the owner's choice, 68 one-off July 2026
-> packet, pilot, research-queue and multi-model ceremony validators are `archived` in
-> `.ai/control/validation_gate_lifecycle.yaml`. CI runs each only when a diff touches its
-> trigger paths; full and release runs still run all of them. The duplicate T411 entry is gone.
 
 > **T612 status refresh and campaign loose ends (2026-12-09):** This file had not been
 > updated since 2026-08-18. Merged since then on `main`: PR 199 (M8 Daniel closed,
@@ -2244,8 +2296,30 @@ push diffs run the prefinal (research) profile, which runs every validator and r
 the unfinished 66-book comparison prerequisites as promotion blockers. Manual workflow
 runs and `--require-generated-data` stay strict. M8 `model_manifest.yaml` now matches
 `marathon_progress.yaml` (35/66 after the 2 Corinthians, Hosea, Galatians, Joel and Amos closes), and `lean_close_book.py --refresh-progress` syncs it.
+## T901 plain pytest passes on a fresh clone; README overview and quickstart (2026-12-09)
 
-## T901 archived one-off validation gates (2026-12-09)
+Status: complete, pending merge. A direct `python -m pytest` run now quarantines exactly the
+tests whose prerequisites `scripts/run_profiled_pytest.py` already reports as unavailable
+(uncommitted historical Hosea helpers, byte-bound archived M7 inputs, native-Windows suites)
+and says so in the report header. The strict release profile still runs every test.
+`README.md` opens with an overview, a quickstart and a layout table. No data, chunk or
+validator changed.
+
+## T960 Bible source library (2026-12-09)
+
+> **Bible source library (T960, 2026-12-09):** owner approved storing "Group A" open texts.
+> `data/raw/library/` now holds 22 sources with manifests: BSB, KJV, ASV, YLT, Darby,
+> Douay-Rheims, Geneva, LSV, Brenton (English and Greek LXX), Robinson-Pierpont, Textus
+> Receptus, Tischendorf 8, Clementine Vulgate, and CC BY IGNTP manuscript transcriptions
+> (John, Romans to Philemon). Stored for future use, **not pipeline input** (the raw-source
+> scan skips `library/`). Non-commercial sources stay outside Git; catalogue in
+> `data/candidate/source_catalog/bible_source_library_catalog.yaml`.
+
+> **T961 (2026-12-14):** Westcott-Hort 1881, Nestle 1904 and CNTR BHP added (25 library sources).
+> STEPBible TAHOT/TAGNT is kept on the owner's laptop, not in this public repository, at STEPBible's request not to repost copies.
+
+
+## T1901 archived one-off validation gates (2026-12-09)
 
 Status: complete, pending merge. Owner decision 2026-12-09 ("archive them, run only when
 touched"). 68 one-off July 2026 gates have status `archived` with an owner decision and

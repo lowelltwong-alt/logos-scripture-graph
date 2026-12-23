@@ -175,7 +175,7 @@ def _validate_gate(gate: dict[str, Any], seen_ids: set[str], path: Path) -> str:
         raise ValidationGateLifecycleError(f"{gate_id}.missing_input_behavior must be not_applicable outside generated-data gates")
 
     if status == "archived":
-        # T901: an archived gate runs in full and release validation, and in CI only when a
+        # T1901: an archived gate runs in full and release validation, and in CI only when a
         # diff touches one of its trigger paths. It needs an owner decision and real triggers.
         _require_string(gate.get("owner_decision"), f"{gate_id}.owner_decision")
         triggers = _require_string_list(gate.get("trigger_paths"), f"{gate_id}.trigger_paths")
