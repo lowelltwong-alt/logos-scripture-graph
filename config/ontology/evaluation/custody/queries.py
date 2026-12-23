@@ -109,6 +109,11 @@ def EDGES(p):
     return [e for e in graph()["edges"] if e["p"] == p]
 
 
+def _backing(traverse, *args):
+    """Only asserted relationships can form a path behind a derived result."""
+    return [e for e in traverse(*args) if e["assertion_mode"] != "model_inferred_candidate"]
+
+
 def cls(i):
     return N(i)["class"]
 
@@ -152,10 +157,18 @@ def _result(rows, basis=(), conflict=None, ordered=False, **extra):
     rows = [{k: (sorted(v, key=_lkey) if isinstance(v, list) else v) for k, v in r.items()} for r in rows]   # no list inside a row depends on edge order
     rows = rows if ordered else sorted(rows, key=_rowkey)
     pol = policy()
-    brows = [_row(e) for e in sorted(basis, key=lambda e: e["id"])]
+    # Attribute every derived answer to the assertions used in its projection.
+    by_id = {e["id"]: e for e in basis}
+    if any(pol.by_id.get(key) != e for key, e in by_id.items()):
+        raise ValueError("unknown or stale basis edge")
+    brows = [_row(by_id[key]) for key in sorted(by_id)]
     status, info = AP.aggregate(pol, rows + brows, conflict)
-    if not rows and not brows:
+    if brows:
+        info["basis_edges"] = sorted(by_id)
+    if not rows:
         status = "no_supported_answer"
+    elif brows and status == "supported" and any(r["row_status"] == "candidate_only" for r in brows):
+        status = "candidate_only"
     out = {"status": status, "rows": rows, "policy": info}
     if status == "recorded_unverified":
         out["recorded_unverified_fact_rows"] = info["recorded_unverified_fact_rows"]
@@ -251,13 +264,15 @@ def q_thalia_full_text():
 
 
 def q_manuscripts_preserving_arius():
-    arius_works = {e["o"] for e in OUT("person.arius", "authorOf")}
-    rows = []
-    for w in arius_works:
-        for q in INN(w, "quotesWork"):
-            for t in INN(q["s"], "transmitsWork"):
-                rows.append({"work": w, "quoted_in": q["s"], "witness": t["s"], "confidence": t["confidence"]})
-    return _ok(rows)
+    rows, basis = [], []
+    for author in _backing(OUT, "person.arius", "authorOf"):
+        w = author["o"]
+        for q in _backing(INN, w, "quotesWork"):
+            for t in _backing(INN, q["s"], "transmitsWork"):
+                basis.extend((author, q, t))
+                rows.append({"work": w, "quoted_in": q["s"], "witness": t["s"], "confidence": t["confidence"],
+                             "source_edges": [author["id"], q["id"], t["id"]]})
+    return _ok(rows, basis=basis)
 
 
 # ================================================================ creeds and the Filioque
@@ -445,23 +460,31 @@ def q_origen_condemnation_rests_on():
 
 # ================================================================ Codex Sinaiticus
 def q_sinaiticus_custody_chain():
-    ev = [e["s"] for e in INN("ms.codex_sinaiticus", "actsOn")]
-    nxt = {e["s"]: e["o"] for e in sorted(EDGES("precedes"), key=lambda e: (e["s"], e["o"], e["id"])) if e["s"] in ev}
-    firsts = sorted(x for x in ev if x not in nxt.values())
-    chain, cur = [], firsts[0]
+    links = _backing(INN, "ms.codex_sinaiticus", "actsOn")
+    events = {e["s"] for e in links}
+    order = [e for e in _backing(EDGES, "precedes") if e["s"] in events and e["o"] in events]
+    nxt = {e["s"]: e["o"] for e in order}
+    firsts = events - set(nxt.values())
+    if len(firsts) != 1 or len(nxt) != len(order) or len(events) != len(links):
+        return _ok([])
+    chain, cur = [], next(iter(firsts))
     while cur and cur not in chain:
         chain.append(cur)
         cur = nxt.get(cur)
-    return _ok([{"event": c, "type": N(c)["custody_event_type"], "year": N(c)["not_before"]} for c in chain], ordered=True)
+    if cur or set(chain) != events:
+        return _ok([])
+    return _ok([{"event": c, "type": N(c)["custody_event_type"], "year": N(c)["not_before"]} for c in chain],
+               basis=links + order, ordered=True)
 
 
 def q_sinaiticus_present_holders():
-    rows = []
-    for e in INN("ms.codex_sinaiticus", "isComponentOf"):
-        for k in OUT(e["s"], "keptAt"):
+    rows, basis = [], []
+    for e in _backing(INN, "ms.codex_sinaiticus", "isComponentOf"):
+        for k in _backing(OUT, e["s"], "keptAt"):
             if span(k["valid_during"])[1] >= 2026:
-                rows.append({"leaf_group": e["s"], "repository": k["o"], "since": span(k["valid_during"])[0]})
-    return _ok(rows)
+                basis.extend((e, k))
+                rows.append({"source_edges": [e["id"], k["id"]], "leaf_group": e["s"], "repository": k["o"], "since": span(k["valid_during"])[0]})
+    return _ok(rows, basis=basis)
 
 
 def q_sinaiticus_1859_transfer():
@@ -474,13 +497,15 @@ def q_sinaiticus_place_of_production():
 
 
 def q_sinaiticus_images_and_rights():
-    rows = []
-    for e in INN("ms.codex_sinaiticus", "isComponentOf"):
+    rows, basis = [], []
+    for e in _backing(INN, "ms.codex_sinaiticus", "isComponentOf"):
         g = e["s"]
-        imgs = [d["s"] for d in INN(g, "depicts") if cls(d["s"]) == "ManuscriptImage"]
-        facs = [d["s"] for d in INN(g, "depicts") if cls(d["s"]) == "Facsimile"]
+        imgs = [d["s"] for d in _backing(INN, g, "depicts") if cls(d["s"]) == "ManuscriptImage"]
+        facs = [d["s"] for d in _backing(INN, g, "depicts") if cls(d["s"]) == "Facsimile"]
+        basis.append(e)
+        basis.extend(d for d in _backing(INN, g, "depicts") if d["s"] in imgs + facs)
         rows.append({"leaf_group": g, "images": [(i, N(i).get("image_rights")) for i in imgs], "facsimiles": [(f, N(f).get("image_rights")) for f in facs]})
-    return _ok(rows)
+    return _ok(rows, basis=basis)
 
 
 # ================================================================ Comma Johanneum
@@ -500,8 +525,9 @@ def q_comma_witnesses():
 
 
 def q_comma_editions():
-    rows = [{"edition": e["s"], "reading": "long" if e["o"].endswith("long") else "short", "year": N(e["s"]).get("not_before")} for e in EDGES("prefersReading") if e["o"].startswith("reading.1john5_7")]
-    return _ok(sorted(rows, key=lambda r: (r["year"] is None, r["year"] or 0, r["edition"])))
+    rows = [{"edition": e["s"], "reading": "long" if e["o"].endswith("long") else "short", "year": N(e["s"]).get("not_before")} for e in _backing(EDGES, "prefersReading") if e["o"].startswith("reading.1john5_7")]
+    return _ok(sorted(rows, key=lambda r: (r["year"] is None, r["year"] or 0, r["edition"])),
+               basis=[e for e in _backing(EDGES, "prefersReading") if e["o"].startswith("reading.1john5_7")])
 
 
 def q_comma_if_secondary():
@@ -529,18 +555,20 @@ def q_erasmus_1516_witnesses():
 
 
 def q_kjv_to_manuscripts_two_hop():
-    seen, frontier, mss = set(), [e["o"] for e in OUT("tr.kjv_1611", "translatedFrom")], set()
+    seen, frontier, mss = set(), [e["o"] for e in _backing(OUT, "tr.kjv_1611", "translatedFrom")], set()
+    basis = list(_backing(OUT, "tr.kjv_1611", "translatedFrom"))
     while frontier:
         x = frontier.pop()
         if x in seen:
             continue
         seen.add(x)
-        for e in OUT(x, "basedOnWitness"):
+        for e in _backing(OUT, x, "basedOnWitness"):
+            basis.append(e)
             if cls(e["o"]) == "Manuscript":
                 mss.add(e["o"])
             else:
                 frontier.append(e["o"])
-    return _ok([{"manuscript": m} for m in sorted(mss)])
+    return _ok([{"manuscript": m} for m in sorted(mss)], basis=basis)
 
 
 def q_tr_preserved_text():
@@ -558,9 +586,12 @@ CANON = ["canon.muratorian", "canon.athanasius_festal_letter_39", "canon.trent_s
 def q_canon_lists_and_metadata():
     rows = []
     for c in CANON:
-        rows.append({"list": c, "issuer": [e["s"] for e in INN(c, "issues")], "author": [e["s"] for e in INN(c, "authorOf")],
-                     "dates": [span(e["o"]) for e in OUT(c, "datedTo")], "tradition": [e["o"] for e in OUT(c, "belongsToTradition")]})
-    return _ok(rows)
+        links = _backing(INN, c, "issues") + _backing(INN, c, "authorOf") + _backing(OUT, c, "datedTo") + _backing(OUT, c, "belongsToTradition")
+        if not links:
+            continue
+        rows.append({"source_edges": [e["id"] for e in links], "list": c, "issuer": [e["s"] for e in _backing(INN, c, "issues")], "author": [e["s"] for e in _backing(INN, c, "authorOf")],
+                     "dates": [span(e["o"]) for e in _backing(OUT, c, "datedTo")], "tradition": [e["o"] for e in _backing(OUT, c, "belongsToTradition")]})
+    return _ok(rows, basis=[e for c in CANON for e in _backing(INN, c, "issues") + _backing(INN, c, "authorOf") + _backing(OUT, c, "datedTo") + _backing(OUT, c, "belongsToTradition")])
 
 
 def q_canon_matrix():
@@ -625,21 +656,23 @@ def q_reliability_case_and_objections():
 
 
 def q_reliability_counters_both_ways():
-    sup = {e["s"] for e in INN(TH, "supportsThesis")}
-    chal = {e["s"] for e in INN(TH, "challengesThesis")}
-    pairs = [(e["s"], e["o"]) for e in EDGES("counters")]
+    sup = {e["s"] for e in _backing(INN, TH, "supportsThesis")}
+    chal = {e["s"] for e in _backing(INN, TH, "challengesThesis")}
+    pairs = [(e["s"], e["o"]) for e in _backing(EDGES, "counters")]
     both = [(a, b) for a, b in pairs if (a in sup and b in chal) or (a in chal and b in sup)]
-    return _ok([{"counters": a, "countered": b} for a, b in both])
+    return _ok([{"counters": a, "countered": b} for a, b in both],
+               basis=[e for e in _backing(EDGES, "counters") if (e["s"], e["o"]) in both] + _backing(INN, TH, "supportsThesis") + _backing(INN, TH, "challengesThesis"))
 
 
 def q_supporting_arguments_have_a_partner():
-    sup = {e["s"] for e in INN(TH, "supportsThesis")}
-    ch = {e["s"] for e in INN(TH, "challengesThesis")}
+    sup = {e["s"] for e in _backing(INN, TH, "supportsThesis")}
+    ch = {e["s"] for e in _backing(INN, TH, "challengesThesis")}
     rows = []
     for a in sorted(sup):
-        partners = [e["o"] for e in OUT(a, "counters") if e["o"] in ch] + [e["s"] for e in INN(a, "counters") if e["s"] in ch]
+        partners = [e["o"] for e in _backing(OUT, a, "counters") if e["o"] in ch] + [e["s"] for e in _backing(INN, a, "counters") if e["s"] in ch]
         rows.append({"argument": a, "partners": partners, "has_challenge_partner": bool(partners) or bool(ch)})
-    return _ok(rows)
+    return _ok(rows, basis=_backing(INN, TH, "supportsThesis") + _backing(INN, TH, "challengesThesis") +
+               [e for e in _backing(EDGES, "counters") if (e["s"] in sup and e["o"] in ch) or (e["o"] in sup and e["s"] in ch)])
 
 
 def q_p52_date():
@@ -691,10 +724,10 @@ def q_ps22_v16_variant():
 
 def q_ps22_versification():
     rows = []
-    for e in EDGES("correspondsToVerse"):
+    for e in _backing(EDGES, "correspondsToVerse"):
         if "Ps" in e["s"]:
             rows.append({"a": e["s"], "b": e["o"]})
-    return _ok(rows)
+    return _ok(rows, basis=[e for e in _backing(EDGES, "correspondsToVerse") if "Ps" in e["s"]])
 
 
 def q_ps22_reads_back():
@@ -712,14 +745,14 @@ def q_vulgate_translator_sources_revision():
 def q_provenance_chain():
     """From every evidence node that is a held copy to the stored copy behind it, its provider, download date, checksum and licence (CUQ33)."""
     rows = []
-    for e in EDGES("reproduces"):
+    for e in _backing(EDGES, "reproduces"):
         c = N(e["s"])
-        provider = [N(x["o"])["preferred_label"] for x in OUT(e["s"], "obtainedFrom")]
+        provider = [N(x["o"])["preferred_label"] for x in _backing(OUT, e["s"], "obtainedFrom")]
         used_by = sorted({x["id"] for x in graph()["edges"] if e["o"] in x.get("evidence_ref", []) and x.get("evidence_checked") is True})
         rows.append({"evidence_node": e["o"], "source_access": N(e["o"]).get("source_access"), "source_copy": e["s"], "provider": provider,
                      "downloaded_at": c.get("downloaded_at"), "sha256": c.get("sha256"), "license": c.get("license"), "manifest_path": c.get("manifest_path"),
                      "checked_edges": used_by})
-    return _ok(rows)
+    return _ok(rows, basis=_backing(EDGES, "reproduces") + [d for e in _backing(EDGES, "reproduces") for d in _backing(OUT, e["s"], "obtainedFrom")])
 
 
 def q_apostolic_continuity():
@@ -742,36 +775,39 @@ def q_copy_chain(start="copy.boundary_irenaeus_anf01_wikitext"):
     rows, cur, seen = [], start, set()
     while cur and cur not in seen:
         seen.add(cur)
-        up = sorted(OUT(cur, "copyOf"), key=lambda e: (e["o"], e["id"]))
-        edition = [e["o"] for e in OUT(cur, "reproduces") if cls(e["o"]) == "Edition" and not up]
-        hosts = [e["o"] for e in OUT(cur, "hostedBy")] + [e["o"] for e in OUT(cur, "obtainedFrom")]
+        up = sorted(_backing(OUT, cur, "copyOf"), key=lambda e: (e["o"], e["id"]))
+        edition = [e["o"] for e in _backing(OUT, cur, "reproduces") if cls(e["o"]) == "Edition" and not up]
+        hosts = [e["o"] for e in _backing(OUT, cur, "hostedBy")] + [e["o"] for e in _backing(OUT, cur, "obtainedFrom")]
         rows.append(dict(_copy_row(cur), hop=len(rows) + 1, copy_method=up[0].get("copy_method") if up else None, made_from=up[0]["o"] if up else None,
-                         reproduces=[e["o"] for e in OUT(cur, "reproduces")], hosts=hosts, source_url=N(cur).get("source_url")))
+                         reproduces=[e["o"] for e in _backing(OUT, cur, "reproduces")], hosts=hosts, source_url=N(cur).get("source_url")))
         cur = up[0]["o"] if up else None
-    return _ok(rows, ordered=True) | {"edition": [x for r in rows for x in r["reproduces"] if cls(x) == "Edition"][-1] if rows else None,
+    return _ok(rows, basis=[e for cid in seen for e in _backing(OUT, cid) if e["p"] in {"copyOf", "reproduces", "hostedBy", "obtainedFrom"}], ordered=True) | {"edition": [x for r in rows for x in r["reproduces"] if cls(x) == "Edition"][-1] if rows else None,
                         "methods": [r["copy_method"] for r in rows if r["copy_method"]]}
 
 
 def q_host_vs_holder(item="fac.lake_1911_new_testament"):
     """CUQ34: who hosts the digital object, who holds the physical object behind it, where did the project get its file."""
     n = N(item)
-    hosts = [e["o"] for e in OUT(item, "hostedBy")]
+    hosts = [e["o"] for e in _backing(OUT, item, "hostedBy")]
     holders = []
-    for d in OUT(item, "depicts"):
-        for k in OUT(d["o"], "keptAt"):
+    for d in _backing(OUT, item, "depicts"):
+        for k in _backing(OUT, d["o"], "keptAt"):
             if span(k["valid_during"])[1] >= 2026:
                 holders.append({"object": d["o"], "repository": k["o"], "shelfmark": N(d["o"]).get("shelfmark")})
     row = {"item": item, "hosted_by": hosts, "physical_holders_now": holders, "physical_copy_held_by_property": n.get("physical_copy_held_by"), "holder_note": n.get("holder_note"),
-           "storage": {k: n[k] for k in ("nas_path", "local_path", "manifest_path") if k in n}, "kept_at_on_the_item": [e["o"] for e in OUT(item, "keptAt")]}
-    return _ok([row])
+           "storage": {k: n[k] for k in ("nas_path", "local_path", "manifest_path") if k in n}, "kept_at_on_the_item": [e["o"] for e in _backing(OUT, item, "keptAt")]}
+    basis = _backing(OUT, item, "hostedBy") + _backing(OUT, item, "keptAt") + _backing(OUT, item, "depicts")
+    basis += [k for d in _backing(OUT, item, "depicts") for k in _backing(OUT, d["o"], "keptAt") if span(k["valid_during"])[1] >= 2026]
+    return _ok([row], basis=basis)
 
 
 def q_host_vs_holder_scan(item="copy.ia_newtestamentinor82west"):
     """The same question for a library scan: host from hostedBy, holder of the book from the physical_copy_held_by property."""
     n = N(item)
-    return _ok([{"item": item, "hosted_by": [e["o"] for e in OUT(item, "hostedBy")], "physical_copy_held_by": n.get("physical_copy_held_by"),
-                 "digitised_by": n.get("digitised_by"), "kept_at_on_the_item": [e["o"] for e in OUT(item, "keptAt")],
-                 "files": [(f["name"], f.get("md5"), f.get("sha1")) for f in n.get("files", [])]}])
+    return _ok([{"item": item, "hosted_by": [e["o"] for e in _backing(OUT, item, "hostedBy")], "physical_copy_held_by": n.get("physical_copy_held_by"),
+                 "digitised_by": n.get("digitised_by"), "kept_at_on_the_item": [e["o"] for e in _backing(OUT, item, "keptAt")],
+                 "files": [(f["name"], f.get("md5"), f.get("sha1")) for f in n.get("files", [])]}],
+               basis=_backing(OUT, item, "hostedBy") + _backing(OUT, item, "keptAt"))
 
 
 def q_licence_layers(item="copy.boundary_irenaeus_anf01_wikitext"):
@@ -781,7 +817,8 @@ def q_licence_layers(item="copy.boundary_irenaeus_anf01_wikitext"):
         if n["class"] == "SourceCopy" and n.get("license_layers"):
             rows.append({"copy": cid, "rights_class": n.get("rights_class"), "layers": [(x["layer"], x["rights_class"]) for x in n["license_layers"]],
                          "license_verified": n.get("license_verified"), "approved_by_owner_at": n.get("approved_by_owner_at"), "rights_decision_ref": n.get("rights_decision_ref")})
-    return _ok(rows)
+    # These are node-property disclosures. No relationship verifies use rights.
+    return _ok(rows, reason="license_metadata_without_supporting_assertion")
 
 
 def creedal_state_map():

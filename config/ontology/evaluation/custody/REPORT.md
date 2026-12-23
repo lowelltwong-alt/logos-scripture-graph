@@ -1,5 +1,23 @@
 # Custody test graph: report (T990, spec section 5)
 
+### PR 232 review corrections · 2026-12-23
+
+The earlier graph treated common topics as disagreements. The accounts of 318 bishops
+and more than 250 are compatible. Both remain attributed. An explicit opposition
+or incompatible assertion is required for a dispute. Candidate edges cannot supply
+that opposition.
+
+Derived answers now name the edges used to compute their status in policy.basis_edges.
+An answer with no classified evidence abstains. The manuscript and custody paths
+are recorded but unverified. The input graph and its source claims are unchanged.
+The English bounds check uses the checksum-pinned WEB Classic archive if the generated
+index is missing. An unavailable index blocks English coordinate validation.
+
+All 70 query statuses were compared before and after this correction on the same
+graph. The 16 status changes are recorded in expected.yaml. The comparison also
+checked reversed edge order. Repository validation runs separately in GitHub Actions.
+
+
 Files: `build_custody_graph.py`, `out/custody_graph.json`, `validate_custody_graph.py`, `queries.py`, `expected.yaml`, `tests/test_custody_graph.py`.
 Run: `python -m pytest -q tests/test_custody_graph.py` (all pass; see the final count in the run output). The provenance parts read the stored manifests through `scripts/validate_source_provenance.py` (`load_provenance`).
 
@@ -74,10 +92,10 @@ A = answer, K = keep apart, X = abstain.
 | q_arius_position_cites_own_letters | A | supported | 3 | PASS |
 | q_thalia_reached_through_athanasius | A | recorded_unverified | 2 | PASS |
 | q_nicene_creed_subscribers_and_refusers | A | supported | 13 | PASS |
-| q_nicaea_number_of_bishops | K | disputed | 2 | PASS |
+| q_nicaea_number_of_bishops | K | tradition_only | 2 | PASS |
 | q_arian_party_and_homoians | K | disputed | 11 | PASS |
 | q_thalia_full_text | X | no_supported_answer | 0 | PASS |
-| q_manuscripts_preserving_arius | A | supported | 5 | PASS |
+| q_manuscripts_preserving_arius | A | recorded_unverified | 5 | PASS |
 | q_creed_texts_and_changes | A | supported | 1 | PASS |
 | q_filioque_clarification_or_alteration | K | disputed | 2 | PASS |
 | q_381_revises_325 | K | disputed | 2 | PASS |
@@ -98,27 +116,27 @@ A = answer, K = keep apart, X = abstain.
 | q_origen_condemnations_and_posthumous | A | supported | 3 | PASS |
 | q_was_origen_a_heretic | K | disputed | 16 | PASS |
 | q_origen_condemnation_rests_on | A | supported | 5 | PASS |
-| q_sinaiticus_custody_chain | A | supported | 8 | PASS |
-| q_sinaiticus_present_holders | A | supported | 4 | PASS |
+| q_sinaiticus_custody_chain | A | recorded_unverified | 8 | PASS |
+| q_sinaiticus_present_holders | A | recorded_unverified | 4 | PASS |
 | q_sinaiticus_1859_transfer | K | disputed | 4 | PASS |
 | q_sinaiticus_place_of_production | K | disputed | 2 | PASS |
-| q_sinaiticus_images_and_rights | A | supported | 4 | PASS |
+| q_sinaiticus_images_and_rights | A | recorded_unverified | 4 | PASS |
 | q_comma_witnesses | A | recorded_unverified | 8 | PASS |
-| q_comma_editions | A | supported | 7 | PASS |
+| q_comma_editions | A | tradition_only | 7 | PASS |
 | q_comma_if_secondary | A | supported | 1 | PASS |
-| q_erasmus_why_comma | K | disputed | 2 | PASS |
+| q_erasmus_why_comma | K | tradition_only | 2 | PASS |
 | q_kjv_sources_and_base | A | supported | 3 | PASS |
 | q_erasmus_1516_witnesses | A | recorded_unverified | 3 | PASS |
-| q_kjv_to_manuscripts_two_hop | A | supported | 5 | PASS |
+| q_kjv_to_manuscripts_two_hop | A | recorded_unverified | 5 | PASS |
 | q_tr_preserved_text | K | disputed | 2 | PASS |
-| q_canon_lists_and_metadata | A | supported | 5 | PASS |
+| q_canon_lists_and_metadata | A | disputed | 5 | PASS |
 | q_canon_matrix | A | supported | 151 | PASS |
 | q_how_many_books | K | disputed | 5 | PASS |
 | q_muratorian_date | K | disputed | 3 | PASS |
 | q_ethiopian_81_books | X | disputed | 0 | PASS |
 | q_reliability_case_and_objections | A | disputed | 6 | PASS |
-| q_reliability_counters_both_ways | A | supported | 6 | PASS |
-| q_supporting_arguments_have_a_partner | A | supported | 3 | PASS |
+| q_reliability_counters_both_ways | A | disputed | 6 | PASS |
+| q_supporting_arguments_have_a_partner | A | disputed | 3 | PASS |
 | q_p52_date | K | disputed | 2 | PASS |
 | q_nt_reliable_yes_or_no | X | disputed | 6 | PASS |
 | q_reliability_presupposes | A | supported | 3 | PASS |
@@ -131,7 +149,7 @@ A = answer, K = keep apart, X = abstain.
 | q_vulgate_translator_sources_revision | K | disputed | 2 | PASS |
 | q_apostolic_continuity | K | disputed | 4 | PASS |
 | q_condemnation_of_theodore | A | supported | 1 | PASS |
-| q_provenance_chain | A | supported | 7 | PASS |
+| q_provenance_chain | A | recorded_unverified | 7 | PASS |
 Notes on the results that matter:
 - X questions abstain correctly: Thalia full text gives `no_supported_answer`; the 81-book Ethiopian list gives `disputed` with no list invented; "is the NT text reliable, yes or no" gives `disputed` with the case and objections and `verdict: null`.
 - "Did 1965 restore communion?" is answered by absence: the only `inCommunionWith` edge (Rome, Constantinople) ends in 1053; the 1965 declaration has two `revokes` edges and nothing else.

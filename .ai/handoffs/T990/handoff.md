@@ -109,3 +109,20 @@ Read config/ontology/README.md, ADR-0012 and ADR-0013 first. Put domain terms in
 ## Integration follow-up · Codex · 2026-12-23
 
 Preserve current project status, phase-zero tasks and event histories alongside the T990 proposal. GitHub Actions will validate this revision. Check the run for its exact commit before merging. The owner retains the merge decision.
+
+### PR 232 review corrections · 2026-12-23
+
+The earlier graph treated common topics as disagreements. The accounts of 318 bishops
+and more than 250 are compatible. Both remain attributed. An explicit opposition
+or incompatible assertion is required for a dispute. Candidate edges cannot supply
+that opposition.
+
+Derived answers now name the edges used to compute their status in policy.basis_edges.
+An answer with no classified evidence abstains. The manuscript and custody paths
+are recorded but unverified. The input graph and its source claims are unchanged.
+The English bounds check uses the checksum-pinned WEB Classic archive if the generated
+index is missing. An unavailable index blocks English coordinate validation.
+
+All 70 query statuses were compared before and after this correction on the same
+graph. The 16 status changes are recorded in expected.yaml. The comparison also
+checked reversed edge order. Repository validation runs separately in GitHub Actions.

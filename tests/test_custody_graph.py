@@ -727,7 +727,7 @@ def test_enum_properties_are_checked(graph, vocab):
 
 
 def test_the_new_queries_answer_and_keep_apart(results):
-    assert results["q_copy_chain"]["status"] == "supported" and results["q_copy_chain"]["edition"] == "ed.anf_vol1_1885"
+    assert results["q_copy_chain"]["status"] == "recorded_unverified" and results["q_copy_chain"]["edition"] == "ed.anf_vol1_1885"
     assert results["q_host_vs_holder"]["rows"][0]["kept_at_on_the_item"] == []
     assert results["q_host_vs_holder_scan"]["rows"][0]["physical_copy_held_by"] == "Wellesley College Library"
     assert {r["copy"]: r["rights_class"] for r in results["q_licence_layers"]["rows"]}["copy.ccel_anf01_pdf"] == "personal_use"
@@ -784,7 +784,7 @@ def test_standing_rows_carry_claimant_scope_evidence_and_three_state_creedal_fla
 
 def test_ok_without_rows_or_with_derived_rows():
     queries.reset()
-    assert queries._ok([{"x": 1}])["status"] == "supported"        # a derived row that rests on no edge claims nothing
+    assert queries._ok([{"x": 1}])["status"] == "no_supported_answer"
     assert queries._ok([])["status"] == "no_supported_answer"      # the full policy matrix is in test_codex_regressions.py (query section)
 
 
@@ -812,3 +812,91 @@ def test_importer_refuses_a_work_whose_source_status_is_quarantine_unreviewed(mo
     nested = dict(rec, boundary={"trust_level": "quarantine_unreviewed"})
     with pytest.raises(importer.QuarantinedWork):
         importer.refuse_quarantined(nested, wrapper)
+
+
+def test_web_archive_fallback_and_missing_bounds(monkeypatch, tmp_path):
+    default = CUSTODY.parents[3]
+    missing = "data/canonical/scripture/passages/passages.jsonl"
+    original = validator.os.path.isfile
+    monkeypatch.setattr(validator.os.path, "isfile", lambda p: False if str(p).replace(chr(92), "/").endswith(missing) else original(p))
+    idx = validator.verse_index(default)
+    assert set(idx) == validator.OSIS66 and sum(map(len, idx.values())) == 1189
+    assert idx["Gen"][1] == 31 and idx["Ps"][150] == 6 and idx["1John"][5] >= 7
+    assert validator.verse_index(tmp_path) is None
+    bad = tmp_path / "data/raw/bible/eng-web/usfm/eng-web_usfm.zip"
+    bad.parent.mkdir(parents=True)
+    bad.write_bytes(b"not the signed-off archive")
+    assert validator.verse_index(tmp_path) is None
+    for ref in ("Gen.999.999", "Gen.1.32"):
+        assert validator._osis_point_problem(ref, "verse", validator.OSIS66, idx, True)
+    assert validator._osis_point_problem("Gen.1.1", "verse", validator.OSIS66, None, True)
+    assert not validator._osis_point_problem("Ps.21.17", "verse", validator.OSIS66, None, False)
+
+
+def test_projected_answers_show_their_dependencies(results):
+    for name in ("q_manuscripts_preserving_arius", "q_sinaiticus_custody_chain",
+                 "q_sinaiticus_present_holders", "q_sinaiticus_images_and_rights"):
+        result = results[name]
+        assert result["rows"] and result["policy"]["basis_edges"]
+        assert result["policy"]["counts"]["fact"] > 0
+        assert result["status"] == "recorded_unverified"
+    assert queries._ok([{"edge": "missing"}])["status"] == "no_supported_answer"
+
+
+def test_candidate_dependency_is_not_a_custody_path(graph):
+    g = copy.deepcopy(graph)
+    try:
+        queries.use_graph(g)
+        original = queries.q_manuscripts_preserving_arius()["rows"]
+        key = next(e["id"] for e in g["edges"] if e["p"] == "transmitsWork" and e["id"] in original[0]["source_edges"])
+        target = next(e for e in g["edges"] if e["id"] == key)
+        target["assertion_mode"] = "model_inferred_candidate"
+        queries.use_graph(g)
+        reduced = queries.q_manuscripts_preserving_arius()
+        expected = [row for row in original if key not in row["source_edges"]]
+        assert expected and reduced["rows"] == expected
+        assert key not in reduced["policy"]["basis_edges"]
+        g["edges"].remove(target)
+        queries.use_graph(g)
+        assert queries.q_manuscripts_preserving_arius() == reduced
+        g["edges"].append(dict(target, id="test.new.path", assertion_mode="asserted_by_source"))
+        queries.use_graph(g)
+        assert len(queries.q_manuscripts_preserving_arius()["rows"]) == len(original)
+    finally:
+        queries.reset()
+
+
+def test_generated_bounds_must_match_pinned_archive(monkeypatch, tmp_path):
+    held = validator._web_bounds(CUSTODY.parents[3])
+    monkeypatch.setattr(validator, "_web_bounds", lambda root: held)
+    archive = tmp_path / "data/raw/bible/eng-web/usfm/eng-web_usfm.zip"
+    archive.parent.mkdir(parents=True)
+    archive.write_bytes(b"fixture using verified in-memory bounds")
+    path = tmp_path / "data/canonical/scripture/passages/passages.jsonl"
+    path.parent.mkdir(parents=True)
+    rows = [dict(book=b, chapter=c, verse_end=v) for b, by_ch in held.items() for c, v in by_ch.items()]
+    path.write_text("".join(json.dumps(r) + chr(10) for r in rows), encoding="utf8")
+    assert validator.verse_index(tmp_path) == held
+    next(r for r in rows if r["book"] == "Gen" and r["chapter"] == 1)["verse_end"] = 999
+    path.write_text("".join(json.dumps(r) + chr(10) for r in rows), encoding="utf8")
+    assert validator.verse_index(tmp_path) is None
+
+
+
+def test_topic_and_candidate_edges_cannot_create_opposition(graph):
+    g = copy.deepcopy(graph)
+    left = "thesis.nicaea_318_bishops"
+    right = "thesis.nicaea_more_than_250_bishops"
+    try:
+        for mode, expected in [(None, "tradition_only"), ("model_inferred_candidate", "tradition_only"),
+                               ("asserted_by_source", "disputed")]:
+            if mode:
+                edge = dict(next(e for e in g["edges"] if e["p"] == "hasSubject" and e["s"] == left),
+                            p="tensionsWith", s=left, o=right, id="test.explicit.opposition", assertion_mode=mode)
+                g["edges"] = [e for e in g["edges"] if e["id"] != edge["id"]] + [edge]
+            queries.use_graph(g)
+            result = queries.q_nicaea_number_of_bishops()
+            assert len(result["rows"]) == 2 and result["status"] == expected
+            assert bool(result["policy"]["conflicts"]) == (expected == "disputed")
+    finally:
+        queries.reset()

@@ -97,15 +97,14 @@ class Policy:
         self.authors = defaultdict(set)      # evidence node -> its authors and issuers
         self.tied = defaultdict(set)         # subject -> claimants that wrote, issued, advocate or hold it, and traditions it belongs to
         self.tension = defaultdict(set)      # proposition -> propositions the graph itself sets against it
-        controversy, subject_thesis = defaultdict(set), defaultdict(set)
         for e in edges:
             p, s, o = e["p"], e["s"], e["o"]
             cand = e["assertion_mode"] == "model_inferred_candidate"   # D2: a candidate edge never ties a claimant to a row
             if p in ("authorOf", "issues") and not cand:
                 self.authors[o].add(s)
             if cand:
-                pass
-            elif p in ("authorOf", "issues", "advocates"):
+                continue
+            if p in ("authorOf", "issues", "advocates"):
                 self.tied[o].add(s)      # s wrote, issued or advocates o
             elif p == "heldBy":
                 self.tied[s].add(o)      # the interpretation s is held by o
@@ -113,13 +112,7 @@ class Policy:
             if p in ("tensionsWith", "counters"):
                 self.tension[s].add(o)
                 self.tension[o].add(s)
-            if p == "debatedIn":
-                controversy[o].add(s)
-            if p == "hasSubject":
-                subject_thesis[o].add(s)
-        for group in list(controversy.values()) + list(subject_thesis.values()):
-            for a in group:
-                self.tension[a] |= group - {a}
+            # hasSubject and debatedIn identify a topic, not a stance.
         self.ancestors = ancestors
         self.classes = classes
 
@@ -348,7 +341,7 @@ def aggregate(policy: Policy, rows, conflict=None):
     info = {"counts": dict(sorted(counts.items())), "conflicts": conflicts,
             "claimants": sorted({r["claimant"] for r in edge_rows if r.get("claimant")}),
             "recalled_unverified_rows": sum(1 for r in edge_rows if _unverified(policy, policy.by_id[r["edge"]]))}
-    if not rows:
+    if not edge_rows or any("edge" in r and r["edge"] not in policy.by_id for r in rows):
         return "no_supported_answer", info
     if conflicts:
         return "disputed", info

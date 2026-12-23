@@ -124,13 +124,86 @@ def _canon66():
 _VERSE_INDEX = {}
 
 
+def _web_bounds(repo):
+    """Read the pinned WEB Classic archive into English chapter upper bounds."""
+    import hashlib
+    import io
+    from pathlib import Path
+    import re
+    import zipfile
+
+    # USFM book identifiers, paired explicitly with their OSIS identifiers.
+    usfm = """GEN EXO LEV NUM DEU JOS JDG RUT 1SA 2SA 1KI 2KI 1CH 2CH EZR NEH EST JOB PSA PRO ECC SNG ISA JER LAM EZK DAN HOS JOL AMO OBA JON MIC NAM HAB ZEP HAG ZEC MAL MAT MRK LUK JHN ACT ROM 1CO 2CO GAL EPH PHP COL 1TH 2TH 1TI 2TI TIT PHM HEB JAS 1PE 2PE 1JN 2JN 3JN JUD REV""".split()
+    osis = """Gen Exod Lev Num Deut Josh Judg Ruth 1Sam 2Sam 1Kgs 2Kgs 1Chr 2Chr Ezra Neh Esth Job Ps Prov Eccl Song Isa Jer Lam Ezek Dan Hos Joel Amos Obad Jonah Mic Nah Hab Zeph Hag Zech Mal Matt Mark Luke John Acts Rom 1Cor 2Cor Gal Eph Phil Col 1Thess 2Thess 1Tim 2Tim Titus Phlm Heb Jas 1Pet 2Pet 1John 2John 3John Jude Rev""".split()
+    if len(usfm) != 66 or len(osis) != 66 or set(osis) != OSIS66:
+        return None
+    book_codes = dict(zip(usfm, osis))
+    archive = Path(repo) / "data/raw/bible/eng-web/usfm/eng-web_usfm.zip"
+    try:
+        data = archive.read_bytes()
+        if hashlib.sha256(data).hexdigest() != "a745365f53ab95570e9c39a60a7d245ba10bbf6c863832006876b01ea8654f8e":
+            return None
+        result = {}
+        marker = re.compile(r"\\(c|v)\s+(\d+)(?:-(\d+))?([a-z]?)\b")
+        with zipfile.ZipFile(io.BytesIO(data)) as z:
+            for member in z.infolist():
+                if not member.filename.lower().endswith(".usfm"):
+                    continue
+                text = z.read(member).decode("utf-8-sig")
+                ids = re.findall(r"(?m)^\\id\s+([A-Z0-9]+)\b", text)
+                if len(ids) != 1:
+                    return None
+                book = book_codes.get(ids[0])
+                if book is None:
+                    continue  # The archive also contains non-canon and front matter.
+                if book in result:
+                    return None
+                chapters = {}
+                chapter = 0
+                last = 0
+                for match in marker.finditer(text):
+                    kind, first, end, suffix = match.groups()
+                    first = int(first)
+                    end = int(end) if end else first
+                    if first < 1 or end < first:
+                        return None
+                    if kind == "c":
+                        if end != first or suffix or first != chapter + 1:
+                            return None
+                        if chapter and not last:
+                            return None
+                        chapter, last = first, 0
+                        chapters[chapter] = 0
+                    else:
+                        if not chapter or first < last:
+                            return None
+                        last = end
+                        chapters[chapter] = max(chapters[chapter], end)
+                if not chapters or not all(chapters.values()):
+                    return None
+                result[book] = chapters
+        return result if set(result) == OSIS66 else None
+    except (OSError, ValueError, UnicodeError, zipfile.BadZipFile, RuntimeError):
+        return None
+
+
 def verse_index(repo=None, rel=None):
-    """{book: {chapter: highest verse}} from the held WEB verse index (data/canonical/scripture/passages/passages.jsonl), or None when the file is absent.
-    That index is English (WEB) versification only; see NON_WEB_VERSIFICATION."""
-    rel = rel or "data/canonical/scripture/passages/passages.jsonl"
-    path = os.path.join(repo or REPO, rel)
-    if path in _VERSE_INDEX:
-        return _VERSE_INDEX[path]
+    """Use the generated WEB index, or the pinned raw archive on a fresh checkout."""
+    root = repo or REPO
+    path = os.path.join(root, rel or "data/canonical/scripture/passages/passages.jsonl")
+    source = path if os.path.isfile(path) else os.path.join(root, "data/raw/bible/eng-web/usfm/eng-web_usfm.zip")
+    try:
+        st = os.stat(source)
+    except OSError:
+        return None
+    archive = os.path.join(root, "data/raw/bible/eng-web/usfm/eng-web_usfm.zip")
+    try:
+        raw = os.stat(archive)
+    except OSError:
+        return None
+    key = (source, st.st_size, st.st_mtime_ns, st.st_ctime_ns, raw.st_size, raw.st_mtime_ns, raw.st_ctime_ns)
+    if key in _VERSE_INDEX:
+        return _VERSE_INDEX[key]
     idx = None
     if os.path.isfile(path):
         idx = {}
@@ -145,7 +218,13 @@ def verse_index(repo=None, rel=None):
                 if b and isinstance(c, int) and isinstance(vs, int):
                     d = idx.setdefault(b, {})
                     d[c] = max(d.get(c, 0), vs)
-    _VERSE_INDEX[path] = idx
+    elif rel is None:
+        idx = _web_bounds(root)
+    if os.path.isfile(path) and idx != _web_bounds(root):
+        return None
+    if not idx or set(idx) != OSIS66 or sum(map(len, idx.values())) != 1189:
+        return None
+    _VERSE_INDEX[key] = idx
     return idx
 
 
@@ -164,7 +243,9 @@ def _osis_point_problem(ref, want, books, idx, bounded):
         return f"book {book!r} is not one of the 66"
     if ch < 1 or (vs is not None and vs < 1):
         return f"{ref!r} has a zero coordinate"
-    if bounded and idx is not None:
+    if bounded and not idx:
+        return f"{ref!r}: English verse index unavailable or incomplete"
+    if bounded:
         chs = idx.get(book, {})
         if ch not in chs:
             return f"{book} has no chapter {ch} in the held verse index"
