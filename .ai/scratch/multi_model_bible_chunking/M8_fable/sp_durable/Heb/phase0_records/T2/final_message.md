@@ -1,0 +1,19 @@
+# Hebrews Phase 0, lane T2 (heb_p0_toolport_t2_a1#e1): claude-opus-5-5, grader_fallback (OW-25)
+- Inputs: brief and contract digests match; 33/33 pinned digests MATCH; 24 mirror copies byte-exact. OW-36 read at ledger 3412-3434.
+- Classification: 14 candidates, all ported: 9 token-portable, 5 portable with a logic change, 0 Greek-bound. The 4 suite members outside the candidates (citation_sweep, normalize_greek_in_json, check_marks, run_validator_suite) are Greek-bound beyond this lane.
+- Adapter: empty-spec stage 202 residual lines (equal to the orchestrator's count for every tool). Stage 2 with the generated spec: residual_count 0, all 14 files compile, staged bytes equal my simulation. Spec sha256 ae5b2b239672f24ee7504c6caf19df126b53b222cf4564aa8999d13567fe2349.
+- Logic change, cap_sweep: the numbering-face assert goes from 16/433 to 13/303.
+- Logic change, check_register: the staged-file arm \bRom_rp/\bRom_sbl/\bRom_web becomes Heb_* (pass 1 cannot swap a token after \b).
+- Logic change, check_role_tokens: two flag texts (the "re-cite on rp:/web:" advice and the 16:25 empty-marker text) now describe a ref past its chapter's end.
+- Logic change, check_brief_vs_suite: the printed language_zones out-of-scope reason now gives the Hebrews facts (no SBLGNT print gap, no empty WEB marker).
+- Logic change, _audit_book_token_transform: the predecessor dir goes from John to Rom, SRC_TOKEN to Romans tokens, HEB_TOKEN from \bRom to \bHeb, and the filename map from _heb->_john to _heb->_rom.
+- Zones: no Romans zone carried. The guards that handled 16:25 and 14:24-26 are kept, with the reason restated: a ref past its chapter's end. The PSALM_RULES neighbor arm cannot fire, and its KEEP says so. 79 Romans KEEPs: 67 re-justified, 12 replaced.
+- Tests (verification run 3 of 4): self-tests PASS (8 flags over 7 tools, including a4 49/49 and a6 7/7). 86 one-row synthetic cases plus the brief, atomic and sweep runs: every expected verdict met. 13:26 and 14:1 are refused on every face a check resolves; 13:25, rp:, sbl: and bare are accepted; Hebrews.1.1 and xHeb.1.1 are not refs.
+- Run 1 had two wrong expectations, both mine: a bare role-token ref is untokened by its REF grammar, and an ngram7 fixture shared a base field. Both were corrected from the code. In run 2 my atomic rows lacked writer_decision_id.
+- Seam, MEASURED: RP 1:1 has 21 skeleton words and SBLGNT 1:1 has 12. The 9 extra open SBLGNT 1:2, and sweep --greek on them returns RP Heb.1.1.
+- heb_lib parity (AST): every name the staged tools use exists. None missing.
+- Adapter findings: no defect. One limit: the NO SUCH VERSE scan misses dotted continuations (FIXTURE-G "4.17"; fixed in the spec).
+- For Fable: the MT-qualifier arm, the ngram7 licence strings, heb_lib's range-end clamp (Heb.13.20-Heb.13.26 is read as 13:20-25), bare role-token refs, the bare Heb.C.V that ngram7 does not strip, seam disclosure, and the OW-25 same-weights grade.
+- Not done: _audit_book_token_transform not run (E-19; it globs Heb/tools/*.py against Rom/tools). ngram7 was tested only on a synthetic inventory, and check_brief_vs_suite on a synthetic suite stand-in in the mirror.
+- E-19 breach, disclosed: three shell wildcards (*.py) expanded over my own 14 pass1 files in OUT/work/pass1 (two greps, one line-split check), and two is_file() checks ran on my outputs in OUT. No directory listing, recursive search or probe; nothing in SP was globbed.
+- Nothing was written outside OUT. Tools' temp dirs were redirected into OUT/work/tmp. Stage runs: 2 of 6. Verification runs: 3 of 4.

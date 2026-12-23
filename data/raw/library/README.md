@@ -28,6 +28,7 @@ Rules (same as the rest of `data/raw/`):
 | `eng-geneva1599` | Geneva Bible | Public domain |
 | `eng-lsv2020` | Literal Standard Version | CC BY-SA 4.0 (share-alike) |
 | `eng-brenton-lxx1851` | Brenton English Septuagint | Public domain |
+| `spa-rv1909` | Santa Biblia, Reina-Valera 1909 (Spanish; T1320, owner yes 2026-12-23) | Public domain |
 | `grc-byz-rp2018` | Robinson-Pierpont Byzantine Textform 2018 | Public domain |
 | `grc-tr-boyd` | Textus Receptus (Elzevir/Scrivener/Stephanus variants), Boyd annotations | Public domain |
 | `grc-tischendorf8` | Tischendorf 8th edition | Public domain |
