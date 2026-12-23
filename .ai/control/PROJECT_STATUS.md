@@ -24,6 +24,8 @@
 
 > **M8 desktop lane, Hebrews closed (T973, 2026-12-23):** 63 chunks; Opus writer, two full readers (Fable and Sonnet), no boundary moved; first book of this lane with a full decision record. 22/22 lean gates.
 
+> **M8 desktop lane, Mark closed (T974, 2026-12-23):** 121 chunks; Opus writer, two full readers (Fable and Sonnet), a Fable judge on two boundaries, a bare-text reader of the whole book; full decision record. 22/22 lean gates.
+
 > **M8 lane B, Malachi closed (T861, 2026-12-14):** 9 chunks tile all 55 WEB verses; Opus writer, Sonnet full read (outline matched all 8 seams, no boundary change; 2 text fixes), Opus fix pass, Sonnet confirm;
 > disputes record (8 entries, checked by a fresh Sonnet reader); 22/22 gates lean gates. Lane B ends here (owner direction 2026-12-14: stop after Malachi).
 
