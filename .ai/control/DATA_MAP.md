@@ -33,7 +33,7 @@ Downstream data-plane artifacts consume upstream governance meaning; they do not
 
 ## Totals
 
-- Data files mapped: **315**
+- Data files mapped: **320**
 - Total data size: **800.4MB**
 - Total JSONL records: **847,201**
 - Schema contracts: **40**
@@ -341,6 +341,11 @@ Downstream data-plane artifacts consume upstream governance meaning; they do not
 | `data/candidate/source_catalog/manuscript_reliability/sqlite/manifest.yaml` | candidate | 2.9KB |  |
 | `data/candidate/source_catalog/manuscript_reliability/sqlite/schema.sql` | candidate | 11.6KB |  |
 | `data/candidate/source_catalog/manuscript_reliability/sqlite/seed_rows.jsonl` | candidate | 46.1KB | 37 |
+| `data/candidate/source_catalog/master_download_list/CODEX_PROMPT.md` | candidate | 1.8KB |  |
+| `data/candidate/source_catalog/master_download_list/GROK_PROMPT.md` | candidate | 2.5KB |  |
+| `data/candidate/source_catalog/master_download_list/README.md` | candidate | 4.4KB |  |
+| `data/candidate/source_catalog/master_download_list/image_text_pairs.csv` | candidate | 5.9KB |  |
+| `data/candidate/source_catalog/master_download_list/master_download_list.csv` | candidate | 406.6KB |  |
 | `data/candidate/source_catalog/primary_bible_witnesses/acquisition_manifest.yaml` | candidate | 1.2KB |  |
 | `data/candidate/source_catalog/primary_bible_witnesses/blocked_or_permission_needed.yaml` | candidate | 2.6KB |  |
 | `data/candidate/source_catalog/primary_bible_witnesses/external_asset_root_owner_authorization.yaml` | candidate | 982B |  |

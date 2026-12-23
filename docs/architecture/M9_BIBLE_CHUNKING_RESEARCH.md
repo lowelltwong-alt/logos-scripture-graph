@@ -2,17 +2,139 @@
 
 M9 is a research effort toward an open-source Bible knowledge graph. It develops passage candidates, retains their necessary context, and records competing interpretations and review decisions. It is an unfinished research build. The repository license and each source's terms govern reuse; open-source intent does not establish redistribution permission for every embedded layer.
 
-As of 2026-11-25, **63/66 Protestant Bible books are accepted as reviewed local research candidates, comprising 1,720 chunks. Three books remain and zero are scholar-ready.** The [canonical-order book index](M9_BOOK_INDEX.md) identifies the retained versions. Candidate acceptance is reversible and does not authorize production retrieval, public source release or canonical promotion. This documentation contains no raw candidate bundles.
+As of 2026-12-15, **All 66 Protestant Bible books have reversible local research candidate maps covering 1,789 units. Twenty-six books have passed the local decision-trail check, 40 remain open, and zero are scholar-ready.** The 2026-11-25 baseline was 63 reviewed local candidates covering 1,720 units. The next snapshot covered 65 books and 1,774 units, including eight provisional units for 1 Chronicles and 46 for 2 Chronicles. Ezra adds 15 provisional units. The [canonical-order book index](M9_BOOK_INDEX.md) identifies the retained versions. Candidate acceptance is reversible. Production retrieval, public source release, and canonical promotion await separate review. This documentation contains no raw candidate bundles.
 
-## Remaining books
+## Philemon decision-trail milestone
 
-The November 25, 2026 checkpoint and subsequent verified language review record partial progress for the three remaining books. The campaign is paused at this milestone.
+On 2026-12-14, Philemon became the first M9 book whose local decision trail passed the automatic check. The six selected units are indexed by their exact verse boundaries. The check matched their twelve native opening and closing source excerpts, fifteen hard-case groups, and ninety-six recorded dispute or appeal entries. Four planted faults were refused, including an omitted unit, an undocumented boundary reason, an omitted dispute, and a broken evidence pointer.
 
-- **1 Chronicles.** The controller verified 64 of 72 provisional alternative assessments against the saved readings and source contexts. Final merger comparisons, the whole-book rival and two boundary shifts remain open. The published totals exclude these working assessments.
-- **2 Chronicles.** The L016 language review covered 49 source and argument roles, 33 context fields, 257 dependency links and scoped applications, and 11 original-to-current function comparisons. The next passage review, L017, had 40 of 53 body roles verified. Delivery of those contexts to readers and book-level review remain open.
-- **Ezra.** Independent review verified five additional findings and open questions, including 78 recorded evidence frames. The review retained open questions about chapter 10. The whole-book strategy and its two-part rival remain under review.
+The review preserved all six selected spans and their live alternatives. The specialists retained possible emancipation as a qualified interpretation of the appeal to receive Onesimus. The letter leaves a legal change of status and its outcome open. The gate verifies the local decision trail and its evidence. The whole-Bible faithfulness review, scholarly qualification, production retrieval, and source release remain open.
 
-These counts measure different review tasks. The canonical-order book index counts a book and its chunks only after local acceptance.
+## Obadiah decision-trail milestone
+
+On 2026-12-14, Obadiah became the second book to pass the local decision-trail gate. The selected ranges are 1:1–9, 1:10–14, 1:15–16 and 1:17–21. The check verified the four native unit records, 11 hard-decision groups and their 17 recorded disputes or receiving-stage entries. The trail also preserves six linked source holds. The gate rejected a missing unit, a missing boundary reason, an omitted dispute and a broken pointer, then verified the restored saved files.
+
+The record preserves the genuine rival split after 1:18, which led the independent reviewer to assign medium confidence to 1:17–21. The source trail preserves the written and read forms at 1:11, the disputed drinkers and location at 1:16, and the native singular and separate WEB Classic plural rendering at 1:21. Source preference and open historical questions remain unresolved. The decision trail preserves accountable summaries of stated decisions, marks unrecorded historical details as unavailable and keeps the independent receiving result separate from the later private acceptance. The final 66-book faithfulness review, scholarly qualification, release and promotion remain pending.
+
+## 2 John decision-trail milestone
+
+On 2026-12-14, 2 John became the third book to pass the local decision-trail gate. The check verified three native units (1:1–3, 1:4–11 and 1:12–13), 22 hard-decision groups and exact evidence links. The separate command-and-love qualification at 1:5–6 remains indexed. The gate rejected a missing unit, a missing boundary reason, an omitted dispute and a broken pointer, then verified the restored files.
+
+The 6|7 split remains a documented alternative to the active 4–11 unit. The review corrected the chronology of the argument for the split and recorded why the joined unit remains. Fourteen documented Greek edition disagreements retain their readings alongside the separate WEB Classic alignment. Original reading, split delivery, scholarly review and release remain open.
+
+## 1 Chronicles decision-trail milestone
+
+On 2026-12-14, 1 Chronicles became the fourth book to pass the local decision-trail check. Eight provisional Hebrew anchor units, 203 hard decisions, and 89 contextual qualifications are linked to the campaign index. The independent check verified 49 literal language attachments and 17 written-and-read comparisons. WEB Classic remains a separate alignment witness.
+
+The review restored original arguments, actual escalation questions, and the documented effects of later changes. Two seam comparisons retain conditional local rulings and their strongest rivals. The gate rejected a missing unit, an undocumented boundary reason, an omitted dispute, and a broken pointer. The restored saved files passed. Nine original operations remain unapplied. Wider receiving, source selection, the whole-Bible faithfulness review, and release remain open.
+
+## 3 John decision-trail milestone
+
+On 2026-12-15, 3 John became the fifth book to pass the local decision-trail check. The check verified five units, 27 hard cases, ten edition disagreements, and 20 separately recorded contextual qualifications. An independent reviewer compared all 50 original alternatives and 37 qualified fields. The gate rejected a missing unit, a missing boundary reason, an omitted dispute, and a broken pointer, then reopened and verified the restored files.
+
+The split between 1:10 and 1:11 remains conditional on carrying complete 1:5–12 context on both witness axes and keeping the five separate edition-note sites with either entry. When those conditions cannot be met, retain the joined 1:9–12 unit with its positive context or use the whole-letter presentation. The source trail preserves SBLGNT’s numbered 1:15 and the unnumbered WEB Classic farewell within its 1:14 carrier. The edition disagreements, source limits, wider receiving, scholarly review, and release remain open.
+
+## Genesis decision-trail milestone
+
+On 2026-12-15, Genesis became the sixth book to pass the local decision-trail gate. The gate verified 55 selected units and 58 hard decisions. The independent review also retained 17 contextual dispositions separately from the hard-decision inventory. The saved files passed readback after four planted faults were rejected, covering a missing unit, a missing boundary reason, an omitted dispute and a broken pointer.
+
+The recorded review kept original positions separate from rivals that reviewers reported. A correction at Gen.47:31 preserved the literary reviewer’s preference for a wider unit and the later selection of the finer seam. Eleven restored language records preserve the supplied readings and the evidence for leaving them open. Those language decisions did not change the boundaries. OSHB and WEB Classic retain their separate source roles, and the final whole-Bible faithfulness review, actual receiving and release remain pending.
+
+## Exodus decision-trail milestone
+
+Exodus became the tenth book to pass the local decision-trail gate. The gate verified 21 selected units and 39 hard decisions, including exact opening and closing endpoints for all 21 units on both the OSHB and separate WEB Classic axes, for 84 endpoints in total. It rejected four planted faults covering a missing unit, a missing boundary reason, an omitted dispute and a broken evidence pointer.
+
+The trail records four historical changes in preferred literary boundaries. The selected 21-unit map remains as previously accepted for reversible local research. Thirteen language comparison cases preserve the competing evidence and leave the original readings open. Source questions, appeals, receiving, scholarly review and release remain open. Whole-Bible faithfulness review remains pending.
+
+## Ruth decision-trail milestone
+
+Ruth became the fourteenth book to pass the local decision-trail gate. The gate verified the original 11 selected units, 32 hard decisions, and 44 exact opening and closing endpoints across OSHB and WEB Classic. It rejected four planted faults covering a missing unit, a missing boundary reason, an omitted dispute and a broken evidence pointer.
+
+The trail records a provisional recommendation for two cuts alongside the original 11-unit map, which remains the selected map for reversible local research. The record distinguishes what the original authors and peers considered from the later corrections to technical evidence and canonical review. Questions about the sources and appeals remain open. Actual receiving, scholarly qualification, whole-Bible faithfulness review and release remain pending.
+
+## 2 Peter decision-trail milestone
+
+2 Peter became the fifteenth book to pass the local decision-trail gate. The gate verified six selected units and 13 hard decisions. It rejected four planted faults covering a missing unit, a missing boundary reason, an omitted dispute and a broken evidence pointer.
+
+The trail preserves 28 formal Greek comparisons and records the English translator note separately. The existing boundaries and assignment of verses to units remain in place for reversible local research. Source questions, appeals, actual receiving, scholarly qualification and release remain open. Whole-Bible faithfulness review remains pending. See the [2 Peter research summary](#2-peter) for the selected map and alternatives.
+
+## Titus decision-trail milestone
+
+Titus became the sixteenth book to pass the local decision-trail gate. The gate verified six selected units, 10 hard decisions, and 24 exact opening and closing endpoints across SBLGNT and WEB Classic. It rejected four planted faults covering a missing unit, a missing boundary reason, an omitted dispute and a broken evidence pointer.
+
+The trail preserves 22 Greek comparisons, a historical objection about wording, and two case-specific gaps in the record. The six selected units retain their original boundaries. Source questions, appeals, actual receiving, scholarly qualification and release remain open. Whole-Bible faithfulness review remains pending. See the [Titus research summary](#titus) for the selected map and alternatives.
+
+## Philippians decision-trail milestone
+
+Philippians became the seventeenth book to pass the local decision-trail gate. The gate verified nine selected units and 33 hard-decision groups covering 29 standalone hard sites, three focused reviews and one referral of the whole map. It also verified 36 exact opening and closing endpoints across SBLGNT and WEB Classic. It rejected four planted faults covering a missing unit, a missing boundary reason, an omitted dispute and a broken evidence pointer.
+
+The trail records a changed literary preference for a boundary at 3:17. The selected B-map1 keeps that turn inside a unit while preserving it for review. The boundaries of all nine selected units remain as previously accepted for reversible local research. The trail preserves 17 distinct Greek comparisons and three open source questions. Source and receiving holds, appeals, scholarly qualification and release remain open. Whole-Bible faithfulness review remains pending. See the [Philippians research summary](#philippians) for the selected map and alternatives.
+
+## 2 Thessalonians decision-trail milestone
+
+2 Thessalonians became the eighteenth book to pass the local decision-trail gate. The gate verified seven selected units and 34 hard-decision groups covering 26 difficult decisions between adjacent verses, seven scoped rulings and one referral of the whole letter. It also verified 28 exact opening and closing endpoints across SBLGNT and WEB Classic. It rejected four planted faults covering a missing unit, a missing boundary reason, an omitted dispute and a broken evidence pointer.
+
+The trail preserves the distinct rationales of two proposals that use the same boundaries, alongside 31 formal Greek comparisons. The selected boundaries remain in place for reversible local research. Source and receiving holds, appeals, scholarly qualification and release remain open. Whole-Bible faithfulness review remains pending. See the [2 Thessalonians research summary](#2-thessalonians) for the selected map and alternatives.
+
+## Galatians decision-trail milestone
+
+Galatians became the nineteenth book to pass the local decision-trail gate. The gate verified ten selected units, 63 hard-decision groups and 40 exact opening and closing endpoints across SBLGNT and WEB Classic. It rejected four planted faults covering a missing unit, a missing boundary reason, an omitted dispute and a broken evidence pointer.
+
+The trail records 29 edition comparison entries and four separate grammatical comparisons. The scope of Paul's speech at Antioch and the interpretation of the wording about faith remain open. The ten-unit map remains available for reversible local research. Source and receiving holds, appeals, scholarly qualification and release remain open. Whole-Bible faithfulness review remains pending. See the [Galatians research summary](#galatians) for the selected map and alternatives.
+
+## Colossians decision-trail milestone
+
+Colossians became the twentieth book to pass the local decision-trail gate. The gate verified 11 selected Greek units, 12 separate WEB Classic segments and 46 hard-decision groups covering 45 sites and one referral. It checked 46 opening and closing endpoint occurrences across 44 distinct source spans. It rejected four planted faults covering a missing unit, a missing boundary reason, an omitted dispute and a broken evidence pointer.
+
+The trail preserves 26 formal Greek comparisons. It distinguishes running text from documentary evidence even when both support the same historical assessment. The original selected boundaries remain in place for reversible local research. Source and receiving holds, appeals, scholarly qualification and release remain open. Whole-Bible faithfulness review remains pending. See the [Colossians research summary](#colossians) for the selected map and alternatives.
+
+## Ephesians decision-trail milestone
+
+Ephesians became the twenty-first book to pass the local decision-trail gate. The gate verified ten selected units and 42 hard decisions. It rejected four planted faults covering a missing unit, a missing boundary reason, an omitted dispute and a broken evidence pointer.
+
+The trail preserves the arguments for the selected map and the alternatives. The local review tracks speaker and addressee roles, source readings and the context required to interpret the boundaries. The ten-unit map remains available for reversible local research. Source and receiving holds, appeals, scholarly qualification and release remain open. Whole-Bible faithfulness review remains pending. See the [Ephesians research summary](#ephesians) for the selected map and alternatives.
+
+## 1 Timothy decision-trail milestone
+
+1 Timothy became the twenty-second book to pass the local decision-trail gate. The gate verified 12 selected Greek units and 46 hard decisions. The separate WEB Classic map also has 12 units. The gate rejected four planted faults covering a missing unit, a missing boundary reason, an omitted dispute and a broken evidence pointer.
+
+Independent review checked corrections to source attribution and the distinction between readings printed in the running text and evidence recorded in the apparatus. The selected map remains available for reversible local research. Source and receiving holds, appeals, scholarly qualification and release remain open. Whole-Bible faithfulness review remains pending. See the [1 Timothy research summary](#1-timothy) for the selected map and alternatives.
+
+## 2 Timothy decision-trail milestone
+
+2 Timothy became the twenty-third book to pass the local decision-trail gate. The gate verified 13 selected B-map1 units and 55 hard decisions. It rejected four planted faults covering a missing unit, a missing boundary reason, an omitted dispute and a broken evidence pointer.
+
+Independent review checked corrections to four historical attributions and two evidence links. The selected map remains available for reversible local research. Source and receiving holds, appeals, scholarly qualification and release remain open. Whole-Bible faithfulness review remains pending. See the [2 Timothy research summary](#2-timothy) for the selected map and alternatives.
+
+## 1 Thessalonians decision-trail milestone
+
+1 Thessalonians became the twenty-fourth book to pass the local decision-trail gate. The gate verified 15 selected units, 40 hard decisions and 60 opening and closing endpoint occurrences across SBLGNT and WEB Classic. It rejected four planted faults covering a missing unit, a missing boundary reason, an omitted dispute and a broken evidence pointer.
+
+The independent review checked three material attribution corrections and matched 191 source observations to 190 distinct propositions. The trail preserves the original review objections and records the later corrections with their own provenance. The selected boundaries remain in place for reversible local research. Source and receiving holds, appeals, scholarly qualification, release and canonical promotion remain open. Whole-Bible faithfulness review remains pending. See the [1 Thessalonians research summary](#1-thessalonians) for the selected map and alternatives.
+
+## 1 Peter decision-trail milestone
+
+1 Peter became the twenty-fifth book to pass the local decision-trail gate. The gate verified 14 selected units, 36 hard decisions and 56 opening and closing endpoint occurrences across SBLGNT and WEB Classic. It rejected four planted faults covering a missing unit, a missing boundary reason, an omitted dispute and a broken evidence pointer.
+
+The review resolved 31 attribution findings and kept all 13 original appeals visible. The selected map remains available for reversible local research. Source and receiving holds, scholarly qualification, release and canonical promotion remain open. Whole-Bible faithfulness review remains pending. See the [1 Peter research summary](#1-peter) for the selected map and alternatives.
+
+## Zephaniah decision-trail milestone
+
+Zephaniah became the twenty-sixth book to pass the local decision-trail gate. The gate verified 11 selected units, 14 hard decisions and 44 opening and closing endpoint occurrences across the separate OSHB and WEB Classic witnesses. It rejected four planted faults covering a missing unit, a missing boundary reason, an omitted dispute and a broken evidence pointer.
+
+The local trail preserves 13 open source readings. Independent review checked corrections to source attribution and how the ranked decision summary presents the evidence. The selection remains available for reversible local research. Scholarly qualification, actual receiving, source release, canonical promotion and whole-Bible faithfulness review remain pending. See the [Zephaniah research summary](#zephaniah) for the selected map and alternatives.
+
+## 2 Chronicles provisional map
+
+An independent check verified 46 provisional units for consecutive reading, covering 822 native and 822 separate WEB Classic occurrences in source order. The map joins two dedication passages and preserves wider and finer alternatives with their necessary context. The provisional selection is reversible. The full historical decision trail, scholarly review and actual receiving remain open.
+
+## Jude decision-trail milestone
+
+On 2026-12-15, Jude became the seventh book to pass the local decision-trail gate. The gate verified eight selected SBLGNT units and 22 hard decisions. It rejected four planted faults covering a missing unit, a missing boundary reason, an omitted dispute and a broken evidence pointer. The existing reversible selection stands. Unselected appeals, source and annotation questions, and actual receiving remain open. The [Jude research summary](#jude) describes the earlier witness-specific findings and their local scope.
+
+## Ezra provisional map
+
+An independent check verified Ezra’s reversible 15-unit A map for continuous reading, with explicit voices and required context. The map covers 280 numbered occurrences on the OSHB axis and 280 on the separately checked WEB Classic axis. The earlier comparison of the three original maps found agreement on 11 native seams and differences at 13, including the attachment of 4:24 and the transition at 7:27–28. Full decision-trail closure, source and annotation questions, appeals, and actual receiving remain open.
 
 ## Revelation
 
@@ -183,6 +305,10 @@ Three WEB-only addresses remain held for comparison. At 23:13–15 the receiver 
 
 ## Malachi
 
+Malachi became the eleventh book to pass the local decision-trail gate. The gate verified seven selected units, 24 hard decisions, and 28 opening and closing endpoints across the three-chapter OSHB and four-chapter WEB Classic witnesses. The trail preserves 36 recorded review events, six separately scoped canonical questions, and six language comparison records. The gate rejected four planted faults covering a missing unit, a missing boundary reason, an omitted dispute and a broken evidence pointer.
+
+The trail restores the original rationale from the frozen proposal. At 2:12, the review leaves open whether the Hebrew expresses a prayer or announces a sanction. The separate WEB Classic rendering uses an announced sanction. The existing boundary works with either Hebrew reading. The prior selection and witness coverage are preserved. Open readings, appeals, scholarly review, actual receiving and release remain pending, as does the whole-Bible faithfulness review.
+
 Malachi adds seven reviewed local chunks at canonical position 39. Six whole-book maps independently cover 55 numbered records on each witness. The Hebrew and WEB Classic chapter structures differ at the close. The preferred map requires 2:17–3:12 as context on both sides of its 3:6 boundary and retains the complete closing sequence for interpretation, Hebrew 3:13–24 and WEB 3:13–4:6. All six maps and their arguments remain available for review and appeal.
 
 An independent recheck confirmed that ordinary receiving restores the original cross-chapter counterargument, preserves two paragraph tokens in WEB 1:2 as layout evidence, and verifies the source bytes acquired for each tested request. It compared all 110 running records and 53 units across the six maps. Seven named scholarly holds remain, including the relation of the ending to its wider canonical context. The six auxiliary versification rows support address navigation only. Whole-Bible faithfulness review remains pending.
@@ -194,6 +320,8 @@ Zechariah adds 21 reviewed local chunks at canonical position 38. Six complete m
 The independent recheck verified corrections to speaker attribution in the horns and craftsmen vision, the crowning command, whose execution the passage leaves unstated, and access to the terminal map appeal. It also checked restoration of omitted source attributes and 44 authored stage-role fields across both witnesses. Seventeen auxiliary source rows remain available in their documented scope, and thirteen equal-label alignment cases remain held. The M9 candidate is reversible locally. Whole-Bible faithfulness review remains pending.
 
 ## Haggai
+
+Haggai became the eighth book to pass the local decision-trail gate. The gate verified five selected OSHB units and 11 hard decisions. It rejected four planted faults covering a missing unit, a missing boundary reason, an omitted dispute and a broken evidence pointer. The trail keeps the Hebrew written and read forms distinct and leaves the reading question open. It records the competing date attachments and preserves the two separate final speeches on the same day with shared context for interpretation. Source, appeal, scholarly, receiving and release holds remain open.
 
 Haggai adds five reviewed local chunks at canonical position 37. The candidate preserves 38 numbered records on each separate Hebrew and WEB Classic witness and six submitted whole-book maps. The preferred five-unit geometry keeps the narrated response at 1:12 distinct while requiring 1:1–15 on both sides of that boundary. The separately reported final messages preserve the shared date and require 2:10–23 for paired interpretation. The four- and three-unit alternatives remain available for review and appeal.
 
@@ -207,6 +335,10 @@ Independent receiving review verified 155 separately owned reviewer context entr
 
 ## Habakkuk
 
+Habakkuk became the thirteenth book to pass the local decision-trail gate. The gate verified six selected units, 38 hard decisions, and 24 exact opening and closing endpoints across OSHB and WEB Classic. It rejected four planted faults covering a missing unit, a missing boundary reason, an omitted dispute and a broken evidence pointer.
+
+The trail recovered the evidence for 35 links between documents and the review positions they support. One later comparison records a literary echo across the Hebrew and WEB Classic witnesses as context, separate from Hebrew reading variants. Seven boundary contrasts document implications of a single preference to read the whole book first. The frozen proposals and selected six-unit map retain their original boundaries. The trail records and independently checks the history of the technical WEB Classic repair. Witness coverage remains intact. Source questions, appeals, scholarly review, actual receiving and release remain open. Whole-Bible faithfulness review remains pending.
+
 Habakkuk adds six reviewed local chunks at canonical position 35. The research package keeps 56 numbered records on each separate Hebrew and WEB Classic witness, six submitted whole-book maps, and 22 groups of adjudicated local cases. The ordinary map follows shared boundaries from two proposals and retains the distinct evidence requirements of each. The finer 13-unit proposal and all alternate maps remain available for review and appeal.
 
 Six interpretive questions remain open, including speaker and referent attribution, the relationship between battle language and prayer, and the scope of the closing lines. The written and read evidence, translator notes, and WEB Classic wording retain distinct roles. One author reported incidental access to neighboring coordinate metadata. Review found no reliance on that metadata in the saved proposal. The review was limited to persisted evidence.
@@ -214,6 +346,8 @@ Six interpretive questions remain open, including speaker and referent attributi
 The independent recheck exercised 462 map-only appeal selections and verified complete current coverage on both witnesses. Controlled tests withheld affected original-evidence claims for missing or out-of-scope evidence and separately checked when verified copies remained available. Local acceptance remains reversible and the full-Bible faithfulness review is pending.
 
 ## Nahum
+
+Nahum became the ninth book to pass the local decision-trail gate. The gate verified eight selected OSHB units and 18 hard decisions. It rejected four planted faults covering a missing unit, a missing boundary reason, an omitted dispute and a broken evidence pointer. The trail records how two proposed boundaries changed during scholarly review. The selected map remains as previously accepted for reversible local research. Source questions, appeals, scholarly review, actual receiving and release remain open. Whole-Bible faithfulness review remains pending.
 
 Nahum adds eight reviewed local chunks at canonical position 34. The research package keeps 47 numbered records on each separate Hebrew and WEB Classic witness, six whole-book maps, 222 distinct source scopes and ten groups of adjudicated local cases.
 
@@ -231,6 +365,10 @@ An independent reviewer checked the exact alternate responses, linked ruling con
 
 ## Jonah
 
+Jonah became the twelfth book to pass the local decision-trail gate. The gate verified six selected units, 30 hard decisions, 24 exact opening and closing endpoints across OSHB and WEB Classic, and 64 recorded review events. It rejected four planted faults covering a missing unit, a missing boundary reason, an omitted dispute and a broken evidence pointer.
+
+The trail preserves the frozen seven-scene alternative alongside the later recommendation to read the first crisis as one unit with the required context. The selected six-unit map remains in use for reversible local research. The ending records three distinct sites, the opening of the plant question at 4:9, Jonah’s reply and its WEB layout cue within 4:9, and the start of the final divine speech at 4:10. Two WEB translation notes at 1:6 remain separate from the running text. These notes preserve translation alternatives, and the working Hebrew source remains unchanged. Source questions, appeals, scholarly review, actual receiving and release remain open. Whole-Bible faithfulness review remains pending.
+
 Jonah adds six reviewed local chunks at canonical position 32. The four-scene whole-book map and two mission panels remain available for navigation. The package preserves 48 numbered records on each separate Hebrew and WEB Classic witness, six whole-book maps and 96 directed evidence and context uses.
 
 The default keeps the first crisis and fish enclosure together, then makes the renewed mission, response, protest and outdoor comparison addressable. Competing maps retain different placements for prayer, the city's response and the final exchange. Questions about prayer timing and voice, speaker attribution and the ending remain open with their counterarguments and appeal conditions. Cross-witness numbering guides navigation within stated limits.
@@ -241,7 +379,7 @@ Independent receiving review confirmed the corrected word relationships around t
 
 Obadiah adds four reviewed local chunks at canonical position 31, with one whole-book frame and eight subordinate navigation units. It preserves 21 numbered records on each separate Hebrew and WEB Classic witness, six submitted maps and 89 directed dependencies. Equal verse numbers guide navigation, and the auxiliary WLC/KJV element contributes zero rows.
 
-The interpretation of prior drinkers and the location in 1:16 remain disputed. Verse 17 opens a restoration movement in the selected map, while competing joins and splits remain available for appeal. At 1:21, the object rendered singular in OSHB and plural in WEB Classic remains an edition difference. Historical identification and textual preference remain open.
+The interpretation of prior drinkers and the location in 1:16 remain disputed. Verse 17 opens a restoration movement in the selected map, while competing joins and splits remain available for appeal. At 1:21, OSHB gives a singular noun and WEB Classic uses a plural. Historical identification and textual preference remain open.
 
 Independent review required the local reader to carry the exact original evidence behind its emitted claims, including the roles and origin of nested quotations, rival ownership, the auxiliary count and specific documentary assertions. The corrected reader passed scoped tests of missing, stale and wrongly rebound evidence, unchanged sibling selections and byte-identical restoration. These checks establish reviewed local behavior in the tested scope. Scholarly and rights limits remain in force.
 
@@ -369,4 +507,4 @@ The [T610 architecture report](../../.ai/audits/reports/20260818-T610-public-ent
 
 Scholars, translators, textual critics, literary and historical researchers, theologians and graph engineers can contribute through the [repository contribution process](../../CONTRIBUTING.md) and [review workflow](../workflows/AGENT_COORDINATION_WORKFLOW.md). Identify the book, exact artifact revision, source coordinates, challenged claim or boundary, supporting evidence, strongest counterargument and proposed correction. Existing holds and alternatives are legitimate review targets; publication does not settle them.
 
-Start from the [repository README](../../README.md) and [AI table of contents](../../AI_TABLE_OF_CONTENTS.md). This project page links the [book index](M9_BOOK_INDEX.md) and the existing proposed [1 Corinthians status page](M9_1COR_RESEARCH.md), and includes the Job, Second Kings and Esther summaries. Those routes must be present together when integrated. Follow the [source-license policy](../../LICENSE_POLICY.md) for rights and attribution. Publication requires an independently reviewed, version-bound public surface, repository validation, CODEOWNER review and the applicable owner release decision. No complete 66-book, scholar-ready or production knowledge graph is qualified here.
+Start from the [repository README](../../README.md) and [AI table of contents](../../AI_TABLE_OF_CONTENTS.md). This project page links the [book index](M9_BOOK_INDEX.md) and the existing proposed [1 Corinthians status page](M9_1COR_RESEARCH.md), and includes the Job, Second Kings and Esther summaries. Those routes must be present together when integrated. Follow the [source-license policy](../../LICENSE_POLICY.md) for rights and attribution. Publication requires an independently reviewed, version-bound public surface, repository validation, CODEOWNER review and the applicable owner release decision. The 66-book candidate inventory supports local research. Whole-Bible biblical-faithfulness review, scholarly qualification, production retrieval, and canonical promotion remain pending. Source release also requires the applicable licensing and privacy review.

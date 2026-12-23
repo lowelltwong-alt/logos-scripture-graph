@@ -105,3 +105,7 @@
 ## Next agent instruction
 
 Read config/ontology/README.md, ADR-0012 and ADR-0013 first. Put domain terms in a pack, not the core. Read config/ontology/evaluation/custody/CODEX_REVIEW_RESPONSE.md before extending the custody graph; route every new query through answer_policy.py. Before trusting the custody graph, verify its needs_review edges against held sources. Add any new node class, predicate, facet axis or qualifier to ontology_core.yaml before using it anywhere, and run python scripts/validate_ontology_core.py. Do not register proposed predicates without an owner-gated task.
+
+## Integration follow-up · Codex · 2026-12-23
+
+Preserve current project status, phase-zero tasks and event histories alongside the T990 proposal. GitHub Actions will validate this revision. Check the run for its exact commit before merging. The owner retains the merge decision.
