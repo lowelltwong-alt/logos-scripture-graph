@@ -62,3 +62,7 @@ Owner: review and merge the T1050 pull request, or edit the picks first. Next ro
 - mode: build
 - updated_at: 2026-12-14T14:52:21+00:00
 - handoff_id: ef7f5cbe45baac79
+
+## Integration follow-up · Codex · 2026-12-23
+
+Preserve current handoff and roadmap history alongside the T1050 roster events. GitHub Actions will validate this revision. Check the run for its exact commit before merging. The owner retains the merge decision.
