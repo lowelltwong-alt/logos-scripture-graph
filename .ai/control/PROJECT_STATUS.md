@@ -8,6 +8,11 @@
 
 
 > **T1268 master list review (2026-12-15)** — Draft checkpoint with 698 prior IDs, 29 proposed gaps and 52 image–text records. See `data/candidate/source_catalog/master_download_list/CHANGES.md` for unresolved witnesses and rights checks. No source files acquired.
+
+> **T1901 archived gates (2026-12-09):** on the owner's choice, 68 one-off July 2026
+> packet, pilot, research-queue and multi-model ceremony validators are `archived` in
+> `.ai/control/validation_gate_lifecycle.yaml`. CI runs each only when a diff touches its
+> trigger paths; full and release runs still run all of them. The duplicate T411 entry is gone.
 > **T972 master download list (2026-12-15):** `data/candidate/source_catalog/master_download_list/`
 > holds one living list (698 items) of every manuscript image set, facsimile, Bible text, father,
 > theologian, lexicon and dataset the project wants to keep locally, merged from the photo-archive,
@@ -2316,3 +2321,14 @@ validator changed.
 
 > **T961 (2026-12-14):** Westcott-Hort 1881, Nestle 1904 and CNTR BHP added (25 library sources).
 > STEPBible TAHOT/TAGNT is kept on the owner's laptop, not in this public repository, at STEPBible's request not to repost copies.
+
+
+## T1901 archived one-off validation gates (2026-12-09)
+
+Status: complete, pending merge. Owner decision 2026-12-09 ("archive them, run only when
+touched"). 68 one-off July 2026 gates have status `archived` with an owner decision and
+trigger paths (each script, its tests, and the paths and helper scripts it reads). In
+`validate_all.py --ci-from` research runs they run only when the diff touches a trigger
+path. Local `validate_all.py`, `--require-generated-data`, strict CI and manual runs
+still run every gate. Chunk-quality, source, data, cross-repo and release gates stay
+active; 13 gates flagged for a closer look stay active. Nothing was deleted.
