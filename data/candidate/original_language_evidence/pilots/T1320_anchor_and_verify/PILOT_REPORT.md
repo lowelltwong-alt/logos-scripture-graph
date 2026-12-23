@@ -14,7 +14,7 @@
 The architecture works on all six passages. Every closed M8 chunk in them now has an exact,
 reproducible original-language token range, in OSHB for Hebrew and Aramaic and in both
 Robinson-Pierpont and SBLGNT for Greek. A deterministic triage sends 14 of 37 chunks for a second
-look, for named reasons. All 13 planted failures are caught. Four blind readers worked from the
+look, for named reasons. All 14 planted failures are caught. Four blind readers worked from the
 Hebrew, Aramaic or Greek alone, with no English and no M8 spans. At least one of them independently
 placed 28 of M8's 31 seams. The three unsupported seams are listed for review. Two findings change
 the plan (sections 4.1 and 4.2): WEB's Strong's tags are keyed to Hebrew verse numbers rather than
@@ -29,12 +29,12 @@ too blunt.
 | Token addresses | `anchors/<Book>.<edition>.tokens.jsonl` | 5,047 tokens in the lifted ranges; per token: address `ed:Book.c.v!nn`, NFC sha256, OSHB word id, language (hbo/arc from morphology), ketiv and qere hashes. No text stored |
 | WEB to MT verse crosswalk | `crosswalks/web_<Book>.oshb.verse_crosswalk.jsonl` | Whole books Gen, Ps, Dan, Joel: 4,424 WEB verses plus Psalm titles, word-precise segments |
 | WEB to Greek verse crosswalk | `crosswalks/web_<Book>.{rp,sbl}.verse_crosswalk.jsonl` | Rom, Phlm; typed `web_empty_marker` and `explicitly_absent_in_edition` rows |
-| RP to SBLGNT word crosswalk | `crosswalks/<Book>.rp_sbl.token_crosswalk.jsonl` | Rom: 6,805 same form, 180 different form in the same slot, 228 RP only, 70 SBLGNT only. Phlm: 321 / 8 / 11 / 5 |
+| RP to SBLGNT word crosswalk | `crosswalks/<Book>.rp_sbl.token_crosswalk.jsonl` | Rom: 6,805 same form, 178 different form in the same slot (pairs only inside one verse), 230 RP only, 72 SBLGNT only. Phlm: 321 / 8 / 11 / 5 |
 | Lift records | `lifts/<Book>.lift_records.jsonl` | 54 records (37 chunks; Greek chunks lifted into both editions), all `lifted_unverified`, with segments, languages and the M8 rationale hash |
 | Seam triage | `triage/seam_triage.jsonl` | 37 chunks: 23 clean, 14 re-examine |
 | Correspondence | `correspondence/Phlm.web.correspondence.jsonl` | 30 records (25 verse level, 5 unit level), all citing original-language tokens in both editions; 13 of 25 verses are marked `variant_dependent` because RP and SBLGNT differ there |
 | Second translations (added 2026-12-23) | `correspondence/Phlm.{bsb,rv1909}.correspondence.jsonl` | BSB 46 and RV1909 47 records: 25 verse, 16 edition-difference points, 5 reading units each, plus 1 extra-text record for RV1909. Attached straight to the Greek; no WEB text or record is used, and no BSB-to-RV1909 link is written (section 4.5) |
-| Validators | `tools/validate_pilot.py`, `fixtures/F01-F13` | 11 artifact checks GREEN; 13/13 planted failures RED; runs in about 1.7 s |
+| Validators | `tools/validate_pilot.py`, `fixtures/F01-F14` | 13 artifact checks GREEN; 14/14 planted failures RED; runs in about 1.7 s |
 | Blind calibration | `calibration/briefs`, `calibration/units`, `calibration/comparison.json` | 4 readers, 90 units, all tiling exactly |
 
 How the WEB to MT crosswalk is made: OSHB marks the word where a KJV-numbered verse begins wherever
@@ -163,7 +163,9 @@ F01 unresolved address · F02 Joel WEB 3:1 mapped to MT 3:1 · F03 Ps 51 without
 F04 Dan 2:1-4 labelled Hebrew only · F05 an SBLGNT word under an RP address · F06 a Spanish record
 whose only evidence is WEB · F07 a token dropped from tiling · F08 text asserted for SBLGNT Rom
 14:24 · F09 overlap plus gap · F10 an invented legacy rationale · F11 M9 named in a blind brief ·
-F12 edition hash drift · F13 a check that compares nothing.
+F12 edition hash drift · F13 a check that compares nothing · F14 an RP/SBLGNT "same slot" pair
+across a verse line (added after Codex review on PR 254 found two such pairs at Rom 2:16-17; the
+builder now pairs only inside one verse).
 
 One limitation is stated plainly. The note-honouring half of the crosswalk check uses the same OSHB
 notes the builder uses, so it catches altered or hand-made rows, not a misreading of the notes. The

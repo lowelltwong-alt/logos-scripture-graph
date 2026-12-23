@@ -108,6 +108,10 @@ def main():
 
     write("F13_zero_items.json", "zero_items", [],
           "A check that compares nothing must report RED, never GREEN.")
+    write("F14_slot_pair_across_verses.json", "token_slots",
+          [{"relation": "different_form_same_slot", "rp": "rp:Rom.2.16!17", "sbl": "sbl:Rom.2.17!01"}],
+          "Positional pairing across a verse line (RP Rom 2:16 last word with SBLGNT Rom 2:17 first "
+          "word) is not a shared slot and must fail. Found by Codex review on PR 254.")
     print(json.dumps({"status": "GREEN", "fixtures": len(list(FX.glob('F*.json')))}))
 
 

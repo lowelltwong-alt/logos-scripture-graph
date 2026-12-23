@@ -10,6 +10,8 @@ Checks (T1310 report section 10):
   addresses      every token address resolves in its pinned edition; a carried sha256 must match
   edition_pins   every input file sha256 in build_receipt.json matches the file on disk
   rebuild        build_pilot.py --check: every artifact reproduces byte for byte
+  token_slots    an RP/SBLGNT "different_form_same_slot" pair must sit in the same verse; a pair
+                 across a verse line is not a shared slot (Codex review on PR 254)
   correspondence_rebuild  build_correspondence.py --check reproduces the WEB, BSB and RV1909 records,
                  and each library archive still matches the sha256 in its source manifest
   tiling         a unit set covers each token of its verses exactly once (morphology irrelevant)
@@ -112,6 +114,19 @@ def check_rebuild():
         return 0, ["rebuild_tool_output_not_json"]
     errs = [] if out.get("status") == "GREEN" and p.returncode == 0 else [f"rebuild_differs:{out.get('differs')}"]
     return out.get("compared", 0), errs
+
+
+def check_token_slots(rows):
+    n, errs = 0, []
+    for r in rows:
+        if r.get("relation") != "different_form_same_slot":
+            continue
+        n += 1
+        va = r["rp"].split(":", 1)[1].split("!")[0]
+        vb = r["sbl"].split(":", 1)[1].split("!")[0]
+        if va != vb:
+            errs.append(f"slot_pair_crosses_verse:{r['rp']}~{r['sbl']}")
+    return n, errs
 
 
 def check_correspondence_rebuild():
@@ -285,6 +300,7 @@ def run_artifacts():
     report["edition_pins"] = check_edition_pins(receipt)
     report["rebuild"] = check_rebuild()
     report["correspondence_rebuild"] = check_correspondence_rebuild()
+    report["token_slots"] = check_token_slots(tokxw)
     report["language"] = check_language(lifts)
     report["legacy"] = check_legacy(lifts)
     # tiling: each book's lifted M8 units over the verses they cover, per edition
@@ -349,6 +365,8 @@ def run_fixture(fx):
         return check_blind_brief(inp)
     if c == "crosswalk":
         return check_crosswalk(inp["book"], inp["rows"])
+    if c == "token_slots":
+        return check_token_slots(inp)
     if c == "zero_items":
         return check_addresses(inp)
     raise ValueError(f"unknown check {c}")

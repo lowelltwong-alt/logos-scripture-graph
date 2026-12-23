@@ -164,6 +164,7 @@ def rp_sbl_tokens(book):
     rp, sb = L.rp_book(book)["verses"], L.sbl_book(book)["verses"]
     A = [(L.addr("rp", book, c, v, t["n"]), t["norm"]) for (c, v) in sorted(rp) for t in rp[(c, v)]]
     B = [(L.addr("sbl", book, c, v, t["n"]), t["norm"]) for (c, v) in sorted(sb) for t in sb[(c, v)]]
+    verse_of = lambda a: a.split(":", 1)[1].split("!")[0]
     sm = difflib.SequenceMatcher(a=[x[1] for x in A], b=[x[1] for x in B], autojunk=False)
     rows, ua, ub = [], [], []
     for tag, i1, i2, j1, j2 in sm.get_opcodes():
@@ -171,8 +172,13 @@ def rp_sbl_tokens(book):
             rows += [{"rp": A[i]["0"] if False else A[i][0], "sbl": B[j][0], "relation": "same_form"}
                      for i, j in zip(range(i1, i2), range(j1, j2))]
         elif tag == "replace" and (i2 - i1) == (j2 - j1):
-            rows += [{"rp": A[i][0], "sbl": B[j][0], "relation": "different_form_same_slot"}
-                     for i, j in zip(range(i1, i2), range(j1, j2))]
+            # Equal-length runs are paired by position only inside one verse. A pair that crosses a
+            # verse line is not shown to be the same slot, so both tokens stay unmatched.
+            for i, j in zip(range(i1, i2), range(j1, j2)):
+                if verse_of(A[i][0]) == verse_of(B[j][0]):
+                    rows.append({"rp": A[i][0], "sbl": B[j][0], "relation": "different_form_same_slot"})
+                else:
+                    ua.append(i); ub.append(j)
         else:
             ua += list(range(i1, i2)); ub += list(range(j1, j2))
     # relocation: runs of >= 5 unmatched tokens identical in both editions at different places

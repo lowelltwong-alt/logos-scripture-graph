@@ -37,7 +37,7 @@
 ## Validation run
 
 - command: python -I tools/build_pilot.py --check; python -I tools/build_correspondence.py --check; python -I tools/validate_pilot.py; python scripts/validate_task_scope.py --task-id T1320
-- result: GREEN; 13/13 planted failures caught
+- result: GREEN; 14/14 planted failures caught
 - failures: validate_all.py members that also fail on unchanged main (see PR)
 
 ## Known risks
