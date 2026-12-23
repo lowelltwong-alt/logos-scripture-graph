@@ -7,6 +7,8 @@
 **Active publication task:** -> **T612 COMPLETE, PENDING MERGE.** Status refreshed to `origin/main` at `10ec003e`. M9 is the lead research line (63/66 local candidates per `docs/architecture/M9_BOOK_INDEX.md`); M8 stands at 28/66 on main with John (29/66) waiting in PR 203. WEB licence terms confirmed by the owner 2026-12-09; John transcript census running on the orchestration workstation. The T610 line below is historical; PR 195 merged it.
 
 
+> **T1268 master list review (2026-12-15)** — Draft checkpoint with 698 prior IDs, 29 proposed gaps and 52 image–text records. See `data/candidate/source_catalog/master_download_list/CHANGES.md` for unresolved witnesses and rights checks. No source files acquired.
+
 > **T1901 archived gates (2026-12-09):** on the owner's choice, 68 one-off July 2026
 > packet, pilot, research-queue and multi-model ceremony validators are `archived` in
 > `.ai/control/validation_gate_lifecycle.yaml`. CI runs each only when a diff touches its
@@ -19,6 +21,8 @@
 
 > **M8 batch audit 2 (T862, 2026-12-14):** 22 lean books closed since audit 1; 182 rows sampled by judges independent of writer and reviewer;
 > 0 boundary defects; one continuation flag applied (Col 1:14/1:15, span kept).
+
+> **M8 desktop lane, Hebrews closed (T973, 2026-12-23):** 63 chunks; Opus writer, two full readers (Fable and Sonnet), no boundary moved; first book of this lane with a full decision record. 22/22 lean gates.
 
 > **M8 lane B, Malachi closed (T861, 2026-12-14):** 9 chunks tile all 55 WEB verses; Opus writer, Sonnet full read (outline matched all 8 seams, no boundary change; 2 text fixes), Opus fix pass, Sonnet confirm;
 > disputes record (8 entries, checked by a fresh Sonnet reader); 22/22 gates lean gates. Lane B ends here (owner direction 2026-12-14: stop after Malachi).

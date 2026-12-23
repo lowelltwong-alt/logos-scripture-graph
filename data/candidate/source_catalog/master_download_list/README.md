@@ -48,3 +48,39 @@ NAS archive root `01-Projects\Logos\staging\logos-archive\`:
 - `GROK_PROMPT.md` and `CODEX_PROMPT.md` - ready-to-paste prompts.
 
 Statuses were taken on 2026-12-15 from the download threads' last reports. Items marked "Downloaded? (verify)" were in a run that finished but whose per-item log isn't readable from here.
+
+## Review checks
+
+See [CHANGES.md](CHANGES.md) for the review and outstanding work. `Check terms` holds an uncertain rights decision for the owner. A status reports prior activity or a request, never permission to copy. A search result, host licence or historical public-domain claim alone cannot clear a specific file.
+
+In the pair table, `Witness` identifies the same manuscript, `Partial` covers only specific passages and `Edition` matches a printing or edition subject to the stated limits. `Candidate` needs verification. `Related edition` is for comparison only. A blank pair field means no match has been established here. Raw OCR alone counts as images. Citation estimates range from sustained verse-by-verse use (Very heavy) through frequent quotation (Heavy) to selective use (Moderate).
+
+Run this Python 3 check from the list directory with assertions enabled. Count parsed IDs in the public CSV. Before changing the expected totals or SHA-256, compare the added and removed IDs against the previous revision and document the changes. The digest covers sorted UTF-8 IDs separated by LF with no final newline.
+
+```python
+import csv, hashlib
+from pathlib import Path
+
+def read(name, width):
+    with Path(name + ".csv").open(encoding="utf-8-sig", newline="") as f:
+        header, *data = csv.reader(f, strict=True)
+    assert len(header) == width and all(len(row) == width for row in data)
+    return data
+
+def check(master, pairs):
+    ids = [r[0] for r in master]
+    assert len(ids) == len(set(ids)) == 727 and all(i.strip() == i and i for i in ids)
+    actual = hashlib.sha256("\n".join(sorted(ids)).encode()).hexdigest()
+    assert actual == "8ced0a9a4e60573bd7740dee9886f3654b66bd9b35a38d90560b51f9ce429b98", actual
+    assert len(pairs) == len({r[0] for r in pairs}) == 52
+    index = {r[0]: r for r in master}
+    for r in master:
+        assert r[6] in ("", "Very heavy", "Heavy", "Moderate"), r[0]
+    for p in pairs:
+        for col, kind in [(1, "Images"), (3, "Machine-readable text")]:
+            for key in p[col].split("; "):
+                assert index[key][3] in (kind, "Images + text"), (p[0], key)
+    print(len(ids), "unique IDs,", len(pairs), "pair records")
+
+check(read("master_download_list", 19), read("image_text_pairs", 7))
+```

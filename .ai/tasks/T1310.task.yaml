@@ -1,0 +1,40 @@
+id: T1310
+phase: phase_4
+title: M8 original-language grounding and multilingual alignment audit (report only)
+mode: research
+status: complete_pending_merge
+owner: claude
+branch: claude/project-thread-qlnma0
+base_ref: origin/main
+summary: 'Measures what Hebrew, Aramaic and Greek sources M8 holds and actually uses, whether chunks carry original-language spans, and how alignment, variants and versification are represented; evaluates options A-D and proposes an architecture, a pilot, validation with planted failures and a specialist workflow. Changes no chunk, rule, source or validator.'
+scope:
+  allowed_paths:
+  - .ai/tasks/T1310.task.yaml
+  - .ai/handoffs/T1310/
+  - .ai/control/handoff_ledger.jsonl
+  - .ai/control/roadmap_events.jsonl
+  - .ai/control/DATA_MAP.md
+  - docs/audits/T1310/
+  - .ai/tasks/T1320.task.yaml
+  - .ai/handoffs/T1320/
+  - data/candidate/original_language_evidence/pilots/T1320_anchor_and_verify/
+  - data/raw/library/spa-rv1909/
+  - data/raw/library/README.md
+  - data/candidate/source_catalog/bible_source_library_catalog.yaml
+  - docs/decisions/T1320_RV1909_OWNER_DECISION.md
+  forbidden_paths:
+  - .ai/control/MASTER_CONTEXT.md
+  - data/raw/bible/
+  - data/raw/original_language/
+  - data/raw/crossrefs/
+  - data/raw/lexicon/
+  - .ai/scratch/multi_model_bible_chunking/M8_fable/book_chunks/
+  - .ai/scratch/multi_model_bible_chunking/M9_*/
+acceptance_criteria:
+- Every coverage number in the report is produced by the committed measurement script or cites the file it was read from.
+- The report distinguishes possessing a source from using it, and consulting from independently evaluating.
+- No M9 boundary decision is read, quoted or summarised.
+- No existing M8 chunk, method, gate or source commitment is changed.
+required_handoff: .ai/handoffs/T1310/handoff.md
+created_at: '2026-12-16'
+updated_at: '2026-12-16'

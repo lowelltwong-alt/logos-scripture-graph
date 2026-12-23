@@ -1,0 +1,14 @@
+# Lane T4 (heb_p0_toolkit_t4_a1#e1): Hebrews toolkit generator + selfcheck ported; no hard stop
+claude-opus-5-5, grader_fallback (OW-25). Brief sha 1edc6d91...b811 verified; all 44 pinned digests matched; mirror byte-exact (38 files).
+Outputs in OUT: gen_toolkit_heb.py d8e749aeee60, _toolkit_selfcheck.py d62aa1fd3949, TOOLKIT.md 2c60ebd4d24d (282 lines, LF), report.json.
+Runs: generator 2 of 6 (both exit 0). Selfcheck 3 of 5: run 1 RED on 3 E-65 floor hits, each a lineage or non-figure context, exempted by exact context (8 entries); run 2 GREEN, full 132/132 and --artifacts-only 102/102 (it skips exactly the 30 toolkit checks).
+Broken copies (verse total, allocation seam, inserted 433): each exit 1, RED on exactly the targeted pin.
+Verified from bytes: 303 vv / 13 ch, identity, 0 zones; allocation seams re-derived by LCS = inventory (1:1|1:2 +9, 3:9|3:10 +1, 12:22|12:23 +1); 7:21|7:22 a tie (gain 0); 0 Hebrew code points; 0 U+037E (both NFC; question mark U+003B); RP elision U+2019, SBLGNT U+02BC.
+FINDINGS for the orchestrator:
+1. heb_device_inventory.json `inputs` records tools/heb_lib.py as da23847961f4..., but the pinned bytes are ff6556db34fc...; heb_lib cites gaps.G3, so it was amended after the inventory. Declared in AMENDED_AFTER_INVENTORY. The installed selfcheck is RED unless SP/Heb/tools/heb_lib.py.pre_da23847961f4 exists with that digest (E-44). The mirror runs declared it unread.
+2. check_atomic_isolation.py (review_scope.json) and _test_marks_tools_heb.py --manifest write through write_text with no newline argument, so on Windows they write CRLF (E-73). The toolkit says so.
+3. The mirror read 1 of 38 E-65 predecessor sources (Rom/tools/TOOLKIT.md; the rest were declared unread, not opened). An installed run reads them all, so expect more lineage hits, e.g. 'John 879/878' in _adapt_tools_heb_spec_t3.py. Exempt or fix them before install.
+Port changes: `--absent-ok NAME` now leaves the named file unopened (E-19); `--pred-root DIR` is new. The inventory's clean claim-arm list has 8 families and citation_sweep arms 7 (PISTEI left unarmed); the generator now asserts subset plus the reason in the code, not equality.
+E-65 blind spots, measured on the mirror's sources: 10 Romans integers below 100 are not Hebrews integers, and a threshold of 10 would hit Hebrews' own figures in 8 files (so not fixed); 0 integers of 100 or more removed as Hebrews integers; 0 non-integers in the sources. None fixed; the floor-design question is routed to Fable's end review.
+Install: copy the two .py files into SP/Heb/tools, run gen_toolkit_heb.py there to write TOOLKIT.md, then run the selfcheck with neither --pred-root nor --absent-ok.
+E-19: I ran no listing, no glob and no existence check; every file was opened by exact path. No git, no receipt, no registry; I wrote only in OUT.
