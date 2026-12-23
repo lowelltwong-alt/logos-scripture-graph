@@ -7,6 +7,13 @@
 **Active publication task:** -> **T612 COMPLETE, PENDING MERGE.** Status refreshed to `origin/main` at `10ec003e`. M9 is the lead research line (63/66 local candidates per `docs/architecture/M9_BOOK_INDEX.md`); M8 stands at 28/66 on main with John (29/66) waiting in PR 203. WEB licence terms confirmed by the owner 2026-12-09; John transcript census running on the orchestration workstation. The T610 line below is historical; PR 195 merged it.
 
 
+> **T1268 master list review (2026-12-15)** — Draft checkpoint with 698 prior IDs, 29 proposed gaps and 52 image–text records. See `data/candidate/source_catalog/master_download_list/CHANGES.md` for unresolved witnesses and rights checks. No source files acquired.
+
+> **T1901 archived gates (2026-12-09):** on the owner's choice, 68 one-off July 2026
+> packet, pilot, research-queue and multi-model ceremony validators are `archived` in
+> `.ai/control/validation_gate_lifecycle.yaml`. CI runs each only when a diff touches its
+> trigger paths; full and release runs still run all of them. The duplicate T411 entry is gone.
+
 > **T990 Codex review response (2026-12-15):** the Codex second review of the custody pack was reproduced; its baseline and evidence-integrity defects (manufactured support, pending bodies as credentials, identity substitution, inferred church acts, unbound quotes, order-dependent answers) are closed and Fable-checked. See `config/ontology/evaluation/custody/CODEX_REVIEW_RESPONSE.md`.
 
 > **T990 custody pack (2026-12-14):** a first ontology pack for transmission, doctrine history and schisms (23 classes, 51 predicates), required source citation and custody (`SourceCopy`, `scripts/validate_source_provenance.py`), 28 data-free crosswalk adapters, and a 616-node test graph. See ADR-0013.
@@ -30,6 +37,8 @@
 
 > **M8 batch audit 2 (T862, 2026-12-14):** 22 lean books closed since audit 1; 182 rows sampled by judges independent of writer and reviewer;
 > 0 boundary defects; one continuation flag applied (Col 1:14/1:15, span kept).
+
+> **M8 desktop lane, Hebrews closed (T973, 2026-12-23):** 63 chunks; Opus writer, two full readers (Fable and Sonnet), no boundary moved; first book of this lane with a full decision record. 22/22 lean gates.
 
 > **M8 lane B, Malachi closed (T861, 2026-12-14):** 9 chunks tile all 55 WEB verses; Opus writer, Sonnet full read (outline matched all 8 seams, no boundary change; 2 text fixes), Opus fix pass, Sonnet confirm;
 > disputes record (8 entries, checked by a fresh Sonnet reader); 22/22 gates lean gates. Lane B ends here (owner direction 2026-12-14: stop after Malachi).
@@ -2328,3 +2337,14 @@ validator changed.
 
 > **T961 (2026-12-14):** Westcott-Hort 1881, Nestle 1904 and CNTR BHP added (25 library sources).
 > STEPBible TAHOT/TAGNT is kept on the owner's laptop, not in this public repository, at STEPBible's request not to repost copies.
+
+
+## T1901 archived one-off validation gates (2026-12-09)
+
+Status: complete, pending merge. Owner decision 2026-12-09 ("archive them, run only when
+touched"). 68 one-off July 2026 gates have status `archived` with an owner decision and
+trigger paths (each script, its tests, and the paths and helper scripts it reads). In
+`validate_all.py --ci-from` research runs they run only when the diff touches a trigger
+path. Local `validate_all.py`, `--require-generated-data`, strict CI and manual runs
+still run every gate. Chunk-quality, source, data, cross-repo and release gates stay
+active; 13 gates flagged for a closer look stay active. Nothing was deleted.

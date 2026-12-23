@@ -73,7 +73,7 @@ cannot tell agents apart. Mark the agent in two places:
    ```text
    Add T620 handoff convention
 
-   Agent: codex (gpt-5-codex)
+   Agent: codex (gpt-6.2-sol)
    Task: T620
    ```
 

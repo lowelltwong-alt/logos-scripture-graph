@@ -7,8 +7,8 @@
   recommendation); a human approves. Profiles + security tiers are human-gated.
 -->
 
-**Last reviewed:** 2026-06-04
-**Re-evaluate by:** 2026-07-04 (monthly cadence)
+**Last reviewed:** 2026-12-14
+**Re-evaluate by:** 2027-01-14 (monthly cadence)
 **Routing policy:** `config/agents/model_routing.yaml`
 
 > Model version names move fast and are not all verifiable from inside the repo.
@@ -21,16 +21,27 @@
 
 | Profile | Primary | Backup | Notes |
 |---------|---------|--------|-------|
-| **reasoner** | Claude Opus 4.8 (weekly architecture auditor) | GPT reasoning-class (o-series) | architecture, ADRs, schema design, canon/literary judgment, weekly chunking-error deep dives |
-| **executor** | Codex-class / fast coding model (daily integrator) | Claude Sonnet-class | bounded impl, tests, audits, daily prep-branch integration |
-| **orchestrator** | Claude Haiku-class / small fast model | any cheap model | triage, summarization, doc chores |
+| **reasoner** | Claude Fable 5.2 or Claude Opus 5.5 | GPT-6.3 Astra | architecture, ADRs, schema design, canon/literary judgment, weekly chunking-error deep dives |
+| **executor** | GPT-6.2 Sol in Codex | Claude Sonnet 5.5 | bounded impl, tests, audits, prep-branch integration |
+| **orchestrator** | Claude Haiku 5.5 | GPT-6 Luna | triage, summarization, doc chores |
 
 Domain reviewers (human or reasoner-profile + human): biblical-literature, Hebrew,
 Greek reviewers per `config/agents/agent_roles.yaml` for canon / chunking policy / gold sets.
 
-**Multi-agent cadence (T420):** executor-profile Codex runs daily integrator review on prep branches;
-reasoner-profile Claude Opus 4.8 runs weekly architecture and chunking-error audits. See
-`.ai/control/multi_agent_review_cadence.yaml`.
+**Different models for writer and reviewer.** The M8 lean per-book process (T680) needs the
+independent full-read reviewer to run on a different model than the writer. Pick the pair from
+the reasoner and executor rows; record the exact model in the commit trailer and the handoff.
+
+**Multi-agent cadence (T420):** the daily integrator review runs on the executor profile and the
+weekly architecture and chunking-error audit runs on the reasoner profile. See
+`.ai/control/multi_agent_review_cadence.yaml`. That file and the T410 escalation policy still name
+Claude Opus 4.8; read those mentions as "the rostered reasoner model".
+
+**Sources for this review (read 2026-12-14):** Anthropic model deprecations page
+(<https://platform.claude.com/docs/en/about-claude/model-deprecations>) and OpenAI Codex models
+page (<https://learn.chatgpt.com/docs/models>). GPT-5.5 was retired from Codex on 2026-10-14 and
+GPT-5.6 Sol and Terra auto-switch on 2026-12-23. No fixed-task bench (checklist step 3) was run
+for this review; the picks follow vendor documentation and what recent tasks in this repo used.
 
 ---
 
@@ -54,7 +65,7 @@ candidate trust zone) applies to **every** provider regardless of tier.
 (pipelines, scripts, CI, schemas, config, data/raw, .ai/control — also require human CODEOWNER review)
 
 - Anthropic (Claude)
-- OpenAI (GPT / o-series / Codex)
+- OpenAI (GPT / Codex)
 - Google (Gemini)
 
 ### Approved for GENERAL surfaces only
@@ -101,3 +112,4 @@ Run on/after the **Re-evaluate by** date (human or web-enabled agent):
 | Date | Change | By |
 |------|--------|----|
 | 2026-06-04 | Initial roster + tiered provider allowlist; monthly cadence | claude-opus-4.8 (proposed) / @lowelltwong-alt (policy owner) |
+| 2026-12-14 | Roster refreshed to current Claude 5 and GPT-6 models; review was five months overdue (T1050) | claude-fable-5-2 (proposed) / @lowelltwong-alt (policy owner) |
