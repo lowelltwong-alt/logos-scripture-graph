@@ -1,0 +1,41 @@
+# Fills for provenance fields a source manifest lacks (T990).
+#
+# Keyed by manifest path. Allowed fields: publisher, attribution, download_url,
+# license_url, citation. Each carries its basis and task_id. A fill may only supply
+# a field the manifest does not have; scripts/validate_source_provenance.py fails
+# on an override, a stale fill or a missing manifest. Every value below is taken
+# from the manifest's own text, stated in basis; nothing comes from outside.
+object_type: source_provenance_supplement
+schema_version: source_provenance_supplement.v1
+task_id: T990
+entries:
+  data/raw/original_language/greek/cntr_sr/source_manifest.yaml:
+    publisher:
+      value: Center for New Testament Restoration
+      basis: "The manifest's attribution names 'Alan Bunning and the Center for New Testament Restoration'; its repository field is Center-for-New-Testament-Restoration/SR."
+      task_id: T990
+  data/raw/original_language/greek/sblgnt/source_manifest.yaml:
+    publisher:
+      value: Society of Biblical Literature and Logos Bible Software
+      basis: "The manifest's attribution reads 'SBL Greek New Testament, Society of Biblical Literature and Logos Bible Software.'; its repository field is LogosBible/SBLGNT."
+      task_id: T990
+  data/raw/original_language/greek/ugnt/source_manifest.yaml:
+    publisher:
+      value: unfoldingWord
+      basis: "The manifest's title and attribution read 'unfoldingWord Greek New Testament'; its repository field is unfoldingWord/Unlocked-Greek-New-Testament."
+      task_id: T990
+  data/raw/original_language/hebrew/openscriptures_oshb/source_manifest.yaml:
+    publisher:
+      value: Open Scriptures Hebrew Bible Project
+      basis: "The manifest's attribution reads 'Open Scriptures Hebrew Bible Project; text based on the Westminster Leningrad Codex.'; its repository field is openscriptures/morphhb."
+      task_id: T990
+  data/raw/original_language/hebrew/tanach_us_uxlc/source_manifest.yaml:
+    publisher:
+      value: Tanach.us Inc.
+      basis: "The manifest's attribution reads 'Unicode/XML Leningrad Codex: UXLC 2.5 (27.6), Tanach.us Inc., West Redding, CT, USA, Apr 2026.'; its source_url is on tanach.us."
+      task_id: T990
+  data/raw/bible/eng-web/source_manifest.yaml:
+    attribution:
+      value: World English Bible Classic, eBible.org
+      basis: "Built from the manifest's own title ('World English Bible Classic') and publisher ('eBible.org'); the manifest has no attribution field."
+      task_id: T990

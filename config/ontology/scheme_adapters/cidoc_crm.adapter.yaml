@@ -1,0 +1,60 @@
+# CIDOC Conceptual Reference Model adapter (T990). Data-free.
+# Maps CRM 7.1 classes (E) and properties (P) onto core and custody pack terms. Class and
+# property numbers are standard; not re-fetched this session. Direction notes matter: several
+# CRM properties run opposite to ours.
+object_type: logos_scheme_adapter
+schema_version: logos_scheme_adapter.v1
+namespace: cidoc_crm
+title: "CIDOC Conceptual Reference Model"
+discipline: digital_humanities
+steward: "CIDOC CRM Special Interest Group (ICOM)"
+source:
+  url: "https://cidoc-crm.org"
+  version: "unpinned; pin 7.1.x at intake"
+  licence: "CC-BY-4.0"
+  sha256: null
+  citation: "CIDOC CRM Special Interest Group (ICOM). CIDOC Conceptual Reference Model. https://cidoc-crm.org (unpinned; pin 7.1.x at intake)"
+  retrieved_at: null
+verification:
+  upstream_checked: false
+  checked_at: null
+  method: "Not re-fetched this session. Terms are from a stable published standard, drafted from recall of it; confirm at intake."
+status: proposed
+non_authorizing: true
+imports_data: false
+licence_lane: 1
+mappings:
+  - {external_term: "E5", external_label: "Event", core_term: Event, core_kind: node_class, match_type: exact_match, mapping_status: mapped, rationale: "Same class."}
+  - {external_term: "E10", external_label: "Transfer of Custody", core_term: CustodyEvent, core_kind: node_class, match_type: narrow_match, mapping_status: mapped, rationale: "Custody event."}
+  - {external_term: "E8", external_label: "Acquisition", core_term: CustodyEvent, core_kind: node_class, match_type: narrow_match, mapping_status: partial, rationale: "CRM separates title from custody."}
+  - {external_term: "E9", external_label: "Move", core_term: CustodyEvent, core_kind: node_class, match_type: narrow_match, mapping_status: mapped, rationale: "Custody event of type moved."}
+  - {external_term: "E12", external_label: "Production", core_term: CustodyEvent, core_kind: node_class, match_type: narrow_match, mapping_status: mapped, rationale: "Custody event of type copied."}
+  - {external_term: "E11", external_label: "Modification", core_term: CustodyEvent, core_kind: node_class, match_type: narrow_match, mapping_status: mapped, rationale: "Custody event such as corrected or bound."}
+  - {external_term: "E22", external_label: "Human-Made Object", core_term: Artifact, core_kind: node_class, match_type: close_match, mapping_status: mapped, rationale: "Physical man-made object."}
+  - {external_term: "E21", external_label: "Person", core_term: Person, core_kind: node_class, match_type: exact_match, mapping_status: mapped, rationale: "Same class."}
+  - {external_term: "E74", external_label: "Group", core_term: PeopleGroup, core_kind: node_class, match_type: exact_match, mapping_status: mapped, rationale: "Same class."}
+  - {external_term: "E39", external_label: "Actor", core_term: Agent, core_kind: node_class, match_type: close_match, mapping_status: partial, rationale: "Our Agent includes divine and spiritual beings."}
+  - {external_term: "E53", external_label: "Place", core_term: Place, core_kind: node_class, match_type: exact_match, mapping_status: mapped, rationale: "Same class."}
+  - {external_term: "E52", external_label: "Time-Span", core_term: Period, core_kind: node_class, match_type: close_match, mapping_status: partial, rationale: "Needs a chronology."}
+  - {external_term: "E73", external_label: "Information Object", core_term: Work, core_kind: node_class, match_type: broad_match, mapping_status: mapped, rationale: "CRM class is broader than a Work."}
+  - {external_term: "E36", external_label: "Visual Item", core_term: ManuscriptImage, core_kind: node_class, match_type: broad_match, mapping_status: mapped, rationale: "CRM class is broader than one image."}
+  - {external_term: "E78", external_label: "Curated Holding", core_term: Repository, core_kind: node_class, match_type: related_match, mapping_status: needs_review, rationale: "A collection, not necessarily an institution."}
+  - {external_term: "P30", external_label: "transferred custody of", core_term: actsOn, core_kind: predicate, match_type: exact_match, mapping_status: mapped, rationale: "Custody event acts on the object."}
+  - {external_term: "P29", external_label: "custody received by", core_term: transfersTo, core_kind: predicate, match_type: exact_match, mapping_status: mapped, rationale: "New holder."}
+  - {external_term: "P22", external_label: "transferred title to", core_term: transfersTo, core_kind: predicate, match_type: close_match, mapping_status: partial, rationale: "Title is not custody."}
+  - {external_term: "P50", external_label: "has current keeper", core_term: keptAt, core_kind: predicate, match_type: close_match, mapping_status: mapped, rationale: "Ours is time-indexed."}
+  - {external_term: "P49", external_label: "has former or current keeper", core_term: keptAt, core_kind: predicate, match_type: close_match, mapping_status: mapped, rationale: "Ours is time-indexed."}
+  - {external_term: "P46", external_label: "is composed of", core_term: isComponentOf, core_kind: predicate, match_type: exact_match, mapping_status: mapped, rationale: "Inverse direction: CRM runs whole to part, ours part to whole."}
+  - {external_term: "P128", external_label: "carries", core_term: transmitsWork, core_kind: predicate, match_type: close_match, mapping_status: mapped, rationale: "An object carries an information object."}
+  - {external_term: "P62", external_label: "depicts", core_term: depicts, core_kind: predicate, match_type: close_match, mapping_status: mapped, rationale: "Image depicts a thing."}
+  - {external_term: "P7", external_label: "took place at", core_term: locatedAt, core_kind: predicate, match_type: exact_match, mapping_status: mapped, rationale: "Same relation."}
+  - {external_term: "P4", external_label: "has time-span", core_term: datedTo, core_kind: predicate, match_type: close_match, mapping_status: partial, rationale: "Needs a chronology."}
+  - {external_term: "P11", external_label: "had participant", core_term: participatesIn, core_kind: predicate, match_type: exact_match, mapping_status: mapped, rationale: "Inverse direction."}
+  - {external_term: "P14", external_label: "carried out by", core_term: copiedBy, core_kind: predicate, match_type: broad_match, mapping_status: partial, rationale: "Broader than copying."}
+  - {external_term: "P107", external_label: "has current or former member", core_term: memberOf, core_kind: predicate, match_type: exact_match, mapping_status: mapped, rationale: "Inverse direction."}
+unmapped_terms:
+  - {external_term: "P28", external_label: "custody surrendered by", reason: "Possible gap in our custody predicates."}
+  - {external_term: "E42", external_label: "Identifier", reason: "Handled by external_ids node property."}
+  - {external_term: "E13", external_label: "Attribute Assignment", reason: "Matches our edge-with-claimant pattern, not a class."}
+  - {external_term: "P67", external_label: "refers to", reason: "Vague; would only map to a banned vague verb."}
+  - {external_term: "E6", external_label: "Destruction", reason: "No custody event type for it yet."}

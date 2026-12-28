@@ -12,7 +12,7 @@
 - agent_name: claude (writer claude-opus-5-5; blind full readers claude-fable-5-2 and claude-sonnet-5-5; judge claude-fable-5-2; confirm, record, find-test and bare-text readers claude-sonnet-5-5)
 - mode: build
 - stage: final
-- updated_at: 2026-12-23T19:50:44+00:00
+- updated_at: 2026-12-28T23:53:22+00:00
 - handoff_id: 897a15f34f728a77
 
 ## Files read
@@ -37,7 +37,7 @@
 
 ## Validation run
 
-- command: `lean_close_book.py --book Mark --lane desktop --close`, in a plain copy of `main` at 106ffe8d5ccd
+- command: `lean_close_book.py --book Mark --lane desktop --close`, in a plain copy of `main` at b07806158065
 - result: 22/22 gates
 - the closer met 22 of 22 gates in a plain copy of `main` plus these files
 - two fresh readers passed all 92 rows they were given: the 64 that were changed, their neighbours, and any row where a change was refused

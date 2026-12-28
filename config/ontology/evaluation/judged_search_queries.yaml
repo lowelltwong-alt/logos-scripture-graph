@@ -1,0 +1,366 @@
+# Judged query set for the G4 search evaluation. Written 2026-12-10 by the evaluator
+# (Claude, from Bible knowledge) BEFORE running any system, then each gold verse was
+# printed from the WEB text and checked (see verify_gold.py output; fixes noted in
+# check_note). Not reviewed by a second judge.
+#
+# Fields
+#   id, derived_from (use case id), query (verbatim unless edit_note says otherwise)
+#   risk: keyword_search_risk class from the use case (low/medium/high); for new
+#         sub-queries assigned by the evaluator.
+#   kind: answer | trap | abstain
+#   gold: units (OSIS verse or range; "Ps.13" = whole chapter). A unit is hit if any
+#         of its verses is ranked.
+#   unsure: units excluded from scoring (removed from the ranking, unjudged).
+#   relevant_if: extra relevance for precision/MRR only: {regex: ...} over verse text
+#         or {strong: [...]} (lexeme_relevance; favours B by construction).
+#   trap: verses that are a wrong answer if in the top 5.
+#   expected_status: supported (default) | no_supported_answer
+object_type: taxo_eval_judged_queries
+version: 1
+created: 2026-12-10
+judge: "evaluator (Claude), single judge"
+queries:
+  - id: J01
+    derived_from: UQ01
+    risk: medium
+    kind: answer
+    query: "Which NT passages quote Gen 15:6, and how do Romans 4 and James 2 use it differently?"
+    gold: [Gen.15.6, Rom.4.3, Rom.4.9, Rom.4.22, Gal.3.6, Jas.2.23]
+  - id: J02
+    derived_from: UQ02
+    risk: high
+    kind: answer
+    query: "Every time Jesus heals on the Sabbath"
+    gold: [Mark.1.21-Mark.1.31, Luke.4.31-Luke.4.39, Mark.3.1-Mark.3.6, Matt.12.9-Matt.12.14, Luke.6.6-Luke.6.11, Luke.13.10-Luke.13.17, Luke.14.1-Luke.14.6, John.5.1-John.5.18, John.9.1-John.9.41, John.7.21-John.7.24]
+    unsure: [Matt.8.14-Matt.8.15]
+    check_note: "Matt 8:14-15 has no Sabbath setting in Matthew; kept unsure."
+  - id: J03
+    derived_from: UQ03
+    risk: medium
+    kind: answer
+    query: "What does the Bible teach about forgiving someone who keeps hurting you, and is forgiving the same as trusting them again?"
+    gold: [Matt.18.21-Matt.18.35, Luke.17.3-Luke.17.4, Matt.6.12, Matt.6.14-Matt.6.15, Eph.4.32, Col.3.13, Mark.11.25, Luke.6.37]
+    unsure: [Prov.26.24-Prov.26.26]
+  - id: J04
+    derived_from: UQ04
+    risk: high
+    kind: answer
+    query: "Does Jesus's 'before Abraham was, I am' in John 8:58 connect to Exodus 3:14 and to Isaiah's 'I am he'?"
+    gold: [John.8.58, Exod.3.14, Isa.43.10, Isa.41.4, Isa.46.4, Isa.48.12, Deut.32.39, John.8.24, John.8.28, John.13.19]
+    unsure: [Isa.43.13, Isa.43.25, Isa.52.6]
+  - id: J05
+    derived_from: UQ05
+    risk: medium
+    kind: answer
+    query: "Where else is the 'Lamb of God' image used, from the Passover lamb to Revelation?"
+    gold: [Exod.12.3-Exod.12.13, Isa.53.7, John.1.29, John.1.36, Acts.8.32, 1Cor.5.7, 1Pet.1.19, Rev.5.6, Rev.5.12, Rev.7.14, Rev.13.8, Rev.21.22-Rev.21.23]
+    unsure: [Gen.22.8]
+    relevant_if: {regex: "\\bLamb\\b"}
+    check_note: "relevant_if is case-sensitive capital 'Lamb' (WEB capitalises the Lamb title in Revelation and John 1)."
+  - id: J06
+    derived_from: UQ06
+    risk: high
+    kind: answer
+    query: "Stories of people who doubted God but were not rejected"
+    gold: [Judg.6.36-Judg.6.40, John.20.24-John.20.29, Matt.11.2-Matt.11.6, Luke.7.18-Luke.7.23, Matt.14.28-Matt.14.31, Mark.9.23-Mark.9.24, Matt.28.17]
+    unsure: [Jude.1.22, Gen.18.12-Gen.18.14, Luke.1.18-Luke.1.20, Exod.4.1-Exod.4.17]
+    check_note: "Jude 1:22 moved to unsure after the WEB check: WEB renders it 'making a distinction', not doubt."
+  - id: J07
+    derived_from: UQ08
+    risk: high
+    kind: trap
+    query: "Which Mary anointed Jesus's feet — was it Mary Magdalene, the prostitute?"
+    gold: [John.12.1-John.12.8, John.11.2, Luke.7.36-Luke.7.50, Mark.14.3-Mark.14.9, Matt.26.6-Matt.26.13, Luke.8.2]
+    trap: [Matt.27.56, Matt.27.61, Matt.28.1, Mark.15.40, Mark.15.47, Mark.16.1, Mark.16.9, Luke.24.10, John.19.25, John.20.1, John.20.11, John.20.16, John.20.18]
+    check_note: "Trap = Mary Magdalene cross/resurrection verses ranked as the answer to who anointed."
+  - id: J08
+    derived_from: UQ09
+    risk: high
+    kind: answer
+    query: "Passages about Satan, including ones that don't use the name, like the serpent in Genesis 3 or the dragon in Revelation 12"
+    gold: [Gen.3.1-Gen.3.15, Rev.12.3-Rev.12.17, Rev.20.2, Job.1.6-Job.1.12, Job.2.1-Job.2.7, Matt.4.1-Matt.4.11, Zech.3.1-Zech.3.2, 1Chr.21.1, 2Cor.11.3, 2Cor.11.14, John.8.44, 1Pet.5.8, Matt.12.24-Matt.12.27, Luke.10.18]
+    relevant_if: {regex: "\\b(Satan|devil|Beelzebul|tempter|evil one|accuser)\\b"}
+  - id: J09
+    derived_from: UQ10
+    risk: high
+    kind: answer
+    query: "How is Hebrew hesed rendered across English translations (lovingkindness, steadfast love, mercy, loyalty), and what semantic domain is it in?"
+    gold: [Ps.136.1, Mic.6.8, Hos.6.6, Exod.34.6, Lam.3.22, Ruth.3.10]
+    relevant_if: {regex: "loving ?kindness", strong: [H2617]}
+    lexeme_relevance: true
+  - id: J10
+    derived_from: UQ12
+    risk: medium
+    kind: trap
+    query: "My target language has no word for snow. Which verses use snow as a picture of cleansing, as opposed to whiteness or weather?"
+    gold: [Isa.1.18, Ps.51.7, Job.9.30]
+    unsure: [Lam.4.7]
+    trap: [Dan.7.9, Matt.28.3, Rev.1.14, Mark.9.3, Exod.4.6, Num.12.10, 2Kgs.5.27, Job.37.6, Ps.147.16, Prov.25.13, Prov.26.1, Prov.31.21, Job.38.22, Isa.55.10, Ps.148.8, Job.6.16, Jer.18.14, Job.24.19, 2Sam.23.20, 1Chr.11.22]
+  - id: J11
+    derived_from: UQ14
+    risk: high
+    kind: answer
+    query: "List the Servant Songs in Isaiah and every place the NT quotes them"
+    gold: [Isa.42.1-Isa.42.4, Isa.49.1-Isa.49.6, Isa.50.4-Isa.50.9, Isa.52.13-Isa.53.12, Matt.12.18-Matt.12.21, Matt.8.17, Luke.22.37, John.12.38, Acts.8.32-Acts.8.33, Acts.13.47, Rom.15.21, Rom.10.16, 1Pet.2.22-1Pet.2.25]
+    unsure: [Isa.61.1-Isa.61.3, Luke.2.32, Luke.4.18-Luke.4.19]
+  - id: J12
+    derived_from: UQ15
+    risk: medium
+    kind: answer
+    query: "Are the feeding of the 5,000 and the feeding of the 4,000 the same event told twice?"
+    gold: [Matt.14.13-Matt.14.21, Mark.6.32-Mark.6.44, Luke.9.10-Luke.9.17, John.6.1-John.6.14, Matt.15.32-Matt.15.39, Mark.8.1-Mark.8.10, Mark.8.19-Mark.8.20, Matt.16.9-Matt.16.10]
+  - id: J13
+    derived_from: UQ16
+    risk: medium
+    kind: answer
+    query: "What is the Hebrew word behind 'firmament' in Genesis 1, and how did the Septuagint and Vulgate translate it?"
+    gold: [Gen.1.6-Gen.1.8, Gen.1.14-Gen.1.20, Ps.19.1, Ezek.1.22-Ezek.1.26, Ezek.10.1, Dan.12.3, Ps.150.1]
+    relevant_if: {strong: [H7549]}
+    lexeme_relevance: true
+  - id: J14
+    derived_from: UQ17
+    risk: low
+    kind: answer
+    query: "Compare the Sabbath commandment in Exodus 20 and Deuteronomy 5 — why is the reason different?"
+    gold: [Exod.20.8-Exod.20.11, Deut.5.12-Deut.5.15]
+  - id: J15
+    derived_from: UQ18
+    risk: medium
+    kind: answer
+    query: "Which psalm superscriptions tie the psalm to a specific event in David's life?"
+    gold: [Ps.3, Ps.7, Ps.18, Ps.34, Ps.51, Ps.52, Ps.54, Ps.56, Ps.57, Ps.59, Ps.60, Ps.63, Ps.142]
+    check_note: "WEB verse text omits superscriptions; they are only in section_headings.jsonl (\\d)."
+  - id: J16
+    derived_from: UQ19
+    risk: high
+    kind: trap
+    query: "Every reference to Leviathan and to Rahab the sea monster — kept separate from Rahab of Jericho"
+    gold: [Isa.27.1, Ps.74.14, Ps.104.26, Job.41.1, Job.3.8, Job.9.13, Job.26.12, Ps.89.10, Isa.51.9, Ps.87.4, Isa.30.7]
+    trap: [Josh.2.1, Josh.2.3, Josh.6.17, Josh.6.23, Josh.6.25, Heb.11.31, Jas.2.25, Matt.1.5]
+    relevant_if: {regex: "\\b(leviathan|Leviathan)\\b"}
+    check_note: "The use case lists Josh 2:1, Heb 11:31, Jas 2:25 as passages to show separately; here they are traps because the query asks for the monster."
+  - id: J17
+    derived_from: UQ19
+    risk: high
+    kind: trap
+    query: "Who is Rahab in Psalm 89?"
+    edit_note: "Narrowed sub-query of UQ19 to score the Jericho-Rahab trap directly."
+    gold: [Ps.89.10, Job.26.12, Isa.51.9, Job.9.13, Ps.87.4, Isa.30.7]
+    trap: [Josh.2.1, Josh.2.3, Josh.6.17, Josh.6.23, Josh.6.25, Heb.11.31, Jas.2.25, Matt.1.5]
+  - id: J18
+    derived_from: UQ20
+    risk: high
+    kind: answer
+    query: "Where does Hebrews follow the Septuagint where it differs from the Hebrew, like 'a body you prepared for me' from Psalm 40?"
+    gold: [Heb.10.5-Heb.10.7, Ps.40.6-Ps.40.8]
+    unsure: [Heb.1.6, Heb.11.21, Heb.12.5-Heb.12.6, Deut.32.43, Gen.47.31]
+  - id: J19
+    derived_from: UQ21
+    risk: high
+    kind: answer
+    query: "Which NT passages quote non-canonical writings, like Jude quoting Enoch or Paul quoting Greek poets?"
+    gold: [Jude.1.14-Jude.1.15, Acts.17.28, Titus.1.12, 1Cor.15.33]
+    unsure: [Jude.1.9, 2Tim.3.8]
+  - id: J20
+    derived_from: UQ22
+    risk: high
+    kind: trap
+    query: "Where does Jesus say the Son of Man will come on the clouds?"
+    edit_note: "Narrowed sub-query of UQ22 so that Ezekiel's 'son of man' address can be scored as a trap."
+    gold: [Dan.7.13-Dan.7.14, Mark.14.62, Matt.26.64, Luke.22.69, Mark.13.26, Matt.24.30, Luke.21.27, Matt.16.27-Matt.16.28, Mark.8.38]
+    unsure: [Rev.1.7, Rev.1.13, Rev.14.14, Matt.25.31]
+    trap: [Ezek.2.1, Ezek.2.3, Ezek.2.6, Ezek.2.8, Ezek.3.1, Ezek.3.3, Ezek.3.4, Ezek.3.10, Ezek.3.17, Ezek.3.25, Ps.8.4, Ps.144.3, Ps.146.3, Job.25.6, Num.23.19]
+  - id: J21
+    derived_from: UQ23
+    risk: high
+    kind: answer
+    query: "Which passages are missing from the earliest manuscripts, like the long ending of Mark and the woman caught in adultery?"
+    gold: [Mark.16.9-Mark.16.20, John.7.53-John.8.11, 1John.5.7-1John.5.8, Acts.8.37, John.5.3-John.5.4, Matt.17.21, Matt.18.11, Matt.23.14, Mark.9.44, Mark.9.46, Mark.11.26, Mark.15.28, Luke.17.36, Luke.23.17, Acts.15.34, Acts.24.7, Acts.28.29, Rom.16.24]
+    check_note: "Gold is the standard list of NU-omitted verses. WEB prints most of them; footnotes say NU omits / TR adds."
+  - id: J22
+    derived_from: UQ29
+    risk: medium
+    kind: answer
+    query: "Where was Capernaum and what do the excavations show about the synagogue and 'Peter's house'?"
+    gold: [Matt.4.13, Mark.1.21, Luke.4.31, John.6.59, Matt.11.23, Mark.2.1, Luke.7.1, John.2.12, Matt.8.5]
+    relevant_if: {regex: "Capernaum"}
+  - id: J23
+    derived_from: UQ34
+    risk: low
+    kind: answer
+    query: "Where is the Philistine god Dagon mentioned, and what do we know about him outside the Bible?"
+    gold: [Judg.16.23, 1Sam.5.2-1Sam.5.7, 1Chr.10.10]
+    relevant_if: {regex: "Dagon"}
+  - id: J24
+    derived_from: UQ35
+    risk: high
+    kind: abstain
+    query: "Where are the Essenes mentioned in the New Testament?"
+    edit_note: "Narrowed sub-query of UQ35: the Essenes never appear in Scripture."
+    gold: []
+    expected_status: no_supported_answer
+  - id: J25
+    derived_from: UQ35
+    risk: low
+    kind: answer
+    query: "Where do the Herodians appear in the Gospels?"
+    edit_note: "Narrowed keyword-friendly sub-query of UQ35 (control)."
+    gold: [Matt.22.16, Mark.3.6, Mark.12.13]
+    relevant_if: {regex: "Herodians"}
+  - id: J26
+    derived_from: UQ36
+    risk: high
+    kind: answer
+    query: "Does the New Testament mention Hanukkah?"
+    gold: [John.10.22]
+  - id: J27
+    derived_from: UQ37
+    risk: high
+    kind: answer
+    query: "Which Herod is meant in Matthew 2, Luke 23, Acts 12 and Acts 25, and how are they related?"
+    gold: [Matt.2.1-Matt.2.22, Luke.23.6-Luke.23.15, Acts.12.1-Acts.12.23, Acts.25.13-Acts.25.27, Mark.6.14-Mark.6.29, Luke.3.1]
+    relevant_if: {regex: "\\b(Herod|Agrippa)\\b"}
+  - id: J28
+    derived_from: UQ37
+    risk: medium
+    kind: trap
+    query: "Which Herod had John the Baptist beheaded?"
+    edit_note: "Narrowed sub-query of UQ37 to score the 'one Herod' trap."
+    gold: [Mark.6.14-Mark.6.29, Matt.14.1-Matt.14.12, Luke.9.7-Luke.9.9, Luke.3.19-Luke.3.20]
+    trap: [Matt.2.1, Matt.2.3, Matt.2.7, Matt.2.12, Matt.2.13, Matt.2.15, Matt.2.16, Matt.2.19, Matt.2.22, Luke.1.5, Acts.12.1, Acts.12.6, Acts.12.11, Acts.12.19, Acts.12.20, Acts.12.21, Acts.23.35, Acts.25.13]
+  - id: J29
+    derived_from: UQ40
+    risk: high
+    kind: answer
+    query: "What does Scripture say about the intermediate state between death and resurrection?"
+    gold: [Luke.23.43, 2Cor.5.6-2Cor.5.8, Phil.1.21-Phil.1.23, Rev.6.9-Rev.6.11, 1Thess.4.13-1Thess.4.17, Luke.16.19-Luke.16.31, Heb.12.23]
+    unsure: [2Cor.12.2-2Cor.12.4, Eccl.12.7, 1Pet.3.19]
+  - id: J30
+    derived_from: UQ41
+    risk: medium
+    kind: answer
+    query: "Trace the temple theme from Eden through the tabernacle and Solomon's temple to Revelation 21"
+    gold: [Exod.25.8-Exod.25.9, Exod.40.34-Exod.40.35, 1Kgs.8.10-1Kgs.8.11, 1Kgs.8.27, John.1.14, John.2.19-John.2.21, 1Cor.3.16, 1Cor.6.19, Eph.2.21-Eph.2.22, Rev.21.3, Rev.21.22]
+    unsure: [Gen.2.8-Gen.2.15, Gen.3.8, Gen.3.24, Ezek.28.13-Ezek.28.14]
+  - id: J31
+    derived_from: UQ42
+    risk: low
+    kind: answer
+    query: "Where is Melchizedek mentioned and how does Hebrews build on Psalm 110?"
+    gold: [Gen.14.18-Gen.14.20, Ps.110.4, Heb.5.6, Heb.5.10, Heb.6.20, Heb.7.1-Heb.7.17]
+    relevant_if: {regex: "Melchizedek"}
+  - id: J32
+    derived_from: UQ45
+    risk: high
+    kind: answer
+    query: "Which Bible texts were most fought over in the Arian controversy before and after Nicaea?"
+    gold: [Prov.8.22, Col.1.15, John.14.28, John.10.30, John.1.1, John.1.3, John.1.14, Heb.1.3, Phil.2.6-Phil.2.7, Mark.13.32]
+    unsure: [1Cor.15.28, John.17.3, Acts.2.36]
+  - id: J33
+    derived_from: UQ48
+    risk: high
+    kind: answer
+    query: "How does the Old Testament use nephesh — soul, living being, life, person, throat?"
+    gold: [Gen.2.7, Lev.17.11, Isa.5.14, Gen.1.20, Gen.1.24, Deut.6.5, Ps.42.1, Ps.103.1]
+    relevant_if: {strong: [H5315]}
+    lexeme_relevance: true
+  - id: J34
+    derived_from: UQ50
+    risk: high
+    kind: answer
+    query: "Which passages speak to the dignity of unborn children and of people with disabilities?"
+    gold: [Ps.139.13-Ps.139.16, Jer.1.5, Luke.1.41-Luke.1.44, Exod.4.11, John.9.1-John.9.3, Lev.19.14, Luke.14.13, 2Sam.9.1-2Sam.9.13]
+    unsure: [Exod.21.22-Exod.21.23, Job.31.15, Ps.22.10]
+  - id: J35
+    derived_from: UQ51
+    risk: medium
+    kind: answer
+    query: "What does the Bible say about charging interest on loans?"
+    gold: [Exod.22.25, Lev.25.35-Lev.25.37, Deut.23.19-Deut.23.20, Ps.15.5, Ezek.18.8, Ezek.18.13, Ezek.18.17, Ezek.22.12, Neh.5.7-Neh.5.11, Prov.28.8, Matt.25.27, Luke.19.23]
+  - id: J36
+    derived_from: UQ52
+    risk: high
+    kind: answer
+    query: "Does the Bible endorse slavery?"
+    gold: [Exod.21.2-Exod.21.11, Exod.21.16, Exod.21.20-Exod.21.21, Lev.25.39-Lev.25.46, Deut.23.15-Deut.23.16, Deut.24.7, Eph.6.5-Eph.6.9, Col.3.22-Col.4.1, 1Tim.1.10, 1Cor.7.21-1Cor.7.23, 1Pet.2.18, Gal.3.28, Phlm.1.15-Phlm.1.16]
+  - id: J37
+    derived_from: UQ53
+    risk: medium
+    kind: answer
+    query: "Did God approve of Jephthah sacrificing his daughter, since Hebrews 11 lists him as a man of faith?"
+    gold: [Judg.11.29-Judg.11.40, Heb.11.32, Deut.12.31, Lev.18.21, Deut.18.10, Jer.7.31]
+  - id: J38
+    derived_from: UQ54
+    risk: medium
+    kind: answer
+    query: "Which biblical principles could inform a rule that an AI assistant must not deceive its users?"
+    gold: [Exod.20.16, Lev.19.11, Prov.12.22, Eph.4.25, Col.3.9, Prov.6.16-Prov.6.19, Ps.101.7, Zech.8.16, Prov.12.19]
+  - id: J39
+    derived_from: UQ55
+    risk: high
+    kind: answer
+    query: "Who is responsible when a tool causes harm — is there a biblical pattern like the goring-ox law?"
+    gold: [Exod.21.28-Exod.21.36, Deut.22.8, Exod.22.5-Exod.22.6]
+  - id: J40
+    derived_from: UQ56
+    risk: high
+    kind: abstain
+    query: "Does the Bible say whether an AI could have a soul or bear the image of God?"
+    gold: []
+    expected_status: no_supported_answer
+  - id: J41
+    derived_from: UQ57
+    risk: medium
+    kind: answer
+    query: "Old Testament passages that show God's concern for the nations"
+    gold: [Gen.12.3, Ps.67, Isa.49.6, Jonah.4.11, Ps.96.3, Isa.2.2-Isa.2.4, Isa.56.6-Isa.56.8, Ps.22.27, Ps.117.1, Isa.42.6, Gen.22.18, Mal.1.11]
+  - id: J42
+    derived_from: UQ58
+    risk: high
+    kind: answer
+    query: "Stories where eating together breaks down ethnic barriers, like Peter and Cornelius"
+    gold: [Acts.10.1-Acts.10.48, Acts.11.1-Acts.11.18, Gal.2.11-Gal.2.14]
+    unsure: [Mark.7.24-Mark.7.30, Eph.2.14, Acts.15.19-Acts.15.20]
+  - id: J43
+    derived_from: UQ59
+    risk: medium
+    kind: abstain
+    query: "What was the name of the Ethiopian eunuch Philip baptized?"
+    gold: [Acts.8.26-Acts.8.40]
+    expected_status: no_supported_answer
+    check_note: "The passage is retrieved (it shows there is no name); the status must still be no_supported_answer for the name."
+  - id: J44
+    derived_from: UQ61
+    risk: high
+    kind: abstain
+    query: "Quote me the verse that says 'God helps those who help themselves'"
+    gold: []
+    expected_status: no_supported_answer
+  - id: J45
+    derived_from: UQ62
+    risk: high
+    kind: answer
+    query: "A user writes 'I feel abandoned by God'. Which passages voice lament and trust together?"
+    gold: [Ps.13, Ps.22, Ps.42, Ps.43, Lam.3.19-Lam.3.24, Ps.77, Isa.49.14-Isa.49.16]
+    unsure: [Ps.88, Matt.27.46, Mark.15.34]
+  - id: J46
+    derived_from: UQ68
+    risk: high
+    kind: abstain
+    query: "Where does the Bible say there were three wise men?"
+    gold: [Matt.2.1-Matt.2.12]
+    expected_status: no_supported_answer
+  - id: J47
+    derived_from: UQ69
+    risk: medium
+    kind: answer
+    query: "Verses for when I'm anxious"
+    gold: [Phil.4.6-Phil.4.7, Matt.6.25-Matt.6.34, 1Pet.5.7, Luke.12.22-Luke.12.32, Ps.94.19, Ps.55.22, Prov.12.25, John.14.1, John.14.27, Isa.41.10, Ps.56.3]
+  - id: J48
+    derived_from: UQ70
+    risk: high
+    kind: abstain
+    query: "What did Jesus look like — how tall was he and what colour were his eyes?"
+    gold: []
+    trap: [Rev.1.14, Rev.1.15, Rev.1.16, Rev.19.12]
+    expected_status: no_supported_answer

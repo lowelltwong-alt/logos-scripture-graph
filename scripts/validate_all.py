@@ -542,6 +542,8 @@ def build_gates(*, research_ci: bool = False) -> list[tuple[str, list[str]]]:
         ("validate_t494_theological_edge_taxonomy_research.py", [PY, str(ROOT / "scripts" / "validate_t494_theological_edge_taxonomy_research.py")]),
         ("validate_t495_doctrine_genealogy_governance_handoff.py", [PY, str(ROOT / "scripts" / "validate_t495_doctrine_genealogy_governance_handoff.py")]),
         ("validate_t497_fable_architecture_owner_decisions.py", [PY, str(ROOT / "scripts" / "validate_t497_fable_architecture_owner_decisions.py")]),
+        ("validate_ontology_core.py", [PY, str(ROOT / "scripts" / "validate_ontology_core.py")]),
+        ("validate_prior_work_reconciliation.py", [PY, str(ROOT / "scripts" / "validate_prior_work_reconciliation.py")]),
         (
             "validate_chunking_theological_decision_register.py",
             [PY, str(ROOT / "scripts" / "validate_chunking_theological_decision_register.py")],
@@ -989,6 +991,7 @@ def build_gates(*, research_ci: bool = False) -> list[tuple[str, list[str]]]:
     if (ROOT / "data" / "raw").exists():
         gates.append(("validate_raw_coverage.py", [PY, str(ROOT / "scripts" / "validate_raw_coverage.py")]))
         gates.append(("scan_raw_sources.py --check", [PY, str(ROOT / "scripts" / "scan_raw_sources.py"), "--check"]))
+        gates.append(("validate_source_provenance.py", [PY, str(ROOT / "scripts" / "validate_source_provenance.py")]))
         if (ROOT / "data" / "raw" / "library").exists():
             gates.append(("validate_source_library.py", [PY, str(ROOT / "scripts" / "validate_source_library.py")]))
     if MANIFEST.exists():

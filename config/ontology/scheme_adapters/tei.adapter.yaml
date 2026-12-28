@@ -1,0 +1,64 @@
+# TEI P5 (manuscript description, text criticism, facsimile) adapter (T990). Data-free.
+# Maps TEI P5 elements (msdescription, textcrit and transcr/facsimile modules) onto custody
+# pack terms. Element names are standard TEI; not re-fetched this session. Table and element
+# level only. Pack terms (Repository, CustodyEvent, Facsimile, ManuscriptImage, keptAt,
+# isComponentOf, transmitsWork, copiedBy, producedAt, prefersReading, writing_material,
+# book_format, script_style, writing_system) come from custody.pack.yaml.
+# Lane 1: both licences permit reuse with attribution.
+object_type: logos_scheme_adapter
+schema_version: logos_scheme_adapter.v1
+namespace: tei
+title: "TEI P5 (manuscript description, text criticism, facsimile)"
+discipline: codicology_and_palaeography
+steward: "TEI Consortium"
+source:
+  url: "https://tei-c.org/guidelines/p5/"
+  version: "unpinned; pin a P5 release at intake"
+  licence: "CC-BY-3.0 and BSD-2-Clause"
+  sha256: null
+  citation: "TEI Consortium. TEI P5 (manuscript description, text criticism, facsimile). https://tei-c.org/guidelines/p5/ (unpinned; pin a P5 release at intake)"
+  retrieved_at: null
+verification:
+  upstream_checked: false
+  checked_at: null
+  method: "Not re-fetched this session. Terms are from a stable published standard, drafted from recall of it; confirm at intake."
+status: proposed
+non_authorizing: true
+imports_data: false
+licence_lane: 1
+mappings:
+  - {external_term: "msDesc", external_label: "msDesc (manuscript description)", core_term: Manuscript, core_kind: node_class, match_type: close_match, mapping_status: mapped, rationale: "A description, not the object."}
+  - {external_term: "repository", external_label: "repository", core_term: Repository, core_kind: node_class, match_type: exact_match, mapping_status: mapped, rationale: "The holding institution."}
+  - {external_term: "msIdentifier", external_label: "msIdentifier", core_term: keptAt, core_kind: predicate, match_type: close_match, mapping_status: partial, rationale: "Settlement, repository and idno split across Place, Repository and shelfmark."}
+  - {external_term: "msPart", external_label: "msPart", core_term: isComponentOf, core_kind: predicate, match_type: close_match, mapping_status: mapped, rationale: "A part of a composite manuscript."}
+  - {external_term: "msFrag", external_label: "msFrag", core_term: isComponentOf, core_kind: predicate, match_type: close_match, mapping_status: mapped, rationale: "A fragment of a manuscript."}
+  - {external_term: "msItem", external_label: "msItem", core_term: attests, core_kind: predicate, match_type: close_match, mapping_status: partial, rationale: "Biblical items use attests; non-biblical items use transmitsWork."}
+  - {external_term: "material", external_label: "material", core_term: writing_material, core_kind: facet_axis, match_type: exact_match, mapping_status: mapped, rationale: "Writing support."}
+  - {external_term: "objectDesc@form", external_label: "objectDesc form attribute", core_term: book_format, core_kind: facet_axis, match_type: close_match, mapping_status: mapped, rationale: "Codex, scroll, single leaf."}
+  - {external_term: "scriptDesc", external_label: "scriptDesc", core_term: script_style, core_kind: facet_axis, match_type: close_match, mapping_status: partial, rationale: "Also writing_system."}
+  - {external_term: "handNote", external_label: "handNote", core_term: copiedBy, core_kind: predicate, match_type: related_match, mapping_status: partial, rationale: "A hand is not always a person."}
+  - {external_term: "origPlace", external_label: "origPlace", core_term: producedAt, core_kind: predicate, match_type: exact_match, mapping_status: mapped, rationale: "Place of origin."}
+  - {external_term: "origDate", external_label: "origDate", core_term: datedTo, core_kind: predicate, match_type: close_match, mapping_status: partial, rationale: "Needs a chronology."}
+  - {external_term: "provenance", external_label: "provenance", core_term: CustodyEvent, core_kind: node_class, match_type: close_match, mapping_status: mapped, rationale: "A provenance statement describes custody steps."}
+  - {external_term: "acquisition", external_label: "acquisition", core_term: CustodyEvent, core_kind: node_class, match_type: narrow_match, mapping_status: mapped, rationale: "Custody event of type acquired."}
+  - {external_term: "custEvent", external_label: "custEvent", core_term: CustodyEvent, core_kind: node_class, match_type: close_match, mapping_status: mapped, rationale: "A custodial event."}
+  - {external_term: "surrogates", external_label: "surrogates", core_term: Facsimile, core_kind: node_class, match_type: close_match, mapping_status: mapped, rationale: "Reproductions of the object."}
+  - {external_term: "surface", external_label: "surface", core_term: ManuscriptImage, core_kind: node_class, match_type: close_match, mapping_status: mapped, rationale: "A page or image area."}
+  - {external_term: "graphic", external_label: "graphic", core_term: ManuscriptImage, core_kind: node_class, match_type: close_match, mapping_status: mapped, rationale: "An image file reference."}
+  - {external_term: "app", external_label: "app (apparatus entry)", core_term: TextualVariant, core_kind: node_class, match_type: exact_match, mapping_status: mapped, rationale: "A variation unit."}
+  - {external_term: "rdg", external_label: "rdg (reading)", core_term: Reading, core_kind: node_class, match_type: exact_match, mapping_status: mapped, rationale: "A reading."}
+  - {external_term: "lem", external_label: "lem (lemma)", core_term: prefersReading, core_kind: predicate, match_type: related_match, mapping_status: partial, rationale: "The editor's choice, a fact about the edition."}
+  - {external_term: "witness", external_label: "witness", core_term: Witness, core_kind: node_class, match_type: exact_match, mapping_status: mapped, rationale: "A witness cited in the apparatus."}
+unmapped_terms:
+  - {external_term: "idno", external_label: "idno", reason: "No core or pack term."}
+  - {external_term: "altIdentifier", external_label: "altIdentifier", reason: "No core or pack term."}
+  - {external_term: "colophon", external_label: "colophon", reason: "No core or pack term."}
+  - {external_term: "bindingDesc", external_label: "bindingDesc", reason: "No core or pack term."}
+  - {external_term: "decoDesc", external_label: "decoDesc", reason: "No core or pack term."}
+  - {external_term: "sealDesc", external_label: "sealDesc", reason: "No core or pack term."}
+  - {external_term: "musicNotation", external_label: "musicNotation", reason: "No core or pack term."}
+  - {external_term: "adminInfo", external_label: "adminInfo", reason: "No core or pack term."}
+  - {external_term: "recordHist", external_label: "recordHist", reason: "No core or pack term."}
+  - {external_term: "rdgGrp", external_label: "rdgGrp", reason: "No core or pack term."}
+  - {external_term: "@resp", external_label: "resp attribute", reason: "Maps to our claimant qualifier; adapters cannot target qualifiers."}
+  - {external_term: "@cert", external_label: "cert attribute", reason: "Maps to our confidence qualifier; adapters cannot target qualifiers."}

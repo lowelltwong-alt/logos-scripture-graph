@@ -13,6 +13,22 @@
 > packet, pilot, research-queue and multi-model ceremony validators are `archived` in
 > `.ai/control/validation_gate_lifecycle.yaml`. CI runs each only when a diff touches its
 > trigger paths; full and release runs still run all of them. The duplicate T411 entry is gone.
+
+> **T990 Codex review response (2026-12-15):** the Codex second review of the custody pack was reproduced; its baseline and evidence-integrity defects (manufactured support, pending bodies as credentials, identity substitution, inferred church acts, unbound quotes, order-dependent answers) are closed and Fable-checked. See `config/ontology/evaluation/custody/CODEX_REVIEW_RESPONSE.md`.
+
+> **T990 custody pack (2026-12-14):** a first ontology pack for transmission, doctrine history and schisms (23 classes, 51 predicates), required source citation and custody (`SourceCopy`, `scripts/validate_source_provenance.py`), 28 data-free crosswalk adapters, and a 616-node test graph. See ADR-0013.
+
+> **T990 ontology core (2026-12-09):** Phase 1 of the taxonomy and ontology plan. One
+> non-authorizing ontology core (`config/ontology/ontology_core.yaml`: 31 node classes in six
+> layers, 31 predicates with inverse, domain and range, 13 facet axes, shared qualifier
+> lists, 24 scholarly disciplines), word-class naming rules (ADR-0012), a legacy term map
+> across the Logos repos, competency questions from 16 disciplines, and scheme adapters so
+> scholars can map their own taxonomies (a template plus a data-free Theographic adapter).
+> Tested 2026-12-10 by four agents (71 real-user queries, a 480-node test graph, a 44-query
+> search test; `config/ontology/evaluation/REPORT.md`) and revised twice: now 51 classes and 66
+> predicates.
+> `scripts/validate_ontology_core.py` runs in `validate_all.py`. The predicate registry,
+> Scripture data and chunks are unchanged; proposed terms stay owner-gated.
 > **T972 master download list (2026-12-15):** `data/candidate/source_catalog/master_download_list/`
 > holds one living list (698 items) of every manuscript image set, facsimile, Bible text, father,
 > theologian, lexicon and dataset the project wants to keep locally, merged from the photo-archive,
@@ -24,7 +40,7 @@
 
 > **M8 desktop lane, Hebrews closed (T973, 2026-12-23):** 63 chunks; Opus writer, two full readers (Fable and Sonnet), no boundary moved; first book of this lane with a full decision record. 22/22 lean gates.
 
-> **M8 desktop lane, Mark closed (T974, 2026-12-23):** 121 chunks; Opus writer, two full readers (Fable and Sonnet), a Fable judge on two boundaries, a bare-text reader of the whole book; full decision record. 22/22 lean gates.
+> **M8 desktop lane, Mark closed (T974, 2026-12-28):** 121 chunks; Opus writer, two full readers (Fable and Sonnet), a Fable judge on two boundaries, a bare-text reader of the whole book; full decision record. 22/22 lean gates.
 
 > **M8 lane B, Malachi closed (T861, 2026-12-14):** 9 chunks tile all 55 WEB verses; Opus writer, Sonnet full read (outline matched all 8 seams, no boundary change; 2 text fixes), Opus fix pass, Sonnet confirm;
 > disputes record (8 entries, checked by a fresh Sonnet reader); 22/22 gates lean gates. Lane B ends here (owner direction 2026-12-14: stop after Malachi).

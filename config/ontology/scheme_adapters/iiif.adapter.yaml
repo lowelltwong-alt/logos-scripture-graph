@@ -1,0 +1,45 @@
+# IIIF Presentation API 3.0 adapter (T990). Data-free.
+# Maps IIIF Presentation 3.0 resource types onto custody pack terms. Namespace is iiif
+# (file stem matches). Image rights vary per manifest: the rights field is a URI that
+# must be mapped to image_rights values; never assume open reuse.
+# Names not re-fetched this session.
+# provider maps to hostedBy, never keptAt: keptAt is physical custody only (T990 reconcile).
+object_type: logos_scheme_adapter
+schema_version: logos_scheme_adapter.v1
+namespace: iiif
+title: "IIIF Presentation API 3.0"
+discipline: codicology_and_palaeography
+steward: "IIIF Consortium"
+source:
+  url: "https://iiif.io/api/presentation/3.0/"
+  version: "3.0"
+  licence: "Specification CC-BY-4.0; image rights are set per manifest"
+  sha256: null
+  citation: "IIIF Consortium. IIIF Presentation API 3.0. https://iiif.io/api/presentation/3.0/ (3.0)"
+  retrieved_at: null
+verification:
+  upstream_checked: false
+  checked_at: null
+  method: "Not re-fetched this session. Terms are from a stable published standard, drafted from recall of it; confirm at intake."
+status: proposed
+non_authorizing: true
+imports_data: false
+licence_lane: 1
+mappings:
+  - {external_term: "Manifest", external_label: "Manifest", core_term: Facsimile, core_kind: node_class, match_type: close_match, mapping_status: mapped, rationale: "A manifest describes one published reproduction."}
+  - {external_term: "Canvas", external_label: "Canvas", core_term: ManuscriptImage, core_kind: node_class, match_type: close_match, mapping_status: mapped, rationale: "One view."}
+  - {external_term: "rights", external_label: "rights (URI)", core_term: image_rights, core_kind: facet_axis, match_type: close_match, mapping_status: partial, rationale: "A rights URI mapped to our image_rights values."}
+  - {external_term: "partOf", external_label: "partOf", core_term: isComponentOf, core_kind: predicate, match_type: close_match, mapping_status: mapped, rationale: "Membership in a Collection or Manifest."}
+  - {external_term: "provider", external_label: "provider", core_term: hostedBy, core_kind: predicate, match_type: close_match, mapping_status: mapped, rationale: "The organisation that provides the manifest's content is the host of the digital object, so hostedBy (T990 reconcile; before it the row pointed at keptAt, which is physical custody). It is not always the holder of the original: the holder is reached through depicts then keptAt. Mapped because the property is in the stable IIIF 3.0 standard; the exact wording of provider (contributor or host) was not re-fetched, so confirm at intake."}
+  - {external_term: "navDate", external_label: "navDate", core_term: datedTo, core_kind: predicate, match_type: related_match, mapping_status: needs_review, rationale: "A display date for navigation, not a dating claim."}
+unmapped_terms:
+  - {external_term: "Collection", external_label: "Collection", reason: "Structural or display term; no custody meaning."}
+  - {external_term: "Range", external_label: "Range", reason: "Structural or display term; no custody meaning."}
+  - {external_term: "Annotation", external_label: "Annotation", reason: "Structural or display term; no custody meaning."}
+  - {external_term: "AnnotationPage", external_label: "AnnotationPage", reason: "Structural or display term; no custody meaning."}
+  - {external_term: "requiredStatement", external_label: "requiredStatement", reason: "Structural or display term; no custody meaning."}
+  - {external_term: "metadata", external_label: "metadata", reason: "Structural or display term; no custody meaning."}
+  - {external_term: "seeAlso", external_label: "seeAlso", reason: "Structural or display term; no custody meaning."}
+  - {external_term: "homepage", external_label: "homepage", reason: "Structural or display term; no custody meaning."}
+  - {external_term: "thumbnail", external_label: "thumbnail", reason: "Structural or display term; no custody meaning."}
+  - {external_term: "Image API service", external_label: "Image API service", reason: "A delivery service, not a custody concept."}

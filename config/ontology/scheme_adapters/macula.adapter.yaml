@@ -1,0 +1,43 @@
+# MACULA Greek and Hebrew (Clear Bible) adapter (T990). Data-free.
+# Upstream file and field names not verified in this session (GitHub access was refused); every row stays as drafted from recall. Confirm at intake.
+# Excluded fields (Greek @ln, @domain; Hebrew @sdbh, @lexdomain) are used with permission only; do not map or import.
+# Check @coredomain, @contextualdomain and @sensenumber before any use: they may carry the same restricted domain data.
+# The upstream README fetched in this session did not list attributes; exclusions are from the architect's spec, not confirmed upstream.
+object_type: logos_scheme_adapter
+schema_version: logos_scheme_adapter.v1
+namespace: macula
+title: "MACULA Greek and Hebrew (Clear Bible)"
+discipline: biblical_languages
+steward: "Clear Bible"
+source:
+  url: "https://github.com/Clear-Bible/macula-greek and https://github.com/Clear-Bible/macula-hebrew"
+  version: "unpinned; pin a commit or release at intake"
+  licence: "CC-BY-4.0"
+  sha256: null
+  citation: "Clear Bible. MACULA Greek and Hebrew (Clear Bible). https://github.com/Clear-Bible/macula-greek and https://github.com/Clear-Bible/macula-hebrew (unpinned; pin a commit or release at intake)"
+  retrieved_at: null
+licence_lane: 1
+verification:
+  upstream_checked: false
+  checked_at: null
+  method: "Not verified against upstream; drafted from recall. Confirm at intake."
+status: proposed
+non_authorizing: true
+imports_data: false
+mappings:
+  - {external_term: "word (xml:id, ref)", external_label: "Word element", core_term: SourceLanguageToken, core_kind: node_class, match_type: exact_match, mapping_status: needs_review, rationale: "One token per word with its id and reference."}
+  - {external_term: "@lemma", external_label: "lemma attribute", core_term: isFormOf, core_kind: predicate, match_type: exact_match, mapping_status: needs_review, rationale: "Token to lexeme."}
+  - {external_term: "@class", external_label: "word class attribute", core_term: word_class, core_kind: facet_axis, match_type: close_match, mapping_status: partial, rationale: "Upstream classes differ between Greek and Hebrew."}
+  - {external_term: "@strong", external_label: "Strong's number", core_term: Lexeme, core_kind: node_class, match_type: related_match, mapping_status: partial, rationale: "Evidence for a lexeme link only."}
+excluded_fields:
+  - {external_term: "@ln", reason: "Greek: Louw-Nida domain numbers, used with permission only."}
+  - {external_term: "@domain", reason: "Greek: semantic domain, used with permission only."}
+  - {external_term: "@sdbh", reason: "Hebrew: SDBH domain data, used with permission only."}
+  - {external_term: "@lexdomain", reason: "Hebrew: lexical domain, used with permission only."}
+unmapped_terms:
+  - {external_term: "@morph", external_label: "@morph", reason: "Morphology code; own scheme."}
+  - {external_term: "@gloss", external_label: "@gloss", reason: "Gloss text."}
+  - {external_term: "@role", external_label: "@role", reason: "Syntactic role; core has no syntax classes."}
+  - {external_term: "@frame", external_label: "@frame", reason: "Frame data."}
+  - {external_term: "@referent", external_label: "@referent", reason: "Referent link; judgment, needs claimant."}
+  - {external_term: "@subjref", external_label: "@subjref", reason: "Subject reference; judgment."}
