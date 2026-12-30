@@ -1,0 +1,291 @@
+{
+ "schema": "m8_fable_end_review_candidate.v1",
+ "id": "sweep_web_query_normalisation_closed_books",
+ "raised_by": "Mark orchestrator, on the M8 orchestrator's request; defect found by Mark lane T2",
+ "defect": "tools/sweep.py --web normalises the query (norm_english: curly quotes and dashes to straight, [fn] removed, whitespace collapsed) but compares it against the unnormalised WEB text, so a query holding an apostrophe, a curly quote or a dash can under-count (MEASURED on Rom/tools/sweep.py: --web \"God's\" gives 0 while Rom_web_clean.txt has 110 lines with a curly apostrophe)",
+ "scope": "the 10 closed books the M8 orchestrator named; their shipped chunk files, located by the completion receipts' digests; read-only",
+ "method": [
+  "locate each book's shipped chunk file by hash against its completion receipt (locate_chunks.py)",
+  "count rows citing 'sweep' (count_sweep.py)",
+  "class a citation as a WEB-phrase candidate only when an English quoted phrase precedes it and no Hebrew or Greek letter or original-language tier word is near it (classify_sweep_v2.py)",
+  "recount every candidate with the book's own installed <book>_lib.load_verse_maps() both ways, old comparison and corrected (recount.py)"
+ ],
+ "totals": {
+  "sweep_citations": 688,
+  "web_phrase_candidates": 13,
+  "candidates_with_trigger_in_query": 0,
+  "counts_changed_by_fix": 0
+ },
+ "per_book": {
+  "1Cor": {
+   "shipped_file": "book_chunks\\1Cor\\chunks.jsonl",
+   "matched_receipt_key": [
+    "chunk_file_sha256"
+   ],
+   "shipped_file_sha256": "e98cd1e49092f67251687e2e5a9859e71db67b491bb0a39971600a3177ac92db",
+   "rows": 70,
+   "sweep_citations": 0,
+   "web_phrase_candidates": 0,
+   "candidates_with_trigger_in_query": 0,
+   "counts_changed_by_fix": 0,
+   "recount": []
+  },
+  "Dan": {
+   "shipped_file": "book_chunks\\Dan\\chunks.jsonl",
+   "matched_receipt_key": [
+    "chunk_file_sha256"
+   ],
+   "shipped_file_sha256": "d3f4e39560fc8e210a67ad2c3dbe41d92b15fd52fe5a6a6713240163869964b8",
+   "rows": 75,
+   "sweep_citations": 0,
+   "web_phrase_candidates": 0,
+   "candidates_with_trigger_in_query": 0,
+   "counts_changed_by_fix": 0,
+   "recount": []
+  },
+  "Eccl": {
+   "shipped_file": "sp_durable\\Eccl\\deliverables\\chunks.jsonl",
+   "matched_receipt_key": [
+    "chunk_file_sha256"
+   ],
+   "shipped_file_sha256": "47a47c46994f85b65f91fc77a793ce65f8bb0ef8cf1892aadaed5dbb70e78c02",
+   "rows": 86,
+   "sweep_citations": 69,
+   "web_phrase_candidates": 2,
+   "candidates_with_trigger_in_query": 0,
+   "counts_changed_by_fix": 0,
+   "recount": [
+    {
+     "row": "Eccl.4.1-Eccl.4.3",
+     "phrase": "Then I returned and saw all the oppressions that are done under the sun…",
+     "trigger_in_query": false,
+     "cited": 3,
+     "old": 0,
+     "new": 0,
+     "changed": false
+    },
+    {
+     "row": "Eccl.10.5-Eccl.10.5",
+     "phrase": "There is an evil which I have seen under the sun",
+     "trigger_in_query": false,
+     "cited": 3,
+     "old": 2,
+     "new": 2,
+     "changed": false
+    }
+   ]
+  },
+  "Ezek": {
+   "shipped_file": "book_chunks\\Ezek\\chunks.jsonl",
+   "matched_receipt_key": [
+    "chunk_file_sha256"
+   ],
+   "shipped_file_sha256": "249036b01ca8bffce76f64c59038f15b6a7af9fc4ee690a2909cc0ef04accc8b",
+   "rows": 138,
+   "sweep_citations": 93,
+   "web_phrase_candidates": 4,
+   "candidates_with_trigger_in_query": 0,
+   "counts_changed_by_fix": 0,
+   "recount": [
+    {
+     "row": "Ezek.10.9-Ezek.10.17",
+     "phrase": "The appearance of the wheels was like a beryl stone",
+     "trigger_in_query": false,
+     "cited": 8,
+     "old": 1,
+     "new": 1,
+     "changed": false
+    },
+    {
+     "row": "Ezek.24.1-Ezek.24.14",
+     "phrase": "I, YHWH, have spoken",
+     "trigger_in_query": false,
+     "cited": 81,
+     "old": 0,
+     "new": 0,
+     "changed": false
+    },
+    {
+     "row": "Ezek.26.7-Ezek.26.14",
+     "phrase": "I YHWH have spoken",
+     "trigger_in_query": false,
+     "cited": 14,
+     "old": 0,
+     "new": 0,
+     "changed": false
+    },
+    {
+     "row": "Ezek.43.1-Ezek.43.9",
+     "phrase": "I fell on my face",
+     "trigger_in_query": false,
+     "cited": 5,
+     "old": 5,
+     "new": 5,
+     "changed": false
+    }
+   ]
+  },
+  "Isa": {
+   "shipped_file": "sp_durable\\Isa\\rows_v3.jsonl",
+   "matched_receipt_key": [
+    "rows_v3_sha256"
+   ],
+   "shipped_file_sha256": "1860864f8f65998cf1bae394ba6f7dfc8edba154011b53324fe87fc4248159b0",
+   "rows": 223,
+   "sweep_citations": 173,
+   "web_phrase_candidates": 1,
+   "candidates_with_trigger_in_query": 0,
+   "counts_changed_by_fix": 0,
+   "recount": [
+    {
+     "row": "Isa.5.22-Isa.5.25",
+     "phrase": "despised the word of the Holy One of Israel",
+     "trigger_in_query": false,
+     "cited": 24,
+     "old": 1,
+     "new": 1,
+     "changed": false
+    }
+   ]
+  },
+  "Jer": {
+   "shipped_file": "book_chunks\\Jer\\chunks.jsonl",
+   "matched_receipt_key": [
+    "chunk_file_sha256"
+   ],
+   "shipped_file_sha256": "acb29931a400a4c8a3645a9d160eb1ce71d451c1fbee6ee10d95721ad643eac1",
+   "rows": 275,
+   "sweep_citations": 203,
+   "web_phrase_candidates": 5,
+   "candidates_with_trigger_in_query": 0,
+   "counts_changed_by_fix": 0,
+   "recount": [
+    {
+     "row": "Jer.44.1-Jer.44.14",
+     "phrase": "and now",
+     "trigger_in_query": false,
+     "cited": 3,
+     "old": 1,
+     "new": 1,
+     "changed": false
+    },
+    {
+     "row": "Jer.44.1-Jer.44.14",
+     "phrase": "you,",
+     "trigger_in_query": false,
+     "cited": 153,
+     "old": 105,
+     "new": 105,
+     "changed": false
+    },
+    {
+     "row": "Jer.44.24-Jer.44.30",
+     "phrase": "As the Lord Yahweh lives.",
+     "trigger_in_query": false,
+     "cited": 11,
+     "old": 1,
+     "new": 1,
+     "changed": false
+    },
+    {
+     "row": "Jer.45.1-Jer.45.5",
+     "phrase": "which came",
+     "trigger_in_query": false,
+     "cited": 11,
+     "old": 7,
+     "new": 7,
+     "changed": false
+    },
+    {
+     "row": "Jer.45.1-Jer.45.5",
+     "phrase": "woe is me now",
+     "trigger_in_query": false,
+     "cited": 8,
+     "old": 2,
+     "new": 2,
+     "changed": false
+    }
+   ]
+  },
+  "John": {
+   "shipped_file": "book_chunks\\John\\chunks.jsonl",
+   "matched_receipt_key": [
+    "chunk_file_sha256"
+   ],
+   "shipped_file_sha256": "00321e7b48e3ef23a1bdc32f03e13256d40c053e1ce0d126a714fce277fe2ea0",
+   "rows": 153,
+   "sweep_citations": 0,
+   "web_phrase_candidates": 0,
+   "candidates_with_trigger_in_query": 0,
+   "counts_changed_by_fix": 0,
+   "recount": []
+  },
+  "Lam": {
+   "shipped_file": "book_chunks\\Lam\\chunks.jsonl",
+   "matched_receipt_key": [
+    "chunk_file_sha256"
+   ],
+   "shipped_file_sha256": "7599801660f78685d05d480dff1e48b67c590e1ada9b8ceebe35918d1728ce93",
+   "rows": 26,
+   "sweep_citations": 47,
+   "web_phrase_candidates": 0,
+   "candidates_with_trigger_in_query": 0,
+   "counts_changed_by_fix": 0,
+   "recount": []
+  },
+  "Prov": {
+   "shipped_file": "book_chunks\\Prov\\chunks.jsonl",
+   "matched_receipt_key": [
+    "chunk_file_sha256"
+   ],
+   "shipped_file_sha256": "b2cab52a305a18034e835c7ce46fef5609d0bbe3e751839250e3b7169d8a60d6",
+   "rows": 559,
+   "sweep_citations": 43,
+   "web_phrase_candidates": 1,
+   "candidates_with_trigger_in_query": 0,
+   "counts_changed_by_fix": 0,
+   "recount": [
+    {
+     "row": "Prov.30.1-Prov.30.6",
+     "phrase": "words",
+     "trigger_in_query": false,
+     "cited": 5,
+     "old": 36,
+     "new": 36,
+     "changed": false
+    }
+   ]
+  },
+  "Song": {
+   "shipped_file": "sp_durable\\Song\\deliverables\\chunks.jsonl",
+   "matched_receipt_key": [
+    "chunk_file_sha256"
+   ],
+   "shipped_file_sha256": "514f5bfbc80c4916f37014b7f94916a6cc59aeb3f9a8c09511def9fbf925dfef",
+   "rows": 38,
+   "sweep_citations": 60,
+   "web_phrase_candidates": 0,
+   "candidates_with_trigger_in_query": 0,
+   "counts_changed_by_fix": 0,
+   "recount": []
+  }
+ },
+ "finding": "MEASURED: no WEB-phrase candidate's query holds a trigger character, and the corrected comparison changes no candidate's count. Most candidates' cited counts differ from the WEB recount, which marks them as original-language sweeps whose WEB rendering is quoted in prose, not --web sweeps.",
+ "limits": [
+  "the rows do not record their sweep queries: the WEB-phrase classing is a heuristic, and a --web sweep cited with no quoted English phrase near it would be missed",
+  "only the shipped chunk files were read; strategies, checks and intermediate rows were not",
+  "closed books outside the 10 named, and Revelation, were not measured"
+ ],
+ "recommendation_for_fable": "no correction to any closed book's shipped rows is indicated by this measurement; the end review may confirm the heuristic on a sample",
+ "scripts_sha256": {
+  "build_candidate.py": "bbd7753c94b17d82304d2b2c980de2013ffcbb3cf6aa2fe6f8f7438341111583",
+  "classify_sweep.py": "b162a62e24a2ec473f1ad55e16043137576f1f4922d946845c988966a2cfaa25",
+  "classify_sweep_v2.py": "9a9994ce56c41982e7e5926cdd03603888826bafb665d3389506fcd88aeaf7fe",
+  "count_sweep.py": "a76a123cd1220dddb7bcb7fe75584e5be20f9176ff7eb119681adec6a24fbe3a",
+  "locate_chunks.py": "2ef7c772320383e633b62172f8c8272aa1bb3a168b428a5cb01d4aba88594d5d",
+  "peek.py": "4c2ad85320d21bb0851a3321f35c0c8e4f39ea463fafe945c6b8a4fef954f967",
+  "peek2.py": "0ba0161185dbbcd88ede5820670f57cd4443d503a4fa8d2c4f6a5cb68e84baef",
+  "peek3.py": "89f148ee45ee6f4096cde14bf0b8949d9877c02d35c041e7354e68b110535945",
+  "recount.py": "882e36f20b24e3bc833bd7c8bb72ee0b6bfcf2577356730c02eefa1ccdb22f6b"
+ }
+}

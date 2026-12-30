@@ -1,0 +1,159 @@
+{
+ "schema": "m8_mark_start_readiness.v1",
+ "built_at": "2026-12-09T19:17:52.077758+00:00",
+ "built_by": "the orchestrator (claude-opus-5-5), Phase 0, before the strategy lane; script Mark/p0_scripts/mk_readiness_mark.py, modeled on Rom/p0_scripts/mk_readiness_rom.py",
+ "scope": "a book-level readiness record for Mark. It stages nothing and settles no boundary. The strategy lane reads it whole, and _validate_strategy_mark.py reads prepared_scrutiny_targets and decorrelating_kinds from it.",
+ "sources": {
+  "classification": {
+   "path": "sp_durable/campaign/book_hardness_classification.v1.json",
+   "sha256": "6e7d4452ac22ae902151c61f4973aa324f4844a5c54a9f3a3621518f66d29340"
+  },
+  "hardness_batch": {
+   "path": "sp_durable/campaign/hardness_batch_02.json",
+   "sha256": "7d3220fea2c92e6ed1eb533bcc7fb365c2b1276e8ef22ace607d61544995c133",
+   "entry_book_line": [
+    150
+   ]
+  },
+  "pmarks": {
+   "path": "sp_durable/Mark/pmarks_Mark.json",
+   "sha256": "57d853707c14df2e58ad456b530b3f3be1e6e2491d05988e5dc70d25d0b43a4c"
+  },
+  "offset_map": {
+   "path": "sp_durable/Mark/web_greek_offset_map.json",
+   "sha256": "565e2e3c85a913a5d37b36b447360ae54d403ca00227b1aa4415f463c640668e"
+  },
+  "authority_directive": {
+   "path": "ERROR_PATTERN_LEDGER.v1.md",
+   "heading": "## OWNER DIRECTIVE OW-48 (2026-12-09) - GRANT FOR THREE MORE BOOKS: ACTS, MARK AND LUKE, ON OW-36'S TERMS",
+   "heading_line": 4165,
+   "section_sha256": "8b2fe1c1ba336632fea61916cf89cf0ee3ef6a697b327067c283e8c783ddfdf1"
+  }
+ },
+ "already_settled_for_mark": {
+  "track": {
+   "value": "STANDARD",
+   "total": 12,
+   "severe_axes": 2,
+   "severe_axis_names": [
+    "connections",
+    "translation_difficulty"
+   ],
+   "owner_named": false,
+   "scores": {
+    "translation_difficulty": 3,
+    "literature_type_difficulty": 2,
+    "prophecy": 2,
+    "connections": 3,
+    "ecclesial_contestedness": 2
+   },
+   "source_batch": "02",
+   "basis": "EXTRACTED from book_hardness_classification.v1.json sha256 6e7d4452ac22ae90 (equal to the batch entry)"
+  },
+  "borderline_note": "STANDARD: two severe axes (translation: the 16:9-20 ending and five Byzantine-only verses; connections: Markan priority makes every seam propagate). Literature 2 under either reading of criterion 2 because episode seams are marked and the intercalations are a known device with clear halves; ecclesial 2 ranked below Matt within the same batch.",
+  "borderline_note_basis": "EXTRACTED verbatim from the classification's threshold.borderline_books entry",
+  "flagged_regions_rule": "EXTRACTED from the classification's threshold rule: a single criterion at 3 does not force HARD; it forces the book's extra_scrutiny_focus regions to be carried as FLAGGED REGIONS in its brief (final-checker attention; the no-sampling-shortcut arm applies to those regions even on the STANDARD track)",
+  "budget": "OW-28: budgets are tracked and never gate; DEFERRED is never MET",
+  "authority": "OW-48 (the ledger heading named in sources.authority_directive, read by code): the owner's extension of the book grant to Mark. OW-25 every role on claude-opus-5-5 as a recorded grader_fallback; Fable reviews each book at the campaign's end (OW-28); at most 2 fix-up rounds (OW-40). Revelation's Fable mesh (OW-42, OW-44) is not Mark's.",
+  "numbering": {
+   "identity_throughout": false,
+   "ref_offset_zero_throughout": true,
+   "absent_in_sbl": [
+    "Mark.11.26",
+    "Mark.15.28",
+    "Mark.7.16",
+    "Mark.9.44",
+    "Mark.9.46"
+   ],
+   "web_empty_marker": [],
+   "statement": "Mark is NOT identity numbering: every ref is offset zero; SBLGNT prints no 7:16, 9:44, 9:46, 11:26 or 15:28 (WEB and RP print each); there is no WEB empty marker. EXTRACTED from web_greek_offset_map.json by code."
+  },
+  "ending": {
+   "sbl_double_brackets": {
+    "Mark.16.8": {
+     "open": [
+      118
+     ],
+     "close": [
+      328
+     ]
+    },
+    "Mark.16.9": {
+     "open": [
+      0
+     ],
+     "close": []
+    },
+    "Mark.16.20": {
+     "open": [],
+     "close": [
+      124
+     ]
+    }
+   },
+   "note": "RP prints 16:9-20 in its running text (16:20 ends with Amen) and no shorter ending. SBLGNT prints the shorter ending inside a double bracket pair appended to 16:8's text, and 16:9-20 inside a double bracket opening at the head of 16:9 and closing at the end of 16:20. WEB prints 16:9-20 with a footnote at 16:9 and gives the shorter ending only in a 16:8 footnote. The brackets are a disclosure duty, never a boundary driver; how rows on 16:8 and 16:9-20 disclose them is a Phase 0 strategy decision under the campaign's witness rules.",
+   "basis": "EXTRACTED from pmarks_Mark.json"
+  },
+  "lens_requirement_under_OW19": {
+   "floor": 2,
+   "third_lens": "the strategy's decision, recorded in its lens section with its reason (OW-19); a third lane counts only if it is decorrelated, and a same-family third lane is one correlated voice",
+   "decorrelating_kinds": [
+    "CROSS_BOOK",
+    "RECEPTION_TRADITION",
+    "ORIGINAL_LANGUAGE_OR_VERSIONAL"
+   ],
+   "kind_basis": [
+    {
+     "kind": "CROSS_BOOK",
+     "axis": "connections",
+     "axis_score": 3,
+     "axis_severe": true
+    },
+    {
+     "kind": "RECEPTION_TRADITION",
+     "axis": "ecclesial_contestedness",
+     "axis_score": 2,
+     "axis_severe": false
+    },
+    {
+     "kind": "ORIGINAL_LANGUAGE_OR_VERSIONAL",
+     "axis": "translation_difficulty",
+     "axis_score": 3,
+     "axis_severe": true
+    }
+   ],
+   "unmapped_axes": [
+    {
+     "axis": "literature_type_difficulty",
+     "axis_score": 2,
+     "why_no_kind": "the campaign's lens-kind vocabulary has three kinds (CROSS_BOOK, RECEPTION_TRADITION, ORIGINAL_LANGUAGE_OR_VERSIONAL); none is defined for this axis, and no new kind is invented here"
+    },
+    {
+     "axis": "prophecy",
+     "axis_score": 2,
+     "why_no_kind": "the campaign's lens-kind vocabulary has three kinds (CROSS_BOOK, RECEPTION_TRADITION, ORIGINAL_LANGUAGE_OR_VERSIONAL); none is defined for this axis, and no new kind is invented here"
+    }
+   ],
+   "axis_to_kind_mapping_tier": "INFERRED: the axis-to-kind pairing is the one John's, 1 Corinthians' and Romans' readiness records used; no carrier states the mapping. For Mark two axes are severe, and both map to a kind; the third kind (RECEPTION_TRADITION) maps to a non-severe axis (score 2)."
+  },
+  "prepared_scrutiny_targets": [
+   "1:1-15 prologue (1:1, 1:2 variants; extent 1:13 or 1:15)",
+   "2:1-3:6 controversy cycle",
+   "3:20-35; 5:21-43; 6:7-30; 11:12-25; 14:1-11; 14:53-72 intercalations",
+   "4:1-34 (4:10-12; 4:21-25; 4:33-34)",
+   "6:30-8:26 (two feedings; 7:16 verse; 7:19 participle; 8:22-26 hinge)",
+   "13:1-37 (13:14; 13:30-32)",
+   "14-15 passion (14:51-52; 15:25; 15:28 verse)",
+   "16:1-8 / 16:9-20 / Shorter Ending / Freer Logion"
+  ],
+  "prepared_scrutiny_targets_basis": "EXTRACTED verbatim from the classification's extra_scrutiny_focus (equal to the batch entry's)",
+  "hardness_note": "The 16:8 / 16:9-20 seam must be drawn as its own disclosed row (WEB prints the Longer Ending; critical witnesses end at 16:8; the Shorter Ending and Freer Logion are metadata) and never fused with 16:1-8; intercalations invite either three rows or mis-paired halves; the five Byzantine-only verses are key-existence hazards; and because Matthew and Luke follow Mark's order, a wrong Markan seam is inherited twice.",
+  "hardness_note_basis": "EXTRACTED verbatim from the batch entry's boundary_risk",
+  "classification_note": "Borderline STANDARD (12; severe on translation and connections). 16:8 / 16:9-20 must be its own disclosed row; five Byzantine-only verses (7:16, 9:44, 9:46, 11:26, 15:28) are key-existence hazards; a wrong Markan seam is inherited by Matt and Luke. Long flagged-region list for a STANDARD book.",
+  "hardness_uncertainty": "WEB's exact treatment of 1:2, 16:9-20 and the five Byzantine-only verses (in-text, bracketed or footnoted) was not checked; the staged Greek witness is unknown to me, so which side of each variant the substrate prints is unverified.",
+  "hardness_uncertainty_status": "the scorer wrote without the staged substrate; Phase 0 has since staged RP, SBLGNT and WEB and MEASURED the absences and the ending's brackets (pmarks_Mark.json), so each claim in it is for the strategy lane to measure, not to trust"
+ },
+ "phase0_state_at_build": "staging, the mark inventory, mark_lib and the adapter are installed; the device inventory (lane D) and the token-portable tool port (lane T2) are next",
+ "rp_sbl_differences_count": 501,
+ "rp_sbl_differences_basis": "EXTRACTED from pmarks_Mark.json tally.rp_sbl_difference_verses"
+}

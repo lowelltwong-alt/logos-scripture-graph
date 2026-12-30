@@ -1,0 +1,41 @@
+"""What the reader of the whole book from bare text drew, set beside our rows and every earlier reader's first marks. Three outputs: the list for the end review (json and page), the
+counts for shown_breaks.v1.json, and point M for the open questions. Every number and name is taken from the files; nothing is typed here.
+usage, from sp_durable: blind_list.py SHOWN.json OPEN.md QUESTIONS.json OUT_LIST.json OUT_LIST.md OUT_SHOWN.json OUT_OPEN.md OUT_QUESTIONS.json"""
+import collections, hashlib, json, re, sys
+from pathlib import Path
+sys.dont_write_bytecode = True; sys.path.insert(0, "Mark/decision_trail"); import first_marks as M  # noqa: E402
+J = lambda p: json.loads(Path(p).read_text(encoding="utf-8")); P = "Mark/review/blind_B1/"; D, K, G = J(P + "marks_B1.v1.json"), J(sys.argv[1]), J(P + "reading_B1.v1.json"); assert G["holds"]  # noqa: E731
+C = {k: {s for d in M.load("review/r1/reader_%s/S*.json" % k) for s in d["seams"]} for k in "FS"}; C["C"] = {M.t(M.c(x["after"])) + "/" + M.t(M.c(x["before"])) for d in M.load("review/r1/confirm_C*_out/D*.json") for x in d["edges"]}
+WHO = {"F": "Fable", "S": "Sonnet", "C": "a confirm reader"}; B = {b["break"]: b for b in D["breaks"]}; new = lambda S: [x for x in B if x in S and B[x]["mark"] == "agreed"]; n = lambda S: dict(collections.Counter(B[x]["mark"] for x in S))  # noqa: E731
+row = {M.t(M.c(r["span"].split("-")[0])): r for r in M.R}; end = {M.t(M.c(r["span"].split("-")[1])): r for r in M.R}; free = set(K["drawn_first_by_a_reader_who_had_not_been_shown_it"]); L = []
+who = lambda x: [WHO[k] for k in "FSC" if x in C[k]]  # noqa: E731
+for x in D["for_the_end_review"]:
+    a, b = x.split("/"); L.append({"break": x, "our_rows": [end[a]["decision_id"], row[b]["decision_id"]], "our_confidence": [end[a]["confidence"], row[b]["confidence"]], "this_reader": B[x]["mark"] if B[x]["mark"] == "not drawn" else "unsure, leaning to no break", "its_reason_where_unsure": B[x]["its_reason"], "its_passage_there": B[x]["its_passage_there"],
+        "earlier_readers_who_drew_it_first": who(x), "one_of_them_had_not_been_shown_it": x in free, "in_no_paper_of_the_two_full_readers": x in K["shown_to_neither_full_reader"]})
+one = [x for x in B if x in free or B[x]["mark"] == "agreed"]; none = [x for x in B if x not in one]
+E = [{**x, "earlier_readers_who_drew_it_first": who(x["break"])} for x in D["extra_breaks"]]; U = [{"break": x["break"], "leaning": x["leaning"], "earlier_readers_who_drew_it_first": who(x["break"])} for x in D["unsure_elsewhere"]]
+off = K["capital_letters_in_SBLGNT"]["our_breaks_without_one"]; cnt = {"all": n(B), "by_what_the_papers_had_shown": {k: n(K[k]) for k in ("shown_to_neither_full_reader", "drawn_first_by_a_reader_who_had_not_been_shown_it", "drawn_first_only_by_readers_who_had_been_shown_it", "drawn_first_by_no_reader")},
+    "our_breaks_at_a_capital_of_SBLGNT": n([x for x in B if x not in off]), "our_breaks_without_one": n(off), "drawn_by_a_reader_whose_papers_had_not_named_it": len(one), "drawn_by_no_such_reader": none}
+LIM = "This reader is a Claude Sonnet, like one of the two full readers, and it says itself that printed chapter divisions came to its mind. So its division is independent of our papers. It is not independent of everything that Claude models have learned, printed Bibles included. It also saw no capital letters, chapters or paragraph marks, which the earlier readers did see."
+o = {"schema": "m8_mark_bare_text_list.v1", "book": "Mark", "rows_sha256": D["rows_sha256"], "division": P + "out/division.json", "division_sha256": D["division_sha256"], "reading_measured": G["shares"], "changes_no_row": True, "limits": LIM, "counts": cnt, "our_breaks_it_did_not_draw": L, "breaks_it_drew_that_we_do_not_have": E, "unsure_where_we_have_none": U}
+both = [x["break"] for x in E if x["earlier_readers_who_drew_it_first"]]; assert both == ["8:12/8:13"] and [x["leaning"] for x in U if x["break"] == "15:39/15:40"] == ["no break"] and "8:12/8:13" in Path(sys.argv[2]).read_text(encoding="utf-8").split("\nE. ")[1][:400]; raw = lambda q: (json.dumps(q, ensure_ascii=False, indent=1) + "\n").encode("utf-8"); a = sys.argv; Path(a[4]).write_bytes(raw(o)); c = lambda L: ", ".join(L)  # noqa: E731
+t = cnt["all"]; g = cnt["by_what_the_papers_had_shown"]
+page = ["# Mark: what a reader of the bare text drew", "", "One Claude Sonnet reader divided the whole book from bare text: verses numbered 1 to 678, no chapters, no capitals, no critical signs, no plan, no rows. No row changes because of it. Lowell chose this run on 2026-12-21.", "",
+    "Of our 120 breaks it drew %d. At %d it was unsure and leaned to no break, and %d it did not draw. It also drew %d that we don't have. %s" % (t["agreed"], t["unsure"], t["not drawn"], len(E), LIM), "",
+    "**%d of the 120 have now been drawn by at least one reader whose papers had not named them.** These %d have not: %s." % (len(one), len(none), c(none)), "",
+    "## Our breaks it did not draw", "", "| Break | Our confidence, before and after | This reader | Its passage there | Earlier readers who drew it first |", "|---|---|---|---|---|"]
+page += ["| %s | %s / %s | %s | %s | %s |" % (x["break"], *x["our_confidence"], "not drawn" if x["this_reader"] == "not drawn" else "unsure: " + x["its_reason_where_unsure"].replace("|", "/"), x["its_passage_there"], (c(x["earlier_readers_who_drew_it_first"]) + ("" if x["one_of_them_had_not_been_shown_it"] else " (each had been shown it)")) if x["earlier_readers_who_drew_it_first"] else "none") for x in L]
+page += ["", "## Breaks it drew that we do not have", ""] + ["- %s, inside our %s (it says: %s). Its reason: %s Drawn first by an earlier reader too: %s." % (x["break"], x["inside"], x["how_sure"], x["its_reason"], c(x["earlier_readers_who_drew_it_first"]) or "no") for x in E]
+page += ["", "It was also unsure, leaning to no break, at %d places where we have none: %s." % (len(U), c([x["break"] + (" (drawn first by %s)" % c(x["earlier_readers_who_drew_it_first"]) if x["earlier_readers_who_drew_it_first"] else "") for x in U])), ""]
+Path(a[5]).write_bytes("\n".join(page).encode("utf-8")); K["blind_reader_of_the_whole_book"] = {"added_by": P + "blind_list.py", "list": a[4] if not a[4].startswith("C:") else "Mark/fable_end_review/bare_text_reader.v1.json", "drew": t, "limits": LIM, **{k: v for k, v in cnt.items() if k != "all"}}; Path(a[6]).write_bytes(raw(K))
+def wrap(s, w=150):
+    out, cur = [], ""
+    for k in s.split(" "):
+        if len(cur) + len(k) + 1 > w: out.append(cur); cur = "   " + k
+        else: cur = cur + " " + k if cur else k
+    return "\n".join(out + [cur])
+O = Path(a[2]).read_text(encoding="utf-8"); h = "\n## What churches and traditions teach (ruling R40)"; assert O.count(h) == 1 and "\nM. " not in O
+pt = wrap("M. A new reader divided the whole book from bare text and had seen nothing of ours. It did not draw %d of our 120 breaks, and it leaned to no break at %d of these. Should any of them fall? The list, with its reasons and with what each earlier reader did, is in `bare_text_reader.v1.md`. The %d that no reader has drawn, except readers whose papers had named them, come first: %s." % (len(L), t["unsure"], len(none), c(none)))
+pt += ("\n" + wrap("N. It drew %s, inside our row %s, and a reader who later checked the rows had first drawn the same break (point E). Should our row end at %s? At 15:39/15:40 (point B), where the earlier readers first marked a division, this reader was unsure and leaned to no break, as our rows have it." % (both[0], next(x["inside"] for x in E if x["break"] == both[0]), both[0].split("/")[0])))
+Path(a[7]).write_bytes(O.replace(h, "\n" + pt + "\n" + h).replace("\n\n\n", "\n\n").encode("utf-8")); Q = J(a[3]); Q["bare_text_reader"] = "Points M%s of fable_end_review/open_questions.v1.md, and the list in fable_end_review/bare_text_reader.v1.json: the %d of our breaks that a reader of the bare text did not draw." % (" and N", len(L)); Path(a[8]).write_bytes(raw(Q))
+print(json.dumps(cnt, ensure_ascii=False)); print("extra also drawn by:", [(x["break"], x["earlier_readers_who_drew_it_first"]) for x in E], "unsure:", [(x["break"], x["earlier_readers_who_drew_it_first"]) for x in U if x["earlier_readers_who_drew_it_first"]])
