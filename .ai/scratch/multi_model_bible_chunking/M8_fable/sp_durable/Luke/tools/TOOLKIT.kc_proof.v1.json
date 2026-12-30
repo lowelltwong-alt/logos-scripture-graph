@@ -1,0 +1,530 @@
+{
+ "what": "proof by running of KC's three corrected statements about _toolkit_selfcheck.py; corrected, not blind-confirmed",
+ "verdict": "GREEN",
+ "cases": 45,
+ "not_as_expected": [],
+ "not_run": [
+  "tools/_toolkit_selfcheck.py unreadable: it is the program being run"
+ ],
+ "declared_but_still_red": {
+  "why": "the number floor accepts the declaration, which is all TOOLKIT.md says; another check needs the same file",
+  "runs": [
+   [
+    "tools/citation_sweep.py unreadable, declared with --absent-ok",
+    [
+     "importing luke_lib leaves sys.path unchanged and citation_sweep binds to this book's tools"
+    ]
+   ]
+  ]
+ },
+ "simulated": "KC-1's rebuild (see the script's docstring)",
+ "sha256": {
+  "TOOLKIT.md": "6df1ec577962a7e0fc7cae2c6ed82ac162d1aa809d931abe24f09a18300a2d54",
+  "_toolkit_selfcheck.py": "b752e3e6e83be10f2bf549e1ce410da7d119ef011fc75a95bf61dcde797c368b",
+  "gen_toolkit_luke.py": "4a6732110bba36b738275e8e9fd873bc8fb110f5d56a07e9f45e922ba72e7038"
+ },
+ "script_sha256": "0e7a5f4ff9ac8e41e95d9775d2fa94bc4b3369b23dc2c948cf437e319cb916d8",
+ "runs": [
+  {
+   "statement": "baseline",
+   "case": "nothing changed",
+   "expected": "GREEN",
+   "as_expected": true,
+   "exit": 0,
+   "verdict": "GREEN",
+   "passed": 147,
+   "failed": [],
+   "traceback": null
+  },
+  {
+   "statement": "KC-1",
+   "case": "inventory rebuilt, entry kept",
+   "expected": "RED on the luke_lib check",
+   "as_expected": true,
+   "exit": 1,
+   "verdict": "RED",
+   "passed": 146,
+   "failed": [
+    "device-inventory input tools/luke_lib.py was amended as declared, pre-image kept"
+   ],
+   "traceback": null
+  },
+  {
+   "statement": "KC-1",
+   "case": "entry removed, inventory not rebuilt",
+   "expected": "RED on the luke_lib check",
+   "as_expected": true,
+   "exit": 1,
+   "verdict": "RED",
+   "passed": 146,
+   "failed": [
+    "device-inventory input tools/luke_lib.py equals the bytes (the inventory records 192a8a08225c, the bytes are 900f63ddf048; declare the change in AMENDED_AFTER_INVENTORY with its pre-image, or rebuild the inventory)"
+   ],
+   "traceback": null
+  },
+  {
+   "statement": "KC-1",
+   "case": "inventory rebuilt and entry removed in one step",
+   "expected": "GREEN",
+   "as_expected": true,
+   "exit": 0,
+   "verdict": "GREEN",
+   "passed": 147,
+   "failed": [],
+   "traceback": null
+  },
+  {
+   "statement": "KC-2 and KC-3",
+   "case": "tools/luke_lib.py unreadable, declared with --absent-ok",
+   "expected": "traceback, no verdict",
+   "as_expected": true,
+   "exit": 1,
+   "verdict": null,
+   "passed": null,
+   "failed": null,
+   "traceback": "FileNotFoundError"
+  },
+  {
+   "statement": "KC-2 and KC-3",
+   "case": "tools/ngram7.py unreadable, declared with --absent-ok",
+   "expected": "traceback, no verdict",
+   "as_expected": true,
+   "exit": 1,
+   "verdict": null,
+   "passed": null,
+   "failed": null,
+   "traceback": "FileNotFoundError"
+  },
+  {
+   "statement": "KC-2 and KC-3",
+   "case": "verse_inventory.json unreadable, declared with --absent-ok",
+   "expected": "traceback, no verdict",
+   "as_expected": true,
+   "exit": 1,
+   "verdict": null,
+   "passed": null,
+   "failed": null,
+   "traceback": "FileNotFoundError"
+  },
+  {
+   "statement": "KC-2 and KC-3",
+   "case": "web_greek_verse_check.json unreadable, declared with --absent-ok",
+   "expected": "traceback, no verdict",
+   "as_expected": true,
+   "exit": 1,
+   "verdict": null,
+   "passed": null,
+   "failed": null,
+   "traceback": "FileNotFoundError"
+  },
+  {
+   "statement": "KC-2 and KC-3",
+   "case": "web_greek_offset_map.json unreadable, declared with --absent-ok",
+   "expected": "traceback, no verdict",
+   "as_expected": true,
+   "exit": 1,
+   "verdict": null,
+   "passed": null,
+   "failed": null,
+   "traceback": "FileNotFoundError"
+  },
+  {
+   "statement": "KC-2 and KC-3",
+   "case": "pmarks_Luke.json unreadable, declared with --absent-ok",
+   "expected": "traceback, no verdict",
+   "as_expected": true,
+   "exit": 1,
+   "verdict": null,
+   "passed": null,
+   "failed": null,
+   "traceback": "FileNotFoundError"
+  },
+  {
+   "statement": "KC-2 and KC-3",
+   "case": "luke_device_inventory.json unreadable, declared with --absent-ok",
+   "expected": "traceback, no verdict",
+   "as_expected": true,
+   "exit": 1,
+   "verdict": null,
+   "passed": null,
+   "failed": null,
+   "traceback": "FileNotFoundError"
+  },
+  {
+   "statement": "KC-2 and KC-3",
+   "case": "luke_stage_report.json unreadable, declared with --absent-ok",
+   "expected": "traceback, no verdict",
+   "as_expected": true,
+   "exit": 1,
+   "verdict": null,
+   "passed": null,
+   "failed": null,
+   "traceback": "FileNotFoundError"
+  },
+  {
+   "statement": "KC-2 and KC-3",
+   "case": "strategy_plan_Luke.json unreadable, declared with --absent-ok",
+   "expected": "traceback, no verdict",
+   "as_expected": true,
+   "exit": 1,
+   "verdict": null,
+   "passed": null,
+   "failed": null,
+   "traceback": "FileNotFoundError"
+  },
+  {
+   "statement": "KC-3",
+   "case": "Luke_rp.txt unreadable, declared with --absent-ok",
+   "expected": "traceback, no verdict",
+   "as_expected": true,
+   "exit": 1,
+   "verdict": null,
+   "passed": null,
+   "failed": null,
+   "traceback": "FileNotFoundError"
+  },
+  {
+   "statement": "KC-3",
+   "case": "Luke_sbl.txt unreadable, declared with --absent-ok",
+   "expected": "traceback, no verdict",
+   "as_expected": true,
+   "exit": 1,
+   "verdict": null,
+   "passed": null,
+   "failed": null,
+   "traceback": "FileNotFoundError"
+  },
+  {
+   "statement": "KC-3",
+   "case": "Luke_web_clean.txt unreadable, declared with --absent-ok",
+   "expected": "traceback, no verdict",
+   "as_expected": true,
+   "exit": 1,
+   "verdict": null,
+   "passed": null,
+   "failed": null,
+   "traceback": "FileNotFoundError"
+  },
+  {
+   "statement": "KC-2",
+   "case": "_validate_strategy_luke.py unreadable, declared with --absent-ok",
+   "expected": "a verdict, no traceback",
+   "as_expected": true,
+   "exit": 0,
+   "verdict": "GREEN",
+   "passed": 147,
+   "failed": [],
+   "traceback": null
+  },
+  {
+   "statement": "KC-2",
+   "case": "tools/run_validator_suite.py unreadable, declared with --absent-ok",
+   "expected": "a verdict, no traceback",
+   "as_expected": true,
+   "exit": 0,
+   "verdict": "GREEN",
+   "passed": 147,
+   "failed": [],
+   "traceback": null
+  },
+  {
+   "statement": "KC-2",
+   "case": "tools/citation_sweep.py unreadable, declared with --absent-ok",
+   "expected": "a verdict, no traceback",
+   "as_expected": true,
+   "exit": 1,
+   "verdict": "RED",
+   "passed": 146,
+   "failed": [
+    "importing luke_lib leaves sys.path unchanged and citation_sweep binds to this book's tools"
+   ],
+   "traceback": null
+  },
+  {
+   "statement": "KC-2",
+   "case": "tools/normalize_greek_in_json.py unreadable, declared with --absent-ok",
+   "expected": "a verdict, no traceback",
+   "as_expected": true,
+   "exit": 0,
+   "verdict": "GREEN",
+   "passed": 147,
+   "failed": [],
+   "traceback": null
+  },
+  {
+   "statement": "KC-2",
+   "case": "tools/check_marks.py unreadable, declared with --absent-ok",
+   "expected": "a verdict, no traceback",
+   "as_expected": true,
+   "exit": 0,
+   "verdict": "GREEN",
+   "passed": 147,
+   "failed": [],
+   "traceback": null
+  },
+  {
+   "statement": "KC-2",
+   "case": "tools/check_web_quotes.py unreadable, declared with --absent-ok",
+   "expected": "a verdict, no traceback",
+   "as_expected": true,
+   "exit": 0,
+   "verdict": "GREEN",
+   "passed": 147,
+   "failed": [],
+   "traceback": null
+  },
+  {
+   "statement": "KC-2",
+   "case": "tools/check_refs_mirror.py unreadable, declared with --absent-ok",
+   "expected": "a verdict, no traceback",
+   "as_expected": true,
+   "exit": 0,
+   "verdict": "GREEN",
+   "passed": 147,
+   "failed": [],
+   "traceback": null
+  },
+  {
+   "statement": "KC-2",
+   "case": "tools/check_universals.py unreadable, declared with --absent-ok",
+   "expected": "a verdict, no traceback",
+   "as_expected": true,
+   "exit": 0,
+   "verdict": "GREEN",
+   "passed": 147,
+   "failed": [],
+   "traceback": null
+  },
+  {
+   "statement": "KC-2",
+   "case": "tools/cap_sweep.py unreadable, declared with --absent-ok",
+   "expected": "a verdict, no traceback",
+   "as_expected": true,
+   "exit": 0,
+   "verdict": "GREEN",
+   "passed": 147,
+   "failed": [],
+   "traceback": null
+  },
+  {
+   "statement": "KC-2",
+   "case": "tools/check_register.py unreadable, declared with --absent-ok",
+   "expected": "a verdict, no traceback",
+   "as_expected": true,
+   "exit": 0,
+   "verdict": "GREEN",
+   "passed": 147,
+   "failed": [],
+   "traceback": null
+  },
+  {
+   "statement": "KC-2",
+   "case": "tools/check_role_tokens.py unreadable, declared with --absent-ok",
+   "expected": "a verdict, no traceback",
+   "as_expected": true,
+   "exit": 0,
+   "verdict": "GREEN",
+   "passed": 147,
+   "failed": [],
+   "traceback": null
+  },
+  {
+   "statement": "KC-2",
+   "case": "tools/check_tiling.py unreadable, declared with --absent-ok",
+   "expected": "a verdict, no traceback",
+   "as_expected": true,
+   "exit": 0,
+   "verdict": "GREEN",
+   "passed": 147,
+   "failed": [],
+   "traceback": null
+  },
+  {
+   "statement": "KC-2",
+   "case": "tools/check_placeholders.py unreadable, declared with --absent-ok",
+   "expected": "a verdict, no traceback",
+   "as_expected": true,
+   "exit": 0,
+   "verdict": "GREEN",
+   "passed": 147,
+   "failed": [],
+   "traceback": null
+  },
+  {
+   "statement": "KC-2",
+   "case": "tools/check_brief_vs_suite.py unreadable, declared with --absent-ok",
+   "expected": "a verdict, no traceback",
+   "as_expected": true,
+   "exit": 0,
+   "verdict": "GREEN",
+   "passed": 147,
+   "failed": [],
+   "traceback": null
+  },
+  {
+   "statement": "KC-2",
+   "case": "tools/_punct_boundary_sweep.py unreadable, declared with --absent-ok",
+   "expected": "a verdict, no traceback",
+   "as_expected": true,
+   "exit": 0,
+   "verdict": "GREEN",
+   "passed": 147,
+   "failed": [],
+   "traceback": null
+  },
+  {
+   "statement": "KC-2",
+   "case": "tools/check_atomic_isolation.py unreadable, declared with --absent-ok",
+   "expected": "a verdict, no traceback",
+   "as_expected": true,
+   "exit": 0,
+   "verdict": "GREEN",
+   "passed": 147,
+   "failed": [],
+   "traceback": null
+  },
+  {
+   "statement": "KC-2",
+   "case": "tools/sweep.py unreadable, declared with --absent-ok",
+   "expected": "a verdict, no traceback",
+   "as_expected": true,
+   "exit": 0,
+   "verdict": "GREEN",
+   "passed": 147,
+   "failed": [],
+   "traceback": null
+  },
+  {
+   "statement": "KC-2",
+   "case": "tools/_audit_book_token_transform.py unreadable, declared with --absent-ok",
+   "expected": "a verdict, no traceback",
+   "as_expected": true,
+   "exit": 0,
+   "verdict": "GREEN",
+   "passed": 147,
+   "failed": [],
+   "traceback": null
+  },
+  {
+   "statement": "KC-2",
+   "case": "tools/_test_tools_luke.py unreadable, declared with --absent-ok",
+   "expected": "a verdict, no traceback",
+   "as_expected": true,
+   "exit": 0,
+   "verdict": "GREEN",
+   "passed": 147,
+   "failed": [],
+   "traceback": null
+  },
+  {
+   "statement": "KC-2",
+   "case": "tools/_test_marks_tools_luke.py unreadable, declared with --absent-ok",
+   "expected": "a verdict, no traceback",
+   "as_expected": true,
+   "exit": 0,
+   "verdict": "GREEN",
+   "passed": 147,
+   "failed": [],
+   "traceback": null
+  },
+  {
+   "statement": "KC-2",
+   "case": "tools/_test_ngram7_mask_luke.py unreadable, declared with --absent-ok",
+   "expected": "a verdict, no traceback",
+   "as_expected": true,
+   "exit": 0,
+   "verdict": "GREEN",
+   "passed": 147,
+   "failed": [],
+   "traceback": null
+  },
+  {
+   "statement": "KC-2",
+   "case": "tools/_adapt_tools_luke.py unreadable, declared with --absent-ok",
+   "expected": "a verdict, no traceback",
+   "as_expected": true,
+   "exit": 0,
+   "verdict": "GREEN",
+   "passed": 147,
+   "failed": [],
+   "traceback": null
+  },
+  {
+   "statement": "KC-2",
+   "case": "tools/_adapt_tools_luke_spec.py unreadable, declared with --absent-ok",
+   "expected": "a verdict, no traceback",
+   "as_expected": true,
+   "exit": 0,
+   "verdict": "GREEN",
+   "passed": 147,
+   "failed": [],
+   "traceback": null
+  },
+  {
+   "statement": "KC-2",
+   "case": "tools/_adapt_tools_luke_spec_t1.py unreadable, declared with --absent-ok",
+   "expected": "a verdict, no traceback",
+   "as_expected": true,
+   "exit": 0,
+   "verdict": "GREEN",
+   "passed": 147,
+   "failed": [],
+   "traceback": null
+  },
+  {
+   "statement": "KC-2",
+   "case": "tools/_adapt_tools_luke_spec_t3.py unreadable, declared with --absent-ok",
+   "expected": "a verdict, no traceback",
+   "as_expected": true,
+   "exit": 0,
+   "verdict": "GREEN",
+   "passed": 147,
+   "failed": [],
+   "traceback": null
+  },
+  {
+   "statement": "KC-2",
+   "case": "tools/_adapt_tools_luke_spec_mask.py unreadable, declared with --absent-ok",
+   "expected": "a verdict, no traceback",
+   "as_expected": true,
+   "exit": 0,
+   "verdict": "GREEN",
+   "passed": 147,
+   "failed": [],
+   "traceback": null
+  },
+  {
+   "statement": "KC-2",
+   "case": "tools/gen_toolkit_luke.py unreadable, declared with --absent-ok",
+   "expected": "a verdict, no traceback",
+   "as_expected": true,
+   "exit": 0,
+   "verdict": "GREEN",
+   "passed": 147,
+   "failed": [],
+   "traceback": null
+  },
+  {
+   "statement": "KC-2 and KC-3",
+   "case": "tools/TOOLKIT.md unreadable, declared with --absent-ok",
+   "expected": "a verdict, no traceback",
+   "as_expected": true,
+   "exit": 0,
+   "verdict": "GREEN",
+   "passed": 116,
+   "failed": [],
+   "traceback": null
+  },
+  {
+   "statement": "baseline",
+   "case": "nothing changed, after all cases",
+   "expected": "GREEN",
+   "as_expected": true,
+   "exit": 0,
+   "verdict": "GREEN",
+   "passed": 147,
+   "failed": [],
+   "traceback": null
+  }
+ ]
+}

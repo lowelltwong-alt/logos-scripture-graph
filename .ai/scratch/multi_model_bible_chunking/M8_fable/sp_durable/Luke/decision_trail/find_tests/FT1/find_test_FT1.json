@@ -1,0 +1,98 @@
+{
+ "schema": "m8_find_test.v1",
+ "book": "Luke",
+ "lane": "FT1",
+ "reviewer_model": "claude-sonnet-5-5",
+ "index_sha256": "861a5e929c2802eee61fbd2f7d1b5c53cef54e6627dd054aa9306775d5a59f41",
+ "rows_sha256": "dc0814822d1733c384d513ef6180462c35e685ca7e919522f05181e524c43b75",
+ "disputes_sha256": "none yet",
+ "steps": [
+  {
+   "n": 1,
+   "command": "Get-FileHash -Algorithm SHA256 (PowerShell) on the brief",
+   "told_me": "Brief sha256 equals the digest given; read the brief whole."
+  },
+  {
+   "n": 2,
+   "command": "Get-FileHash on show_decision.py, the index, and the continuation contract; then read the contract",
+   "told_me": "All three hashes match the brief; contract says save early in OUT, no listing, no reading of other lanes."
+  },
+  {
+   "n": 3,
+   "command": "python -B campaign\\decision_index\\show_decision.py --help (not counted)",
+   "told_me": "Lists options: --unit, --verse, --find, --hardest, --language, --moved, --thin, --json, --full."
+  },
+  {
+   "n": 4,
+   "command": "python -B campaign\\decision_index\\show_decision.py --index Luke\\decision_trail\\index_trial1\\decision_index_Luke.v1.jsonl --hardest 5 --book Luke",
+   "told_me": "Five units; three are tied at the top with confidence medium_low and score 2.833: M8-Luke-100 (17:20-21), M8-Luke-122 (21:20-28), M8-Luke-142 (23:50-54). Ranks 4 and 5 are 2.433."
+  },
+  {
+   "n": 5,
+   "command": "... --unit M8-Luke-100",
+   "told_me": "Full trail: why the unit, strongest rival rejected (one unit 17:20-37, 'very close second, which is why confidence is low'), WHAT WOULD CHANGE IT not recorded, readers doubted: first read as 17:20-37, called boundary very close, question sent to end review; RULING none on record; no trail steps beyond a language mention."
+  },
+  {
+   "n": 6,
+   "command": "... --unit M8-Luke-122",
+   "told_me": "Same shape: confidence medium_low; front edge 'held with little confidence'; rival cut at 21:24/21:25; ruling none on record."
+  },
+  {
+   "n": 7,
+   "command": "... --unit M8-Luke-142",
+   "told_me": "Same shape: confidence medium_low; 'The doubt is real'; rival ending the burial at 23:56/24:1; ruling none on record."
+  },
+  {
+   "n": 8,
+   "command": "... --moved --book Luke",
+   "told_me": "nothing matches (no unit's boundary moved after the first saved version)."
+  },
+  {
+   "n": 9,
+   "command": "... --find \"end review\" --stage ruling",
+   "told_me": "nothing matches (no ruling step found)."
+  },
+  {
+   "n": 10,
+   "command": "... --find \"very close\"",
+   "told_me": "Only M8-Luke-100 is listed (the phrase is in its rejected-alternative text)."
+  },
+  {
+   "n": 11,
+   "command": "... --thin --book Luke",
+   "told_me": "nothing matches."
+  },
+  {
+   "n": 12,
+   "command": "... --hardest 3 --book Luke --json > work\\hardest3.json, then python -B work\\peek.py on it",
+   "told_me": "Raw rows of the three tied units: all confidence medium_low, difficulty score 2.833, signals confidence 0.811; hold UNAVAILABLE; record_depth NOT_GRADED; trail empty. The index does not separate the three."
+  }
+ ],
+ "answer_decision_id": "M8-Luke-100",
+ "span": "Luke.17.20-Luke.17.21",
+ "answer": "The index ranks three units equally as the least certain (all medium_low, score 2.833): M8-Luke-100, -122 and -142. I chose M8-Luke-100, which the tool lists first in the book and whose record says outright that confidence is low. At stake is whether the Pharisees' question about when the kingdom comes (17:20-21) stands as its own unit, or is joined with the disciples' discourse to make one unit of 17:20-37. The writers found the one-unit reading 'a very close second', because the pointing words 'Look, here' recur in 17:21 and 17:23 and the Pharisees' question could be read as what the whole discourse answers. They cut at 17:21/17:22 anyway because the hearers change (disciples for Pharisees), the subject changes (the Son of Man for the kingdom) and the time changes (days not yet seen), and because the word kingdom does not recur in 17:22-37. The record names what would overturn it: a mention of the kingdom or the Pharisees anywhere in 17:22-37. The index does not say that the other two tied units are any less doubtful, so the choice of this one among three is mine, not the index's.",
+ "who_decided": "The index records the writer model claude-sonnet-5-5 as the one who first read it as 17:20-37 and who called the boundary very close. The current cut 17:20-21 is what stands in the final rows (rows_final, L100), but the index names no separate reviewer, adjudicator or ruling: 'THE RULING: none on record'. So who made the final decision to cut at 17:21/17:22 after that first reading is not shown.",
+ "still_open": "The question about this boundary was sent on to the end review, and no ruling is on record. 'What would change it' is not recorded as a field, though the reason text itself names a condition (kingdom or Pharisees mentioned in 17:22-37). The writer's first reading (17:20-37) differs from the cut now standing, and the index shows no recorded step explaining the move. Holds are UNAVAILABLE and the record depth is NOT_GRADED.",
+ "quotes": [
+  "One unit of 17:20-37 is a very close second, which is why confidence is low (INFERRED).",
+  "The cut at 17:21/17:22 still has the better of it (INFERRED).",
+  "Disciples replace Pharisees as hearers, the Son of Man replaces the kingdom as subject, and days not yet seen replace what is already so (INFERRED).",
+  "A mention of the kingdom anywhere in 17:22-37, or of the Pharisees, would overturn this (INFERRED).",
+  "That silence in 17:22-37 is the best reason for giving two verses a row of their own: the question is asked, answered and left (INFERRED).",
+  "by a script search Ἰδοὺ ὧδε (RP) at rp:Luke.17.21 stands in 17:21 and 17:23 and in no other verse of Luke's RP text (MEASURED)."
+ ],
+ "could_not_find": [
+  "Who made the final decision, and any reviewer or adjudicator step: the trail has no writer_first_version, reviewers, cross_check, author_response, escalation, ruling, change, final_check, open_items or later_audit step.",
+  "A ruling: THE RULING says none on record.",
+  "A separate WHAT WOULD CHANGE IT entry: not recorded (only the condition inside the reason text).",
+  "Any way to rank M8-Luke-100 above M8-Luke-122 and M8-Luke-142: all three tie on confidence and score.",
+  "Whether the end review has answered the question sent to it."
+ ],
+ "hard_to_follow": [
+  "Three units tie as hardest (score 2.833), so 'which one were they least sure of' has no single answer in the index; the tool's rank 1/2/3 in the book looks like an arbitrary tie-break.",
+  "The tool prints 'WHAT THE READERS DOUBTED' naming claude-sonnet-5-5 for both the first reading and the 'very close' call, so it is unclear whether these are one reader or several; it says reader doubts but no independent reviewer is shown.",
+  "Unit 100's text says the Pharisees' question is a framing question with the cut at 17:21/17:22, yet 'first read it as 17:20-37' implies the boundary moved; --moved says nothing moved, which looks contradictory.",
+  "'Trail' shows only a language mention fragment and a long 'No separate step found' line, which is hard for a newcomer to interpret.",
+  "Unit 122 states its front edge is held 'with little confidence', which could also make it the least-sure place; the confidence label alone does not settle this."
+ ]
+}
