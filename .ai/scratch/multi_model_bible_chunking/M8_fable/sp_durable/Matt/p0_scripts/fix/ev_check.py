@@ -1,0 +1,12 @@
+"""Check the facts the fix list gives as evidence. usage: ev_check.py SP_MATT WORDS_DIR"""
+import json, re, sys, unicodedata, glob
+sys.stdout.reconfigure(encoding="utf-8"); M = sys.argv[1]
+def load(f): return {k[5:].replace(".", ":"): v for k, v in (l.split("\t", 1) for l in open(M + "/" + f, encoding="utf-8").read().split("\n") if "\t" in l)}
+RP, SB = load("Matt_rp.txt"), load("Matt_sbl.txt"); n = lambda s: "".join(c for c in unicodedata.normalize("NFD", s.lower()) if c.isalpha() or c == " ").replace("ς", "σ")
+def at(p, T=RP): return [v for v in T if re.search(p, n(T[v]))]
+C = [("second person at 23:3", bool(re.search("τηρειτε και ποιειτε", n(RP["23:3"])))), ("23:8 emphatic pronoun", "υμεισ δε μη κληθητε" in n(RP["23:8"])), ("18:31 verb and adverb", "ελυπηθησαν σφοδρα" in n(RP["18:31"]) and "και ελυπ" not in n(RP["18:31"])), ("17:23", "και ελυπηθησαν σφοδρα" in n(RP["17:23"])),
+     ("εκπλησσω", (at(r"\b(εξ|εκ)επλ(ησσ|ηττ)|\bεκπλ(ησσ|ηττ)"), at(r"\b(εξ|εκ)επλ(ησσ|ηττ)|\bεκπλ(ησσ|ηττ)", SB))), ("Olives", (at("ορο[υσ]*\\w* των ελαιων"), at("ορο[υσ]*\\w* των ελαιων", SB))), ("sat, imperfect", at("εκαθητο")), ("Jerusalem in the 23:37 spelling", at("ιερουσαλημ")), ("the other spelling", len(at("ιεροσολυμ"))),
+     ("end of the age", at("συντελει")), ("genitive", at("συντελειασ του αιωνοσ")), ("greater, this form", at(r"\bμειζων\b")), ("greater, neuter", at(r"\bμειζον\b")), ("27:46 verb", ("ανεβοησεν" in n(RP["27:46"]), "ανεβοησεν" in n(SB["27:46"]))), ("take the child/family", at("παραλα\\w* (το παιδιον|την γυναικα|μαριαμ)|παρελαβεν (το|την)")),
+     ("lead astray", at("πλαν")), ("αυτου λαλουντοσ", at("αυτου λαλουντοσ")), ("ετι ... αυτου λαλουντοσ", at("ετι (δε )?αυτου λαλουντοσ")), ("thirty pieces with article", at("τα τριακοντα αργυρια")), ("without", at("τριακοντα αργυρια")), ("counsel, this form", at("συμβουλιον ελαβον")), ("counsel", at("συμβουλιον")), ("harvest", at("θερισμ")),
+     ("this generation", at("γενεα\\w* αυτη|γενεασ ταυτησ|γενεαν ταυτην|γενεα ταυτη")), ("κολασισ", at("κολασ")), ("eternal", at("αιωνιο")), ("6:13 praise", ("οτι σου εστιν η βασιλεια" in n(RP["6:13"]), "οτι σου" in n(SB["6:13"]))), ("until", at(r"\bεωσ ου\b")), ("father of humans", "τιμα τον πατερα" in n(RP["15:4"])), ("these words 7:24 7:26 7:28 19:1 26:1", at("τουσ λογουσ τουτουσ")), ("9:34/9:35 no reply", RP["9:34"][:80] + " || " + RP["9:35"][:50]), ("11:12", RP["11:12"][-60:]), ("7:28", (RP["7:28"][:40], SB["7:28"][:40]))]
+for a, b in C: print(a, "::", b)

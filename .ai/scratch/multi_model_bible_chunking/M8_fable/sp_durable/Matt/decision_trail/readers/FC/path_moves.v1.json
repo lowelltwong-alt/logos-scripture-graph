@@ -1,0 +1,30 @@
+{
+ "schema": "m8_path_moves.v1",
+ "book": "Matt",
+ "why": "The campaign index (gen_decision_index.RECORDS) reads every decision_trail/readers/**/confirm*.json as a confirm record that must carry rows and left_behind; these files are the confirm lane FC's verdict files, a different shape, so the closing check could not tell which decisions are hard. Renamed with mv -n, contents unchanged (the digests below are of the files before and after the move). Records that name an old path were left as they are; this file leads each old name to its new one.",
+ "authorized_by": "the orchestrating session, 2026-12-22 (answer to questions_for_orchestrator/Matt_2026-12-22T0806Z.md)",
+ "moves": [
+  {
+   "old": "decision_trail/readers/FC/s1/confirm_FC_s1.json",
+   "new": "decision_trail/readers/FC/s1/fc_verdicts_FC_s1.json",
+   "sha256": "4c7a2659035e83eedc5b6b123370b3cff34b570464819a83323ab91f3477a4ff"
+  },
+  {
+   "old": "decision_trail/readers/FC/s2/confirm_FC_s2.json",
+   "new": "decision_trail/readers/FC/s2/fc_verdicts_FC_s2.json",
+   "sha256": "b43ea9e899c1486903af6695388de61bef71b790237c6a2aaa8c9919d8bf1a00"
+  },
+  {
+   "old": "decision_trail/readers/FC/s3/confirm_FC_s3.json",
+   "new": "decision_trail/readers/FC/s3/fc_verdicts_FC_s3.json",
+   "sha256": "3bcfac61b6bfbb64d431baeb643937c851741b09eba0e028cf0906dc5d9c23d9"
+  }
+ ],
+ "old_names_still_in": {
+  "matt_review_attempt_receipts.jsonl": "append-only; its landing rows' outputs name the scratch deliverables confirm_FC_s1.json .. confirm_FC_s3.json (raw bytes, by basename)",
+  "p0_scripts/fix/b8.py, review/r1/FIX_LIST.b8.json, review/r1/FIX_LIST.b1-b8.json": "the b8 item's evidence cites decision_trail/readers/FC/s1/confirm_FC_s1.json (item R010): now decision_trail/readers/FC/s1/fc_verdicts_FC_s1.json",
+  "review/BRIEF_FIXCONF_FC_s1_e1.md .. BRIEF_FIXCONF_FC_s3_e3.md": "name the deliverable confirm_FC_sN.json in the reader's scratch OUT, not the filed copy",
+  "decision_trail/readers/FC/s3/final_message_FC_s3.json": "the reader's own words name its scratch OUT path"
+ },
+ "written_at": "2026-12-22T08:12:34Z"
+}
