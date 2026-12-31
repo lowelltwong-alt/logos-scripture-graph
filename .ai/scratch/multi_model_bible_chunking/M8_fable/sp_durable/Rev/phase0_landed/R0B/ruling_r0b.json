@@ -1,0 +1,1296 @@
+{
+ "attempt_id": "rev_review_tooling_ruling_r0b_a1",
+ "execution_id": "rev_review_tooling_ruling_r0b_a1#e1",
+ "role": "Fable BOSS ruling on lane R0 (OW-42 as amended by OW-44); the dispatch record governs which model ran",
+ "brief_sha256": "b0483e1476e25815bc7f4efc6a5caca9cbade8d19e6e0bd824b15b817506b206",
+ "sources": {
+  "pins_checked": 59,
+  "pins_matched": 59,
+  "crlf_files": 0
+ },
+ "ruling": "ACCEPT_WITH_CORRECTIONS",
+ "reason": "Both blind lanes found the tooling fit with only minor, fail-closed defects, and my own runs agree: with the merged order of 20 exact corrections applied, the harness passes 14 of 14 arms against the current build_launch.py, 22 real renders on the real rows of W1, W4 and W5 (every lane kind, and L3 half A) all MATCH on the brief pin check and the shared launch check, and every corrected refusal I tried refuses. No defect calls for a rebuild.",
+ "counts": {
+  "items": 28,
+  "upheld": 21,
+  "dismissed": 7,
+  "upheld_with_exact_correction": 12,
+  "upheld_with_orchestrator_procedure": 8,
+  "routed_to_end_review": 1
+ },
+ "items": [
+  {
+   "id": "R0A1-D1",
+   "source": "R0A1",
+   "finding": "The harness pins build_launch.py whole-file at 4a2595cd and hard-stops as landed.",
+   "ruling": "UPHELD",
+   "reason": "The landed pin is 4a2595cd and the file on disk is b3a54ea9 (my pin table), so the landed harness cannot pass its own copy check. The remedy is not a new digest: that file changes at every Phase 0 lane retrofit, and R0A1's own replacement digest 262e446f was already stale when this lane began. The harness now copies build_launch.py unpinned and records the digest it ran against in harness_result.json (copied_unpinned_sha256). A test should prove the tooling against the build_launch.py that is installed; the builder itself refuses a damaged MESSAGE at load.",
+   "evidence": [
+    "pins.json: build_launch.py at b3a54ea9...; harness line 33 pins 4a2595cd...",
+    "harness on the corrected set: 14/14, copied_unpinned_sha256 = b3a54ea9... (work/harness_run2.txt)"
+   ],
+   "measured_by_me": true,
+   "exact_correction": [
+    {
+     "id": "K13",
+     "file": "SP\\Rev\\phase0_landed\\R0\\review\\_test_review_tooling_rev.py",
+     "find": "\"4a2595cdef1a7be91b36d4817a620864e5e9b2d17694aa870767f1fed66bc0f1\"",
+     "replace": "None"
+    },
+    {
+     "id": "K14",
+     "file": "SP\\Rev\\phase0_landed\\R0\\review\\_test_review_tooling_rev.py",
+     "find": "ARMS, RUNS = [], []",
+     "replace": "ARMS, RUNS, SEEN = [], [], {}"
+    },
+    {
+     "id": "K15",
+     "file": "SP\\Rev\\phase0_landed\\R0\\review\\_test_review_tooling_rev.py",
+     "find": "        if sha(b) != want:",
+     "replace": "        if want is None:        # ruling R0B: build_launch.py changes at every Phase 0 lane retrofit, so its\n            SEEN[rel] = sha(b)  # digest is recorded in harness_result.json and never pinned here\n        elif sha(b) != want:"
+    },
+    {
+     "id": "K16",
+     "file": "SP\\Rev\\phase0_landed\\R0\\review\\_test_review_tooling_rev.py",
+     "find": "\"refusing_runs\": sum(1 for r in RUNS if r[\"rc\"])}",
+     "replace": "\"refusing_runs\": sum(1 for r in RUNS if r[\"rc\"]), \"copied_unpinned_sha256\": SEEN}"
+    }
+   ]
+  },
+  {
+   "id": "R0A1-D2",
+   "source": "R0A1",
+   "finding": "rows_of() accepts CR bytes; a CRLF neighbour file put a CR into a written brief.",
+   "ruling": "UPHELD",
+   "reason": "Every other tool of the set refuses CR, and E-73 records digests on LF bytes only.",
+   "evidence": [
+    "L2 W4 dry-run with W5 rows in CRLF on the corrected builder: REFUSED: CR bytes in Rev/writer_landed/W5/W5_rows.jsonl",
+    "MEASURED by me: work/renders.py, work/delta_02_renders.json"
+   ],
+   "measured_by_me": true,
+   "exact_correction": [
+    {
+     "id": "K01",
+     "file": "SP\\Rev\\phase0_landed\\R0\\review\\build_review_launch.py",
+     "find": "    lines = [x for x in b.decode(\"utf-8\").split(\"\\n\") if x.strip()]",
+     "replace": "    if b\"\\r\" in b:\n        raise SystemExit(\"REFUSED: CR bytes in %s\" % rel)\n    lines = [x for x in b.decode(\"utf-8\").split(\"\\n\") if x.strip()]"
+    }
+   ]
+  },
+  {
+   "id": "R0A1-D3",
+   "source": "R0A1",
+   "finding": "The E-65 scan refuses only a short name list; Isaiah, Zechariah, Exodus, Psalms and others pass.",
+   "ruling": "UPHELD",
+   "reason": "R0A1's list is adopted as measured: unambiguous full names only. Job, Acts, 1 John and lower-case names stay out: they are ordinary words or collide with this book's own author, and a false refusal would block real renders. The scan guards template edits; the templates are static and installed by digest.",
+   "evidence": [
+    "L1 W1 template with a prose line naming Isaiah: REFUSED (E-65)",
+    "22 real renders on real rows W1, W4, W5 and L3 A with the widened list: 0 refused",
+    "MEASURED by me: work/renders.py, work/delta_02_renders.json"
+   ],
+   "measured_by_me": true,
+   "exact_correction": [
+    {
+     "id": "K02",
+     "file": "SP\\Rev\\phase0_landed\\R0\\review\\build_review_launch.py",
+     "find": "                        r\"|\\bGospel of John\\b|\\bJohn's Gospel\\b|\\bJn\\b\")",
+     "replace": "                        r\"|\\bGospel of John\\b|\\bJohn's Gospel\\b|\\bJn\\b|\\bFourth Gospel\\b|\\bJohannine\\b\"\n                        r\"|\\b(Genesis|Exodus|Leviticus|Deuteronomy|Isaiah|Jeremiah|Lamentations|Zechariah|Psalms?|Galatians)\\b\")"
+    }
+   ]
+  },
+  {
+   "id": "R0A1-D4",
+   "source": "R0A1",
+   "finding": "The blindness scan is case-sensitive while Windows opens a path in any case.",
+   "ruling": "UPHELD",
+   "reason": "A case variant of another lane's deliverable name reaches the same file.",
+   "evidence": [
+    "L1 W4 template naming LENS_L2_W4.JSON: REFUSED (blindness) on the corrected builder; the unchanged corrected template renders",
+    "MEASURED by me: work/renders.py, work/delta_02_renders.json"
+   ],
+   "measured_by_me": true,
+   "exact_correction": [
+    {
+     "id": "K03",
+     "file": "SP\\Rev\\phase0_landed\\R0\\review\\build_review_launch.py",
+     "find": "r\"(?![A-Za-z0-9])\"), body)]",
+     "replace": "r\"(?![A-Za-z0-9])\"), body, re.I)]"
+    }
+   ]
+  },
+  {
+   "id": "R0A1-D5",
+   "source": "R0A1",
+   "finding": "A null `new` on a string field gives a TypeError traceback, not a REFUSED record.",
+   "ruling": "UPHELD",
+   "reason": "It failed closed, but a BOSS running --digest-only must get a stage and a count.",
+   "evidence": [
+    "applier --digest-only on real W1 rows, new null: REFUSED at stage match, no traceback",
+    "MEASURED by me: work/renders.py, work/delta_02_renders.json"
+   ],
+   "measured_by_me": true,
+   "exact_correction": [
+    {
+     "id": "K06",
+     "file": "SP\\Rev\\phase0_landed\\R0\\review\\apply_part_ruling.py",
+     "find": "            r[c[\"field\"]] = v.replace(c[\"old\"], c[\"new\"], 1)",
+     "replace": "            if not isinstance(c[\"new\"], str):\n                refuse(\"match\", \"correction %d: new is not a string for the string field %s.%s\" % (i + 1, c[\"row_id\"],\n                       c[\"field\"]), correction=i + 1, count=n)\n            r[c[\"field\"]] = v.replace(c[\"old\"], c[\"new\"], 1)"
+    }
+   ]
+  },
+  {
+   "id": "R0A1-D6",
+   "source": "R0A1",
+   "finding": "A `span` correction moves a seam through the whole accept step with the validator GREEN.",
+   "ruling": "UPHELD",
+   "reason": "The design ruling R0A1 asked for: the applier enforces what the PB brief already says. A moved seam leaves the row's rationale and evidence refs arguing the old edge, which only a writer can rewrite from the bytes; the validator cannot see that (R0A1 measured GREEN). In round 2 a seam question goes to for_fable_end_review. The PB brief now says the applier refuses it (K12).",
+   "evidence": [
+    "applier --digest-only, span correction on W1-005 (Rev.1.9-Rev.1.11): REFUSED at stage match",
+    "R0A1 delta_06_patches.json seam_move_unpatched (ACCEPTED, GREEN) and seam_move_patched (REFUSED): REPORTED; the corrected applier is byte-equal to R0A1's patched copy (57105b4f..., MEASURED)",
+    "MEASURED by me: work/renders.py, work/delta_02_renders.json"
+   ],
+   "measured_by_me": true,
+   "exact_correction": [
+    {
+     "id": "K05",
+     "file": "SP\\Rev\\phase0_landed\\R0\\review\\apply_part_ruling.py",
+     "find": "        if c[\"field\"] not in r:",
+     "replace": "        if c[\"field\"] == \"span\":\n            refuse(\"match\", \"correction %d: a correction never moves a seam; a span change needs a FIXUP order or goes to \"\n                   \"for_fable_end_review\" % (i + 1), correction=i + 1, count=0)\n        if c[\"field\"] not in r:"
+    },
+    {
+     "id": "K12",
+     "file": "SP\\Rev\\phase0_landed\\R0\\review\\BRIEF_PB.template.md",
+     "find": "A correction never splits or merges rows.",
+     "replace": "A correction never splits or merges rows and never changes `span`: the applier refuses a `span` correction, because moving a seam needs a writer (a FIXUP order in round 1, otherwise `for_fable_end_review`)."
+    }
+   ]
+  },
+  {
+   "id": "R0A2-D1",
+   "source": "R0A2",
+   "finding": "L1 says the 8:5/8:6 neighbour row is 'carried above'; it is rendered below.",
+   "ruling": "UPHELD",
+   "reason": "L1 template line 24 against {{SEAM_CONTEXT}} at line 40 (read by me).",
+   "evidence": [
+    "real L1 W4 and L1 W5 briefs: 'carried below' 1, 'carried above' 0",
+    "MEASURED by me: work/renders.py, work/delta_02_renders.json"
+   ],
+   "measured_by_me": true,
+   "exact_correction": [
+    {
+     "id": "K07",
+     "file": "SP\\Rev\\phase0_landed\\R0\\review\\BRIEF_L1.template.md",
+     "find": "the one neighbour row carried above.",
+     "replace": "the one neighbour row carried below, under \"The rows, your part and its edges\"."
+    }
+   ]
+  },
+  {
+   "id": "R0A2-D2",
+   "source": "R0A2",
+   "finding": "The same wrong position word in the L2 template.",
+   "ruling": "UPHELD",
+   "reason": "As R0A2-D1.",
+   "evidence": [
+    "real L2 W4 and L2 W5 briefs: 'carried below' 1, 'carried above' 0",
+    "MEASURED by me: work/renders.py, work/delta_02_renders.json"
+   ],
+   "measured_by_me": true,
+   "exact_correction": [
+    {
+     "id": "K08",
+     "file": "SP\\Rev\\phase0_landed\\R0\\review\\BRIEF_L2.template.md",
+     "find": "the one neighbour row carried above.",
+     "replace": "the one neighbour row carried below, under \"The rows, your part and its edges\"."
+    }
+   ]
+  },
+  {
+   "id": "R0A2-D3",
+   "source": "R0A2",
+   "finding": "L3's FORBIDDEN line bars every other book's directory, yet a filled L3_EVIDENCE pins such files.",
+   "ruling": "UPHELD",
+   "reason": "Latent today (L3_EVIDENCE is empty), but strategy §11 makes the second rung the one worth paying for, so the contradiction would arrive with the first filled list. With the list empty the brief still says to open no Old Testament file.",
+   "evidence": [
+    "builder lines 111 and 406-425 (read by me); find count 1; L3 A renders and MATCHes on the corrected template",
+    "MEASURED by me: work/renders.py, work/delta_02_renders.json"
+   ],
+   "measured_by_me": true,
+   "exact_correction": [
+    {
+     "id": "K09",
+     "file": "SP\\Rev\\phase0_landed\\R0\\review\\BRIEF_L3.template.md",
+     "find": "every other book's directory under SP (nothing from another book passes as this book's, E-65);",
+     "replace": "every other book's directory under SP, except any cross-book input your lens section pins by exact path, which you read only as evidence about a source passage (nothing from another book passes as this book's, E-65);"
+    }
+   ]
+  },
+  {
+   "id": "R0A2-D4",
+   "source": "R0A2",
+   "finding": "Opus lens briefs copy §11's 'the check lanes are Fable lanes' under 'these win', with nothing saying OW-44 amends it.",
+   "ruling": "UPHELD",
+   "reason": "Strategy line 347 and L1 template line 48 read by me. OW-44 is the owner's later order and amends OW-42 point 1; the brief pins its ledger lines. The sentence is added only where the model is Opus and the role is check. Running the tools could not show this, so R0A1 did not see it.",
+   "evidence": [
+    "the OW-44 sentence occurs once in real L1 W1, L1 W4, L1 W5 and L3 A briefs and 0 times in the 18 other real briefs (L1F, L2, PB, PB2, FIXUP, RC)",
+    "MEASURED by me: work/renders.py, work/delta_02_renders.json"
+   ],
+   "measured_by_me": true,
+   "exact_correction": [
+    {
+     "id": "K04",
+     "file": "SP\\Rev\\phase0_landed\\R0\\review\\build_review_launch.py",
+     "find": "    role_txt = {\"check\": \"a blind CHECKER; a Fable BOSS rules on your findings\",\n",
+     "replace": "    role_txt = {\"check\": \"a blind CHECKER; a Fable BOSS rules on your findings\" + (\n                    \"; OW-44 (ledger lines 4132-4163) amends the sentence of strategy §11 that the check lanes are \"\n                    \"Fable lanes to one Fable and one Opus lane per check, so a check lane on claude-opus-5-5 is \"\n                    \"not by itself a finding against this brief\" if model == \"opus\" else \"\"),\n"
+    }
+   ]
+  },
+  {
+   "id": "R0A2-D5",
+   "source": "R0A2",
+   "finding": "PB is told to run every tool on private copies and also to run the SP applier --digest-only, which cannot run as a copy.",
+   "ruling": "UPHELD",
+   "reason": "The applier resolves SP from its own location (lines 39-41) and has no rows option; --digest-only writes nothing.",
+   "evidence": [
+    "real PB and PB2 briefs on W1, W4, W5 carry the exception once",
+    "MEASURED by me: work/renders.py, work/delta_02_renders.json"
+   ],
+   "measured_by_me": true,
+   "exact_correction": [
+    {
+     "id": "K10",
+     "file": "SP\\Rev\\phase0_landed\\R0\\review\\BRIEF_PB.template.md",
+     "find": "- **The tools you may RUN** are exactly those the PINNED INPUTS mark RUN, each on PRIVATE COPIES under `{{OUT}}\\work\\` and with every output path there.",
+     "replace": "- **The tools you may RUN** are exactly those the PINNED INPUTS mark RUN, each on PRIVATE COPIES under `{{OUT}}\\work\\` and with every output path there. The one exception is the ruling applier `SP\\Rev\\review\\apply_part_ruling.py`: RUN it in place and only with `--digest-only`, because it reads the part's rows from its own location under SP; so run, it writes nothing."
+    }
+   ]
+  },
+  {
+   "id": "C-SPAN",
+   "source": "R0A2 (C8)",
+   "finding": "Strategy §8 rule 1 writes a span C:V-C:V; the rows and every tool use Rev.C.V-Rev.C.V, and the lens briefs copy §8 under 'these win'.",
+   "ruling": "UPHELD",
+   "reason": "BRIEF_W.template.md line 209 sets the field as \"Rev.C.V-Rev.C.V\" on the WEB face and the part validator's SPAN pattern (line 162) enforces it; both read by me. Without a word in the brief each lens may file one finding per part against rows the validator requires. A note outside the verbatim copy is added to L1, L2, L3 and PB. The strategy text itself is not mine to change: see owner_questions.",
+   "evidence": [
+    "BRIEF_W.template.md line 209; _validate_writer_part_rev.py line 162; strategy line 276",
+    "the note occurs once in real briefs L1_W1, L3_A and PB_W4; harness 14/14 after it"
+   ],
+   "measured_by_me": true,
+   "exact_correction": [
+    {
+     "id": "K17",
+     "file": "SP\\Rev\\phase0_landed\\R0\\review\\BRIEF_L1.template.md",
+     "find": "{{STRAT8}}\n",
+     "replace": "{{STRAT8}}\n\nNote on §8 rule 1, outside the copy: in the rows the `span` field is written `Rev.C.V-Rev.C.V`, the grammar the writer brief's row schema sets and the part validator enforces; rule 1's `C:V-C:V` names the same WEB-face span in prose. The field's notation is therefore not a finding; the wording difference is recorded for the strategy's next version.\n"
+    },
+    {
+     "id": "K18",
+     "file": "SP\\Rev\\phase0_landed\\R0\\review\\BRIEF_L2.template.md",
+     "find": "{{STRAT8}}\n",
+     "replace": "{{STRAT8}}\n\nNote on §8 rule 1, outside the copy: in the rows the `span` field is written `Rev.C.V-Rev.C.V`, the grammar the writer brief's row schema sets and the part validator enforces; rule 1's `C:V-C:V` names the same WEB-face span in prose. The field's notation is therefore not a finding; the wording difference is recorded for the strategy's next version.\n"
+    },
+    {
+     "id": "K19",
+     "file": "SP\\Rev\\phase0_landed\\R0\\review\\BRIEF_L3.template.md",
+     "find": "{{STRAT8}}\n",
+     "replace": "{{STRAT8}}\n\nNote on §8 rule 1, outside the copy: in the rows the `span` field is written `Rev.C.V-Rev.C.V`, the grammar the writer brief's row schema sets and the part validator enforces; rule 1's `C:V-C:V` names the same WEB-face span in prose. The field's notation is therefore not a finding; the wording difference is recorded for the strategy's next version.\n"
+    },
+    {
+     "id": "K20",
+     "file": "SP\\Rev\\phase0_landed\\R0\\review\\BRIEF_PB.template.md",
+     "find": "{{STRAT8}}\n",
+     "replace": "{{STRAT8}}\n\nNote on §8 rule 1, outside the copy: in the rows the `span` field is written `Rev.C.V-Rev.C.V`, the grammar the writer brief's row schema sets and the part validator enforces; rule 1's `C:V-C:V` names the same WEB-face span in prose. The field's notation is therefore not a finding; the wording difference is recorded for the strategy's next version.\n"
+    }
+   ]
+  },
+  {
+   "id": "C-80",
+   "source": "R0A1, R0A2",
+   "finding": "OW-44's 80% stop is a printed note in the builder, not a gate in any tool.",
+   "ruling": "UPHELD",
+   "reason": "True of the code (builder 596-599; the launch recorder takes no usage figure). No tool of this set can read usage, and the launch recorder runs after the launch, so a gate there would come too late. The stop belongs in the orchestrator's last command before the Agent call.",
+   "evidence": [
+    "builder lines 596-599 and launch recorder lines 144-161, read by me"
+   ],
+   "measured_by_me": false,
+   "orchestrator_procedure": "Before every Fable review launch (L2, L1F, PB, PB2, RC) read get_usage in the same turn, give the figure to the prelaunch gate, and launch no Fable lane when the figure plus 1 point would pass 80; where usage cannot be read, use the last measured figure plus 1 point per Fable lane launched since, and record that it was not read."
+  },
+  {
+   "id": "C-RC",
+   "source": "R0A1, R0A2 (C2)",
+   "finding": "RC is keyed one per part, not one per byte fix.",
+   "ruling": "UPHELD",
+   "reason": "ATTEMPT_FMT ends in _a1 and the byte-fix paths are fixed per part, so a part has one confirm lane. The fix record holds each changed row, so one RC can confirm several fixes at once. OW-40 rule 3's second step (a refuted fix returns to the orchestrator once) has no confirm path in this tooling.",
+   "evidence": [
+    "builder lines 68, 102-103, 442-450, read by me"
+   ],
+   "measured_by_me": false,
+   "orchestrator_procedure": "Make all of a part's byte fixes in one fix record and launch that part's RC once, after its BOSS ruling is applied; if RC answers NOT_CONFIRMED, or a new byte error is found after RC landed, stop that part and bring it to a Fable BOSS lane before any second fix, because the tooling has no second confirm lane."
+  },
+  {
+   "id": "C-BOSS",
+   "source": "R0A2 (C1)",
+   "finding": "No BOSS lane reads L3 or RC output, while OW-44 rule 2 has a Fable BOSS rule on each reconciliation and each accept or reject.",
+   "ruling": "DISMISSED",
+   "reason": "OW-44's own 'Not changed' clause keeps OW-40's ONE blind confirm lane, and RC is a Fable lane, so no BOSS stands over it by the owner's order. L3 is not one of a pair, reconciles nothing, moves no seam (§8 rule 8) and accepts or rejects no part; its findings go to the Fable campaign-end review, which is a Fable ruling.",
+   "evidence": [
+    "ledger lines 4142 and 4159-4160; strategy line 353; launch recorder CATCHER lines 71 and 75"
+   ],
+   "measured_by_me": false
+  },
+  {
+   "id": "C-STALL",
+   "source": "R0A2 (C3)",
+   "finding": "A part stalls if the applier refuses an installed ruling.",
+   "ruling": "UPHELD",
+   "reason": "It fails closed, and no tool path recovers it: an installed ruling is create-only and PB cannot relaunch without a stop row.",
+   "evidence": [
+    "applier lines 125-126 and 174-178; builder lines 585-591"
+   ],
+   "measured_by_me": false,
+   "orchestrator_procedure": "Before installing a PB or PB2 ruling, run the applier --digest-only on the lane's OUT copy; if equals_expected is false or it refuses, resume that BOSS lane in place with the applier's record instead of landing it; if the applier refuses after install, stop the part, edit nothing, and bring the record to a Fable BOSS lane."
+  },
+  {
+   "id": "C-SEAMROW",
+   "source": "R0A1, R0A2 (C4)",
+   "finding": "PB2 and FIXUP briefs of W4 and W5 carry the neighbour's round-1 landed row even after that row changed.",
+   "ruling": "UPHELD",
+   "reason": "seam_context always reads the landed file (builder line 297). The brief names the file, the line and the line digest, so what it shows is honest, and no row may straddle the parent seam, so 8:5/8:6 itself cannot move. Whether it matters depends on whether a seam row changes, which is not known until W4 and W5 are ruled.",
+   "evidence": [
+    "W4-011 spans Rev.8.2-Rev.8.5 (line sha dd3c15b5...) and W5-001 spans Rev.8.6-Rev.8.7 (line sha 826c6763...); a real W4 brief carries exactly W5's line 1 and a real W5 brief exactly W4's line 11",
+    "MEASURED by me: work/renders.py, work/delta_02_renders.json"
+   ],
+   "measured_by_me": true,
+   "end_review": "Cannot be settled now. At W4's and W5's acceptance the orchestrator compares the line digest of W4's last and W5's first accepted row with the two digests above; if either differs, the both-sides test at 8:5/8:6 goes to the Fable end review with both versions of the row."
+  },
+  {
+   "id": "C-SEND",
+   "source": "R0A2 (C5)",
+   "finding": "No print-for-copy gate exists for review-lane prompts (OW-43 a, E-93).",
+   "ruling": "UPHELD",
+   "reason": "R0 built none, and E-93 scored the near-miss on every lane of the book being sent false authority text. The builder writes the message file and the recorder re-checks its digest after the launch; nothing prints the prompt for copying before it. Whether p0_gate.py can serve review lanes is UNAVAILABLE to me (not pinned). A new gate is a new file, not a correction to R0's.",
+   "evidence": [
+    "builder lines 620-633; ledger lines 4124-4130"
+   ],
+   "measured_by_me": false,
+   "orchestrator_procedure": "Launch no review lane until a gate prints the launch message between SEND markers only when the message file is at the builder's reported digest, the shared launch check says MATCH and the message names the brief's digest on disk; copy every prompt from that print, and prove the gate once on a damaged message before its first use."
+  },
+  {
+   "id": "C-CONFOUND",
+   "source": "R0A2 (C6)",
+   "finding": "On parts without L1F only Opus reads literary form and only Fable reads original language.",
+   "ruling": "DISMISSED",
+   "reason": "OW-44 rule 1 sets one Fable and one Opus lane per check, so on a two-lane part the two differ in lens and model by the owner's design. PB rules on the bytes, never by count or by which model spoke. The assignment stands: the Fable lens is on every part and L1F gives Fable the literary lens on the hardest parts (OW-44 rule 6). No swap is ordered.",
+   "evidence": [
+    "ledger lines 4141 and 4151-4153; builder lines 69-71 and 80-84"
+   ],
+   "measured_by_me": false
+  },
+  {
+   "id": "C-L3MODEL",
+   "source": "R0A2 (C7), R0A1",
+   "finding": "L3 runs on Opus like L1; the guard also lets L3 be moved to Fable.",
+   "ruling": "DISMISSED",
+   "reason": "At the first rung the strategy records L3 as throughput that never breaks a tie, so its family costs nothing; OW-44 fixes models only for the pair. L3 stays on Opus. Any change to LENS_MODEL changes the builder's bytes and is caught by both recorders' comparison and the install digest.",
+   "evidence": [
+    "strategy lines 349 and 353; builder line 70"
+   ],
+   "measured_by_me": false
+  },
+  {
+   "id": "C-BRIEF3",
+   "source": "R0A1, R0 (findings 3 and 4)",
+   "finding": "Three brief/tool disagreements: the mirror is named M8 in use lines but must be M8_fable; the writer validator is said to write a report beside its input but writes nothing; m8_execution_efficiency.py is READ in ranges but the mirror needs a byte copy.",
+   "ruling": "UPHELD",
+   "reason": "All three stand in the Phase 0 builder's own use-line text (build_launch.py line 50 for the first), which is the orchestrator's file, and all three recur in this lane's brief. None is a defect of R0's tooling. Like R0 and R0A1, I used M8_fable and a byte copy of the efficiency module made by the harness.",
+   "evidence": [
+    "build_launch.py line 50; BRIEF_R0B.md use lines"
+   ],
+   "measured_by_me": true,
+   "orchestrator_procedure": "At the next build_launch.py retrofit correct the three use-line texts: the mirror folder is M8_fable, the writer-part validator writes nothing, and m8_execution_efficiency.py may be byte-copied into a mirror."
+  },
+  {
+   "id": "C-L1FWAIT",
+   "source": "R0A1",
+   "finding": "PB waits for L1F once L1F has a launch row.",
+   "ruling": "UPHELD",
+   "reason": "Builder lines 490-493: a launch row alone adds L1F to PB's required inputs.",
+   "evidence": [
+    "builder lines 490-504"
+   ],
+   "measured_by_me": false,
+   "orchestrator_procedure": "Record an L1F launch row only for a lane actually sent; a stopped L1F is resumed in place; if Fable launches are held at 80% with an L1F unfinished, that part's PB waits and the M8 parent is told (OW-44 rule 3)."
+  },
+  {
+   "id": "C-PENDING",
+   "source": "R0A2 (R0-d, against)",
+   "finding": "An applier run killed between writing and removing <P>_rows.pending.jsonl leaves a file that makes every later run die on FileExistsError.",
+   "ruling": "UPHELD",
+   "reason": "Applier line 161 opens the pending file with O_EXCL and nothing catches a leftover. It fails closed.",
+   "evidence": [
+    "applier lines 159-165"
+   ],
+   "measured_by_me": false,
+   "orchestrator_procedure": "If the applier ever dies on FileExistsError for a pending file, confirm no applier is running, remove that one pending file by its exact path, record the removal, and run the applier again."
+  },
+  {
+   "id": "C-STANDINS",
+   "source": "R0A1, R0A2",
+   "finding": "The builder's slices of the real strategy §3, §5 and §6 and the real device inventory were never exercised; both mirrors used stand-ins.",
+   "ruling": "UPHELD",
+   "reason": "My use lines bar those sections and the inventory too, so I could not close it. The builder refuses if an anchor matches other than once or §6's table is not 16 lines, so a miss stops the build rather than writing a wrong brief.",
+   "evidence": [
+    "builder lines 196-230"
+   ],
+   "measured_by_me": false,
+   "orchestrator_procedure": "On the real SP, run each lane kind first with --dry-run and treat any refusal as a stop; watch the first real accept, since the applier has never run against the validator at its installed path."
+  },
+  {
+   "id": "C-BLINDGAP",
+   "source": "R0A1",
+   "finding": "An L1 brief naming another lane's brief file or the folder review\\landed\\ still renders.",
+   "ruling": "DISMISSED",
+   "reason": "The templates are static and installed by digest, each brief's FORBIDDEN line bars SP\\Rev\\review\\ beyond the pinned files, and PB briefs must name review\\landed\\ paths, so a wider scan risks false refusals for no measured gain.",
+   "evidence": [
+    "R0A1 delta_06_patches.json fixtures_still_not_refused: REPORTED"
+   ],
+   "measured_by_me": false
+  },
+  {
+   "id": "C-PINSTPL",
+   "source": "R0A1",
+   "finding": "A template with {{PINS}} deleted renders in dry-run.",
+   "ruling": "DISMISSED",
+   "reason": "Only a damaged template shows it; the installed templates carry {{PINS}} and are installed by digest. Noted only, as R0A1 put it.",
+   "evidence": [
+    "all 22 real renders: brief pin check MATCH"
+   ],
+   "measured_by_me": true
+  },
+  {
+   "id": "C-RCW4",
+   "source": "R0A1, R0 (sequencing)",
+   "finding": "A W4 lane, RC included, refuses while W5 has not landed, and the reverse.",
+   "ruling": "DISMISSED",
+   "reason": "It fails closed, and W4 and W5 have both landed (orchestrator's fact; both files are at their pinned digests). All seven lane kinds render for W4 and W5 on the real rows.",
+   "evidence": [
+    "MEASURED by me: work/renders.py, work/delta_02_renders.json"
+   ],
+   "measured_by_me": true
+  },
+  {
+   "id": "R0-F1",
+   "source": "R0, R0A2",
+   "finding": "The R0 brief cites §10 for the 8:5/8:6 one-writer seam; §10 does not say it.",
+   "ruling": "DISMISSED",
+   "reason": "A citation slip in the orchestrator's brief, not a tooling defect. The builder takes the seam from the plan's parts table and refuses if W4 no longer ends at 8:5 or W5 no longer starts at 8:6.",
+   "evidence": [
+    "builder lines 289-292; real rows: W4-011 ends Rev.8.5 and W5-001 starts Rev.8.6"
+   ],
+   "measured_by_me": true
+  }
+ ],
+ "decisions": {
+  "a": {
+   "ruling": "NO. A FIXUP lane stopped by an outage before it landed a deliverable has not spent the part's one fix-up; it is resumed in place, as the same execution. The builder's refusal of a second FIXUP execution stays as built.",
+   "reason": "OW-40 caps controlling-ruled fix-up ROUNDS, and an outage is not a round. This session's measured practice resumes a stopped lane by a message to the same agent with no new execution and no launch row (W5, W6, R0), which needs no builder run, so the hard refusal costs nothing and cannot be gamed by naming a bad run an outage. If a stopped FIXUP cannot be resumed in place, the part stops and comes to a Fable BOSS lane; no tool is loosened in advance."
+  },
+  "b": {
+   "ruling": "TWO HALVES: L3 --half A (W1-W5) and --half B (W6-W10).",
+   "reason": "The landed rows of W1-W5 alone are 255,474 bytes (MEASURED: the corrected builder's l3_rows_total_bytes on the real rows), so ten parts are about twice that (INFERRED), before any witness reading; one lane of 60 calls cannot read that without sampling, and the brief forbids sampling. Two halves still read all ten parts, as strategy line 353 asks of the lens. L3 moves no seam, so the half edge at 11:14/11:15 costs nothing, and half A can run while W6-W10 are still being written. At the first rung L3 is throughput, so it is scheduled after the paired lenses and never at the cost of a Fable launch."
+  },
+  "c": {
+   "ruling": "A round-1 BOSS MAY correct a tier finding by an exact correction it has re-measured (or order it in a FIXUP); wording findings that change no fact still go to the end review. The same holds for exact corrections in round 2.",
+   "reason": "OW-40 rule 2 sends tier and wording findings to the end review only AFTER the cap, and rule 4 keeps honest tiers (OW-18) in force throughout. R0's line was stricter than the order and would have shipped a known overclaim in accepted rows. An exact correction is no fix-up round: no writer runs. Correction K11 rewrites the PB line."
+  },
+  "d": {
+   "ruling": "UPHELD as built: validate the pending copy, commit create-only on GREEN.",
+   "reason": "No rows file the validator has not passed ever stands under accepted/, which is stricter than write-then-validate and loses nothing. R0A1 measured that a RED leaves nothing behind. The one weakness, a leftover pending file after a killed run, fails closed and is covered by the procedure under C-PENDING."
+  }
+ },
+ "corrections_in_order": [
+  {
+   "id": "K01",
+   "file": "SP\\Rev\\phase0_landed\\R0\\review\\build_review_launch.py",
+   "source": "R0A1-D2",
+   "find": "    lines = [x for x in b.decode(\"utf-8\").split(\"\\n\") if x.strip()]",
+   "replace": "    if b\"\\r\" in b:\n        raise SystemExit(\"REFUSED: CR bytes in %s\" % rel)\n    lines = [x for x in b.decode(\"utf-8\").split(\"\\n\") if x.strip()]",
+   "find_count_before": 1,
+   "sha256_after_this_step": "a9f2a9f612c8a5639ac59ceef858db4353b79d5f9a75ceb93e48b224e97e4451"
+  },
+  {
+   "id": "K02",
+   "file": "SP\\Rev\\phase0_landed\\R0\\review\\build_review_launch.py",
+   "source": "R0A1-D3",
+   "find": "                        r\"|\\bGospel of John\\b|\\bJohn's Gospel\\b|\\bJn\\b\")",
+   "replace": "                        r\"|\\bGospel of John\\b|\\bJohn's Gospel\\b|\\bJn\\b|\\bFourth Gospel\\b|\\bJohannine\\b\"\n                        r\"|\\b(Genesis|Exodus|Leviticus|Deuteronomy|Isaiah|Jeremiah|Lamentations|Zechariah|Psalms?|Galatians)\\b\")",
+   "find_count_before": 1,
+   "sha256_after_this_step": "2ac6c5d5012053029e40d6bd612fa1b5a3614567909fca8cf3503a4e419c1481"
+  },
+  {
+   "id": "K03",
+   "file": "SP\\Rev\\phase0_landed\\R0\\review\\build_review_launch.py",
+   "source": "R0A1-D4",
+   "find": "r\"(?![A-Za-z0-9])\"), body)]",
+   "replace": "r\"(?![A-Za-z0-9])\"), body, re.I)]",
+   "find_count_before": 1,
+   "sha256_after_this_step": "fd7d14e927047a113ee377b0db05dfee4ce2d78d8ab9d89c31bc114c7617c7ff"
+  },
+  {
+   "id": "K04",
+   "file": "SP\\Rev\\phase0_landed\\R0\\review\\build_review_launch.py",
+   "source": "R0A2-D4",
+   "find": "    role_txt = {\"check\": \"a blind CHECKER; a Fable BOSS rules on your findings\",\n",
+   "replace": "    role_txt = {\"check\": \"a blind CHECKER; a Fable BOSS rules on your findings\" + (\n                    \"; OW-44 (ledger lines 4132-4163) amends the sentence of strategy §11 that the check lanes are \"\n                    \"Fable lanes to one Fable and one Opus lane per check, so a check lane on claude-opus-5-5 is \"\n                    \"not by itself a finding against this brief\" if model == \"opus\" else \"\"),\n",
+   "find_count_before": 1,
+   "sha256_after_this_step": "97b5bfdd29e551c25f4f3906689d7f861f7f0066e3d7723cc02d3b32fd942bd0"
+  },
+  {
+   "id": "K05",
+   "file": "SP\\Rev\\phase0_landed\\R0\\review\\apply_part_ruling.py",
+   "source": "R0A1-D6",
+   "find": "        if c[\"field\"] not in r:",
+   "replace": "        if c[\"field\"] == \"span\":\n            refuse(\"match\", \"correction %d: a correction never moves a seam; a span change needs a FIXUP order or goes to \"\n                   \"for_fable_end_review\" % (i + 1), correction=i + 1, count=0)\n        if c[\"field\"] not in r:",
+   "find_count_before": 1,
+   "sha256_after_this_step": "0a56b3d359111b0e7aa1bee7da79b67da4a89f8798be87c3bb46e9c2940244f8"
+  },
+  {
+   "id": "K06",
+   "file": "SP\\Rev\\phase0_landed\\R0\\review\\apply_part_ruling.py",
+   "source": "R0A1-D5",
+   "find": "            r[c[\"field\"]] = v.replace(c[\"old\"], c[\"new\"], 1)",
+   "replace": "            if not isinstance(c[\"new\"], str):\n                refuse(\"match\", \"correction %d: new is not a string for the string field %s.%s\" % (i + 1, c[\"row_id\"],\n                       c[\"field\"]), correction=i + 1, count=n)\n            r[c[\"field\"]] = v.replace(c[\"old\"], c[\"new\"], 1)",
+   "find_count_before": 1,
+   "sha256_after_this_step": "57105b4f03ced1e69e75042683416d29d075ab4ef249a2cd9533e75f0b8b40d6"
+  },
+  {
+   "id": "K07",
+   "file": "SP\\Rev\\phase0_landed\\R0\\review\\BRIEF_L1.template.md",
+   "source": "R0A2-D1",
+   "find": "the one neighbour row carried above.",
+   "replace": "the one neighbour row carried below, under \"The rows, your part and its edges\".",
+   "find_count_before": 1,
+   "sha256_after_this_step": "e6cd9e8127c2bbdb6749d790eea4856c49c878246621daa4fc1f149fc543bcff"
+  },
+  {
+   "id": "K08",
+   "file": "SP\\Rev\\phase0_landed\\R0\\review\\BRIEF_L2.template.md",
+   "source": "R0A2-D2",
+   "find": "the one neighbour row carried above.",
+   "replace": "the one neighbour row carried below, under \"The rows, your part and its edges\".",
+   "find_count_before": 1,
+   "sha256_after_this_step": "049ee24bf92587432100f587e05271c49d6b2bd165796b19c322bf09c7903f1d"
+  },
+  {
+   "id": "K09",
+   "file": "SP\\Rev\\phase0_landed\\R0\\review\\BRIEF_L3.template.md",
+   "source": "R0A2-D3",
+   "find": "every other book's directory under SP (nothing from another book passes as this book's, E-65);",
+   "replace": "every other book's directory under SP, except any cross-book input your lens section pins by exact path, which you read only as evidence about a source passage (nothing from another book passes as this book's, E-65);",
+   "find_count_before": 1,
+   "sha256_after_this_step": "e0e273a42399a690769e12083991dab1f61abab64115f157f6bed1d31e42b918"
+  },
+  {
+   "id": "K10",
+   "file": "SP\\Rev\\phase0_landed\\R0\\review\\BRIEF_PB.template.md",
+   "source": "R0A2-D5",
+   "find": "- **The tools you may RUN** are exactly those the PINNED INPUTS mark RUN, each on PRIVATE COPIES under `{{OUT}}\\work\\` and with every output path there.",
+   "replace": "- **The tools you may RUN** are exactly those the PINNED INPUTS mark RUN, each on PRIVATE COPIES under `{{OUT}}\\work\\` and with every output path there. The one exception is the ruling applier `SP\\Rev\\review\\apply_part_ruling.py`: RUN it in place and only with `--digest-only`, because it reads the part's rows from its own location under SP; so run, it writes nothing.",
+   "find_count_before": 1,
+   "sha256_after_this_step": "8518c4e30e8c35d47238a555b12987f5901778f645b00bfee0567c5d68590bef"
+  },
+  {
+   "id": "K11",
+   "file": "SP\\Rev\\phase0_landed\\R0\\review\\BRIEF_PB.template.md",
+   "source": "R0-c (decision c)",
+   "find": "- Tier and wording findings go to `for_fable_end_review` (OW-40), never to a correction or an order. Byte and row findings are ruled: a correction, a FIXUP order, or a dismissal.",
+   "replace": "- Byte, row and tier findings are ruled: a correction, a FIXUP order (round 1 only), or a dismissal. A tier word stronger than, or other than, its evidence (§8 rule 3, OW-18) is corrected when the exact correction is one you have re-measured; where you cannot correct it exactly, it goes to `for_fable_end_review` with the reason. Wording findings that change no fact go to `for_fable_end_review` (OW-40), never to a correction or an order.",
+   "find_count_before": 1,
+   "sha256_after_this_step": "43deda16c4957c59c93916d23f8076918842657c0ccf9359352b7835e61ffc6e"
+  },
+  {
+   "id": "K12",
+   "file": "SP\\Rev\\phase0_landed\\R0\\review\\BRIEF_PB.template.md",
+   "source": "R0A1-D6 (brief side)",
+   "find": "A correction never splits or merges rows.",
+   "replace": "A correction never splits or merges rows and never changes `span`: the applier refuses a `span` correction, because moving a seam needs a writer (a FIXUP order in round 1, otherwise `for_fable_end_review`).",
+   "find_count_before": 1,
+   "sha256_after_this_step": "9e33b6d757200b4d870896f3979feca3d3a5e4e9eee05d67060f2ff8fedc5979"
+  },
+  {
+   "id": "K13",
+   "file": "SP\\Rev\\phase0_landed\\R0\\review\\_test_review_tooling_rev.py",
+   "source": "R0A1-D1",
+   "find": "\"4a2595cdef1a7be91b36d4817a620864e5e9b2d17694aa870767f1fed66bc0f1\"",
+   "replace": "None",
+   "find_count_before": 1,
+   "sha256_after_this_step": "4ebfe796e068e8925b26677ff7724e3b87957642f7c5f237d9907496b6f0f564"
+  },
+  {
+   "id": "K14",
+   "file": "SP\\Rev\\phase0_landed\\R0\\review\\_test_review_tooling_rev.py",
+   "source": "R0A1-D1",
+   "find": "ARMS, RUNS = [], []",
+   "replace": "ARMS, RUNS, SEEN = [], [], {}",
+   "find_count_before": 1,
+   "sha256_after_this_step": "e4625c2916e6f3ed8b2a27ef409dee044ceb998d12aae38b188b3676e8939926"
+  },
+  {
+   "id": "K15",
+   "file": "SP\\Rev\\phase0_landed\\R0\\review\\_test_review_tooling_rev.py",
+   "source": "R0A1-D1",
+   "find": "        if sha(b) != want:",
+   "replace": "        if want is None:        # ruling R0B: build_launch.py changes at every Phase 0 lane retrofit, so its\n            SEEN[rel] = sha(b)  # digest is recorded in harness_result.json and never pinned here\n        elif sha(b) != want:",
+   "find_count_before": 1,
+   "sha256_after_this_step": "8334a004e47cc5b9faf2d1e77bd34fc9c5cf655baad078d375f174ef4070418a"
+  },
+  {
+   "id": "K16",
+   "file": "SP\\Rev\\phase0_landed\\R0\\review\\_test_review_tooling_rev.py",
+   "source": "R0A1-D1",
+   "find": "\"refusing_runs\": sum(1 for r in RUNS if r[\"rc\"])}",
+   "replace": "\"refusing_runs\": sum(1 for r in RUNS if r[\"rc\"]), \"copied_unpinned_sha256\": SEEN}",
+   "find_count_before": 1,
+   "sha256_after_this_step": "a0fe1dd85b5fc525bb018e956ed3dbb3b1daf8686b927d37317143faa3158ef3"
+  },
+  {
+   "id": "K17",
+   "file": "SP\\Rev\\phase0_landed\\R0\\review\\BRIEF_L1.template.md",
+   "source": "R0A2-C8 (span notation)",
+   "find": "{{STRAT8}}\n",
+   "replace": "{{STRAT8}}\n\nNote on §8 rule 1, outside the copy: in the rows the `span` field is written `Rev.C.V-Rev.C.V`, the grammar the writer brief's row schema sets and the part validator enforces; rule 1's `C:V-C:V` names the same WEB-face span in prose. The field's notation is therefore not a finding; the wording difference is recorded for the strategy's next version.\n",
+   "find_count_before": 1,
+   "sha256_after_this_step": "d451c04343c0ee899c8db32d72f93210ca62a893898d59dac208e85d6bda2770"
+  },
+  {
+   "id": "K18",
+   "file": "SP\\Rev\\phase0_landed\\R0\\review\\BRIEF_L2.template.md",
+   "source": "R0A2-C8 (span notation)",
+   "find": "{{STRAT8}}\n",
+   "replace": "{{STRAT8}}\n\nNote on §8 rule 1, outside the copy: in the rows the `span` field is written `Rev.C.V-Rev.C.V`, the grammar the writer brief's row schema sets and the part validator enforces; rule 1's `C:V-C:V` names the same WEB-face span in prose. The field's notation is therefore not a finding; the wording difference is recorded for the strategy's next version.\n",
+   "find_count_before": 1,
+   "sha256_after_this_step": "182f91a28258f6538d980d21267db17743d1914615e3a2c5f3cd2426d3715a4c"
+  },
+  {
+   "id": "K19",
+   "file": "SP\\Rev\\phase0_landed\\R0\\review\\BRIEF_L3.template.md",
+   "source": "R0A2-C8 (span notation)",
+   "find": "{{STRAT8}}\n",
+   "replace": "{{STRAT8}}\n\nNote on §8 rule 1, outside the copy: in the rows the `span` field is written `Rev.C.V-Rev.C.V`, the grammar the writer brief's row schema sets and the part validator enforces; rule 1's `C:V-C:V` names the same WEB-face span in prose. The field's notation is therefore not a finding; the wording difference is recorded for the strategy's next version.\n",
+   "find_count_before": 1,
+   "sha256_after_this_step": "2c3bcc8b0d4192a14c4f04ea38111f95964fed1f3652ab2d7e6dcf0d99a0cc79"
+  },
+  {
+   "id": "K20",
+   "file": "SP\\Rev\\phase0_landed\\R0\\review\\BRIEF_PB.template.md",
+   "source": "R0A2-C8 (span notation)",
+   "find": "{{STRAT8}}\n",
+   "replace": "{{STRAT8}}\n\nNote on §8 rule 1, outside the copy: in the rows the `span` field is written `Rev.C.V-Rev.C.V`, the grammar the writer brief's row schema sets and the part validator enforces; rule 1's `C:V-C:V` names the same WEB-face span in prose. The field's notation is therefore not a finding; the wording difference is recorded for the strategy's next version.\n",
+   "find_count_before": 1,
+   "sha256_after_this_step": "43b1c7724c6fbb743d9fe2c2cbcefa1578e40462ca389ca20f8e385510c25aa4"
+  }
+ ],
+ "expected_sha256_after": {
+  "SP\\Rev\\phase0_landed\\R0\\review\\build_review_launch.py": "97b5bfdd29e551c25f4f3906689d7f861f7f0066e3d7723cc02d3b32fd942bd0",
+  "SP\\Rev\\phase0_landed\\R0\\review\\apply_part_ruling.py": "57105b4f03ced1e69e75042683416d29d075ab4ef249a2cd9533e75f0b8b40d6",
+  "SP\\Rev\\phase0_landed\\R0\\review\\_test_review_tooling_rev.py": "a0fe1dd85b5fc525bb018e956ed3dbb3b1daf8686b927d37317143faa3158ef3",
+  "SP\\Rev\\phase0_landed\\R0\\review\\BRIEF_L1.template.md": "d451c04343c0ee899c8db32d72f93210ca62a893898d59dac208e85d6bda2770",
+  "SP\\Rev\\phase0_landed\\R0\\review\\BRIEF_L2.template.md": "182f91a28258f6538d980d21267db17743d1914615e3a2c5f3cd2426d3715a4c",
+  "SP\\Rev\\phase0_landed\\R0\\review\\BRIEF_L3.template.md": "2c3bcc8b0d4192a14c4f04ea38111f95964fed1f3652ab2d7e6dcf0d99a0cc79",
+  "SP\\Rev\\phase0_landed\\R0\\review\\BRIEF_PB.template.md": "43b1c7724c6fbb743d9fe2c2cbcefa1578e40462ca389ca20f8e385510c25aa4"
+ },
+ "merge_cross_checks": {
+  "builder_after_R0A1_three_equals_R0A1": true,
+  "applier_equals_R0A1": true,
+  "K07_equals_R0A2": true,
+  "K08_equals_R0A2": true,
+  "K09_equals_R0A2": true,
+  "K10_equals_R0A2": true,
+  "note": "after R0A1's three builder edits my copy equals R0A1's patched digest; my applier equals R0A1's; after each R0A2 template edit my copy equals R0A2's sha256_after. The two lanes' builder edits touch four disjoint places."
+ },
+ "harness_after": {
+  "runs_used": 2,
+  "limit": 4,
+  "all_ok": true,
+  "arms": [
+   [
+    "A1_render_all",
+    "pass"
+   ],
+   [
+    "A2_seam_rows",
+    "pass"
+   ],
+   [
+    "A3_ow36_list",
+    "pass"
+   ],
+   [
+    "A4_e65",
+    "pass"
+   ],
+   [
+    "A5_blindness",
+    "pass"
+   ],
+   [
+    "A6_lens_model",
+    "pass"
+   ],
+   [
+    "A7_second_fixup",
+    "pass"
+   ],
+   [
+    "A8_launch_recorder",
+    "pass"
+   ],
+   [
+    "A9_landing_recorder",
+    "pass"
+   ],
+   [
+    "A10_install_and_relaunch",
+    "pass"
+   ],
+   [
+    "A11_pb2_after_fixup",
+    "pass"
+   ],
+   [
+    "A12_applier_match",
+    "pass"
+   ],
+   [
+    "A13_applier_digest",
+    "pass"
+   ],
+   [
+    "A14_applier_verdicts",
+    "pass"
+   ]
+  ],
+  "subprocess_runs": 113,
+  "refusing_runs": 24,
+  "copied_unpinned_sha256": {
+   "Rev/phase0_lanes/build_launch.py": "b3a54ea9abdf445cab4e4bf18d445dd4735a53f0b0f0d445a9a381cf3086be65"
+  },
+  "harness_result_sha256": "a5931c528bc9f6abe2e3a5d190d9e77ec40d9d9f2c53d6c7c61a17d6e9149f37",
+  "note": "run 1 was on corrections K01-K16 (14/14); run 2, reported here, on the full order K01-K20"
+ },
+ "renders_after": {
+  "real": 22,
+  "dry": 2,
+  "all_rc_0": true,
+  "brief_pin_check_MATCH": 22,
+  "builder_launch_check_MATCH": 22,
+  "my_own_launch_check_MATCH": 22,
+  "cr_bytes": 0,
+  "unfilled_placeholders": 0,
+  "ow36_list_exactly_once_in_message": 22,
+  "each": [
+   {
+    "lane": "L1",
+    "scope": "W1",
+    "dry": false,
+    "model": "opus",
+    "model_line": "OPUS_CHECK_LINE",
+    "brief_sha256": "4cbe23e10aea593f3c9cb5ca5923bc042b1410b319e6493ebeafc1d712266cc0",
+    "message_sha256": "9eb27d51aca73d4157598e432e3c7a76f65c75885d1ac0a7a251e5aba04a34f8",
+    "launch_check": "MATCH",
+    "seam_rows_carried": [],
+    "l3_rows_total_bytes": null
+   },
+   {
+    "lane": "L1F",
+    "scope": "W1",
+    "dry": false,
+    "model": "fable",
+    "model_line": "FABLE_CHECK_LINE",
+    "brief_sha256": "a790cbb660e41bd8b59e4249b3e5478ecc5ce69801e14a79a3f5732320b8a1a6",
+    "message_sha256": "86d125dc9936c645478b43b923d4d834c923485feaa0ee5c220d0b67ae4b3d6d",
+    "launch_check": "MATCH",
+    "seam_rows_carried": [],
+    "l3_rows_total_bytes": null
+   },
+   {
+    "lane": "L2",
+    "scope": "W1",
+    "dry": false,
+    "model": "fable",
+    "model_line": "FABLE_CHECK_LINE",
+    "brief_sha256": "c09e7cd2f49df785dcf7fa4691670988dad8d995d2a60631e6a293c5f0362f08",
+    "message_sha256": "8e23983765684e37e0d02ee351abf998433e4ebbe84cc0619eab7fe19c6974b6",
+    "launch_check": "MATCH",
+    "seam_rows_carried": [],
+    "l3_rows_total_bytes": null
+   },
+   {
+    "lane": "PB",
+    "scope": "W1",
+    "dry": false,
+    "model": "fable",
+    "model_line": "FABLE_BOSS_LINE",
+    "brief_sha256": "7a94d717d3616631c3afe740d9e7272ca82dd63068cd2b27cadb119b32550d00",
+    "message_sha256": "f15cbf9a24e861c08cee39acbb26b2554026598e015ad6094151fbdd9caa72e9",
+    "launch_check": "MATCH",
+    "seam_rows_carried": [],
+    "l3_rows_total_bytes": null
+   },
+   {
+    "lane": "FIXUP",
+    "scope": "W1",
+    "dry": false,
+    "model": "opus",
+    "model_line": "OPUS_LINE",
+    "brief_sha256": "fc48bc95edc65a82aeb9b668eab2cebfd9de55679b40bd43c9d240bb5d975447",
+    "message_sha256": "28e75f497bfb32c4e1a9bcf6b94f7aeb14ffbe650cfeb199581915639dc15da5",
+    "launch_check": "MATCH",
+    "seam_rows_carried": [],
+    "l3_rows_total_bytes": null
+   },
+   {
+    "lane": "RC",
+    "scope": "W1",
+    "dry": false,
+    "model": "fable",
+    "model_line": "FABLE_CHECK_LINE",
+    "brief_sha256": "a32223b9decc93c47e18a2545069a3389102fa8f81f6cc32b8be7e4e273fc562",
+    "message_sha256": "c54b06e84f615ffb2f26782cd7fc1e3ebc9ce8cf4e74cdcf9209df23fb155ae9",
+    "launch_check": "MATCH",
+    "seam_rows_carried": [],
+    "l3_rows_total_bytes": null
+   },
+   {
+    "lane": "L1",
+    "scope": "W4",
+    "dry": false,
+    "model": "opus",
+    "model_line": "OPUS_CHECK_LINE",
+    "brief_sha256": "0211fc18023ac7bb8c8e17d6a256cd58b71af1ab01b7b0281a890d860d175614",
+    "message_sha256": "07952ebe60268ae1bf5781aee03d2676ef64f4fa4dc99fe54aadc4be5ac71985",
+    "launch_check": "MATCH",
+    "seam_rows_carried": [
+     [
+      "W5",
+      "W5-001",
+      1
+     ]
+    ],
+    "l3_rows_total_bytes": null
+   },
+   {
+    "lane": "L1F",
+    "scope": "W4",
+    "dry": false,
+    "model": "fable",
+    "model_line": "FABLE_CHECK_LINE",
+    "brief_sha256": "b2191234492f596aae78d046a443d3349de9e317c302f8f6dfcb29a66eceabf7",
+    "message_sha256": "e8aaaaa48885ff59aac3d47b013e6faf9b518464e2ea6bdcff31201e9953cd82",
+    "launch_check": "MATCH",
+    "seam_rows_carried": [
+     [
+      "W5",
+      "W5-001",
+      1
+     ]
+    ],
+    "l3_rows_total_bytes": null
+   },
+   {
+    "lane": "L2",
+    "scope": "W4",
+    "dry": false,
+    "model": "fable",
+    "model_line": "FABLE_CHECK_LINE",
+    "brief_sha256": "db80704fff11a853336ec52b827f0d7cb4e92ba4838f1e57a93ed9abc2286210",
+    "message_sha256": "ba0d5bf8eef1d35937b72d7141137a4930bd1c7946ab11c87a7f1d27645500c5",
+    "launch_check": "MATCH",
+    "seam_rows_carried": [
+     [
+      "W5",
+      "W5-001",
+      1
+     ]
+    ],
+    "l3_rows_total_bytes": null
+   },
+   {
+    "lane": "PB",
+    "scope": "W4",
+    "dry": false,
+    "model": "fable",
+    "model_line": "FABLE_BOSS_LINE",
+    "brief_sha256": "734c8e25293901df51a280841bc31edc99acfd3cccf0cf94495df03770e50136",
+    "message_sha256": "87d6e84771fd0f9a1160382a7fdec287c29efe1e815889a3de13fdaa241c7337",
+    "launch_check": "MATCH",
+    "seam_rows_carried": [
+     [
+      "W5",
+      "W5-001",
+      1
+     ]
+    ],
+    "l3_rows_total_bytes": null
+   },
+   {
+    "lane": "FIXUP",
+    "scope": "W4",
+    "dry": false,
+    "model": "opus",
+    "model_line": "OPUS_LINE",
+    "brief_sha256": "9cb2a56cb2a1a4dabae19a96bc25844801fe8569842264248373e5c468638e5c",
+    "message_sha256": "af6e8c712f7278573267da4e7703dfdbadcbe1590f0ae8ef333271d3b9ac4e81",
+    "launch_check": "MATCH",
+    "seam_rows_carried": [
+     [
+      "W5",
+      "W5-001",
+      1
+     ]
+    ],
+    "l3_rows_total_bytes": null
+   },
+   {
+    "lane": "RC",
+    "scope": "W4",
+    "dry": false,
+    "model": "fable",
+    "model_line": "FABLE_CHECK_LINE",
+    "brief_sha256": "15ae3752b003dfd9c10f8759e8ce7125d1020b4141c5e12602d5676009c49bc4",
+    "message_sha256": "6e6575541c010747358b253651ca4e40cda0be97126e435b9d64ba578bf64d6d",
+    "launch_check": "MATCH",
+    "seam_rows_carried": [],
+    "l3_rows_total_bytes": null
+   },
+   {
+    "lane": "L1",
+    "scope": "W5",
+    "dry": false,
+    "model": "opus",
+    "model_line": "OPUS_CHECK_LINE",
+    "brief_sha256": "08d3a6dad0e54a0ca138b1add28a37f084acd0915b6f4c80990a43f91a161308",
+    "message_sha256": "0c44a76aeb9f333bf665e8a06a9f840960ca84854f930b49d773424c98f8fb8b",
+    "launch_check": "MATCH",
+    "seam_rows_carried": [
+     [
+      "W4",
+      "W4-011",
+      11
+     ]
+    ],
+    "l3_rows_total_bytes": null
+   },
+   {
+    "lane": "L1F",
+    "scope": "W5",
+    "dry": false,
+    "model": "fable",
+    "model_line": "FABLE_CHECK_LINE",
+    "brief_sha256": "e2582512817ca9ec33b67f7b30ad38fca99e5b5634f720f95cdf3311257ba179",
+    "message_sha256": "eb75085b90ed4cd9b20ff7e0e12dbb7b98b898950ae328fa732af50cb1129dbe",
+    "launch_check": "MATCH",
+    "seam_rows_carried": [
+     [
+      "W4",
+      "W4-011",
+      11
+     ]
+    ],
+    "l3_rows_total_bytes": null
+   },
+   {
+    "lane": "L2",
+    "scope": "W5",
+    "dry": false,
+    "model": "fable",
+    "model_line": "FABLE_CHECK_LINE",
+    "brief_sha256": "12b6353598b49c14d2b0bafafe11a69d453577746154616740a4afb3c97602d5",
+    "message_sha256": "01141f69986458ae236231f45354a9d5887b7d95cc2647593d9bf92a7fbfb7be",
+    "launch_check": "MATCH",
+    "seam_rows_carried": [
+     [
+      "W4",
+      "W4-011",
+      11
+     ]
+    ],
+    "l3_rows_total_bytes": null
+   },
+   {
+    "lane": "PB",
+    "scope": "W5",
+    "dry": false,
+    "model": "fable",
+    "model_line": "FABLE_BOSS_LINE",
+    "brief_sha256": "51c37dcbaf18e25e81f7b4d9a3a720538fd33b8df6086f62d2d401dca2fa9173",
+    "message_sha256": "0a009df3a423224d524d3b8a785f45349707d569c0168596e5ae273cc4ac9c49",
+    "launch_check": "MATCH",
+    "seam_rows_carried": [
+     [
+      "W4",
+      "W4-011",
+      11
+     ]
+    ],
+    "l3_rows_total_bytes": null
+   },
+   {
+    "lane": "FIXUP",
+    "scope": "W5",
+    "dry": false,
+    "model": "opus",
+    "model_line": "OPUS_LINE",
+    "brief_sha256": "63c44598bebe86fe337d1e27cb4aa05784b9a702b687b104b05bec4840737d6a",
+    "message_sha256": "2de406774e20f0804706f88e8fcd6073f9a34e2d33d03973a1ff183b242783e8",
+    "launch_check": "MATCH",
+    "seam_rows_carried": [
+     [
+      "W4",
+      "W4-011",
+      11
+     ]
+    ],
+    "l3_rows_total_bytes": null
+   },
+   {
+    "lane": "RC",
+    "scope": "W5",
+    "dry": false,
+    "model": "fable",
+    "model_line": "FABLE_CHECK_LINE",
+    "brief_sha256": "0cfe50bf2db4c5bcd62a94adfbf8e2de4b9faa7c5375d91e6de8829a89d1adc8",
+    "message_sha256": "dbb5ed3433f8ca57132836388156ff2ae0ac5e97eebbd7f61fbab1b5d5f19402",
+    "launch_check": "MATCH",
+    "seam_rows_carried": [],
+    "l3_rows_total_bytes": null
+   },
+   {
+    "lane": "PB2",
+    "scope": "W1",
+    "dry": false,
+    "model": "fable",
+    "model_line": "FABLE_BOSS_LINE",
+    "brief_sha256": "165c37e7fcc022269e34e9472bed1a106157fdceb844c533520e01b6c89512e8",
+    "message_sha256": "0ca98b0276ae5aecd4396461724439622d834de67d0271f3ea3321292c98464e",
+    "launch_check": "MATCH",
+    "seam_rows_carried": [],
+    "l3_rows_total_bytes": null
+   },
+   {
+    "lane": "PB2",
+    "scope": "W4",
+    "dry": false,
+    "model": "fable",
+    "model_line": "FABLE_BOSS_LINE",
+    "brief_sha256": "2cd0e83375f8039ca5935547a7ec55dc0cb4a3d1703dee8c360112f5d712b3f8",
+    "message_sha256": "336c470ed6b7089fabac999db90ec2dcc7b20eb1a24b46a0b65e43778c153a39",
+    "launch_check": "MATCH",
+    "seam_rows_carried": [
+     [
+      "W5",
+      "W5-001",
+      1
+     ]
+    ],
+    "l3_rows_total_bytes": null
+   },
+   {
+    "lane": "PB2",
+    "scope": "W5",
+    "dry": false,
+    "model": "fable",
+    "model_line": "FABLE_BOSS_LINE",
+    "brief_sha256": "a3c864710426604e3733a09d2438d771b893403dc7defb9c6025358b524a9f5c",
+    "message_sha256": "b32ec541d2cf2ab4f98c1005626fae093904e0fd975f7ebabdfc5b197b09fc81",
+    "launch_check": "MATCH",
+    "seam_rows_carried": [
+     [
+      "W4",
+      "W4-011",
+      11
+     ]
+    ],
+    "l3_rows_total_bytes": null
+   },
+   {
+    "lane": "L3",
+    "scope": "A",
+    "dry": false,
+    "model": "opus",
+    "model_line": "OPUS_CHECK_LINE",
+    "brief_sha256": "124bfdcfc5a554e02637c74c229be0ce4a070cad7d762b9806d8512147848ba5",
+    "message_sha256": "40071c515163cc850b9bdbc0cb44a7cba68c4fe93ca5726e5fd989ce4dbe6320",
+    "launch_check": "MATCH",
+    "seam_rows_carried": [],
+    "l3_rows_total_bytes": 255474
+   },
+   {
+    "lane": "L3",
+    "scope": "ALL",
+    "dry": true,
+    "model": "opus",
+    "model_line": "OPUS_CHECK_LINE",
+    "brief_sha256": null,
+    "message_sha256": null,
+    "launch_check": null,
+    "seam_rows_carried": [],
+    "l3_rows_total_bytes": 271814
+   },
+   {
+    "lane": "L3",
+    "scope": "B",
+    "dry": true,
+    "model": "opus",
+    "model_line": "OPUS_CHECK_LINE",
+    "brief_sha256": null,
+    "message_sha256": null,
+    "launch_check": null,
+    "seam_rows_carried": [],
+    "l3_rows_total_bytes": 16340
+   }
+  ],
+  "seam": {
+   "W4_last": [
+    "W4-011",
+    "Rev.8.2-Rev.8.5",
+    11
+   ],
+   "W5_first": [
+    "W5-001",
+    "Rev.8.6-Rev.8.7"
+   ],
+   "W5_first_line_sha256": "826c6763b1fbc4a6aef0db54126477ef496836048c7011e616d65819cdf607bc",
+   "W4_last_line_sha256": "dd3c15b50a6ce261d6afaeff700f1165832f3a2dd1db97761ecfcacbf746a3ab",
+   "L2_W4_brief_carries_W5_first_line_once": 1,
+   "L2_W4_brief_carries_W5_second_line": 0,
+   "L1_W5_brief_carries_W4_last_line_once": 1
+  },
+  "fixtures": [
+   {
+    "fixture": "L1 W1 template with a prose line naming Isaiah (E-65)",
+    "expect": "REFUSED",
+    "got": "REFUSED",
+    "traceback": false,
+    "as_expected": true,
+    "tail": "REFUSED: the brief names another book outside a verbatim block, 'Isaiah' (E-65)"
+   },
+   {
+    "fixture": "L1 W4 template naming LENS_L2_W4.JSON (blindness, case)",
+    "expect": "REFUSED",
+    "got": "REFUSED",
+    "traceback": false,
+    "as_expected": true,
+    "tail": "REFUSED: the brief carries ['lens_L2_W4.json'] (blindness)"
+   },
+   {
+    "fixture": "control: the corrected L1 template itself, L1 W4 dry-run",
+    "expect": "PASS",
+    "got": "PASS",
+    "traceback": false,
+    "as_expected": true,
+    "tail": "}"
+   },
+   {
+    "fixture": "L2 W4 with the neighbour W5 rows in CRLF",
+    "expect": "REFUSED",
+    "got": "REFUSED",
+    "traceback": false,
+    "as_expected": true,
+    "tail": "REFUSED: CR bytes in Rev/writer_landed/W5/W5_rows.jsonl"
+   },
+   {
+    "fixture": "applier --digest-only: a span correction on W1-005 (Rev.1.9-Rev.1.11)",
+    "expect": "REFUSED",
+    "got": "REFUSED",
+    "traceback": false,
+    "as_expected": true,
+    "tail": "{\"verdict\": \"REFUSED\", \"stage\": \"match\", \"reason\": \"correction 1: a correction never moves a seam; a span change needs a FIXUP order or goes to for_fable_end_review\", \"correction\": 1, \"count\": 0}"
+   },
+   {
+    "fixture": "applier --digest-only: new is null on a string field",
+    "expect": "REFUSED",
+    "got": "REFUSED",
+    "traceback": false,
+    "as_expected": true,
+    "tail": "{\"verdict\": \"REFUSED\", \"stage\": \"match\", \"reason\": \"correction 1: new is not a string for the string field W1-001.boundary_rationale\", \"correction\": 1, \"count\": 1}"
+   },
+   {
+    "fixture": "applier --digest-only: one valid correction; result equals my independent digest",
+    "expect": "PASS",
+    "got": "PASS",
+    "traceback": false,
+    "as_expected": true,
+    "tail": "{\"verdict\": \"DIGEST_ONLY\", \"writes\": \"nothing\", \"part\": \"W1\", \"lane\": \"PB\", \"corrections_applied\": [{\"n\": 1, \"row_id\": \"W1-001\", \"field\": \"literature_type_guess\", \"matches\": 1}], \"result_sha256\": \"909e2bc04a44c2ba25f9b3f89b1eafa9f",
+    "equals_mine": true
+   }
+  ],
+  "mirror": "OUT\\mirror\\M8_fable\\sp_durable, rebuilt by the corrected harness's build_mirror(); real rows W1-W5 byte-copied in; the real plan's parts, parents and scrutiny_targets copied in by script; every other input the harness's synthetic stand-in. The briefs' digests hold only in that mirror."
+ },
+ "orchestrator_procedures": [
+  "Install: apply corrections_in_order to byte copies of R0's landed files, require every digest in expected_sha256_after, install the set by the E-89 path, then run the corrected harness once in its own mirror and require 14 of 14 arms; its result records the build_launch.py digest it ran against. The landed harness_result.json is superseded.",
+  "Before every Fable review launch (L2, L1F, PB, PB2, RC) read get_usage in the same turn, give the figure to the prelaunch gate, and launch no Fable lane when the figure plus 1 point would pass 80; where usage cannot be read, use the last measured figure plus 1 point per Fable lane launched since, and record that it was not read.",
+  "Make all of a part's byte fixes in one fix record and launch that part's RC once, after its BOSS ruling is applied; if RC answers NOT_CONFIRMED, or a new byte error is found after RC landed, stop that part and bring it to a Fable BOSS lane before any second fix, because the tooling has no second confirm lane.",
+  "Before installing a PB or PB2 ruling, run the applier --digest-only on the lane's OUT copy; if equals_expected is false or it refuses, resume that BOSS lane in place with the applier's record instead of landing it; if the applier refuses after install, stop the part, edit nothing, and bring the record to a Fable BOSS lane.",
+  "Launch no review lane until a gate prints the launch message between SEND markers only when the message file is at the builder's reported digest, the shared launch check says MATCH and the message names the brief's digest on disk; copy every prompt from that print, and prove the gate once on a damaged message before its first use.",
+  "At the next build_launch.py retrofit correct the three use-line texts: the mirror folder is M8_fable, the writer-part validator writes nothing, and m8_execution_efficiency.py may be byte-copied into a mirror.",
+  "Record an L1F launch row only for a lane actually sent; a stopped L1F is resumed in place; if Fable launches are held at 80% with an L1F unfinished, that part's PB waits and the M8 parent is told (OW-44 rule 3).",
+  "If the applier ever dies on FileExistsError for a pending file, confirm no applier is running, remove that one pending file by its exact path, record the removal, and run the applier again.",
+  "On the real SP, run each lane kind first with --dry-run and treat any refusal as a stop; watch the first real accept, since the applier has never run against the validator at its installed path.",
+  "FIXUP outage (decision a): resume a stopped FIXUP in place by a message to the same agent, with no new execution and no launch row; if that is impossible, stop the part and bring it to a Fable BOSS lane.",
+  "L3 (decision b): launch L3 as --half A and --half B, never as ALL; half B waits for W6-W10 to land; fill L3_EVIDENCE only with paths opened by exact name, and re-run the harness after any change to the builder's bytes.",
+  "Seam row (C-SEAMROW): at W4's and W5's acceptance compare the accepted seam rows' line digests with dd3c15b5... (W4-011) and 826c6763... (W5-001) and route a difference to the Fable end review."
+ ],
+ "owner_questions": [
+  "The strategy's text and two later facts differ, and a strategy change is not this lane's to make: §11 (line 347) says 'Under OW-42 the check lanes are Fable lanes', which OW-44 amended to one Fable and one Opus lane; §8 rule 1 (line 276) says a span is written C:V-C:V, while the accepted writer brief and the validator write the span field Rev.C.V-Rev.C.V. Corrections K04 and K17-K20 tell the lanes so outside the verbatim copy. Should the strategy be re-versioned to say both?"
+ ],
+ "lane_quality": {
+  "R0A1": {
+   "did_what_brief_asked": true,
+   "gaps": [
+    "It ran W5 as a synthetic stand-in (W5 had not landed); closed by me on the real W5 rows.",
+    "The strategy §3, §5, §6 slices and the inventory were stand-ins; not closable under its use lines or mine.",
+    "By design it did not weigh the templates' prose against the strategy and the owner orders, so it saw none of R0A2's five defects.",
+    "Its D1 remedy was a new whole-file digest, which was stale again before this ruling; the pin itself was the defect."
+   ]
+  },
+  "R0A2": {
+   "did_what_brief_asked": true,
+   "gaps": [
+    "It held the E-65 scan and the blindness scan as enforced from the code alone; R0A1's fixtures show the name list and the case rule were too narrow (R0A1-D3, D4).",
+    "It took harness_result.json as R0's proof; run as landed the harness hard-stops (R0A1-D1). Its brief barred running, so this is a limit of the method, not a fault.",
+    "OW-40's ledger text was outside its ranges, so its reading of decision (c) rested on R0's report."
+   ]
+  },
+  "checked_by_neither": [
+   "the two lanes' corrections applied together (closed by me)",
+   "the 8:5/8:6 seam on real W4 and W5 rows together (closed by me)",
+   "the builder on the real §3, §5, §6 and inventory (named, C-STANDINS)",
+   "the applier's GREEN commit against the validator at its installed path (named)",
+   "any run on the real SP, lock contention, and a schema check of real lens or ruling JSON (named)"
+  ]
+ },
+ "gaps_closed_by_me": [
+  "One merged order of both lanes' corrections plus mine, applied to R0's landed bytes and proved by the harness (14/14) and 22 real renders.",
+  "W4 and W5 lanes of every kind on the real rows of both parts: each W4 brief carries exactly W5-001 (opens 8:6) and each W5 brief exactly W4-011 (closes 8:5).",
+  "PB2, FIXUP and RC renders on real rows of W1, W4 and W5.",
+  "The span grammar at its two sources (BRIEF_W line 209, validator line 162)."
+ ],
+ "what_i_could_not_verify": [
+  "Fable weekly usage now: I have no reading; 49% is the orchestrator's measurement.",
+  "That the landed harness hard-stops: INFERRED from the digest difference (4a2595cd pinned, b3a54ea9 on disk); I did not spend a harness run on it.",
+  "R0A1's 93 fixtures: I re-tried seven of my own on the corrected set, not all of them.",
+  "The corrected applier's full accept step: R0A1 measured it on a copy that is byte-equal to mine (REPORTED for the run, MEASURED for the digest).",
+  "Anything on the real SP; parts W6-W10; the real §3, §5, §6 and inventory; whether p0_gate.py serves review lanes; the model that ran this lane."
+ ],
+ "disclosures": [
+  "The harness I ran removes and rebuilds the OUT\\mirror tree it built, and the mirror copy of _inflight_pin_guard.py searches the mirror Rev folder; both are R0's design and act only inside OUT.",
+  "A byte copy of m8_execution_efficiency.py stands in the mirror (made by the harness), though its use line says READ in ranges (C-BRIEF3).",
+  "My mirror plan holds the real plan's parts, parents and scrutiny_targets, copied by script.",
+  "Two of my early commands failed on a shell escape before reading any file and were replaced."
+ ],
+ "e19_selfreport": "I ran no listing and no glob. Every Read named one exact file path, and every script of mine opened files by exact path and tested for none.",
+ "tool_calls_used": 37,
+ "tool_calls_budget": 70,
+ "limit": "an accountable ruling record; candidate-only and non-authorizing as to the corpus; not chain of thought and not independent proof"
+}

@@ -1,0 +1,17 @@
+{
+ "schema": "m8_review_delta.v1",
+ "reviewer_id": "rev_review_tooling_check_r2ra2_a1",
+ "execution_id": "rev_review_tooling_check_r2ra2_a1#e1",
+ "input_identities": {"BRIEF_R2RA2.md": "0a9ddd0a5b595d7dc6eaf2970042acf71a0c085059834c5775c1e88ba183bdc4",
+                      "REVIEWER_CONTINUATION_CONTRACT.v1.md": "4577a87363a9dc378bf07d0055b85eac70a3139f9cec97f7bfb22cbdb9ab9d66"},
+ "previous": {"file": "delta_01.json"},
+ "completed_units": [
+  {"id": "U4_extract_rows", "evidence": "tools/extract_check.py -> work_r2ra2/extract_check.json: rows worked out from manifest G1 + products[1].how (lexeme_keys + contested_keys); R2R tool (mirror copy, sha 71c5100f) run twice into OUT/extracts/run1, run2: all ten parts body byte-equal to expected, counts, line ranges, keys_without_lemma_row ([]), verse range, sources digests equal; run2 byte-equal; equal to the mirror's harness-built extract. Contested-only lemma rows: W1 2, W2 3, W3 3, W4 3, W5 1, W6 2, W7 1, W8 2, W9 3, W10 4 = 24. Coverage 19,730 word rows each in exactly one part; no orphan lemma row; no word key without a lemma row; plan ranges equal the pinned landed rows' spans; Rev.12.17/12.18/13.1 all in W6."},
+  {"id": "U5_diff_vs_r2", "evidence": "tools/diff_r2.py -> work_r2ra2/diff_r2.json: templates identical; builder +2 -1 (WS_TEXT clause, C1); make_part_extract +29 -5 (C1 only); harness +147 -18: C4 (line 49->54 + comment), C3 (root_guard, main call, --guard-only, A23), C2 (expected_extract, extract_matches, A24), T1 (layer source switched from X1R stand-in to installed layer + receipt, texts) -- T1 is outside C1-C4 but required by BRIEF_R2R test 1 and disclosed"},
+  {"id": "U6_in_place_refusal", "evidence": "tools/guard_test.py -> work_r2ra2/guard_test.json: copy at OUT/sp_durable/Rev/review: full args, --guard-only, no args each rc 3 REFUSED naming sp_durable; 8.3 short path rc 3; OUT/guard_case/SP_DURABLE rc 3; control OUT/guard_ctl rc 0 ALLOWED; near-miss sp_durable_x rc 0 ALLOWED; sentinels at the copy's mirror, fixtures and harness_result.json unchanged"}
+ ],
+ "next_cursor": "U3 harness result (background), F5 re-probe on post-harness mirror, U7 R2A2 findings, final deliverables",
+ "pending_checks": ["harness", "r2a2_findings"],
+ "status": "partial",
+ "accepted": false
+}

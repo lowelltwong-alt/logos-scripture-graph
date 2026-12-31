@@ -1,0 +1,15 @@
+FOLLOW-UP to lane WC1 (attempt rev_close_webfix_confirm_wc1_a1), one follow-up, same lane, so it stays the ONE blind confirm under OW-40. Your scope, authority, budget rules and E-19 are as in your brief.
+
+Your caveat 2 was measured true: in both rows the changed English sentence is a byte copy of a disclosure_line in rev_web_departures.v1.json, which the row labels "copied whole (EXTRACTED)". The orchestrator changed that label sentence in the same field of the same two rows. The book in force is now:
+- SP\Rev\close\reviewed_book_joined.v1.jsonl sha256 063cd23d817c8e730fcf563ce0c8ddd975b44068d7653a6e3d8ee5bddaff13f1
+Kept beside it:
+- SP\Rev\close\reviewed_book_joined.v1.jsonl.pre_b93d26f176a2 sha256 b93d26f176a271af6712a85a569f28802b42cf7de54798c03abb7193e7b8fe37 (before any fix, the book you read as "before")
+- SP\Rev\close\reviewed_book_joined.v1.jsonl.pre_8d1304c38a60 sha256 8d1304c38a6007fcdf984db537a29236a020005fcb7eb3e3d2502c7a7fc51d86 (the book you confirmed)
+New pin: SP\Rev\rev_web_departures.v1.json sha256 05db336be187e00852f1d40874f7ae4c718dc77388af5e0558b711db373ba6c3. Read only the entries whose disclosure_line holds the 20:13 and 21:7 WEB words; slice them by code.
+
+Do this, in your OUT, with about 12 tool calls:
+1. Verify the four digests above. A mismatch is a hard stop: report it and stop.
+2. Diff the book in force against the book before any fix, over all 95 lines. List every changed span (row id, field, old, new); anything else is unlisted.
+3. For each row, check the label sentence against the disclosure line by bytes: is every word of the label now true of how the row's sentences relate to that line?
+4. Rerun check_web_quotes.py on lines 83 and 85 of the book in force, as before.
+5. Write OUT\confirm_WC1_followup.json, with the same keys as confirm_WC1.json. rows_files lists all three book files with their digests. diff is against the book before any fix. per_change is V6 for W9-006 and V7 for W9-008. Then OUT\final_message_followup.md, at most 10 lines.

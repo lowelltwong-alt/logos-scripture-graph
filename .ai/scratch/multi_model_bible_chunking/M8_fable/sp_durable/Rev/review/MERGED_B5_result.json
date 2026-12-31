@@ -1,0 +1,103 @@
+{
+ "attempt_id": "rev_merged_close_lane_b_a5",
+ "execution_id": "rev_merged_close_lane_b_a5#e2",
+ "verdict": "delivered",
+ "deliverables": [
+  {
+   "name": "postcheck.json",
+   "sha256": "b469869959d65839d831d53df90aab8c801c23ba5e709bd7443153aa34e41885",
+   "bytes": 30285
+  },
+  {
+   "name": "final_check.json",
+   "sha256": "b53dc01c4d0f9a4d3e60855bca6220e41e8af4f127017248c436b131d9869284",
+   "bytes": 55714
+  },
+  {
+   "name": "items_20_23.json",
+   "sha256": "c3944ffbdf518733aa11439c859eccc6a3ad0234a36638ffa351ac3ceb75c2a2",
+   "bytes": 9466
+  },
+  {
+   "name": "named_questions.json",
+   "sha256": "83241a19108c56ed180f93de6dec8f7dcaa5165a463b08791112ea838d482b8b",
+   "bytes": 17323
+  },
+  {
+   "name": "lane_meta.json",
+   "sha256": "ca1758753b2fd68f6779ed422b405e59ef3d9d685ca9ced6b7c18cc171ab6399",
+   "bytes": 64861
+  },
+  {
+   "name": "final_message.md",
+   "sha256": "82c44161bbdaf045ff35f75bc603c09eb6f6dfbb6e914fc2414d6ebb16603492",
+   "bytes": 3472
+  }
+ ],
+ "verification": [
+  {
+   "claim": "model",
+   "how": "the environment names it",
+   "result": "claude-opus-5-6"
+  },
+  {
+   "claim": "the three verdicts of the close",
+   "how": "item 21 graded at a5; all else copied from a4 (claude-opus-5-5)",
+   "result": "postcheck fit_to_assemble (a4); items 20, 22, 23 true (a4), item 21 true (a5); final_check fit_to_close (a5), with the transcript audit OWED, NOT MET, and the campaign-end review DEFERRED"
+  },
+  {
+   "claim": "inputs are the pinned bytes",
+   "how": "brief sha256 checked; the 26 pins this pass needed (of 108 in the table) hashed at the start and again at the end",
+   "result": "all match both times"
+  },
+  {
+   "claim": "v11 regenerates",
+   "how": "gen_method_v11.py --check in place and on a copy",
+   "result": "MATCH, exit 0; nothing written"
+  },
+  {
+   "claim": "the method checker passes",
+   "how": "check_method_record.py and --selftest on a copy in OUT",
+   "result": "13/13, record byte-identical to the shipped one; SELFTEST PASS, 6 of 6 tampers caught"
+  },
+  {
+   "claim": "v11's count of 284 is true as dated",
+   "how": "both routed lists counted by script",
+   "result": "kept list 284 unique ids, list in force 298, all 284 still in it unchanged; low residual, because v11 does not name what it counted"
+  },
+  {
+   "claim": "what the checker cannot catch",
+   "how": "seven probe copies in OUT",
+   "result": "a false figure planted in the pinned adjudication record still gives 13/13; a list in force that has grown or is absent goes unnoticed"
+  },
+  {
+   "claim": "only allowed fields differ from a4",
+   "how": "check_b5.py compares each JSON file with a4 by path, then undoes a5_changes",
+   "result": "every difference is logged, and undoing the log gives each a4 JSON file back byte for byte; named_questions.json differs by grades_by_model only"
+  },
+  {
+   "claim": "residuals",
+   "how": "read from final_check.json",
+   "result": "9, all low, all tier or wording. The a4 medium on item 21 is cured; two low ones remain on item 21 ([5] and [8])"
+  },
+  {
+   "claim": "named questions classed close_blocker",
+   "how": "read from named_questions.json",
+   "result": "one, NQ-6, graded at a4: the close-evidence pin and the next book, inputs of the close act and no defect. The a4 message did not name it; this one does"
+  },
+  {
+   "claim": "e19_selfreport",
+   "how": "self-report, not independent proof",
+   "result": "I ran no listing, no glob, no existence check and no recursive search. I ran no git, wrote no receipt, touched no registry, wrote nothing under SP, and opened no file of lane A, no file of the run that stopped, no transcript and no .output file. Departures: (1) one empty here-document was passed to python; no code ran. (2) Four early files (three scripts and env.sh) were written with a shell here-document and then run from the files. (3) The pin table marks v10 'COPY only', while item 21 says to read it; I read it through a diff against v11 and in parts of its header and tail. (4) The generator's pinned comment names a boss ruling, and my probe printed the ids, not the text, of the 14 boss-sourced routed items; I read nothing else of any ruling. (5) The harness saved nine oversized outputs to its own folder outside OUT; I opened none. (6) One needless command read the Windows version. (7) My context was compacted once; I went on from the summary placed in my context and my OUT files."
+  }
+ ],
+ "unresolved_uncertainty": [
+  "Item 21 asks for a Fable execution's check of the method record. I saw the Fable adjudication of the seven proposals (claude-fable-5-2), made before v11 was generated. I have not seen the Fable lane's grade of v11, and mine does not stand in for it.",
+  "NQ-6 stays classed close_blocker as graded at a4. I read it as an input due at the close act and so compatible with fit_to_close; if the close tool reads any close_blocker as a stop, that needs the orchestrator's decision.",
+  "All seven changes in v11 are untried. That they would have prevented or caught earlier what the book shows is my inference. Rev-P07 cannot be run until its measure is defined.",
+  "The figures inside the seven adopted texts were not measured again at a5.",
+  "v11 does not say whether Revelation ran the five controls v10 called untried, and I did not look for the answer elsewhere.",
+  "Files that moved after a4 (the decision record and its index, the closer, the close parameters, the end-review packet, the error ledger) were not read again, as the brief orders. What the copied a4 text says of them is about the older versions.",
+  "lane_meta.json's e19_selfreport is a4's, copied; the a5 one is the entry above."
+ ]
+}

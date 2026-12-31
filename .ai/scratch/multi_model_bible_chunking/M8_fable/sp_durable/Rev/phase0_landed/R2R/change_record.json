@@ -1,0 +1,430 @@
+{
+ "schema": "m8_change_record.v1",
+ "attempt_id": "rev_review_tooling_r2r_a1",
+ "execution_id": "rev_review_tooling_r2r_a1#e1",
+ "base": "lane R2's landed files (pinned), byte-copied into OUT/review",
+ "order": "C4 was applied first (work/patch_log.json, edit 1-2), before any harness run",
+ "changes": [
+  {
+   "id": "C4",
+   "what": "campaign/_launch_message_check.py stops being pinned in COPIES: copied, its digest recorded in harness_result.json copied_unpinned_sha256, never pinned, as Rev/phase0_lanes/build_launch.py is; no other COPIES entry changed",
+   "why": "orchestrator finding 2 (another book is about to replace that shared file)",
+   "touches": [
+    {
+     "file": "review/_test_review_tooling_rev.py",
+     "r2_lines": "20-20",
+     "new_lines": "20-25"
+    },
+    {
+     "file": "review/_test_review_tooling_rev.py",
+     "r2_lines": "49-49",
+     "new_lines": "54-54"
+    },
+    {
+     "file": "review/_test_review_tooling_rev.py",
+     "r2_lines": "160-161",
+     "new_lines": "166-168"
+    }
+   ],
+   "test": "every harness run; recorded digest 6bee41d9235bdcbfa392be5fb135bc33832cdc5e88480ec30b0695b02b997bd8 (R2's pin was e0cfb440...: DIFFERENT)"
+  },
+  {
+   "id": "C1",
+   "what": "make_part_extract.py collects every key the layer's manifest gives a word (WORD_KEY_FIELDS = lexeme_keys, contested_keys; manifest normalisation G1), refuses a word row whose key fields are not lists of strings or that carries a *_keys field it does not follow; keys_without_lemma_row and the header's 'how' now cover both fields; the builder's extract paragraph (WS_TEXT) now says the lemma rows are reached 'through every key the layer's manifest gives a word (its lexeme_keys and contested_keys)'",
+   "why": "check R2A2 F1 (DEFECT); BRIEF_R2R C1; OW-47 rule 4",
+   "touches": [
+    {
+     "file": "review/build_review_launch.py",
+     "r2_lines": "197-197",
+     "new_lines": "197-198"
+    },
+    {
+     "file": "review/make_part_extract.py",
+     "r2_lines": "12-12",
+     "new_lines": "12-12"
+    },
+    {
+     "file": "review/make_part_extract.py",
+     "r2_lines": "16-16",
+     "new_lines": "16-20"
+    },
+    {
+     "file": "review/make_part_extract.py",
+     "r2_lines": "23-23",
+     "new_lines": "27-28"
+    },
+    {
+     "file": "review/make_part_extract.py",
+     "r2_lines": "after 42",
+     "new_lines": "48-48"
+    },
+    {
+     "file": "review/make_part_extract.py",
+     "r2_lines": "after 120",
+     "new_lines": "127-143"
+    },
+    {
+     "file": "review/make_part_extract.py",
+     "r2_lines": "145-145",
+     "new_lines": "168-168"
+    },
+    {
+     "file": "review/make_part_extract.py",
+     "r2_lines": "173-173",
+     "new_lines": "196-197"
+    },
+    {
+     "file": "review/_test_review_tooling_rev.py",
+     "r2_lines": "after 467",
+     "new_lines": "475-538"
+    },
+    {
+     "file": "review/_test_review_tooling_rev.py",
+     "r2_lines": "970-970",
+     "new_lines": "1045-1098"
+    }
+   ],
+   "test": [
+    "A24_extract_rows",
+    "A15_extract_determinism",
+    "A16_extract_refusals",
+    "A17_extract_lanes",
+    "test 2"
+   ],
+   "result": [
+    true,
+    true,
+    true,
+    true,
+    "24 lemma rows added (test2.json)"
+   ]
+  },
+  {
+   "id": "C2",
+   "what": "harness arm A24_extract_rows: expected_extract() works out each part's word rows and the lemma rows reached through lexeme_keys and contested_keys without importing make_part_extract.py, and extract_matches() requires the body byte-equal and the header's counts, line ranges and keys_without_lemma_row equal, for all ten parts; it also requires the manifest's G1 text; fail fixture drops one lemma row reachable only through contested_keys",
+   "why": "check R2A2 F2 (CONCERN); BRIEF_R2R C2",
+   "touches": [
+    {
+     "file": "review/_test_review_tooling_rev.py",
+     "r2_lines": "20-20",
+     "new_lines": "20-25"
+    },
+    {
+     "file": "review/_test_review_tooling_rev.py",
+     "r2_lines": "after 467",
+     "new_lines": "475-538"
+    },
+    {
+     "file": "review/_test_review_tooling_rev.py",
+     "r2_lines": "970-970",
+     "new_lines": "1045-1098"
+    },
+    {
+     "file": "review/_test_review_tooling_rev.py",
+     "r2_lines": "972-972",
+     "new_lines": "1100-1101"
+    }
+   ],
+   "test": "A24_extract_rows",
+   "result": true,
+   "fixture_fail": "part W1's extract with lemma row G1210, reachable only through contested_keys, dropped (work/fixtures/a24)"
+  },
+  {
+   "id": "C3",
+   "what": "root_guard(): the harness refuses (exit 3, JSON reason naming sp_durable) when its own folder is or lies under a folder named sp_durable, compared case-blind, before reading an argument or writing; --guard-only runs the guard alone; arm A23_root_guard proves the refusal (sp_durable and SP_Durable copies) and that a copy elsewhere is let through",
+   "why": "orchestrator finding 1 (run from its installed folder the harness wrote a mirror and fixtures under SP/Rev and rewrote the installed harness_result.json)",
+   "touches": [
+    {
+     "file": "review/_test_review_tooling_rev.py",
+     "r2_lines": "20-20",
+     "new_lines": "20-25"
+    },
+    {
+     "file": "review/_test_review_tooling_rev.py",
+     "r2_lines": "after 467",
+     "new_lines": "475-538"
+    },
+    {
+     "file": "review/_test_review_tooling_rev.py",
+     "r2_lines": "after 469",
+     "new_lines": "541-544"
+    },
+    {
+     "file": "review/_test_review_tooling_rev.py",
+     "r2_lines": "970-970",
+     "new_lines": "1045-1098"
+    }
+   ],
+   "test": "A23_root_guard",
+   "result": true
+  },
+  {
+   "id": "T1",
+   "what": "test-1 support, not a tool change: the mirror's layer is the installed SP/Rev/lexical (both products, manifest, install receipt, at BRIEF_R2R's pins) in place of X1R's stand-in; texts naming the stand-in updated; result fields layer_src, layer_sha256, layer_receipt_sha256, independent_extract_check",
+   "why": "BRIEF_R2R tests, item 1",
+   "touches": [
+    {
+     "file": "review/_test_review_tooling_rev.py",
+     "r2_lines": "15-16",
+     "new_lines": "15-16"
+    },
+    {
+     "file": "review/_test_review_tooling_rev.py",
+     "r2_lines": "20-20",
+     "new_lines": "20-25"
+    },
+    {
+     "file": "review/_test_review_tooling_rev.py",
+     "r2_lines": "73-73",
+     "new_lines": "78-78"
+    },
+    {
+     "file": "review/_test_review_tooling_rev.py",
+     "r2_lines": "75-76",
+     "new_lines": "80-82"
+    },
+    {
+     "file": "review/_test_review_tooling_rev.py",
+     "r2_lines": "174-174",
+     "new_lines": "181-181"
+    },
+    {
+     "file": "review/_test_review_tooling_rev.py",
+     "r2_lines": "177-177",
+     "new_lines": "184-184"
+    },
+    {
+     "file": "review/_test_review_tooling_rev.py",
+     "r2_lines": "282-282",
+     "new_lines": "289-289"
+    },
+    {
+     "file": "review/_test_review_tooling_rev.py",
+     "r2_lines": "285-285",
+     "new_lines": "292-292"
+    },
+    {
+     "file": "review/_test_review_tooling_rev.py",
+     "r2_lines": "757-757",
+     "new_lines": "832-832"
+    },
+    {
+     "file": "review/_test_review_tooling_rev.py",
+     "r2_lines": "785-785",
+     "new_lines": "860-860"
+    },
+    {
+     "file": "review/_test_review_tooling_rev.py",
+     "r2_lines": "833-833",
+     "new_lines": "908-908"
+    },
+    {
+     "file": "review/_test_review_tooling_rev.py",
+     "r2_lines": "970-970",
+     "new_lines": "1045-1098"
+    },
+    {
+     "file": "review/_test_review_tooling_rev.py",
+     "r2_lines": "972-972",
+     "new_lines": "1100-1101"
+    }
+   ],
+   "test": "all arms",
+   "result": true
+  }
+ ],
+ "unclassified_hunks": [],
+ "fixes": [
+  {
+   "finding": "R2A2 F1 (DEFECT)",
+   "done": "C1",
+   "evidence": "A24 GREEN on the real layer; test 2: +24 lemma rows, each reached only through contested_keys; keys_without_lemma_row empty in all ten parts (true count 0)"
+  },
+  {
+   "finding": "R2A2 F2 (CONCERN)",
+   "done": "C2 (arm A24)"
+  },
+  {
+   "finding": "R2A2 F3 (NOTE)",
+   "done": "no change",
+   "reason": "a fact about the installed harness_result.json, not about R2's bytes; orchestrator finding 1 (the harness, run from its installed folder, rewrote that file) is the likely cause (INFERRED, not measured by this lane); C3 now refuses such a run"
+  },
+  {
+   "finding": "R2A2 F4 (NOTE)",
+   "done": "no change",
+   "reason": "behaviour as BRIEF_R2 specified ('where the manifest names a witness file with a digest'); BRIEF_R2R's changes are C1-C4 only; on the installed manifest both witnesses are named with digests and every extract's witness_check covers Rev_rp.txt and Rev_sbl.txt (MEASURED, test2.json)"
+  },
+  {
+   "finding": "R2A2 F5 (NOTE)",
+   "done": "no change",
+   "reason": "pre-existing in lane R0's builder code, identical in R2's; the builder stays byte-identical to R2's outside C1's WS_TEXT clause"
+  },
+  {
+   "finding": "orchestrator finding 1 (harness run from its installed folder wrote under SP/Rev)",
+   "done": "C3 (arm A23)"
+  },
+  {
+   "finding": "orchestrator finding 2 (shared _launch_message_check.py pinned by digest)",
+   "done": "C4"
+  }
+ ],
+ "unchanged_guarantees": {
+  "templates": "BRIEF_L1/L2/PB.template.md byte-identical to R2's (sha256 equal)",
+  "builder": "one string line of WS_TEXT replaced by two; nothing else (diff)",
+  "renders": "test 3 (work/test3.json)"
+ },
+ "extracts_real_layer": {
+  "W1": {
+   "word_rows": 945,
+   "lemma_rows": 170,
+   "bytes": 10884443,
+   "sha256": "d54c0a3b6ca1e4c3cdf07f79007f11be72589d08e4e64c7339875d27e687d309",
+   "lemma_rows_added_by_c1": 2,
+   "added_keys": [
+    "G1210",
+    "G2400"
+   ]
+  },
+  "W2": {
+   "word_rows": 2313,
+   "lemma_rows": 286,
+   "bytes": 17158908,
+   "sha256": "e92f3e6f8a8e562b1f6e473f26c9a5530d0665aa5d5eded2c312f6c080670922",
+   "lemma_rows_added_by_c1": 3,
+   "added_keys": [
+    "G2068",
+    "G2400",
+    "G6063"
+   ]
+  },
+  "W3": {
+   "word_rows": 1269,
+   "lemma_rows": 179,
+   "bytes": 11327478,
+   "sha256": "15e01400ddea2fdf4f78d51c4d2a9fb7395a826f0d4186ed00cef4e3ebb966e8",
+   "lemma_rows_added_by_c1": 3,
+   "added_keys": [
+    "G1210",
+    "G2400",
+    "G2455"
+   ]
+  },
+  "W4": {
+   "word_rows": 1843,
+   "lemma_rows": 248,
+   "bytes": 14030455,
+   "sha256": "852098bd905fc08b30e25bddc94ebfe98af26d93368635864417ad0fedbcddd4",
+   "lemma_rows_added_by_c1": 3,
+   "added_keys": [
+    "G2400",
+    "G2455",
+    "G6063"
+   ]
+  },
+  "W5": {
+   "word_rows": 2679,
+   "lemma_rows": 314,
+   "bytes": 17803036,
+   "sha256": "ab971a75ebaf83e282fa562e0793e29a0f2b9dd9673446c91b39fffa27cef26d",
+   "lemma_rows_added_by_c1": 1,
+   "added_keys": [
+    "G2068"
+   ]
+  },
+  "W6": {
+   "word_rows": 2072,
+   "lemma_rows": 261,
+   "bytes": 16419339,
+   "sha256": "77574fd2b30032f40c118ede7939f789695c01880cf44fc3f3622390eb12f4ed",
+   "lemma_rows_added_by_c1": 2,
+   "added_keys": [
+    "G20140",
+    "G2400"
+   ]
+  },
+  "W7": {
+   "word_rows": 2481,
+   "lemma_rows": 290,
+   "bytes": 17045403,
+   "sha256": "913f028f8458f9a795e4d81f3544b579511c3fa71ecc034c8051097ce44e5b88",
+   "lemma_rows_added_by_c1": 1,
+   "added_keys": [
+    "G2400"
+   ]
+  },
+  "W8": {
+   "word_rows": 2609,
+   "lemma_rows": 315,
+   "bytes": 17069571,
+   "sha256": "080be45bbb44ca679df85cdda651230f16e16e672ca992bff17f3add3f5352af",
+   "lemma_rows_added_by_c1": 2,
+   "added_keys": [
+    "G1210",
+    "G2068"
+   ]
+  },
+  "W9": {
+   "word_rows": 1798,
+   "lemma_rows": 247,
+   "bytes": 15392617,
+   "sha256": "cf86b4dcca62f26c6afd1ce6ffa3c3a961250b3651380945b8b2497ef4c2ac87",
+   "lemma_rows_added_by_c1": 3,
+   "added_keys": [
+    "G2068",
+    "G2400",
+    "G6063"
+   ]
+  },
+  "W10": {
+   "word_rows": 1721,
+   "lemma_rows": 253,
+   "bytes": 14257818,
+   "sha256": "72277025c77f5ec2c02ea850f20ad540dbf000de733d004d3ded6270578efd4e",
+   "lemma_rows_added_by_c1": 4,
+   "added_keys": [
+    "G1210",
+    "G2400",
+    "G5036",
+    "G6897"
+   ]
+  }
+ },
+ "diff_line_counts_vs_r2": [
+  {
+   "file": "build_review_launch.py",
+   "sha256": "be537baa04c883e435ce9b01d1033a0e4c41a6facdfa1a7bfaa8d3a2a0e281d6",
+   "added": 2,
+   "removed": 1
+  },
+  {
+   "file": "make_part_extract.py",
+   "sha256": "71c5100fb41a81674d06584fd02d0efe3c0b9d167f1ebad886cd874196755e70",
+   "added": 29,
+   "removed": 5
+  },
+  {
+   "file": "_test_review_tooling_rev.py",
+   "sha256": "0bb8bb8346153c1c04d5684e88efedbb03494161014e303afd3496896eae3ba8",
+   "added": 147,
+   "removed": 18
+  },
+  {
+   "file": "BRIEF_L1.template.md",
+   "sha256": "fdf6b6b0fa1b01e02dba3e8d83f34d87bae2ab7fda8d4c177d92897349f35dae",
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "file": "BRIEF_L2.template.md",
+   "sha256": "32c597ca6a5eb1273a6f4880fa873d7d050c1707e9e3884224567fabaf32ca4f",
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "file": "BRIEF_PB.template.md",
+   "sha256": "df40402217c909d098c6147f6093697d2af20040ddb1b982eefdf684ca9fc5d5",
+   "added": 0,
+   "removed": 0
+  }
+ ]
+}

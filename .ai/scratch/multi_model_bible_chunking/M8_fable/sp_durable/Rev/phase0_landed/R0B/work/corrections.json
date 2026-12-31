@@ -1,0 +1,201 @@
+{
+ "corrections_in_order": [
+  {
+   "id": "K01",
+   "file": "SP\\Rev\\phase0_landed\\R0\\review\\build_review_launch.py",
+   "source": "R0A1-D2",
+   "find": "    lines = [x for x in b.decode(\"utf-8\").split(\"\\n\") if x.strip()]",
+   "replace": "    if b\"\\r\" in b:\n        raise SystemExit(\"REFUSED: CR bytes in %s\" % rel)\n    lines = [x for x in b.decode(\"utf-8\").split(\"\\n\") if x.strip()]",
+   "find_count_before": 1,
+   "sha256_after_this_step": "a9f2a9f612c8a5639ac59ceef858db4353b79d5f9a75ceb93e48b224e97e4451"
+  },
+  {
+   "id": "K02",
+   "file": "SP\\Rev\\phase0_landed\\R0\\review\\build_review_launch.py",
+   "source": "R0A1-D3",
+   "find": "                        r\"|\\bGospel of John\\b|\\bJohn's Gospel\\b|\\bJn\\b\")",
+   "replace": "                        r\"|\\bGospel of John\\b|\\bJohn's Gospel\\b|\\bJn\\b|\\bFourth Gospel\\b|\\bJohannine\\b\"\n                        r\"|\\b(Genesis|Exodus|Leviticus|Deuteronomy|Isaiah|Jeremiah|Lamentations|Zechariah|Psalms?|Galatians)\\b\")",
+   "find_count_before": 1,
+   "sha256_after_this_step": "2ac6c5d5012053029e40d6bd612fa1b5a3614567909fca8cf3503a4e419c1481"
+  },
+  {
+   "id": "K03",
+   "file": "SP\\Rev\\phase0_landed\\R0\\review\\build_review_launch.py",
+   "source": "R0A1-D4",
+   "find": "r\"(?![A-Za-z0-9])\"), body)]",
+   "replace": "r\"(?![A-Za-z0-9])\"), body, re.I)]",
+   "find_count_before": 1,
+   "sha256_after_this_step": "fd7d14e927047a113ee377b0db05dfee4ce2d78d8ab9d89c31bc114c7617c7ff"
+  },
+  {
+   "id": "K04",
+   "file": "SP\\Rev\\phase0_landed\\R0\\review\\build_review_launch.py",
+   "source": "R0A2-D4",
+   "find": "    role_txt = {\"check\": \"a blind CHECKER; a Fable BOSS rules on your findings\",\n",
+   "replace": "    role_txt = {\"check\": \"a blind CHECKER; a Fable BOSS rules on your findings\" + (\n                    \"; OW-44 (ledger lines 4132-4163) amends the sentence of strategy §11 that the check lanes are \"\n                    \"Fable lanes to one Fable and one Opus lane per check, so a check lane on claude-opus-5-5 is \"\n                    \"not by itself a finding against this brief\" if model == \"opus\" else \"\"),\n",
+   "find_count_before": 1,
+   "sha256_after_this_step": "97b5bfdd29e551c25f4f3906689d7f861f7f0066e3d7723cc02d3b32fd942bd0"
+  },
+  {
+   "id": "K05",
+   "file": "SP\\Rev\\phase0_landed\\R0\\review\\apply_part_ruling.py",
+   "source": "R0A1-D6",
+   "find": "        if c[\"field\"] not in r:",
+   "replace": "        if c[\"field\"] == \"span\":\n            refuse(\"match\", \"correction %d: a correction never moves a seam; a span change needs a FIXUP order or goes to \"\n                   \"for_fable_end_review\" % (i + 1), correction=i + 1, count=0)\n        if c[\"field\"] not in r:",
+   "find_count_before": 1,
+   "sha256_after_this_step": "0a56b3d359111b0e7aa1bee7da79b67da4a89f8798be87c3bb46e9c2940244f8"
+  },
+  {
+   "id": "K06",
+   "file": "SP\\Rev\\phase0_landed\\R0\\review\\apply_part_ruling.py",
+   "source": "R0A1-D5",
+   "find": "            r[c[\"field\"]] = v.replace(c[\"old\"], c[\"new\"], 1)",
+   "replace": "            if not isinstance(c[\"new\"], str):\n                refuse(\"match\", \"correction %d: new is not a string for the string field %s.%s\" % (i + 1, c[\"row_id\"],\n                       c[\"field\"]), correction=i + 1, count=n)\n            r[c[\"field\"]] = v.replace(c[\"old\"], c[\"new\"], 1)",
+   "find_count_before": 1,
+   "sha256_after_this_step": "57105b4f03ced1e69e75042683416d29d075ab4ef249a2cd9533e75f0b8b40d6"
+  },
+  {
+   "id": "K07",
+   "file": "SP\\Rev\\phase0_landed\\R0\\review\\BRIEF_L1.template.md",
+   "source": "R0A2-D1",
+   "find": "the one neighbour row carried above.",
+   "replace": "the one neighbour row carried below, under \"The rows, your part and its edges\".",
+   "find_count_before": 1,
+   "sha256_after_this_step": "e6cd9e8127c2bbdb6749d790eea4856c49c878246621daa4fc1f149fc543bcff"
+  },
+  {
+   "id": "K08",
+   "file": "SP\\Rev\\phase0_landed\\R0\\review\\BRIEF_L2.template.md",
+   "source": "R0A2-D2",
+   "find": "the one neighbour row carried above.",
+   "replace": "the one neighbour row carried below, under \"The rows, your part and its edges\".",
+   "find_count_before": 1,
+   "sha256_after_this_step": "049ee24bf92587432100f587e05271c49d6b2bd165796b19c322bf09c7903f1d"
+  },
+  {
+   "id": "K09",
+   "file": "SP\\Rev\\phase0_landed\\R0\\review\\BRIEF_L3.template.md",
+   "source": "R0A2-D3",
+   "find": "every other book's directory under SP (nothing from another book passes as this book's, E-65);",
+   "replace": "every other book's directory under SP, except any cross-book input your lens section pins by exact path, which you read only as evidence about a source passage (nothing from another book passes as this book's, E-65);",
+   "find_count_before": 1,
+   "sha256_after_this_step": "e0e273a42399a690769e12083991dab1f61abab64115f157f6bed1d31e42b918"
+  },
+  {
+   "id": "K10",
+   "file": "SP\\Rev\\phase0_landed\\R0\\review\\BRIEF_PB.template.md",
+   "source": "R0A2-D5",
+   "find": "- **The tools you may RUN** are exactly those the PINNED INPUTS mark RUN, each on PRIVATE COPIES under `{{OUT}}\\work\\` and with every output path there.",
+   "replace": "- **The tools you may RUN** are exactly those the PINNED INPUTS mark RUN, each on PRIVATE COPIES under `{{OUT}}\\work\\` and with every output path there. The one exception is the ruling applier `SP\\Rev\\review\\apply_part_ruling.py`: RUN it in place and only with `--digest-only`, because it reads the part's rows from its own location under SP; so run, it writes nothing.",
+   "find_count_before": 1,
+   "sha256_after_this_step": "8518c4e30e8c35d47238a555b12987f5901778f645b00bfee0567c5d68590bef"
+  },
+  {
+   "id": "K11",
+   "file": "SP\\Rev\\phase0_landed\\R0\\review\\BRIEF_PB.template.md",
+   "source": "R0-c (decision c)",
+   "find": "- Tier and wording findings go to `for_fable_end_review` (OW-40), never to a correction or an order. Byte and row findings are ruled: a correction, a FIXUP order, or a dismissal.",
+   "replace": "- Byte, row and tier findings are ruled: a correction, a FIXUP order (round 1 only), or a dismissal. A tier word stronger than, or other than, its evidence (§8 rule 3, OW-18) is corrected when the exact correction is one you have re-measured; where you cannot correct it exactly, it goes to `for_fable_end_review` with the reason. Wording findings that change no fact go to `for_fable_end_review` (OW-40), never to a correction or an order.",
+   "find_count_before": 1,
+   "sha256_after_this_step": "43deda16c4957c59c93916d23f8076918842657c0ccf9359352b7835e61ffc6e"
+  },
+  {
+   "id": "K12",
+   "file": "SP\\Rev\\phase0_landed\\R0\\review\\BRIEF_PB.template.md",
+   "source": "R0A1-D6 (brief side)",
+   "find": "A correction never splits or merges rows.",
+   "replace": "A correction never splits or merges rows and never changes `span`: the applier refuses a `span` correction, because moving a seam needs a writer (a FIXUP order in round 1, otherwise `for_fable_end_review`).",
+   "find_count_before": 1,
+   "sha256_after_this_step": "9e33b6d757200b4d870896f3979feca3d3a5e4e9eee05d67060f2ff8fedc5979"
+  },
+  {
+   "id": "K13",
+   "file": "SP\\Rev\\phase0_landed\\R0\\review\\_test_review_tooling_rev.py",
+   "source": "R0A1-D1",
+   "find": "\"4a2595cdef1a7be91b36d4817a620864e5e9b2d17694aa870767f1fed66bc0f1\"",
+   "replace": "None",
+   "find_count_before": 1,
+   "sha256_after_this_step": "4ebfe796e068e8925b26677ff7724e3b87957642f7c5f237d9907496b6f0f564"
+  },
+  {
+   "id": "K14",
+   "file": "SP\\Rev\\phase0_landed\\R0\\review\\_test_review_tooling_rev.py",
+   "source": "R0A1-D1",
+   "find": "ARMS, RUNS = [], []",
+   "replace": "ARMS, RUNS, SEEN = [], [], {}",
+   "find_count_before": 1,
+   "sha256_after_this_step": "e4625c2916e6f3ed8b2a27ef409dee044ceb998d12aae38b188b3676e8939926"
+  },
+  {
+   "id": "K15",
+   "file": "SP\\Rev\\phase0_landed\\R0\\review\\_test_review_tooling_rev.py",
+   "source": "R0A1-D1",
+   "find": "        if sha(b) != want:",
+   "replace": "        if want is None:        # ruling R0B: build_launch.py changes at every Phase 0 lane retrofit, so its\n            SEEN[rel] = sha(b)  # digest is recorded in harness_result.json and never pinned here\n        elif sha(b) != want:",
+   "find_count_before": 1,
+   "sha256_after_this_step": "8334a004e47cc5b9faf2d1e77bd34fc9c5cf655baad078d375f174ef4070418a"
+  },
+  {
+   "id": "K16",
+   "file": "SP\\Rev\\phase0_landed\\R0\\review\\_test_review_tooling_rev.py",
+   "source": "R0A1-D1",
+   "find": "\"refusing_runs\": sum(1 for r in RUNS if r[\"rc\"])}",
+   "replace": "\"refusing_runs\": sum(1 for r in RUNS if r[\"rc\"]), \"copied_unpinned_sha256\": SEEN}",
+   "find_count_before": 1,
+   "sha256_after_this_step": "a0fe1dd85b5fc525bb018e956ed3dbb3b1daf8686b927d37317143faa3158ef3"
+  },
+  {
+   "id": "K17",
+   "file": "SP\\Rev\\phase0_landed\\R0\\review\\BRIEF_L1.template.md",
+   "source": "R0A2-C8 (span notation)",
+   "find": "{{STRAT8}}\n",
+   "replace": "{{STRAT8}}\n\nNote on §8 rule 1, outside the copy: in the rows the `span` field is written `Rev.C.V-Rev.C.V`, the grammar the writer brief's row schema sets and the part validator enforces; rule 1's `C:V-C:V` names the same WEB-face span in prose. The field's notation is therefore not a finding; the wording difference is recorded for the strategy's next version.\n",
+   "find_count_before": 1,
+   "sha256_after_this_step": "d451c04343c0ee899c8db32d72f93210ca62a893898d59dac208e85d6bda2770"
+  },
+  {
+   "id": "K18",
+   "file": "SP\\Rev\\phase0_landed\\R0\\review\\BRIEF_L2.template.md",
+   "source": "R0A2-C8 (span notation)",
+   "find": "{{STRAT8}}\n",
+   "replace": "{{STRAT8}}\n\nNote on §8 rule 1, outside the copy: in the rows the `span` field is written `Rev.C.V-Rev.C.V`, the grammar the writer brief's row schema sets and the part validator enforces; rule 1's `C:V-C:V` names the same WEB-face span in prose. The field's notation is therefore not a finding; the wording difference is recorded for the strategy's next version.\n",
+   "find_count_before": 1,
+   "sha256_after_this_step": "182f91a28258f6538d980d21267db17743d1914615e3a2c5f3cd2426d3715a4c"
+  },
+  {
+   "id": "K19",
+   "file": "SP\\Rev\\phase0_landed\\R0\\review\\BRIEF_L3.template.md",
+   "source": "R0A2-C8 (span notation)",
+   "find": "{{STRAT8}}\n",
+   "replace": "{{STRAT8}}\n\nNote on §8 rule 1, outside the copy: in the rows the `span` field is written `Rev.C.V-Rev.C.V`, the grammar the writer brief's row schema sets and the part validator enforces; rule 1's `C:V-C:V` names the same WEB-face span in prose. The field's notation is therefore not a finding; the wording difference is recorded for the strategy's next version.\n",
+   "find_count_before": 1,
+   "sha256_after_this_step": "2c3bcc8b0d4192a14c4f04ea38111f95964fed1f3652ab2d7e6dcf0d99a0cc79"
+  },
+  {
+   "id": "K20",
+   "file": "SP\\Rev\\phase0_landed\\R0\\review\\BRIEF_PB.template.md",
+   "source": "R0A2-C8 (span notation)",
+   "find": "{{STRAT8}}\n",
+   "replace": "{{STRAT8}}\n\nNote on §8 rule 1, outside the copy: in the rows the `span` field is written `Rev.C.V-Rev.C.V`, the grammar the writer brief's row schema sets and the part validator enforces; rule 1's `C:V-C:V` names the same WEB-face span in prose. The field's notation is therefore not a finding; the wording difference is recorded for the strategy's next version.\n",
+   "find_count_before": 1,
+   "sha256_after_this_step": "43b1c7724c6fbb743d9fe2c2cbcefa1578e40462ca389ca20f8e385510c25aa4"
+  }
+ ],
+ "expected_sha256_after": {
+  "SP\\Rev\\phase0_landed\\R0\\review\\build_review_launch.py": "97b5bfdd29e551c25f4f3906689d7f861f7f0066e3d7723cc02d3b32fd942bd0",
+  "SP\\Rev\\phase0_landed\\R0\\review\\apply_part_ruling.py": "57105b4f03ced1e69e75042683416d29d075ab4ef249a2cd9533e75f0b8b40d6",
+  "SP\\Rev\\phase0_landed\\R0\\review\\_test_review_tooling_rev.py": "a0fe1dd85b5fc525bb018e956ed3dbb3b1daf8686b927d37317143faa3158ef3",
+  "SP\\Rev\\phase0_landed\\R0\\review\\BRIEF_L1.template.md": "d451c04343c0ee899c8db32d72f93210ca62a893898d59dac208e85d6bda2770",
+  "SP\\Rev\\phase0_landed\\R0\\review\\BRIEF_L2.template.md": "182f91a28258f6538d980d21267db17743d1914615e3a2c5f3cd2426d3715a4c",
+  "SP\\Rev\\phase0_landed\\R0\\review\\BRIEF_L3.template.md": "2c3bcc8b0d4192a14c4f04ea38111f95964fed1f3652ab2d7e6dcf0d99a0cc79",
+  "SP\\Rev\\phase0_landed\\R0\\review\\BRIEF_PB.template.md": "43b1c7724c6fbb743d9fe2c2cbcefa1578e40462ca389ca20f8e385510c25aa4"
+ },
+ "cross_checks": {
+  "builder_after_R0A1_three_equals_R0A1": true,
+  "applier_equals_R0A1": true,
+  "K07_equals_R0A2": true,
+  "K08_equals_R0A2": true,
+  "K09_equals_R0A2": true,
+  "K10_equals_R0A2": true
+ }
+}

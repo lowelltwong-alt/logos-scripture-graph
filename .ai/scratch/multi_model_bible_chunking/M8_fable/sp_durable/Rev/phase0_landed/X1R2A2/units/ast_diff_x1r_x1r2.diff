@@ -1,0 +1,188 @@
+--- X1R:ATTEMPT
++++ X1R2:ATTEMPT
+@@ -1 +1 @@
+-ATTEMPT = "rev_lexical_revise_x1r_a1#e1"
++ATTEMPT = "rev_lexical_revise_x1r2_a1#e1"
+--- X1R:KEYS
++++ X1R2:KEYS
+@@ -12 +12,3 @@
+-    "K_HEB_STRONG": "a named Hebrew Strong's number H<n>, kept exact with its letter suffix when the source gives one (R12): TBESH rows whose eStrong equals 'H' + n zero-padded to 4 digits + that suffix; when the source names only the bare number and TBESH holds only lettered rows for it, all of those rows, with ambiguous_by_letter true; and LexicalIndex entries whose xref strong attribute equals n (digits only), each followed by its xref bdb id to the BrownDriverBriggs entry with that id. Tier REPORTED: the lexicon names the number",
++    "K_HEB_STRONG": "a named Hebrew Strong's number H<n>, kept exact with its letter suffix when the source gives one (R12): TBESH rows whose eStrong equals 'H' + n zero-padded to 4 digits + that suffix (a lower-case suffix; an upper-case suffix takes K_HEB_USTRONG_TBESH instead, S1); when the source names only the bare number and TBESH holds only lettered rows for it, all of those rows, with ambiguous_by_letter true; and, for a number with no letter only (S4), LexicalIndex entries whose xref strong attribute equals n (digits only), each followed by its xref bdb id to the BrownDriverBriggs entry with that id. Tier REPORTED: the lexicon names the number. Under a lettered number the LexicalIndex and BDB step is K_HEB_LEXINDEX_DIGITS (INFERRED), not this key",
++    "K_HEB_USTRONG_TBESH": "a named Hebrew Strong's number that carries an upper-case letter suffix (S1): every TBESH row whose uStrong cell, with surrounding whitespace removed, equals the named number exactly (case-sensitive, no case folding), in file order, stored under hebrew.entries[<the named number>].tbesh with matched = the named number; each row carries dstrong_id_equals_named (MEASURED: the first whitespace-delimited token of that row's dStrong cell equals the named number). Inputs: the named number (REPORTED, src the entry naming it) and TBESH's uStrong and dStrong columns (REPORTED, src E:TBESH). Tier REPORTED: the publisher's own identifier in its own uStrong column of both files (TBESG names the number in its uStrong column)",
++    "K_HEB_LEXINDEX_DIGITS": "the LexicalIndex and BrownDriverBriggs step under a lettered Hebrew number (either case) (S3): LexicalIndex entries whose xref strong attribute, read as a decimal integer, equals the number's digits (the letter is dropped: LexicalIndex's strong attribute holds digits only), each followed by its xref bdb id. Inputs: the number (its digits) and LexicalIndex's xref strong, aug and bdb attributes (REPORTED, src E:LexicalIndex). Tier INFERRED: the letter is not matched. Each lexical_index element carries link {tier, key, xref_aug, aug_relation}: xref_aug copies by code the aug attribute of every xref of that entry whose strong attribute equals the digits (null where absent); aug_relation is 'same_letter' when one aug value equals the key's letter exactly (case-sensitive), 'other_letter' when aug values exist and none equals it, 'no_aug' when none is present. Entries are kept, never filtered: no staged file states that LexicalIndex's aug letters and TBESH's letters are one convention. The index_entry and bdb objects keep tier REPORTED for their own bytes and carry this key. Under a number with no letter the link is {tier REPORTED, key K_HEB_STRONG, aug_relation 'key_has_no_letter'}",
+--- X1R:Layer.__init__
++++ X1R2:Layer.__init__
+@@ -21,0 +22 @@
++        self.tbesh_by_u = {}  # S1: uStrong cell (surrounding whitespace removed, case kept) -> rows in file order
+@@ -23,0 +25 @@
++            if len(r["cols"]) > 2 and r["cols"][2].strip(): self.tbesh_by_u.setdefault(r["cols"][2].strip(), []).append(r)
+--- X1R:Layer.heb_entries
++++ X1R2:Layer.heb_entries
+@@ -3,3 +3,13 @@
+-        num = int(m.group(1))
+-        tk, amb = self.tbesh_keys(num, m.group(2))
+-        out = {"tbesh": [tsv_entry(self.src["TBESH"], r, "K_HEB_STRONG", e) for e in tk for r in self.tbesh_by_e.get(e, [])], "lexical_index": []}
++        num, suf = int(m.group(1)), m.group(2)
++        if suf and suf.isupper():  # S1: every TBESH row whose uStrong cell equals the named number, in file order
++            tb = []
++            for r in self.tbesh_by_u.get(hk, []):
++                e = tsv_entry(self.src["TBESH"], r, "K_HEB_USTRONG_TBESH", hk)
++                d0 = r["cols"][1].split()
++                e["dstrong_id_equals_named"] = {"value": bool(d0) and d0[0] == hk, "tier": "MEASURED",
++                                                "how": "the first whitespace-delimited token of this row's dStrong cell equals the named number"}
++                tb.append(e)
++            out, amb = {"tbesh": tb, "lexical_index": []}, False
++        else:
++            tk, amb = self.tbesh_keys(num, suf)
++            out = {"tbesh": [tsv_entry(self.src["TBESH"], r, "K_HEB_STRONG", e) for e in tk for r in self.tbesh_by_e.get(e, [])], "lexical_index": []}
+@@ -6,0 +17 @@
++        lk = "K_HEB_LEXINDEX_DIGITS" if suf else "K_HEB_STRONG"  # S3: digits-only link under a lettered key
+@@ -8,4 +19,12 @@
+-            ids = [x["bdb"] for x in li["xrefs"] if x.get("strong", "").isdigit() and int(x["strong"]) == num and x.get("bdb")]
+-            out["lexical_index"].append({"index_entry": xml_entry(self.src["LI"], li, "K_HEB_STRONG", str(num)),
+-                                         "bdb": [xml_entry(self.src["BDB"], self.bdb_by_id[b], "K_HEB_STRONG", b) for b in ids if b in self.bdb_by_id],
+-                                         "bdb_ids_not_found": [b for b in ids if b not in self.bdb_by_id]})
++            xs = [x for x in li["xrefs"] if x.get("strong", "").isdigit() and int(x["strong"]) == num]
++            ids = [x["bdb"] for x in xs if x.get("bdb")]
++            aug = [x.get("aug") for x in xs]
++            if not suf: rel, ltier = "key_has_no_letter", "REPORTED"
++            else:
++                ltier = "INFERRED"
++                vals = [a for a in aug if a is not None]
++                rel = "same_letter" if suf in vals else ("other_letter" if vals else "no_aug")
++            out["lexical_index"].append({"index_entry": xml_entry(self.src["LI"], li, lk, str(num)),
++                                         "bdb": [xml_entry(self.src["BDB"], self.bdb_by_id[b], lk, b) for b in ids if b in self.bdb_by_id],
++                                         "bdb_ids_not_found": [b for b in ids if b not in self.bdb_by_id],
++                                         "link": {"tier": ltier, "key": lk, "xref_aug": aug, "aug_relation": rel}})
+--- X1R:Layer.heb_resolve
++++ X1R2:Layer.heb_resolve
+@@ -3 +3,5 @@
+-        tk, amb = self.tbesh_keys(num, suf)
++        upper = bool(suf) and suf.isupper()
++        if upper:  # S1: an upper-case lettered number takes TBESH's uStrong column, exactly (no case folding)
++            tk, amb = ([hk] if hk in self.tbesh_by_u else []), False
++            if key == "K_HEB_STRONG": key = "K_HEB_USTRONG_TBESH"
++        else: tk, amb = self.tbesh_keys(num, suf)
+@@ -10 +14,2 @@
+-            d.update({"status": "RESOLVED", "tier": "REPORTED" if key == "K_HEB_STRONG" else "INFERRED", "src": entry_src})
++            # S1: K_HEB_USTRONG_TBESH is REPORTED (the publisher's own identifier in its own uStrong column)
++            d.update({"status": "RESOLVED", "tier": "REPORTED" if key in ("K_HEB_STRONG", "K_HEB_USTRONG_TBESH") else "INFERRED", "src": entry_src})
+@@ -12,2 +17,3 @@
+-            if not has_t: d["no_tbesh_row"] = True
+-            if suf and not has_t: d["letter_not_in_tbesh"] = True
++            if not has_t:  # S2: written only when no TBESH row is stored under any declared key
++                d["no_tbesh_row"] = True
++                if suf and hk not in self.tbesh_by_e and hk not in self.tbesh_by_u: d["letter_in_no_tbesh_estrong_or_ustrong"] = True
+--- X1R:PARENT
++++ X1R2:PARENT
+@@ -1 +1,2 @@
+-PARENT = {"attempt": "rev_lexical_build_x1_a1#e1", "tool_sha256": "45d0d64da875631632c16315e28f72638d03ed4ff07ae2529eb8624456d8c4c8"}
++PARENT = {"attempt": "rev_lexical_revise_x1r_a1#e1", "tool_sha256": "1a33365c9c294e384ea4e6eb6626cbf281738002a0813dfaff2154b59205305c",
++          "revises": {"attempt": "rev_lexical_build_x1_a1#e1", "tool_sha256": "45d0d64da875631632c16315e28f72638d03ed4ff07ae2529eb8624456d8c4c8"}}
+--- X1R:build
++++ X1R2:build
+@@ -74 +74 @@
+-                                                                                 "revises": PARENT, "revision_ruling": RULING},
++                                                                                 "revises": PARENT, "revision_ruling": RULING, "revision_ruling_round_2": RULING_2},
+@@ -118,0 +119 @@
++        "hebrew_bridge": hebrew_bridge(lemmas),  # S4 (and S2's case lists)
+@@ -133,0 +135 @@
++            "LexicalIndex is linked by digits only (its xref strong attribute holds no letter). Under a lettered Hebrew key (either case) the LexicalIndex and BDB link is INFERRED (K_HEB_LEXINDEX_DIGITS): each element's link copies the xref aug values and states their relation to the key's letter, and entries of another aug letter are kept and marked (aug_relation 'other_letter'), never dropped; no letter convention between LexicalIndex and TBESH is assumed. Upper-case lettered numbers take the TBESH rows of the uStrong column (K_HEB_USTRONG_TBESH), every such row kept in file order, the row whose dStrong identifier equals the number marked (S1, S3, S4).",
+--- X1R:cmd_lemma
++++ X1R2:cmd_lemma
+@@ -39 +39,4 @@
+-        for e in ent["tbesh"]: print("  [%s TBESH REPORTED bytes %d+%d] %s | %s" % (hk, e["byte_offset"], e["byte_length"], e["columns"].get("gloss"), e["meaning_plain"]))
++        for e in ent["tbesh"]:
++            # S5: a row stored by K_HEB_USTRONG_TBESH shows its key and dstrong_id_equals_named
++            xk = (" key %s, dstrong_id_equals_named %s [MEASURED]," % (e["key"], e["dstrong_id_equals_named"]["value"])) if e["key"] == "K_HEB_USTRONG_TBESH" else ""
++            print("  [%s TBESH REPORTED%s bytes %d+%d] %s | %s" % (hk, xk, e["byte_offset"], e["byte_length"], e["columns"].get("gloss"), e["meaning_plain"]))
+@@ -41 +44,6 @@
+-            for e in li["bdb"]: print("  [%s BDB REPORTED id %s bytes %d+%d] %s" % (hk, e["matched"], e["byte_offset"], e["byte_length"], e["text_plain"]))
++            # S5: link tier, key and aug_relation on the header line of every LexicalIndex and BDB entry
++            lk = li["link"]
++            ln = "link %s by %s, aug_relation %s" % (lk["tier"], lk["key"], lk["aug_relation"])
++            ie = li["index_entry"]
++            print("  [%s LexicalIndex: %s; entry bytes %d+%d REPORTED %s; xref_aug %s]" % (hk, ln, ie["byte_offset"], ie["byte_length"], ie["src"], lk["xref_aug"]))
++            for e in li["bdb"]: print("  [%s BDB id %s: %s; entry bytes %d+%d REPORTED %s] %s" % (hk, e["matched"], ln, e["byte_offset"], e["byte_length"], e["src"], e["text_plain"]))
+--- X1R:module docstring
++++ X1R2:module docstring
+@@ -6,0 +7,2 @@
++Revised again by attempt rev_lexical_revise_x1r2_a1#e1 (lane X1R2, claude-opus-5-5, fix-up round 2 of 2): exactly the
++changes S1-S8 of the Fable boss ruling ruling_x1rb.json (rev_lexical_boss_x1rb_a1#e1), each marked with its S number.
+--- X1R:selftest
++++ X1R2:selftest
+@@ -141,0 +142,31 @@
++    # S6: (a) no field letter_not_in_tbesh; (b) every lexical_index element has link, INFERRED under a lettered key;
++    #     (c) every upper-case lettered named item stores a TBESH row or carries the S2 flag; (d) is the R14 walk above
++    lrows = [json.loads(l) for l in prods["%s_lemmas.v1.jsonl" % b].decode("utf-8").split("\n") if l]
++    old = {"n": 0}
++    def wf(o):
++        if isinstance(o, dict):
++            old["n"] += "letter_not_in_tbesh" in o
++            for x in o.values(): wf(x)
++        elif isinstance(o, list):
++            for x in o: wf(x)
++    for o in words + lrows + [man]: wf(o)
++    check("no object field named letter_not_in_tbesh in either product or the manifest (S6a, S2)", old["n"] == 0, {"fields": old["n"]})
++    li_n = li_nolink = li_bad = 0
++    for r in lrows:
++        for hk, he in r["hebrew"]["entries"].items():
++            want = ("INFERRED", "K_HEB_LEXINDEX_DIGITS") if re.fullmatch(r"H\d+[A-Za-z]", hk) else ("REPORTED", "K_HEB_STRONG")
++            for li in he["lexical_index"]:
++                li_n += 1
++                if "link" not in li: li_nolink += 1; continue
++                if (li["link"]["tier"], li["link"]["key"]) != want or any(e["key"] != want[1] for e in [li["index_entry"]] + li["bdb"]): li_bad += 1
++    check("every lexical_index element has link; under a lettered key its tier is INFERRED by K_HEB_LEXINDEX_DIGITS (index_entry and bdb keyed so), under a key with no letter REPORTED by K_HEB_STRONG (S6b, S3)",
++          li_nolink == 0 and li_bad == 0, {"elements": li_n, "without_link": li_nolink, "tier_or_key_wrong": li_bad})
++    up_n, up_bad = 0, []
++    for r in lrows:
++        for it in r["hebrew"]["named"]:
++            if not re.fullmatch(r"H\d+[A-Z]", it.get("named_strong") or ""): continue
++            up_n += 1
++            rows = r["hebrew"]["entries"].get(it.get("resolved_to") or "", {}).get("tbesh", [])
++            if not rows and not it.get("letter_in_no_tbesh_estrong_or_ustrong"): up_bad.append({"row": r["key"], "named_strong": it["named_strong"], "status": it["status"]})
++    check("every upper-case lettered named item stores at least one TBESH row or carries letter_in_no_tbesh_estrong_or_ustrong (S6c, S1, S2)",
++          not up_bad, {"items": up_n, "bad": up_bad})
+--- X1R:<toplevel If line 1462>
++++ X1R2:<toplevel If line 1462>
+@@ -1 +1,2 @@
+-
++if __name__ == "__main__":
++    sys.exit(main(sys.argv[1:]))
+--- X1R:RULING_2
++++ X1R2:RULING_2
+@@ -1 +1 @@
+-
++RULING_2 = {"file": "ruling_x1rb.json", "execution_id": "rev_lexical_boss_x1rb_a1#e1", "changes": "S1-S8"}  # S7: round-2 ruling
+--- X1R:hebrew_bridge
++++ X1R2:hebrew_bridge
+@@ -1 +1,28 @@
+-
++def hebrew_bridge(lemmas):
++    """S4: counts (MEASURED) of named Hebrew items by key and of lexical_index links by tier, key and aug_relation;
++    S2: every item that stores no TBESH row is listed."""
++    by_key, per_el, pairs, ust, no_row, no_cell, without = {}, {}, {}, {}, [], [], 0
++    for r in lemmas:
++        for it in r["hebrew"]["named"]:
++            k = "%s %s %s" % (it["status"], it["tier"], it.get("key") or "-")
++            by_key[k] = by_key.get(k, 0) + 1
++            if it.get("no_tbesh_row"): no_row.append({"row": r["key"], "named_strong": it["named_strong"], "resolved_to": it.get("resolved_to")})
++            if it.get("letter_in_no_tbesh_estrong_or_ustrong"): no_cell.append({"row": r["key"], "named_strong": it["named_strong"]})
++        for hk, ent in r["hebrew"]["entries"].items():
++            if re.fullmatch(r"H\d+[A-Z]", hk):
++                ust[hk] = {"rows": len(ent["tbesh"]), "dstrong_id_equals_named": sum(bool(e["dstrong_id_equals_named"]["value"]) for e in ent["tbesh"])}
++            for li in ent["lexical_index"]:
++                if "link" not in li: without += 1; continue
++                lk = li["link"]
++                t = "%s %s %s" % (lk["tier"], lk["key"], lk["aug_relation"])
++                per_el[t] = per_el.get(t, 0) + 1
++                pairs.setdefault(t, set()).add((hk, li["index_entry"]["byte_offset"]))
++    return {"tier": "MEASURED",
++            "named_items_by_status_tier_key": dict(sorted(by_key.items())),
++            "lexical_index_links": {"how": "per lemma row element, and distinct (hebrew key, LexicalIndex entry) pairs, by link tier, key and aug_relation",
++                                    "per_lemma_row_element": dict(sorted(per_el.items())),
++                                    "distinct_key_entry_pairs": {t: len(v) for t, v in sorted(pairs.items())},
++                                    "elements_without_link": without},
++            "ustrong_keys": {"how": "upper-case lettered keys: TBESH rows stored by K_HEB_USTRONG_TBESH, and how many have dstrong_id_equals_named true",
++                             "keys": len(ust), "rows": sum(v["rows"] for v in ust.values()), "by_key": dict(sorted(ust.items()))},
++            "no_tbesh_row_items": no_row, "letter_in_no_tbesh_estrong_or_ustrong_items": no_cell}

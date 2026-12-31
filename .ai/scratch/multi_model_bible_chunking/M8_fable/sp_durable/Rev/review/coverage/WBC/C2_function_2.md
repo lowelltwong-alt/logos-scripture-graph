@@ -1,0 +1,83 @@
+# Class D: a warrant entry tiered without INFERRED that also says what the quoted words do for the seam
+
+The words in braces are the function words found.
+
+- **D183** 16:3-16:3 W7-010, `boundary_evidence_refs[2]` {close}: rp:Rev.16.3 [WARRANT-close:near] ἐγένετο αἷμα ὡς νεκροῦ is the effect of bowl two in Rev_rp.txt (EXTRACTED)
+- **D184** 16:3-16:3 W7-010, `boundary_evidence_refs[3]` {brings, close}: rp:Rev.16.4 [WARRANT-close:far] Καὶ ὁ τρίτος brings bowl three in Rev_rp.txt (EXTRACTED)
+- **D185** 16:4-16:7 W7-011, `boundary_evidence_refs[1]` {ends}: rp:Rev.16.3 [WARRANT-onset:far] ἐγένετο αἷμα ὡς νεκροῦ ends bowl two in Rev_rp.txt (EXTRACTED)
+- **D186** 16:4-16:7 W7-011, `boundary_evidence_refs[2]` {close, ends}: rp:Rev.16.7 [WARRANT-close:near] Ναί, κύριε ὁ θεὸς ὁ παντοκράτωρ ends the exchange in Rev_rp.txt (EXTRACTED)
+- **D187** 16:4-16:7 W7-011, `boundary_evidence_refs[3]` {brings, close}: rp:Rev.16.8 [WARRANT-close:far] Καὶ ὁ τέταρτος brings bowl four in Rev_rp.txt (EXTRACTED)
+- **D188** 16:8-16:9 W7-012, `boundary_evidence_refs[1]` {ends}: rp:Rev.16.7 [WARRANT-onset:far] Ναί, κύριε ὁ θεὸς ὁ παντοκράτωρ ends bowl three's exchange in Rev_rp.txt (EXTRACTED)
+- **D189** 16:8-16:9 W7-012, `boundary_evidence_refs[2]` {close}: rp:Rev.16.9 [WARRANT-close:near] καὶ οὐ μετενόησαν δοῦναι αὐτῷ δόξαν is the refusal in Rev_rp.txt (EXTRACTED)
+- **D190** 16:8-16:9 W7-012, `boundary_evidence_refs[3]` {brings, close}: rp:Rev.16.10 [WARRANT-close:far] Καὶ ὁ πέμπτος brings bowl five in Rev_rp.txt (EXTRACTED)
+- **D191** 16:10-16:11 W7-013, `boundary_evidence_refs[1]` {ends}: rp:Rev.16.9 [WARRANT-onset:far] καὶ οὐ μετενόησαν δοῦναι αὐτῷ δόξαν ends bowl four in Rev_rp.txt (EXTRACTED)
+- **D192** 16:10-16:11 W7-013, `boundary_evidence_refs[2]` {close, ends}: rp:Rev.16.11 [WARRANT-close:near] καὶ οὐ μετενόησαν ἐκ τῶν ἔργων αὐτῶν ends bowl five in Rev_rp.txt (EXTRACTED)
+- **D193** 16:10-16:11 W7-013, `boundary_evidence_refs[3]` {brings, close}: rp:Rev.16.12 [WARRANT-close:far] Καὶ ὁ ἕκτος brings bowl six in Rev_rp.txt (EXTRACTED)
+- **D194** 16:12-16:16 W7-014, `boundary_evidence_refs[1]` {ends}: rp:Rev.16.11 [WARRANT-onset:far] καὶ οὐ μετενόησαν ἐκ τῶν ἔργων αὐτῶν ends bowl five in Rev_rp.txt (EXTRACTED)
+- **D195** 16:12-16:16 W7-014, `boundary_evidence_refs[2]` {close, end}: rp:Rev.16.16 [WARRANT-close:near] Καὶ συνήγαγεν and καλούμενον Ἑβραϊστὶ Ἁρμαγεδών end the gathering in Rev_rp.txt (EXTRACTED)
+- **D196** 16:12-16:16 W7-014, `boundary_evidence_refs[3]` {brings, close}: rp:Rev.16.17 [WARRANT-close:far] Καὶ ὁ ἕβδομος brings bowl seven in Rev_rp.txt (EXTRACTED)
+- **D197** 16:17-16:21 W7-015, `boundary_evidence_refs[1]` {ends}: rp:Rev.16.16 [WARRANT-onset:far] καλούμενον Ἑβραϊστὶ Ἁρμαγεδών ends bowl six in Rev_rp.txt (EXTRACTED)
+- **D198** 16:17-16:21 W7-015, `boundary_evidence_refs[2]` {close, ends}: rp:Rev.16.21 [WARRANT-close:near] ὅτι μεγάλη ἐστὶν ἡ πληγὴ αὐτῆς σφόδρα ends the aftermath in Rev_rp.txt (EXTRACTED)
+- **D199** 16:17-16:21 W7-015, `boundary_evidence_refs[3]` {close}: rp:Rev.17.1 [WARRANT-close:far] Δεῦρο, δείξω σοι is DEURO_DEIXO in rev_device_inventory.json (EXTRACTED)
+- **D200** 17:1-17:6 W8-001, `boundary_evidence_refs[0]` {ends}: rp:Rev.16.21 [WARRANT-onset:far] the hail plague report ends the bowl series narration with ὅτι μεγάλη ἐστὶν ἡ πληγὴ αὐτῆς σφόδρα per Rev_rp.txt (EXTRACTED)
+- **D201** 17:1-17:6 W8-001, `boundary_evidence_refs[1]` {head}: rp:Rev.17.1 [WARRANT-onset:near] DEURO_DEIXO Δεῦρο, δείξω σοι with a new angelic arrival at the head of the verse, per rev_device_inventory.json (EXTRACTED)
+- **D202** 17:7-17:14 W8-002, `boundary_evidence_refs[1]` {opens}: rp:Rev.17.7 [WARRANT-onset:near] a speech formula naming its speaker Καὶ εἶπέν μοι ὁ ἄγγελος opens the explanation, per Rev_rp.txt (EXTRACTED)
+- **D203** 17:7-17:14 W8-002, `boundary_evidence_refs[3]` {close}: rp:Rev.17.15 [WARRANT-close:far] the renewed formula Καὶ λέγει μοι, Τὰ ὕδατα, ἃ εἶδες turns to a new item, per Rev_rp.txt (EXTRACTED)
+- **D204** 17:15-17:18 W8-003, `boundary_evidence_refs[2]` {close}: rp:Rev.18.1 [WARRANT-close:far] a new seeing with a new participant Μετὰ ταῦτα εἶδον ἄλλον ἄγγελον καταβαίνοντα ἐκ τοῦ οὐρανοῦ per Rev_rp.txt (EXTRACTED)
+- **D205** 18:1-18:3 W8-004, `boundary_evidence_refs[3]` {close}: rp:Rev.18.4 [WARRANT-close:far] AUDITION with another voice Καὶ ἤκουσα ἄλλην φωνὴν ἐκ τοῦ οὐρανοῦ, λέγουσαν per rev_device_inventory.json (EXTRACTED)
+- **D206** 18:9-18:10 W8-006, `boundary_evidence_refs[2]` {close}: rp:Rev.18.10 [WARRANT-close:near] WOE refrain Οὐαί, οὐαί, ἡ πόλις ἡ μεγάλη per rev_device_inventory.json (EXTRACTED)
+- **D207** 18:11-18:16 W8-007, `boundary_evidence_refs[2]` {close}: rp:Rev.18.16 [WARRANT-close:near] WOE refrain Οὐαί, οὐαί, ἡ πόλις ἡ μεγάλη per rev_device_inventory.json (EXTRACTED)
+- **D208** 18:17-18:20 W8-008, `boundary_evidence_refs[3]` {close}: rp:Rev.18.21 [WARRANT-close:far] a new participant with narrative verbs Καὶ ἦρεν εἷς ἄγγελος ἰσχυρὸς λίθον per Rev_rp.txt (EXTRACTED)
+- **D209** 18:21-18:24 W8-009, `boundary_evidence_refs[3]` {close}: rp:Rev.19.1 [WARRANT-close:far] a new hearing Μετὰ ταῦτα ἤκουσα ὡς φωνὴν μεγάλην ὄχλου πολλοῦ ἐν τῷ οὐρανῷ per Rev_rp.txt (EXTRACTED)
+- **D210** 19:1-19:4 W8-010, `boundary_evidence_refs[2]` {answer, close}: rp:Rev.19.4 [WARRANT-close:near] AMEN and ALLELUIA in the elders' answer λέγοντες, Ἀμήν· Ἁλληλούϊα per rev_device_inventory.json (EXTRACTED)
+- **D211** 19:9-19:10 W8-012, `boundary_evidence_refs[3]` {close, opens}: rp:Rev.19.11 [WARRANT-close:far] VISION Καὶ εἶδον τὸν οὐρανὸν opens a new seeing, per rev_device_inventory.json (EXTRACTED)
+- **D212** 19:11-19:16 W9-001, `boundary_evidence_refs[0]` {head}: rp:Rev.19.11 [WARRANT-onset:near] VISION formula at the head of the verse, Καὶ εἶδον, a VISION pair in rev_device_inventory.json (EXTRACTED).
+- **D213** 19:11-19:16 W9-001, `boundary_evidence_refs[2]` {closes}: rp:Rev.19.10 [WARRANT-onset:far] the speech of refused worship closes on τὸ πνεῦμα τῆς προφητείας, sliced from Rev_rp.txt (EXTRACTED).
+- **D214** 19:11-19:16 W9-001, `boundary_evidence_refs[3]` {close, closes, name}: rp:Rev.19.16 [WARRANT-close:near] the description closes on the written name Βασιλεὺς βασιλέων καὶ κύριος κυρίων, sliced from Rev_rp.txt (EXTRACTED).
+- **D215** 19:11-19:16 W9-001, `boundary_evidence_refs[4]` {close}: rp:Rev.19.17 [WARRANT-close:far] VISION formula Καὶ εἶδον with a new participant, ἄγγελον ἑστῶτα ἐν τῷ ἡλίῳ, a VISION pair in rev_device_inventory.json (EXTRACTED).
+- **D216** 19:17-19:21 W9-002, `boundary_evidence_refs[1]` {closes}: rp:Rev.19.16 [WARRANT-onset:far] the description of the rider closes on Βασιλεὺς βασιλέων καὶ κύριος κυρίων, sliced from Rev_rp.txt (EXTRACTED).
+- **D217** 19:17-19:21 W9-002, `boundary_evidence_refs[5]` {answer, close}: rp:Rev.19.21 [WARRANT-close:near] the birds filled with flesh, καὶ πάντα τὰ ὄρνεα ἐχορτάσθησαν ἐκ τῶν σαρκῶν αὐτῶν, answer the summons, measured by measure_w9.py (MEASURED).
+- **D218** 19:17-19:21 W9-002, `boundary_evidence_refs[6]` {close}: rp:Rev.20.1 [WARRANT-close:far] VISION formula with a new participant, Καὶ εἶδον ἄγγελον καταβαίνοντα ἐκ τοῦ οὐρανοῦ, a VISION pair in rev_device_inventory.json (EXTRACTED).
+- **D219** 20:1-20:3 W9-003, `boundary_evidence_refs[1]` {closes}: rp:Rev.19.21 [WARRANT-onset:far] the scene of the summons closes on καὶ πάντα τὰ ὄρνεα ἐχορτάσθησαν ἐκ τῶν σαρκῶν αὐτῶν, sliced from Rev_rp.txt (EXTRACTED).
+- **D220** 20:1-20:3 W9-003, `boundary_evidence_refs[3]` {close}: rp:Rev.20.3 [WARRANT-close:near] the text's own time words close the act of binding, ἄχρι τελεσθῇ τὰ χίλια ἔτη, sliced from Rev_rp.txt (EXTRACTED).
+- **D221** 20:1-20:3 W9-003, `boundary_evidence_refs[4]` {close}: rp:Rev.20.4 [WARRANT-close:far] VISION formula with new participants, Καὶ εἶδον θρόνους, a VISION pair in rev_device_inventory.json (EXTRACTED).
+- **D222** 20:4-20:6 W9-004, `boundary_evidence_refs[1]` {closes}: rp:Rev.20.3 [WARRANT-onset:far] the binding closes on the text's own time words, καὶ μετὰ ταῦτα δεῖ αὐτὸν λυθῆναι μικρὸν χρόνον, sliced from Rev_rp.txt (EXTRACTED).
+- **D223** 20:4-20:6 W9-004, `boundary_evidence_refs[3]` {close}: rp:Rev.20.6 [WARRANT-close:near] the reign phrase καὶ βασιλεύσουσιν μετ’ αὐτοῦ χίλια ἔτη after the BEATITUDE of the verse, sliced from Rev_rp.txt (EXTRACTED).
+- **D224** 20:4-20:6 W9-004, `boundary_evidence_refs[4]` {close}: rp:Rev.20.7 [WARRANT-close:far] a temporal clause with a new subject, Καὶ ὅταν τελεσθῇ τὰ χίλια ἔτη, sliced from Rev_rp.txt (EXTRACTED).
+- **D225** 20:7-20:10 W9-005, `boundary_evidence_refs[1]` {closes}: rp:Rev.20.6 [WARRANT-onset:far] the reign phrase closes the thrones scene, καὶ βασιλεύσουσιν μετ’ αὐτοῦ χίλια ἔτη, sliced from Rev_rp.txt (EXTRACTED).
+- **D226** 20:7-20:10 W9-005, `boundary_evidence_refs[3]` {close}: rp:Rev.20.10 [WARRANT-close:near] the devil cast into the lake, Καὶ ὁ διάβολος ὁ πλανῶν αὐτοὺς ἐβλήθη, with the DOXOLOGY member as a duration phrase, rev_device_inventory.json (EXTRACTED).
+- **D227** 20:7-20:10 W9-005, `boundary_evidence_refs[4]` {close}: rp:Rev.20.11 [WARRANT-close:far] VISION formula with a new participant, Καὶ εἶδον θρόνον μέγαν λευκόν, a VISION pair in rev_device_inventory.json (EXTRACTED).
+- **D228** 20:11-20:15 W9-006, `boundary_evidence_refs[1]` {closes}: rp:Rev.20.10 [WARRANT-onset:far] the duration phrase εἰς τοὺς αἰῶνας τῶν αἰώνων, a DOXOLOGY member in rev_device_inventory.json that closes nothing by itself here (EXTRACTED).
+- **D229** 20:11-20:15 W9-006, `boundary_evidence_refs[4]` {close, closes}: rp:Rev.20.15 [WARRANT-close:near] the lake closes the scene, ἐβλήθη εἰς τὴν λίμνην τοῦ πυρός, sliced from Rev_rp.txt (EXTRACTED).
+- **D230** 20:11-20:15 W9-006, `boundary_evidence_refs[5]` {close}: rp:Rev.21.1 [WARRANT-close:far] VISION formula with new objects, Καὶ εἶδον οὐρανὸν καινὸν καὶ γῆν καινήν, a VISION pair in rev_device_inventory.json (EXTRACTED).
+- **D231** 21:1-21:4 W9-007, `boundary_evidence_refs[1]` {closes}: rp:Rev.20.15 [WARRANT-onset:far] the judgment scene closes on the lake, ἐβλήθη εἰς τὴν λίμνην τοῦ πυρός, sliced from Rev_rp.txt (EXTRACTED).
+- **D232** 21:1-21:4 W9-007, `boundary_evidence_refs[4]` {close}: rp:Rev.21.4 [WARRANT-close:near] the words of the voice close on ὅτι τὰ πρῶτα ἀπῆλθον, taking up the verb of 21:1, measured by measure_w9.py (MEASURED).
+- **D233** 21:1-21:4 W9-007, `boundary_evidence_refs[5]` {close}: rp:Rev.21.5 [WARRANT-close:far] a speech formula with a named subject, Καὶ εἶπεν ὁ καθήμενος ἐπὶ τῷ θρόνῳ, sliced from Rev_rp.txt (EXTRACTED).
+- **D234** 21:5-21:8 W9-008, `boundary_evidence_refs[1]` {close}: rp:Rev.21.4 [WARRANT-onset:far] the words of the voice close on ὅτι τὰ πρῶτα ἀπῆλθον, sliced from Rev_rp.txt (EXTRACTED).
+- **D235** 21:5-21:8 W9-008, `boundary_evidence_refs[5]` {close, closes}: rp:Rev.21.8 [WARRANT-close:near] the speech closes on ὅ ἐστιν ὁ θάνατος ὁ δεύτερος, sliced from Rev_rp.txt (EXTRACTED).
+- **D236** 21:5-21:8 W9-008, `boundary_evidence_refs[6]` {close}: rp:Rev.21.9 [WARRANT-close:far] a narrative verb with a new subject, Καὶ ἦλθεν εἷς ἐκ τῶν ἑπτὰ ἀγγέλων, and the DEURO_DEIXO formula, a DEURO_DEIXO pair in rev_device_inventory.json (EXTRACTED).
+- **D237** 21:9-21:14 W10-001, `boundary_evidence_refs[0]` {ends}: rp:Rev.21.8 [WARRANT-onset:far] the saying of the seated one ends with ὅ ἐστιν ὁ θάνατος ὁ δεύτερος (Rev_rp.txt) (EXTRACTED)
+- **D238** 21:9-21:14 W10-001, `boundary_evidence_refs[2]` {opens}: rp:Rev.21.10 [WARRANT-onset:interior] EN_PNEUMATI formula ἐν πνεύματι corroborates the onset and opens nothing, per rev_device_inventory.json (EXTRACTED)
+- **D239** 21:9-21:14 W10-001, `boundary_evidence_refs[5]` {close, ends}: rp:Rev.21.14 [WARRANT-close:near] the account of wall, gates and foundations ends with ὀνόματα τῶν δώδεκα ἀποστόλων τοῦ ἀρνίου (Rev_rp.txt) (EXTRACTED)
+- **D240** 21:9-21:14 W10-001, `boundary_evidence_refs[6]` {close}: rp:Rev.21.15 [WARRANT-close:far] a new act of the guide with a new object, Καὶ ὁ λαλῶν μετ’ ἐμοῦ εἶχεν μέτρον κάλαμον χρυσοῦν (Rev_rp.txt) (EXTRACTED)
+- **D241** 21:15-21:21 W10-002, `boundary_evidence_refs[0]` {ends}: rp:Rev.21.14 [WARRANT-onset:far] the description of the city ends with τῶν δώδεκα ἀποστόλων τοῦ ἀρνίου (Rev_rp.txt) (EXTRACTED)
+- **D242** 21:15-21:21 W10-002, `boundary_evidence_refs[2]` {close, ends}: rp:Rev.21.21 [WARRANT-close:near] the account of materials ends with the street, ἡ πλατεῖα τῆς πόλεως χρυσίον καθαρόν (Rev_rp.txt) (EXTRACTED)
+- **D243** 21:22-21:27 W10-003, `boundary_evidence_refs[0]` {ends}: rp:Rev.21.21 [WARRANT-onset:far] the street ends the account of materials, ἡ πλατεῖα τῆς πόλεως χρυσίον καθαρόν (Rev_rp.txt) (EXTRACTED)
+- **D244** 21:22-21:27 W10-003, `boundary_evidence_refs[3]` {close, ends}: rp:Rev.21.27 [WARRANT-close:near] ends on who may enter, εἰ μὴ οἱ γεγραμμένοι ἐν τῷ βιβλίῳ τῆς ζωῆς τοῦ ἀρνίου (Rev_rp.txt) (EXTRACTED)
+- **D245** 21:22-21:27 W10-003, `boundary_evidence_refs[4]` {close}: rp:Rev.22.1 [WARRANT-close:far] the showing verb of the guide, Καὶ ἔδειξέν μοι, its form in 2 RP verses by w10_measure.py (MEASURED)
+- **D246** 22:1-22:5 W10-004, `boundary_evidence_refs[0]` {closes}: rp:Rev.21.27 [WARRANT-onset:far] closes on who may enter, εἰ μὴ οἱ γεγραμμένοι (Rev_rp.txt) (EXTRACTED)
+- **D247** 22:1-22:5 W10-004, `boundary_evidence_refs[3]` {close}: rp:Rev.22.6 [WARRANT-close:far] the speech formula Καὶ λέγει μοι with TRUE_WORDS Οὗτοι οἱ λόγοι πιστοὶ καὶ ἀληθινοί (Rev_rp.txt) (EXTRACTED)
+- **D248** 22:6-22:7 W10-005, `boundary_evidence_refs[5]` {close, head}: rp:Rev.22.8 [WARRANT-close:far] KAGO_IOANNES self-naming Κἀγὼ Ἰωάννης at the head of the verse (Rev_rp.txt) (EXTRACTED)
+- **D249** 22:8-22:9 W10-006, `boundary_evidence_refs[1]` {head}: rp:Rev.22.8 [WARRANT-onset:near] KAGO_IOANNES formula Κἀγὼ Ἰωάννης at the head of the verse, a cal_no_onset verse in strategy_plan_Rev.json (EXTRACTED)
+- **D250** 22:8-22:9 W10-006, `boundary_evidence_refs[4]` {close}: rp:Rev.22.10 [WARRANT-close:far] the same speech formula Καὶ λέγει μοι with a new command (Rev_rp.txt) (EXTRACTED)
+- **D251** 22:10-22:15 W10-007, `boundary_evidence_refs[0]` {ends}: rp:Rev.22.9 [WARRANT-onset:far] the refusal ends τῷ θεῷ προσκύνησον (Rev_rp.txt) (EXTRACTED)
+- **D252** 22:10-22:15 W10-007, `boundary_evidence_refs[6]` {close, ends}: rp:Rev.22.15 [WARRANT-close:near] the list of those outside ends καὶ πᾶς φιλῶν καὶ ποιῶν ψεῦδος (Rev_rp.txt) (EXTRACTED)
+- **D253** 22:10-22:15 W10-007, `boundary_evidence_refs[7]` {close}: rp:Rev.22.16 [WARRANT-close:far] first-person self-naming Ἐγὼ Ἰησοῦς (Rev_rp.txt) (EXTRACTED)
+- **D254** 22:16-22:17 W10-008, `boundary_evidence_refs[0]` {ends}: rp:Rev.22.15 [WARRANT-onset:far] the list of those outside ends καὶ πᾶς φιλῶν καὶ ποιῶν ψεῦδος (Rev_rp.txt) (EXTRACTED)
+- **D255** 22:16-22:17 W10-008, `boundary_evidence_refs[2]` {close}: rp:Rev.22.17 [WARRANT-close:near] a response by another group, Καὶ τὸ πνεῦμα καὶ ἡ νύμφη λέγουσιν, Ἔρχου, ending with the invitation ὁ θέλων λαβέτω ὕδωρ ζωῆς δωρεάν (Rev_rp.txt) (EXTRACTED)
+- **D256** 22:16-22:17 W10-008, `boundary_evidence_refs[3]` {close}: rp:Rev.22.18 [WARRANT-close:far] first-person testimony Μαρτυρῶ ἐγὼ (Rev_rp.txt) (EXTRACTED)
+- **D257** 22:18-22:20 W10-009, `boundary_evidence_refs[0]` {ends}: rp:Rev.22.17 [WARRANT-onset:far] the invitation ὁ θέλων λαβέτω ὕδωρ ζωῆς δωρεάν ends the response (Rev_rp.txt) (EXTRACTED)
+- **D258** 22:18-22:20 W10-009, `boundary_evidence_refs[2]` {close}: rp:Rev.22.20 [WARRANT-close:near] amen Ἀμήν and the response Ναί, ἔρχου, κύριε Ἰησοῦ (Rev_rp.txt) (EXTRACTED)
+- **D259** 22:18-22:20 W10-009, `boundary_evidence_refs[4]` {close}: rp:Rev.22.21 [WARRANT-close:far] GRACE_BENEDICTION Ἡ χάρις τοῦ κυρίου (Rev_rp.txt) (EXTRACTED)
+- **D260** 22:21-22:21 W10-010, `boundary_evidence_refs[2]` {head}: rp:Rev.22.21 [WARRANT-onset:near] GRACE_BENEDICTION Ἡ χάρις τοῦ κυρίου at the head of the verse (Rev_rp.txt) (EXTRACTED)
+- **D261** 22:21-22:21 W10-010, `boundary_evidence_refs[3]` {close}: rp:Rev.22.21 [WARRANT-close:near] the closing verse of the book in RP, SBLGNT and WEB, per the LAST_VERSE tables of rev_lib.py (EXTRACTED)

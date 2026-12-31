@@ -1,0 +1,246 @@
+# Class P: every sentence of the free-text fields that names a pilcrow (strategy section 8 rule 9 asks what the row concludes from each mark separately)
+
+- **P001** 1:1-1:3 W1-001, `boundary_rationale`: RP pilcrow at 1:4, the verse after this row's end, per pmarks_Rev.json (EXTRACTED), and it agrees with the seam without deciding it (INFERRED).
+- **P002** 1:1-1:3 W1-001, `device_notes`: RP pilcrow at 1:4, the verse after this row's end, per pmarks_Rev.json (EXTRACTED).
+- **P003** 1:1-1:3 W1-001, `device_notes`: No RP pilcrow at 1:1, 1:2 or 1:3 per pmarks_Rev.json (EXTRACTED).
+- **P004** 1:1-1:3 W1-001, `device_notes`: This row concludes nothing from the absence of a pilcrow at a chapter's opening verse, per book_strategy_Rev.md §4 (REPORTED).
+- **P005** 1:4-1:6 W1-002, `boundary_rationale`: RP pilcrow at 1:4 as recorded in pmarks_Rev.json (EXTRACTED), and it agrees with the seam without deciding it (INFERRED).
+- **P006** 1:4-1:6 W1-002, `boundary_rationale`: No RP pilcrow at 1:7 as recorded in pmarks_Rev.json (EXTRACTED), so this close rests on the amen and on the turn from praise to announcement, which is a reading of the verse (INFERRED).
+- **P007** 1:4-1:6 W1-002, `strongest_rejected_alternative`: Rejected: 1:4-1:7 as one row, which the RP paragraphing would allow, since RP pilcrows stand at 1:4 and 1:8 as recorded in pmarks_Rev.json (EXTRACTED).
+- **P008** 1:4-1:6 W1-002, `strongest_rejected_alternative`: No RP pilcrow at 1:7 as recorded in pmarks_Rev.json (EXTRACTED).
+- **P009** 1:4-1:6 W1-002, `device_notes`: RP pilcrow at 1:4 as recorded in pmarks_Rev.json (EXTRACTED).
+- **P010** 1:4-1:6 W1-002, `device_notes`: No RP pilcrow at 1:5, 1:6 or 1:7 as recorded in pmarks_Rev.json (EXTRACTED).
+- **P011** 1:7-1:7 W1-003, `boundary_rationale`: RP pilcrow at 1:8 in pmarks_Rev.json (EXTRACTED), and it agrees with the close without deciding it (INFERRED).
+- **P012** 1:7-1:7 W1-003, `strongest_rejected_alternative`: No RP pilcrow at 1:7 in pmarks_Rev.json (EXTRACTED).
+- **P013** 1:7-1:7 W1-003, `strongest_rejected_alternative`: It is not taken because the amen ending 1:7, the change to the first person and the speech formula inside 1:8 mark an end or a new voice (INFERRED), and RP sets a pilcrow at 1:8 in pmarks_Rev.json (EXTRACTED).
+- **P014** 1:7-1:7 W1-003, `device_notes`: No RP pilcrow at 1:7 in pmarks_Rev.json (EXTRACTED).
+- **P015** 1:7-1:7 W1-003, `device_notes`: RP pilcrow at 1:8, the verse after this row, in pmarks_Rev.json (EXTRACTED).
+- **P016** 1:8-1:8 W1-004, `boundary_rationale`: RP pilcrow at 1:8 by pmarks_Rev.json (EXTRACTED).
+- **P017** 1:8-1:8 W1-004, `boundary_rationale`: RP sets a pilcrow at 1:9 by pmarks_Rev.json (EXTRACTED), and it agrees with the close without deciding it (INFERRED).
+- **P018** 1:8-1:8 W1-004, `boundary_rationale`: The seam 1:8/1:9 is a parent seam graded B in book_strategy_Rev.md §5 (EXTRACTED), whose against cell names the pilcrow at 1:8 (EXTRACTED).
+- **P019** 1:8-1:8 W1-004, `strongest_rejected_alternative`: It is not taken because 1:7 closes on an amen, 1:8 changes the grammatical person and carries its own speech formula (INFERRED), and RP sets a pilcrow at 1:8 by pmarks_Rev.json (EXTRACTED).
+- **P020** 1:8-1:8 W1-004, `device_notes`: RP pilcrow at 1:8 by pmarks_Rev.json (EXTRACTED).
+- **P021** 1:8-1:8 W1-004, `device_notes`: RP pilcrow at 1:9, the verse after this row, by pmarks_Rev.json (EXTRACTED).
+- **P022** 1:9-1:11 W1-005, `boundary_rationale`: RP pilcrow at 1:9 according to pmarks_Rev.json (EXTRACTED), and it agrees with the seam without deciding it (INFERRED).
+- **P023** 1:9-1:11 W1-005, `boundary_rationale`: Against the close: the voice of 1:10 stays the object of the verb at 1:12 (INFERRED), and there is no RP pilcrow at 1:12 according to pmarks_Rev.json (EXTRACTED).
+- **P024** 1:9-1:11 W1-005, `device_notes`: RP pilcrow at 1:9 according to pmarks_Rev.json (EXTRACTED).
+- **P025** 1:9-1:11 W1-005, `device_notes`: No RP pilcrow at 1:10, 1:11 or 1:12 according to pmarks_Rev.json (EXTRACTED).
+- **P026** 1:12-1:16 W1-006, `boundary_rationale`: No RP pilcrow at 1:12 on the record of pmarks_Rev.json (EXTRACTED).
+- **P027** 1:12-1:16 W1-006, `boundary_rationale`: No RP pilcrow at 1:17 on the record of pmarks_Rev.json (EXTRACTED).
+- **P028** 1:12-1:16 W1-006, `strongest_rejected_alternative`: Rejected: 1:12-1:20 as one row, since the seer's reaction at 1:17 looks back to the sight, ὅτε εἶδον αὐτόν (rp:Rev.1.17), and RP sets no pilcrow at 1:17 on the record of pmarks_Rev.json (EXTRACTED).
+- **P029** 1:12-1:16 W1-006, `device_notes`: No RP pilcrow at 1:12, 1:13, 1:14, 1:15, 1:16 or 1:17 on the record of pmarks_Rev.json (EXTRACTED).
+- **P030** 1:17-1:20 W1-007, `boundary_rationale`: No RP pilcrow at 1:17 following pmarks_Rev.json (EXTRACTED).
+- **P031** 1:17-1:20 W1-007, `boundary_rationale`: TADE_LEGEI follows in that verse, Τάδε λέγει (rp:Rev.2.1), after the RP pilcrow mid-verse at 2:1 following pmarks_Rev.json (EXTRACTED).
+- **P032** 1:17-1:20 W1-007, `boundary_rationale`: That pilcrow stands inside 2:1, after the commission words, so it falls at neither edge of this row and decides nothing for the close (INFERRED).
+- **P033** 1:17-1:20 W1-007, `device_notes`: No RP pilcrow at 1:17, 1:18, 1:19 or 1:20 following pmarks_Rev.json (EXTRACTED).
+- **P034** 1:17-1:20 W1-007, `device_notes`: RP pilcrow mid-verse at 2:1, recorded at offset 41 before TADE_LEGEI, following pmarks_Rev.json (EXTRACTED).
+- **P035** 2:1-2:7 W2-001, `device_notes`: No verse-start pilcrow at 2:1, per pmarks_Rev.json (EXTRACTED).
+- **P036** 2:1-2:7 W2-001, `device_notes`: RP pilcrow at 2:1, mid-verse at recorded offset 41, before the TADE_LEGEI words, per pmarks_Rev.json (EXTRACTED).
+- **P037** 2:1-2:7 W2-001, `device_notes`: RP pilcrow at 2:8, verse-start, on the verse after this row, per pmarks_Rev.json (EXTRACTED).
+- **P038** 2:1-2:7 W2-001, `device_notes`: No RP pilcrow at 1:20, the verse before this row, per pmarks_Rev.json (EXTRACTED).
+- **P039** 2:8-2:11 W2-002, `device_notes`: RP pilcrow at 2:8, verse-start, per pmarks_Rev.json (EXTRACTED).
+- **P040** 2:8-2:11 W2-002, `device_notes`: RP pilcrow at 2:8, mid-verse at recorded offset 47, before the TADE_LEGEI words, per pmarks_Rev.json (EXTRACTED).
+- **P041** 2:8-2:11 W2-002, `device_notes`: RP pilcrow at 2:12, verse-start, on the verse after this row, per pmarks_Rev.json (EXTRACTED).
+- **P042** 2:12-2:17 W2-003, `device_notes`: RP pilcrow at 2:12, verse-start, per pmarks_Rev.json (EXTRACTED).
+- **P043** 2:12-2:17 W2-003, `device_notes`: RP pilcrow at 2:12, mid-verse at recorded offset 48, before the TADE_LEGEI words, per pmarks_Rev.json (EXTRACTED).
+- **P044** 2:12-2:17 W2-003, `device_notes`: RP pilcrow at 2:18, verse-start, on the verse after this row, per pmarks_Rev.json (EXTRACTED).
+- **P045** 2:18-2:23 W2-004, `device_notes`: RP pilcrow at 2:18, verse-start, per pmarks_Rev.json (EXTRACTED).
+- **P046** 2:18-2:23 W2-004, `device_notes`: RP pilcrow at 2:18, mid-verse at recorded offset 51, before the TADE_LEGEI words, per pmarks_Rev.json (EXTRACTED).
+- **P047** 2:18-2:23 W2-004, `device_notes`: No RP pilcrow at 2:24, the verse after this row, per pmarks_Rev.json (EXTRACTED).
+- **P048** 2:24-2:29 W2-005, `device_notes`: No RP pilcrow at 2:24, per pmarks_Rev.json (EXTRACTED).
+- **P049** 2:24-2:29 W2-005, `device_notes`: No verse-start pilcrow at 3:1, the verse after this row, per pmarks_Rev.json (EXTRACTED).
+- **P050** 3:1-3:6 W2-006, `device_notes`: No verse-start pilcrow at 3:1, per pmarks_Rev.json (EXTRACTED).
+- **P051** 3:1-3:6 W2-006, `device_notes`: RP pilcrow at 3:1, mid-verse at recorded offset 48, before the TADE_LEGEI words, per pmarks_Rev.json (EXTRACTED).
+- **P052** 3:1-3:6 W2-006, `device_notes`: RP pilcrow at 3:7, verse-start, on the verse after this row, per pmarks_Rev.json (EXTRACTED).
+- **P053** 3:7-3:13 W2-007, `device_notes`: RP pilcrow at 3:7, verse-start, per pmarks_Rev.json (EXTRACTED).
+- **P054** 3:7-3:13 W2-007, `device_notes`: RP pilcrow at 3:7, mid-verse at recorded offset 52, before the TADE_LEGEI words, per pmarks_Rev.json (EXTRACTED).
+- **P055** 3:7-3:13 W2-007, `device_notes`: RP pilcrow at 3:14, verse-start, on the verse after this row, per pmarks_Rev.json (EXTRACTED).
+- **P056** 3:14-3:22 W2-008, `device_notes`: RP pilcrow at 3:14, verse-start, per pmarks_Rev.json (EXTRACTED).
+- **P057** 3:14-3:22 W2-008, `device_notes`: RP pilcrow at 3:14, mid-verse at recorded offset 50, before the TADE_LEGEI words, per pmarks_Rev.json (EXTRACTED).
+- **P058** 3:14-3:22 W2-008, `device_notes`: No RP pilcrow at 4:1, the verse after this row, per pmarks_Rev.json (EXTRACTED).
+- **P059** 4:1-4:11 W3-001, `device_notes`: RP pilcrows, per pmarks_Rev.json: no RP pilcrow at 4:1, the initial verse of the row (EXTRACTED).
+- **P060** 4:1-4:11 W3-001, `device_notes`: No RP pilcrow stands at any interior verse 4:2-4:11, and no RP pilcrow stands mid-verse in the span (EXTRACTED) per pmarks_Rev.json.
+- **P061** 4:1-4:11 W3-001, `device_notes`: No RP pilcrow at 5:1, the verse after the row's end (EXTRACTED) per pmarks_Rev.json.
+- **P062** 5:1-5:10 W3-002, `device_notes`: RP pilcrows, per pmarks_Rev.json: no RP pilcrow at 5:1, the initial verse of the row (EXTRACTED).
+- **P063** 5:1-5:10 W3-002, `device_notes`: No RP pilcrow stands at any interior verse 5:2-5:10, and no RP pilcrow stands mid-verse in the span (EXTRACTED) per pmarks_Rev.json.
+- **P064** 5:1-5:10 W3-002, `device_notes`: No RP pilcrow at 5:11, the verse after the row's end (EXTRACTED) per pmarks_Rev.json.
+- **P065** 5:11-5:14 W3-003, `device_notes`: RP pilcrows, per pmarks_Rev.json: no RP pilcrow at 5:11, the initial verse of the row (EXTRACTED).
+- **P066** 5:11-5:14 W3-003, `device_notes`: No RP pilcrow at 5:12, 5:13 or 5:14, and no RP pilcrow stands mid-verse in the span (EXTRACTED) per pmarks_Rev.json.
+- **P067** 5:11-5:14 W3-003, `device_notes`: No RP pilcrow at 6:1, the verse after the row's end (EXTRACTED) per pmarks_Rev.json.
+- **P068** 6:1-6:2 W4-001, `boundary_rationale`: No RP pilcrow stands at 6:1, where a chapter starts, in pmarks_Rev.json, and I conclude nothing from that (EXTRACTED).
+- **P069** 6:1-6:2 W4-001, `boundary_rationale`: The RP pilcrow at 6:3 informs this close and decides nothing alone (INFERRED).
+- **P070** 6:1-6:2 W4-001, `device_notes`: RP pilcrow at 6:3, the verse after this row, as pmarks_Rev.json records (EXTRACTED).
+- **P071** 6:1-6:2 W4-001, `device_notes`: That pilcrow informs the close beside the seal formula and decides nothing by itself (INFERRED).
+- **P072** 6:1-6:2 W4-001, `device_notes`: There is no RP pilcrow at 6:1 or 6:2 in pmarks_Rev.json (EXTRACTED).
+- **P073** 6:3-6:4 W4-002, `boundary_rationale`: At 6:3 an RP pilcrow stands, and it informs this onset without settling it (INFERRED).
+- **P074** 6:3-6:4 W4-002, `boundary_rationale`: The RP pilcrow at 6:5 informs this reading and decides nothing by itself (INFERRED).
+- **P075** 6:3-6:4 W4-002, `device_notes`: RP pilcrow at 6:3, at the head of this row, in pmarks_Rev.json (EXTRACTED).
+- **P076** 6:3-6:4 W4-002, `device_notes`: RP pilcrow at 6:5, the verse after this row, as pmarks_Rev.json records (EXTRACTED).
+- **P077** 6:3-6:4 W4-002, `device_notes`: No RP pilcrow stands at 6:4 in pmarks_Rev.json (EXTRACTED).
+- **P078** 6:3-6:4 W4-002, `device_notes`: Each of the two pilcrows informs a seam beside a seal formula and decides nothing by itself (INFERRED).
+- **P079** 6:5-6:6 W4-003, `boundary_rationale`: The RP pilcrow at 6:5 informs this onset and decides nothing alone (INFERRED).
+- **P080** 6:5-6:6 W4-003, `boundary_rationale`: At 6:7 an RP pilcrow stands, and it informs the close without settling it (INFERRED).
+- **P081** 6:5-6:6 W4-003, `device_notes`: RP pilcrow at 6:5, at the head of this row, in pmarks_Rev.json (EXTRACTED).
+- **P082** 6:5-6:6 W4-003, `device_notes`: RP pilcrow at 6:7, the verse after the span, in pmarks_Rev.json (EXTRACTED).
+- **P083** 6:5-6:6 W4-003, `device_notes`: I find no RP pilcrow at 6:6 in pmarks_Rev.json (EXTRACTED).
+- **P084** 6:5-6:6 W4-003, `device_notes`: Both pilcrows inform their seams beside the seal formulae, and neither decides a seam alone (INFERRED).
+- **P085** 6:7-6:8 W4-004, `boundary_rationale`: The RP pilcrow at 6:7 informs this reading and decides nothing by itself (INFERRED).
+- **P086** 6:7-6:8 W4-004, `boundary_rationale`: The RP pilcrow at 6:9 informs this close and decides nothing alone (INFERRED).
+- **P087** 6:7-6:8 W4-004, `device_notes`: RP pilcrow at 6:7, at the head of this row, in pmarks_Rev.json (EXTRACTED).
+- **P088** 6:7-6:8 W4-004, `device_notes`: RP pilcrow at 6:9, the verse after this row, as pmarks_Rev.json records (EXTRACTED).
+- **P089** 6:7-6:8 W4-004, `device_notes`: There is no RP pilcrow at 6:8 in pmarks_Rev.json (EXTRACTED).
+- **P090** 6:9-6:11 W4-005, `boundary_rationale`: At 6:9 an RP pilcrow stands, and it informs this onset without settling it (INFERRED).
+- **P091** 6:9-6:11 W4-005, `boundary_rationale`: The RP pilcrow at 6:12 informs this close and decides nothing alone (INFERRED).
+- **P092** 6:9-6:11 W4-005, `boundary_rationale`: Both seams carry a seal formula with its ordinal at the head of the verse and an RP pilcrow, and the row holds one exchange between the souls and the answer they receive, which is why it stands at high (INFERRED).
+- **P093** 6:9-6:11 W4-005, `device_notes`: RP pilcrow at 6:9, at the head of this row, in pmarks_Rev.json (EXTRACTED).
+- **P094** 6:9-6:11 W4-005, `device_notes`: RP pilcrow at 6:12, the verse after this row, as pmarks_Rev.json records (EXTRACTED).
+- **P095** 6:9-6:11 W4-005, `device_notes`: No RP pilcrow stands at 6:10 or 6:11 in pmarks_Rev.json (EXTRACTED).
+- **P096** 6:9-6:11 W4-005, `device_notes`: The two pilcrows each inform a seam that a seal formula also carries, and neither decides it (INFERRED).
+- **P097** 6:12-6:17 W4-006, `boundary_rationale`: The RP pilcrow at 6:12 informs this reading and decides nothing by itself (INFERRED).
+- **P098** 6:12-6:17 W4-006, `boundary_rationale`: There is no RP pilcrow at 7:1, where a chapter starts, in pmarks_Rev.json, and I conclude nothing from that (EXTRACTED).
+- **P099** 6:12-6:17 W4-006, `strongest_rejected_alternative`: No RP pilcrow stands at 6:15 in pmarks_Rev.json (EXTRACTED).
+- **P100** 6:12-6:17 W4-006, `device_notes`: RP pilcrow at 6:12, at the head of this row, in pmarks_Rev.json (EXTRACTED).
+- **P101** 6:12-6:17 W4-006, `device_notes`: I find no RP pilcrow at 6:13, 6:14, 6:15, 6:16 or 6:17 in pmarks_Rev.json (EXTRACTED).
+- **P102** 6:12-6:17 W4-006, `device_notes`: That pilcrow informs the onset beside the seal formula and decides nothing by itself (INFERRED).
+- **P103** 7:1-7:8 W4-007, `boundary_rationale`: No RP pilcrow stands at 7:1, where a chapter starts, in pmarks_Rev.json, and I conclude nothing from that (EXTRACTED).
+- **P104** 7:1-7:8 W4-007, `boundary_rationale`: At 7:9 an RP pilcrow stands, and it informs this close without settling it (INFERRED).
+- **P105** 7:1-7:8 W4-007, `strongest_rejected_alternative`: A second rival puts a boundary at the RP pilcrow of 7:5, but book_strategy_Rev.md section 6 reads the eight mid-verse pilcrows of the tribe list as list items (EXTRACTED).
+- **P106** 7:1-7:8 W4-007, `strongest_rejected_alternative`: The verse-start pilcrow of 7:5 stands on the first item of that list, and I read it the same way (INFERRED).
+- **P107** 7:1-7:8 W4-007, `device_notes`: RP pilcrow at the verse start of 7:5, 7:6, 7:7 and 7:8, in pmarks_Rev.json (EXTRACTED).
+- **P108** 7:1-7:8 W4-007, `device_notes`: RP pilcrow mid-verse at 7:5, twice, at offsets 48 and 83 in pmarks_Rev.json (EXTRACTED).
+- **P109** 7:1-7:8 W4-007, `device_notes`: RP pilcrow mid-verse at 7:6, twice, at offsets 33 and 71 in pmarks_Rev.json (EXTRACTED).
+- **P110** 7:1-7:8 W4-007, `device_notes`: RP pilcrow mid-verse at 7:7, twice, at offsets 35 and 68 in pmarks_Rev.json (EXTRACTED).
+- **P111** 7:1-7:8 W4-007, `device_notes`: RP pilcrow mid-verse at 7:8, twice, at offsets 37 and 71 in pmarks_Rev.json (EXTRACTED). gen_w4_rows.py counts three tribe items opening ἐκ φυλῆς (rp:Rev.7.5) in each of 7:5, 7:6, 7:7 and 7:8, and finds each recorded mid-verse offset within three characters of the head of the second or third item (MEASURED).
+- **P112** 7:1-7:8 W4-007, `device_notes`: These pilcrows sit on list items: each informs the list and decides nothing about the row (INFERRED).
+- **P113** 7:1-7:8 W4-007, `device_notes`: RP pilcrow at 7:9, the verse after this row, as pmarks_Rev.json records (EXTRACTED).
+- **P114** 7:1-7:8 W4-007, `device_notes`: There is no RP pilcrow at 7:1, 7:2, 7:3 or 7:4 in pmarks_Rev.json (EXTRACTED). gen_w4_rows.py re-checks the quotations of this row against the witness files: 25 Greek runs and 1 WEB quotes, 26 of 26 found byte-exact (MEASURED).
+- **P115** 7:9-7:12 W4-008, `boundary_rationale`: The RP pilcrow at 7:9 informs this onset and decides nothing alone (INFERRED).
+- **P116** 7:9-7:12 W4-008, `boundary_rationale`: At 7:13 an RP pilcrow stands, and it informs the close without settling it (INFERRED).
+- **P117** 7:9-7:12 W4-008, `boundary_rationale`: The onset has its formulae, its new participant and its RP pilcrow all on 7:9, after a list that 7:8 closes, and the close has an amen at 7:12 on one side and a new speaker with an RP pilcrow at 7:13 on the other, which is why the row stands at high (INFERRED).
+- **P118** 7:9-7:12 W4-008, `device_notes`: RP pilcrow at 7:9, at the head of this row, in pmarks_Rev.json (EXTRACTED).
+- **P119** 7:9-7:12 W4-008, `device_notes`: RP pilcrow at 7:13, the verse after this row, as pmarks_Rev.json records (EXTRACTED).
+- **P120** 7:9-7:12 W4-008, `device_notes`: No RP pilcrow stands at 7:10, 7:11 or 7:12 in pmarks_Rev.json (EXTRACTED).
+- **P121** 7:9-7:12 W4-008, `device_notes`: Both pilcrows inform seams that formulae and speakers also carry, and neither decides one (INFERRED).
+- **P122** 7:13-7:17 W4-009, `boundary_rationale`: The RP pilcrow at 7:13 informs this reading and decides nothing by itself (INFERRED).
+- **P123** 7:13-7:17 W4-009, `boundary_rationale`: There is no RP pilcrow at 8:1 in pmarks_Rev.json, and book_strategy_Rev.md section 5 grades this parent seam C (EXTRACTED).
+- **P124** 7:13-7:17 W4-009, `device_notes`: RP pilcrow at 7:13, at the head of this row, in pmarks_Rev.json (EXTRACTED).
+- **P125** 7:13-7:17 W4-009, `device_notes`: I find no RP pilcrow at 7:14, 7:15, 7:16 or 7:17 in pmarks_Rev.json (EXTRACTED).
+- **P126** 7:13-7:17 W4-009, `device_notes`: That pilcrow informs the onset beside the new speaker and decides nothing by itself (INFERRED).
+- **P127** 8:1-8:1 W4-010, `boundary_rationale`: No RP pilcrow stands at 8:1, where a chapter starts, in pmarks_Rev.json, and I conclude nothing from that (EXTRACTED).
+- **P128** 8:1-8:1 W4-010, `boundary_rationale`: No RP pilcrow stands at 8:2 in pmarks_Rev.json (EXTRACTED).
+- **P129** 8:1-8:1 W4-010, `boundary_rationale`: By pmarks_Rev.json the RP pilcrow before this row is at 7:13 and the next RP pilcrow is at 8:3 (EXTRACTED).
+- **P130** 8:1-8:1 W4-010, `boundary_rationale`: That there is no RP pilcrow at 8:2 informs the close of this row against it and decides nothing by itself (INFERRED).
+- **P131** 8:1-8:1 W4-010, `strongest_rejected_alternative`: No RP pilcrow stands at 8:2 in that layout, by pmarks_Rev.json (EXTRACTED).
+- **P132** 8:1-8:1 W4-010, `strongest_rejected_alternative`: RP pilcrow at 8:3 in pmarks_Rev.json, where the RP layout breaks next (EXTRACTED).
+- **P133** 8:1-8:1 W4-010, `device_notes`: There is no RP pilcrow at 8:1 or 8:2 in pmarks_Rev.json (EXTRACTED).
+- **P134** 8:2-8:5 W4-011, `boundary_rationale`: I find no RP pilcrow at 8:2 in pmarks_Rev.json (EXTRACTED).
+- **P135** 8:2-8:5 W4-011, `boundary_rationale`: The RP pilcrow at 8:3 is interior: it informs a turn to the altar angel and decides nothing alone (INFERRED).
+- **P136** 8:2-8:5 W4-011, `strongest_rejected_alternative`: Rival: 8:3-8:5 as the row, with 8:2 joined to 8:1, following the RP pilcrow at 8:3 and the new participant Καὶ ἄλλος ἄγγελος ἦλθεν (rp:Rev.8.3), per pmarks_Rev.json (EXTRACTED).
+- **P137** 8:2-8:5 W4-011, `device_notes`: RP pilcrow at 8:3, inside this row, in pmarks_Rev.json (EXTRACTED).
+- **P138** 8:2-8:5 W4-011, `device_notes`: RP pilcrow at 8:6, the verse after this row, as pmarks_Rev.json records (EXTRACTED).
+- **P139** 8:2-8:5 W4-011, `device_notes`: No RP pilcrow stands at 8:2, 8:4 or 8:5 in pmarks_Rev.json (EXTRACTED).
+- **P140** 8:2-8:5 W4-011, `device_notes`: The pilcrow at 8:6 informs the parent seam beside the resumption and decides nothing by itself (INFERRED).
+- **P141** 8:6-8:6 W5-001, `device_notes`: Neither seam of this row rests on that word (INFERRED). pmarks_Rev.json gives RP a pilcrow at 8:6 (EXTRACTED).
+- **P142** 8:6-8:6 W5-001, `device_notes`: That pilcrow at 8:6 informs the onset drawn here and decides nothing by itself (INFERRED). pmarks_Rev.json gives RP a pilcrow at 8:7, the verse after this row (EXTRACTED).
+- **P143** 8:6-8:6 W5-001, `device_notes`: The pilcrow at 8:7 informs the close and agrees with the numbered formula there (INFERRED).
+- **P144** 8:7-8:7 W5-002, `device_notes`: pmarks_Rev.json lists no SBL sign at 8:7 (EXTRACTED). pmarks_Rev.json gives RP a pilcrow at 8:7 (EXTRACTED).
+- **P145** 8:7-8:7 W5-002, `device_notes`: The pilcrow at 8:7 informs this onset and stands with the numbered formula, deciding nothing alone (INFERRED). pmarks_Rev.json gives RP a pilcrow at 8:8 (EXTRACTED).
+- **P146** 8:7-8:7 W5-002, `device_notes`: The pilcrow at 8:8 informs the close and agrees with the numbered formula there (INFERRED).
+- **P147** 8:8-8:9 W5-003, `strongest_rejected_alternative`: One row for 8:6-8:12, the four soundings told with one repeated formula (INFERRED). pmarks_Rev.json gives RP pilcrows at 8:7, 8:8, 8:10 and 8:12 (EXTRACTED).
+- **P148** 8:8-8:9 W5-003, `device_notes`: An RP pilcrow stands at 8:8 in rp_paragraph_starts of pmarks_Rev.json (EXTRACTED).
+- **P149** 8:8-8:9 W5-003, `device_notes`: This pilcrow at 8:8 informs the onset and agrees with the formula, deciding nothing alone (INFERRED).
+- **P150** 8:8-8:9 W5-003, `device_notes`: In pmarks_Rev.json there is no RP pilcrow at 8:9 (EXTRACTED).
+- **P151** 8:8-8:9 W5-003, `device_notes`: An RP pilcrow stands at 8:10 in rp_paragraph_starts of pmarks_Rev.json (EXTRACTED).
+- **P152** 8:8-8:9 W5-003, `device_notes`: The pilcrow at 8:10 informs the close (INFERRED).
+- **P153** 8:10-8:11 W5-004, `device_notes`: RP pilcrow at 8:10, read from pmarks_Rev.json (EXTRACTED).
+- **P154** 8:10-8:11 W5-004, `device_notes`: The pilcrow at 8:10 informs the onset and agrees with the formula there (INFERRED). pmarks_Rev.json has no RP pilcrow at 8:11 (EXTRACTED).
+- **P155** 8:10-8:11 W5-004, `device_notes`: RP pilcrow at 8:12, read from pmarks_Rev.json (EXTRACTED).
+- **P156** 8:10-8:11 W5-004, `device_notes`: The pilcrow at 8:12 informs the close (INFERRED).
+- **P157** 8:12-8:12 W5-005, `device_notes`: SBLGNT sign verses in this span: 8:12 (EXTRACTED), from the sbl_variant_sites list in pmarks_Rev.json. pmarks_Rev.json gives RP a pilcrow at 8:12 (EXTRACTED).
+- **P158** 8:12-8:12 W5-005, `device_notes`: The pilcrow at 8:12 informs this onset and decides nothing alone (INFERRED). pmarks_Rev.json gives RP a pilcrow at 8:13 (EXTRACTED).
+- **P159** 8:12-8:12 W5-005, `device_notes`: The pilcrow at 8:13 informs the close and stands with the vision formula there (INFERRED).
+- **P160** 8:13-8:13 W5-006, `strongest_rejected_alternative`: In pmarks_Rev.json there is no RP pilcrow at 9:1 (EXTRACTED).
+- **P161** 8:13-8:13 W5-006, `device_notes`: An RP pilcrow stands at 8:13 in rp_paragraph_starts of pmarks_Rev.json (EXTRACTED).
+- **P162** 8:13-8:13 W5-006, `device_notes`: The pilcrow at 8:13 informs this onset and decides nothing by itself (INFERRED).
+- **P163** 8:13-8:13 W5-006, `device_notes`: An RP pilcrow stands at 9:13 in rp_paragraph_starts of pmarks_Rev.json (EXTRACTED). pmarks_Rev.json has no RP pilcrow at 9:1 (EXTRACTED).
+- **P164** 9:1-9:12 W5-007, `device_notes`: Within these verses SBLGNT prints a sign at 9:2, 9:4, 9:5, 9:6, 9:7, 9:10, 9:11, read from sbl_variant_sites in pmarks_Rev.json (EXTRACTED). pmarks_Rev.json has no RP pilcrow at 9:1, 9:2, 9:3, 9:4, 9:5, 9:6, 9:7, 9:8, 9:9, 9:10, 9:11 or 9:12 (EXTRACTED).
+- **P165** 9:1-9:12 W5-007, `device_notes`: RP pilcrow at 9:13, read from pmarks_Rev.json (EXTRACTED).
+- **P166** 9:1-9:12 W5-007, `device_notes`: The pilcrow at 9:13 informs the close and agrees with the numbered formula (INFERRED).
+- **P167** 9:13-9:21 W5-008, `device_notes`: SBLGNT sign verses in this span: 9:13, 9:14, 9:15, 9:16, 9:18, 9:19, 9:20, 9:21 (EXTRACTED), from the sbl_variant_sites list in pmarks_Rev.json. pmarks_Rev.json gives RP a pilcrow at 9:13 (EXTRACTED).
+- **P168** 9:13-9:21 W5-008, `device_notes`: The pilcrow at 9:13 informs this onset and agrees with the numbered formula (INFERRED).
+- **P169** 9:13-9:21 W5-008, `device_notes`: Read from pmarks_Rev.json: no RP pilcrow at 10:1 (EXTRACTED).
+- **P170** 10:1-10:7 W5-009, `device_notes`: In pmarks_Rev.json there is no RP pilcrow at 10:1 (EXTRACTED).
+- **P171** 10:1-10:7 W5-009, `device_notes`: In pmarks_Rev.json there is no RP pilcrow at 10:8 (EXTRACTED).
+- **P172** 10:8-10:11 W5-010, `device_notes`: Within these verses SBLGNT prints a sign at 10:8, 10:9, 10:10, 10:11, read from sbl_variant_sites in pmarks_Rev.json (EXTRACTED). pmarks_Rev.json has no RP pilcrow at 10:8 (EXTRACTED). pmarks_Rev.json has no RP pilcrow at 11:1 (EXTRACTED).
+- **P173** 11:1-11:2 W5-011, `device_notes`: Read from pmarks_Rev.json: no RP pilcrow at 11:1 (EXTRACTED).
+- **P174** 11:1-11:2 W5-011, `device_notes`: Read from pmarks_Rev.json: no RP pilcrow at 11:3 (EXTRACTED).
+- **P175** 11:3-11:6 W5-012, `device_notes`: In pmarks_Rev.json there is no RP pilcrow at 11:3 (EXTRACTED).
+- **P176** 11:3-11:6 W5-012, `device_notes`: In pmarks_Rev.json there is no RP pilcrow at 11:7 (EXTRACTED).
+- **P177** 11:7-11:13 W5-013, `device_notes`: Within these verses SBLGNT prints a sign at 11:9, 11:10, 11:11, 11:12, 11:13, read from sbl_variant_sites in pmarks_Rev.json (EXTRACTED). pmarks_Rev.json has no RP pilcrow at 11:7 (EXTRACTED).
+- **P178** 11:7-11:13 W5-013, `device_notes`: RP pilcrow at 11:14, read from pmarks_Rev.json (EXTRACTED).
+- **P179** 11:7-11:13 W5-013, `device_notes`: The pilcrow at 11:14 informs the close and decides nothing alone (INFERRED).
+- **P180** 11:14-11:14 W5-014, `device_notes`: SBLGNT sign verses in this span: 11:14 (EXTRACTED), from the sbl_variant_sites list in pmarks_Rev.json. pmarks_Rev.json gives RP a pilcrow at 11:14 (EXTRACTED).
+- **P181** 11:14-11:14 W5-014, `device_notes`: The pilcrow at 11:14 informs this onset and decides nothing by itself (INFERRED). pmarks_Rev.json gives RP a pilcrow at 11:15 (EXTRACTED).
+- **P182** 11:14-11:14 W5-014, `device_notes`: The pilcrow at 11:15 informs the close, with the numbered formula there (INFERRED).
+- **P183** 11:14-11:14 W5-014, `device_notes`: Read from pmarks_Rev.json: no RP pilcrow at 9:12 (EXTRACTED).
+- **P184** 11:15-11:19 W6-001, `boundary_rationale`: That verse ends on the announcement ἡ οὐαὶ ἡ τρίτη, ἰδού, ἔρχεται ταχύ (rp:Rev.11.14), as Rev_rp.txt prints it (EXTRACTED). pmarks_Rev.json records an RP pilcrow at 11:15 (EXTRACTED).
+- **P185** 11:15-11:19 W6-001, `boundary_rationale`: The row holds 11:19 with 11:15-11:18 because the catalogue closes the verse and 12:1 opens a new participant, γυνὴ περιβεβλημένη τὸν ἥλιον (rp:Rev.12.1), under its own formula, and which way 11:19 faces stays open for Fable (INFERRED). pmarks_Rev.json records an RP pilcrow at 11:19 (EXTRACTED).
+- **P186** 12:1-12:6 W6-002, `boundary_rationale`: The verse before ends the storm catalogue on καὶ χάλαζα μεγάλη (rp:Rev.11.19), so the seam falls between the end of a list and a fresh subject (INFERRED). pmarks_Rev.json records no RP pilcrow at 12:1 (EXTRACTED). §8 rule 9 of book_strategy_Rev.md asks that nothing be concluded from a missing mark at a chapter's first verse, whose cause is UNAVAILABLE in this staging (UNAVAILABLE).
+- **P187** 12:1-12:6 W6-002, `boundary_rationale`: Close after 12:6: 12:7 opens a new event with new participants, Καὶ ἐγένετο πόλεμος ἐν τῷ οὐρανῷ (rp:Rev.12.7) and ὁ Μιχαὴλ καὶ οἱ ἄγγελοι αὐτοῦ (rp:Rev.12.7), in Rev_rp.txt (EXTRACTED). pmarks_Rev.json records an RP pilcrow at 12:7 (EXTRACTED).
+- **P188** 12:7-12:12 W6-003, `boundary_rationale`: Onset at 12:7: a new event with new participants, Καὶ ἐγένετο πόλεμος ἐν τῷ οὐρανῷ (rp:Rev.12.7) and ὁ Μιχαὴλ καὶ οἱ ἄγγελοι αὐτοῦ (rp:Rev.12.7), as Rev_rp.txt prints it (EXTRACTED). pmarks_Rev.json records an RP pilcrow at 12:7 (EXTRACTED).
+- **P189** 12:7-12:12 W6-003, `boundary_rationale`: 12:13 thus returns to narration with a narrative verb and the dragon as subject (INFERRED). pmarks_Rev.json records an RP pilcrow at 12:13 (EXTRACTED).
+- **P190** 12:13-12:17 W6-004, `boundary_rationale`: The narration resumes there with a narrative verb and the dragon as subject (INFERRED). pmarks_Rev.json records an RP pilcrow at 12:13 (EXTRACTED).
+- **P191** 12:13-12:17 W6-004, `device_notes`: The words εἰς τὴν ἔρημον (rp:Rev.12.14) of 12:14 stand already at 12:6, as build_w6.py finds (MEASURED). pmarks_Rev.json records no RP pilcrow at 13:1 (EXTRACTED). rev_device_inventory.json lists VISION at 13:1, after the row (EXTRACTED).
+- **P192** 13:1-13:4 W6-005, `boundary_rationale`: Whether the clause closes the dragon narrative or opens this vision is left to Fable (INFERRED). pmarks_Rev.json records no RP pilcrow at 13:1 (EXTRACTED).
+- **P193** 13:1-13:4 W6-005, `boundary_rationale`: 13:5 turns to what is given to the beast, Καὶ ἐδόθη αὐτῷ (rp:Rev.13.5), in Rev_rp.txt (EXTRACTED). pmarks_Rev.json records no RP pilcrow at 13:5 (EXTRACTED).
+- **P194** 13:5-13:10 W6-006, `boundary_rationale`: The narration resumes there with a passive and the beast as recipient (INFERRED). pmarks_Rev.json records no RP pilcrow at 13:5 (EXTRACTED).
+- **P195** 13:5-13:10 W6-006, `boundary_rationale`: 13:11 opens with the vision formula and a new participant, Καὶ εἶδον ἄλλο θηρίον ἀναβαῖνον ἐκ τῆς γῆς (rp:Rev.13.11), in Rev_rp.txt (EXTRACTED). pmarks_Rev.json records an RP pilcrow at 13:11 (EXTRACTED).
+- **P196** 13:11-13:18 W6-007, `boundary_rationale`: Onset at 13:11: the vision formula with a new participant, Καὶ εἶδον ἄλλο θηρίον ἀναβαῖνον ἐκ τῆς γῆς (rp:Rev.13.11), as Rev_rp.txt prints it (EXTRACTED). pmarks_Rev.json records an RP pilcrow at 13:11 (EXTRACTED).
+- **P197** 13:11-13:18 W6-007, `boundary_rationale`: 14:1 opens with the vision formula, KAI_IDOU and a new participant, Καὶ εἶδον, καὶ ἰδού, τὸ ἀρνίον (rp:Rev.14.1), in Rev_rp.txt (EXTRACTED). pmarks_Rev.json records no RP pilcrow at 14:1 (EXTRACTED).
+- **P198** 14:1-14:5 W7-001, `boundary_rationale`: There is no RP pilcrow at 14:1 in pmarks_Rev.json (EXTRACTED).
+- **P199** 14:1-14:5 W7-001, `boundary_rationale`: A pilcrow in RP follows at 14:6, the verse after the row, per pmarks_Rev.json (EXTRACTED). book_strategy_Rev.md grades the seam 13:18/14:1 as B (EXTRACTED). book_strategy_Rev.md grades the seam 14:5/14:6 as B (EXTRACTED).
+- **P200** 14:6-14:13 W7-002, `boundary_rationale`: In RP a pilcrow stands at 14:6, 14:8, 14:9 and 14:13, per pmarks_Rev.json (EXTRACTED).
+- **P201** 14:6-14:13 W7-002, `boundary_rationale`: The RP pilcrows at 14:8 and 14:9 each set off one messenger and open no row here, because the verb of following ties both to 14:6 (INFERRED).
+- **P202** 14:6-14:13 W7-002, `boundary_rationale`: The next RP pilcrow sits at 14:14, as pmarks_Rev.json records (EXTRACTED).
+- **P203** 14:6-14:13 W7-002, `strongest_rejected_alternative`: RP also prints a pilcrow at 14:13, which supports that rival, per pmarks_Rev.json (EXTRACTED).
+- **P204** 14:14-14:16 W7-003, `boundary_rationale`: The pilcrow of RP falls at 14:14, as pmarks_Rev.json shows (EXTRACTED).
+- **P205** 14:14-14:16 W7-003, `boundary_rationale`: Beyond the row, pmarks_Rev.json has an RP pilcrow at 14:17 (EXTRACTED).
+- **P206** 14:17-14:20 W7-004, `boundary_rationale`: RP prints a pilcrow at 14:17 per pmarks_Rev.json (EXTRACTED). pmarks_Rev.json records no RP pilcrow at 15:1 (EXTRACTED).
+- **P207** 15:1-15:1 W7-005, `boundary_rationale`: At 15:2 a further Καὶ εἶδον (rp:Rev.15.2) turns to the glassy sea and the victors (INFERRED). pmarks_Rev.json records no RP pilcrow at 15:1 (EXTRACTED).
+- **P208** 15:1-15:1 W7-005, `boundary_rationale`: The next RP pilcrow sits at 15:2, as pmarks_Rev.json records (EXTRACTED).
+- **P209** 15:1-15:1 W7-005, `strongest_rejected_alternative`: Against it, an RP pilcrow at 15:2 divides the two verses, per pmarks_Rev.json (EXTRACTED).
+- **P210** 15:2-15:4 W7-006, `boundary_rationale`: The pilcrow of RP falls at 15:2, as pmarks_Rev.json shows (EXTRACTED).
+- **P211** 15:2-15:4 W7-006, `boundary_rationale`: Beyond the row, pmarks_Rev.json has an RP pilcrow at 15:5 (EXTRACTED).
+- **P212** 15:5-15:8 W7-007, `boundary_rationale`: RP prints a pilcrow at 15:5 per pmarks_Rev.json (EXTRACTED). pmarks_Rev.json records no RP pilcrow at 16:1 (EXTRACTED).
+- **P213** 16:1-16:1 W7-008, `boundary_rationale`: This one-verse row lies outside the candidates that book_strategy_Rev.md names, and both faces are argued here (EXTRACTED). pmarks_Rev.json records no RP pilcrow at 16:1 (EXTRACTED).
+- **P214** 16:1-16:1 W7-008, `boundary_rationale`: The next RP pilcrow sits at 16:2, as pmarks_Rev.json records (EXTRACTED).
+- **P215** 16:2-16:2 W7-009, `boundary_rationale`: The pilcrow of RP falls at 16:2, as pmarks_Rev.json shows (EXTRACTED).
+- **P216** 16:2-16:2 W7-009, `boundary_rationale`: Beyond the row, pmarks_Rev.json has an RP pilcrow at 16:3 (EXTRACTED).
+- **P217** 16:3-16:3 W7-010, `boundary_rationale`: RP prints a pilcrow at 16:3 per pmarks_Rev.json (EXTRACTED).
+- **P218** 16:3-16:3 W7-010, `boundary_rationale`: A pilcrow in RP follows at 16:4, the verse after the row, per pmarks_Rev.json (EXTRACTED).
+- **P219** 16:4-16:7 W7-011, `boundary_rationale`: In RP a pilcrow stands at 16:4, per pmarks_Rev.json (EXTRACTED).
+- **P220** 16:4-16:7 W7-011, `boundary_rationale`: The next RP pilcrow sits at 16:8, as pmarks_Rev.json records (EXTRACTED).
+- **P221** 16:8-16:9 W7-012, `boundary_rationale`: The pilcrow of RP falls at 16:8, as pmarks_Rev.json shows (EXTRACTED).
+- **P222** 16:8-16:9 W7-012, `boundary_rationale`: Beyond the row, pmarks_Rev.json has an RP pilcrow at 16:10 (EXTRACTED).
+- **P223** 16:10-16:11 W7-013, `boundary_rationale`: RP prints a pilcrow at 16:10 per pmarks_Rev.json (EXTRACTED).
+- **P224** 16:10-16:11 W7-013, `boundary_rationale`: A pilcrow in RP follows at 16:12, the verse after the row, per pmarks_Rev.json (EXTRACTED).
+- **P225** 16:12-16:16 W7-014, `boundary_rationale`: In RP a pilcrow stands at 16:12, per pmarks_Rev.json (EXTRACTED).
+- **P226** 16:12-16:16 W7-014, `boundary_rationale`: The next RP pilcrow sits at 16:17, as pmarks_Rev.json records (EXTRACTED).
+- **P227** 16:12-16:16 W7-014, `strongest_rejected_alternative`: There is no RP pilcrow at 16:13 per pmarks_Rev.json (EXTRACTED).
+- **P228** 16:17-16:21 W7-015, `boundary_rationale`: The pilcrow of RP falls at 16:17, as pmarks_Rev.json shows (EXTRACTED).
+- **P229** 16:17-16:21 W7-015, `boundary_rationale`: There is no RP pilcrow at 17:1 in pmarks_Rev.json (EXTRACTED).
+- **P230** 17:1-17:6 W8-001, `device_notes`: No RP pilcrow at 17:7 in pmarks_Rev.json (EXTRACTED).
+- **P231** 17:7-17:14 W8-002, `device_notes`: The seer reports no further seeing in that stretch (INFERRED).
+pmarks_Rev.json shows no RP pilcrow at 17:7, 17:9 or 17:15 (EXTRACTED).
+- **P232** 17:15-17:18 W8-003, `device_notes`: No RP pilcrow at 17:15 appears in pmarks_Rev.json (EXTRACTED).
+- **P233** 18:1-18:3 W8-004, `boundary_rationale`: RP pilcrow at 18:4 per pmarks_Rev.json, beside that turn (EXTRACTED).
+- **P234** 18:1-18:3 W8-004, `strongest_rejected_alternative`: It is not taken because the speaker changes at 18:4 from the descending angel to a voice from heaven and the seer reports a fresh hearing there (INFERRED). pmarks_Rev.json records an RP pilcrow at 18:4 (EXTRACTED).
+- **P235** 18:4-18:8 W8-005, `boundary_rationale`: RP pilcrow at 18:4 (verse-start) in pmarks_Rev.json (EXTRACTED).
+- **P236** 18:4-18:8 W8-005, `device_notes`: How far the voice of 18:4 runs is therefore open, and WEB's punctuation is an editor's reading, not a witness (INFERRED).
+pmarks_Rev.json has no RP pilcrow at 18:9 (EXTRACTED).
+- **P237** 18:9-18:10 W8-006, `device_notes`: There is no RP pilcrow at 18:9 or 18:11 in pmarks_Rev.json (EXTRACTED).
+pmarks_Rev.json records no SBLGNT sign anywhere in this row (EXTRACTED).
+- **P238** 18:11-18:16 W8-007, `device_notes`: No RP pilcrow at 18:11 or 18:17 appears in pmarks_Rev.json (EXTRACTED).
+- **P239** 18:17-18:20 W8-008, `boundary_rationale`: RP pilcrow at 18:21, the verse after this row, per pmarks_Rev.json (EXTRACTED).
+- **P240** 18:17-18:20 W8-008, `device_notes`: The speaker of 18:20 is not named (INFERRED).
+pmarks_Rev.json shows no RP pilcrow at 18:17 (EXTRACTED).

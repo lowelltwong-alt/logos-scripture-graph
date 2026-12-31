@@ -1,0 +1,17 @@
+{
+ "schema": "m8_review_delta.v1",
+ "reviewer_id": "lane_X1 (claude-opus-5-5, bounded build)",
+ "execution_id": "rev_lexical_build_x1_a1#e1",
+ "input_identities": {"BRIEF_X1.md": "6cfdfc3ffd6f1b3dbc7d6a60a9f190169a676ef7a005812627a1a8bc3aacb58c", "STAGING_RECEIPT.v1.json": "4f7d3f8508dfdf40c482d98846605fac93f8efb9dc82dfcb11b36f4b55b4630c"},
+ "previous": {"file": "delta_01.json"},
+ "completed_units": [
+  {"id": "U2_build_and_selftest",
+   "evidence": "lexical_layer.py (tool sha256 45d0d64da875631632c16315e28f72638d03ed4ff07ae2529eb8624456d8c4c8) builds 19730 word rows (rp 9897, sbl 9833, all aligned) and 965 lemma rows. Strict selftest (selftest_result_strict.json): every check PASSES except 'every set A parse code decoded', which FAILS on HEB and N-NPM-S (18 tokens), for which no staged file has a key. With --accept-undecoded HEB --accept-undecoded N-NPM-S the result is PASS, and the verdict lists both declarations. Two builds are byte-identical. The re-measured alignment equals the pinned orchestrator measurement on all 21 fields. Every stored lexicon entry equals its source bytes. verse and lemma smoke tests ran (12:18, 13.1, 602).",
+   "findings": ["A codes HEB and N-NPM-S have no staged key (TEGMC lacks them); 3 adjectival -S codes decoded by the declared suffix rule K_A_DECODE_TEGMC_SUFFIX.",
+                "Hebrew bridge: same-row Abbott-Smith form key added; where it and the TBESH-form key disagree the item is UNRESOLVED (neither chosen)."]}
+ ],
+ "next_cursor": "U3: final build into OUT root, unresolved breakdowns, final_message.md, then report_x1.json",
+ "pending_checks": ["final build bytes equal the selftest build1", "report_x1.json", "final_message.md"],
+ "status": "partial",
+ "accepted": false
+}

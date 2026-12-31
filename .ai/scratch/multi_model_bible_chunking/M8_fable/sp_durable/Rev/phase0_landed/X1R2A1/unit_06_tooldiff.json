@@ -1,0 +1,159 @@
+{
+ "per_name": {
+  "module docstring": {
+   "hunks": 1,
+   "old_lines": 0,
+   "new_lines": 2
+  },
+  "ATTEMPT": {
+   "hunks": 1,
+   "old_lines": 2,
+   "new_lines": 3
+  },
+  "RULING_2": {
+   "hunks": 1,
+   "old_lines": 0,
+   "new_lines": 1
+  },
+  "KEYS": {
+   "hunks": 1,
+   "old_lines": 1,
+   "new_lines": 3
+  },
+  "Layer.__init__": {
+   "hunks": 2,
+   "old_lines": 0,
+   "new_lines": 2
+  },
+  "Layer.heb_resolve": {
+   "hunks": 3,
+   "old_lines": 4,
+   "new_lines": 10
+  },
+  "Layer.heb_entries": {
+   "hunks": 3,
+   "old_lines": 7,
+   "new_lines": 26
+  },
+  "build": {
+   "hunks": 3,
+   "old_lines": 1,
+   "new_lines": 3
+  },
+  "outside(line 1081)": {
+   "hunks": 1,
+   "old_lines": 0,
+   "new_lines": 29
+  },
+  "cmd_lemma": {
+   "hunks": 2,
+   "old_lines": 2,
+   "new_lines": 10
+  },
+  "selftest": {
+   "hunks": 1,
+   "old_lines": 0,
+   "new_lines": 31
+  }
+ },
+ "old_lines": 1361,
+ "new_lines": 1464,
+ "hunks_shown": [
+  [
+   "Layer.__init__",
+   407,
+   [],
+   [
+    "+ self.tbesh_by_u = {}  # S1: uStrong cell (surrounding whitespace removed, case kept) -> rows in file order"
+   ]
+  ],
+  [
+   "Layer.__init__",
+   410,
+   [],
+   [
+    "+ if len(r[\"cols\"]) > 2 and r[\"cols\"][2].strip(): self.tbesh_by_u.setdefault(r[\"cols\"][2].strip(), []).append(r)"
+   ]
+  ],
+  [
+   "build",
+   982,
+   [
+    "- \"revises\": PARENT, \"revision_ruling\": RULING},"
+   ],
+   [
+    "+ \"revises\": PARENT, \"revision_ruling\": RULING, \"revision_ruling_round_2\": RULING_2},"
+   ]
+  ],
+  [
+   "build",
+   1027,
+   [],
+   [
+    "+ \"hebrew_bridge\": hebrew_bridge(lemmas),  # S4 (and S2's case lists)"
+   ]
+  ],
+  [
+   "build",
+   1043,
+   [],
+   [
+    "+ \"LexicalIndex is linked by digits only (its xref strong attribute holds no letter). Under a lettered Hebrew key (either case) the LexicalIndex and BDB"
+   ]
+  ],
+  [
+   "outside(line 1081)",
+   1081,
+   [],
+   [
+    "+ ",
+    "+ def hebrew_bridge(lemmas):",
+    "+ \"\"\"S4: counts (MEASURED) of named Hebrew items by key and of lexical_index links by tier, key and aug_relation;",
+    "+ S2: every item that stores no TBESH row is listed.\"\"\"",
+    "+ by_key, per_el, pairs, ust, no_row, no_cell, without = {}, {}, {}, {}, [], [], 0",
+    "+ for r in lemmas:"
+   ]
+  ],
+  [
+   "cmd_lemma",
+   1211,
+   [
+    "- for e in ent[\"tbesh\"]: print(\"  [%s TBESH REPORTED bytes %d+%d] %s | %s\" % (hk, e[\"byte_offset\"], e[\"byte_leng"
+   ],
+   [
+    "+ for e in ent[\"tbesh\"]:",
+    "+ # S5: a row stored by K_HEB_USTRONG_TBESH shows its key and dstrong_id_equals_named",
+    "+ xk = (\" key %s, dstrong_id_equals_named %s [MEASURED],\" % (e[\"key\"], e[\"dstrong_id_equals_named\"][\"value\"])) if e[\"key\"] == \"K_HEB_USTRONG_TBESH\" else",
+    "+ print(\"  [%s TBESH REPORTED%s bytes %d+%d] %s | %s\" % (hk, xk, e[\"byte_offset\"], e[\"byte_length\"], e[\"columns\"].get(\"gloss\"), e[\"meaning_plain\"]))"
+   ]
+  ],
+  [
+   "cmd_lemma",
+   1216,
+   [
+    "- for e in li[\"bdb\"]: print(\"  [%s BDB REPORTED id %s bytes %d+%d] %s\" % (hk, e[\"matched\"], e[\"byte_offset\"], e["
+   ],
+   [
+    "+ # S5: link tier, key and aug_relation on the header line of every LexicalIndex and BDB entry",
+    "+ lk = li[\"link\"]",
+    "+ ln = \"link %s by %s, aug_relation %s\" % (lk[\"tier\"], lk[\"key\"], lk[\"aug_relation\"])",
+    "+ ie = li[\"index_entry\"]",
+    "+ print(\"  [%s LexicalIndex: %s; entry bytes %d+%d REPORTED %s; xref_aug %s]\" % (hk, ln, ie[\"byte_offset\"], ie[\"byte_length\"], ie[\"src\"], lk[\"xref_aug\"]",
+    "+ for e in li[\"bdb\"]: print(\"  [%s BDB id %s: %s; entry bytes %d+%d REPORTED %s] %s\" % (hk, e[\"matched\"], ln, e[\"byte_offset\"], e[\"byte_length\"], e[\"src"
+   ]
+  ],
+  [
+   "selftest",
+   1366,
+   [],
+   [
+    "+ # S6: (a) no field letter_not_in_tbesh; (b) every lexical_index element has link, INFERRED under a lettered key;",
+    "+ #     (c) every upper-case lettered named item stores a TBESH row or carries the S2 flag; (d) is the R14 walk above",
+    "+ lrows = [json.loads(l) for l in prods[\"%s_lemmas.v1.jsonl\" % b].decode(\"utf-8\").split(\"\\n\") if l]",
+    "+ old = {\"n\": 0}",
+    "+ def wf(o):",
+    "+ if isinstance(o, dict):"
+   ]
+  ]
+ ]
+}

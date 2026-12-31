@@ -1,0 +1,11 @@
+This section covers receipts lines 1-138 (Phase 0) and review receipts lines 1-69. In flight: PB W5 (Fable boss, agent a8465f44e924a545f), L2 W1 (Fable, agent a8a81c66030c4ecef), L2O W1 (claude-opus-5-5, agent a9cd10ece5339e415); models MEASURED from the transcripts.
+
+RESUME POINT (the orchestrator's context is at 83%; auto-compaction is near):
+1. On each landing: write an outcome file in scratch rev_p0 and run 'gen_review_landing.py LANE PART AGENT MODEL CALLS TOKENS MS OUTCOME_FILE PREFIX12' (model 'fable' or 'claude-opus-5-5'). For L2 and L2O first run 'pilot_check.py LENS.json PART' (python -I -X utf8 -B); it must exit 0 or the problem is explained in the outcome.
+2. Launch a wave: 'bash prep.sh LANE PART' per lane (build, summary, OUT\work); a CYCLE_STATE section through 'gated.py "C:/.../sp_durable" Rev/freeze/CYCLE_STATE.md Rev/p0_scripts/append_cycle_state.py --title .. --body-file .. --covers N'; get_usage; 'bash gates.sh LANE_PART ...' as the last command (prints the first message whole, the others as changed lines); Agent calls with each message copied whole (fable for L2 and PB, opus for L2O); then 'bash rec.sh LANE PART AGENT' per lane, and model_check.py.
+3. Order: L2 + L2O for W1 (running), W2, W3, W4, W6, W7, W8, W9, W10; PB for a part as soon as its four lenses are landed. Cap 3 lanes.
+4. When a PB lands: apply it with Rev/review/apply_part_ruling.py (read its --help and docstring; guard in the same process); then run the FULL run_validator_suite.py on a private copy of the accepted rows: accepted only if hard GREEN. If the result is RED, resume the same boss by message for an amended ruling before adapting any tool. A FIXUP verdict goes to the one writer re-execution (OW-40), then RC and PB2.
+5. At the first moment L2 of a part is landed and L2O is not, dry-run PB on it once to prove the refusal that names the missing L2O lens (ruling step 10).
+6. After every part is accepted: L3 halves A and B, seam checks, then the class step and the close (23:36:13Z section of 2026-12-09 for the order; main has moved, count from main at the close; the parent REPORTED 51 books on main on 2026-12-14).
+7. Usage MEASURED 14:51Z: all models 19%, Fable 27%. Warn the owner near 100%; stop and report at the first limit error.
+Lesson: no lesson, because routine.

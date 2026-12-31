@@ -1,0 +1,7 @@
+This section covers receipts lines 1-138 (Phase 0) and review receipts lines 1-112.
+OWNER, typed by Lowell in this session on 2026-12-14, verbatim: "why did it stop recording dispites?"; "dont let tha thappen agian in this m8".
+FINDING, MEASURED on main's tree a4defd7f6984 (read through the GitHub API; no ref moved): OW-17 (2026-09-15) ordered the record and campaign/_close_book.py checks it (scholar_gates, line 507); LEAN_BOOK_PROCESS.v1.md lines 87-89 (2026-12-09) moved it to once per batch of five books, and checks/lean_close_book.py has no check for it. Main has 55 books with rows, 26 lean closes, none with a scholar_record and no batch record found. Their review.json, confirm.json and NOTES.md survive (2John, Jude and Phlm lack one of the three).
+DONE: the parent asked for a per-book record in the lean process, a closing check that refuses without it, a hold on the five lean closes here until it is in place, the cloud lane told, and the 26 books on the after-chunking list; the index session asked to draft the lean standard and its check first; rule note and memory updated.
+REVELATION is on the full process, so _close_book.py already refuses its close without the record.
+LESSON (ledger candidate, next window): a mandatory record moved out of a per-book closing check into a batch promise stops being made; keep a check that blocks wherever the duty moves.
+IN FLIGHT, unchanged: PB W4, FIXUP W3, L2 W6. Next body number: 194. Method: the section of 15:54:21Z.

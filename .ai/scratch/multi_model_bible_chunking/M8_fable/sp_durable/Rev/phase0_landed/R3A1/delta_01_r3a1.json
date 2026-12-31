@@ -1,0 +1,23 @@
+{
+ "schema": "m8_review_delta.v1",
+ "reviewer_id": "rev_review_tooling_check_r3a1_a1",
+ "execution_id": "rev_review_tooling_check_r3a1_a1#e1",
+ "input_identities": {
+  "BRIEF_R3A1.md": "6697ce17062ce66f3f4a1080b43edc7d245d61b00474cd1951377fe27f283e58",
+  "REVIEWER_CONTINUATION_CONTRACT.v1.md": "4577a87363a9dc378bf07d0055b85eac70a3139f9cec97f7bfb22cbdb9ab9d66",
+  "BRIEF_R3.md": "b8221a5e9e8cb6f88d9742a30411e28faa28b1e4b0b63302a6983440efcf58df",
+  "pinned_table": "70 rows, each hashed by pins.py; per-file digests in inputs_verified.json beside this file"
+ },
+ "previous": null,
+ "completed_units": [
+  {"id": "U1_pins", "evidence": "pins.py parsed the 70-row pinned table out of BRIEF_R3A1.md and hashed every file by exact path: 70 equal, 0 mismatches, 0 CR bytes in any pinned file (inputs_verified.json). Brief and contract digests equal the launch message's."},
+  {"id": "U2_byte_diffs", "evidence": "diffs.py, R3 file against installed file (difflib, files under OUT\\diffs): make_part_extract.py, apply_part_ruling.py, install_review_output.py byte-identical; build_review_launch.py +45 -20; append_review_launch_row.py +5 -3; append_review_landing_row.py +3 -3; harness +575 -123; harness_result.json +147 -36; BRIEF_L1/FIXUP/RC/L3 templates +2 -0 each; BRIEF_L2 +39 -1; BRIEF_PB +38 -1. Builder diff read whole: every hunk names L2O, the F-02 guard, l2o_installed, OW44_HOLD, or the WS_TEXT/WS_USE figure and see_also sentence, plus the docstring."},
+  {"id": "U3_C3_layer_rules_bytes", "evidence": "own slice of the ruling's lens_may_rely_on (7 strings) and lens_must_not (10 strings) and of the two rules from BRIEF_R3 (joined across its wrapped lines, backslash-quote read as quote): the 19 bullets of the one LAYER RULES section in BRIEF_L2 and in BRIEF_PB are byte-equal, in order; the two sections are identical; no other template carries the section; non-bullet lines are the heading, one intro sentence pair and three sub-headings."},
+  {"id": "U4_C4_paragraph_templates", "evidence": "the paragraph sliced from BRIEF_R3 with {{OUT}} for <<OUT>> occurs exactly once in each of the six templates as paragraph 5, directly after paragraph 4 (the AFFIRMATIVE NO-CHECK LINE, the first paragraph naming {{OUT}} in each installed template); with it removed, L1, FIXUP, RC and L3 equal the installed templates byte for byte; no raw <<OUT>> token left."},
+  {"id": "U5_C5_C5b_bytes", "evidence": "the lifted figure occurs 0 times in the fourteen files and in change_record.json, report_r3.json, final_message.md; ow44_hold is OW44_HOLD for a Fable lane, the text equal to BRIEF_R3's. Extract sizes measured by pins.py: min 10,884,443 (W1), max 17,803,036 (W5) bytes = 10.9 to 17.8 MB at 10^6 (10.4 to 17.0 MiB); all ten sizes equal the harness's EXTRACT_BYTES table; the old figure is gone from the builder."}
+ ],
+ "next_cursor": "await two background runs inside OUT: (a) R3's harness on OUT\\review with --baseline OUT\\baseline (writes OUT\\review\\harness_result.json, stdout OUT\\harness_stdout.txt); (b) m2drive.py in OUT\\m2 (writes OUT\\m2_result.json, OUT\\m2_stdout.txt, OUT\\renders\\). Then: compare arms with R3's pinned harness_result.json; read the rendered L2O/L2/PB W4 briefs; write final_message.md then check_r3a1.json.",
+ "pending_checks": ["harness arms in my mirror", "render diffs both builders, all lanes and parts", "L2/L2O parity and blindness", "refusals", "tools on L2O", "real plan/rows/extract overlay", "arms_changed review", "step 6 reading"],
+ "status": "partial",
+ "accepted": false
+}

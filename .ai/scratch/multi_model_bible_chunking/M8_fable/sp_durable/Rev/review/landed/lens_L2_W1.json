@@ -1,0 +1,2219 @@
+{
+ "attempt_id": "rev_review_l2_w1_a1",
+ "execution_id": "rev_review_l2_w1_a1#e1",
+ "book": "Rev",
+ "lane": "L2",
+ "part": "W1",
+ "model_ordered": "Fable (blind CHECKER under OW-42, as the launch message orders)",
+ "rows_file": {
+  "path": "Rev/writer_landed/W1/W1_rows.jsonl",
+  "sha256": "5ca16193a90a074873b56a58138c2aa6fc0f05de8740024ac8716e9fc8bd54d0"
+ },
+ "rows_reviewed": [
+  "W1-001",
+  "W1-002",
+  "W1-003",
+  "W1-004",
+  "W1-005",
+  "W1-006",
+  "W1-007"
+ ],
+ "findings": [
+  {
+   "id": "L2-W1-001",
+   "row_id": "W1-002",
+   "field": "strongest_rejected_alternative",
+   "kind": "CONCERN",
+   "tier": "wording",
+   "evidence": [
+    "Rev_rp.txt Rev.1.8: the speech formula is λέγει κύριος ὁ θεός; extract row rp:Rev.1.8:7 parse_code V-PAI-3S (REPORTED, A:REV.csv) and its twin sbl:Rev.1.8:7 V- 3PAI-S-- (REPORTED, B:87-Re-morphgnt.txt): the formula's verb is third person singular in both parsings (work/s4.py output).",
+    "The first person of 1:8 belongs to the saying (rp:Rev.1.8:1, V-PAI-1S), not to the formula; the phrase 'the first-person speech formula of 1:8' joins the two labels."
+   ],
+   "exact_correction": {
+    "field": "strongest_rejected_alternative",
+    "old": "the first-person speech formula of 1:8",
+    "new": "the first-person saying of 1:8 with its speech formula"
+   }
+  },
+  {
+   "id": "L2-W1-002",
+   "row_id": "W1-002",
+   "field": "device_notes",
+   "kind": "CONCERN",
+   "tier": "wording",
+   "evidence": [
+    "work/s3.py (R10 arm) and work/s5.py on work/W1_rows.jsonl: the row carries exactly one rp:Rev.1.5 quotation, in device_notes, and it is the disclosed reading καὶ λούσαντι ἡμᾶς ἀπὸ τῶν ἁμαρτιῶν, whose skeleton is NOT contiguous in Rev_sbl.txt Rev.1.5 (SBLGNT prints καὶ ⸀λύσαντι ἡμᾶς ⸀ἐκ τῶν ἁμαρτιῶν).",
+    "No RP word of 1:5 is quoted as seam evidence anywhere in the row, so the sentence 'The RP words quoted at 1:4 and 1:5 as seam evidence stand contiguously and without a sign' has no object at 1:5, and read of the only RP words quoted there it is contradicted by the bytes. At 1:4 the seam-evidence quotations (words 0-3 and 8-11 of Rev_rp.txt Rev.1.4) are contiguous and unsigned in SBLGNT (s3.py)."
+   ],
+   "exact_correction": {
+    "field": "device_notes",
+    "old": "quoted at 1:4 and 1:5 as seam evidence",
+    "new": "quoted at 1:4 as seam evidence"
+   }
+  },
+  {
+   "id": "L2-W1-003",
+   "row_id": "W1-003",
+   "field": "boundary_evidence_refs",
+   "kind": "CONCERN",
+   "tier": "tier",
+   "evidence": [
+    "Entry [3] of boundary_evidence_refs puts 'in the first person with the speech formula' under the one tier word EXTRACTED with rev_device_inventory.json as its file. work/s3.py (KEYHIT arm) over rev_device_inventory.json: the formula keys whose verses_rp hold Rev.1.8 are ho_on_kai_ho_en_kai_ho_erchomenos, ho_on_kai_ho_en_short, pantokrator_any, alpha_omega, ego_eimi_to_alpha and rom_ego_eimi; no key records the speech formula λέγει κύριος ὁ θεός there.",
+    "The row's own boundary_rationale gives the same label the tier INFERRED ('names its speaker with the formula ... (INFERRED)'), and book_strategy_Rev.md §8 rule 3 makes a grammatical label INFERRED; only ALPHA_OMEGA at 1:8 is EXTRACTED from the inventory (ALPHA_OMEGA_PAIRS = 1:8, 21:6, 22:13, work/s4.py)."
+   ],
+   "exact_correction": {
+    "field": "boundary_evidence_refs",
+    "old": [
+     "rp:Rev.1.7 [WARRANT-onset:near] Ἰδού, ἔρχεται μετὰ τῶν νεφελῶν heads the verse, a third-person announcement with no speech formula (INFERRED)",
+     "rp:Rev.1.6 [WARRANT-onset:far] AMEN Ἀμήν closes the doxology in rev_device_inventory.json (EXTRACTED)",
+     "rp:Rev.1.7 [WARRANT-close:near] AMEN Ναί, ἀμήν ends the verse in rev_device_inventory.json (EXTRACTED)",
+     "rp:Rev.1.8 [WARRANT-close:far] ALPHA_OMEGA Ἐγώ εἰμι τὸ Ἄλφα καὶ τὸ Ὦ in the first person with the speech formula λέγει κύριος ὁ θεός in rev_device_inventory.json (EXTRACTED)",
+     "rp:Rev.1.8 [DISCLOSURE-mark] RP pilcrow at 1:8 in pmarks_Rev.json (EXTRACTED)"
+    ],
+    "new": [
+     "rp:Rev.1.7 [WARRANT-onset:near] Ἰδού, ἔρχεται μετὰ τῶν νεφελῶν heads the verse, a third-person announcement with no speech formula (INFERRED)",
+     "rp:Rev.1.6 [WARRANT-onset:far] AMEN Ἀμήν closes the doxology in rev_device_inventory.json (EXTRACTED)",
+     "rp:Rev.1.7 [WARRANT-close:near] AMEN Ναί, ἀμήν ends the verse in rev_device_inventory.json (EXTRACTED)",
+     "rp:Rev.1.8 [WARRANT-close:far] ALPHA_OMEGA Ἐγώ εἰμι τὸ Ἄλφα καὶ τὸ Ὦ in rev_device_inventory.json (EXTRACTED), in the first person with the speech formula λέγει κύριος ὁ θεός (INFERRED)",
+     "rp:Rev.1.8 [DISCLOSURE-mark] RP pilcrow at 1:8 in pmarks_Rev.json (EXTRACTED)"
+    ]
+   }
+  },
+  {
+   "id": "L2-W1-004",
+   "row_id": "W1-005",
+   "field": "boundary_rationale",
+   "kind": "CONCERN",
+   "tier": "row",
+   "evidence": [
+    "boundary_rationale: 'Against the close: the voice of 1:10 stays the object of the verb at 1:12, and there is no RP pilcrow at 1:12 according to pmarks_Rev.json (EXTRACTED).' The denial is true on the bytes (pmarks_Rev.json rp_paragraph_starts holds Rev.1.4, Rev.1.8, Rev.1.9 and no other verse of chapter 1; work/s2.py json_dump), but the row offers the absence of a mark as evidence against its own seam.",
+    "This lens's step 5 says the absence of a mark is never counter-evidence; book_strategy_Rev.md §8 rule 9 bars a conclusion from absence only at a chapter's first verse, so the strategy does not settle it. The same weight is given to absence in two confidence sentences: W1-002 'Confidence is medium because the close has no RP mark' and W1-006 'Confidence is medium because neither edge carries an RP mark'."
+   ],
+   "exact_correction": null,
+   "no_correction_reason": "Whether the absence of an RP pilcrow may be weighed against a seam or lower a confidence is not settled by the binding strategy (rule 9 speaks only of a chapter's first verse); the BOSS must rule before any wording can be fixed, and the same ruling would govern the confidence sentences of W1-002 and W1-006."
+  },
+  {
+   "id": "L2-W1-005",
+   "row_id": "W1-006",
+   "field": "boundary_rationale",
+   "kind": "CONCERN",
+   "tier": "wording",
+   "evidence": [
+    "Rev_rp.txt Rev.1.16 holds the finite verb φαίνει inside the description: extract row rp:Rev.1.16:25 parse_code V-PAI-3S (REPORTED, A:REV.csv), twin sbl:Rev.1.16:25 V- 3PAI-S-- (REPORTED, B:87-Re-morphgnt.txt). work/s5.py lists every verb-coded RP token of 1:13-1:16: five participles (rp:Rev.1.13:9, rp:Rev.1.13:12, rp:Rev.1.15:9, rp:Rev.1.16:1, rp:Rev.1.16:17) and this one finite verb.",
+    "So 'in participles and verbless clauses' is not exact for 1:16; the second half of the sentence holds: no first-person verb stands in 1:13-1:16 and the next is rp:Rev.1.17:2 (V-2AAI-1S)."
+   ],
+   "exact_correction": {
+    "field": "boundary_rationale",
+    "old": "in participles and verbless clauses, and the next",
+    "new": "in participles and verbless clauses, with one third-person finite verb in the comparison that ends 1:16, and the next"
+   }
+  },
+  {
+   "id": "L2-W1-006",
+   "row_id": "W1-007",
+   "field": "strongest_rejected_alternative",
+   "kind": "CONCERN",
+   "tier": "row",
+   "evidence": [
+    "The rival seam 1:19/1:20 is turned down partly because the opening words of 1:20 'continue the command of 1:19 as its object (INFERRED)'. The layer labels the noun of τὸ μυστήριον nominative in both editions: rp:Rev.1.20:1 parse_code N-NSN (REPORTED, A:REV.csv; decode 'Noun Nominative Singular Neuter', C:TEGMC) and sbl:Rev.1.20:1 N- ----NSN- (REPORTED, B:87-Re-morphgnt.txt). The two parsings agree with each other and contradict 'object' (work/s5.py).",
+    "The form is one that serves both cases, and the coordinated phrase τὰς ἑπτὰ λυχνίας in the same verse is accusative in both parsings (rp:Rev.1.20:14 N-APF; sbl:Rev.1.20:14 N- ----APF-), which is the evidence for the row's reading; the row cites neither fact. Punctuation differs too: Rev_rp.txt Rev.1.19 ends μετὰ and Rev_sbl.txt Rev.1.19 ends μετὰ, so SBLGNT closes the sentence before 1:20 and RP does not. The row may stand, but its ground is a contested case reading, not a plain one."
+   ],
+   "exact_correction": {
+    "field": "strongest_rejected_alternative",
+    "old": "continue the command of 1:19 as its object (INFERRED)",
+    "new": "may continue the command of 1:19 as its object, though both staged parsings label the noun nominative (REPORTED), so its case is a reading (INFERRED)"
+   }
+  },
+  {
+   "id": "L2-W1-007",
+   "row_id": "W1-007",
+   "field": "device_notes",
+   "kind": "CONCERN",
+   "tier": "row",
+   "evidence": [
+    "pmarks_Rev.json rp_paragraph_midverse Rev.2.1 = 41 and rp_paragraph_midverse_without_start holds Rev.2.1; work/s3.py: the first 41 characters of Rev_rp.txt Rev.2.1 are the commission words Τῷ ἀγγέλῳ τῆς ἐν Ἐφέσῳ ἐκκλησίας γράψον with their comma and space, and character 41 opens Τάδε λέγει. The one RP mark of the verse therefore stands AFTER the formula on which the row rests its close ('rests on the commission formula on its far side').",
+    "book_strategy_Rev.md §8 rule 9 asks a row to say what it concludes from each disclosed mark. The row discloses the mark and its offset but concludes nothing from it, and its 'Against the close' sentence does not name that RP's division falls inside 2:1, past the commission words. A mark at an offset inside verse N does not divide N-1 from N."
+   ],
+   "exact_correction": {
+    "field": "device_notes",
+    "old": "RP pilcrow mid-verse at 2:1, recorded at offset 41 before TADE_LEGEI, following pmarks_Rev.json (EXTRACTED).",
+    "new": "RP pilcrow mid-verse at 2:1, recorded at offset 41 before TADE_LEGEI, following pmarks_Rev.json (EXTRACTED). That mark stands inside 2:1, after the commission words, so the division RP marks falls after the formula this close rests on (INFERRED)."
+   }
+  }
+ ],
+ "rows_checked": [
+  {
+   "row_id": "W1-001",
+   "checks": [
+    {
+     "step": "1 Splices",
+     "result": "13 Greek runs in the row's string fields, each an exact substring of the verse line it cites (inline rp:/sbl: token or the refs entry's own token) in Rev_rp.txt or Rev_sbl.txt; 0 failures, 0 uncited runs (work/gen.py collate_row)."
+    },
+    {
+     "step": "2 Witness differences (rule 10; C6)",
+     "result": "1:1, 1:2 and 1:3 are neither SBLGNT sign verses nor difference verses (pmarks_Rev.json; skeletons equal, s3.py); the row lists '0 of 3'. Its far-side quotations at 1:4 (words 0-3 and 8-11) are contiguous and unsigned in SBLGNT 1:4. No disclosure is owed."
+    },
+    {
+     "step": "3 Numbering and the standing clause (rules 1 and 11; C5, C10)",
+     "result": "Span and every rp:/sbl:/web: token name verses of 1:1-2:1 on the WEB face at offset zero; no token at 12:18 and the row touches neither 12:17 nor 13:1, so rule 11 does not apply (citation_sweep.py GREEN, 0 zone_ref_warns)."
+    },
+    {
+     "step": "4 The seam in Greek, from both sides",
+     "result": "Onset 1:1: the book's first words, a verbless nominative heading; nothing stands before it. Close 1:3/1:4: 1:3 ends on a clause with the conjunction rp:Rev.1.3:17 and a full stop in both witnesses; 1:4 opens asyndetically with a nominative personal name (rp:Rev.1.4:0, N-NSM) and a dative of address, then a second-person pronoun (rp:Rev.1.4:9). The Greek bears the seam from both sides."
+    },
+    {
+     "step": "5 Marks in both directions (rule 9; C8)",
+     "result": "Claims tested: RP pilcrow at 1:4 TRUE (rp_paragraph_starts[0]); no RP pilcrow at 1:1, 1:2, 1:3 TRUE; no SBLGNT sign in 1:1-1:3 TRUE. Disclosure set (first verse 1:1, interior none, verse after 1:4) complete; the 1:4 mark is read in the right direction (it divides 1:3 from 1:4) and the row concludes nothing from 1:1's lack of one."
+    },
+    {
+     "step": "6 The versional face (rules 10 and 13)",
+     "result": "rev_web_departures.v1.json lists 9 departure verses and none lies in 1:1-2:1 (work/s2.py: 0 hits), so no WEB person, number or speaker departure touches this row; the row quotes no WEB words."
+    },
+    {
+     "step": "7 Tiers on Greek claims (rule 3; C9)",
+     "result": "Grammar labels (third person, second person, reason clause) carry INFERRED; inventory and mark facts carry EXTRACTED with the file named. No tier is above its evidence. The row cites book_strategy_Rev.md §4 for concluding nothing from a missing pilcrow at a chapter's opening verse; the binding rule stands in §8 rule 9, and §4 (line 145) carries the measured fact; tagged REPORTED, not a finding."
+    },
+    {
+     "step": "8 Layer re-check (F-03)",
+     "result": "3 claims re-checked, all HOLDS: the dative of the seer's name at 1:1 and the nominative at 1:4 agree in both parsings; the 1:4 pronoun is second person plural in the RP decode (the SBLGNT decode carries no person element for pronouns); TBESG glosses the 1:3 conjunction 'for' and the nouns of 1:1 and 1:3 'speed' and 'time/right time' (REPORTED). The SBLGNT twin of rp:Rev.1.1:13 has a contested Strong's number (G1163/G1210); no claim of the row rests on that word."
+    }
+   ],
+   "layer_recheck": [
+    {
+     "claim": {
+      "field": "boundary_rationale",
+      "text": "1:1-1:2 speak of the seer in the third person, τῷ δούλῳ αὐτοῦ Ἰωάννῃ (rp:Rev.1.1), while 1:4 names him as sender and addresses hearers in the second person, ὑμῖν (rp:Rev.1.4) (INFERRED)"
+     },
+     "tokens": [
+      "rp:Rev.1.1:27",
+      "rp:Rev.1.4:0",
+      "rp:Rev.1.4:9"
+     ],
+     "layer_rows": [
+      {
+       "row": "rp:Rev.1.1:27",
+       "field": "parse_code=N-DSM",
+       "tier": "REPORTED",
+       "src": "A:REV.csv"
+      },
+      {
+       "row": "sbl:Rev.1.1:27",
+       "field": "parse_code=N- ----DSM-",
+       "tier": "REPORTED",
+       "src": "B:87-Re-morphgnt.txt"
+      },
+      {
+       "row": "rp:Rev.1.4:0",
+       "field": "parse_code=N-NSM",
+       "tier": "REPORTED",
+       "src": "A:REV.csv"
+      },
+      {
+       "row": "sbl:Rev.1.4:0",
+       "field": "parse_code=N- ----NSM-",
+       "tier": "REPORTED",
+       "src": "B:87-Re-morphgnt.txt"
+      },
+      {
+       "row": "rp:Rev.1.4:9",
+       "field": "parse_code=P-2DP",
+       "tier": "REPORTED",
+       "src": "A:REV.csv"
+      },
+      {
+       "row": "sbl:Rev.1.4:9",
+       "field": "parse_code=RP ----DP--",
+       "tier": "REPORTED",
+       "src": "B:87-Re-morphgnt.txt"
+      },
+      {
+       "row": "rp:Rev.1.4:9",
+       "field": "parse_decoded=Personal pronoun 2nd Dative Plural",
+       "tier": "REPORTED",
+       "src": "C:TEGMC"
+      }
+     ],
+     "verdict": "HOLDS",
+     "finding_id": null
+    },
+    {
+     "claim": {
+      "field": "boundary_rationale",
+      "text": "it ends on the reason clause ὁ γὰρ καιρὸς ἐγγύς (rp:Rev.1.3) (INFERRED)"
+     },
+     "tokens": [
+      "rp:Rev.1.3:17"
+     ],
+     "layer_rows": [
+      {
+       "row": "rp:Rev.1.3:17",
+       "field": "parse_code=CONJ",
+       "tier": "REPORTED",
+       "src": "A:REV.csv"
+      },
+      {
+       "row": "sbl:Rev.1.3:17",
+       "field": "parse_code=C- --------",
+       "tier": "REPORTED",
+       "src": "B:87-Re-morphgnt.txt"
+      },
+      {
+       "row": "G1063",
+       "field": "lexicon.tbesg[0].columns.gloss=for (K_TBESG_ESTRONG)",
+       "tier": "REPORTED",
+       "src": "C:TBESG"
+      }
+     ],
+     "verdict": "HOLDS",
+     "finding_id": null
+    },
+    {
+     "claim": {
+      "field": "boundary_rationale",
+      "text": "That clause answers the time words of the title verse, ἃ δεῖ γενέσθαι ἐν τάχει (rp:Rev.1.1)"
+     },
+     "tokens": [
+      "rp:Rev.1.1:16",
+      "rp:Rev.1.3:18"
+     ],
+     "layer_rows": [
+      {
+       "row": "rp:Rev.1.1:16",
+       "field": "parse_code=N-DSN",
+       "tier": "REPORTED",
+       "src": "A:REV.csv"
+      },
+      {
+       "row": "sbl:Rev.1.1:16",
+       "field": "parse_code=N- ----DSN-",
+       "tier": "REPORTED",
+       "src": "B:87-Re-morphgnt.txt"
+      },
+      {
+       "row": "rp:Rev.1.3:18",
+       "field": "parse_code=N-NSM",
+       "tier": "REPORTED",
+       "src": "A:REV.csv"
+      },
+      {
+       "row": "sbl:Rev.1.3:18",
+       "field": "parse_code=N- ----NSM-",
+       "tier": "REPORTED",
+       "src": "B:87-Re-morphgnt.txt"
+      },
+      {
+       "row": "G5034",
+       "field": "lexicon.tbesg[0].columns.gloss=speed (K_TBESG_ESTRONG)",
+       "tier": "REPORTED",
+       "src": "C:TBESG"
+      },
+      {
+       "row": "G2540",
+       "field": "lexicon.tbesg[0].columns.gloss=time/right time (K_TBESG_ESTRONG)",
+       "tier": "REPORTED",
+       "src": "C:TBESG"
+      }
+     ],
+     "verdict": "HOLDS",
+     "finding_id": null
+    }
+   ]
+  },
+  {
+   "row_id": "W1-002",
+   "checks": [
+    {
+     "step": "1 Splices",
+     "result": "18 Greek runs in the row's string fields, each an exact substring of the verse line it cites (inline rp:/sbl: token or the refs entry's own token) in Rev_rp.txt or Rev_sbl.txt; 0 failures, 0 uncited runs (work/gen.py collate_row)."
+    },
+    {
+     "step": "2 Witness differences (rule 10; C6)",
+     "result": "Sign verses 1:4, 1:5, 1:6 listed TRUE; difference verses 1:4 and 1:5 TRUE (1:6 skeletons equal). The two RP quotations that are not contiguous in SBLGNT (1:4 words 12-15 with the noun SBLGNT lacks; 1:5 words 22-27) are both disclosed with SBLGNT's signed wording. The doxology quotation at 1:6 crosses SBLGNT's sign pair at a verse without a difference, and the row names that sign site and its content as UNAVAILABLE. One sentence about 1:5 is inexact: finding L2-W1-002."
+    },
+    {
+     "step": "3 Numbering and the standing clause (rules 1 and 11; C5, C10)",
+     "result": "Span and every rp:/sbl:/web: token name verses of 1:1-2:1 on the WEB face at offset zero; no token at 12:18 and the row touches neither 12:17 nor 13:1, so rule 11 does not apply (citation_sweep.py GREEN, 0 zone_ref_warns)."
+    },
+    {
+     "step": "4 The seam in Greek, from both sides",
+     "result": "Onset 1:3/1:4 as for W1-001: asyndeton, sender in the nominative, salutation; the Greek bears it. Close 1:6/1:7: 1:6 ends on the doxology and the amen (rp:Rev.1.6:21) with a full stop in both witnesses; 1:7 opens asyndetically with the attention word rp:Rev.1.7:0 and a third-person verb (rp:Rev.1.7:1, V-PNI-3S) after the first-person-plural pronouns of 1:5-1:6. The Greek bears the seam; no connective joins the two verses."
+    },
+    {
+     "step": "5 Marks in both directions (rule 9; C8)",
+     "result": "Claims tested: RP pilcrow at 1:4 and at 1:8 TRUE; no RP pilcrow at 1:5, 1:6, 1:7 TRUE; SBLGNT signs at 1:4 (1), 1:5 (2), 1:6 (an open and close pair) TRUE. Disclosure set (1:4; interior none; verse after 1:7) complete and read first-verse. The confidence sentence leans on the lack of an RP mark at 1:7 (see finding L2-W1-004 on W1-005, where the same weight is explicit)."
+    },
+    {
+     "step": "6 The versional face (rules 10 and 13)",
+     "result": "rev_web_departures.v1.json lists 9 departure verses and none lies in 1:1-2:1 (work/s2.py: 0 hits), so no WEB person, number or speaker departure touches this row; the WEB words quoted for 1:5 are found in Rev_web_clean.txt 1:5 (rev_lib.web_quote_found True) and render RP's verb (rp:Rev.1.5:23, lemma glossed 'to wash'), not SBLGNT's (sbl:Rev.1.5:23, lemma glossed 'to loose'). The row argues no seam from the WEB."
+    },
+    {
+     "step": "7 Tiers on Greek claims (rule 3; C9)",
+     "result": "Witness readings carry EXTRACTED with Rev_rp.txt and Rev_sbl.txt named; the 1:6 variant content UNAVAILABLE; grammar readings INFERRED. No tier above its evidence."
+    },
+    {
+     "step": "8 Layer re-check (F-03)",
+     "result": "4 claims re-checked: 3 HOLDS (third-person verb at 1:7; the word SBLGNT lacks at 1:4 is a noun, N-GSM; RP's participle at 1:5 is of the verb glossed 'to wash'), 1 CONFLICTS: 'the first-person speech formula of 1:8', where the formula's verb is third person in both parsings (finding L2-W1-001). The 1:7 attention word is parsed differently by the two editions (end_review)."
+    }
+   ],
+   "layer_recheck": [
+    {
+     "claim": {
+      "field": "boundary_rationale",
+      "text": "1:7 opens with Ἰδού, ἔρχεται μετὰ τῶν νεφελῶν (rp:Rev.1.7), a fresh announcement about a third person with no speech-introducing form (INFERRED)"
+     },
+     "tokens": [
+      "rp:Rev.1.7:1"
+     ],
+     "layer_rows": [
+      {
+       "row": "rp:Rev.1.7:1",
+       "field": "parse_code=V-PNI-3S",
+       "tier": "REPORTED",
+       "src": "A:REV.csv"
+      },
+      {
+       "row": "sbl:Rev.1.7:1",
+       "field": "parse_code=V- 3PMI-S--",
+       "tier": "REPORTED",
+       "src": "B:87-Re-morphgnt.txt"
+      }
+     ],
+     "verdict": "HOLDS",
+     "finding_id": null
+    },
+    {
+     "claim": {
+      "field": "strongest_rejected_alternative",
+      "text": "the first-person speech formula of 1:8"
+     },
+     "tokens": [
+      "rp:Rev.1.8:7",
+      "rp:Rev.1.8:1"
+     ],
+     "layer_rows": [
+      {
+       "row": "rp:Rev.1.8:7",
+       "field": "parse_code=V-PAI-3S",
+       "tier": "REPORTED",
+       "src": "A:REV.csv"
+      },
+      {
+       "row": "sbl:Rev.1.8:7",
+       "field": "parse_code=V- 3PAI-S--",
+       "tier": "REPORTED",
+       "src": "B:87-Re-morphgnt.txt"
+      },
+      {
+       "row": "rp:Rev.1.8:1",
+       "field": "parse_code=V-PAI-1S",
+       "tier": "REPORTED",
+       "src": "A:REV.csv"
+      },
+      {
+       "row": "sbl:Rev.1.8:1",
+       "field": "parse_code=V- 1PAI-S--",
+       "tier": "REPORTED",
+       "src": "B:87-Re-morphgnt.txt"
+      }
+     ],
+     "verdict": "CONFLICTS",
+     "finding_id": "L2-W1-001"
+    },
+    {
+     "claim": {
+      "field": "device_notes",
+      "text": "where SBLGNT prints ⸀ἀπὸ ὁ ὢν (sbl:Rev.1.4), without the noun"
+     },
+     "tokens": [
+      "rp:Rev.1.4:13"
+     ],
+     "layer_rows": [
+      {
+       "row": "rp:Rev.1.4:13",
+       "field": "parse_code=N-GSM",
+       "tier": "REPORTED",
+       "src": "A:REV.csv"
+      },
+      {
+       "row": "rp:Rev.1.4:13",
+       "field": "twin=null (rule W1)",
+       "tier": "MEASURED",
+       "src": "rule W1"
+      }
+     ],
+     "verdict": "HOLDS",
+     "finding_id": null
+    },
+    {
+     "claim": {
+      "field": "device_notes",
+      "text": "follows RP's verb here"
+     },
+     "tokens": [
+      "rp:Rev.1.5:23",
+      "sbl:Rev.1.5:23"
+     ],
+     "layer_rows": [
+      {
+       "row": "rp:Rev.1.5:23",
+       "field": "parse_code=V-AAP-DSM",
+       "tier": "REPORTED",
+       "src": "A:REV.csv"
+      },
+      {
+       "row": "rp:Rev.1.5:23",
+       "field": "lemma",
+       "tier": "REPORTED",
+       "src": "C:TBESG"
+      },
+      {
+       "row": "G3068",
+       "field": "lexicon.tbesg[0].columns.gloss=to wash (K_TBESG_ESTRONG)",
+       "tier": "REPORTED",
+       "src": "C:TBESG"
+      },
+      {
+       "row": "sbl:Rev.1.5:23",
+       "field": "parse_code=V- -AAPDSM-",
+       "tier": "REPORTED",
+       "src": "B:87-Re-morphgnt.txt"
+      },
+      {
+       "row": "sbl:Rev.1.5:23",
+       "field": "lemma",
+       "tier": "REPORTED",
+       "src": "B:87-Re-morphgnt.txt"
+      }
+     ],
+     "verdict": "HOLDS",
+     "finding_id": null
+    }
+   ]
+  },
+  {
+   "row_id": "W1-003",
+   "checks": [
+    {
+     "step": "1 Splices",
+     "result": "16 Greek runs in the row's string fields, each an exact substring of the verse line it cites (inline rp:/sbl: token or the refs entry's own token) in Rev_rp.txt or Rev_sbl.txt; 0 failures, 0 uncited runs (work/gen.py collate_row)."
+    },
+    {
+     "step": "2 Witness differences (rule 10; C6)",
+     "result": "1:7 is neither a sign verse nor a difference verse TRUE ('0 of 1'; skeletons equal though the punctuation and one accent differ). Far-side quotations at 1:6 (the amen) and 1:8 are contiguous and unsigned in SBLGNT; SBLGNT 1:8 sets a comma inside the speech formula, which changes no word. No disclosure is owed."
+    },
+    {
+     "step": "3 Numbering and the standing clause (rules 1 and 11; C5, C10)",
+     "result": "Span and every rp:/sbl:/web: token name verses of 1:1-2:1 on the WEB face at offset zero; no token at 12:18 and the row touches neither 12:17 nor 13:1, so rule 11 does not apply (citation_sweep.py GREEN, 0 zone_ref_warns)."
+    },
+    {
+     "step": "4 The seam in Greek, from both sides",
+     "result": "Onset 1:6/1:7: an amen and full stop before; asyndeton and a third-person verb after. Close 1:7/1:8: 1:7 ends on the double affirmation (rp:Rev.1.7:23-24) and a full stop; 1:8 opens asyndetically with the first-person pronoun and verb (rp:Rev.1.8:0, rp:Rev.1.8:1) and carries a speech formula with a nominative subject. The Greek bears both seams; nothing in the Greek of 1:7 names its speaker, as the row says."
+    },
+    {
+     "step": "5 Marks in both directions (rule 9; C8)",
+     "result": "Claims tested: no RP pilcrow at 1:7 TRUE; RP pilcrow at 1:8 TRUE; no SBLGNT sign at 1:7 TRUE; WEB footnote count at 1:7 is 1 TRUE. Disclosure set (1:7; verse after 1:8) complete, direction first-verse."
+    },
+    {
+     "step": "6 The versional face (rules 10 and 13)",
+     "result": "rev_web_departures.v1.json lists 9 departure verses and none lies in 1:1-2:1 (work/s2.py: 0 hits), so no WEB person, number or speaker departure touches this row; the row quotes no WEB words; the speaker is written 'contested (John or God)' with a quoted RP signal, as rule 7 requires."
+    },
+    {
+     "step": "7 Tiers on Greek claims (rule 3; C9)",
+     "result": "Entry [3] of boundary_evidence_refs gives a grammatical label and the speech formula the tier EXTRACTED from the device inventory, which records neither: finding L2-W1-003. Elsewhere the same label is INFERRED. The allusion sentence is REPORTED with 'extent not measured', as rule 8 requires."
+    },
+    {
+     "step": "8 Layer re-check (F-03)",
+     "result": "5 claims re-checked, all HOLDS: first-person pronoun and verb at 1:8; third-person verbs at 1:7 (rp:Rev.1.7:1, :6, :13, :15) and no first-person token in the verse; the verb of 1:7 and the participle of 1:8 share lemma and Strong's number (G2064, glossed 'to come/go'); the pronoun of 1:6 is first person plural in the RP decode. The attention word rp:Rev.1.7:0 is a verb form in RP's parsing and a particle in SBLGNT's (end_review); no claim rests on it."
+    }
+   ],
+   "layer_recheck": [
+    {
+     "claim": {
+      "field": "boundary_rationale",
+      "text": "1:8 turns to the first person, Ἐγώ εἰμι τὸ Ἄλφα καὶ τὸ Ὦ (rp:Rev.1.8)"
+     },
+     "tokens": [
+      "rp:Rev.1.8:0",
+      "rp:Rev.1.8:1"
+     ],
+     "layer_rows": [
+      {
+       "row": "rp:Rev.1.8:0",
+       "field": "parse_code=P-1NS",
+       "tier": "REPORTED",
+       "src": "A:REV.csv"
+      },
+      {
+       "row": "sbl:Rev.1.8:0",
+       "field": "parse_code=RP ----NS--",
+       "tier": "REPORTED",
+       "src": "B:87-Re-morphgnt.txt"
+      },
+      {
+       "row": "rp:Rev.1.8:1",
+       "field": "parse_code=V-PAI-1S",
+       "tier": "REPORTED",
+       "src": "A:REV.csv"
+      },
+      {
+       "row": "sbl:Rev.1.8:1",
+       "field": "parse_code=V- 1PAI-S--",
+       "tier": "REPORTED",
+       "src": "B:87-Re-morphgnt.txt"
+      }
+     ],
+     "verdict": "HOLDS",
+     "finding_id": null
+    },
+    {
+     "claim": {
+      "field": "boundary_rationale",
+      "text": "though the verse speaks of a third person"
+     },
+     "tokens": [
+      "rp:Rev.1.7:1",
+      "rp:Rev.1.7:6",
+      "rp:Rev.1.7:7"
+     ],
+     "layer_rows": [
+      {
+       "row": "rp:Rev.1.7:1",
+       "field": "parse_code=V-PNI-3S",
+       "tier": "REPORTED",
+       "src": "A:REV.csv"
+      },
+      {
+       "row": "sbl:Rev.1.7:1",
+       "field": "parse_code=V- 3PMI-S--",
+       "tier": "REPORTED",
+       "src": "B:87-Re-morphgnt.txt"
+      },
+      {
+       "row": "rp:Rev.1.7:6",
+       "field": "parse_code=V-FDI-3S",
+       "tier": "REPORTED",
+       "src": "A:REV.csv"
+      },
+      {
+       "row": "sbl:Rev.1.7:6",
+       "field": "parse_code=V- 3FMI-S--",
+       "tier": "REPORTED",
+       "src": "B:87-Re-morphgnt.txt"
+      },
+      {
+       "row": "rp:Rev.1.7:7",
+       "field": "parse_code=P-ASM",
+       "tier": "REPORTED",
+       "src": "A:REV.csv"
+      },
+      {
+       "row": "sbl:Rev.1.7:7",
+       "field": "parse_code=RP ----ASM-",
+       "tier": "REPORTED",
+       "src": "B:87-Re-morphgnt.txt"
+      }
+     ],
+     "verdict": "HOLDS",
+     "finding_id": null
+    },
+    {
+     "claim": {
+      "field": "strongest_rejected_alternative",
+      "text": "their shared verb of coming would favour, ἔρχεται (rp:Rev.1.7) beside ὁ ἐρχόμενος (rp:Rev.1.8) (INFERRED)"
+     },
+     "tokens": [
+      "rp:Rev.1.7:1",
+      "rp:Rev.1.8:18"
+     ],
+     "layer_rows": [
+      {
+       "row": "rp:Rev.1.7:1",
+       "field": "lemma",
+       "tier": "REPORTED",
+       "src": "C:TBESG"
+      },
+      {
+       "row": "rp:Rev.1.8:18",
+       "field": "lemma",
+       "tier": "REPORTED",
+       "src": "C:TBESG"
+      },
+      {
+       "row": "rp:Rev.1.7:1",
+       "field": "strongs=[\"G2064\"]",
+       "tier": "REPORTED",
+       "src": "A:REV.csv"
+      },
+      {
+       "row": "rp:Rev.1.8:18",
+       "field": "strongs=[\"G2064\"]",
+       "tier": "REPORTED",
+       "src": "A:REV.csv"
+      },
+      {
+       "row": "G2064",
+       "field": "lexicon.tbesg[0].columns.gloss=to come/go (K_TBESG_ESTRONG)",
+       "tier": "REPORTED",
+       "src": "C:TBESG"
+      }
+     ],
+     "verdict": "HOLDS",
+     "finding_id": null
+    },
+    {
+     "claim": {
+      "field": "device_notes",
+      "text": "the doxology, which speaks in the first person plural, ἡμᾶς (rp:Rev.1.6) (INFERRED)"
+     },
+     "tokens": [
+      "rp:Rev.1.6:2"
+     ],
+     "layer_rows": [
+      {
+       "row": "rp:Rev.1.6:2",
+       "field": "parse_code=P-1AP",
+       "tier": "REPORTED",
+       "src": "A:REV.csv"
+      },
+      {
+       "row": "sbl:Rev.1.6:2",
+       "field": "parse_code=RP ----AP--",
+       "tier": "REPORTED",
+       "src": "B:87-Re-morphgnt.txt"
+      },
+      {
+       "row": "rp:Rev.1.6:2",
+       "field": "parse_decoded=Personal pronoun 1st Accusative Plural",
+       "tier": "REPORTED",
+       "src": "C:TEGMC"
+      }
+     ],
+     "verdict": "HOLDS",
+     "finding_id": null
+    },
+    {
+     "claim": {
+      "field": "device_notes",
+      "text": "heads the verse with no speech formula and no first-person self-naming"
+     },
+     "tokens": [
+      "rp:Rev.1.7:0",
+      "rp:Rev.1.7:1",
+      "rp:Rev.1.7:6",
+      "rp:Rev.1.7:13",
+      "rp:Rev.1.7:15"
+     ],
+     "layer_rows": [
+      {
+       "row": "rp:Rev.1.7:0",
+       "field": "parse_code=V-2AMM-2S",
+       "tier": "REPORTED",
+       "src": "A:REV.csv"
+      },
+      {
+       "row": "rp:Rev.1.7:1",
+       "field": "parse_code=V-PNI-3S",
+       "tier": "REPORTED",
+       "src": "A:REV.csv"
+      },
+      {
+       "row": "rp:Rev.1.7:6",
+       "field": "parse_code=V-FDI-3S",
+       "tier": "REPORTED",
+       "src": "A:REV.csv"
+      },
+      {
+       "row": "rp:Rev.1.7:13",
+       "field": "parse_code=V-AAI-3P",
+       "tier": "REPORTED",
+       "src": "A:REV.csv"
+      },
+      {
+       "row": "rp:Rev.1.7:15",
+       "field": "parse_code=V-FDI-3P",
+       "tier": "REPORTED",
+       "src": "A:REV.csv"
+      },
+      {
+       "row": "sbl:Rev.1.7:0",
+       "field": "parse_code=X- --------",
+       "tier": "REPORTED",
+       "src": "B:87-Re-morphgnt.txt"
+      }
+     ],
+     "verdict": "HOLDS",
+     "finding_id": null
+    }
+   ]
+  },
+  {
+   "row_id": "W1-004",
+   "checks": [
+    {
+     "step": "1 Splices",
+     "result": "14 Greek runs in the row's string fields, each an exact substring of the verse line it cites (inline rp:/sbl: token or the refs entry's own token) in Rev_rp.txt or Rev_sbl.txt; 0 failures, 0 uncited runs (work/gen.py collate_row)."
+    },
+    {
+     "step": "2 Witness differences (rule 10; C6)",
+     "result": "1:8 is neither a sign verse nor a difference verse TRUE. Far-side quotations at 1:7 and 1:9 (words 0-1 of 1:9, a difference verse) are contiguous and unsigned in SBLGNT; the four signed sites of SBLGNT 1:9 lie later in the verse. No disclosure is owed."
+    },
+    {
+     "step": "3 Numbering and the standing clause (rules 1 and 11; C5, C10)",
+     "result": "Span and every rp:/sbl:/web: token name verses of 1:1-2:1 on the WEB face at offset zero; no token at 12:18 and the row touches neither 12:17 nor 13:1, so rule 11 does not apply (citation_sweep.py GREEN, 0 zone_ref_warns)."
+    },
+    {
+     "step": "4 The seam in Greek, from both sides",
+     "result": "Onset 1:7/1:8 as for W1-003. Close 1:8/1:9: 1:8 ends on a nominative title and a full stop; 1:9 opens asyndetically with the first-person pronoun and the seer's name (rp:Rev.1.9:0-1) and a first-person aorist (rp:Rev.1.9:17). Both verses begin with the same pronoun, so the change of speaker rests on the name and on the speech formula inside 1:8, which is what the row cites. The Greek bears the seam."
+    },
+    {
+     "step": "5 Marks in both directions (rule 9; C8)",
+     "result": "Claims tested: RP pilcrow at 1:8 and at 1:9 TRUE; no SBLGNT sign at 1:8 TRUE; WEB footnote count at 1:8 is 2 TRUE. The row reads the 1:8 mark as dividing 1:7 from 1:8 and not as evidence on 1:8/1:9: the right direction. The strategy's §5 'against' cell for P03 does name the 1:8 pilcrow (line 159)."
+    },
+    {
+     "step": "6 The versional face (rules 10 and 13)",
+     "result": "rev_web_departures.v1.json lists 9 departure verses and none lies in 1:1-2:1 (work/s2.py: 0 hits), so no WEB person, number or speaker departure touches this row; the row quotes no WEB words. Speaker 'God' rests on the quoted RP speech formula, whose subject nouns are nominative in both parsings."
+    },
+    {
+     "step": "7 Tiers on Greek claims (rule 3; C9)",
+     "result": "Device and mark facts EXTRACTED with files named; speaker and grammar INFERRED; ALPHA_OMEGA at 21:6 and 22:13 TRUE (ALPHA_OMEGA_PAIRS). No tier above its evidence."
+    },
+    {
+     "step": "8 Layer re-check (F-03)",
+     "result": "6 claims re-checked, all HOLDS: first person at 1:8; the formula's verb third person singular of the lemma glossed 'to say' with two nominative nouns (both twins read; they agree); third-person verbs at 1:7; first-person pronoun and first-person aorist at 1:9; shared lemma of the two coming-words."
+    }
+   ],
+   "layer_recheck": [
+    {
+     "claim": {
+      "field": "boundary_rationale",
+      "text": "1:8 opens in the first person, Ἐγώ εἰμι τὸ Ἄλφα καὶ τὸ Ὦ (rp:Rev.1.8)"
+     },
+     "tokens": [
+      "rp:Rev.1.8:0",
+      "rp:Rev.1.8:1"
+     ],
+     "layer_rows": [
+      {
+       "row": "rp:Rev.1.8:0",
+       "field": "parse_code=P-1NS",
+       "tier": "REPORTED",
+       "src": "A:REV.csv"
+      },
+      {
+       "row": "sbl:Rev.1.8:0",
+       "field": "parse_code=RP ----NS--",
+       "tier": "REPORTED",
+       "src": "B:87-Re-morphgnt.txt"
+      },
+      {
+       "row": "rp:Rev.1.8:1",
+       "field": "parse_code=V-PAI-1S",
+       "tier": "REPORTED",
+       "src": "A:REV.csv"
+      },
+      {
+       "row": "sbl:Rev.1.8:1",
+       "field": "parse_code=V- 1PAI-S--",
+       "tier": "REPORTED",
+       "src": "B:87-Re-morphgnt.txt"
+      }
+     ],
+     "verdict": "HOLDS",
+     "finding_id": null
+    },
+    {
+     "claim": {
+      "field": "boundary_rationale",
+      "text": "It names its speaker inside the verse with λέγει κύριος ὁ θεός (rp:Rev.1.8), a speech formula (INFERRED)"
+     },
+     "tokens": [
+      "rp:Rev.1.8:7",
+      "rp:Rev.1.8:8",
+      "rp:Rev.1.8:10"
+     ],
+     "layer_rows": [
+      {
+       "row": "rp:Rev.1.8:7",
+       "field": "parse_code=V-PAI-3S",
+       "tier": "REPORTED",
+       "src": "A:REV.csv"
+      },
+      {
+       "row": "sbl:Rev.1.8:7",
+       "field": "parse_code=V- 3PAI-S--",
+       "tier": "REPORTED",
+       "src": "B:87-Re-morphgnt.txt"
+      },
+      {
+       "row": "rp:Rev.1.8:8",
+       "field": "parse_code=N-NSM",
+       "tier": "REPORTED",
+       "src": "A:REV.csv"
+      },
+      {
+       "row": "sbl:Rev.1.8:8",
+       "field": "parse_code=N- ----NSM-",
+       "tier": "REPORTED",
+       "src": "B:87-Re-morphgnt.txt"
+      },
+      {
+       "row": "rp:Rev.1.8:10",
+       "field": "parse_code=N-NSM",
+       "tier": "REPORTED",
+       "src": "A:REV.csv"
+      },
+      {
+       "row": "sbl:Rev.1.8:10",
+       "field": "parse_code=N- ----NSM-",
+       "tier": "REPORTED",
+       "src": "B:87-Re-morphgnt.txt"
+      },
+      {
+       "row": "G3004",
+       "field": "lexicon.tbesg[0].columns.gloss=to say (K_TBESG_ESTRONG)",
+       "tier": "REPORTED",
+       "src": "C:TBESG"
+      }
+     ],
+     "verdict": "HOLDS",
+     "finding_id": null
+    },
+    {
+     "claim": {
+      "field": "boundary_rationale",
+      "text": "speaks of its subject in the third person (INFERRED)"
+     },
+     "tokens": [
+      "rp:Rev.1.7:1",
+      "rp:Rev.1.7:6"
+     ],
+     "layer_rows": [
+      {
+       "row": "rp:Rev.1.7:1",
+       "field": "parse_code=V-PNI-3S",
+       "tier": "REPORTED",
+       "src": "A:REV.csv"
+      },
+      {
+       "row": "sbl:Rev.1.7:1",
+       "field": "parse_code=V- 3PMI-S--",
+       "tier": "REPORTED",
+       "src": "B:87-Re-morphgnt.txt"
+      },
+      {
+       "row": "rp:Rev.1.7:6",
+       "field": "parse_code=V-FDI-3S",
+       "tier": "REPORTED",
+       "src": "A:REV.csv"
+      },
+      {
+       "row": "sbl:Rev.1.7:6",
+       "field": "parse_code=V- 3FMI-S--",
+       "tier": "REPORTED",
+       "src": "B:87-Re-morphgnt.txt"
+      }
+     ],
+     "verdict": "HOLDS",
+     "finding_id": null
+    },
+    {
+     "claim": {
+      "field": "boundary_rationale",
+      "text": "That is a new first-person self-naming that begins narrative"
+     },
+     "tokens": [
+      "rp:Rev.1.9:0",
+      "rp:Rev.1.9:17"
+     ],
+     "layer_rows": [
+      {
+       "row": "rp:Rev.1.9:0",
+       "field": "parse_code=P-1NS",
+       "tier": "REPORTED",
+       "src": "A:REV.csv"
+      },
+      {
+       "row": "sbl:Rev.1.9:0",
+       "field": "parse_code=RP ----NS--",
+       "tier": "REPORTED",
+       "src": "B:87-Re-morphgnt.txt"
+      },
+      {
+       "row": "rp:Rev.1.9:17",
+       "field": "parse_code=V-2ADI-1S",
+       "tier": "REPORTED",
+       "src": "A:REV.csv"
+      },
+      {
+       "row": "sbl:Rev.1.9:16",
+       "field": "parse_code=V- 1AMI-S--",
+       "tier": "REPORTED",
+       "src": "B:87-Re-morphgnt.txt"
+      },
+      {
+       "row": "rp:Rev.1.9:0",
+       "field": "parse_decoded=Personal pronoun 1st Nominative Singular",
+       "tier": "REPORTED",
+       "src": "C:TEGMC"
+      }
+     ],
+     "verdict": "HOLDS",
+     "finding_id": null
+    },
+    {
+     "claim": {
+      "field": "strongest_rejected_alternative",
+      "text": "1:8 changes the grammatical person"
+     },
+     "tokens": [
+      "rp:Rev.1.7:1",
+      "rp:Rev.1.8:1"
+     ],
+     "layer_rows": [
+      {
+       "row": "rp:Rev.1.7:1",
+       "field": "parse_code=V-PNI-3S",
+       "tier": "REPORTED",
+       "src": "A:REV.csv"
+      },
+      {
+       "row": "sbl:Rev.1.7:1",
+       "field": "parse_code=V- 3PMI-S--",
+       "tier": "REPORTED",
+       "src": "B:87-Re-morphgnt.txt"
+      },
+      {
+       "row": "rp:Rev.1.8:1",
+       "field": "parse_code=V-PAI-1S",
+       "tier": "REPORTED",
+       "src": "A:REV.csv"
+      },
+      {
+       "row": "sbl:Rev.1.8:1",
+       "field": "parse_code=V- 1PAI-S--",
+       "tier": "REPORTED",
+       "src": "B:87-Re-morphgnt.txt"
+      }
+     ],
+     "verdict": "HOLDS",
+     "finding_id": null
+    },
+    {
+     "claim": {
+      "field": "strongest_rejected_alternative",
+      "text": "joined by the verb of coming, ἔρχεται (rp:Rev.1.7) beside ὁ ἐρχόμενος (rp:Rev.1.8) (INFERRED)"
+     },
+     "tokens": [
+      "rp:Rev.1.7:1",
+      "rp:Rev.1.8:18"
+     ],
+     "layer_rows": [
+      {
+       "row": "rp:Rev.1.7:1",
+       "field": "lemma",
+       "tier": "REPORTED",
+       "src": "C:TBESG"
+      },
+      {
+       "row": "rp:Rev.1.8:18",
+       "field": "lemma",
+       "tier": "REPORTED",
+       "src": "C:TBESG"
+      },
+      {
+       "row": "G2064",
+       "field": "lexicon.tbesg[0].columns.gloss=to come/go (K_TBESG_ESTRONG)",
+       "tier": "REPORTED",
+       "src": "C:TBESG"
+      }
+     ],
+     "verdict": "HOLDS",
+     "finding_id": null
+    }
+   ]
+  },
+  {
+   "row_id": "W1-005",
+   "checks": [
+    {
+     "step": "1 Splices",
+     "result": "19 Greek runs in the row's string fields, each an exact substring of the verse line it cites (inline rp:/sbl: token or the refs entry's own token) in Rev_rp.txt or Rev_sbl.txt; 0 failures, 0 uncited runs (work/gen.py collate_row)."
+    },
+    {
+     "step": "2 Witness differences (rule 10; C6)",
+     "result": "Sign verses 1:9, 1:10 TRUE (1:11 has none); difference verses 1:9, 1:10 TRUE. The one RP quotation not contiguous in SBLGNT (1:10 words 9-11, a word-order difference inside SBLGNT's sign pair) is disclosed with SBLGNT's signed wording. Seam-evidence quotations at 1:9 (words 0-1, 17-20), 1:10 (0-2, 7-8), 1:11 and 1:12 (words 2-5, after the adverb SBLGNT lacks) are contiguous and unsigned in SBLGNT. Duty met."
+    },
+    {
+     "step": "3 Numbering and the standing clause (rules 1 and 11; C5, C10)",
+     "result": "Span and every rp:/sbl:/web: token name verses of 1:1-2:1 on the WEB face at offset zero; no token at 12:18 and the row touches neither 12:17 nor 13:1, so rule 11 does not apply (citation_sweep.py GREEN, 0 zone_ref_warns)."
+    },
+    {
+     "step": "4 The seam in Greek, from both sides",
+     "result": "Onset 1:8/1:9 as for W1-004; the Greek bears it. Close 1:11/1:12: 1:11 ends the quoted command on the seventh city name and a full stop in both witnesses; 1:12 opens with the connective rp:Rev.1.12:0, RP's adverb rp:Rev.1.12:1 (no twin; SBLGNT lacks it) and a first-person aorist whose object is the voice of 1:10 (rp:Rev.1.12:5, accusative in both parsings). The Greek is neutral to weakly bearing: speech ends and narrative resumes, but the connective and the repeated noun tie 1:12 back, as the row says."
+    },
+    {
+     "step": "5 Marks in both directions (rule 9; C8)",
+     "result": "Claims tested: RP pilcrow at 1:9 TRUE; no RP pilcrow at 1:10, 1:11, 1:12 TRUE; SBLGNT signs at 1:9 (4) and 1:10 (pair) TRUE. Disclosure set complete, direction first-verse. The row uses the lack of a pilcrow at 1:12 as evidence against its own close: finding L2-W1-004."
+    },
+    {
+     "step": "6 The versional face (rules 10 and 13)",
+     "result": "rev_web_departures.v1.json lists 9 departure verses and none lies in 1:1-2:1 (work/s2.py: 0 hits), so no WEB person, number or speaker departure touches this row; the row quotes no WEB words."
+    },
+    {
+     "step": "7 Tiers on Greek claims (rule 3; C9)",
+     "result": "Inventory facts EXTRACTED (en_pneumati's family is 'vision' TRUE; EN_PNEUMATI and AUDITION pairs at 1:10 TRUE; GRAPSON at 1:11 TRUE; 1:10 is not in cal_no_onset verses_web TRUE); grammar INFERRED. No tier above its evidence."
+    },
+    {
+     "step": "8 Layer re-check (F-03)",
+     "result": "5 claims re-checked, all HOLDS: first-person aorists at 1:9 and 1:12; the participle heading 1:11 is of the lemma glossed 'to say' in both editions; the noun of 1:12 is accusative in both parsings (that it is the verb's object is the row's reading); the verb of seeing at 1:12 is first person, lemma glossed 'to see'."
+    }
+   ],
+   "layer_recheck": [
+    {
+     "claim": {
+      "field": "boundary_rationale",
+      "text": "A first-person narrative verb follows in the same verse, ἐγενόμην ἐν τῇ νήσῳ (rp:Rev.1.9) (INFERRED)"
+     },
+     "tokens": [
+      "rp:Rev.1.9:17"
+     ],
+     "layer_rows": [
+      {
+       "row": "rp:Rev.1.9:17",
+       "field": "parse_code=V-2ADI-1S",
+       "tier": "REPORTED",
+       "src": "A:REV.csv"
+      },
+      {
+       "row": "sbl:Rev.1.9:16",
+       "field": "parse_code=V- 1AMI-S--",
+       "tier": "REPORTED",
+       "src": "B:87-Re-morphgnt.txt"
+      }
+     ],
+     "verdict": "HOLDS",
+     "finding_id": null
+    },
+    {
+     "claim": {
+      "field": "boundary_rationale",
+      "text": "speech opens at 1:11 with the legein form λεγούσης (rp:Rev.1.11) (INFERRED)"
+     },
+     "tokens": [
+      "rp:Rev.1.11:0"
+     ],
+     "layer_rows": [
+      {
+       "row": "rp:Rev.1.11:0",
+       "field": "parse_code=V-PAP-GSF",
+       "tier": "REPORTED",
+       "src": "A:REV.csv"
+      },
+      {
+       "row": "sbl:Rev.1.11:0",
+       "field": "parse_code=V- -PAPGSF-",
+       "tier": "REPORTED",
+       "src": "B:87-Re-morphgnt.txt"
+      },
+      {
+       "row": "rp:Rev.1.11:0",
+       "field": "lemma",
+       "tier": "REPORTED",
+       "src": "C:TBESG"
+      },
+      {
+       "row": "sbl:Rev.1.11:0",
+       "field": "lemma",
+       "tier": "REPORTED",
+       "src": "B:87-Re-morphgnt.txt"
+      },
+      {
+       "row": "G3004",
+       "field": "lexicon.tbesg[0].columns.gloss=to say (K_TBESG_ESTRONG)",
+       "tier": "REPORTED",
+       "src": "C:TBESG"
+      }
+     ],
+     "verdict": "HOLDS",
+     "finding_id": null
+    },
+    {
+     "claim": {
+      "field": "boundary_rationale",
+      "text": "1:12 returns to first-person narrative, ἐπέστρεψα βλέπειν τὴν φωνὴν (rp:Rev.1.12)"
+     },
+     "tokens": [
+      "rp:Rev.1.12:2"
+     ],
+     "layer_rows": [
+      {
+       "row": "rp:Rev.1.12:2",
+       "field": "parse_code=V-AAI-1S",
+       "tier": "REPORTED",
+       "src": "A:REV.csv"
+      },
+      {
+       "row": "sbl:Rev.1.12:1",
+       "field": "parse_code=V- 1AAI-S--",
+       "tier": "REPORTED",
+       "src": "B:87-Re-morphgnt.txt"
+      }
+     ],
+     "verdict": "HOLDS",
+     "finding_id": null
+    },
+    {
+     "claim": {
+      "field": "boundary_rationale",
+      "text": "the voice of 1:10 stays the object of the verb at 1:12"
+     },
+     "tokens": [
+      "rp:Rev.1.10:9",
+      "rp:Rev.1.12:5"
+     ],
+     "layer_rows": [
+      {
+       "row": "rp:Rev.1.10:9",
+       "field": "parse_code=N-ASF",
+       "tier": "REPORTED",
+       "src": "A:REV.csv"
+      },
+      {
+       "row": "rp:Rev.1.12:5",
+       "field": "parse_code=N-ASF",
+       "tier": "REPORTED",
+       "src": "A:REV.csv"
+      },
+      {
+       "row": "sbl:Rev.1.12:4",
+       "field": "parse_code=N- ----ASF-",
+       "tier": "REPORTED",
+       "src": "B:87-Re-morphgnt.txt"
+      },
+      {
+       "row": "rp:Rev.1.12:5",
+       "field": "lemma",
+       "tier": "REPORTED",
+       "src": "C:TBESG"
+      },
+      {
+       "row": "G5456",
+       "field": "lexicon.tbesg[0].columns.gloss=voice/sound: voice (K_TBESG_ESTRONG)",
+       "tier": "REPORTED",
+       "src": "C:TBESG"
+      }
+     ],
+     "verdict": "HOLDS",
+     "finding_id": null
+    },
+    {
+     "claim": {
+      "field": "strongest_rejected_alternative",
+      "text": "the report turns there to sight, ἐπιστρέψας εἶδον (rp:Rev.1.12) (INFERRED)"
+     },
+     "tokens": [
+      "rp:Rev.1.12:11",
+      "rp:Rev.1.12:12"
+     ],
+     "layer_rows": [
+      {
+       "row": "rp:Rev.1.12:11",
+       "field": "parse_code=V-AAP-NSM",
+       "tier": "REPORTED",
+       "src": "A:REV.csv"
+      },
+      {
+       "row": "sbl:Rev.1.12:10",
+       "field": "parse_code=V- -AAPNSM-",
+       "tier": "REPORTED",
+       "src": "B:87-Re-morphgnt.txt"
+      },
+      {
+       "row": "rp:Rev.1.12:12",
+       "field": "parse_code=V-2AAI-1S",
+       "tier": "REPORTED",
+       "src": "A:REV.csv"
+      },
+      {
+       "row": "sbl:Rev.1.12:11",
+       "field": "parse_code=V- 1AAI-S--",
+       "tier": "REPORTED",
+       "src": "B:87-Re-morphgnt.txt"
+      },
+      {
+       "row": "rp:Rev.1.12:12",
+       "field": "lemma",
+       "tier": "REPORTED",
+       "src": "C:TBESG"
+      },
+      {
+       "row": "G3708",
+       "field": "lexicon.tbesg[0].columns.gloss=to see: see (K_TBESG_ESTRONG)",
+       "tier": "REPORTED",
+       "src": "C:TBESG"
+      }
+     ],
+     "verdict": "HOLDS",
+     "finding_id": null
+    }
+   ]
+  },
+  {
+   "row_id": "W1-006",
+   "checks": [
+    {
+     "step": "1 Splices",
+     "result": "18 Greek runs in the row's string fields, each an exact substring of the verse line it cites (inline rp:/sbl: token or the refs entry's own token) in Rev_rp.txt or Rev_sbl.txt; 0 failures, 0 uncited runs (work/gen.py collate_row)."
+    },
+    {
+     "step": "2 Witness differences (rule 10; C6)",
+     "result": "Sign verses 1:12, 1:13, 1:15, 1:16 TRUE (1:14 has none); difference verses the same four TRUE. The two RP quotations not contiguous in SBLGNT (1:12 words 0-2 with RP's adverb; 1:13 words 6-8 with the dative noun) are disclosed with SBLGNT's signed wording. Seam-evidence quotations at 1:12 (2-5, 11-15), 1:16 (22-29) and 1:17 are contiguous and unsigned in SBLGNT. The differences at 1:15 and 1:16 are listed as locations and no RP word is quoted at them. Duty met."
+    },
+    {
+     "step": "3 Numbering and the standing clause (rules 1 and 11; C5, C10)",
+     "result": "Span and every rp:/sbl:/web: token name verses of 1:1-2:1 on the WEB face at offset zero; no token at 12:18 and the row touches neither 12:17 nor 13:1, so rule 11 does not apply (citation_sweep.py GREEN, 0 zone_ref_warns)."
+    },
+    {
+     "step": "4 The seam in Greek, from both sides",
+     "result": "Onset 1:11/1:12 as for W1-005: neutral to weakly bearing. Close 1:16/1:17: 1:16 ends a comparison clause on a full stop in both witnesses; 1:17 opens with the connective, a temporal word (rp:Rev.1.17:1) and two first-person aorists (rp:Rev.1.17:2, :4), the first taking a pronoun that refers back to the figure. The Greek is neutral to weakly bearing: a new narrative step, joined by the connective and the anaphoric pronoun."
+    },
+    {
+     "step": "5 Marks in both directions (rule 9; C8)",
+     "result": "Claims tested: no RP pilcrow at 1:12 through 1:17 TRUE; SBLGNT signs at 1:12 (1), 1:13 (2), 1:15 (1), 1:16 (pair) TRUE; no VISION pair at 1:12 TRUE (1:12 is only in eidon_any, family vision_control). Disclosure set complete. The confidence sentence leans on the lack of RP marks (see finding L2-W1-004)."
+    },
+    {
+     "step": "6 The versional face (rules 10 and 13)",
+     "result": "rev_web_departures.v1.json lists 9 departure verses and none lies in 1:1-2:1 (work/s2.py: 0 hits), so no WEB person, number or speaker departure touches this row; the WEB words quoted for 1:13 are found in Rev_web_clean.txt 1:13 and are used to name the figure, not as Greek evidence; RP's wording there is quoted and SBLGNT's disclosed. (Measured, outside any claim of the row: the WEB of 1:13 has no numeral with the lamp stands, where RP words 3-5 have one and SBLGNT, at a sign, has none.)"
+    },
+    {
+     "step": "7 Tiers on Greek claims (rule 3; C9)",
+     "result": "Grammar labels INFERRED, with the row's own note that no morphology layer was staged when it was written; witness readings EXTRACTED. The 'difference of case' is INFERRED in the row and REPORTED in the layer: lower, never higher."
+    },
+    {
+     "step": "8 Layer re-check (F-03)",
+     "result": "6 claims re-checked: 5 HOLDS (two first-person aorists and a participle at 1:12; the temporal word and first-person aorists at 1:17; the speech participle at 1:17; the word SBLGNT lacks at 1:12 is an adverb glossed 'there'; dative in RP against accusative in SBLGNT at 1:13, same lemma), 1 CONFLICTS in part: 'in participles and verbless clauses' passes over the finite verb rp:Rev.1.16:25 (finding L2-W1-005). RP and SBLGNT label the voice of two perfect participles at 1:13 differently (passive, middle); no harmonisation is staged, so that is not counted."
+    }
+   ],
+   "layer_recheck": [
+    {
+     "claim": {
+      "field": "boundary_rationale",
+      "text": "1:12 opens with first-person narrative verbs, ἐπέστρεψα βλέπειν τὴν φωνὴν (rp:Rev.1.12) and ἐπιστρέψας εἶδον ἑπτὰ λυχνίας χρυσᾶς (rp:Rev.1.12), and the report turns from hearing to seeing (INFERRED)"
+     },
+     "tokens": [
+      "rp:Rev.1.12:2",
+      "rp:Rev.1.12:11",
+      "rp:Rev.1.12:12"
+     ],
+     "layer_rows": [
+      {
+       "row": "rp:Rev.1.12:2",
+       "field": "parse_code=V-AAI-1S",
+       "tier": "REPORTED",
+       "src": "A:REV.csv"
+      },
+      {
+       "row": "sbl:Rev.1.12:1",
+       "field": "parse_code=V- 1AAI-S--",
+       "tier": "REPORTED",
+       "src": "B:87-Re-morphgnt.txt"
+      },
+      {
+       "row": "rp:Rev.1.12:11",
+       "field": "parse_code=V-AAP-NSM",
+       "tier": "REPORTED",
+       "src": "A:REV.csv"
+      },
+      {
+       "row": "sbl:Rev.1.12:10",
+       "field": "parse_code=V- -AAPNSM-",
+       "tier": "REPORTED",
+       "src": "B:87-Re-morphgnt.txt"
+      },
+      {
+       "row": "rp:Rev.1.12:12",
+       "field": "parse_code=V-2AAI-1S",
+       "tier": "REPORTED",
+       "src": "A:REV.csv"
+      },
+      {
+       "row": "sbl:Rev.1.12:11",
+       "field": "parse_code=V- 1AAI-S--",
+       "tier": "REPORTED",
+       "src": "B:87-Re-morphgnt.txt"
+      }
+     ],
+     "verdict": "HOLDS",
+     "finding_id": null
+    },
+    {
+     "claim": {
+      "field": "boundary_rationale",
+      "text": "in participles and verbless clauses, and the next first-person finite verb stands at 1:17 (INFERRED)"
+     },
+     "tokens": [
+      "rp:Rev.1.13:9",
+      "rp:Rev.1.13:12",
+      "rp:Rev.1.15:9",
+      "rp:Rev.1.16:1",
+      "rp:Rev.1.16:17",
+      "rp:Rev.1.16:25",
+      "rp:Rev.1.17:2"
+     ],
+     "layer_rows": [
+      {
+       "row": "rp:Rev.1.13:9",
+       "field": "parse_code=V-RMP-ASM",
+       "tier": "REPORTED",
+       "src": "A:REV.csv"
+      },
+      {
+       "row": "rp:Rev.1.13:12",
+       "field": "parse_code=V-RPP-ASM",
+       "tier": "REPORTED",
+       "src": "A:REV.csv"
+      },
+      {
+       "row": "rp:Rev.1.15:9",
+       "field": "parse_code=V-RPP-NPM",
+       "tier": "REPORTED",
+       "src": "A:REV.csv"
+      },
+      {
+       "row": "rp:Rev.1.16:1",
+       "field": "parse_code=V-PAP-NSM",
+       "tier": "REPORTED",
+       "src": "A:REV.csv"
+      },
+      {
+       "row": "rp:Rev.1.16:17",
+       "field": "parse_code=V-PNP-NSF",
+       "tier": "REPORTED",
+       "src": "A:REV.csv"
+      },
+      {
+       "row": "rp:Rev.1.16:25",
+       "field": "parse_code=V-PAI-3S",
+       "tier": "REPORTED",
+       "src": "A:REV.csv"
+      },
+      {
+       "row": "sbl:Rev.1.16:25",
+       "field": "parse_code=V- 3PAI-S--",
+       "tier": "REPORTED",
+       "src": "B:87-Re-morphgnt.txt"
+      },
+      {
+       "row": "rp:Rev.1.17:2",
+       "field": "parse_code=V-2AAI-1S",
+       "tier": "REPORTED",
+       "src": "A:REV.csv"
+      },
+      {
+       "row": "sbl:Rev.1.17:2",
+       "field": "parse_code=V- 1AAI-S--",
+       "tier": "REPORTED",
+       "src": "B:87-Re-morphgnt.txt"
+      }
+     ],
+     "verdict": "CONFLICTS",
+     "finding_id": "L2-W1-005"
+    },
+    {
+     "claim": {
+      "field": "boundary_rationale",
+      "text": "1:17 opens Καὶ ὅτε εἶδον αὐτόν, ἔπεσα (rp:Rev.1.17), a temporal clause and a first-person narrative verb of a new action (INFERRED)"
+     },
+     "tokens": [
+      "rp:Rev.1.17:1",
+      "rp:Rev.1.17:2",
+      "rp:Rev.1.17:4"
+     ],
+     "layer_rows": [
+      {
+       "row": "rp:Rev.1.17:1",
+       "field": "parse_code=ADV",
+       "tier": "REPORTED",
+       "src": "A:REV.csv"
+      },
+      {
+       "row": "sbl:Rev.1.17:1",
+       "field": "parse_code=C- --------",
+       "tier": "REPORTED",
+       "src": "B:87-Re-morphgnt.txt"
+      },
+      {
+       "row": "rp:Rev.1.17:2",
+       "field": "parse_code=V-2AAI-1S",
+       "tier": "REPORTED",
+       "src": "A:REV.csv"
+      },
+      {
+       "row": "sbl:Rev.1.17:2",
+       "field": "parse_code=V- 1AAI-S--",
+       "tier": "REPORTED",
+       "src": "B:87-Re-morphgnt.txt"
+      },
+      {
+       "row": "rp:Rev.1.17:4",
+       "field": "parse_code=V-2AAI-1S",
+       "tier": "REPORTED",
+       "src": "A:REV.csv"
+      },
+      {
+       "row": "sbl:Rev.1.17:4",
+       "field": "parse_code=V- 1AAI-S--",
+       "tier": "REPORTED",
+       "src": "B:87-Re-morphgnt.txt"
+      },
+      {
+       "row": "G3753",
+       "field": "lexicon.tbesg[0].columns.gloss=when (K_TBESG_ESTRONG)",
+       "tier": "REPORTED",
+       "src": "C:TBESG"
+      }
+     ],
+     "verdict": "HOLDS",
+     "finding_id": null
+    },
+    {
+     "claim": {
+      "field": "boundary_rationale",
+      "text": "speech then begins in that verse with λέγων (rp:Rev.1.17) (INFERRED)"
+     },
+     "tokens": [
+      "rp:Rev.1.17:18"
+     ],
+     "layer_rows": [
+      {
+       "row": "rp:Rev.1.17:18",
+       "field": "parse_code=V-PAP-NSM",
+       "tier": "REPORTED",
+       "src": "A:REV.csv"
+      },
+      {
+       "row": "sbl:Rev.1.17:18",
+       "field": "parse_code=V- -PAPNSM-",
+       "tier": "REPORTED",
+       "src": "B:87-Re-morphgnt.txt"
+      },
+      {
+       "row": "rp:Rev.1.17:18",
+       "field": "lemma",
+       "tier": "REPORTED",
+       "src": "C:TBESG"
+      },
+      {
+       "row": "G3004",
+       "field": "lexicon.tbesg[0].columns.gloss=to say (K_TBESG_ESTRONG)",
+       "tier": "REPORTED",
+       "src": "C:TBESG"
+      }
+     ],
+     "verdict": "HOLDS",
+     "finding_id": null
+    },
+    {
+     "claim": {
+      "field": "device_notes",
+      "text": "and SBLGNT prints ⸀Καὶ ἐπέστρεψα (sbl:Rev.1.12), without the adverb"
+     },
+     "tokens": [
+      "rp:Rev.1.12:1"
+     ],
+     "layer_rows": [
+      {
+       "row": "rp:Rev.1.12:1",
+       "field": "parse_code=ADV",
+       "tier": "REPORTED",
+       "src": "A:REV.csv"
+      },
+      {
+       "row": "rp:Rev.1.12:1",
+       "field": "parse_decoded=Adverb",
+       "tier": "REPORTED",
+       "src": "C:TEGMC"
+      },
+      {
+       "row": "G1563",
+       "field": "lexicon.tbesg[0].columns.gloss=there (K_TBESG_ESTRONG)",
+       "tier": "REPORTED",
+       "src": "C:TBESG"
+      }
+     ],
+     "verdict": "HOLDS",
+     "finding_id": null
+    },
+    {
+     "claim": {
+      "field": "device_notes",
+      "text": "a difference of case in the noun (INFERRED)"
+     },
+     "tokens": [
+      "rp:Rev.1.13:7",
+      "sbl:Rev.1.13:6"
+     ],
+     "layer_rows": [
+      {
+       "row": "rp:Rev.1.13:7",
+       "field": "parse_code=N-DSM",
+       "tier": "REPORTED",
+       "src": "A:REV.csv"
+      },
+      {
+       "row": "rp:Rev.1.13:7",
+       "field": "parse_decoded=Noun Dative Singular Masculine",
+       "tier": "REPORTED",
+       "src": "C:TEGMC"
+      },
+      {
+       "row": "sbl:Rev.1.13:6",
+       "field": "parse_code=N- ----ASM-",
+       "tier": "REPORTED",
+       "src": "B:87-Re-morphgnt.txt"
+      },
+      {
+       "row": "sbl:Rev.1.13:6",
+       "field": "parse_decoded={\"part_of_speech\": \"noun\", \"case\": \"accusative\", \"number\": \"singular\", \"gender\": \"masculine\"}",
+       "tier": "REPORTED",
+       "src": "F:morphgnt_sblgnt_README"
+      },
+      {
+       "row": "rp:Rev.1.13:7",
+       "field": "lemma",
+       "tier": "REPORTED",
+       "src": "C:TBESG"
+      },
+      {
+       "row": "sbl:Rev.1.13:6",
+       "field": "lemma",
+       "tier": "REPORTED",
+       "src": "B:87-Re-morphgnt.txt"
+      }
+     ],
+     "verdict": "HOLDS",
+     "finding_id": null
+    }
+   ]
+  },
+  {
+   "row_id": "W1-007",
+   "checks": [
+    {
+     "step": "1 Splices",
+     "result": "24 Greek runs in the row's string fields, each an exact substring of the verse line it cites (inline rp:/sbl: token or the refs entry's own token) in Rev_rp.txt or Rev_sbl.txt; 0 failures, 0 uncited runs (work/gen.py collate_row)."
+    },
+    {
+     "step": "2 Witness differences (rule 10; C6)",
+     "result": "Sign verses 1:18, 1:19, 1:20 TRUE (1:17 has none); difference verses 1:18 and 1:20 TRUE. The two RP quotations not contiguous in SBLGNT (1:18 words 13-15 with the amen SBLGNT lacks; 1:20 words 5-6 with the relative pronoun in another case) are disclosed with SBLGNT's signed wording. The commission words quoted at 2:1 cross one SBLGNT sign at a verse without a difference, and the row says so and marks the content UNAVAILABLE. Seam-evidence quotations at 1:17, 1:18 (16-19), 1:19 and 1:20 are contiguous and unsigned. Duty met."
+    },
+    {
+     "step": "3 Numbering and the standing clause (rules 1 and 11; C5, C10)",
+     "result": "Span and every rp:/sbl:/web: token name verses of 1:1-2:1 on the WEB face at offset zero; no token at 12:18 and the row touches neither 12:17 nor 13:1, so rule 11 does not apply (citation_sweep.py GREEN, 0 zone_ref_warns)."
+    },
+    {
+     "step": "4 The seam in Greek, from both sides",
+     "result": "Onset 1:16/1:17 as for W1-006. Close 1:20/2:1: 1:20 ends on a full stop in both witnesses; 2:1 opens asyndetically with a dative of the addressee and the same imperative as 1:19 (the 2:1 tokens lie outside this part's extract, so their parse is not cited). The formula bears the seam; the unbroken second-person address and the repeated imperative tell against it, which the row states. Inside the row, 1:19/1:20 is where RP prints a raised stop and SBLGNT a full stop."
+    },
+    {
+     "step": "5 Marks in both directions (rule 9; C8)",
+     "result": "Claims tested: no RP pilcrow at 1:17 through 1:20 TRUE; mid-verse RP pilcrow at 2:1 at offset 41 TRUE, and character 41 opens the two words of TADE_LEGEI (s3.py); SBLGNT signs at 1:18, 1:19, 1:20 and 2:1 (1 each) TRUE; the AMEN witness disagreement at 1:18 TRUE; DOXOLOGY pair at 1:18 TRUE. The row draws no conclusion from the 2:1 mark, which stands after the formula its close rests on: finding L2-W1-007."
+    },
+    {
+     "step": "6 The versional face (rules 10 and 13)",
+     "result": "rev_web_departures.v1.json lists 9 departure verses and none lies in 1:1-2:1 (work/s2.py: 0 hits), so no WEB person, number or speaker departure touches this row; the row quotes no WEB words; WEB footnote counts at 1:18 (1) and 1:20 (1) TRUE."
+    },
+    {
+     "step": "7 Tiers on Greek claims (rule 3; C9)",
+     "result": "Inventory and mark facts EXTRACTED; the 4:1 echo REPORTED from the strategy (line 21 carries it); grammar INFERRED. The case reading of the first noun of 1:20 is tagged INFERRED, which is the right tier for it, but the layer's REPORTED parse says otherwise (finding L2-W1-006)."
+    },
+    {
+     "step": "8 Layer re-check (F-03)",
+     "result": "8 claims re-checked: 6 HOLDS (temporal word and first-person aorists at 1:17; speech participle and imperative at 1:17; first-person pronoun and verb at 1:17; the imperatives of 1:19 and 1:11 are one lemma, glossed 'to write'; first-person verb at 1:18; the verbs of 1:20 are second and third person), 1 UNAVAILABLE (that no narrative verb stands between 1:17 and 2:1: the layer does not mark speech against narrative, and 2:1 lies outside this part's extract), 1 CONFLICTS: the first noun of 1:20 is nominative in both parsings against 'as its object' (finding L2-W1-006). The attention word rp:Rev.1.18:7 is parsed differently by the two editions (end_review)."
+    }
+   ],
+   "layer_recheck": [
+    {
+     "claim": {
+      "field": "boundary_rationale",
+      "text": "1:17 opens Καὶ ὅτε εἶδον αὐτόν, ἔπεσα (rp:Rev.1.17), a temporal clause and a first-person narrative verb of a new action (INFERRED)"
+     },
+     "tokens": [
+      "rp:Rev.1.17:1",
+      "rp:Rev.1.17:2",
+      "rp:Rev.1.17:4"
+     ],
+     "layer_rows": [
+      {
+       "row": "rp:Rev.1.17:1",
+       "field": "parse_code=ADV",
+       "tier": "REPORTED",
+       "src": "A:REV.csv"
+      },
+      {
+       "row": "sbl:Rev.1.17:1",
+       "field": "parse_code=C- --------",
+       "tier": "REPORTED",
+       "src": "B:87-Re-morphgnt.txt"
+      },
+      {
+       "row": "rp:Rev.1.17:2",
+       "field": "parse_code=V-2AAI-1S",
+       "tier": "REPORTED",
+       "src": "A:REV.csv"
+      },
+      {
+       "row": "sbl:Rev.1.17:2",
+       "field": "parse_code=V- 1AAI-S--",
+       "tier": "REPORTED",
+       "src": "B:87-Re-morphgnt.txt"
+      },
+      {
+       "row": "rp:Rev.1.17:4",
+       "field": "parse_code=V-2AAI-1S",
+       "tier": "REPORTED",
+       "src": "A:REV.csv"
+      },
+      {
+       "row": "sbl:Rev.1.17:4",
+       "field": "parse_code=V- 1AAI-S--",
+       "tier": "REPORTED",
+       "src": "B:87-Re-morphgnt.txt"
+      },
+      {
+       "row": "G3753",
+       "field": "lexicon.tbesg[0].columns.gloss=when (K_TBESG_ESTRONG)",
+       "tier": "REPORTED",
+       "src": "C:TBESG"
+      }
+     ],
+     "verdict": "HOLDS",
+     "finding_id": null
+    },
+    {
+     "claim": {
+      "field": "boundary_rationale",
+      "text": "speech begins in the same verse with the legein form λέγων (rp:Rev.1.17) and the words Μὴ φοβοῦ (rp:Rev.1.17) (INFERRED)"
+     },
+     "tokens": [
+      "rp:Rev.1.17:18",
+      "rp:Rev.1.17:20"
+     ],
+     "layer_rows": [
+      {
+       "row": "rp:Rev.1.17:18",
+       "field": "parse_code=V-PAP-NSM",
+       "tier": "REPORTED",
+       "src": "A:REV.csv"
+      },
+      {
+       "row": "sbl:Rev.1.17:18",
+       "field": "parse_code=V- -PAPNSM-",
+       "tier": "REPORTED",
+       "src": "B:87-Re-morphgnt.txt"
+      },
+      {
+       "row": "rp:Rev.1.17:20",
+       "field": "parse_code=V-PNM-2S",
+       "tier": "REPORTED",
+       "src": "A:REV.csv"
+      },
+      {
+       "row": "sbl:Rev.1.17:20",
+       "field": "parse_code=V- 2PMD-S--",
+       "tier": "REPORTED",
+       "src": "B:87-Re-morphgnt.txt"
+      },
+      {
+       "row": "rp:Rev.1.17:18",
+       "field": "lemma",
+       "tier": "REPORTED",
+       "src": "C:TBESG"
+      },
+      {
+       "row": "G3004",
+       "field": "lexicon.tbesg[0].columns.gloss=to say (K_TBESG_ESTRONG)",
+       "tier": "REPORTED",
+       "src": "C:TBESG"
+      }
+     ],
+     "verdict": "HOLDS",
+     "finding_id": null
+    },
+    {
+     "claim": {
+      "field": "boundary_rationale",
+      "text": "Inside the row the speaker names himself in the first person, ἐγώ εἰμι ὁ πρῶτος καὶ ὁ ἔσχατος (rp:Rev.1.17) (INFERRED)"
+     },
+     "tokens": [
+      "rp:Rev.1.17:21",
+      "rp:Rev.1.17:22"
+     ],
+     "layer_rows": [
+      {
+       "row": "rp:Rev.1.17:21",
+       "field": "parse_code=P-1NS",
+       "tier": "REPORTED",
+       "src": "A:REV.csv"
+      },
+      {
+       "row": "sbl:Rev.1.17:21",
+       "field": "parse_code=RP ----NS--",
+       "tier": "REPORTED",
+       "src": "B:87-Re-morphgnt.txt"
+      },
+      {
+       "row": "rp:Rev.1.17:22",
+       "field": "parse_code=V-PAI-1S",
+       "tier": "REPORTED",
+       "src": "A:REV.csv"
+      },
+      {
+       "row": "sbl:Rev.1.17:22",
+       "field": "parse_code=V- 1PAI-S--",
+       "tier": "REPORTED",
+       "src": "B:87-Re-morphgnt.txt"
+      },
+      {
+       "row": "rp:Rev.1.17:21",
+       "field": "parse_decoded=Personal pronoun 1st Nominative Singular",
+       "tier": "REPORTED",
+       "src": "C:TEGMC"
+      }
+     ],
+     "verdict": "HOLDS",
+     "finding_id": null
+    },
+    {
+     "claim": {
+      "field": "boundary_rationale",
+      "text": "He renews the command to write, Γράψον οὖν ἃ εἶδες (rp:Rev.1.19)"
+     },
+     "tokens": [
+      "rp:Rev.1.19:0",
+      "rp:Rev.1.11:3"
+     ],
+     "layer_rows": [
+      {
+       "row": "rp:Rev.1.19:0",
+       "field": "parse_code=V-AAM-2S",
+       "tier": "REPORTED",
+       "src": "A:REV.csv"
+      },
+      {
+       "row": "sbl:Rev.1.19:0",
+       "field": "parse_code=V- 2AAD-S--",
+       "tier": "REPORTED",
+       "src": "B:87-Re-morphgnt.txt"
+      },
+      {
+       "row": "rp:Rev.1.11:3",
+       "field": "parse_code=V-AAM-2S",
+       "tier": "REPORTED",
+       "src": "A:REV.csv"
+      },
+      {
+       "row": "sbl:Rev.1.11:3",
+       "field": "parse_code=V- 2AAD-S--",
+       "tier": "REPORTED",
+       "src": "B:87-Re-morphgnt.txt"
+      },
+      {
+       "row": "rp:Rev.1.19:0",
+       "field": "lemma",
+       "tier": "REPORTED",
+       "src": "C:TBESG"
+      },
+      {
+       "row": "G1125",
+       "field": "lexicon.tbesg[0].columns.gloss=to write (K_TBESG_ESTRONG)",
+       "tier": "REPORTED",
+       "src": "C:TBESG"
+      }
+     ],
+     "verdict": "HOLDS",
+     "finding_id": null
+    },
+    {
+     "claim": {
+      "field": "boundary_rationale",
+      "text": "it stands inside a speech that goes on, καὶ ἔχω τὰς κλεῖς (rp:Rev.1.18)"
+     },
+     "tokens": [
+      "rp:Rev.1.18:17"
+     ],
+     "layer_rows": [
+      {
+       "row": "rp:Rev.1.18:17",
+       "field": "parse_code=V-PAI-1S",
+       "tier": "REPORTED",
+       "src": "A:REV.csv"
+      },
+      {
+       "row": "sbl:Rev.1.18:16",
+       "field": "parse_code=V- 1PAI-S--",
+       "tier": "REPORTED",
+       "src": "B:87-Re-morphgnt.txt"
+      }
+     ],
+     "verdict": "HOLDS",
+     "finding_id": null
+    },
+    {
+     "claim": {
+      "field": "boundary_rationale",
+      "text": "the speech begun at 1:17 runs on into 2:1 with no narrative verb between"
+     },
+     "tokens": [
+      "rp:Rev.1.18:4",
+      "rp:Rev.1.18:9",
+      "rp:Rev.1.18:17",
+      "rp:Rev.1.19:0",
+      "rp:Rev.1.20:6"
+     ],
+     "layer_rows": [
+      {
+       "row": "rp:Rev.1.18:4",
+       "field": "parse_code=V-2ADI-1S",
+       "tier": "REPORTED",
+       "src": "A:REV.csv"
+      },
+      {
+       "row": "rp:Rev.1.18:9",
+       "field": "parse_code=V-PAI-1S",
+       "tier": "REPORTED",
+       "src": "A:REV.csv"
+      },
+      {
+       "row": "rp:Rev.1.18:17",
+       "field": "parse_code=V-PAI-1S",
+       "tier": "REPORTED",
+       "src": "A:REV.csv"
+      },
+      {
+       "row": "rp:Rev.1.19:0",
+       "field": "parse_code=V-AAM-2S",
+       "tier": "REPORTED",
+       "src": "A:REV.csv"
+      },
+      {
+       "row": "rp:Rev.1.20:6",
+       "field": "parse_code=V-2AAI-2S",
+       "tier": "REPORTED",
+       "src": "A:REV.csv"
+      },
+      {
+       "row": "rp:Rev.1.20:24",
+       "field": "parse_code=V-PAI-3P",
+       "tier": "REPORTED",
+       "src": "A:REV.csv"
+      },
+      {
+       "row": "rp:Rev.1.20:32",
+       "field": "parse_code=V-PAI-3P",
+       "tier": "REPORTED",
+       "src": "A:REV.csv"
+      }
+     ],
+     "verdict": "UNAVAILABLE",
+     "finding_id": null
+    },
+    {
+     "claim": {
+      "field": "strongest_rejected_alternative",
+      "text": "1:20 opens with no new speaker and no narrative verb"
+     },
+     "tokens": [
+      "rp:Rev.1.20:6",
+      "rp:Rev.1.20:24",
+      "rp:Rev.1.20:32"
+     ],
+     "layer_rows": [
+      {
+       "row": "rp:Rev.1.20:6",
+       "field": "parse_code=V-2AAI-2S",
+       "tier": "REPORTED",
+       "src": "A:REV.csv"
+      },
+      {
+       "row": "sbl:Rev.1.20:6",
+       "field": "parse_code=V- 2AAI-S--",
+       "tier": "REPORTED",
+       "src": "B:87-Re-morphgnt.txt"
+      },
+      {
+       "row": "rp:Rev.1.20:24",
+       "field": "parse_code=V-PAI-3P",
+       "tier": "REPORTED",
+       "src": "A:REV.csv"
+      },
+      {
+       "row": "sbl:Rev.1.20:24",
+       "field": "parse_code=V- 3PAI-P--",
+       "tier": "REPORTED",
+       "src": "B:87-Re-morphgnt.txt"
+      },
+      {
+       "row": "rp:Rev.1.20:32",
+       "field": "parse_code=V-PAI-3P",
+       "tier": "REPORTED",
+       "src": "A:REV.csv"
+      },
+      {
+       "row": "sbl:Rev.1.20:32",
+       "field": "parse_code=V- 3PAI-P--",
+       "tier": "REPORTED",
+       "src": "B:87-Re-morphgnt.txt"
+      }
+     ],
+     "verdict": "HOLDS",
+     "finding_id": null
+    },
+    {
+     "claim": {
+      "field": "strongest_rejected_alternative",
+      "text": "its opening words τὸ μυστήριον (rp:Rev.1.20) continue the command of 1:19 as its object (INFERRED)"
+     },
+     "tokens": [
+      "rp:Rev.1.20:1",
+      "sbl:Rev.1.20:1",
+      "rp:Rev.1.20:14"
+     ],
+     "layer_rows": [
+      {
+       "row": "rp:Rev.1.20:1",
+       "field": "parse_code=N-NSN",
+       "tier": "REPORTED",
+       "src": "A:REV.csv"
+      },
+      {
+       "row": "sbl:Rev.1.20:1",
+       "field": "parse_code=N- ----NSN-",
+       "tier": "REPORTED",
+       "src": "B:87-Re-morphgnt.txt"
+      },
+      {
+       "row": "rp:Rev.1.20:1",
+       "field": "parse_decoded=Noun Nominative Singular Neuter",
+       "tier": "REPORTED",
+       "src": "C:TEGMC"
+      },
+      {
+       "row": "sbl:Rev.1.20:1",
+       "field": "parse_decoded={\"part_of_speech\": \"noun\", \"case\": \"nominative\", \"number\": \"singular\", \"gender\": \"neuter\"}",
+       "tier": "REPORTED",
+       "src": "F:morphgnt_sblgnt_README"
+      },
+      {
+       "row": "rp:Rev.1.20:14",
+       "field": "parse_code=N-APF",
+       "tier": "REPORTED",
+       "src": "A:REV.csv"
+      },
+      {
+       "row": "sbl:Rev.1.20:14",
+       "field": "parse_code=N- ----APF-",
+       "tier": "REPORTED",
+       "src": "B:87-Re-morphgnt.txt"
+      }
+     ],
+     "verdict": "CONFLICTS",
+     "finding_id": "L2-W1-006"
+    }
+   ]
+  }
+ ],
+ "target_answers": [
+  {
+   "target": "1:1-8 title, beatitude and epistolary opening; 1:9-20 inaugural vision",
+   "rows": [
+    "W1-001",
+    "W1-002",
+    "W1-003",
+    "W1-004",
+    "W1-005",
+    "W1-006",
+    "W1-007"
+   ],
+   "follows_disposition": true,
+   "evidence": [
+    "check_tiling.py --range Rev.1.1-Rev.1.20 GREEN (20 of 20 verses, 7 rows) and _validate_writer_part_rev.py --part W1 GREEN: row ends fall at 1:3, 1:6, 1:7, 1:8, 1:11, 1:16, 1:20, so both parent seams 1:3/1:4 and 1:8/1:9 are row seams and no row straddles one.",
+    "W1-001, W1-002, W1-004 and W1-005 each cite grade B for the parent seam they touch (strategy lines 159-160 read). W1-003 (1:7) and W1-004 (1:8) carry medium_low and name the speaker question; the beatitude of 1:3 is the close of W1-001 and no row of its own.",
+    "In the Greek both parent seams are asyndetic with a change of person or of named speaker (rows_checked step 4)."
+   ]
+  },
+  {
+   "target": "hymns as unit closers at every candidate seam; the four 'in the Spirit' markers",
+   "rows": [
+    "W1-002",
+    "W1-005",
+    "W1-007"
+   ],
+   "follows_disposition": true,
+   "evidence": [
+    "No row of W1 is typed hymn. W1-002 ends on the doxology and amen of 1:6 (DOXOLOGY_PAIRS and AMEN_PAIRS hold 1:6) and treats them as a close, never an onset; W1-007 holds the amen and duration phrase of 1:18 as interior to a speech that goes on (rule 6), and discloses that SBLGNT has no amen there.",
+    "EN_PNEUMATI_PAIRS holds 1:10 (work/s3.py); W1-005 opens at 1:9, the parent's first verse, places the marker inside the row at 1:10 and calls it corroboration that opens nothing, citing cal_no_onset (whose verses_web hold 1:4 and 1:9 but not 1:10)."
+   ]
+  },
+  {
+   "target": "Majority-text vs NA28 readings disclosed at every affected row",
+   "rows": [
+    "W1-002",
+    "W1-005",
+    "W1-006",
+    "W1-007"
+   ],
+   "follows_disposition": true,
+   "evidence": [
+    "1:5 (W1-002): RP words 22-27 are quoted and SBLGNT's signed wording disclosed in device_notes and in an sbl:Rev.1.5 refs entry; the WEB words quoted are found in Rev_web_clean.txt 1:5 and follow RP's verb (rp:Rev.1.5:23 lemma glossed 'to wash'; sbl:Rev.1.5:23 lemma glossed 'to loose').",
+    "Every other RP quotation that is not contiguous in SBLGNT is disclosed with SBLGNT's bytes: 1:4 (W1-002), 1:10 (W1-005), 1:12 and 1:13 (W1-006), 1:18 and 1:20 (W1-007); work/s3.py R10 arm, 78 distinct RP quotations tested, 7 not contiguous, all 7 on rows carrying the matching sbl: token. No row names the Nestle-Aland text or any unstaged witness (the rows were read whole).",
+    "Limit: the difference verses 1:9 (in part), 1:15 and 1:16 are disclosed as locations only; rule 10 asks for wording only where RP is quoted, and no RP word is quoted at those sites."
+   ]
+  }
+ ],
+ "tool_runs": [
+  {
+   "tool": "work/s1.py (mine)",
+   "args": "none",
+   "rc": 0,
+   "result": "26 of 26 pinned inputs matched their sha256; rows copied to work/W1_rows.jsonl (39487 bytes, 0 CR, 7 rows); extract 1116 lines"
+  },
+  {
+   "tool": "work/s2.py (mine)",
+   "args": "none",
+   "rc": 0,
+   "result": "dumped rows, the RP and SBLGNT lines of 1:1-2:1, mark, departure, inventory and plan facts for chapter 1, the three rulings' writer keys and the extract's shape into work files"
+  },
+  {
+   "tool": "work/s3.py (mine)",
+   "args": "none",
+   "rc": 0,
+   "result": "122 Greek runs in the rows, 0 not found at the cited verse; 10 skeleton-difference verses in 1:1-2:1, equal to pmarks rp_sbl_differences; rule-10 arm: 78 distinct RP quotations, 7 not contiguous in SBLGNT (all disclosed), 2 contiguous but crossing a sign at verses without a difference (1:6, 2:1; both sign sites named in the rows); RP 2:1 offset 41 opens TADE_LEGEI; both WEB quotations found"
+  },
+  {
+   "tool": "work/s4.py and work/s5.py (mine)",
+   "args": "none",
+   "rc": 0,
+   "result": "extract: 945 word rows, 170 lemma rows; 460 twin pairs; 0 pairs whose decoded case, gender, number, person or mood VALUES differ; 52 pairs where one scheme lacks an element the other gives; 3 contested and 5 UNRESOLVED SBLGNT Strong's tokens; parse and gloss rows for the claims printed"
+  },
+  {
+   "tool": "run_validator_suite.py",
+   "args": "work/W1_rows.jsonl",
+   "rc": 0,
+   "result": "hard_status GREEN; citation_sweep GREEN; greek_normalize_dryrun ok=129 fixed=0 defects=0; web_quotes GREEN; refs_mirror GREEN; mark_symmetry GREEN; universals FLAGS; ngram7 GREEN; cap_sweep GREEN; register FLAGS; role_tokens GREEN; placeholders GREEN; triage_flags 316; dead_members none"
+  },
+  {
+   "tool": "check_tiling.py",
+   "args": "work/W1_rows.jsonl --range Rev.1.1-Rev.1.20",
+   "rc": 0,
+   "result": "GREEN; 20 of 20 verses covered, 7 decisions, 0 problems"
+  },
+  {
+   "tool": "check_marks.py",
+   "args": "work/W1_rows.jsonl",
+   "rc": 0,
+   "result": "GREEN; 7 rows checked, 7 citing marks, 0 flags, 0 warns"
+  },
+  {
+   "tool": "_validate_writer_part_rev.py",
+   "args": "work/W1_rows.jsonl --part W1",
+   "rc": 0,
+   "result": "GREEN; tiling EXACT; 0 problems; 2 warnings (one-verse rows at 1:7 and 1:8 need a warrant on both faces)"
+  },
+  {
+   "tool": "citation_sweep.py",
+   "args": "work/W1_rows.jsonl",
+   "rc": 0,
+   "result": "GREEN; 0 problems, 0 nfd_degraded, 0 sbl_sigla_stripped, 0 zone_ref_warns"
+  },
+  {
+   "tool": "run_validator_suite.py, check_marks.py, citation_sweep.py, _validate_writer_part_rev.py (post-check of this lane's corrections)",
+   "args": "work/W1_rows_corrected.jsonl",
+   "rc": 0,
+   "result": "all four rc 0 on the copy with the 6 exact corrections applied: suite hard_status GREEN (citation_sweep GREEN, greek_normalize_dryrun ok=129 fixed=0 defects=0, mark_symmetry GREEN, role_tokens GREEN, universals FLAGS, register FLAGS, triage_flags 316, unchanged from the uncorrected rows); check_marks GREEN, 0 flags; citation_sweep GREEN, 0 problems; writer-part validator GREEN, 0 problems"
+  },
+  {
+   "tool": "work/gen.py (mine)",
+   "args": "post-check summary string",
+   "rc": 0,
+   "result": "wrote items.jsonl (7 records), cursor.json (DONE) and this deliverable; asserted every layer_recheck claim text is a slice of its row field, every exact_correction old occurs once (or equals the whole list), and every Greek run here is a witness substring"
+  }
+ ],
+ "greek_collation": {
+  "strings_checked": 51,
+  "all_found": true,
+  "method": "work/gen.py: every Greek-script run in every string of this deliverable, at any depth, tested as an exact substring of a verse line of 1:1-2:1 in Rev_rp.txt or Rev_sbl.txt (loaded through rev_lib.load_witnesses); the Greek here is either sliced from those lines by word index (function G) or copied inside a row's own text, whose 122 runs were each collated against the verse they cite"
+ },
+ "end_review": [
+  {
+   "rule": "parse_disagreement",
+   "row_id": "W1-003",
+   "tokens": [
+    "rp:Rev.1.7:0",
+    "sbl:Rev.1.7:0"
+   ],
+   "layer_rows": [
+    "rp:Rev.1.7:0",
+    "sbl:Rev.1.7:0",
+    "G3708"
+   ],
+   "what": "RP rp:Rev.1.7:0 parse_code V-2AMM-2S (REPORTED, A:REV.csv), Strong's G3708 (REPORTED), lemma as its row gives it; SBLGNT sbl:Rev.1.7:0 parse_code X- -------- (REPORTED, B:87-Re-morphgnt.txt), a different lemma in its row (REPORTED), Strong's UNRESOLVED with contested keys G2400/G3708. The two editions parse the one form differently (a verb form against a particle); both are cited and neither is chosen. The lemma words are not printed here because they are dictionary forms, not witness bytes. The word is also quoted by W1-002 as its far-side signal."
+  },
+  {
+   "rule": "parse_disagreement",
+   "row_id": "W1-007",
+   "tokens": [
+    "rp:Rev.1.18:7",
+    "sbl:Rev.1.18:7"
+   ],
+   "layer_rows": [
+    "rp:Rev.1.18:7",
+    "sbl:Rev.1.18:7",
+    "G3708"
+   ],
+   "what": "RP rp:Rev.1.18:7 parse_code V-2AMM-2S (REPORTED, A:REV.csv), Strong's G3708 (REPORTED), lemma as its row gives it; SBLGNT sbl:Rev.1.18:7 parse_code X- -------- (REPORTED, B:87-Re-morphgnt.txt), a different lemma in its row (REPORTED), Strong's UNRESOLVED with contested keys G2400/G3708. The two editions parse the one form differently (a verb form against a particle); both are cited and neither is chosen. The lemma words are not printed here because they are dictionary forms, not witness bytes."
+  }
+ ],
+ "summary": {
+  "defects": 0,
+  "concerns": 7,
+  "by_tier": {
+   "byte": 0,
+   "row": 3,
+   "tier": 1,
+   "wording": 3
+  }
+ },
+ "unresolved_uncertainty": [
+  {
+   "what": "The 316 triage flags of the suite (universals FLAGS, register FLAGS) were not opened one by one.",
+   "why_it_matters": "They are triage members, not HARD ones, and concern register more than the Greek; a flag is a question and this lane did not answer those questions."
+  },
+  {
+   "what": "Scheme-level label differences between the two parsings were not listed in end_review: 13 numeral and letter-name tokens that RP codes as indeclinable (A-NUI, N-LI) and SBLGNT codes with a case (rp:Rev.1.4:2, rp:Rev.1.4:25, rp:Rev.1.8:3, rp:Rev.1.8:6, rp:Rev.1.11:9, rp:Rev.1.12:13, rp:Rev.1.16:8, rp:Rev.1.20:3, rp:Rev.1.20:13, rp:Rev.1.20:18, rp:Rev.1.20:22, rp:Rev.1.20:29, rp:Rev.1.20:30); the temporal word rp:Rev.1.17:1, an adverb in RP and a conjunction in SBLGNT; pronouns, whose person the SBLGNT decode does not carry; and tense or voice labels (for example the two perfect participles of 1:13).",
+   "why_it_matters": "No decoded case, gender, number, person or mood VALUE differs in any of the 460 twin pairs of this part, and no claim of any row rests on these tokens; but if the BOSS reads the parse-disagreement rule as covering a code that gives no case against one that does, these tokens belong in fable_end_review too."
+  },
+  {
+   "what": "The SBLGNT twin of rp:Rev.1.1:13 has an UNRESOLVED Strong's number with contested keys G1163 and G1210 (its MorphGNT lemma differs from RP's lemma for the same form and parse).",
+   "why_it_matters": "W1-001 quotes the word inside its 'time words' phrase; the claim rests on the two words after it, not on this one, so no verdict depends on it, but a later meaning claim on this word must not pick a candidate silently."
+  },
+  {
+   "what": "The tokens of 2:1 lie outside this part's extract (its verse range ends at Rev.1.20).",
+   "why_it_matters": "The far side of the parent seam 1:20/2:1 was tested on the bytes and the device inventory only; the parse of the 2:1 imperative and dative was not re-checked against the layer and was not filled from memory."
+  },
+  {
+   "what": "W1-006 states that no morphology layer is staged; that was true when the row was written and is no longer true.",
+   "why_it_matters": "It is not counted as a finding (the brief says the rows predate the layer), but the sentence will be stale in a closed row unless the fix-up round rewords it."
+  },
+  {
+   "what": "The WEB of 1:13 has no numeral with the lamp stands, where RP has one and SBLGNT, at a sign, has none (Rev_web_clean.txt, Rev_rp.txt, Rev_sbl.txt read by work/s3.py and work/s2.py).",
+   "why_it_matters": "No row argues from it and rev_web_departures.v1.json covers only person, number and speaker; but the third target's disposition lists where 'the WEB follows RP', and here the WEB's wording stands with SBLGNT's shorter text. It is offered to the BOSS as a measured fact for disclosure at W1-006, not as a defect of the row."
+  },
+  {
+   "what": "Each exact_correction was applied to a private copy and the suite re-run; the result is in tool_runs. The corrections' wording is this lane's proposal and was not seen by any other lane.",
+   "why_it_matters": "A correction that keeps the tools GREEN is still only a candidate; the BOSS rules."
+  }
+ ],
+ "e19_selfreport": "I ran no listing and no glob. Every file was opened by the exact path the brief names; the one Grep calls I made each named a single pinned file (rev_lib.py, TOOLKIT.md). I opened no transcript, no .output file and no other lane's work, ran no git, wrote no receipt and wrote only under my OUT directory.",
+ "limit": "one lens; candidate-only, non-authorizing research review"
+}

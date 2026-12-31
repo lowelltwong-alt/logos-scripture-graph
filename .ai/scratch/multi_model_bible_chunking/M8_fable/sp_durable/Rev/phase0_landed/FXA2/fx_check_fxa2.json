@@ -1,0 +1,250 @@
+{
+ "attempt_id": "rev_p0_seam_fixup_fxa2_a1",
+ "execution_id": "rev_p0_seam_fixup_fxa2_a1#e1",
+ "role": "blind Fable CHECKER (OW-42), method: the code against its contract",
+ "verdict": "not_fit",
+ "verdict_note": "Two DEFECTs stand, both needing the BOSS's judgement of scope. Every form T3B and TB enumerated is met and measured. If the BOSS rules D1 and D2 outside I11, nothing else here holds lane FX.",
+ "clauses": [
+  {
+   "clause": "I11-a: in check_marks' named-absence arm, a single named number with no reading on the claim's own face (claim_readings empty: bare, web:, rp: 12:18; a number past a chapter's end) is flagged with the no-verse note",
+   "met": true,
+   "lines": "FX stage check_marks.py (sha 0f99e4af..., reproduced by my own stage run) 902-903, 925-933, 957-974",
+   "note": "MEASURED: rows J1-A, J1-B, J1-C pass on the installed tool and are flagged after FX; claim_readings is empty exactly when readings() is empty, except SBLGNT's own 12:18 for an SBL claim on the sbl: face (lines 346-353, 726-738)."
+  },
+  {
+   "clause": "I11-b: the same for a named number written as the END of a range (12:17-18, 12:16-12:18, 22:21-22:22)",
+   "met": false,
+   "lines": "FX stage check_marks.py (sha 0f99e4af..., reproduced by my own stage run) 269-284 (_range_items, untouched by FX) and 901-902",
+   "note": "See DEFECT D1. The range expansion walks the WEB face and drops the no-verse end-point before the arm sees it, so nov_ never receives it."
+  },
+  {
+   "clause": "I11-c: the three test vectors that assert the pass flip (three faces)",
+   "met": true,
+   "lines": "FX stage _test_marks_tools_rev.py 266-269 (bare) and 292-294 (web:, rp:)",
+   "note": "MEASURED: run against the installed check_marks, all 6 of their checks fail (fires + note); against FX's they pass."
+  },
+  {
+   "clause": "I11-d: a chapter-scoped SBLGNT absence over chapter 12 reads SBLGNT's 12:18",
+   "met": true,
+   "lines": "FX stage check_marks.py (sha 0f99e4af..., reproduced by my own stage run) 905-911, 927; test 338-342",
+   "note": "MEASURED: probe C2 lists Rev.12.18 among the marks only after FX; POST check t3cm_766 fails on the installed tool. A chapter-scoped RP absence does not read it (test 343-348; the types gate at line 910)."
+  },
+  {
+   "clause": "I11-e (BRIEF_FX task 2): new vectors for bare, web:, rp: at 12:18 (flagged), 22:22 (flagged), sbl:Rev.12.18 (checked on SBLGNT's own 12:18), chapter 12",
+   "met": true,
+   "lines": "FX stage _test_marks_tools_rev.py 318-348",
+   "note": "31 of the 37 added or changed checks fail on the installed tool (MEASURED); the other 6 are a fixture check and two controls whose behaviour FX rightly left unchanged, plus the two cmv checks of the chapter vector (see for_fable_end_review 6)."
+  },
+  {
+   "clause": "I11-f: every change is an appended (old, new, count) substitution; the accepted spec is an untouched prefix; staged residual 0",
+   "met": true,
+   "lines": "FX spec_t3.py bytes 0-147034 equal the accepted spec; 29 appended lines",
+   "note": "MEASURED: my one stage run of FX's spec gave residual 0 and the four staged digests FX reports (and the pins)."
+  },
+  {
+   "clause": "I11-g: the four T3B rows, with the rule that flags each",
+   "met": true,
+   "lines": "run_marks_mirror_fx_j1.txt",
+   "note": "Reproduced: see j1_rows."
+  },
+  {
+   "clause": "I06-a: an sbl: entry at an SBL_ONLY verse derives onset/close polarity on SBLGNT's own order (12:17, 12:18, 13:1)",
+   "met": true,
+   "lines": "check_role_tokens.mirror_edited.py 85-90, 147, 154, 157",
+   "note": "MEASURED on the edited copy: sbl:12.18 onset:far on a row opening 13:1 PASS; close:far on a row ending 12:17 PASS; onset:near, close:near and onset:far on a row opening 13:2 are flagged."
+  },
+  {
+   "clause": "I06-b: such an entry derives seam-pair adjacency on SBLGNT's own order",
+   "met": true,
+   "lines": "check_role_tokens.mirror_edited.py 147, 177",
+   "note": "MEASURED: sbl:12.18 rival:near 12.17/12.18 PASS; rival:far 12.18/13.1 PASS. Scope is the entry's own verse, as TB wrote it; see for_fable_end_review 1."
+  },
+  {
+   "clause": "I06-c: fixtures for close:far (row ending 12:17), onset:far (row opening 13:1), pairs 12.17/12.18 and 12.18/13.1",
+   "met": true,
+   "lines": "check_role_tokens.mirror_edited.py selftest block 'Rev FX' (diff lines 85-109), cases appended at the 'cases' list",
+   "note": "All four are present and assert the right result; selftest 20 cases, 0 failed (MEASURED). Three of them can fail without the fix; the 12.18/13.1 one cannot (for_fable_end_review 3)."
+  },
+  {
+   "clause": "I06-d: one control showing a WEB/RP entry's polarity is unchanged",
+   "met": true,
+   "lines": "same block: rp:Rev.13.1 close:far, web:Rev.12.17 onset:far",
+   "note": "MEASURED also by my probes r16, r17."
+  },
+  {
+   "clause": "I06-e: delivered as base_spec_amendments, each old occurring exactly once in the installed base spec, giving the reported digest",
+   "met": true,
+   "lines": "report.json base_spec_amendments[0]",
+   "note": "MEASURED: old occurs once; the amended spec parses; only SUBS['check_role_tokens.py'] changes (13 -> 22 entries, first 13 kept); applying the 9 substitutions to the installed check_role_tokens.py (each old occurs once) gives 6e2108d5...fe626, the pin and the reported digest. The adapter re-stage with the amended base spec is the orchestrator's and was not run."
+  },
+  {
+   "clause": "Tests re-run with counts beside the installed counts",
+   "met": true,
+   "lines": "run_fx_marks3d.txt, run_fx_test.txt, run_inst_test.txt, run_fx_role_selftest.txt",
+   "note": "MEASURED: marks3d 32/32; marks test 1057/1057, vectors 870 (installed 1020/1020, 855); role selftest 20 cases, 0 failed, 6 planted."
+  },
+  {
+   "clause": "Nothing outside check_marks.py, _test_marks_tools_rev.py and check_role_tokens.py changed",
+   "met": true,
+   "lines": "-",
+   "note": "FX's staged normalize_greek_in_json.py and run_validator_suite.py are byte-equal to the installed copies (MEASURED, and again in my stage)."
+  }
+ ],
+ "clauses_met": 13,
+ "clauses_not_met": 1,
+ "weakened_arms": {
+  "flagged_before_now_passing": "none found. check_marks: an own number is skipped only when claim_readings is empty, and then readings() and before_readings() were empty too, so no candidate mark is lost, and the skip itself always raises a flag. check_role_tokens: the SBL order is used only for an sbl: entry at 12:18; every such entry that passed before (interior; rival:far on 12.18/13.1) still passes, by code reading and probe r12.",
+  "passing_before_now_flagged": [
+   "intended: the I11 forms",
+   "unintended: DEFECT D2"
+  ]
+ },
+ "untouched_tools_equal": {
+  "normalize_greek_in_json.py": true,
+  "run_validator_suite.py": true,
+  "basis": "FX stage copies and my own stage copies equal the installed pins byte for byte"
+ },
+ "j1_rows": {
+  "REV-J1-A": "false_mark_absence_claim, named_interior, no_verse_numbers Rev.12.18/SBL, note 'no verse on its face' (installed: no flag)",
+  "REV-J1-B": "false_mark_absence_claim, the same note (installed: no flag)",
+  "REV-J1-C": "false_mark_absence_claim, no_verse_numbers Rev.22.22/RP, note 'no verse on any face'; plus 2 mark_symmetry_gap flags that the installed tool raises too",
+  "REV-J1-D": "none from check_marks, installed or FX: it has no absence phrase. Its span fault is citation_sweep's per the orchestrator's receipt (REPORTED; I did not re-run the suite on these four rows)",
+  "totals": "installed 2 flags, FX 5 flags, 4 rows"
+ },
+ "report_claims": [
+  {
+   "claim": "spec_t3.py: accepted spec is a byte-identical 147035-byte prefix; additions appended; no KEEP added",
+   "checked_by": "byte compare; tail has 29 lines; substitutions per tool {\"check_marks.py\": 4, \"_test_marks_tools_rev.py\": 3}",
+   "agree": true
+  },
+  {
+   "claim": "final_message: '4 substitutions appended'",
+   "checked_by": "count of spec_changes.substitutions per tool (above)",
+   "agree": true,
+   "note": "the figure matches check_marks.py only if that tool has 4; the test's substitutions are extra"
+  },
+  {
+   "claim": "staged residual 0; staged digests check_marks 0f99e4af, test d34789a8; normalizer and suite runner equal installed",
+   "checked_by": "my one stage run of FX's spec",
+   "agree": true
+  },
+  {
+   "claim": "check_marks --marks3d-selftest 32/32",
+   "checked_by": "run in my mirror",
+   "agree": true
+  },
+  {
+   "claim": "_test_marks_tools_rev.py 1057/1057, vectors 870 (installed 1020/1020)",
+   "checked_by": "both run in my mirrors",
+   "agree": true
+  },
+  {
+   "claim": "check_role_tokens --selftest (edited) 20 cases, 0 failed, 6 planted",
+   "checked_by": "run of a renamed copy in my mirror",
+   "agree": true
+  },
+  {
+   "claim": "edited check_role_tokens.py sha256 6e2108d5...fe626 follows from the amendment",
+   "checked_by": "simulation: 9 substitutions applied to the installed tool, each matching once",
+   "agree": true
+  },
+  {
+   "claim": "one base-spec amendment, old unique in the installed base spec, only SUBS['check_role_tokens.py'] changes",
+   "checked_by": "count and AST compare of SUBS",
+   "agree": true
+  },
+  {
+   "claim": "the four rows: A and B 'no verse on its face', C 'no verse on any face' plus 2 unchanged symmetry flags, D none",
+   "checked_by": "run in my mirrors, installed beside FX",
+   "agree": true
+  },
+  {
+   "claim": "I06 CLI fixtures: FX-C and FX-O 0 flags, FX-B 3 planted flags",
+   "checked_by": "not re-run on FX's own rows (they are not pinned); my 17 probe entries agree with every behaviour claimed",
+   "agree": true,
+   "note": "agreement is by equivalent probes, not by FX's file"
+  },
+  {
+   "claim": "the new I11 vectors fail before the fix (FX: INFERRED)",
+   "checked_by": "FX's staged test run against the installed check_marks: 31 checks fail",
+   "agree": true
+  }
+ ],
+ "defects": [
+  {
+   "id": "D1",
+   "finding": "A named absence whose no-verse number is the end of a written range still passes check_marks silently, and passes every suite member. 'No SBL sign stands at 12:17-18.' is the false denial about SBLGNT's 12:18 that I11 exists to stop, in range form.",
+   "evidence": {
+    "measured": [
+     "probe A1 'No SBL sign stands at 12:17-18.': no flag, installed and FX alike",
+     "probe A2 '...12:16-12:18.': no flag",
+     "probe A3 'No pilcrow stands at 12:14-12:18.': no flag",
+     "probe A4 'No pilcrow stands at 22:21-22:22.': flagged only for the pilcrow at 22:21; no no_verse_numbers entry for 22:22",
+     "mirror suite on A1-A3 (staged tools): hard_status GREEN, citation_sweep GREEN, mark_symmetry GREEN; refs_mirror's two flags are mirroring worklist items for 12:16 and 12:14, none for 12:18; row A1 draws no flag from any member"
+    ],
+    "cause": "_range_items (check_marks 269-284) expands a range on LAST_VERSE (the WEB face) and stops at the chapter's last verse, so 12:18 and 22:22 never reach named_; FX's nov_ test sees only what survives.",
+    "files": [
+     "probes_marks.jsonl",
+     "run_marks_mirror_fx_probe.txt",
+     "suite_rng/rows.jsonl.validator_report.json"
+    ]
+   },
+   "judgement": {
+    "options": [
+     "Rule the range form inside I11 ('a named number'): one more fix item. In the absence arm, before n_own_ is taken, add the written end-point of each range in the clause window (and the parenthetical) when readings() of it is empty; add vectors for the three probe sentences and one real-range control. I did not test this: my one stage run was spent reproducing FX.",
+     "Rule it outside I11 (T3B listed single numbers only), accept FX for those, and bind the writer brief: no range in an absence clause ends at 12:18 or past a chapter's end; carry the range form to fable_end_review.",
+     "Accept FX and send the range form to citation_sweep's owner, since that member also passes '12:17-18' in prose."
+    ]
+   }
+  },
+  {
+   "id": "D2",
+   "finding": "A true absence at a real verse is now flagged when its clause also holds another book's chapter:verse that is no verse of Revelation. The arm passed it before; this is a polarity that was right on the WEB/RP face and now changes (it fails closed).",
+   "evidence": {
+    "measured": [
+     "probe B1 'No pilcrow stands at 12:14, unlike the break at Dan 7:28.': installed pass; FX flags, no_verse_numbers Rev.7.28/RP, 'no verse on any face'",
+     "probe B2 (Ezek 1:28) and B3 ('(cf. Isa 66:22)'): the same, as Rev.1.28 and Rev.66.22",
+     "control D1 'No pilcrow stands at 12:14.': pass on both",
+     "context: probe B4 '(cf. Dan 7:13)' is flagged on the INSTALLED tool too (it reads 7:13 as Revelation's), so the arm already read every clause number as Revelation's; FX widens the effect from numbers that are Revelation verses to every number"
+    ],
+    "cause": "puncta_claim_numbers returns every C:V in the clause; FX flags each one with no reading, as T3B's wording asks, without telling whose number it is.",
+    "files": [
+     "run_marks_mirror_probe.txt",
+     "run_marks_mirror_fx_probe.txt"
+    ]
+   },
+   "judgement": {
+    "options": [
+     "Accept as fail-closed and bind the writer brief: an absence clause carries no other book's chapter:verse (Revelation rows cite Daniel, Ezekiel and Isaiah often, so this will be met).",
+     "Narrow nov_ to numbers not written directly after another book's name; that is a new logic change and needs its own vectors.",
+     "Leave to fable_end_review; note that the flag's verse_cited then prints the foreign number as 'Rev.C.V'."
+    ]
+   }
+  }
+ ],
+ "for_fable_end_review": [
+  "1. I06 asymmetry (MEASURED, probe r1): 'sbl:Rev.12.17 [WARRANT-rival:far] 12.17/12.18' is still flagged 'not two adjacent verses', while its near side at sbl:Rev.12.18 passes. The order is chosen by the entry's verse, as TB wrote ('an sbl: entry at an SBL_ONLY verse'), not by the pair. A writer who enters both sides of the pair, as the tool's own 9.11/9.12 fixture does, is flagged on a true entry. Not counted as a DEFECT because TB's scope is met to the letter.",
+  "2. 'sbl:Rev.13.1 [WARRANT-rival:near] 12.18/13.1' and 'web:Rev.13.1 [...] 12.18/13.1' both PASS (probes r2, r3), by next_v rolling 12:18 into 13:1 on the WEB order. FX reported the web:/rp: case. A web: or rp: entry thus names a pair holding a no-verse number.",
+  "3. Fixture strength, I06 (INFERRED from the installed code; its use line forbids me to run it): the 12.18/13.1 fixture and all four planted flags of the third FX case pass on the installed tool too, and that case asserts only a count of 4. The close:far, onset:far and 12.17/12.18 fixtures do fail without the fix. No planted close:near exists in the selftest (my probe r8 shows it is flagged).",
+  "4. A :merge rival at sbl:Rev.12.18 can never pass (probes r4, r7, r11): own seams stay on the WEB = RP span. FX reported it. The strategy leaves 'closes or opens' to Fable, so a writer cannot token that reading as a merge.",
+  "5. 'sbl:Rev.13.1 [WARRANT-close:far]' on a row ending 12:17 passes on the WEB order (probe r9), though SBLGNT's next verse is 12:18. FX reported it.",
+  "6. I11 test: the chapter vector's two cmv checks (fires; no no-verse note) hold with or without the fix; only its POST predicate tests the change. It does.",
+  "7. I11 wording: an rp:-faced no-verse number prints as 'Rev.12.18' in no_verse_numbers (only sbl: keeps its face). A range written 'sbl:Rev.12.17-Rev.12.18' is flagged 'no verse on its face' for 12.18 (probe A5): the polarity is right, since a sign stands there, but the note calls SBLGNT's own verse no verse.",
+  "8. 'No pilcrow / No WEB paragraph stands at sbl:Rev.12.18.' is flagged no-verse. That follows T3B's criterion and mirrors rule 1; FX reported it."
+ ],
+ "what_i_could_not_verify": [
+  "The orchestrator's re-stage with the amended base spec (not mine to run). The digest equality is by simulation on the installed tool, not by the adapter.",
+  "The installed check_role_tokens.py on any fixture: its use line allows suite or test runs only. Statements about its behaviour before FX are INFERRED from its code.",
+  "FX's own CLI fixture rows and runs: they are not pinned inputs.",
+  "The corrections sketched under D1 and D2: untested; my one stage run reproduced FX's stage.",
+  "Not read: spec_t1.py, citation_sweep.py's code, the Romans sources, Rom TOOLKIT.md, pmarks_Rom.json, grader_models.v1.json, the ledger ranges, and _adapt_tools_rev.py and the base spec beyond what my scripts parsed. FX's spec tail was read through the staged diffs it produces, not as escaped literals."
+ ],
+ "e19_selfreport": "I ran no listing, no glob, no recursive search and no existence check. Every path was opened by its exact name; grep and sed were run on single named files only.",
+ "tool_calls_used": 41,
+ "stage_runs_used": 1,
+ "limit": "Blind checker, one of two. No git, no receipt, no registry, no --install. Wrote only under OUT. Tools were run only in mirrors under OUT (mirror: installed; mirror_fx: my staged copies of FX's spec plus the edited role-token tool under another name). Verdict input for the BOSS lane, not an acceptance.",
+ "inputs_verified": {
+  "pins": 53,
+  "mismatch": 0
+ }
+}

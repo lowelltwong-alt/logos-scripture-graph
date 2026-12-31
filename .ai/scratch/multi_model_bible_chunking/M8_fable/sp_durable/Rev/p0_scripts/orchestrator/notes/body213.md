@@ -1,0 +1,9 @@
+This section covers receipts lines 1-138 (Phase 0) and review receipts lines 1-140.
+L2 W8 landed (fe760a1ccf95; 6 DEFECT, 13 CONCERN; notation check rc 0, read in the call before this one). Bytes, marks and numbering clean. For its boss: 18:8/18:9 has no change of person, only a new subject; the verb of judging ties 18:20 back to 18:4; the 18:16/17 against 18:17/18 cut is not settled by the Greek.
+IN FLIGHT: PB W7 (Fable boss, agent a386019a13aa4e66f; the form note of rev_p0/boss_note.txt is being sent, with a request for a separate key on each contested or neutral seam: 14:16/14:17, 15:8/16:1), L2O W8 (Opus, agent af3d4d4665e33a40c), L2 W9 (Fable, agent ab2166341099ab5ee).
+ACCEPTED: W1 to W6 (Rev/review/accepted/W1..W6_rows.jsonl). NEXT: PB W8 when L2O W8 lands; L2O W9; L2 and L2O for W10 (L1F on W10 ran without the extract: tell its boss); PB W9, PB W10; any FIXUP and PB2; then the whole-book steps (ngram7 cure by the Fable boss, L3 halves A and B, seam checks, class step) and the close.
+EVERY BOSS gets the note in rev_p0/boss_note.txt right after launch. pilot_check.py (scratch) was changed at 16:38Z (method text accepted as a source for book_occurrences only).
+OWED before the close: a plain story and, when v1 is frozen, labels for each hard decision (list in the section of 16:47:44Z, plus 13:4/13:5, 14:16/14:17, 15:8/16:1, 18:16/17); the 19 bare-pointer reasons in PB W3 and PB W5; one fresh reader for the three tests; tell the parent when no Revelation brief pins the ledger; ledger candidates (a result logged before it was read, twice; the Codex prompt error).
+OPEN WITH LOWELL: whether M9 (Codex) may read M8's method before its own work is frozen; whether this session should stay on Fable.
+Next body number: 214. Method: the section of 15:54:21Z.
+Lesson: an export written for another AI must be checked against the rule about that AI before it is handed over.

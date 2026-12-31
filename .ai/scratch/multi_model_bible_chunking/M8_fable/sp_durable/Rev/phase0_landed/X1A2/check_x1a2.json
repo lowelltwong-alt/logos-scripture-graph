@@ -1,0 +1,1216 @@
+{
+ "identity": {
+  "attempt_id": "rev_lexical_check_x1a2_a1",
+  "execution_id": "rev_lexical_check_x1a2_a1#e1",
+  "model": "claude-opus-5-5",
+  "role": "blind Opus CHECKER of build lane X1 (OW-42 as amended by OW-44), beside a Fable checker; a Fable boss rules"
+ },
+ "inputs_verified": {
+  "tier": "MEASURED",
+  "brief": [
+   "BRIEF_X1A2.md",
+   "0718ad02162236e64217b5dd9af94a74dcb114d77f1fd80340fc67d88547cdb2",
+   "equal"
+  ],
+  "efficiency_contract": [
+   "REVIEWER_CONTINUATION_CONTRACT.v1.md",
+   "4577a87363a9dc378bf07d0055b85eac70a3139f9cec97f7bfb22cbdb9ab9d66",
+   "equal"
+  ],
+  "pinned_inputs": "22 of 22 equal (u01_pins.json)",
+  "staged_files": "63 of 63 equal STAGING_RECEIPT.v1.json in size and raw sha256 before use (u02_mirror.json)",
+  "f_code_keys": "both F files equal their pinned digests, which equal STAGING_RECEIPT_F.v1.json's sha256_raw and size (1630, 5289)",
+  "ledger": "OW-18 lines 1417-1467 read; OW-36 and OW-42 ranges not read (optional per the launch message)"
+ },
+ "tool_runs": [
+  {
+   "command": "PYTHONUTF8=1 python -B -I -X utf8 OUT/mirror/M8_fable/sp_durable/Rev/lexical/lexical_layer.py --selftest --book Rev --workdir OUT/runs/st_strict",
+   "result": "exit 1, FAIL: every check PASS except 'every set A parse code that occurs is decoded' (HEB, N-NPM-S unaccepted); selftest_result.json sha256 72f95185d69be4e8eaca1bd963a6b2eda2142a4cd65c8fd18c3f9eddf92ff88e = X1's strict result byte for byte"
+  },
+  {
+   "command": "... --selftest --book Rev --workdir OUT/runs/st_declared --accept-undecoded HEB --accept-undecoded N-NPM-S",
+   "result": "exit 0, PASS; selftest_result.json sha256 6dc05b020a810a696376e7c6a436434373a14d46b97fdc9ccd355e0d5fe8b5fe = X1's declared result byte for byte"
+  },
+  {
+   "command": "... build --book Rev OUT/runs/build",
+   "result": "exit 0; rev_words.v1.jsonl 003fe614d88b887b5218288c12ed48c019a8677f702d6cabca3507410dae85df, rev_lemmas.v1.jsonl 23347bcd688791ca498cdab05f7f87af00cc0932fa16aea68a59b1738134eda8, MANIFEST.v1.json 0d336e0c25d6c1c5f1ed26cf5765f730b4a87e0af06faa821037694023d39761: all three equal the landed products; both selftest build1/build2 also equal. Three runs took 43.8 s in total."
+  },
+  {
+   "command": "mirror layout",
+   "result": "OUT/mirror/M8_fable/{sp_durable/Rev/lexical/lexical_layer.py, sp_durable/Rev/Rev_rp.txt, Rev_sbl.txt, sp_durable/Rev/owner_inputs/lexical_candidates.v1.json, sp_durable/Rev/lexical_alignment/rev_alignment_check.v1.json, lexical_substrate/STAGING_RECEIPT.v1.json + all 63 receipt files}. All 63 are copied because the selftest's first check opens every receipt file. The candidates, alignment-pin and receipt files are also opened by the tool and are pinned inputs."
+  }
+ ],
+ "measurements": [
+  {
+   "what": "pinned inputs equal disk",
+   "how": "sha256 of each of the 22 pinned paths (u01_pins.json)",
+   "value": true,
+   "matches_report": true
+  },
+  {
+   "what": "staged files equal the receipt",
+   "how": "size and raw sha256 of each of 63 receipt files before copying into the mirror (u02_mirror.json)",
+   "value": {
+    "equal": 63,
+    "bad": []
+   },
+   "matches_report": true
+  },
+  {
+   "what": "TEGMC full codes and REV.csv codes",
+   "how": "my TEGMC/REV.csv walkers (u04_tegmc.json)",
+   "value": {
+    "tegmc_full_codes": 1644,
+    "rev_codes_without_tegmc_line": [
+     "A-APF-S",
+     "A-APN-S",
+     "A-GPN-S",
+     "HEB",
+     "N-NPM-S"
+    ],
+    "note": "my walker counted 383 code values because it also records the alternative parse A-GSM-N; the tool's 382 excludes it"
+   },
+   "matches_report": null
+  },
+  {
+   "what": "files naming the code tokens HEB / N-NPM-S",
+   "how": "token search over the 63 receipt files and the 2 F files by exact path (u05_codes_search.json)",
+   "value": {
+    "HEB": {
+     "1CO.csv": 2,
+     "1JO.csv": 1,
+     "1PE.csv": 3,
+     "1TH.csv": 1,
+     "1TI.csv": 3,
+     "2CO.csv": 2,
+     "2JO.csv": 1,
+     "2PE.csv": 1,
+     "2TH.csv": 1,
+     "2TI.csv": 2,
+     "COL.csv": 1,
+     "EPH.csv": 2,
+     "GAL.csv": 2,
+     "HEB.csv": 3,
+     "JAM.csv": 1,
+     "JOH.csv": 63,
+     "JUD.csv": 1,
+     "LUK.csv": 7,
+     "MAR.csv": 22,
+     "MAT.csv": 45,
+     "PHM.csv": 1,
+     "PHP.csv": 2,
+     "REV.csv": 16,
+     "ROM.csv": 7,
+     "TIT.csv": 1,
+     "TEGMC - Translators Expansion of Greek Morphhology Codes - STEPBible.org CC BY.txt": 1
+    },
+    "N-NPM-S": {
+     "REV.csv": 2
+    }
+   },
+   "matches_report": true
+  },
+  {
+   "what": "rows in words product, witness rp",
+   "how": "count rows by witness field; count str.split tokens of my own read of Rev_rp.txt",
+   "value": {
+    "rows": 9897,
+    "staged_tokens": 9897,
+    "verses": 404
+   },
+   "matches_report": true,
+   "unit": "u06_words.json"
+  },
+  {
+   "what": "verses whose product token count differs from the staged verse (rp)",
+   "how": "per-verse count compare; token text compare by (ref,index)",
+   "value": {
+    "verses_differing": 0,
+    "token_text_mismatch": 0
+   },
+   "matches_report": true,
+   "unit": "u06_words.json"
+  },
+  {
+   "what": "rows in words product, witness sbl",
+   "how": "count rows by witness field; count str.split tokens of my own read of Rev_sbl.txt",
+   "value": {
+    "rows": 9833,
+    "staged_tokens": 9833,
+    "verses": 405
+   },
+   "matches_report": true,
+   "unit": "u06_words.json"
+  },
+  {
+   "what": "verses whose product token count differs from the staged verse (sbl)",
+   "how": "per-verse count compare; token text compare by (ref,index)",
+   "value": {
+    "verses_differing": 0,
+    "token_text_mismatch": 0
+   },
+   "matches_report": true,
+   "unit": "u06_words.json"
+  },
+  {
+   "what": "my alignment rp (own key: NFD, drop Mn, casefold, final sigma, GREEK LETTER chars)",
+   "how": "verse-by-verse key lists",
+   "value": {
+    "verses_equal": 404,
+    "verses_differ": 0,
+    "tokens_parsed": 9897,
+    "tokens_staged": 9897
+   },
+   "matches_report": true,
+   "unit": "u06_words.json"
+  },
+  {
+   "what": "my alignment sbl (own key: NFD, drop Mn, casefold, final sigma, GREEK LETTER chars)",
+   "how": "verse-by-verse key lists",
+   "value": {
+    "verses_equal": 405,
+    "verses_differ": 0,
+    "tokens_parsed": 9833,
+    "tokens_staged": 9833
+   },
+   "matches_report": true,
+   "unit": "u06_words.json"
+  },
+  {
+   "what": "set A entries in REV.csv by my walker (alternative parses kept)",
+   "how": "walker over whitespace tokens: word, numbers, {code}, repeated (numbers {code}) = alternative",
+   "value": {
+    "words": 9897,
+    "words_with_alternative_parse": 1,
+    "alternatives": [
+     [
+      "Rev.3.17",
+      7,
+      [
+       [
+        [
+         3762
+        ],
+        "A-GSN-N"
+       ],
+       [
+        [
+         3762
+        ],
+        "A-GSM-N"
+       ]
+      ]
+     ]
+    ]
+   },
+   "matches_report": null,
+   "unit": "u06_words.json"
+  },
+  {
+   "what": "product row for the alternative-parse word Rev.3.17 word 7",
+   "how": "words row with that ref and edition_word_index",
+   "value": {
+    "id": "rp:Rev.3.17:7",
+    "parse_code": "A-GSN-N",
+    "strongs": [
+     "G3762"
+    ],
+    "fields": [
+     "aligned",
+     "edition_word",
+     "id",
+     "index",
+     "lemma",
+     "lexeme_keys",
+     "parse_code",
+     "parse_decoded",
+     "ref",
+     "strongs",
+     "token",
+     "witness"
+    ]
+   },
+   "matches_report": null,
+   "unit": "u06_words.json"
+  },
+  {
+   "what": "coverage rp.lemma",
+   "how": "tier+key counter over words rows",
+   "value": {
+    "REPORTED K_A_LEMMA_AS": 3,
+    "REPORTED K_A_LEMMA_TBESG": 9894
+   },
+   "matches_report": true,
+   "unit": "u06_words.json"
+  },
+  {
+   "what": "coverage rp.strongs",
+   "how": "tier+key counter over words rows",
+   "value": {
+    "REPORTED K_A_STRONG": 9897
+   },
+   "matches_report": true,
+   "unit": "u06_words.json"
+  },
+  {
+   "what": "coverage rp.parse_decoded",
+   "how": "tier+key counter over words rows",
+   "value": {
+    "REPORTED K_A_DECODE_TEGMC": 9875,
+    "REPORTED K_A_DECODE_TEGMC_SUFFIX": 4,
+    "UNRESOLVED": 18
+   },
+   "matches_report": true,
+   "unit": "u06_words.json"
+  },
+  {
+   "what": "coverage sbl.lemma",
+   "how": "tier+key counter over words rows",
+   "value": {
+    "REPORTED": 9833
+   },
+   "matches_report": true,
+   "unit": "u06_words.json"
+  },
+  {
+   "what": "coverage sbl.strongs",
+   "how": "tier+key counter over words rows",
+   "value": {
+    "REPORTED K_B_STRONG_AS_LEMMA": 59,
+    "REPORTED K_B_STRONG_TBESG_FORM": 9689,
+    "UNRESOLVED": 85
+   },
+   "matches_report": true,
+   "unit": "u06_words.json"
+  },
+  {
+   "what": "coverage sbl.parse_decoded",
+   "how": "tier+key counter over words rows",
+   "value": {
+    "ASSUMED K_B_DECODE_TABLE": 9833
+   },
+   "matches_report": true,
+   "unit": "u06_words.json"
+  },
+  {
+   "what": "SBLGNT parse values in Rev set B not documented by the staged README",
+   "how": "each words-row sbl code char vs README slot tables",
+   "value": {
+    "case=V": 9
+   },
+   "matches_report": null,
+   "unit": "u06_words.json"
+  },
+  {
+   "what": "SBLGNT product decode vs README (documented values, case-insensitive)",
+   "how": "per element compare",
+   "value": {
+    "rows": 9833,
+    "value_mismatch": 0,
+    "label_wording_differences": {
+     "RI: tool 'Interrogative or indefinite pronoun' | README 'interrogative/indefinite pronoun'": 28
+    }
+   },
+   "matches_report": null,
+   "unit": "u06_words.json"
+  },
+  {
+   "what": "distinct set B codes in 87-Re",
+   "how": "my parse",
+   "value": 301,
+   "matches_report": true,
+   "unit": "u06_words.json"
+  },
+  {
+   "what": "set B tokens NT-wide with case V (vocative) in parse slot 5",
+   "how": "every set B file of the receipt",
+   "value": {
+    "tokens": 668,
+    "files": 24,
+    "Rev": 9
+   },
+   "matches_report": null,
+   "unit": "u06_words.json"
+  },
+  {
+   "what": "Byzantine decodes equal my read of the TEGMC full-code line (value dict and line number)",
+   "how": "per rp words row",
+   "value": {
+    "rows_with_tegmc_line": 9875,
+    "mismatch": 0
+   },
+   "matches_report": true,
+   "unit": "u06_words.json"
+  },
+  {
+   "what": "rp rows decoded without a TEGMC line (suffix rule)",
+   "how": "rows whose code has no TEGMC full line and tier != UNRESOLVED",
+   "value": [
+    [
+     "rp:Rev.2.5:8",
+     "A-APN-S",
+     "REPORTED",
+     "K_A_DECODE_TEGMC_SUFFIX",
+     {
+      "part_of_speech": "Adjective",
+      "case": "Accusative",
+      "number": "Plural",
+      "gender": "Neuter",
+      "extra": "Superlative"
+     },
+     "Adjective Accusative Plural Neuter",
+     16
+    ],
+    [
+     "rp:Rev.2.19:22",
+     "A-APN-S",
+     "REPORTED",
+     "K_A_DECODE_TEGMC_SUFFIX",
+     {
+      "part_of_speech": "Adjective",
+      "case": "Accusative",
+      "number": "Plural",
+      "gender": "Neuter",
+      "extra": "Superlative"
+     },
+     "Adjective Accusative Plural Neuter",
+     16
+    ],
+    [
+     "rp:Rev.2.19:25",
+     "A-GPN-S",
+     "REPORTED",
+     "K_A_DECODE_TEGMC_SUFFIX",
+     {
+      "part_of_speech": "Adjective",
+      "case": "Genitive",
+      "number": "Plural",
+      "gender": "Neuter",
+      "extra": "Superlative"
+     },
+     "Adjective Genitive Plural Neuter",
+     16
+    ],
+    [
+     "rp:Rev.15.1:16",
+     "A-APF-S",
+     "REPORTED",
+     "K_A_DECODE_TEGMC_SUFFIX",
+     {
+      "part_of_speech": "Adjective",
+      "case": "Accusative",
+      "number": "Plural",
+      "gender": "Feminine",
+      "extra": "Superlative"
+     },
+     "Adjective Accusative Plural Feminine",
+     16
+    ]
+   ],
+   "matches_report": true,
+   "unit": "u06_words.json"
+  },
+  {
+   "what": "TEGMC A-*-S family: distinct deltas (added, removed keys)",
+   "how": "my compare of each A-X-S line with its A-X base line",
+   "value": [
+    [
+     [
+      [
+       "extra",
+       "Superlative"
+      ]
+     ],
+     []
+    ]
+   ],
+   "matches_report": null,
+   "unit": "u06_words.json"
+  },
+  {
+   "what": "TEGMC A-*-S family size",
+   "how": "count",
+   "value": 16,
+   "matches_report": null,
+   "unit": "u06_words.json"
+  },
+  {
+   "what": "Abbott-Smith n-attribute parts after the lemma that are not G<digits>[a-z]",
+   "how": "my scan of every entry start tag",
+   "value": {},
+   "matches_report": null,
+   "unit": "u07_lemmas.json"
+  },
+  {
+   "what": "SBLGNT words given a Strong's number: key re-derived (sample = every 160th linked sbl row + all 59 K_B_STRONG_AS_LEMMA rows)",
+   "how": "my TBESG form index and Abbott-Smith lemma index",
+   "value": {
+    "sample": 120,
+    "distinct_lemmas": 67,
+    "mismatch": 0,
+    "mismatches": []
+   },
+   "matches_report": true,
+   "unit": "u07_lemmas.json"
+  },
+  {
+   "what": "all 9748 linked SBLGNT words re-derived (beyond the sample)",
+   "how": "same",
+   "value": {
+    "checked": 9748,
+    "mismatch": 0
+   },
+   "matches_report": true,
+   "unit": "u07_lemmas.json"
+  },
+  {
+   "what": "unlinked SBLGNT lemmas: count, tokens, and key outcome by my own indexes",
+   "how": "TBESG exact NFC forms; AS numbered lemma; diagnostic accent-blind TBESG form match",
+   "value": {
+    "lemmas": 33,
+    "tokens": 85,
+    "classes": {
+     "exact_t0_a0_loose1": 7,
+     "exact_t0_a0_loose0": 25,
+     "exact_t0_a0_loose2": 1
+    }
+   },
+   "matches_report": true,
+   "unit": "u07_lemmas.json"
+  },
+  {
+   "what": "RP lemma by K_A_LEMMA_TBESG / K_A_LEMMA_AS re-derived (every 190th rp row + the 3 AS rows)",
+   "how": "my TBESG/AS indexes",
+   "value": {
+    "sample": 56,
+    "mismatch": 0,
+    "which": []
+   },
+   "matches_report": true,
+   "unit": "u07_lemmas.json"
+  },
+  {
+   "what": "stored lexicon entries equal source bytes at offset+length and sha256 (all 965 rows)",
+   "how": "byte slice of my mirror copy vs stored text",
+   "value": {
+    "entries": 2976,
+    "bad": 0
+   },
+   "matches_report": true,
+   "unit": "u07_lemmas.json"
+  },
+  {
+   "what": "stored entries are whole (AS: one <entry>..</entry>; TSV: a full line between newlines)",
+   "how": "boundary bytes",
+   "value": {
+    "entries": 2976,
+    "not_whole": 0
+   },
+   "matches_report": true,
+   "unit": "u07_lemmas.json"
+  },
+  {
+   "what": "per-key entry sets equal my own index (TBESG eStrong rows, TFLSJ rows in both files, AS entries carrying the number)",
+   "how": "set compare by offset for every row",
+   "value": {
+    "as_set_differs": 7
+   },
+   "matches_report": null,
+   "unit": "u07_lemmas.json"
+  },
+  {
+   "what": "Hebrew named items by status/key",
+   "how": "counter over lemma rows",
+   "value": {
+    "RESOLVED K_HEB_STRONG": 1431,
+    "UNRESOLVED -": 262,
+    "RESOLVED K_HEB_FORM_AS_SAME_ROW": 1117,
+    "RESOLVED K_HEB_FORM_TBESH": 246
+   },
+   "matches_report": true,
+   "unit": "u07_lemmas.json"
+  },
+  {
+   "what": "resolved Hebrew links re-derived (every 90th resolved item)",
+   "how": "my TBESH/LexicalIndex/AS-foreign indexes",
+   "value": {
+    "sample": 32,
+    "by_key": {
+     "K_HEB_STRONG": 25,
+     "K_HEB_FORM_AS_SAME_ROW": 6,
+     "K_HEB_FORM_TBESH": 1
+    },
+    "mismatch": 0,
+    "which": []
+   },
+   "matches_report": true,
+   "unit": "u07_lemmas.json"
+  },
+  {
+   "what": "resolved Hebrew links where an extended (letter-suffixed) Strong's is reduced to its base number",
+   "how": "TBESH eStrong suffix analysis",
+   "value": {
+    "resolved_without_plain_tbesh_row": 408,
+    "...of_which_only_suffixed_tbesh_rows_exist": 408,
+    "named_strong_with_suffix": 20,
+    "form_tbesh_via_suffixed_estrong": 21
+   },
+   "matches_report": null,
+   "unit": "u07_lemmas.json"
+  },
+  {
+   "what": "unresolved Hebrew items honestly unresolved (every 13th unresolved item)",
+   "how": "my exact TBESH/AS-same-row indexes; diagnostic point-blind TBESH match",
+   "value": {
+    "sample": 21,
+    "honest": 21,
+    "point_blind_unique_candidate": 3
+   },
+   "matches_report": true,
+   "unit": "u07_lemmas.json"
+  },
+  {
+   "what": "all unresolved items: point-blind TBESH match gives exactly one candidate (possible missed key, diagnostic only)",
+   "how": "loose key strips all combining marks",
+   "value": {
+    "form_matches_none_but_point_blind_unique": 15
+   },
+   "matches_report": null,
+   "unit": "u07_lemmas.json"
+  },
+  {
+   "what": "NT concordance per book re-counted for ALL 965 lemma rows (set A by Strong's number of the first parse; set B by my lemma link)",
+   "how": "my walkers over all 27+27 files",
+   "value": {
+    "rows": 965,
+    "rows_differing_A": 0,
+    "rows_differing_B": 0,
+    "examples": []
+   },
+   "matches_report": true,
+   "unit": "u07_lemmas.json"
+  },
+  {
+   "what": "stated concordance sample (every 60th lemma row)",
+   "how": "subset of the full recount",
+   "value": {
+    "keys": [
+     "G0001",
+     "G0565",
+     "G0958",
+     "G1248",
+     "G1588",
+     "G2098",
+     "G2419",
+     "G2799",
+     "G3042",
+     "G3451",
+     "G3748",
+     "G4098",
+     "G4440",
+     "G4762",
+     "G5194",
+     "G5552",
+     "lemma:\u1f31\u03c0\u03c0\u03b9\u03ba\u03cc\u03bd"
+    ],
+    "n": 17
+   },
+   "matches_report": null,
+   "unit": "u07_lemmas.json"
+  },
+  {
+   "what": "G-key rows whose Abbott-Smith entries come from K_AS_LEMMA_UNNUMBERED (no AS entry carries the number)",
+   "how": "lemma rows scan",
+   "value": {
+    "n": 7,
+    "rows": [
+     [
+      "G6007",
+      {
+       "K_AS_LEMMA_UNNUMBERED": 1
+      },
+      1
+     ],
+     [
+      "G6019",
+      {
+       "K_AS_LEMMA_UNNUMBERED": 1
+      },
+      1
+     ],
+     [
+      "G6041",
+      {
+       "K_AS_LEMMA_UNNUMBERED": 1
+      },
+      1
+     ],
+     [
+      "G6051",
+      {
+       "K_AS_LEMMA_UNNUMBERED": 1
+      },
+      1
+     ],
+     [
+      "G6059",
+      {
+       "K_AS_LEMMA_UNNUMBERED": 1
+      },
+      1
+     ],
+     [
+      "G6061",
+      {
+       "K_AS_LEMMA_UNNUMBERED": 1
+      },
+      1
+     ],
+     [
+      "G9619",
+      {
+       "K_AS_LEMMA_UNNUMBERED": 1
+      },
+      1
+     ]
+    ]
+   },
+   "matches_report": null,
+   "unit": "u08_faith_safety.json"
+  },
+  {
+   "what": "Hebrew entry blocks (per lemma row and key) with no TBESH row",
+   "how": "lemma rows scan vs TBESH eStrong set",
+   "value": {
+    "blocks": {
+     "entries_without_tbesh_while_suffixed_rows_exist": 192
+    },
+    "distinct_keys": 122
+   },
+   "matches_report": null,
+   "unit": "u08_faith_safety.json"
+  },
+  {
+   "what": "K_HEB_FORM_TBESH items whose matched eStrong is letter-suffixed: is the matched TBESH row among the stored entries?",
+   "how": "per item",
+   "value": {
+    "n": 21,
+    "matched_row_stored": 0,
+    "examples": [
+     [
+      "G0577",
+      "H5034b",
+      "H5034",
+      false,
+      0,
+      2
+     ],
+     [
+      "G0705",
+      "H5608a",
+      "H5608",
+      false,
+      0,
+      2
+     ],
+     [
+      "G0705",
+      "H6485a",
+      "H6485",
+      false,
+      0,
+      2
+     ],
+     [
+      "G0846",
+      "H0834a",
+      "H0834",
+      false,
+      0,
+      4
+     ]
+    ]
+   },
+   "matches_report": null,
+   "unit": "u08_faith_safety.json"
+  },
+  {
+   "what": "tier/src presence over every product object",
+   "how": "recursive walk of words and lemmas rows",
+   "value": {
+    "tiers": {
+     "MEASURED": 21660,
+     "REPORTED": 93405,
+     "UNRESOLVED": 497,
+     "ASSUMED": 9833
+    },
+    "problems": {
+     "stored_entry_without_tier:lemmas": 11374,
+     "reported_without_src:lemmas.hebrew.named": 2794
+    }
+   },
+   "matches_report": null,
+   "unit": "u08_faith_safety.json"
+  },
+  {
+   "what": "occurrences of the tier word INFERRED in the two products",
+   "how": "byte count",
+   "value": 0,
+   "matches_report": true,
+   "unit": "u08_faith_safety.json"
+  },
+  {
+   "what": "plain-text fields re-derived with my own implementation of the manifest's R1-R9 wording",
+   "how": "all stored entries incl. Hebrew",
+   "value": {
+    "counts": {
+     "checked": 8318,
+     "differ": 43
+    },
+    "examples": [
+     {
+      "src": "E:BDB",
+      "off": 17398,
+      "mine": "tion, Ruin, \u2019Abadd\u00f4n (cf.\u00a0Syriac \ud835\udd16 Jb 28:22 etc.)\u2014",
+      "tool": "tion, Ruin, \u2019Abadd\u00f4n (cf. Syriac \ud835\udd16 Jb 28:22 etc.)\u2014"
+     },
+     {
+      "src": "E:BDB",
+      "off": 671946,
+      "mine": "or woman\n2 usually praise\u00a0\u05d9\u05f3\n3 appar. boast, make ",
+      "tool": "or woman\n2 usually praise \u05d9\u05f3\n3 appar. boast, make "
+     },
+     {
+      "src": "E:BDB",
+      "off": 671946,
+      "mine": "or woman\n2 usually praise\u00a0\u05d9\u05f3\n3 appar. boast, make ",
+      "tool": "or woman\n2 usually praise \u05d9\u05f3\n3 appar. boast, make "
+     }
+    ]
+   },
+   "matches_report": null,
+   "unit": "u08_faith_safety.json"
+  },
+  {
+   "what": "stored Hebrew entries (TBESH, LexicalIndex, BDB) equal source bytes and sha256",
+   "how": "all",
+   "value": {
+    "entries": 5342,
+    "bad": 0
+   },
+   "matches_report": true,
+   "unit": "u08_faith_safety.json"
+  },
+  {
+   "what": "manifest licences equal the candidates file's license and what strings, per set",
+   "how": "string equality",
+   "value": {
+    "A_rp_parsed_nt": [
+     true,
+     true
+    ],
+    "B_sblgnt_morphgnt_nt": [
+     true,
+     true
+    ],
+    "C_greek_lexicons": [
+     true,
+     true
+    ],
+    "D_period_usage_lsj": [
+     true,
+     true
+    ],
+    "E_hebrew_lexicons": [
+     true,
+     true
+    ]
+   },
+   "matches_report": true,
+   "unit": "u08_faith_safety.json"
+  },
+  {
+   "what": "manifest scope_limits count; sources_not_used",
+   "how": "manifest",
+   "value": {
+    "scope_limits": 8,
+    "not_used": [
+     "TEHMC - Translators "
+    ]
+   },
+   "matches_report": null,
+   "unit": "u08_faith_safety.json"
+  },
+  {
+   "what": "tool source: literal Greek/Hebrew code points; escaped Greek/Hebrew code points; imports; network/exec words",
+   "how": "scan of the mirror copy",
+   "value": {
+    "literal": 0,
+    "escapes": [
+     "0370",
+     "03c2",
+     "03c3",
+     "03ff",
+     "0590",
+     "05ff",
+     "1f00",
+     "1fff",
+     "fb1d",
+     "fb4f"
+    ],
+    "imports": [
+     "argparse",
+     "csv",
+     "hashlib",
+     "html",
+     "io",
+     "json",
+     "pathlib",
+     "re",
+     "sys",
+     "unicodedata",
+     "xml.etree.ElementTree",
+     "xml.etree.ElementTree as ET"
+    ],
+    "network_or_exec_words": []
+   },
+   "matches_report": null,
+   "unit": "u08_faith_safety.json"
+  },
+  {
+   "what": "tool source lines naming a book identifier",
+   "how": "regex over the mirror copy",
+   "value": [
+    [
+     11,
+     "Layout, relative to HOME (this file's folder; the install folder is SP/Rev/lexical):"
+    ],
+    [
+     19,
+     "lexical_layer.py build --book Rev OUTDIR"
+    ],
+    [
+     20,
+     "lexical_layer.py verse --book Rev REF [--products DIR]   REF: Rev.13.1, 13.1 or 13:1"
+    ],
+    [
+     21,
+     "lexical_layer.py lemma --book Rev KEY [--products DIR]   KEY: G0602, G602, 602, lemma:<for...(109)"
+    ],
+    [
+     22,
+     "lexical_layer.py --selftest --book Rev --workdir DIR [--accept-undecoded CODE ...]"
+    ],
+    [
+     40,
+     "\"Rev\": {\"A\": \"REV.csv\", \"B\": \"87-Re-morphgnt.txt\","
+    ],
+    [
+     43,
+     "\"Rom\": {\"A\": \"ROM.csv\", \"B\": \"66-Ro-morphgnt.txt\", \"witness_sha256\": None},"
+    ]
+   ],
+   "matches_report": null,
+   "unit": "u08_faith_safety.json"
+  },
+  {
+   "what": "adversarial safety harness (mirror tool imported; fake receipt and files under OUT/adv; receipt constant patched in the harness only)",
+   "how": "SystemExit message per attempt",
+   "value": {
+    "receipt digest differs from the tool's pinned constant": "REFUSED: staging receipt sha256 0d02d4383d5846dadb895b32e818aa64aba0e1f31a9dd078708bd04f31...(185)",
+    "good xml (control)": "NOT REFUSED",
+    "xml with DOCTYPE/ENTITY (receipt digest matches)": "REFUSED: evil.xml carries a DOCTYPE or ENTITY declaration",
+    "file bytes differ from receipt": "REFUSED: tamper.xml: disk size 35 sha256 3492f8ffe78d6ee8f48fc17668677ccc8b75f9afe26fcfdad...(194)",
+    "file not in receipt": "REFUSED: file 'other.txt' is not in the staging receipt",
+    "--book Mat": "REFUSED: unknown --book 'Mat'; the book table knows ['Rev', 'Rom']",
+    "--book Rom witness (no pinned digests)": "REFUSED: no witness digests are pinned for book Rom in the BOOKS table"
+   },
+   "matches_report": null,
+   "unit": "u08_faith_safety.json"
+  },
+  {
+   "what": "Rev SBLGNT tokens with case V and their decode",
+   "how": "words rows (u09_followup.json)",
+   "value": [
+    [
+     "sbl:Rev.7.14:3",
+     "N- ----VSM-",
+     "Vocative"
+    ],
+    [
+     "sbl:Rev.11.17:3",
+     "N- ----VSM-",
+     "Vocative"
+    ],
+    [
+     "sbl:Rev.12.12:9",
+     "V- -PAPVPM-",
+     "Vocative"
+    ],
+    [
+     "sbl:Rev.15.3:21",
+     "N- ----VSM-",
+     "Vocative"
+    ],
+    [
+     "sbl:Rev.15.4:4",
+     "N- ----VSM-",
+     "Vocative"
+    ],
+    [
+     "sbl:Rev.16.7:6",
+     "N- ----VSM-",
+     "Vocative"
+    ],
+    [
+     "sbl:Rev.18.20:3",
+     "N- ----VSM-",
+     "Vocative"
+    ],
+    [
+     "sbl:Rev.22.20:9",
+     "N- ----VSM-",
+     "Vocative"
+    ],
+    [
+     "sbl:Rev.22.20:10",
+     "N- ----VSM-",
+     "Vocative"
+    ]
+   ],
+   "matches_report": null,
+   "unit": "u09_followup.json"
+  },
+  {
+   "what": "plain-text differences explained",
+   "how": "my R1-R9 with Python \\s in R1 (u09_followup.json)",
+   "value": {
+    "counts": {
+     "differ_narrow_R1": 43
+    },
+    "chars": {
+     "U+00A0": 43
+    }
+   },
+   "matches_report": null
+  },
+  {
+   "what": "cross-witness Strong's agreement and extended keys",
+   "how": "verses whose RP and SBLGNT tokens have identical letter keys (u10_crosswit.json)",
+   "value": {
+    "identical_verses": 142,
+    "token_pairs_sbl_linked": 3138,
+    "agree": 3123,
+    "disagree": 15,
+    "top_disagreements": [
+     [
+      "G3708 | G2400 (K_B_STRONG_TBESG_FORM)",
+      6
+     ],
+     [
+      "G1492 | G6063 (K_B_STRONG_TBESG_FORM)",
+      4
+     ],
+     [
+      "G1163 | G1210 (K_B_STRONG_TBESG_FORM)",
+      1
+     ],
+     [
+      "G0715 | G20140 (K_B_STRONG_TBESG_FORM)",
+      1
+     ],
+     [
+      "G3182 | G3184 (K_B_STRONG_TBESG_FORM)",
+      1
+     ],
+     [
+      "G2046 | G3004 (K_B_STRONG_TBESG_FORM)",
+      1
+     ],
+     [
+      "G0846 | G1438 (K_B_STRONG_TBESG_FORM)",
+      1
+     ]
+    ],
+    "extended": {
+     "sbl_tokens_with_key_above_G5624": 20
+    }
+   },
+   "matches_report": null
+  },
+  {
+   "what": "the 7 G rows whose Abbott-Smith entry comes from K_AS_LEMMA_UNNUMBERED",
+   "how": "the stored entry's start tag carries no G number, and its lemma equals a headword or SBLGNT lemma of the row (u10_crosswit.json)",
+   "value": [
+    [
+     "G6007",
+     "unnumbered",
+     true
+    ],
+    [
+     "G6019",
+     "unnumbered",
+     true
+    ],
+    [
+     "G6041",
+     "unnumbered",
+     true
+    ],
+    [
+     "G6051",
+     "unnumbered",
+     true
+    ],
+    [
+     "G6059",
+     "unnumbered",
+     true
+    ],
+    [
+     "G6061",
+     "unnumbered",
+     true
+    ],
+    [
+     "G9619",
+     "unnumbered",
+     true
+    ]
+   ],
+   "matches_report": true
+  }
+ ],
+ "findings": [
+  {
+   "id": "X1A2-01",
+   "severity": "DEFECT",
+   "area": "3 (also 2, 7)",
+   "claim": "Set A alternative parses are silently dropped. The RP CSV records a second '<number> {code}' pair after a word when its parse is ambiguous. ENTRY_A keeps only the first pair. The residue check (verses_with_unparsed_greek) counts only Greek letters, so the dropped pair passes unseen, and the words row shows one parse as if the source gave one.",
+   "evidence": "REV.csv Rev 3:17, edition word index 7 (row rp:Rev.3.17:7, G3762): the source gives A-GSN-N and A-GSM-N; the row keeps only A-GSN-N. lexical_layer.py line 146 (ENTRY_A) and lines 234-235 (parse_A and its residue test). I count 28 such words across the 27 set A files, one in ROM.csv. In one of them (2TI.csv) the alternative carries a different Strong's number (G4412 ADV-S then G4413 A-ASN-S), so the set A concordance never sees G4413 there. compare_rev_words.py line 32 uses the same regex, and so does the orchestrator's pinned A_entries.",
+   "exact_fix": "In parse_A, match a word followed by one or more '(numbers) {code}' groups, e.g. (\\S+)((?:\\s+(?:\\d+\\s+)+\\{[^}]+\\})+), and keep the first group as parse_code, Strong's and decode. Add a field 'alternative_parses': [{strongs, parse_code, parse_decoded}] (REPORTED, src A) when more than one group exists. Count entries_with_alternative_parse in the A stats. Make the residue check flag ANY non-space residue after the entry regex, not only Greek. Decide and declare whether the concordance counts an alternative's distinct Strong's number. Re-run the selftest and the build, and re-pin the products."
+  },
+  {
+   "id": "X1A2-02",
+   "severity": "CONCERN",
+   "area": "3, 8",
+   "claim": "The set B decode is labelled ASSUMED, and the manifest and report say 'MorphGNT's own key is not among the staged files'. Since F_code_keys was staged, that statement is no longer true. The staged README documents every part-of-speech and parse value that Revelation's set B uses except case V. If installed unchanged, the products would understate their own provenance and imply a gap that is closed (OW-18).",
+   "evidence": "morphgnt_sblgnt_README.md lines 29-56: 13 part-of-speech codes and 8 slots; the case line (line 53) lists N, G, D and A only. Against it, every documented value in all 9833 sbl rows decodes equal (case-insensitive, 0 mismatches). The one exception is undocumented case V: 9 Rev tokens (e.g. sbl:Rev.7.14:3, sbl:Rev.22.20:9) and 668 NT-wide. Label wording differs for RI in 28 rows: the tool's own 'Interrogative or indefinite pronoun' against README line 40. lexical_layer.py lines 122-136, 484-486 and 740; report_x1.json 'unresolved' item 4.",
+   "exact_fix": "Read F_code_keys/morphgnt_sblgnt_README.md through STAGING_RECEIPT_F.v1.json (size and sha256 check, as staged() does). Build MG_POS and MG_SLOTS from its two sections by code, so labels are copied and not typed. Give tier REPORTED, src 'F:morphgnt_sblgnt_README.md' and key K_B_DECODE_README to every documented value. Keep V as ASSUMED, or UNRESOLVED, with the note 'README case list has no V'. Update b_decode.basis, scope_limits item 3 and the report's unresolved item 4. Add the F receipt to sources_used."
+  },
+  {
+   "id": "X1A2-03",
+   "severity": "CONCERN",
+   "area": "3, 8",
+   "claim": "The declared suffix rule is sound as measured. It still does not justify tier REPORTED: no TEGMC line states A-APF-S, A-APN-S or A-GPN-S, so the composed decode is the tool's inference from sibling lines. The copied summary and line are the base code's, so a reader sees a REPORTED summary that omits Superlative.",
+   "evidence": "My TEGMC read: all 16 A-X-S codes with an A-X base add exactly {Extra: Superlative} and remove nothing, so the rule is well grounded. Rows rp:Rev.2.5:8 (A-APN-S) and 3 others carry tier REPORTED, key K_A_DECODE_TEGMC_SUFFIX, and the base's summary and line. lexical_layer.py lines 372-390 and 473.",
+   "exact_fix": "For key K_A_DECODE_TEGMC_SUFFIX, write tier INFERRED with the measured basis (sibling count and lines, already in 'composed'). Set summary to null, or label it 'summary of base code <BASE> (line N); the suffix element is added by the rule'. State the rule's tier in the manifest. The Fable boss rules whether INFERRED is the right word, as OW-18 allows."
+  },
+  {
+   "id": "X1A2-04",
+   "severity": "CONCERN",
+   "area": "6",
+   "claim": "STEPBible extended Hebrew numbers (letter-suffixed eStrongs such as H5034a and H5034b, which BDB maps to distinct homonyms) are reduced to the bare number. A form that matched one specific suffixed TBESH row is RESOLVED to the base number, and that row is never stored. Lexemes that TBESH holds only under suffixed numbers get no TBESH entry at all.",
+   "evidence": "TBESH has 1424 letter-suffixed eStrongs. 21 K_HEB_FORM_TBESH items matched a suffixed eStrong, and the matched row is stored in 0 of 21. Example: lemma row G0577, named form matched H5034b, resolved to H5034, with 0 TBESH entries and 2 LexicalIndex entries (both homonyms). 192 Hebrew entry blocks (122 distinct H keys) carry no TBESH row while suffixed rows exist for that number. 20 named_strong values with a suffix are reduced too. lexical_layer.py lines 509-513 (int(c[0][1:5])), 522-534 (heb_resolve and heb_entries use 'H%04d').",
+   "exact_fix": "Keep the matched eStrong: resolved_to = the TBESH eStrong itself, e.g. H5034b. In heb_entries, store the TBESH rows of that exact eStrong. Where the source names only the bare number, store every TBESH row whose eStrong is that number plus one letter, under a declared key (e.g. K_HEB_STRONG_EXT), and mark the link 'ambiguous among homonyms' unless the source names the suffix. Declare the rule in KEYS and re-run."
+  },
+  {
+   "id": "X1A2-05",
+   "severity": "CONCERN",
+   "area": "8",
+   "claim": "Not every claim-bearing object carries both a tier and a source. Stored lexicon and Hebrew entries (the glosses and definitions) carry src but no tier. Resolved Hebrew named items carry tier REPORTED but no src (only in_entry.src). The brief requires every field to carry a tier and a source, and OW-18 requires the tier to travel with the claim.",
+   "evidence": "My recursive walk of both products: 11374 stored entry objects with src and byte_offset but no tier; 2794 hebrew.named items with tier REPORTED and no src. Words rows are complete: every value object has a tier, and every REPORTED or ASSUMED one has a src. lexical_layer.py lines 291-296 (tsv_entry), 310-312 (xml_entry), 502-503 and 528 (hebrew_named and heb_resolve).",
+   "exact_fix": "Add \"tier\": \"REPORTED\" in tsv_entry() and xml_entry(). In hebrew_named(), add \"src\": entry_src (and the key's source file for the resolution) to every item. Re-run, and extend the selftest with a walk asserting tier on every value-bearing object and src on every REPORTED one."
+  },
+  {
+   "id": "X1A2-06",
+   "severity": "NOTE",
+   "area": "8",
+   "claim": "The conversion rule R1 does more than it declares. The code collapses every Unicode whitespace character (Python \\s), including U+00A0 no-break space, while R1's wording says '(space, tab, newline)'.",
+   "evidence": "My implementation of R1-R9 from the manifest wording differs from the stored plain text in 43 of 8318 entries, and every difference involves U+00A0 in the source. With Python \\s in R1, all 8318 agree. lexical_layer.py line 109 against CONVERSION line 97.",
+   "exact_fix": "Reword R1 to: 'every run of whitespace as Python's re \\s matches it (space, tab, newline, and Unicode spaces such as U+00A0) becomes one space'. Or restrict the regex to [ \\t\\n]. Either way, rule and code then say the same thing."
+  },
+  {
+   "id": "X1A2-07",
+   "severity": "NOTE",
+   "area": "4, 6",
+   "claim": "Exact-only keys are honest, but they leave some likely links unmade. Of the 33 unlinked SBLGNT lemmas (85 tokens), 7 lemmas (15 tokens) have exactly one TBESG candidate once accents and case are ignored, and 25 have none. Of the 262 unresolved Hebrew items, 15 have exactly one TBESH candidate once points are ignored. No key was missed under the declared rules.",
+   "evidence": "u07_lemmas.json unlinked_detail. Each lemma is identified by code points and by its one accent-blind candidate: G0001 (3 tokens), G0239 (4), G2419 (3), G1228 (2), G3017, G0493, G0894 (1 each). The RP side links the same words.",
+   "exact_fix": "Keep exact-only unless the owner or the Fable boss approves a declared second key (e.g. K_B_STRONG_TBESG_FORM_ACCENTBLIND: exactly one eStrong after stripping combining marks and casefolding). Such a key would carry its own name and a tier the boss rules on."
+  },
+  {
+   "id": "X1A2-08",
+   "severity": "NOTE",
+   "area": "7",
+   "claim": "The two NT concordance sides file some words under different keys, which scope_limits does not say. SBLGNT lemma links sometimes reach a different Strong's number than RP gives for the same word (edition lemmatisation), or a STEPBible extended number above G5624 that set A never uses.",
+   "evidence": "In 142 verses whose RP and SBLGNT tokens are letter-identical, 3123 of 3138 linked token pairs agree and 15 differ: G3708|G2400 x6, G1492|G6063 x4, G1163|G1210, G0715|G20140, G3182|G3184, G2046|G3004, G0846|G1438. 20 sbl tokens carry keys above G5624. My re-derivation of every link equals the tool's, so these differences come from the sources, not the code.",
+   "exact_fix": "Add a scope_limits line: 'set B links follow the MorphGNT lemma, so a word may be filed under a different Strong's number than RP gives (15 of 3138 identical-verse pairs in Rev), or under a STEPBible extended number (above G5624) that set A never carries. Compare the A and B concordances by lexeme with care.'"
+  },
+  {
+   "id": "X1A2-09",
+   "severity": "NOTE",
+   "area": "3",
+   "claim": "X1's claim that no staged file decodes HEB or N-NPM-S is confirmed, with one detail X1 did not mention. TEGMC line 8363 names HEB in an unlabelled tail list ('HEB | KJV', lines 8363-8376) that decodes nothing. TEGMC does decode compound codes (INJ-HEB, N-ASN-HEB, N-GSN-HEB, N-NSM-T-HEB, N-VSM-T-HEB) with 'Original language=Transcribed from Hebrew', but it has no line for bare HEB. No N-*-S code exists in TEGMC.",
+   "evidence": "Token search over all 63 receipt files and both F READMEs: HEB occurs as a code in 26 set A files and once in TEGMC (line 8363); N-NPM-S occurs only in REV.csv (2, both G3175). byztxt_README.md has no code key. The 18 tokens are G0281 x11, G0239 x4, G3131 x1 and G3175 x2.",
+   "exact_fix": "No code change. Accepting the gap with --accept-undecoded is the caller's declared act, which the owner or Fable confirms. Optionally, record the TEGMC line 8363 mention in the manifest finding, so a reader does not take it for a decode."
+  },
+  {
+   "id": "X1A2-10",
+   "severity": "NOTE",
+   "area": "8",
+   "claim": "The licence and attribution of the SBLGNT text are open. The manifest copies the candidates file faithfully, as the brief requires, but the newly staged MorphGNT README states something different. It also gives a citation form that set B's constructed attribution does not use.",
+   "evidence": "morphgnt_sblgnt_README.md line 8 says the SBLGNT text is subject to the SBLGNT EULA, and line 15 gives the citation form. lexical_candidates.v1.json set B license reads '... SBLGNT text under its own license (staged as CC BY 4.0)'. The sbl words rows carry SBLGNT word forms (edition_word, token).",
+   "exact_fix": "An owner question; this is not legal advice. Optionally copy the README's citation line, by code, into set B's attribution once the owner confirms."
+  },
+  {
+   "id": "X1A2-11",
+   "severity": "NOTE",
+   "area": "9",
+   "claim": "The safety controls hold, with three small gaps. First, three selftest 'checks' can only pass or abort (candidates sha256, witness sha256, products-match-MANIFEST), so their PASS adds nothing. Second, the orchestrator's alignment pin is read without a digest check. Third, the docstring names Rev as the install path and in its examples. The logic names no book outside the BOOKS table.",
+   "evidence": "Adversarial harness on the mirror tool, with a fake receipt and files under OUT/adv and the receipt constant patched in the harness only. Results: receipt mismatch REFUSED, DOCTYPE/ENTITY REFUSED, tampered bytes REFUSED, file absent from the receipt REFUSED, --book Mat REFUSED, Rom witness REFUSED; a well-formed control file was accepted. Imports are argparse, csv, hashlib, html, io, json, pathlib, re, sys, unicodedata and xml.etree, with no network or exec. Literal Greek or Hebrew code points: 0; escaped range bounds and sigma code points only. lexical_layer.py lines 898-900, 920 and 943; docstring lines 11 and 19-22.",
+   "exact_fix": "Optional: pin the alignment file's sha256 in BOOKS and check it. Reword the three tautological checks as preconditions, so the verdict does not count them as passed tests."
+  },
+  {
+   "id": "X1A2-12",
+   "severity": "NOTE",
+   "area": "2",
+   "claim": "N1 keeps characters by Greek block range, not by letter class, so non-letter Greek-block marks would be kept in the alignment key. Revelation is not affected.",
+   "evidence": "lexical_layer.py lines 82-86. U+0375, U+0384, U+0385 and U+03F6 lie in U+0370-U+03FF and are not letters. My letter-only key gives the same alignment (rp 404/404 and sbl 405/405 verses equal, the same token counts).",
+   "exact_fix": "Before Romans, keep only characters whose Unicode category is L*, or name the excluded code points. Re-measure the alignment."
+  },
+  {
+   "id": "X1A2-13",
+   "severity": "NOTE",
+   "area": "8",
+   "claim": "Installing this layer will interact with two Revelation conventions. TOOLKIT.md line 328 says no morphology layer is staged, which becomes stale. And the NT concordance by design stores other books' references and counts, next to E-65's rule against figures of an earlier book in a Revelation artifact.",
+   "evidence": "TOOLKIT.md lines 328-329 and 350. Lemma rows' nt_occurrences hold per-book counts and refs for all 27 books, including John, Romans and 1 Corinthians.",
+   "exact_fix": "When installing, the orchestrator updates TOOLKIT line 328 and records that E-65 does not reach lexical concordance data (or records an exemption), with the owner's or Fable's word."
+  }
+ ],
+ "verdict": "FIT_WITH_FIXES",
+ "why": "The layer is reproducible byte for byte from the staged files. Its alignment, coverage, Strong's and lemma links, lexicon byte copies and NT concordance all re-measure equal with independent code. It refuses tampered, DOCTYPE-bearing, unknown or unpinned inputs. One DEFECT (a silently dropped alternative parse: 1 Rev token, 28 NT words) and four CONCERNs must be fixed before install: the stale ASSUMED set B decode now that the README is staged, the REPORTED tier on rule-composed decodes, extended Hebrew numbers cut to their base, and the missing per-object tier/src. All are bounded, mechanical fixes with exact remedies; none invalidates the measured products beyond the fields named.",
+ "owner_questions": [
+  "SBLGNT text licence: the staged MorphGNT README (pinned commit) names the SBLGNT EULA, while lexical_candidates records '(staged as CC BY 4.0)'. Which governs the SBLGNT word forms carried in the products? (A question, not legal advice.)",
+  "Should declared accent-blind (Greek) and point-blind (Hebrew) second keys be added? Each would carry its own key name and a tier Fable rules on. They would link 15 SBLGNT tokens and up to 15 Hebrew items. Or stay exact-only?",
+  "HEB and N-NPM-S (18 RP tokens) have no staged decode. Confirm that installation runs the selftest with the two declared --accept-undecoded codes, i.e. that the owner or Fable accepts the gap.",
+  "E-65 and the concordance: confirm that the rule against figures of an earlier book does not reach lexical concordance data (per-book counts and refs of other NT books), or record an exemption."
+ ],
+ "what_i_did_not_check": [
+  "The b_decode corroboration figures (3159 token pairs; unequal counts per element) were not re-measured.",
+  "hebrew_entries_distinct_keys (949) and the LexicalIndex-to-BDB id mapping were not re-derived; only the stored bytes of every Hebrew entry were checked (5342/5342 equal).",
+  "The scholarly accuracy of the lexicon texts, and whether the TBESG/AS/LSJ content is right, were not judged: only that it is copied whole and unaltered.",
+  "--book Rom, and the verse and lemma commands, were not run.",
+  "TOOLKIT.md was read only in part: a heading and keyword scan, then lines 311-375. MANIFEST.v1.json was read directly for lines 1-120, and its remaining sections through scripts (licences, sources_not_used, parse_codes, b_decode table, alignment stats, scope_limits), not line by line. STAGING_RECEIPT.v1.json was read directly for lines 1-60, then all 63 records through a script. rev_lib.py was read through a script (witness loaders only), as its use line says.",
+  "Ledger ranges OW-36 and OW-42 were not read.",
+  "Whether X1's own deltas and other OUT files exist was not checked (not in my inputs; E-19)."
+ ],
+ "e19_selfreport": "I ran no listing, no glob, no recursive search and no existence test. Glob and Grep were not used. Every Read named one exact file. Scripts opened only exact paths from the brief or from the two receipts. One inline command imported Python's glob module but never called it. Directories were created only inside OUT (mirror, runs, the tool's build/selftest folders, adv). No git, no receipt, no registry or ledger write, nothing written outside OUT, no network.",
+ "tool_calls_used": {
+  "value": 51,
+  "tier": "TRANSCRIBED",
+  "how": "my own tally of tool calls in this session, including two generator runs that failed or were superseded and this final run; budget about 60"
+ },
+ "out_files": {
+  "final_message.md": "05f2a1e9949d84381ce91d74dc9bbc6615c3793ca1297c4d6431aec1af57bd71"
+ }
+}

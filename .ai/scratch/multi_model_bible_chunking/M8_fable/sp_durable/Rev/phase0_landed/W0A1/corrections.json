@@ -1,0 +1,42 @@
+[
+ {
+  "id": "D1a",
+  "find": "if greek_letters(q) >= 2 and q in REMAINDER_RP]",
+  "replace": "if greek_letters(q) >= 2 and q in REMAINDER_RP and q not in CLAUSE_RP]"
+ },
+ {
+  "id": "D1b",
+  "find": "if R.norm_english(d_[1:-1]) and R.norm_english(d_[1:-1]) in R.norm_english(REMAINDER_WEB)]",
+  "replace": "if R.norm_english(d_[1:-1]) and R.norm_english(d_[1:-1]) in R.norm_english(REMAINDER_WEB)\n                          and R.norm_english(d_[1:-1]) not in R.norm_english(CLAUSE_WEB)]"
+ },
+ {
+  "id": "D2",
+  "find": "            for _, t in strings(r):\n                for _, x, y, _ in ref_spans(t):\n                    listed |= {x, y}",
+  "replace": "            for p_l, t in strings(r):\n                if top(p_l) in STRUCTURAL:\n                    continue\n                for _, x, y, _ in ref_spans(t):\n                    listed |= {x, y}"
+ },
+ {
+  "id": "D3",
+  "find": "R.GREEK_RUN.findall(seg.split(\"Signal:\", 1)[1]))",
+  "replace": "R.GREEK_RUN.findall((sentences(seg.split(\"Signal:\", 1)[1]) or [\"\"])[0]))"
+ },
+ {
+  "id": "D4",
+  "find": "if (DENIAL.search(sen) or NEG.search(sen)) and ((h and",
+  "replace": "if (DENIAL.search(sen) or NEG.search(sen.replace(\"extent not measured\", \" \"))) and ((h and"
+ },
+ {
+  "id": "D5",
+  "find": "re.search(r\"mid-verse|inside\", sen) for sen in good",
+  "replace": "re.search(r\"mid-verse|inside\", sen, re.I) for sen in good"
+ },
+ {
+  "id": "D6",
+  "find": "for _, s in strings(r) for dq in DQUOTED.findall(masked(s)))",
+  "replace": "for _, s in strings(r) for dq in DQUOTED.findall(masked(s)) + SQUOTED.findall(masked(s)))"
+ },
+ {
+  "id": "D7",
+  "find": "c_open[v[0]] = (pid, {x for _, x0, y0, _ in ref_spans(against) for x in (x0, y0)})",
+  "replace": "c_open[v[0]] = (pid, {x for _, x0, y0, _ in ref_spans(against) for x in (x0, y0)} - {v[0]})"
+ }
+]

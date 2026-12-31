@@ -1,0 +1,6 @@
+This section covers receipts lines 1-138 (Phase 0) and review receipts lines 1-69. In flight: PB W5 (Fable), L2 W1 (Fable), L2O W1 (Opus).
+
+SET B COUNT FAULT (found by Hebrews' blind check; the parent asked for a new LAYER RULES line). MEASURED here: in all ten extracts some lemma rows' nt_occurrences.B total is below Revelation's own SBLGNT count (W1 6, W2 8, W3 2, W4 4, W5 10, W6 4, W7 6, W8 7, W9 5, W10 9; most are 0), because set B links by spelling only. No writer row in W1-W10 makes a New Testament count claim (pattern search, 0 hits), and no landed lens cites a set B total.
+DECISION: no template edit mid-round (the templates and the LAYER RULES text are pinned by R3B's ruling and the harness; a new line needs a harness change, a full run and two blind checks). Control instead: scratch pilot_check.py now fails any L2 or L2O lens that cites a set B total or an nt_occurrences field without naming set A; tested with a planted citation (fails) and on both W5 lenses (pass). The parent was told and may still ask for the line.
+AFTER THE ROUND: the layer's two faults (the Abbott-Smith attachment tier; the set B total) go to the shared tool fix with Hebrews' edits.
+Lesson: no lesson, because the finding is Hebrews' and is recorded by that session.

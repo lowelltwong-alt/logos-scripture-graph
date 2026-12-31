@@ -1,0 +1,118 @@
+{
+ "identity": {
+  "attempt_id": "rev_review_tooling_r3_a1",
+  "execution_id": "rev_review_tooling_r3_a1#e1",
+  "model": "claude-opus-5-5",
+  "role": "bounded build work (Opus build lane R3), checked by Fable"
+ },
+ "inputs_verified": {
+  "brief_sha256": "b8221a5e9e8cb6f88d9742a30411e28faa28b1e4b0b63302a6983440efcf58df",
+  "contract_sha256": "4577a87363a9dc378bf07d0055b85eac70a3139f9cec97f7bfb22cbdb9ab9d66",
+  "pinned": 52,
+  "mismatches": 0,
+  "tier": "MEASURED, once at start",
+  "file": "inputs_verified.json",
+  "unpinned_reads": [
+   "SP/Rev/phase0_lanes/build_launch.py and SP/campaign/_launch_message_check.py: copied by the harness by exact path, digests recorded (copied_unpinned_sha256)"
+  ]
+ },
+ "files": [
+  {
+   "path": "review/build_review_launch.py",
+   "sha256": "31979a1f9b3ac77af1d28fbb5b200500c5edac12ab290d6d1d24cd3e382461c1"
+  },
+  {
+   "path": "review/make_part_extract.py",
+   "sha256": "71c5100fb41a81674d06584fd02d0efe3c0b9d167f1ebad886cd874196755e70"
+  },
+  {
+   "path": "review/apply_part_ruling.py",
+   "sha256": "57105b4f03ced1e69e75042683416d29d075ab4ef249a2cd9533e75f0b8b40d6"
+  },
+  {
+   "path": "review/install_review_output.py",
+   "sha256": "1e282d713730947e4aff156915512189e26e18b3b0d93b5bd5c057ab889fe55a"
+  },
+  {
+   "path": "review/append_review_launch_row.py",
+   "sha256": "29278add430a830eb792a5b109df84c8690c78e0ebb6bd9f58055b01d6a38c56"
+  },
+  {
+   "path": "review/append_review_landing_row.py",
+   "sha256": "ba07b8a2ff3957396568cc7bc14bf8dd74c28ee12dd7f47e75a9d69637ece535"
+  },
+  {
+   "path": "review/_test_review_tooling_rev.py",
+   "sha256": "5ba4284e691aad0852d3719f55c798b528f14a315ed115040d599d90d423202f"
+  },
+  {
+   "path": "review/harness_result.json",
+   "sha256": "3940544e6ce63a3202429039bc04f1d1425fdbf2ea181a2737c86d5429e1f18e"
+  },
+  {
+   "path": "review/BRIEF_L1.template.md",
+   "sha256": "c62234359a11553e8bb2c549fec4fc1fedf1bd8cf19a4d92c0cdbe0390ce6dcb"
+  },
+  {
+   "path": "review/BRIEF_L2.template.md",
+   "sha256": "dd24f81d0b11cbcc730d0223ed73d12a933aa7c06a074ed00adb1676fac2c436"
+  },
+  {
+   "path": "review/BRIEF_PB.template.md",
+   "sha256": "265c7b7b34886f0f1b2ba05e4734f18b08f02be3872b832eadc66135cd617e00"
+  },
+  {
+   "path": "review/BRIEF_FIXUP.template.md",
+   "sha256": "7e0708a2118b3ac549d28a69a30304191574efd134731ecd15cbf44341cc1b62"
+  },
+  {
+   "path": "review/BRIEF_RC.template.md",
+   "sha256": "2d7299fd5b3028bd07ccfcbbbeb88777e6368b1414b4ba4c238af6937f509ce2"
+  },
+  {
+   "path": "review/BRIEF_L3.template.md",
+   "sha256": "6e65d4292ce8ea005dbc5cf370cf455f62db5e8ac01620448646a687873d2db6"
+  },
+  {
+   "path": "harness_result.json",
+   "sha256": "3940544e6ce63a3202429039bc04f1d1425fdbf2ea181a2737c86d5429e1f18e"
+  },
+  {
+   "path": "change_record.json",
+   "sha256": "a8ca70b4cced5037c8c2a09258ed74f0ac4d1f7539217280f6e4773194067812"
+  },
+  {
+   "path": "final_message.md",
+   "sha256": "3adbe76e67f40ed20ae8bec056b92a22310d4b4749e33c7e61a88a11ad2e142e"
+  }
+ ],
+ "files_with_cr": [],
+ "harness": {
+  "command": "PYTHONUTF8=1 python -I -X utf8 -B OUT/review/_test_review_tooling_rev.py --baseline OUT/baseline",
+  "all_ok": true,
+  "arms": 33,
+  "arms_ok": 33,
+  "subprocess_runs": 682,
+  "refusing_runs": 97,
+  "copied_unpinned_sha256": {
+   "Rev/phase0_lanes/build_launch.py": "01dca7a8e3c02694558a2235ccef3923d489fe377d196f0368090607408f65c8",
+   "campaign/_launch_message_check.py": "6bee41d9235bdcbfa392be5fb135bc33832cdc5e88480ec30b0695b02b997bd8"
+  },
+  "runs": "run 1: 29/33 (A6 tamper anchor broken by a LENS_MODEL line wrap; A20/A21/A28 harness-side assumptions); fixed; final run as recorded here"
+ },
+ "unresolved": [
+  "CONFLICT for the orchestrator/boss: the mandated hard-stop paragraph says never run any tool from its installed folder, but BRIEF_PB keeps its exception to RUN SP/Rev/review/apply_part_ruling.py in place with --digest-only (it reads rows from under SP). Not changed by me (the paragraph is byte-mandated; the exception is outside C1-C6).",
+  "BRIEF_R3 line 33 names 'SP\\Rev\\phase0_lanesuild_launch.py' (a backslash-b eaten); the harness copies Rev/phase0_lanes/build_launch.py as before.",
+  "The owner's verbatim answers 'Lens rule + end review (Recommended)' and 'No cap; warn me near 100% (Recommended)' are REPORTED by BRIEF_R3 only; the pinned OW-47 entry does not contain them.",
+  "X1R2B's must_not item names unit_02_parse_disagreements.json, which no lens brief pins; lenses must find the twin parse disagreements through their extract.",
+  "Placement reading: 'the paragraph that first says where the lane's files go' taken as the AFFIRMATIVE NO-CHECK LINE paragraph (first naming {{OUT}} in all six templates).",
+  "MB in the size figure is 10^6 bytes, one decimal, rounded; exact byte counts are given beside it.",
+  "Each harness run takes about 40-60 minutes (many written briefs with shared checks)."
+ ],
+ "e19_selfreport": "I ran no listing and no glob, no recursive search and no existence test; every Read, Grep and script opened one exact file path (one Grep and one shell grep on exact files in OUT). Directories were created only inside OUT. The harness, run from OUT/review, removes and rebuilds its own OUT/mirror and reads pinned SP files by exact path. No git, receipt, registry or ledger; nothing written outside OUT; nothing under SP/Rom opened; no network.",
+ "tool_calls_used": {
+  "value": 62,
+  "tier": "TRANSCRIBED",
+  "how": "my own tally, budget about 80"
+ }
+}

@@ -1,0 +1,15 @@
+# Lane S final message (rev_strategy_a1#e1, claude-fable-5-2 as Fable ARCHITECT, OW-42)
+
+Status: COMPLETE. Validator verdict: GREEN (2 run(s) of at most 4; the last is of the final files). No hard stop.
+Shape adopted: a ONE-level, formula-keyed spine with four transition parents (8:1-8:5, 11:15-11:19, 15:1-15:8, 22:6-22:9) and a series register; no cycle layer, so the spine does not decide sequence versus recapitulation.
+Rivals tested (report.json tested_shapes): septenary (kept as frame and register, rejected as a layer); "in the Spirit" (corroboration only: 0 of 4 at a vision's first verse); commission 1:19 (corroboration at 3:22/4:1); paired cities (adopted for P29, P36, P37); interlocking (adopted as transition parents); vision-formula series (onset evidence only).
+Parents: 38. Parts: 10. Both tile the 404 WEB verses. Seam grades: A 10, B 18, C 9 (a working label, not a confidence). 28 internal parent seams, all disclosed.
+Standing clause: not placed. Seam 12:17/13:1 is graded C, rests on kai eidon, sits inside part W6; the row holding 13:1 discloses sbl:Rev.12.18.
+Lens count: 3. Two blind lanes on every part; a third of kind CROSS_BOOK that counts only if closed Old Testament corpora are pinned to it (ASSUMED to exist; not checked). Otherwise it is throughput.
+To the Fable review (15 items): the standing clause; G2; claim arm; SBLGNT-only hits; the device-onset rule (cal_no_onset, 67 verses); the transition parents; throne and scroll; 8:13; 10:11/11:1; the narrated-order rule; grade-to-confidence cap; family roles; hymn and speaker conventions; the third lens's condition; the unit_type list.
+Measured against the hardness entry: WEB follows RP at 1:5, 15:3, 21:3 and 22:14; the hymn, beatitude and "in the Spirit" lists hold; the "seven-part" proclamation formula is five parts in all seven and two in some; the seven kai eidon of 19:11-20:15 are eight by 21:1.
+Phase 0 defects reported upward (8): the readiness record and grader_models carrier are stale against OW-42; inventory gaps (speech introductions, hode sayings, 12:10-12:12); role labels that positions do not fit; the WEB 13:1 footnote wording is not in any file pinned here; the validator does not read book, cal_no_onset or for_fable_end_review; the pre-writer obligation list was not pinned.
+Quotations: 166 slices, every one cut by script and collated. Numbers audit: 39 distinct numbers, "neither" empty.
+Could not do: check that any row tool or check named in section 10 exists; fix the tier annotation form or the unquoted-run predicate (neither is pinned here); read method record lines 353-561; verify the WEB footnotes; measure any allusion or reception fact; confirm the CROSS_BOOK lens's files.
+E-19: I ran no listing and no glob, and no recursive or directory search. Every file was opened by its exact path.
+Outputs (all in OUT): book_strategy_Rev.md, strategy_plan_Rev.json, report.json, final_message.md; working files strategy.tmpl.md, gen_strategy.py, s03_measure.py, gen_out.json, slices.log, validator_run*.json.

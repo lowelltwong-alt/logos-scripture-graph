@@ -1,0 +1,267 @@
+{
+ "corrections_in_order": [
+  {
+   "id": "K01",
+   "file": "_validate_writer_part_rev.py",
+   "for": "W0A1-D1a = W0A2-D5",
+   "find": "if greek_letters(q) >= 2 and q in REMAINDER_RP]",
+   "replace": "if greek_letters(q) >= 2 and q in REMAINDER_RP and q not in CLAUSE_RP]"
+  },
+  {
+   "id": "K02",
+   "file": "_validate_writer_part_rev.py",
+   "for": "W0A1-D1b",
+   "find": "if R.norm_english(d_[1:-1]) and R.norm_english(d_[1:-1]) in R.norm_english(REMAINDER_WEB)]",
+   "replace": "if R.norm_english(d_[1:-1]) and R.norm_english(d_[1:-1]) in R.norm_english(REMAINDER_WEB)\n                          and R.norm_english(d_[1:-1]) not in R.norm_english(CLAUSE_WEB)]"
+  },
+  {
+   "id": "K03",
+   "file": "_validate_writer_part_rev.py",
+   "for": "W0A1-D2 = W0A2-D2, widened by W0A1-D2b (BOSS form)",
+   "find": "            listed = set()\n            for _, t in strings(r):\n                for _, x, y, _ in ref_spans(t):\n                    listed |= {x, y}\n",
+   "replace": "            listed = set()\n            for _, t in mprose:\n                for sen in sentences(t):\n                    if SBL_WORD.search(sen) and re.search(r\"\\bsigns?\\b\", sen, re.I):\n                        for _, x, y, _ in ref_spans(sen):\n                            listed |= {x, y}\n"
+  },
+  {
+   "id": "K04",
+   "file": "_validate_writer_part_rev.py",
+   "for": "K03's message",
+   "find": "sign verse(s) %s of the span are not listed as bare locations (C6)\"",
+   "replace": "sign verse(s) %s of the span are not listed as bare locations in a sentence naming SBLGNT \"\n                                \"and the word sign (C6)\""
+  },
+  {
+   "id": "K05",
+   "file": "_validate_writer_part_rev.py",
+   "for": "K03's docstring",
+   "find": "(a) Literal: every sign verse of the span (pmarks sbl_variant_sites) is\n          named in the row as a bare location (C:V, or a Rev.C.V token or range end).",
+   "replace": "(a) every sign verse of the span (pmarks sbl_variant_sites) is\n          named as a bare location (C:V, or a Rev.C.V token or range end) in a prose sentence that names SBL or\n          SBLGNT and the word sign (Fable W0B ruling: the span field, a refs token or another sentence lists none)."
+  },
+  {
+   "id": "K06",
+   "file": "_validate_writer_part_rev.py",
+   "for": "W0A1-D3",
+   "find": "R.GREEK_RUN.findall(seg.split(\"Signal:\", 1)[1]))",
+   "replace": "R.GREEK_RUN.findall((sentences(seg.split(\"Signal:\", 1)[1]) or [\"\"])[0]))"
+  },
+  {
+   "id": "K07",
+   "file": "_validate_writer_part_rev.py",
+   "for": "W0A1-D4",
+   "find": "if (DENIAL.search(sen) or NEG.search(sen)) and ((h and",
+   "replace": "if (DENIAL.search(sen) or NEG.search(sen.replace(\"extent not measured\", \" \"))) and ((h and"
+  },
+  {
+   "id": "K08",
+   "file": "_validate_writer_part_rev.py",
+   "for": "W0A1-D5",
+   "find": "re.search(r\"mid-verse|inside\", sen) for sen in good",
+   "replace": "re.search(r\"mid-verse|inside\", sen, re.I) for sen in good"
+  },
+  {
+   "id": "K09",
+   "file": "_validate_writer_part_rev.py",
+   "for": "W0A2-D7 (BOSS form)",
+   "find": "not called mid-verse or inside (C8; T3B-4)\"\n                                    % (did, *x))\n",
+   "replace": "not called mid-verse or inside (C8; T3B-4)\"\n                                    % (did, *x))\n                elif x in mid_in and x in starts and not any(\n                        re.search(r\"verse[- ]start\", sen, re.I) or not re.search(r\"mid-verse|inside\", sen, re.I)\n                        for sen in good):\n                    problems.append(\"%s: the verse-start RP pilcrow at %d:%d is not named apart from its mid-verse one; \"\n                                    \"give it a sentence of its own or say verse-start (C8; T3B-5 I01)\" % (did, *x))\n"
+  },
+  {
+   "id": "K10",
+   "file": "_validate_writer_part_rev.py",
+   "for": "W0A1-D6",
+   "find": "for _, s in strings(r) for dq in DQUOTED.findall(masked(s)))",
+   "replace": "for _, s in strings(r) for dq in DQUOTED.findall(masked(s)) + SQUOTED.findall(masked(s)))"
+  },
+  {
+   "id": "K11",
+   "file": "_validate_writer_part_rev.py",
+   "for": "K10's docstring",
+   "find": "a double-quoted segment of 3+ words found in the WEB",
+   "replace": "a double- or single-quoted segment of 3+ words found in the WEB"
+  },
+  {
+   "id": "K12",
+   "file": "_validate_writer_part_rev.py",
+   "for": "W0A2-D1",
+   "find": "bare = SQUOTED.sub(\" \", DQUOTED.sub(\" \", R.norm_english(R.GREEK_RUN.sub(\" \", masked(s)))))",
+   "replace": "bare = SQUOTED.sub(\" \", DQUOTED.sub(\" \", R.norm_english(R.GREEK_RUN.sub(\" \", re.sub(r\"Speaker: (?:contested \\((?:%s) or (?:%s)\\)|(?:%s))(?= \\(|[.;]|$)\" % ((\"|\".join(re.escape(x_) for x_ in NAMED),) * 3), \"Speaker: \", masked(s))))))"
+  },
+  {
+   "id": "K13",
+   "file": "_validate_writer_part_rev.py",
+   "for": "W0A2-D3 (BOSS form: a T3B-1 arm)",
+   "find": "NEG = re.compile(r\"\\bno\\b|\\bnot\\b|\\bnone\\b|\\babsent\\b|\\babsence\\b|\\blacks?\\b\", re.I)\n",
+   "replace": "NEG = re.compile(r\"\\bno\\b|\\bnot\\b|\\bnone\\b|\\babsent\\b|\\babsence\\b|\\blacks?\\b\", re.I)\nNEGX = re.compile(r\"\\bno\\b|\\bnot\\b|n't\\b|\\bnone\\b|\\bnever\\b|\\bwithout\\b|\\babsent\\b|\\babsence\\b|\\blacks?\\b\", re.I)\n"
+  },
+  {
+   "id": "K14",
+   "file": "_validate_writer_part_rev.py",
+   "for": "W0A2-D3 (BOSS form)",
+   "find": "        elif PILCROW.search(lead):\n            pol = \"aff\"\n",
+   "replace": "        elif PILCROW.search(lead):\n            pol = \"odd\" if NEGX.search(lead) else \"aff\"   # T3B-1: a negation outside DENIAL's forms\n"
+  },
+  {
+   "id": "K15",
+   "file": "_validate_writer_part_rev.py",
+   "for": "W0A2-D3 (BOSS form)",
+   "find": "                    if p_ == \"deny\" and (z in starts or z in mids):\n",
+   "replace": "                    if p_ == \"odd\":\n                        problems.append(\"%s: a negation before %d:%d in a pilcrow sentence is not one of T3B binding 1's \"\n                                        \"denial forms; write 'no RP pilcrow at C:V' (C8; T3B-1)\" % (did, *z))\n                    if p_ == \"deny\" and (z in starts or z in mids):\n"
+  },
+  {
+   "id": "K16",
+   "file": "_validate_writer_part_rev.py",
+   "for": "K13-K15's docstring",
+   "find": "          ASSUMED claim reader: a verse is claimed when",
+   "replace": "          T3B-1 arm (Fable W0B ruling): a negation (no, not, n't, none, never, without, absent, absence, lacks) that\n          stands before the verse in a pilcrow sentence and is not one of T3B binding 1's forms is a problem; it is\n          read neither as a claim nor as a denial.\n          ASSUMED claim reader: a verse is claimed when"
+  },
+  {
+   "id": "K17",
+   "file": "_validate_writer_part_rev.py",
+   "for": "W0A2-D6",
+   "find": "\\b(?:Mark|Acts|James|Jude) \\d+:\\d+",
+   "replace": "\\b(?:Mark|Acts|James|Jude|Numbers) \\d+(?::\\d+)?"
+  },
+  {
+   "id": "K18",
+   "file": "_test_validate_writer_part_rev.py",
+   "for": "must-fail and must-pass cases for K01-K15",
+   "find": "(OUT / \"harness_results.json\").write_bytes(",
+   "replace": "# ---- cases added by the Fable BOSS ruling W0B (rev_writer_tooling_w0b_a1): each must-fail case below was GREEN, and\n# ---- each must-pass case RED, on the validator as lane W0 landed it (measured in the BOSS lane's mirror) ----\n_c2g = \" \".join(CLAUSE_G.split()[-2:]).strip(STRIP)\nassert RP[(13, 1)].count(_c2g) >= 2, _c2g\nexpect(\"W6\", mut(\"W6\", lambda r: upd(p22(r), boundary_evidence_refs=[\n    \"rp:Rev.13.1 [WARRANT-onset:near] the clause “%s” (EXTRACTED)\" % _c2g])), \"W0B_C5_onset_quotes_clause_slice_greek\",\n       \"RED\", \"(C5)\")\n_cw = WEB[(13, 1)][:WEB[(13, 1)].find(\". \")]\n_c2e = \" \".join(_cw.split()[-2:])\nassert R.norm_english(_c2e) in R.norm_english(WEB[(13, 1)][len(_cw) + 2:]), _c2e\nexpect(\"W6\", mut(\"W6\", lambda r: upd(p22(r), boundary_evidence_refs=[\n    \"rp:Rev.13.1 [WARRANT-onset:near] the clause ends “%s” (EXTRACTED)\" % _c2e])),\n       \"W0B_C5_onset_quotes_clause_slice_english\", \"RED\", \"(C5)\")\n_SIGN_RX = r\"SBLGNT sign verses in this span: ([^.]*) \\(EXTRACTED\\)\\. \"\n\n\ndef _unlist(part, n, x):\n    def fn(r):\n        dn = r[n][\"device_notes\"]\n        m_ = re.search(_SIGN_RX, dn)\n        keep = [t for t in m_.group(1).split(\", \") if cv(t) != x]\n        upd(r[n], device_notes=dn.replace(m_.group(0), (\"SBLGNT sign verses in this span: %s (EXTRACTED). \"\n                                                        % \", \".join(keep)) if keep else \"\"))\n    return mut(part, fn)\n\n\n_ALLP = [\"W%d\" % i for i in range(1, 11)]\n_p6, _n6, _x6 = next((p, n, s) for p in _ALLP for n, (s, e, pid, u) in enumerate(base_spans(p))\n                     if s in SIGNS and s != e and pid != \"P22\")\nexpect(_p6, _unlist(_p6, _n6, _x6), \"W0B_C6_first_verse_sign_unlisted\", \"RED\", \"(C6)\")\n_p7, _n7, _x7 = next((p, n, e) for p in _ALLP for n, (s, e, pid, u) in enumerate(base_spans(p))\n                     if e in SIGNS and s != e and pid != \"P22\")\nexpect(_p7, _unlist(_p7, _n7, _x7), \"W0B_C6_last_verse_sign_unlisted\", \"RED\", \"(C6)\")\n_x3, _q3 = safe_slice(ORDER[POS[(22, 6)]:POS[(22, 9)] + 1])\nexpect(\"W10\", build(\"W10\", kw={i37: {\"signal\": False, \"extra\": \"RP reads “%s” at %s (EXTRACTED).\" % (_q3, fmt(_x3))}}),\n       \"W0B_C3_signal_empty_later_greek\", \"RED\", \"(C3)\")\nexpect(\"W1\", mut(\"W1\", lambda r: add_note(r[0], \"The figure recalls Dan 7:13 (REPORTED), extent not measured.\")),\n       \"W0B_C11_compliant_sentence_with_chapter_verse_ok\", \"GREEN\", arm=\"FXB-F02\")\nexpect(\"W1\", mut(\"W1\", lambda r: add_note(r[0], \"There is no hymn here like Dan 7:13 (REPORTED), extent not measured.\")),\n       \"W0B_F02_denial_with_other_book_still_red\", \"RED\", \"FXB-F02\")\nexpect(\"W2\", build(\"W2\", kw={1: {\"mid_word\": \"Inside\"}}), \"W0B_C8_mid_verse_called_Inside_capital_ok\", \"GREEN\", arm=\"T3B-4\")\n_w4 = \" \".join(re.findall(r\"[A-Za-z]+\", WEB[(1, 1)])[:4])\nassert R.norm_english(_w4) in R.norm_english(WEB[(1, 1)]), _w4\nexpect(\"W1\", mut(\"W1\", lambda r: add_note(r[0], \"The WEB has '%s' at 1:1 (EXTRACTED).\" % _w4)),\n       \"W0B_ATTR_single_quoted_web_run_no_line\", \"RED\", \"(ATTR)\")\nexpect(\"W10\", build(\"W10\", kw={3: {\"speaker\": \"the Spirit and the bride\"}}), \"W0B_C3_spirit_and_bride_at_22_17_ok\",\n       \"GREEN\", arm=\"C3\")\nexpect(\"W5\", mut(\"W5\", lambda r: add_note(holding(r, X8), \"There is not an RP pilcrow at %s (EXTRACTED).\" % fmt(X8))),\n       \"W0B_T3B1_denial_outside_forms_where_present\", \"RED\", \"T3B-1\")\nexpect(\"W5\", mut(\"W5\", lambda r: add_note(holding(r, Y8), \"RP does not print a pilcrow at %s (EXTRACTED).\" % fmt(Y8))),\n       \"W0B_T3B1_denial_outside_forms_where_absent\", \"RED\", \"T3B-1\")\n_b8 = next(x for x in ORDER if x in STARTS and x in MIDS)\n_pb = next(p[\"id\"] for p in plan[\"parts\"] if POS[cv(p[\"start\"])] <= POS[_b8] <= POS[cv(p[\"end\"])])\n_S8, _M8 = \"RP pilcrow at %s (EXTRACTED). \" % fmt(_b8), \"RP pilcrow mid-verse at %s (EXTRACTED).\" % fmt(_b8)\nassert _S8 in holding(build(_pb), _b8)[\"device_notes\"] and _M8 in holding(build(_pb), _b8)[\"device_notes\"]\nexpect(_pb, mut(_pb, lambda r: upd(holding(r, _b8), device_notes=holding(r, _b8)[\"device_notes\"].replace(_S8, \"\", 1))),\n       \"W0B_C8_verse_start_unnamed_beside_mid_verse\", \"RED\", \"apart from its mid-verse\")\nexpect(_pb, mut(_pb, lambda r: upd(holding(r, _b8), device_notes=holding(r, _b8)[\"device_notes\"].replace(_S8, \"\", 1).replace(\n    _M8, \"RP has a verse-start pilcrow and a mid-verse pilcrow at %s (EXTRACTED).\" % fmt(_b8), 1))),\n       \"W0B_C8_both_pilcrows_in_one_sentence_ok\", \"GREEN\", arm=\"C8\")\n(OUT / \"harness_results.json\").write_bytes("
+  },
+  {
+   "id": "K19",
+   "file": "BRIEF_W.template.md",
+   "for": "W0A2-D8b",
+   "find": "Read the verse on either side of your\n  part as read-only context.",
+   "replace": "Read the adjoining parent on either side of\n  your part (named under YOUR PART; strategy §9) as read-only context."
+  },
+  {
+   "id": "K20",
+   "file": "BRIEF_W.template.md",
+   "for": "K03 in the brief",
+   "find": "  - C6 witness disclosure: list every sign verse of your span as a bare location (C:V); an RP quotation at a\n",
+   "replace": "  - C6 witness disclosure: list every sign verse of your span as a bare location (C:V) in one sentence that names\n    SBLGNT and the word sign, in the form \"SBLGNT sign verses in this span: C:V, C:V (EXTRACTED).\"; a verse named only\n    in the span field, in a refs token or in another sentence is not listed. An RP quotation at a\n"
+  },
+  {
+   "id": "K21",
+   "file": "BRIEF_W.template.md",
+   "for": "K09 and K13-K15 in the brief",
+   "find": "    mid-verse at 2:1 (EXTRACTED).\"; never claim one where pmarks has none, never deny one where it has one.\n",
+   "replace": "    mid-verse at 2:1 (EXTRACTED).\"; never claim one where pmarks has none, never deny one where it has one.\n    Where one verse carries both a verse-start and a mid-verse pilcrow, name both: a sentence for each, or one\n    sentence that says verse-start and mid-verse. Write a denial only in T3B binding 1's forms (\"no RP pilcrow at\n    C:V\"); any other negation before the verse in a pilcrow sentence is refused.\n"
+  },
+  {
+   "id": "K22",
+   "file": "BRIEF_W.template.md",
+   "for": "K06 in the brief",
+   "find": "(TIER).` followed by `Signal: “<RP slice>” (rp:Rev.C.V) (TIER).`\n",
+   "replace": "(TIER).` followed by `Signal: “<RP slice>” (rp:Rev.C.V) (TIER).`\n    The RP slice stands in the Signal sentence itself; a quotation later in `device_notes` is not the signal.\n"
+  },
+  {
+   "id": "K23",
+   "file": "BRIEF_W.template.md",
+   "for": "K01-K02 in the brief",
+   "find": "  - C5 standing clause: fact 2 above.\n",
+   "replace": "  - C5 standing clause: fact 2 above. The onset entry of the 13:1 row quotes words of 13:1 that stand outside the\n    clause; a slice that the clause also holds does not count.\n"
+  },
+  {
+   "id": "K24",
+   "file": "BRIEF_W.template.md",
+   "for": "K07 in the brief",
+   "find": "  - C10, C11: facts 1 and 7 above.\n",
+   "replace": "  - C10, C11: facts 1 and 7 above. A C11 sentence may give the other book's chapter and verse; it then carries no\n    no, not, none, absent or lacks beyond the words \"extent not measured\" (the FXB F02 arm reads those as a denial).\n"
+  },
+  {
+   "id": "K25",
+   "file": "BRIEF_W.template.md",
+   "for": "K10 in the brief",
+   "find": "    run: tag every quotation, and treat a GREEN as form, never as compliance.\n",
+   "replace": "    run: tag every quotation, and treat a GREEN as form, never as compliance. Quote WEB words in double quotes; a\n    single-quoted WEB run of three or more words is a quotation too and needs §3's English attribution line.\n"
+  },
+  {
+   "id": "K26",
+   "file": "BRIEF_W.template.md",
+   "for": "KB routed fault R3",
+   "find": "   `sbl:Rev.12.18` and discloses that SBLGNT prints one more verse before 13:1. Whether the clause closes the dragon\n",
+   "replace": "   `sbl:Rev.12.18` and discloses that SBLGNT prints one more verse before 13:1. Wherever you name SBLGNT's verse,\n   in any sentence, write `sbl:Rev.12.18`: the citation tool reads no 12:18 that is written without `Rev.` (Fable KB\n   ruling, routed tool fault R3). No tool reads the token NU either: never weigh the WEB footnote's NU reading at\n   13:1 (a footnote is never evidence); if a sentence of yours names it, tier it (REPORTED) and list it in\n   `unresolved_uncertainty`, because checking it is the review lanes' duty. Whether the clause closes the dragon\n"
+  },
+  {
+   "id": "K27",
+   "file": "BRIEF_W.template.md",
+   "for": "KB routed fault R5",
+   "find": "  - C15: unit_type from §6's list.\n",
+   "replace": "  - C15: unit_type from §6's list.\n  - Role tokens: an `:interior` entry names its device by its inventory family name, in Latin letters (T1B W4),\n    never by a Greek slice alone. The role-token tool's gate for `:interior` is lexical: an ordinary word (letter,\n    hearing, vision, sealed, victory) meets it and a device named only in Greek does not, so its GREEN proves\n    nothing about the entry (Fable KB ruling, routed tool fault R5); the review lanes read each such entry.\n"
+  },
+  {
+   "id": "K28",
+   "file": "build_writer_launch.py",
+   "for": "W0A2-D8a",
+   "find": "    ro = [cv(*x) for x in ro if x]",
+   "replace": "    ro = [\"%s (%s-%s)\" % (q[\"id\"], q[\"start\"], q[\"end\"]) for x in ro if x for q in plan[\"parents\"]\n          if tuple(int(n) for n in q[\"start\"].split(\":\")) <= x <= tuple(int(n) for n in q[\"end\"].split(\":\"))]"
+  },
+  {
+   "id": "K29",
+   "file": "append_launch_row.py",
+   "for": "W0A2-D9",
+   "find": "It appends under an exclusive lock with an atomic replace and a post-write check.\n",
+   "replace": "It appends under an exclusive lock with an atomic replace and a post-write check.\nWRITE SITES (E-67): the receipts file, and beside it <receipts file>.lock (created exclusively, removed at exit) and\n<receipts file>.tmp (written, then replaced into the receipts file). It writes no other file itself.\n"
+  },
+  {
+   "id": "K30",
+   "file": "append_landing_row.py",
+   "for": "W0A2-D9",
+   "find": "It stamps recorded_at, then appends under an exclusive lock with an atomic replace and a post-write check.\n",
+   "replace": "It stamps recorded_at, then appends under an exclusive lock with an atomic replace and a post-write check.\nWRITE SITES (E-67): the receipts file, and beside it <receipts file>.lock (created exclusively, removed at exit) and\n<receipts file>.tmp (written, then replaced into the receipts file). It writes no other file itself.\n"
+  },
+  {
+   "id": "K31",
+   "file": "gen_receipt_scripts.py",
+   "for": "W0A2-D9: the generator still writes K29 and K30",
+   "find": "LAUNCH_GUARD_CHECK = '''",
+   "replace": "WRITE_SITES = (\"WRITE SITES (E-67): the receipts file, and beside it <receipts file>.lock (created exclusively, \"\n               \"removed at exit) and\\n<receipts file>.tmp (written, then replaced into the receipts file). It writes \"\n               \"no other file itself.\\n\")\nLAUNCH_GUARD_CHECK = '''"
+  },
+  {
+   "id": "K32",
+   "file": "gen_receipt_scripts.py",
+   "for": "W0A2-D9",
+   "find": "        (\"`_launch_message_check.py --book Rom`\", \"`_launch_message_check.py --book Rev`\", 1),\n",
+   "replace": "        (\"`_launch_message_check.py --book Rom`\", \"`_launch_message_check.py --book Rev`\", 1),\n        (\"It appends under an exclusive lock with an atomic replace and a post-write check.\\n\",\n         \"It appends under an exclusive lock with an atomic replace and a post-write check.\\n\" + WRITE_SITES, 1),\n"
+  },
+  {
+   "id": "K33",
+   "file": "gen_receipt_scripts.py",
+   "for": "W0A2-D9",
+   "find": "    ('\"book\": \"Rom\"}', '\"book\": \"Rev\"}', 1),\n",
+   "replace": "    ('\"book\": \"Rom\"}', '\"book\": \"Rev\"}', 1),\n    (\"It stamps recorded_at, then appends under an exclusive lock with an atomic replace and a post-write check.\\n\",\n     \"It stamps recorded_at, then appends under an exclusive lock with an atomic replace and a post-write check.\\n\"\n     + WRITE_SITES, 1),\n"
+  }
+ ],
+ "landed_sha256": {
+  "_validate_writer_part_rev.py": "c174f5ab2c7fc0e17f7b02d970c241b0d3dcafb4dfda2c108a3a15190bb58932",
+  "_test_validate_writer_part_rev.py": "c8ec41e1d3818e5b9a156f9f1c64241874ba4f989553e0315a1df24fca3b793b",
+  "BRIEF_W.template.md": "755dc011e1eb686793c3e9edd704aee371db43672d576d95cbdd29da4192bc80",
+  "build_writer_launch.py": "78cf8a8ed891040709de4ba47c051235b204b33cdded5be532671991dd0a8a0a",
+  "append_launch_row.py": "09eb1a24e32eb064ea30b273fb8edfbc43f976c601a528fdcc9f0b4e01bfd7dc",
+  "append_landing_row.py": "67f54df2ed831adda1b7367c27105bc14bcd275ab8bc2d132b6d67982e6b1728",
+  "gen_receipt_scripts.py": "8c1a64505170cc4031846f311754b525b223c5c747c2df1ea0fd0c59ca6c3979"
+ },
+ "expected_sha256": {
+  "_validate_writer_part_rev.py": "dc3b3004ccb0f15a44ae2c3acf1ca6a574c83ea461f2e4e21ac70349a4b37395",
+  "_test_validate_writer_part_rev.py": "ca6321fa4b279d93385d9ad65671ef9d43417d8cc314b7d214e24be3e869af11",
+  "BRIEF_W.template.md": "4a8afaf8730a68b58a691f32efe25a361c81589839c0e96f0a597dc0ef03fa2b",
+  "build_writer_launch.py": "942cecbfb46ff369ac332f8d06546ba6ff91a3b017d66fbe055436090ff413c4",
+  "append_launch_row.py": "7ff046c7f9dd0411add2639bbf9c2bd77d6026b9869838476a7943caec218d1b",
+  "append_landing_row.py": "b08f0e93c0ca757e32c5558d365fba808a03f4e055f1a2426551b52f35292b9a",
+  "gen_receipt_scripts.py": "af80d312e146da97c02f46ea2ec8c527c5583b5ee0eb1f68808670a473097ba8"
+ },
+ "generator_regenerates": {
+  "append_launch_row.py": {
+   "equals_corrected": true,
+   "replacements": 17
+  },
+  "append_landing_row.py": {
+   "equals_corrected": true,
+   "replacements": 8
+  }
+ },
+ "receipt_scripts_change_docstring_only": {
+  "append_launch_row.py": true,
+  "append_landing_row.py": true
+ }
+}

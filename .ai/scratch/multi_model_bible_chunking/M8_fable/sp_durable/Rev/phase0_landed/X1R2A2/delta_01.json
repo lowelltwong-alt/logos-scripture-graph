@@ -1,0 +1,38 @@
+{
+ "schema": "m8_review_delta.v1",
+ "reviewer_id": "rev_lexical_check_x1r2a2_a1 (Opus blind delta checker X1R2A2)",
+ "execution_id": "rev_lexical_check_x1r2a2_a1#e1",
+ "input_identities": {
+  "BRIEF_X1R2A2.md": "40cd346a816c290e7ede58888b5bd7594ebc9c12815759e6f8e6ed0a2207c954",
+  "REVIEWER_CONTINUATION_CONTRACT.v1.md": "4577a87363a9dc378bf07d0055b85eac70a3139f9cec97f7bfb22cbdb9ab9d66",
+  "ruling_x1rb.json": "6b9c4727e387c1b8fab195cc969111883929b8b306434a43d39d3b7f7160df3e",
+  "X1R2/lexical_layer.py": "269d7aec2138c8338ea707d242423ff01149b898590b1ff91e852be5bb63ce52",
+  "X1R2/revision_record.json": "f1b617845bc0e0c01f3aff58b6f884e1ec0c49c9ec5aa70d0a1440159aa0c3c2",
+  "X1R2/report_x1r2.json": "0773f4aa8c478d23d527c79d5bbe334354dc0d28dbaebaf06ac623b79db01720",
+  "X1R2/final_message.md": "d6bf1a2522d213a46169379ed036726e991071abd338f358eb8e57fee36daf40",
+  "Rev_X1R2/rev_words.v1.jsonl": "18be8aac1fe8bb69cb71a9267acbd9c70b7de76cc86e81c7fe7843e2abc0301d",
+  "Rev_X1R2/rev_lemmas.v1.jsonl": "7fb2192df755201e0cc2af46210706f0c7ecbf4f1d4a6ce9ee8f6516257c34b9",
+  "Rev_X1R2/MANIFEST.v1.json": "bf17db1af23317930aea56dc67125849ba8329dd992f75c35c133aa7f8aa94af",
+  "X1R/lexical_layer.py": "1a33365c9c294e384ea4e6eb6626cbf281738002a0813dfaff2154b59205305c",
+  "Rev_X1R/rev_words.v1.jsonl": "18be8aac1fe8bb69cb71a9267acbd9c70b7de76cc86e81c7fe7843e2abc0301d",
+  "Rev_X1R/rev_lemmas.v1.jsonl": "ce328e0a0c46651690cf841365fd7b2b68d1fbc7589fd6ce0661c85f330fc86e",
+  "STAGING_RECEIPT.v1.json": "4f7d3f8508dfdf40c482d98846605fac93f8efb9dc82dfcb11b36f4b55b4630c",
+  "STAGING_RECEIPT_F.v1.json": "95cd202feb685b9afc0f69193e4d9689773df4c0ef7fcc981cce73a3eb04aab1",
+  "Rev_rp.txt": "fd99547277308430ac12d16823daae05aca70b98c7ae0bc6c26e9ee6f6894319",
+  "Rev_sbl.txt": "f7dbfab52dd14181e7bc7ecc6344fef4f0cada35e8248510362048dd9626b473",
+  "ERROR_PATTERN_LEDGER.v1.md": "ef2eb25d18b9c3a61f1168d202c5f70426cc2ffbd4e38c02455f749a24459a2c",
+  "lexical_candidates.v1.json": "d990398b245d36f315e99409b18557c1cfd27e59ad4c210b77eeda2b00cb22e5",
+  "rev_alignment_check.v1.json": "a5224a2a981988ba38302caa32d5b05f6269c0bb9ae22ad43667668cd5b9a37e"
+ },
+ "previous": null,
+ "completed_units": [
+  {"id": "U0_inputs", "evidence": "All 18 pinned inputs and the brief and contract equal their pinned sha256 (MEASURED, PowerShell Get-FileHash). Ledger read at OW-36 3412-3434, OW-42 3974-4012, OW-18 1417-1467; authority agrees with the launch message."},
+  {"id": "U0_mirror", "evidence": "units/unit_00_mirror.json: 7 pinned files and 65 receipt-bound staged files (63 of STAGING_RECEIPT, 2 of STAGING_RECEIPT_F) each equal to its receipt size and raw sha256 at the source before copy, and each copy re-hashed equal (MEASURED, scripts/mirror.py). Mirror HOME = OUT/m/sp/Rev/lexical; no sp/Rom folder exists in the mirror."},
+  {"id": "U0_build", "evidence": "run_build1.log: mirror build exit 0; words 18be8aac..., lemmas 7fb2192d..., manifest bf17db1a... printed by the tool (byte comparison pending in measure step)."},
+  {"id": "INC1_stray_logs", "evidence": "My first background command wrote two log files (run_st_strict.log, run_st_declared.log) into the session cwd C:/Users/lowel/OneDrive/Desktop/Git Projects/03_World_View, outside OUT: in bash, 'cd X && ... && (build) & (st1) & (st2) &' backgrounds the whole and-list holding cd, so the two selftest subshells ran in the session cwd with the tool path variable empty. Python refused at option parsing ('unknown option --selftest', exit 2), so no script ran; the only writes were the two shell redirections. Both preserved in OUT/incident (sha256 prefixes 59e9890bf314729c, e9e172ea523c8cad) and removed by literal path. Re-run with absolute paths and a cd inside each subshell."}
+ ],
+ "next_cursor": "await re-run selftests; then scripts/measure.py (S1-S8, bridge, field diff), scripts/ast_diff.py, lemma command for S5",
+ "pending_checks": ["S1", "S2", "S3", "S4", "S5", "S6", "S7", "S8", "unordered_changes", "hebrew_bridge", "romans"],
+ "status": "partial",
+ "accepted": false
+}

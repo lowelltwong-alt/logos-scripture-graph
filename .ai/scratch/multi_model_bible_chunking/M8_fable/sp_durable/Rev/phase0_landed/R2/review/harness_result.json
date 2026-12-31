@@ -1,0 +1,377 @@
+{
+ "harness": "lane R0 review tooling, with lane R2's word-study extract arms (OW-47 rule 4)",
+ "mirror": "C:\\Users\\lowel\\AppData\\Local\\Temp\\claude\\s\\436798171448\\scratchpad\\rev_p0\\lane_R2\\mirror\\M8_fable\\sp_durable",
+ "arms": [
+  {
+   "id": "A1_render_all",
+   "what": "every lane renders for every part with 0 unfilled placeholders and 0 missing pins (L1, L1F, L2, PB, FIXUP, RC on W1-W10; L3 on ALL, A, B; PB2 on W1-W10 in A11)",
+   "fixture_fail": "BRIEF_L1 template plus a {{NOPE}} placeholder (OUT/work/fixtures/placeholder_template.md)",
+   "fixture_pass": "the six shipped templates, 63 renders",
+   "fail_fixture_refused": true,
+   "pass_fixture_passed": true,
+   "ok": true,
+   "detail": "failures=[]; PB W7 lens_inputs=['L1', 'L1F', 'L2']"
+  },
+  {
+   "id": "A2_seam_rows",
+   "what": "the W4 and W5 briefs carry the other part's row on the 8:5/8:6 seam (and W3 carries none)",
+   "fixture_fail": "W5 rows whose first row opens at 8:7 instead of 8:6",
+   "fixture_pass": "synthetic W4/W5 rows tiling 6:1-8:5 and 8:6-11:14 by parent; the written BRIEF_L2_W4.md holds W5's first line verbatim",
+   "fail_fixture_refused": true,
+   "pass_fixture_passed": true,
+   "ok": true,
+   "detail": "REFUSED: no W5 row opens at 8:6: its first row spans Rev.8.7-Rev.8.12\n"
+  },
+  {
+   "id": "A3_ow36_list",
+   "what": "a damaged OW-36 six-name list in a rendered message is refused by the mirror launch check",
+   "fixture_fail": "launch_message_L1_W1.txt with the 2026-12-09 near-miss list (OUT/work/fixtures/damaged_launch_message_L1_W1.txt)",
+   "fixture_pass": "launch_message_L1_W1.txt as the builder rendered it",
+   "fail_fixture_refused": true,
+   "pass_fixture_passed": true,
+   "ok": true,
+   "detail": "builder: pin=MATCH msg=MATCH; damaged gaps=['OW-36 six-book list, verbatim']"
+  },
+  {
+   "id": "A4_e65",
+   "what": "a brief naming another book outside a verbatim block is refused; names inside verbatim blocks pass",
+   "fixture_fail": "BRIEF_L1 template plus one prose line naming Daniel",
+   "fixture_pass": "BRIEF_L1 on W4, whose §11 and target blocks name other books",
+   "fail_fixture_refused": true,
+   "pass_fixture_passed": true,
+   "ok": true,
+   "detail": "inside=['Daniel', 'Ezekiel']"
+  },
+  {
+   "id": "A5_blindness",
+   "what": "a lens brief that names another lane's deliverable is refused",
+   "fixture_fail": "BRIEF_L1 template naming lens_L2_W4.json, rendered for L1 W4",
+   "fixture_pass": "BRIEF_L1 on W4 as shipped",
+   "fail_fixture_refused": true,
+   "pass_fixture_passed": true,
+   "ok": true,
+   "detail": "REFUSED: the brief carries ['lens_L2_W4.json'] (blindness)\n"
+  },
+  {
+   "id": "A6_lens_model",
+   "what": "LENS_MODEL never puts Opus in a Fable role (PB, PB2, L1F, RC) and keeps one Fable and one Opus lens",
+   "fixture_fail": "a builder copy with LENS_MODEL PB set to opus",
+   "fixture_pass": "the shipped builder",
+   "fail_fixture_refused": true,
+   "pass_fixture_passed": true,
+   "ok": true,
+   "detail": "REFUSED: PB is a Fable lane (OW-42, OW-44); Opus never stands in for it\n"
+  },
+  {
+   "id": "A7_second_fixup",
+   "what": "a second FIXUP execution on a part is refused (a receipt row exists, or --execution > 1)",
+   "fixture_fail": "FIXUP W3 after its launch row; FIXUP W4 --execution 2",
+   "fixture_pass": "FIXUP W3 before any FIXUP receipt row (built, message MATCH, launch row appended)",
+   "fail_fixture_refused": true,
+   "pass_fixture_passed": true,
+   "ok": true,
+   "detail": "\"receipts\": [\"ed5912d84dcf3a8aa08ddf344fd7f53c3d5b653c9d71eb5bdb63d40cba79d297\", \"541d3a87e948a59b171190955df38cb23b5bd45757666dcb9a804ab4065d3456\"]}\n"
+  },
+  {
+   "id": "A8_launch_recorder",
+   "what": "the launch recorder refuses a stale --expect-before and a recorder whose attempt ids differ from the builder's (E-92)",
+   "fixture_fail": "L1 W1 with the pre-FIXUP receipts digest; a recorder copy with ATTEMPT_FMT ..._a2",
+   "fixture_pass": "L1 W1 with the current digest and the shipped recorder",
+   "fail_fixture_refused": true,
+   "pass_fixture_passed": true,
+   "ok": true,
+   "detail": "REFUSED: this recorder's ATTEMPT_FMT differ from build_review_launch.py's (E-92)\n"
+  },
+  {
+   "id": "A9_landing_recorder",
+   "what": "the landing recorder refuses an attempt id the builder does not build, a stale --expect-before and a recorder whose tables differ from the builder's (E-92)",
+   "fixture_fail": "attempt rev_review_l9_w3_a1; the pre-launch receipts digest; a recorder copy whose PARTS lacks W10",
+   "fixture_pass": "the FIXUP W3 and L1 W1 completion rows at the current digest",
+   "fail_fixture_refused": true,
+   "pass_fixture_passed": true,
+   "ok": true,
+   "detail": "REFUSED: attempt_id 'rev_review_l9_w3_a1' is not one build_review_launch.py builds (E-92)\n | REFUSED: this recorder's PARTS differ from build_review_launch.py's (E-92)\n"
+  },
+  {
+   "id": "A10_install_and_relaunch",
+   "what": "install by receipt refuses an output not at its completion row's digest; a relaunch needs exactly one landing row for #e(N-1) opening with a stop reason",
+   "fixture_fail": "install of rev_review_l2_w9_a1#e1 whose output digest is wrong; L2 W9 --execution 2 before any e1 receipt",
+   "fixture_pass": "install of the FIXUP W3 outputs (to writer_landed/W3/W3_rows_fx1.jsonl and landed/); L2 W9 --execution 2 after a FAILED_BY_API_SESSION_LIMIT landing row",
+   "fail_fixture_refused": true,
+   "pass_fixture_passed": true,
+   "ok": true,
+   "detail": "REFUSED: lens_L2_W9.json is not at the completion row's digest\n | 8e1f40de1ae67922c8\", \"1ffed18558d2fd68c6a3461a526c4cbeb57703303d425655fc6fe4729dd68222\"]}\n"
+  },
+  {
+   "id": "A11_pb2_after_fixup",
+   "what": "PB2 renders on every part with FIXUP outputs installed; FIXUP on a part whose FIXUP outputs are installed is refused",
+   "fixture_fail": "FIXUP W5 after its outputs' install rows",
+   "fixture_pass": "PB2 on W1-W10 (W3 installed by install_review_output.py, the rest by fixture rows)",
+   "fail_fixture_refused": true,
+   "pass_fixture_passed": true,
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "id": "A12_applier_match",
+   "what": "the applier refuses a correction whose old matches 0 or 2 times",
+   "fixture_fail": "old 'NO-SUCH-TEXT' (0 matches); old 'TWICE-TOKEN' (2 matches)",
+   "fixture_pass": "old 'ONCE-TOKEN' (1 match), installed ruling",
+   "fail_fixture_refused": true,
+   "pass_fixture_passed": true,
+   "ok": true,
+   "detail": "ok-run={\"verdict\": \"REFUSED\", \"stage\": \"validator\", \"reason\": \"the writer validator says ERROR on the result; nothing accepted\", \"validator_problems\": [\"line 97, in _load_greek_lib\\n    spec.loader.exec_modu"
+  },
+  {
+   "id": "A13_applier_digest",
+   "what": "the applier refuses a wrong expected digest; --digest-only reproduces the harness's own computation",
+   "fixture_fail": "expected_rows_sha256_after = 64 zeros",
+   "fixture_pass": "expected = the harness's independent digest",
+   "fail_fixture_refused": true,
+   "pass_fixture_passed": true,
+   "ok": true,
+   "detail": "the pass fixture stops at the validator stage in the mirror (rc of a direct validator run 1: ImportError: synthetic stand-in); pending file removed=True"
+  },
+  {
+   "id": "A14_applier_verdicts",
+   "what": "FIXUP is refused; ACCEPT is a byte-exact copy; the accepted target is create-only",
+   "fixture_fail": "the PB W3 ruling (verdict FIXUP); an accepted/W6_rows.jsonl holding other bytes",
+   "fixture_pass": "the PB2 W6 ACCEPT ruling with no accepted file present",
+   "fail_fixture_refused": true,
+   "pass_fixture_passed": true,
+   "ok": true,
+   "detail": "accept-run={\"verdict\": \"REFUSED\", \"stage\": \"validator\", \"reason\": \"the writer validator says ERROR on the result; nothing accepted\", \"validator_problems\": [\"line 97, in _l"
+  },
+  {
+   "id": "A15_extract_determinism",
+   "what": "make_part_extract.py gives byte-equal output on two runs, equal to the installed extract (NOOP on a re-run onto it); LF only; the header names every source file at its digest (words, lemmas, manifest, plan, tool, both witnesses), the part's verse range and a MEASURED witness check",
+   "fixture_fail": "a tool copy that writes a clock into its header, run twice (mirror a15/clock_run*.jsonl)",
+   "fixture_pass": "the shipped tool on part W1, run twice",
+   "fail_fixture_refused": true,
+   "pass_fixture_passed": true,
+   "ok": true,
+   "detail": "src_ok=True rng_ok=True wc_ok=True rerun=NOOP coverage={\"tier\": \"MEASURED\", \"how\": \"the harness's own reading of the stand-in layer's word rows against the plan's ten part ranges\", \"layer_word_rows\": 19730, \"sum_extract_word_rows\": 19730, \"rows_in_no_part\": {}, \"rows_in_two_"
+  },
+  {
+   "id": "A16_extract_refusals",
+   "what": "the extract tool refuses an absent layer, a layer file whose digest differs from the manifest's, and a witness file whose digest differs from the manifest's",
+   "fixture_fail": "--layer at a folder never made; rev_words.v1.jsonl with one byte appended; Rev_rp.txt with one byte appended",
+   "fixture_pass": "the stand-in layer and the staged witnesses as pinned (part W1 into a new file)",
+   "fail_fixture_refused": true,
+   "pass_fixture_passed": true,
+   "ok": true,
+   "detail": "the layer manifest is absent: C:\\Users\\lowel\\AppData\\Local\\Temp\\claude\\s\\4367981 | the digest of rev_words.v1.jsonl differs from the manifest's (ea25de24fa73 on disk, 18be8a | the digest of witness Rev_rp.txt differs from the manifest's witnesses.rp.sha256_raw (5e3c15c5ad70 on disk, fd9954727730"
+  },
+  {
+   "id": "A17_extract_lanes",
+   "what": "L2, PB and PB2 pin the part's extract by digest on every part, every other report field as lane R0's builder gives it; refused without the layer, with a mismatched or absent extract, and when a layer file or a witness differs from the manifest",
+   "fixture_fail": "layer folder renamed away (L2, PB, PB2 on W1-W10); W6's extract with a row appended, then absent (L2, PB, PB2, L1F); rev_words.v1.jsonl with a byte appended (PB2 W1); Rev_sbl.txt with a byte appended (L2 W1)",
+   "fixture_pass": "the stand-in layer and the ten extracts made from it (L2, PB, PB2 on W1-W10)",
+   "fail_fixture_refused": true,
+   "pass_fixture_passed": true,
+   "ok": true,
+   "detail": "not ok=[] | mism=nstalled layer makes (40cd0d162b2a on disk, 93220abd0582 rebuilt; OW-47 rule 4)\n | lyr=1.jsonl differs from the manifest's (ea25de24fa73 on disk, 18be8aac1fe8 listed)\n | wit=manifest's witnesses.sbl.sha256_raw (a5d171bafde4 on disk, f7dbfab52dd1 listed)\n"
+  },
+  {
+   "id": "A18_l1f_layer",
+   "what": "L1F pins the extract as L2 does when the layer is installed; without the layer its brief is lane R0's L1F brief plus exactly the one not-installed line; with the layer installed a mismatched or absent extract is refused, and an L1 template without {{WORD_STUDY}} is refused",
+   "fixture_fail": "W6's extract with a row appended, then absent (layer installed); the L1 template less {{WORD_STUDY}} (OUT/work/fixtures/l1_without_word_study.md)",
+   "fixture_pass": "L1F on W1-W10 with the layer (pinned) and without it (digest equal to lane R0's builder on the L1 template with the one line in place of the placeholder)",
+   "fail_fixture_refused": true,
+   "pass_fixture_passed": true,
+   "ok": true,
+   "detail": "off not ok=[] | on not ok=[] | REFUSED: the L1F template must carry {{WORD_STUDY}} exactly once (OW-47 rule 4)\n"
+  },
+  {
+   "id": "A19_unchanged_briefs",
+   "what": "L1 (W1-W10, with the layer installed and without it), L3 (ALL, A, B), FIXUP (W1-W10) and RC (W1-W10) render byte-identical to lane R0's installed builder on its own templates, with equal reports",
+   "fixture_fail": "lane R0's builder on its L1 template with one byte added (OUT/work/fixtures/r0_L1_one_byte_added.md), L1 W1",
+   "fixture_pass": "43 dry-run renders, each against lane R0's builder in the same mirror state",
+   "fail_fixture_refused": true,
+   "pass_fixture_passed": true,
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "id": "A20_extract_briefs",
+   "what": "written L2, L1F, PB and PB2 briefs on W1-W10 carry the extract's pin row at its digest, its use line and its paragraph; the shared brief pin check and launch-message check (exact OW-36 list) say MATCH; with those three lines taken out each brief equals lane R0's builder's render of the same template less {{WORD_STUDY}}; the L1 and PB templates differ from lane R0's only by the placeholder, L2 also by the step-7 line",
+   "fixture_fail": "BRIEF_L2_W6.md with the extract's digest replaced by 64 zeros, given to the shared brief pin check (its verdict must not be MATCH and its output must name the extract; a same-bytes copy is the control)",
+   "fixture_pass": "40 briefs written in the mirror; the same-bytes control copy MATCHes",
+   "fail_fixture_refused": true,
+   "pass_fixture_passed": true,
+   "ok": true,
+   "detail": "tpl_ok=True bad-brief={\"briefs\": [{\"brief\": \"C:\\\\Users\\\\lowel\\\\AppData\\\\Local\\\\Temp\\\\claude\\\\s\\\\436798171448\\\\scratchpad\\\\rev_p0\\\\lane_R2\\\\mirror\\\\M8_fable\\\\sp_durable\\\\Rev\\\\review\\\\ | not ok=[]"
+  },
+  {
+   "id": "A21_unchanged_core",
+   "what": "against lane R0's builder (AST): every top-level constant, statement and function is unchanged except main, which only gains the extract lines, and the added names are the extract's alone, so LENS_MODEL, ROLE, MODEL_LINE, forbidden() (the blindness lists), seam_context(), OTHER_BOOK (E-65) and the OW-36 guard stand as installed; dry-run reports of L1, L1F, L2, L3, PB, PB2, FIXUP and RC on every scope equal lane R0's apart from the extract (per-part PB lens inputs, model and model line, seam rows, targets)",
+   "fixture_fail": "a builder copy whose forbidden() drops CYCLE_STATE",
+   "fixture_pass": "the shipped builder",
+   "fail_fixture_refused": true,
+   "pass_fixture_passed": true,
+   "ok": true,
+   "detail": "added=['assign EXTRACT', 'assign EXTRACT_LANES', 'assign LAYER', 'assign WORD_STUDY_LANES', 'assign WS_NOT_INSTALLED', 'assign WS_TEXT', 'assign WS_USE', 'assign WS_WHAT', 'def _extract_tool', 'def word_study', 'stmt import importlib.util'] changed=['def main'] main+=8 main-=0 bad.changed=['def forbidden', 'def main']"
+  },
+  {
+   "id": "A22_landed_rows",
+   "what": "with the landed rows of W1-W10 in the mirror: L1 and L3 render byte-identical to lane R0's builder; L2 and L1F pin the extract with every other report field equal; the W4 and W5 briefs carry the seam rows whose line digests ruling R0B P11 names (W5-001 826c6763..., W4-011 dd3c15b5...)",
+   "fixture_fail": "the landed W5 rows with the first row's span opened at 8:7 (L2 W4)",
+   "fixture_pass": "the ten landed rows files at their pinned digests",
+   "fail_fixture_refused": true,
+   "pass_fixture_passed": true,
+   "ok": true,
+   "detail": "seam=[('L1', 'W4', ['826c6763']), ('L1', 'W5', ['dd3c15b5']), ('L2', 'W4', ['826c6763']), ('L2', 'W5', ['dd3c15b5']), ('L1F', 'W4', ['826c6763']), ('L1F', 'W5', ['dd3c15b5'])] | not ok=[] | REFUSED: no W5 row opens at 8:6: its first row spans Rev.8.7-Rev.8.7\n"
+  }
+ ],
+ "baseline": "C:\\Users\\lowel\\AppData\\Local\\Temp\\claude\\s\\436798171448\\scratchpad\\rev_p0\\lane_R2\\baseline",
+ "baseline_sha256": {
+  "build_review_launch.py": "97b5bfdd29e551c25f4f3906689d7f861f7f0066e3d7723cc02d3b32fd942bd0",
+  "apply_part_ruling.py": "57105b4f03ced1e69e75042683416d29d075ab4ef249a2cd9533e75f0b8b40d6",
+  "install_review_output.py": "1e282d713730947e4aff156915512189e26e18b3b0d93b5bd5c057ab889fe55a",
+  "append_review_launch_row.py": "da89c118934ec4e81ac23e8b7f51b749bcfdce0b4412ef6a87d3e95b530a2610",
+  "append_review_landing_row.py": "768dccb609b60f1f51094a0fc615e43b976755a25e4adc421c1d0a099771ff2b",
+  "BRIEF_L1.template.md": "d451c04343c0ee899c8db32d72f93210ca62a893898d59dac208e85d6bda2770",
+  "BRIEF_L2.template.md": "182f91a28258f6538d980d21267db17743d1914615e3a2c5f3cd2426d3715a4c",
+  "BRIEF_PB.template.md": "43b1c7724c6fbb743d9fe2c2cbcefa1578e40462ca389ca20f8e385510c25aa4",
+  "BRIEF_FIXUP.template.md": "582d0af4d67bab68f887dd58a0d81ab2af8200235e2652d7510f7e1d5d063bad",
+  "BRIEF_RC.template.md": "ca095c099ececa6252e065743b6ab14d268b1fffe0c27445d754997a827a1878",
+  "BRIEF_L3.template.md": "2c3bcc8b0d4192a14c4f04ea38111f95964fed1f3652ab2d7e6dcf0d99a0cc79"
+ },
+ "stand_in_layer_sha256": {
+  "rev_words.v1.jsonl": "18be8aac1fe8bb69cb71a9267acbd9c70b7de76cc86e81c7fe7843e2abc0301d",
+  "rev_lemmas.v1.jsonl": "ce328e0a0c46651690cf841365fd7b2b68d1fbc7589fd6ce0661c85f330fc86e",
+  "MANIFEST.v1.json": "39ea6a4295c17a9a5fed83e0caa833a18a12bea9f9d036caaceb057fbbb18458"
+ },
+ "witness_sha256": {
+  "Rev_rp.txt": "fd99547277308430ac12d16823daae05aca70b98c7ae0bc6c26e9ee6f6894319",
+  "Rev_sbl.txt": "f7dbfab52dd14181e7bc7ecc6344fef4f0cada35e8248510362048dd9626b473"
+ },
+ "landed_rows_sha256": {
+  "W1": "5ca16193a90a074873b56a58138c2aa6fc0f05de8740024ac8716e9fc8bd54d0",
+  "W2": "e0df9368edd03594eeaffa26d6cc305d6b027774ecf28995341ff390e8b53526",
+  "W3": "026d5f8865e28e02c89b8eddc38308326c2cc8df827d373447a05a98fd77ad32",
+  "W4": "00a16dc98635cc5c64ccc4b17c69717d4625e936f08f47db5d4b9041a6237a09",
+  "W5": "f560e0294099c67ca861ccc10261d06b06870ee8fd87fba24cb07a005d73e115",
+  "W6": "f2944f2b2be126482381681f97274ef23845adbd7b189ac6e1b22cc899707936",
+  "W7": "bd314dc22277ad7b6bb473d59c0770ccec19f0fe8fc70174e36b97c5dbc5a629",
+  "W8": "451afa3a3307c50ddd4b36d911d7de9b1012a7a00a8b38c134453c2c8b152481",
+  "W9": "f4613567689e657cc1a5ee9c3217d92477e739366dc2c5fb57d14672ab6534c3",
+  "W10": "a0fb94f416379eb48cf863f73552ec54e6cb1d94fa4bd65ab0bedef72f95e573"
+ },
+ "extracts": {
+  "W1": {
+   "bytes": 10791746,
+   "sha256": "70a8ac671f1af028c861ae0e62d48e8ec497414af1d77059ae6c55a09d61b280",
+   "header_bytes": 2261,
+   "word_rows": 945,
+   "word_bytes": 895022,
+   "lemma_rows": 168,
+   "lemma_bytes": 9894463,
+   "keys_without_lemma_row": 0
+  },
+  "W2": {
+   "bytes": 16994713,
+   "sha256": "302b5af101c245ffcbda692e363b45373d2184fa2702ab05a5b3205108c3a5dd",
+   "header_bytes": 2264,
+   "word_rows": 2313,
+   "word_bytes": 2204806,
+   "lemma_rows": 283,
+   "lemma_bytes": 14787643,
+   "keys_without_lemma_row": 0
+  },
+  "W3": {
+   "bytes": 11145876,
+   "sha256": "6600c3b115850167058c58b760c7a3972ec10d173f9be3864f9fa985de004808",
+   "header_bytes": 2264,
+   "word_rows": 1269,
+   "word_bytes": 1204132,
+   "lemma_rows": 176,
+   "lemma_bytes": 9939480,
+   "keys_without_lemma_row": 0
+  },
+  "W4": {
+   "bytes": 13785935,
+   "sha256": "932d888d5583814401318ddf56cb8eb67fcca76c1d2e38b6d537b105c8677718",
+   "header_bytes": 2263,
+   "word_rows": 1843,
+   "word_bytes": 1751578,
+   "lemma_rows": 245,
+   "lemma_bytes": 12032094,
+   "keys_without_lemma_row": 0
+  },
+  "W5": {
+   "bytes": 17697673,
+   "sha256": "0e46cfc9953cd6f15995e478bc359547cad9d9f70113e5e300e17d8a8218ecf9",
+   "header_bytes": 2265,
+   "word_rows": 2679,
+   "word_bytes": 2548100,
+   "lemma_rows": 313,
+   "lemma_bytes": 15147308,
+   "keys_without_lemma_row": 0
+  },
+  "W6": {
+   "bytes": 16336443,
+   "sha256": "93220abd0582d114efbf279db0bfa0245bb77d91f662f3aeb10178ac23d223ad",
+   "header_bytes": 2267,
+   "word_rows": 2072,
+   "word_bytes": 1979287,
+   "lemma_rows": 259,
+   "lemma_bytes": 14354889,
+   "keys_without_lemma_row": 0
+  },
+  "W7": {
+   "bytes": 16963712,
+   "sha256": "b089ae663e9b7e22c5af4e19394836fe0c0e92219dd1677ad2dfde8c63a1a98a",
+   "header_bytes": 2266,
+   "word_rows": 2481,
+   "word_bytes": 2371327,
+   "lemma_rows": 289,
+   "lemma_bytes": 14590119,
+   "keys_without_lemma_row": 0
+  },
+  "W8": {
+   "bytes": 16920819,
+   "sha256": "12b463f27f180e920a432a748a47fdc3cc4513f724f6eaf475faffd0437fc563",
+   "header_bytes": 2266,
+   "word_rows": 2609,
+   "word_bytes": 2488703,
+   "lemma_rows": 313,
+   "lemma_bytes": 14429850,
+   "keys_without_lemma_row": 0
+  },
+  "W9": {
+   "bytes": 15227030,
+   "sha256": "1bdae1bd73a538c02bfced98f6f59af3d0b5a80bd48703a99c0aef4266a9f991",
+   "header_bytes": 2266,
+   "word_rows": 1798,
+   "word_bytes": 1715348,
+   "lemma_rows": 244,
+   "lemma_bytes": 13509416,
+   "keys_without_lemma_row": 0
+  },
+  "W10": {
+   "bytes": 14104069,
+   "sha256": "799888ccd7dc1921cc84e2ebdfad638d1754a3c26ad348a042a797ac0ff25861",
+   "header_bytes": 2267,
+   "word_rows": 1721,
+   "word_bytes": 1646398,
+   "lemma_rows": 249,
+   "lemma_bytes": 12455404,
+   "keys_without_lemma_row": 0
+  }
+ },
+ "coverage": {
+  "tier": "MEASURED",
+  "how": "the harness's own reading of the stand-in layer's word rows against the plan's ten part ranges",
+  "layer_word_rows": 19730,
+  "sum_extract_word_rows": 19730,
+  "rows_in_no_part": {},
+  "rows_in_two_parts": 0
+ },
+ "all_ok": true,
+ "subprocess_runs": 510,
+ "refusing_runs": 70,
+ "copied_unpinned_sha256": {
+  "Rev/phase0_lanes/build_launch.py": "cfc9576b4907958381a90064d7b25be49c6ebb0d1e98f9f81e3894e5a842a270"
+ }
+}

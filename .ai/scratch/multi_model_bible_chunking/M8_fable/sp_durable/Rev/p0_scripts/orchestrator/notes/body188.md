@@ -1,0 +1,3 @@
+This section covers receipts lines 1-138 (Phase 0) and review receipts lines 1-105.
+PB W3 landed and installed (3678a9faac56): VERDICT FIXUP, 10 orders, 0 corrections, 5 end-review items. The seam order FX-W3-01 merges W3-001 and W3-002 into one row 4:1-4:11 (4:8/4:9 does not stand), so the part goes from 4 rows to 3 and the later rows renumber. The order itself covers the ids and the one prose mention of W3-004 in W3-003. In flight: L2 W4 (Fable, agent af1c36ffd32a4fdaa), L2O W4 (Opus, agent a4157cf1d70521fda). Launching now: FIXUP W3 (Opus writer), with the numbering clarification used for W5 sent after launch.
+Lesson: no lesson, because routine.

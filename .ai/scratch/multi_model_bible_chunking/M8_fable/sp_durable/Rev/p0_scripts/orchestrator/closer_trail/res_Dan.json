@@ -1,0 +1,510 @@
+{
+ "command": "python -B _test_close_book_gates.py --book Dan",
+ "book": "Dan",
+ "tool_sha256": "9388aa10d513dff6ad07bd2f44a0f9f6926196dd87004075a493108afb0537c9",
+ "generator_sha256": "323b6d10003b67485f0a415a586b20e3e3e0f6a927de8eccc5a9286e84c88bcc",
+ "params_sha256": "f990dd44bfa517a490eda420fa806be4ba96777f59a27b445b4bd91c2771ee56",
+ "tests_total": 49,
+ "passed": 42,
+ "failed": [
+  "clean mirror: zero unmet gates (lam_pattern)",
+  "clean mirror: zero unmet gates (item22)",
+  "dry report: gates carry status and evidence; no CR in any preview",
+  "receipt preview: DEFERRED and OWED are recorded, never MET",
+  "chunks preview: every row, decision ids in the book's form",
+  "installed in a mirror, no test hook: zero unmet gates",
+  "--close on a clean mirror: every target written whole, LF, the shared files appended, the carriers moved, the lock gone"
+ ],
+ "by_kind": {
+  "clean": 2,
+  "dry": 7,
+  "refusal": 7,
+  "defect": 5,
+  "unit": 6,
+  "close-machinery": 5,
+  "close-mode": 17
+ },
+ "gates_in_clean_run": 112,
+ "clean_gates_with_no_planted_defect": "not computed (--only)",
+ "clean_gates_note": "lane A and lane B gates are one gate run twice; a defect planted in either lane counts for both",
+ "planted_gates_not_in_clean_run": [
+  "decision trail T99: a code this closer does not know"
+ ],
+ "fixtures": [
+  "sp_durable/Dan/close/close_params.v1.json (the book's parameters, with the digests of the fixtures below, and PARITY_TOOL and PACKET_GEN at the mirror's campaign copies)",
+  "sp_durable/campaign/grader_models.v2.json (the carrier named by --carrier-base, as a template of FORM, plus a FIXTURE book_close_shapes entry)",
+  "sp_durable/campaign/gen_grader_models_v2.py, sp_durable/campaign/_cwo_parity.py and sp_durable/Dan/deliverables/gen_sidecars.py (FIXTURE stubs printing MATCH: the real parity tool's sweep cannot run in a mirror)",
+  "sp_durable/Dan/sidecar_src_dan.jsonl and sp_durable/Dan/deliverables/atlas_candidate_feed_rows.jsonl (FIXTURE rows over the corpus's low and medium_low rows)",
+  "sp_durable/Dan/scholar_record/ four files (FIXTURE)",
+  "sp_durable/Dan/merged_close/ lanes A and B, the landing manifest, and sp_durable/Dan/dan_merged_close_attempt_receipts.jsonl (FIXTURE)",
+  "sp_durable/Dan/close/FIXTURE_landed.json with three fixture outputs and three fixture receipt files, passed by --fixture-landed",
+  "the four shared feed files, each one FIXTURE row",
+  "marathon_progress.yaml and model_manifest.yaml (FIXTURES holding the anchors as they stand before this book's close)",
+  "sp_durable/campaign/decision_index/check_minimum_trail.py (a stand-in that reports no gap; the real check has its own tests and reads the whole book)",
+  "sp_durable/Dan/fable_end_review/Dan_fable_end_packet.v1.json (written in the mirror by the real generator over the fixture inputs)",
+  "sp_durable/Dan/close/dan_landed_outputs_manifest.v2.json (close-mode mirrors only: the fixture landed manifest stands as the pinned one, so no test hook is needed)"
+ ],
+ "real_copies": [
+  "sp_durable/Dan/fixup/draft_rows_fixup10_applied.jsonl",
+  "sp_durable/Dan/tools/dan_lib.py",
+  "sp_durable/Dan/review/boss/dan_boss_audit.v1.json",
+  "sp_durable/Dan/review/boss/supp_e2/dan_boss_audit_b8_b14.json",
+  "sp_durable/Dan/rows_v1_final.jsonl",
+  "sp_durable/Dan/rows_v1_final.manifest.json",
+  "sp_durable/Dan/rows_v1_final.jsonl.validator_report.json",
+  "sp_durable/Dan/cwo/cwo_parity.rows_v1_final.json",
+  "sp_durable/campaign/grader_models.v2.json",
+  "sp_durable/Dan/close/dan_landed_outputs_manifest.v2.json",
+  "sp_durable/Dan/fable_end_review/routed_items.v1.jsonl"
+ ],
+ "not_run": [
+  "--close on the real tree, ever",
+  "the real parity tool's sweep inside a mirror (it reads the real tree; a stub stands in)",
+  "the real carrier generator, sidecar generator and scholar checker (stubs or fixtures stand in)"
+ ],
+ "limit": "A defect case passes when every expected gate is UNMET; other gates may be UNMET too (also_unmet). Fixtures show FORM, not content: a clean run here says nothing about the book's real inputs, which do not all exist yet.",
+ "tests": [
+  {
+   "name": "clean mirror: zero unmet gates (lam_pattern)",
+   "kind": "clean",
+   "pass": false,
+   "gates_total": 112,
+   "unmet": [
+    "dan_lib: every gate of this group could be evaluated",
+    "corpus: every gate of this group could be evaluated",
+    "the corpus differs from its source only where the manifest says (three status fields per row)",
+    "sidecar set == low/medium_low rows",
+    "fable end packet over this corpus, rows == low/medium_low",
+    "item-22 feed installed; its rows name only chunks of this book",
+    "atlas feed option lam_pattern meets the coverage validator's per-book rule",
+    "low_confidence_register rows meet the coverage validator's per-book rule",
+    "frontier_escalation_queue rows meet the coverage validator's per-book rule",
+    "every close write is LF-only"
+   ],
+   "stderr": ""
+  },
+  {
+   "name": "clean mirror: zero unmet gates (item22)",
+   "kind": "clean",
+   "pass": false,
+   "unmet": [
+    "dan_lib: every gate of this group could be evaluated",
+    "corpus: every gate of this group could be evaluated",
+    "the corpus differs from its source only where the manifest says (three status fields per row)",
+    "sidecar set == low/medium_low rows",
+    "fable end packet over this corpus, rows == low/medium_low",
+    "item-22 feed installed; its rows name only chunks of this book",
+    "atlas feed option item22 meets the coverage validator's per-book rule",
+    "low_confidence_register rows meet the coverage validator's per-book rule",
+    "frontier_escalation_queue rows meet the coverage validator's per-book rule",
+    "every close write is LF-only"
+   ],
+   "stderr": ""
+  },
+  {
+   "name": "dry report: every gate listed MET, every preview written, second run byte-identical",
+   "kind": "dry",
+   "pass": true,
+   "files": 12,
+   "identical": 12
+  },
+  {
+   "name": "dry report: gates carry status and evidence; no CR in any preview",
+   "kind": "dry",
+   "pass": false,
+   "gates": 112
+  },
+  {
+   "name": "receipt preview: DEFERRED and OWED are recorded, never MET",
+   "kind": "dry",
+   "pass": false
+  },
+  {
+   "name": "chunks preview: every row, decision ids in the book's form",
+   "kind": "dry",
+   "pass": false
+  },
+  {
+   "name": "carrier previews: the count moves, the book is complete, current_book is the next book",
+   "kind": "dry",
+   "pass": true
+  },
+  {
+   "name": "every switched-off family prints as a MET gate line carrying its reason, and the report states the switches",
+   "kind": "dry",
+   "pass": true,
+   "switched_off": []
+  },
+  {
+   "name": "dry report changed nothing in the mirror",
+   "kind": "dry",
+   "pass": true,
+   "files": 52
+  },
+  {
+   "name": "--dry-report inside the tree is refused and writes nothing",
+   "kind": "refusal",
+   "pass": true,
+   "stderr": "REFUSED: --dry-report is inside the M8 tree"
+  },
+  {
+   "name": "run from outside a tree without --m8-root is refused",
+   "kind": "refusal",
+   "pass": true
+  },
+  {
+   "name": "parameters of another book are refused",
+   "kind": "refusal",
+   "pass": true,
+   "stderr": "REFUSED: the parameters are for book Rev, not Dan"
+  },
+  {
+   "name": "parameters lacking a name are refused",
+   "kind": "refusal",
+   "pass": true,
+   "stderr": "REFUSED: the parameters lack: VERSES"
+  },
+  {
+   "name": "a parameter file of another schema is refused",
+   "kind": "refusal",
+   "pass": true,
+   "stderr": "REFUSED: the parameter file is not m8_close_params.v1"
+  },
+  {
+   "name": "no parameter file is refused",
+   "kind": "refusal",
+   "pass": true,
+   "stderr": "pData\\Local\\Temp\\claude\\s\\436798171448\\scratchpad\\rev_p0\\closer\\dest_Dan\\clean\\sp_durable\\Dan\\close\\close_params.v1.json"
+  },
+  {
+   "name": "--book not a book name is refused",
+   "kind": "refusal",
+   "pass": true
+  },
+  {
+   "name": "trail check not installed",
+   "kind": "defect",
+   "pass": true,
+   "expect": [
+    "decision trail: the check is installed"
+   ],
+   "unmet_count": 11,
+   "also_unmet": [
+    "dan_lib: every gate of this group could be evaluated",
+    "corpus: every gate of this group could be evaluated",
+    "the corpus differs from its source only where the manifest says (three status fields per row)",
+    "sidecar set == low/medium_low rows",
+    "fable end packet over this corpus, rows == low/medium_low",
+    "item-22 feed installed; its rows name only chunks of this book",
+    "atlas feed option lam_pattern meets the coverage validator's per-book rule",
+    "low_confidence_register rows meet the coverage validator's per-book rule"
+   ]
+  },
+  {
+   "name": "trail check read other rows",
+   "kind": "defect",
+   "pass": true,
+   "expect": [
+    "decision trail: the check read the final rows"
+   ],
+   "unmet_count": 11,
+   "also_unmet": [
+    "dan_lib: every gate of this group could be evaluated",
+    "corpus: every gate of this group could be evaluated",
+    "the corpus differs from its source only where the manifest says (three status fields per row)",
+    "sidecar set == low/medium_low rows",
+    "fable end packet over this corpus, rows == low/medium_low",
+    "item-22 feed installed; its rows name only chunks of this book",
+    "atlas feed option lam_pattern meets the coverage validator's per-book rule",
+    "low_confidence_register rows meet the coverage validator's per-book rule"
+   ]
+  },
+  {
+   "name": "trail check reports no disputes record",
+   "kind": "defect",
+   "pass": true,
+   "expect": [
+    "decision trail T2: the disputes record exists and is bound to the final rows"
+   ],
+   "unmet_count": 11,
+   "also_unmet": [
+    "dan_lib: every gate of this group could be evaluated",
+    "corpus: every gate of this group could be evaluated",
+    "the corpus differs from its source only where the manifest says (three status fields per row)",
+    "sidecar set == low/medium_low rows",
+    "fable end packet over this corpus, rows == low/medium_low",
+    "item-22 feed installed; its rows name only chunks of this book",
+    "atlas feed option lam_pattern meets the coverage validator's per-book rule",
+    "low_confidence_register rows meet the coverage validator's per-book rule"
+   ]
+  },
+  {
+   "name": "trail check reports a code the closer does not know",
+   "kind": "defect",
+   "pass": true,
+   "expect": [
+    "decision trail T99: a code this closer does not know"
+   ],
+   "unmet_count": 11,
+   "also_unmet": [
+    "dan_lib: every gate of this group could be evaluated",
+    "corpus: every gate of this group could be evaluated",
+    "the corpus differs from its source only where the manifest says (three status fields per row)",
+    "sidecar set == low/medium_low rows",
+    "fable end packet over this corpus, rows == low/medium_low",
+    "item-22 feed installed; its rows name only chunks of this book",
+    "atlas feed option lam_pattern meets the coverage validator's per-book rule",
+    "low_confidence_register rows meet the coverage validator's per-book rule"
+   ]
+  },
+  {
+   "name": "trail check breaks (unevaluable is UNMET)",
+   "kind": "defect",
+   "pass": true,
+   "expect": [
+    "decision trail: every gate of this group could be evaluated"
+   ],
+   "unmet_count": 11,
+   "also_unmet": [
+    "dan_lib: every gate of this group could be evaluated",
+    "corpus: every gate of this group could be evaluated",
+    "the corpus differs from its source only where the manifest says (three status fields per row)",
+    "sidecar set == low/medium_low rows",
+    "fable end packet over this corpus, rows == low/medium_low",
+    "item-22 feed installed; its rows name only chunks of this book",
+    "atlas feed option lam_pattern meets the coverage validator's per-book rule",
+    "low_confidence_register rows meet the coverage validator's per-book rule"
+   ]
+  },
+  {
+   "name": "coverage: exact set is clean",
+   "kind": "unit",
+   "pass": true,
+   "detail": {
+    "duplicates": 0,
+    "missing": 0,
+    "orphan": 0,
+    "stale": 0
+   }
+  },
+  {
+   "name": "coverage: duplicate counted",
+   "kind": "unit",
+   "pass": true,
+   "detail": {
+    "duplicates": 1,
+    "missing": 0,
+    "orphan": 0,
+    "stale": 0
+   }
+  },
+  {
+   "name": "coverage: missing row named",
+   "kind": "unit",
+   "pass": true,
+   "detail": {
+    "duplicates": 0,
+    "missing": 1,
+    "orphan": 0,
+    "stale": 0
+   }
+  },
+  {
+   "name": "coverage: orphan row named",
+   "kind": "unit",
+   "pass": true,
+   "detail": {
+    "duplicates": 0,
+    "missing": 0,
+    "orphan": 1,
+    "stale": 0
+   }
+  },
+  {
+   "name": "coverage: stale confidence named",
+   "kind": "unit",
+   "pass": true,
+   "detail": {
+    "duplicates": 0,
+    "missing": 0,
+    "orphan": 0,
+    "stale": 1
+   }
+  },
+  {
+   "name": "coverage: stale final state named",
+   "kind": "unit",
+   "pass": true,
+   "detail": {
+    "duplicates": 0,
+    "missing": 0,
+    "orphan": 0,
+    "stale": 1
+   }
+  },
+  {
+   "name": "commit: writes whole files and removes its lock",
+   "kind": "close-machinery",
+   "pass": true
+  },
+  {
+   "name": "commit: refuses a target that changed since the gates read it",
+   "kind": "close-machinery",
+   "pass": true,
+   "said": "ROLLED BACK (RuntimeError: target changed since the gates read it: old.txt); rollback errors: none"
+  },
+  {
+   "name": "commit: refuses a CR byte",
+   "kind": "close-machinery",
+   "pass": true,
+   "said": "ROLLED BACK (RuntimeError: CR byte in the bytes for c.txt); rollback errors: none"
+  },
+  {
+   "name": "commit: a failure in a later write rolls the earlier ones back",
+   "kind": "close-machinery",
+   "pass": true,
+   "said": "ROLLED BACK (FileNotFoundError: [Errno 2] No such file or directory: 'C:\\\\Users\\\\lowel\\\\AppData\\\\Local\\\\Temp\\\\claude\\\\s\\"
+  },
+  {
+   "name": "commit: refuses while another close holds the lock",
+   "kind": "close-machinery",
+   "pass": true
+  },
+  {
+   "name": "installed in a mirror, no test hook: zero unmet gates",
+   "kind": "close-mode",
+   "pass": false,
+   "unmet": [
+    "dan_lib: every gate of this group could be evaluated",
+    "corpus: every gate of this group could be evaluated",
+    "the corpus differs from its source only where the manifest says (three status fields per row)",
+    "sidecar set == low/medium_low rows",
+    "fable end packet over this corpus, rows == low/medium_low",
+    "item-22 feed installed; its rows name only chunks of this book",
+    "atlas feed option lam_pattern meets the coverage validator's per-book rule",
+    "low_confidence_register rows meet the coverage validator's per-book rule",
+    "frontier_escalation_queue rows meet the coverage validator's per-book rule",
+    "every close write is LF-only"
+   ],
+   "stderr": ""
+  },
+  {
+   "name": "--close refuses: the corpus changed by one byte",
+   "kind": "close-mode",
+   "pass": true,
+   "rc": 1,
+   "unmet": 3,
+   "stderr": "REFUSED: the corpus could not be read; nothing written"
+  },
+  {
+   "name": "--close refuses: a PENDING pin",
+   "kind": "close-mode",
+   "pass": true,
+   "rc": 1,
+   "unmet": 3,
+   "stderr": "REFUSED: the corpus could not be read; nothing written"
+  },
+  {
+   "name": "--close refuses: a gate-family switch without a reason",
+   "kind": "close-mode",
+   "pass": true,
+   "rc": 1,
+   "unmet": 3,
+   "stderr": "REFUSED: the corpus could not be read; nothing written"
+  },
+  {
+   "name": "--close refuses: a lane's final check conditional",
+   "kind": "close-mode",
+   "pass": true,
+   "rc": 1,
+   "unmet": 2,
+   "stderr": "REFUSED: the corpus could not be read; nothing written"
+  },
+  {
+   "name": "--close refuses: the deferred review recorded as met",
+   "kind": "close-mode",
+   "pass": true,
+   "rc": 1,
+   "unmet": 2,
+   "stderr": "REFUSED: the corpus could not be read; nothing written"
+  },
+  {
+   "name": "--close refuses: a due-at-close value missing",
+   "kind": "close-mode",
+   "pass": true,
+   "rc": 1,
+   "unmet": 2,
+   "stderr": "REFUSED: the corpus could not be read; nothing written"
+  },
+  {
+   "name": "--close refuses: a close lock held",
+   "kind": "close-mode",
+   "pass": true,
+   "rc": 1,
+   "unmet": 2,
+   "stderr": "REFUSED: the corpus could not be read; nothing written"
+  },
+  {
+   "name": "--close refuses: no --acf",
+   "kind": "close-mode",
+   "pass": true,
+   "rc": 1,
+   "unmet": 2,
+   "stderr": "REFUSED: the corpus could not be read; nothing written"
+  },
+  {
+   "name": "--close refuses: no --next-book",
+   "kind": "close-mode",
+   "pass": true,
+   "rc": 1,
+   "unmet": 2,
+   "stderr": "REFUSED: the corpus could not be read; nothing written"
+  },
+  {
+   "name": "--close refuses: the corpus unreadable",
+   "kind": "close-mode",
+   "pass": true,
+   "rc": 1,
+   "unmet": 2,
+   "stderr": "REFUSED: the corpus could not be read; nothing written"
+  },
+  {
+   "name": "--close refuses a test hook or another tree: --m8-root",
+   "kind": "close-mode",
+   "pass": true,
+   "stderr": "USED: --close runs only on the tree this tool is installed in, with no test hook and no --dry-report"
+  },
+  {
+   "name": "--close refuses a test hook or another tree: --fixture-landed",
+   "kind": "close-mode",
+   "pass": true,
+   "stderr": "USED: --close runs only on the tree this tool is installed in, with no test hook and no --dry-report"
+  },
+  {
+   "name": "--close refuses a test hook or another tree: --params",
+   "kind": "close-mode",
+   "pass": true,
+   "stderr": "USED: --close runs only on the tree this tool is installed in, with no test hook and no --dry-report"
+  },
+  {
+   "name": "--close refuses a test hook or another tree: --dry-report",
+   "kind": "close-mode",
+   "pass": true,
+   "stderr": "USED: --close runs only on the tree this tool is installed in, with no test hook and no --dry-report"
+  },
+  {
+   "name": "--close on a clean mirror: every target written whole, LF, the shared files appended, the carriers moved, the lock gone",
+   "kind": "close-mode",
+   "pass": false,
+   "rc": 1,
+   "wrote": [],
+   "stderr": "REFUSED: the corpus could not be read; nothing written"
+  },
+  {
+   "name": "--close a second time refuses and changes nothing",
+   "kind": "close-mode",
+   "pass": true,
+   "stderr": "REFUSED: the corpus could not be read; nothing written"
+  }
+ ]
+}

@@ -1,0 +1,20 @@
+{
+ "schema": "m8_review_delta.v1",
+ "reviewer_id": "rev_review_tooling_check_r2ra1_a1",
+ "execution_id": "rev_review_tooling_check_r2ra1_a1#e1",
+ "input_identities": {
+  "BRIEF_R2RA1.md": "8913124d1c26ea188164c0d496c1e3aad4dbe3e2460bebf3557fe2a7fe47f345",
+  "REVIEWER_CONTINUATION_CONTRACT.v1.md": "4577a87363a9dc378bf07d0055b85eac70a3139f9cec97f7bfb22cbdb9ab9d66",
+  "pinned_inputs": "39 of 39 equal on disk (inputs_verified.json)"
+ },
+ "previous": null,
+ "completed_units": [
+  {"id": "U1_digests", "evidence": "s1_verify.py: 39 pinned rows, 0 mismatches; 0 CR bytes in any; inputs_verified.json"},
+  {"id": "U4a_static_diff", "evidence": "s2_copy_diff.py: templates x3 identical; builder +2 -1 (one WS_TEXT clause); make_part_extract.py +29 -5 (WORD_KEY_FIELDS, word_keys, docstring, header how); harness +147 -18 (C4 COPIES None, layer pins and receipt, root_guard, expected_extract, extract_matches, A23, A24, result fields); diff_*.txt, diff_summary.json"},
+  {"id": "U3a_expected", "evidence": "s5_expected.py from manifest products/G1/T1 and landed writer rows' spans: per part word rows 945, 2313, 1269, 1843, 2679, 2072, 2481, 2609, 1798, 1721 (each equal to the staged witnesses' T1 token count in range); lemma rows 170, 286, 179, 248, 314, 261, 290, 315, 247, 253; contested-only 2, 3, 3, 3, 1, 2, 1, 2, 3, 4 = 24; keys without lemma row 0; 19730 word rows each in exactly one part; expected.json"}
+ ],
+ "next_cursor": "wait for the harness run (harness_run1.out.txt), then run s6_compare.py (tool extracts vs expected bodies, renders R2R vs R2 builder, in-place refusal), then write final_message.md and check_r2ra1.json",
+ "pending_checks": ["U2_harness", "U3b_tool_vs_expected", "U4b_renders", "U5_in_place_refusal", "U6_r2a2_findings"],
+ "status": "partial",
+ "accepted": false
+}

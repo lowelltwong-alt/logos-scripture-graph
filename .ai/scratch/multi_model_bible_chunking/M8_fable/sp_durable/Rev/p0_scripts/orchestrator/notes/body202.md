@@ -1,0 +1,5 @@
+This section covers receipts lines 1-138 (Phase 0) and review receipts lines 1-127.
+L2O W6 landed (4af6aadd9750; 13 DEFECT, 16 CONCERN). THE HARD QUESTION FOR THE BOSS: the seam 13:4/13:5. RP has the word for war at 13:5 where SBLGNT lacks it, and the beast there is only a pronoun; L2O says both tell against the seam and neither row says so. L2 filed nothing on it.
+TOOL: pilot_check.py (scratch) now accepts, for book_occurrences fields only, the extract's own method text as a source when the tier is MEASURED and the extract gives no src; all 19 flags on this lens were that one notation. Planted wrong tier and wrong source are still refused; L2O W4 and L2 W6 re-run clean.
+In flight: L2 W7 (Fable, agent a3a6b8ff11621a932), L2O W7 (Opus, agent a5d19736951ed4937). Launching now: PB W6 (Fable boss) with one note (reasons stand alone; L1F on W6 ran without the extract; write out the seam decision with both cases). Built and waiting: L2 and L2O for W8, W9, W10. Usage MEASURED: all models 52%, Fable 65%, reset 2026-12-21T14:00Z. Next body number: 203. Method: the section of 15:54:21Z.
+Lesson: no lesson, because routine.

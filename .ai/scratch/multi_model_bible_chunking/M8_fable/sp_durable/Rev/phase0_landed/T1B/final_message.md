@@ -1,0 +1,17 @@
+# T1B (rev_p0_t1_ruling_t1b_a1#e1) - BOSS ruling on lane T1
+- Ruling: **ACCEPT_WITH_CORRECTIONS**. No fix-up round. Items: 23 (UPHELD 7, DISMISSED 13, routed to the end review 3).
+- Inputs: 40/40 pinned digests match. Stage runs: 1 of 2. Corrections C1-C5 staged by the installed adapter: residual 0; test 531 checks, 0 failed; 34 rows of mine, 0 unexpected.
+- C1 (T1A1 D1): 'suspended' alone no longer fires the reversed-nun arm; 'suspended letter|nun|ayin' does.
+- C2 (T1A2 D1): vector cs_zone_range_endpoints_ok (a range crossing the zone, ends outside: not listed).
+- C3 (T1A1 D4, D5): two arms. A further ref in a ref entry's tail, and any Rev ref in prose, must name a verse on its face; a range joined by another dash is refused.
+- C4: 13 vectors for C3; five false comments fixed (1:19 x3, Abba/Sabaoth, ME_GENOITO_PAIRS); register fixture 7:27 -> 7:17. C5: 9 KEEPs for the new negative fixtures.
+- I13 amendment: accepted with one correction, '|amen|' -> '|amen\b|' (T1A1 D8); expected check_role_tokens.py sha256 90a6340bc47926e74ed417929270a56f011f626248893f72e3322b76e3a2e32c (replaces ff669433...); selftest 17/0.
+- Expected after re-stage: spec_t1.py e05c98f2b26addc3332d509c930be058bc0c5e968f94bd29555356cf35a19d82; citation_sweep.py 59ab96b7b21ffacedd6d73318b230753cd577ab07c35019199ddfe473e62041b; _test_tools_rev.py 4064b92eaaa5b68e6e92e55c02afa9c2a2256a63042396e28072b596fba85084.
+- Routed to the end review: prose dual cites counted but GREEN (strategy question at 13:1 / sbl 12:18); the CROSS manuscript list's provenance; duals at 13:1 silencing the zone WARN.
+- Dismissed, carried as writer rules W1-W7 (in the JSON): large/small letter, another book's number beside a formula, a formula beside a range ref, device named by family name, quotes inside one verse.
+- Check lanes: both did their briefs. T1A1 found both false GREENs. T1A2's C05 claimed prose coverage it had not probed; its correction was simulated only (I staged it).
+- Gaps: my two new arms have one checker, not OW-19's two: named for the K toolkit review. The amended BASE spec was staged by no one: the orchestrator must measure the digest above.
+- Deferred: the test's 10 marks-lane groups; the sweep's default run on frozen_rows_final.jsonl.
+- Not verified: spec_t1.py not read whole (T1A2's judgement of 62 substitutions and 44 KEEPs relied on); the lanes' rows for the dismissed items not re-run.
+- t1_ruling_t1b.json sha256: d945457e385f594904dad4b6838f6fd35217e6075334269217cda69648511096
+- E-19: I ran no listing and no glob, and tested no path for existence.

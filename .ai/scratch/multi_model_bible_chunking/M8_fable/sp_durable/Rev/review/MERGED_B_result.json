@@ -1,0 +1,82 @@
+{
+ "attempt_id": "rev_merged_close_lane_b_a1",
+ "execution_id": "rev_merged_close_lane_b_a1#e1",
+ "verdict": "delivered_with_gaps",
+ "deliverables": [
+  {
+   "name": "postcheck.json",
+   "sha256": "8797b7ab188032e8326bed1aa0c44615e2134e19d5f49a57c0962b228f7c46bb",
+   "bytes": 9245
+  },
+  {
+   "name": "final_check.json",
+   "sha256": "7220174129fe3186784cc53e40ec99a7fed0e5dc9ff3ffedd284755304b2db4e",
+   "bytes": 17195
+  },
+  {
+   "name": "items_20_23.json",
+   "sha256": "8338d84c9e82b7c82be07b709071dd84ecff921bcfb04aa431edd4d8d44f6cc6",
+   "bytes": 3672
+  },
+  {
+   "name": "named_questions.json",
+   "sha256": "6a2808030f7c60b78cadef48245af2109367826c16b6f93a6951721c64cddedf",
+   "bytes": 8465
+  },
+  {
+   "name": "lane_meta.json",
+   "sha256": "2b6daef9f2c882b3aeed1a21108a32f5f3b12b074bf5fb5fa7493bbac8c0f683",
+   "bytes": 22886
+  },
+  {
+   "name": "final_message.md",
+   "sha256": "9a8f06dac770e6b2b90fcbb1c71c1146052cdb8d5007e90576f5cdfd8166b5a6",
+   "bytes": 2062
+  }
+ ],
+ "verification": [
+  {
+   "claim": "model",
+   "how": "my runtime states claude-opus-5-5",
+   "result": "claude-opus-5-5"
+  },
+  {
+   "claim": "brief and contract sha256",
+   "how": "hashed before reading",
+   "result": "both match"
+  },
+  {
+   "claim": "corpus sha256 pinned",
+   "how": "s24_build.py assertion",
+   "result": "48d84041839aa4b11bfa61e03e057540505ebd15a43790ea0beb38f4ada825e7"
+  },
+  {
+   "claim": "no pinned input changed and nothing written under SP or M8",
+   "how": "s1_pins.py before/after, s6 extra outputs",
+   "result": "70/70 and extras unchanged"
+  },
+  {
+   "claim": "deliverables are UTF-8 with LF, JSON parses",
+   "how": "s25_write.py asserts",
+   "result": "pass"
+  },
+  {
+   "claim": "verdicts",
+   "how": "see the six files",
+   "result": "postcheck fit_to_assemble; final_check not_fit; items 20/21/23 fit, item 22 not fit"
+  },
+  {
+   "claim": "e19_selfreport",
+   "how": "note",
+   "result": "I ran no listing and no glob, and every Grep or Read had one exact file path. One open, of a path I inferred and the brief does not name (SP\\Rev\\close\\dry_report_for_merged_lanes\\Rev_completion.preview.json), failed with FileNotFoundError. That reveals the file is absent, which an existence check would also reveal, so I disclose it. An os.path.isfile test I drafted was removed before it ran. I wrote nothing outside OUT, ran no git, wrote no receipt, did not touch the registry and opened no transcript or persisted tool-result file."
+  }
+ ],
+ "unresolved_uncertainty": [
+  "54 of the 84 repaired rows were not read by eye",
+  "completion receipt wording unread (NQ-5)",
+  "lens-side evidence for NQ-1/NQ-9 unavailable",
+  "which file the crosswalk source sha b93d26f1 names",
+  "UNMET_TYPES taken from the dry report, not the tool source",
+  "a DAD learning-loop candidate (escaped-newline miscounts in JSON-serialised scans) is noted here; this lane may not write it"
+ ]
+}

@@ -1,0 +1,161 @@
+{
+ "apply_in_order": [
+  {
+   "id": "C1",
+   "defect": "D1",
+   "file": "_toolkit_selfcheck.py",
+   "find": "        ck(\"TOOLKIT.md has no CR byte (E-73)\", \"\\r\" not in text)",
+   "replace": "        ck(\"TOOLKIT.md has no CR byte (E-73)\", bool(text) and b\"\\r\" not in tk.read_bytes())",
+   "count_in_pinned_file": 1,
+   "count_at_its_turn": 1
+  },
+  {
+   "id": "C2",
+   "defect": "D4",
+   "file": "_toolkit_selfcheck.py",
+   "find": "CODEPOINT = re.compile(r\"U\\+[0-9A-Fa-f]{4,6}\")",
+   "replace": "CODEPOINT = re.compile(r\"U\\+[0-9A-Fa-f]{4,6}\")\nLINE_LIST = re.compile(r\"\\(line \\d+(?:, \\d+)*\\)\")   # a source-line list the generator prints after a site count: no figure",
+   "count_in_pinned_file": 1,
+   "count_at_its_turn": 1
+  },
+  {
+   "id": "C3",
+   "defect": "D4",
+   "file": "_toolkit_selfcheck.py",
+   "find": "     lambda d: not [t for t in NUM.findall(d[\"text\"]) if int(t.replace(\",\", \"\")) in d[\"want\"]]),",
+   "replace": "     lambda d: not [t for t in NUM.findall(LINE_LIST.sub(\" \", d[\"text\"])) if int(t.replace(\",\", \"\")) in d[\"want\"]]),",
+   "count_in_pinned_file": 1,
+   "count_at_its_turn": 1
+  },
+  {
+   "id": "C4",
+   "defect": "D4",
+   "file": "gen_toolkit_rev.py",
+   "find": "  old side of a SUBS entry in an adapter spec (`_adapt_tools_rev_spec.py`, `spec_t1.py`, `spec_t3.py`). Every other",
+   "replace": "  old side of a SUBS entry in an adapter spec (`_adapt_tools_rev_spec.py`, `spec_t1.py`, `spec_t3.py`), or, in this\n  file only, a source line number inside a `(line N, ...)` list after a site count (the table is not consulted for\n  this file). Every other",
+   "count_in_pinned_file": 1,
+   "count_at_its_turn": 1
+  },
+  {
+   "id": "C5",
+   "defect": "E65_EXEMPT (the six Python-file failures)",
+   "file": "_toolkit_selfcheck.py",
+   "find": "    (\"spec_t3.py\", \"430\", \"PRED_TOTALS = {357, 437, 879, 878, 433, 430}\",\n     \"the predecessor verse totals the emitted test asserts no string carries: lineage\"),\n]",
+   "replace": "    (\"spec_t3.py\", \"430\", \"PRED_TOTALS = {357, 437, 879, 878, 433, 430}\",\n     \"the predecessor verse totals the emitted test asserts no string carries: lineage\"),\n    (\"citation_sweep.py\", \"107\", \"|106|107|108|109|113|115|118|119|120|121|122)\",\n     \"the papyrus P107 in the cross-tradition regex, not a count\"),\n    (\"citation_sweep.py\", \"113\", \"|106|107|108|109|113|115|118|119|120|121|122)\",\n     \"the papyrus P113 in the cross-tradition regex, not a count\"),\n    (\"citation_sweep.py\", \"115\", \"|106|107|108|109|113|115|118|119|120|121|122)\",\n     \"the papyrus P115 in the cross-tradition regex, not a count\"),\n    (\"citation_sweep.py\", \"118\", \"|106|107|108|109|113|115|118|119|120|121|122)\",\n     \"the papyrus P118 in the cross-tradition regex, not a count\"),\n    (\"citation_sweep.py\", \"121\", \"|106|107|108|109|113|115|118|119|120|121|122)\",\n     \"the papyrus P121 in the cross-tradition regex, not a count\"),\n    (\"citation_sweep.py\", \"122\", \"|106|107|108|109|113|115|118|119|120|121|122)\",\n     \"the papyrus P122 in the cross-tradition regex, not a count\"),\n    (\"citation_sweep.py\", \"209\", \"|209|210|219|220|221|229|233|250|260|285|290)\",\n     \"the uncial 0209 in the cross-tradition regex (its digits after the leading 0), not a count\"),\n    (\"citation_sweep.py\", \"220\", \"|209|210|219|220|221|229|233|250|260|285|290)\",\n     \"the uncial 0220 in the cross-tradition regex (its digits after the leading 0), not a count\"),\n    (\"citation_sweep.py\", \"233\", \"|209|210|219|220|221|229|233|250|260|285|290)\",\n     \"the uncial 0233 in the cross-tradition regex (its digits after the leading 0), not a count\"),\n    (\"spec_t1.py\", \"107\", \"|106|107|108|109|113|115|118|119|120|121|122)\",\n     \"the same papyrus, in the spec that writes the regex\"),\n    (\"spec_t1.py\", \"113\", \"|106|107|108|109|113|115|118|119|120|121|122)\",\n     \"the same papyrus, in the spec that writes the regex\"),\n    (\"spec_t1.py\", \"115\", \"|106|107|108|109|113|115|118|119|120|121|122)\",\n     \"the same papyrus, in the spec that writes the regex\"),\n    (\"spec_t1.py\", \"118\", \"|106|107|108|109|113|115|118|119|120|121|122)\",\n     \"the same papyrus, in the spec that writes the regex\"),\n    (\"spec_t1.py\", \"121\", \"|106|107|108|109|113|115|118|119|120|121|122)\",\n     \"the same papyrus, in the spec that writes the regex\"),\n    (\"spec_t1.py\", \"122\", \"|106|107|108|109|113|115|118|119|120|121|122)\",\n     \"the same papyrus, in the spec that writes the regex\"),\n    (\"spec_t1.py\", \"209\", \"|209|210|219|220|221|229|233|250|260|285|290)\",\n     \"the same uncial, in the spec that writes the regex\"),\n    (\"spec_t1.py\", \"220\", \"|209|210|219|220|221|229|233|250|260|285|290)\",\n     \"the same uncial, in the spec that writes the regex\"),\n    (\"spec_t1.py\", \"233\", \"|209|210|219|220|221|229|233|250|260|285|290)\",\n     \"the same uncial, in the spec that writes the regex\"),\n    (\"spec_t1.py\", \"115\", \"per RP 115\",\n     \"the CROSS control fixture beside the papyrus P115, in the spec that writes the test\"),\n    (\"_test_tools_rev.py\", \"115\", \"per RP 115\",\n     \"the CROSS control fixture beside the papyrus P115: a must-pass string, not a count\"),\n    (\"_test_marks_tools_rev.py\", \"318\", \"lines 318-330 (t1_02)\",\n     \"a line range of the predecessor test this vector was ported from: a lineage pointer, not a count\"),\n    (\"_adapt_tools_rev.py\", \"879\", \"(879/878, 21 chapters\",\n     \"John's verse total named as a fact the residual scan must not leave behind: lineage\"),\n    (\"_adapt_tools_rev.py\", \"437\", \"(1Cor, 437)\",\n     \"1 Corinthians' verse total named as a fact the residual scan must not leave behind: lineage\"),\n    (\"spec_t3.py\", \"879\", \"John 879/878, Romans 433/430\",\n     \"the predecessor verse totals the emitted test asserts no string carries: lineage\"),\n    (\"spec_t3.py\", \"310\", \"JL(371, PD(310))\",\n     \"a line number of the predecessor test in a lineage pointer of the emitted test, not a count\"),\n]",
+   "count_in_pinned_file": 1,
+   "count_at_its_turn": 1
+  },
+  {
+   "id": "C6",
+   "defect": "D2",
+   "file": "gen_toolkit_rev.py",
+   "find": "what follows. %s. Every other scanned file has no\"",
+   "replace": "what follows. %s. The two fixture tests (`_test_tools_rev.py`,\"\n  \" `_test_marks_tools_rev.py`) are held to no count: their sites stand in their table row as the scan found them.\"\n  \" Every other scanned file has no\"",
+   "count_in_pinned_file": 1,
+   "count_at_its_turn": 1
+  },
+  {
+   "id": "C7",
+   "defect": "D3 (T1B TAIL REF arm)",
+   "file": "gen_toolkit_rev.py",
+   "find": "   \" no verse (never clamped), the dual arithmetic and the zone-disclosure arm (a ref that starts or ends at %s on any\"",
+   "replace": "   \" no verse (never clamped), the TAIL REF arm (the T1B ruling: every further Rev ref written in an entry's tail must\"\n   \" name a verse on its own face, a bare one on the entry's face, and a range joined by a dash other than a plain\"\n   \" hyphen is refused), the dual arithmetic and the zone-disclosure arm (a ref that starts or ends at %s on any\"",
+   "count_in_pinned_file": 1,
+   "count_at_its_turn": 1
+  },
+  {
+   "id": "C8",
+   "defect": "D3 (T1B PROSE REF arm) and D6 (prose dual-pair status)",
+   "file": "gen_toolkit_rev.py",
+   "find": "   \" dual-pair arithmetic, reported apart. `_test_tools_rev.py` asserts its arms\" % (",
+   "replace": "   \" dual-pair arithmetic, which is listed under `prose_pair_problems` and changes neither the status nor the exit\"\n   \" code; and the PROSE REF arm (the T1B ruling), RED: a Rev ref written in any prose field, quote-bound or not, must\"\n   \" name a verse on its own face (a bare dotted ref on the WEB face), so a `web:`, `rp:` or bare dotted ref to the\"\n   \" SBLGNT-only verse is RED in prose too, while a number written chapter:verse without `Rev.` is not read.\"\n   \" `_test_tools_rev.py` asserts its arms\" % (",
+   "count_in_pinned_file": 1,
+   "count_at_its_turn": 1
+  },
+  {
+   "id": "C9",
+   "defect": "D3 (anchors for C7, C8)",
+   "file": "gen_toolkit_rev.py",
+   "find": "\"Complutensian\", \"Marcion's text (a Pauline witness)\", \"PROSE dual-pair arithmetic\"):",
+   "replace": "\"Complutensian\", \"Marcion's text (a Pauline witness)\", \"PROSE dual-pair arithmetic\",\n               \"# TAIL REF arm (\", \"# PROSE REF arm (\", '\"status\": \"GREEN\" if not problems else \"RED\"'):",
+   "count_in_pinned_file": 1,
+   "count_at_its_turn": 1
+  },
+  {
+   "id": "C10",
+   "defect": "D3 (T3B C5)",
+   "file": "gen_toolkit_rev.py",
+   "find": "   \"RP pilcrows, WEB paragraphs and SBLGNT critical signs kept apart as three claim types; its handling of the %s / %s\"",
+   "replace": "   \"RP pilcrows, WEB paragraphs and SBLGNT critical signs kept apart as three claim types. Rule 2 (symmetry, RP only):\"\n   \" an RP start at the row's onset seam, interior or close seam, or an RP mid-verse pilcrow in a span verse, is flagged\"\n   \" unless an RP claim stands near that verse's number (the window is a constant of its code); under the T3B ruling (C5)\"\n   \" a number inside the row's own span string or in `boundary_evidence_refs` discloses nothing, while a number in any\"\n   \" other string field of the row still does. With no file argument it reads no row and prints GREEN. Its handling of\"\n   \" the %s / %s\"",
+   "count_in_pinned_file": 1,
+   "count_at_its_turn": 1
+  },
+  {
+   "id": "C11",
+   "defect": "D3 (anchor for C10)",
+   "file": "gen_toolkit_rev.py",
+   "find": "need('\"status\": \"GREEN\" if not flags else \"FLAGS\"' in cm_src and '\"status\": \"RED\"' not in cm_src, \"check_marks status\")",
+   "replace": "need('\"status\": \"GREEN\" if not flags else \"FLAGS\"' in cm_src and '\"status\": \"RED\"' not in cm_src, \"check_marks status\")\nneed(\"t3b_own.append((len(prose_of(row)), len(text)))\" in cm_src\n     and \"if not any(a_ <= n_.start() and n_.end() <= b_ for a_, b_ in t3b_own))\" in cm_src\n     and \"for f in sys.argv[1:]:\" in cm_src, \"check_marks rule 2 under the T3B ruling (C5)\")",
+   "count_in_pinned_file": 1,
+   "count_at_its_turn": 1
+  },
+  {
+   "id": "C12",
+   "defect": "D3 (TB I13)",
+   "file": "gen_toolkit_rev.py",
+   "find": "   \" unreadable phase file means post. It refuses a file with zero refs entries (E-36), which is intended; its seam\"",
+   "replace": "   \" unreadable phase file means post. It refuses a file with zero refs entries (E-36), which is intended. An\"\n   \" `:interior` qualifier on WARRANT-onset or WARRANT-close passes only when the entry's annotation carries a word of\"\n   \" `DEVICE_WORD`, Revelation's device vocabulary under the TB ruling (I13): a lexical, word-initial test on Latin\"\n   \" letters, so an ordinary word such as \\\"letter\\\", \\\"hearing\\\" or \\\"vision\\\" meets it and a device named only in Greek\"\n   \" does not. Its seam\"",
+   "count_in_pinned_file": 1,
+   "count_at_its_turn": 1
+  },
+  {
+   "id": "C13",
+   "defect": "D3 (anchor for C12)",
+   "file": "gen_toolkit_rev.py",
+   "find": "need('\"role_tokens_phase.json\"' in rt_src, \"role_tokens phase file\")",
+   "replace": "need('\"role_tokens_phase.json\"' in rt_src and \"elif qual == \\\"interior\\\" and not DEVICE_WORD.search(note):\" in rt_src,\n     \"role_tokens phase file and the :interior device gate\")",
+   "count_in_pinned_file": 1,
+   "count_at_its_turn": 1
+  },
+  {
+   "id": "C14",
+   "defect": "D3 (TB I09)",
+   "file": "gen_toolkit_rev.py",
+   "find": "  \" usage lines, as read: %s.\" % (\", \".join(\"`%s`\" % x for x in others),",
+   "replace": "  \" usage lines, as read: %s. `sweep.py --web` folds the WEB text as it folds the query (`rev_lib.norm_english`; the TB\"\n  \" ruling, I09), so a phrase that crosses a `[fn]` mark is found.\" % (\", \".join(\"`%s`\" % x for x in others),",
+   "count_in_pinned_file": 1,
+   "count_at_its_turn": 1
+  },
+  {
+   "id": "C15",
+   "defect": "D3 (anchor for C14)",
+   "file": "gen_toolkit_rev.py",
+   "find": "ph_src = src(\"check_placeholders.py\")",
+   "replace": "ph_src = src(\"check_placeholders.py\")\nneed('needle in norm_english(d[\"clean\"]).lower()' in src(\"sweep.py\"), \"sweep.py folds the WEB haystack (TB I09)\")",
+   "count_in_pinned_file": 1,
+   "count_at_its_turn": 1
+  },
+  {
+   "id": "C16",
+   "defect": "D5",
+   "file": "gen_toolkit_rev.py",
+   "find": "        bits.append(\"subprocess sites: %d (line %s)\" % (len(s_), \", \".join(map(str, s_))))",
+   "replace": "        bits.append(\"spawn or wrapper calls, by name: %d (line %s)\" % (len(s_), \", \".join(map(str, s_))))",
+   "count_in_pinned_file": 1,
+   "count_at_its_turn": 1
+  },
+  {
+   "id": "C17",
+   "defect": "D5",
+   "file": "gen_toolkit_rev.py",
+   "find": "  \" sites (they run other tools, whose own write sites apply): %s.\\n\" % (",
+   "replace": "  \" and wrapper-call sites (calls of `subprocess.*`, `os.system`, `os.popen` or of any function named `run` or `Popen`,\"\n  \" counted by name in the syntax tree: neither the number of spawn statements nor of processes started; they run other\"\n  \" tools, whose own write sites apply): %s.\\n\" % (",
+   "count_in_pinned_file": 1,
+   "count_at_its_turn": 1
+  }
+ ],
+ "corrected_sha256": {
+  "gen_toolkit_rev.py": "1d7af355e177cefe6d08f35deb49600eb5352423aaac29a7ceb7b14a789edbde",
+  "_toolkit_selfcheck.py": "2953e24fb3686c9041e7aedc282d245a170652f9566b3805d4ad9bfd0c64d3c7"
+ }
+}

@@ -1,0 +1,181 @@
+{
+ "attempt_id": "rev_close_scholar_record_a1",
+ "execution_id": "rev_close_scholar_record_a1#e1",
+ "verdict": "delivered",
+ "deliverables": [
+  {
+   "name": "scholar_record/gen_scholar_record.py",
+   "sha256": "6ac8f4d3bb62a7a6ec6fa74df1fcba12396564a313fcacc25c7c193411bbd5be",
+   "bytes": 50593,
+   "carriage_returns": 0
+  },
+  {
+   "name": "scholar_record/check_scholar_record.py",
+   "sha256": "7fc8da59a530a1c7145e4a986306581dbee57722f6a47d5f849c40cb1917ab3f",
+   "bytes": 23854,
+   "carriage_returns": 0
+  },
+  {
+   "name": "scholar_record/REV_SCHOLAR_RECORD.v1.md",
+   "sha256": "f487c2e30c7a14aaa84f32bc919378f94c9d00c3894296d3f72cdb180a25868f",
+   "bytes": 3217715,
+   "carriage_returns": 0
+  },
+  {
+   "name": "scholar_record/scholar_record_check.v1.json",
+   "sha256": "e5a1c93059eb14f1b06d5315ba7e6cfaf656c73510c8ab94fb9aba61a29fd0ab",
+   "bytes": 13707,
+   "carriage_returns": 0
+  },
+  {
+   "name": "scholar_record/book_params.v1.json",
+   "sha256": "ce87b8f748db7523dec49c912085bee18275d1e8f7df39b9149ce79665531816",
+   "bytes": 19589,
+   "carriage_returns": 0
+  },
+  {
+   "name": "build_notes.json",
+   "sha256": "11f388151d00c0d164212d8180236a8d486b3ecdb9e9f779dc5afd88fa683391",
+   "bytes": 9184,
+   "carriage_returns": 0
+  }
+ ],
+ "verification": [
+  {
+   "claim": "all 40 pinned inputs of the brief match their sha256",
+   "how": "work/verify_pins.py over the exact pinned paths (work/pin_digests.json)",
+   "result": "confirmed, 0 mismatches"
+  },
+  {
+   "claim": "the scholar record checker returns PASS",
+   "how": "check_scholar_record.py --book-root SP/Rev --out-root OUT",
+   "result": "PASS 17/17"
+  },
+  {
+   "claim": "regeneration_is_byte_identical",
+   "how": "check_scholar_record.py, MEASURED on the pinned and landed bytes",
+   "result": "PASS {\"on_disk\": \"f487c2e30c7a14aaa84f32bc919378f94c9d00c3894296d3f72cdb180a25868f\", \"rebuilt_first\": \"f487c2e30c7a14aaa84f32bc919378f94c9d00c3894296d3f72cdb180a25868f\", \"rebuilt_second\": \"f487c2e30c7a14aaa84f32bc919378f94c9d00c3894296d3f72cdb180a25868f\", \"bytes\": 3217715}"
+  },
+  {
+   "claim": "lf_line_endings_only",
+   "how": "check_scholar_record.py, MEASURED on the pinned and landed bytes",
+   "result": "PASS {\"carriage_returns\": 0}"
+  },
+  {
+   "claim": "sections_present_in_order",
+   "how": "check_scholar_record.py, MEASURED on the pinned and landed bytes",
+   "result": "PASS {}"
+  },
+  {
+   "claim": "every_unit_placed_exactly_once",
+   "how": "check_scholar_record.py, MEASURED on the pinned and landed bytes",
+   "result": "PASS {\"units\": 95, \"dispute_entries\": 94, \"quiet\": 1}"
+  },
+  {
+   "claim": "every_raised_passage_has_an_entry",
+   "how": "check_scholar_record.py, MEASURED on the pinned and landed bytes",
+   "result": "PASS {\"raised\": 93, \"entries\": 94}"
+  },
+  {
+   "claim": "every_landed_packet_represented",
+   "how": "check_scholar_record.py, MEASURED on the pinned and landed bytes",
+   "result": "PASS {\"manifest_outputs\": 860, \"named_in_provenance\": 860, \"opened_and_quoted\": 56, \"further_reports_quoted\": 10, \"pinned_listed\": 33}"
+  },
+  {
+   "claim": "every_high_severity_finding_present",
+   "how": "check_scholar_record.py, MEASURED on the pinned and landed bytes",
+   "result": "PASS {\"high_grade\": \"DEFECT\", \"findings_of_that_grade\": 265, \"missing_count\": 0}"
+  },
+  {
+   "claim": "every_finding_present_with_its_rulings",
+   "how": "check_scholar_record.py, MEASURED on the pinned and landed bytes",
+   "result": "PASS {\"findings\": 614, \"finding_missing_count\": 0, \"ruling_reason_missing_count\": 0}"
+  },
+  {
+   "claim": "every_cross_reading_disagreement_surfaced",
+   "how": "check_scholar_record.py, MEASURED on the pinned and landed bytes",
+   "result": "PASS {\"pair_disagreements\": 227, \"parsing_rulings\": 261}"
+  },
+  {
+   "claim": "every_tested_boundary_carries_both_cases",
+   "how": "check_scholar_record.py, MEASURED on the pinned and landed bytes",
+   "result": "PASS {\"boundaries\": 19}"
+  },
+  {
+   "claim": "every_open_question_linked_to_its_passage",
+   "how": "check_scholar_record.py, MEASURED on the pinned and landed bytes",
+   "result": "PASS {\"passages_with_open_questions\": 87, \"links\": 254, \"not_placeable\": 36}"
+  },
+  {
+   "claim": "open_questions_present_as_open",
+   "how": "check_scholar_record.py, MEASURED on the pinned and landed bytes",
+   "result": "PASS {\"expected\": 282, \"in_routed_file\": 282, \"status_open_in_routed_file\": 282, \"in_document\": 282, \"key_rows_in_provenance\": 282}"
+  },
+  {
+   "claim": "every_quoted_line_traces_to_a_landed_or_pinned_string",
+   "how": "check_scholar_record.py, MEASURED on the pinned and landed bytes",
+   "result": "PASS {\"quoted_lines\": 8519, \"distinct\": 5924, \"untraced\": 0}"
+  },
+  {
+   "claim": "every_other_line_is_an_instance_of_a_printed_template",
+   "how": "check_scholar_record.py, MEASURED on the pinned and landed bytes",
+   "result": "PASS {\"frame_lines\": 6492, \"templates_printed\": 124, \"off_template\": 0, \"table_lines_in_body\": 0}"
+  },
+  {
+   "claim": "body_is_free_of_campaign_vocabulary",
+   "how": "check_scholar_record.py, MEASURED on the pinned and landed bytes",
+   "result": "PASS {\"body_chars\": 2883668, \"patterns\": 25, \"hits\": 0}"
+  },
+  {
+   "claim": "substitution_table_and_template_list_present",
+   "how": "check_scholar_record.py, MEASURED on the pinned and landed bytes",
+   "result": "PASS {\"substitution_rows\": 134, \"substitutions_in_generator\": 134, \"templates\": 124}"
+  },
+  {
+   "claim": "licence_and_attribution_present_and_checked_against_the_books_files",
+   "how": "check_scholar_record.py, MEASURED on the pinned and landed bytes",
+   "result": "PASS {\"quoted_licence_lines\": 8}"
+  },
+  {
+   "claim": "regeneration byte-identical from the command line",
+   "how": "gen_scholar_record.py --check and check_scholar_record.py --check, same roots",
+   "result": "gen --check: REV_SCHOLAR_RECORD.v1.md sha256 f487c2e30c7a14aaa84f32bc919378f94c9d00c3894296d3f72cdb180a25868f bytes 3217715: IDENTICAL, exit 0; checker --check: PASS: no failure; record on disk IDENTICAL; 17/17 checks, exit 0"
+  },
+  {
+   "claim": "model",
+   "how": "the lane's runtime",
+   "result": "claude-opus-5-5"
+  },
+  {
+   "claim": "e19_selfreport",
+   "how": "builder's own account",
+   "result": "No listing, no glob and no recursive search was run on any directory; every file was opened by an exact path named in the brief or in the pinned landed-outputs manifest (two manifest-listed instruction templates, phase0_landed/R3/review/BRIEF_L1.template.md and phase0_landed/R3/review/BRIEF_PB.template.md, were searched by exact path to take the grade and disagreement definitions). No transcript, .output file or compaction summary was opened. Nothing was written under SP; no git, no receipt, no registry."
+  }
+ ],
+ "unresolved_uncertainty": [
+  {
+   "what": "High severity mapped to the readers' DEFECT grade",
+   "why_it_matters": "Revelation's reports carry no severity field; a grader who reads 'high' differently would test a different set (INFERRED mapping, stated in build_notes and the record)."
+  },
+  {
+   "what": "Six whole-book seam findings have no ruling in any pinned or landed report",
+   "why_it_matters": "The record shows them with no resolution; if a ruling exists elsewhere it was outside this lane's inputs."
+  },
+  {
+   "what": "36 open questions are not placed on a passage",
+   "why_it_matters": "They appear in section 6 only; a reader browsing section 3 by passage will not see them there."
+  },
+  {
+   "what": "Follow-up, wording-review and audit reports read through the final entry list",
+   "why_it_matters": "A pre-revision W3 or W5 number inside them, if any, would name the wrong verses; not measured."
+  },
+  {
+   "what": "English licence term absent from the book's files",
+   "why_it_matters": "Publication needs it confirmed from the WEB's own distribution; the record states the gap."
+  },
+  {
+   "what": "Default-argument re-run at the installed place not executed",
+   "why_it_matters": "Byte identity there is INFERRED from the absence of path-dependent output; the orchestrator's --check is the test."
+  }
+ ]
+}

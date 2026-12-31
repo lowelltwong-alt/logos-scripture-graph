@@ -1,0 +1,436 @@
+{
+ "identity": {
+  "attempt_id": "rev_review_tooling_boss_r2b2_a1",
+  "execution_id": "rev_review_tooling_boss_r2b2_a1#e1",
+  "model": "claude-fable-5-2 (as named to this agent; REPORTED)",
+  "role": "Fable BOSS on three blind checks (R2A2 Opus on R2; R2RA1 Fable and R2RA2 Opus on fix-up R2R) and on the install of the word-study extract change (OW-47 rule 4; OW-42, OW-44)"
+ },
+ "findings_ruled": [
+  {
+   "source_lane": "R2A2",
+   "id": "F1",
+   "severity_was": "DEFECT",
+   "ruling": "upheld",
+   "status": "fixed by R2R C1",
+   "why": "MEASURED by me on the installed layer: 62 word rows, all SBLGNT, carry contested_keys (two keys each); the manifest's G1 says such a token's lexeme_keys is empty and contested_keys holds both numbers; 24 (part,key) lemma rows are reached only that way (W1..W10: 2,3,3,3,1,2,1,2,3,4). R2's tool followed lexeme_keys only. R2R's tool follows both fields: its ten extract bodies equal my own expected rows byte for byte, and keys without a lemma row are truly 0 in every part. The builder's sentence now names both fields and is true."
+  },
+  {
+   "source_lane": "R2A2",
+   "id": "F2",
+   "severity_was": "CONCERN",
+   "ruling": "upheld",
+   "status": "fixed by R2R C2 (arm A24)",
+   "why": "I read arm A24's code: expected_extract() reads the words and lemmas products itself, never imports make_part_extract.py, and extract_matches() requires the body byte-equal plus header counts, line ranges and keys_without_lemma_row; its fail fixture drops a contested-only lemma row. GREEN with the fixture refused in four runs (R2R, R2RA1, R2RA2, mine). Limit, accepted: A24 does not check the header's verse_range or sources; A15 and the builder's in-memory rebuild cover the header."
+  },
+  {
+   "source_lane": "R2A2",
+   "id": "F3",
+   "severity_was": "NOTE",
+   "ruling": "upheld",
+   "status": "no byte change; prevented by C3; record owed by the orchestrator",
+   "why": "A true fact about the installed harness_result.json (it changed after R2 ran). The cause is the orchestrator's own finding 1 (MEASURED in its log, REPORTED to me): the harness, run from its installed folder, rewrote that file. C3 refuses any run from under sp_durable (arm A23 GREEN in my run; R2RA1 and R2RA2 each probed more variants, all rc 3). The orchestrator writes the provenance into the install record."
+  },
+  {
+   "source_lane": "R2A2",
+   "id": "F4",
+   "severity_was": "NOTE",
+   "ruling": "upheld",
+   "status": "no change",
+   "why": "True and as BRIEF_R2 specified: a manifest naming no witness digest gives an empty witness_check. No exposure on the installed layer: every extract header I read names Rev_rp.txt and Rev_sbl.txt in witness_check (10/10, MEASURED). A hardening is not part of this install; the procedure below makes a non-empty witness_check a required measurement after any layer change."
+  },
+  {
+   "source_lane": "R2A2",
+   "id": "F5",
+   "severity_was": "NOTE",
+   "ruling": "upheld",
+   "status": "no change; outside this change",
+   "why": "Measured by R2A2 and again by R2RA2: RC W6 crashes instead of refusing cleanly on the mirror state the harness leaves, identically in lane R0's builder. R2R's builder differs from R2's in one WS_TEXT clause only (I read the diff), so this is lane R0's pre-existing behaviour. On a fresh mirror RC renders 10/10 (R2RA2). Not re-measured by me. A follow-up candidate for the orchestrator, not a condition of this install."
+  },
+  {
+   "source_lane": "R2RA1",
+   "id": "N1",
+   "severity_was": "NOTE",
+   "ruling": "upheld",
+   "status": "no change",
+   "why": "True: the tool hard-codes lexeme_keys and contested_keys. It fails closed: any other *_keys field on a word row is refused, and arm A24 requires the manifest's G1 sentence. MEASURED by me: word rows carry exactly these two *_keys fields (19,730 and 62)."
+  },
+  {
+   "source_lane": "R2RA1",
+   "id": "N2",
+   "severity_was": "NOTE",
+   "ruling": "upheld",
+   "status": "no change now; wording carried to the next builder change",
+   "why": "REPORTED by R2RA1 (0 to 4 see_also targets per part lie outside the part's extract); not re-measured. see_also is a lemma-to-lemma pointer, not a word's key, so the extract is as specified. A lane that needs such a row must say the row is outside its extract, never fill it from memory (OW-18)."
+  },
+  {
+   "source_lane": "R2RA1",
+   "id": "N3",
+   "severity_was": "NOTE",
+   "ruling": "upheld",
+   "status": "no change now; carried to the next builder change",
+   "why": "The brief text cites lane R1's 10.8 to 17.7 MB; the installed layer gives 10,884,443 to 17,803,036 bytes. The sentence attributes the figure to lane R1, which is true of R1's measurement, and every brief also renders its own extract's exact byte size. A byte fix now would change the builder's digest after three checks ran on it; not worth a second round."
+  },
+  {
+   "source_lane": "R2RA1",
+   "id": "N4",
+   "severity_was": "NOTE",
+   "ruling": "upheld",
+   "status": "orchestrator action",
+   "why": "True of BRIEF_R2RA1, BRIEF_R2RA2 and this brief: none pins lane R0's baseline the harness needs. All three of us copied it by exact path after equality with BRIEF_R2R's pins. Future check briefs pin the baseline files and the plan."
+  },
+  {
+   "source_lane": "R2RA1",
+   "id": "N5",
+   "severity_was": "NOTE",
+   "ruling": "upheld",
+   "status": "closed by this ruling",
+   "why": "Neither checker reproduced R2R's real-plan digests. I rebuilt them without the plan file: each mirror extract's header names the mirror plan's digest once; swapping in the real plan's digest that R2R reported gives R2R's ten digests exactly (10/10, MEASURED). The orchestrator still re-makes the extracts at install and must measure the same ten digests."
+  },
+  {
+   "source_lane": "R2RA1",
+   "id": "N6",
+   "severity_was": "NOTE",
+   "ruling": "dismissed",
+   "status": "gap closed by the other lanes",
+   "why": "R2RA1 could not compare FIXUP renders (both builders refuse on a post-harness mirror). R2RA2 on a fresh mirror and R2R's test 3 each measured FIXUP 10/10 byte-identical, and arm A19 is GREEN in four runs."
+  },
+  {
+   "source_lane": "R2RA1",
+   "id": "N7",
+   "severity_was": "NOTE",
+   "ruling": "upheld",
+   "status": "orchestrator action at install",
+   "why": "By design of C4 the harness runs whatever campaign/_launch_message_check.py is on disk and records its digest. All four runs recorded 6bee41d9...; step 2 of the procedure compares it at install."
+  },
+  {
+   "source_lane": "R2RA1",
+   "id": "N8",
+   "severity_was": "NOTE",
+   "ruling": "dismissed",
+   "status": "not a finding against this change; forwarded as a layer note",
+   "why": "A heuristic observation about the layer (some lemma:<form> rows share a form with a part's words but no word names their key); its cause is INFERRED by R2RA1's own account. The extract follows every key the manifest gives a word, which is the specification. The layer's own lanes may look at it."
+  },
+  {
+   "source_lane": "R2RA2",
+   "id": "N1",
+   "severity_was": "NOTE",
+   "ruling": "upheld",
+   "status": "accepted as test support; named in the install record",
+   "why": "True: the harness carries a fifth change, T1 (the mirror's layer is the installed layer, with its pins and receipt). BRIEF_R2R's test 1 requires it and R2R disclosed it. I read every T1 hunk: constants, pins, messages and result fields; no A1-A22 assertion changes. Consequence the orchestrator must know: the harness now pins the installed layer's three digests, so a layer change needs a harness change."
+  },
+  {
+   "source_lane": "R2RA2",
+   "id": "N2",
+   "severity_was": "NOTE",
+   "ruling": "upheld",
+   "status": "same as R2RA1 N3; no change now",
+   "why": "See R2RA1 N3."
+  },
+  {
+   "source_lane": "R2RA2",
+   "id": "N3",
+   "severity_was": "NOTE",
+   "ruling": "upheld",
+   "status": "same as R2RA1 N4; orchestrator action",
+   "why": "See R2RA1 N4."
+  },
+  {
+   "source_lane": "R2RA2",
+   "id": "N4",
+   "severity_was": "NOTE",
+   "ruling": "upheld",
+   "status": "as specified; orchestrator watch item",
+   "why": "True (I read the COPIES list): _brief_pin_check.py, _inflight_pin_guard.py and m8_execution_efficiency.py stay pinned by digest, as BRIEF_R2R ordered. If another book replaces one of them, Revelation's harness hard-stops until a tested change treats it as C4 treats the launch-message check."
+  }
+ ],
+ "disagreements": {
+  "tier": "MEASURED where marked; otherwise reconciled from the lanes' own records",
+  "items": [
+   {
+    "what": "verdicts",
+    "reading": "R2A2 INSTALL_AFTER_FIXES on R2; R2RA1 and R2RA2 both INSTALL on R2R. No disagreement on R2R."
+   },
+   {
+    "what": "FIXUP renders",
+    "reading": "R2RA1: refused x10 by both builders; R2RA2: 10/10 byte-identical. Not a contradiction: R2RA1 ran on the mirror the harness leaves (FIXUP receipts present), R2RA2 on a fresh mirror. Not re-measured by me."
+   },
+   {
+    "what": "RC W2 and W6",
+    "reading": "R2RA1: both builders stop the same way (it did not look at how); R2RA2: 10/10 on a fresh mirror, and a traceback on W6 on the post-harness mirror. Same cause as F5. Not re-measured by me."
+   },
+   {
+    "what": "PB2 renders",
+    "reading": "absent from R2RA2's table; R2RA1 and R2R's test 3 cover them (10 differ, two lines each, both caused by C1)."
+   },
+   {
+    "what": "what I re-measured",
+    "reading": "the harness (24/24), the ten extract bodies against my own rows, a second make, and R2R's real-plan digests (MEASURED; see boss_measurements)."
+   }
+  ]
+ },
+ "install": {
+  "ruling": "INSTALL",
+  "what": "R2R's seven files replace the installed review files of the same names in SP/Rev/review (make_part_extract.py is new there); the other seven installed files of lane R0 stay untouched",
+  "reasons": [
+   "43/43 pinned inputs equal on disk; the installed files are still lane R0's 13 at BRIEF_R2R's pins",
+   "my own harness run from OUT on the installed layer: 24/24 arms GREEN, every fail fixture refused, rc 0",
+   "my own rows, written from the manifest's definitions, equal the tool's ten extract bodies; 24 contested-only lemma rows present; 0 keys without a lemma row; 19,730 word rows each in exactly one part",
+   "R2R's ten real-plan extract digests rebuilt exactly",
+   "I read the whole R2 to R2R diff: builder one clause, tool C1 only, harness C2, C3, C4 and the disclosed T1; three templates identical",
+   "both blind checks of R2R say INSTALL with notes only; R2A2's DEFECT and CONCERN are fixed"
+  ],
+  "ow40": "this was fix-up round 1 of 2 for this change; the ruling uses no second round",
+  "accepted_outside_c1_c4": "T1 (harness test support for the installed layer)"
+ },
+ "byte_fixes": [],
+ "procedure_for_the_orchestrator": {
+  "note": "SP is the campaign's sp_durable. Every command sets PYTHONUTF8=1 and runs python -I -X utf8 -B with absolute paths. Receipts, ledger rows and git are the orchestrator's, by the campaign's own rules.",
+  "steps_in_order": [
+   "1. Preconditions, all MEASURED before any write: the seven files under SP/Rev/phase0_landed/R2R/review at the digests in expected_installed_digests; the 13 installed files in SP/Rev/review at BRIEF_R2R's pins; the layer's four files, both witnesses and the ten landed rows files at BRIEF_R2B2's pins; SP/Rev/strategy_plan_Rev.json at e343203bfd88f202d2e111f44591dea519e5c78054853522db7c5695d0f6934c (REPORTED by R2R; if it differs, stop: that is a plan change, see later_changes); no lane in flight pins any of the six installed files about to be replaced (builder, harness, harness_result.json, three templates), by the campaign's in-flight pin guard. Finding 1 was exactly such a collision.",
+   "2. Shared check: take the sha256 of SP/campaign/_launch_message_check.py. If it is 6bee41d9235bdcbfa392be5fb135bc33832cdc5e88480ec30b0695b02b997bd8, go on. If not, first run R2R's harness from a copy outside SP (step 6's command) and require rc 0, all_ok true, 24 arms; then install that run's harness_result.json in place of R2R's and record its digest and the shared check's new digest.",
+   "3. Baseline: before overwriting, keep one durable byte copy of lane R0's eleven files named in the harness's BASELINE_SHA (builder 97b5bfdd..., the four unchanged tools, six templates), each at that digest, in a folder the install record names. Every later harness run names it with --baseline. Keep lane R0's installed harness (a0fe1dd8...) and harness_result.json (64bcf1a2...) as superseded records, by the campaign's rule; do not delete them.",
+   "4. Install: byte-copy the seven files into SP/Rev/review. Then measure each installed file's sha256 equal to expected_installed_digests and 0 CR bytes (count CR with a script, not grep; _eol_digest_audit.py --check before any digest is recorded).",
+   "5. Guard proof, in place: python ... SP/Rev/review/_test_review_tooling_rev.py --guard-only must print verdict REFUSED naming sp_durable and exit 3. It writes nothing. Never run the harness in place with any other argument.",
+   "6. Harness, only from a copy outside any folder named sp_durable: copy the harness and the five changed files beside it (build_review_launch.py, make_part_extract.py, BRIEF_L1, BRIEF_L2 and BRIEF_PB templates) to a scratch folder SCRATCH/review (the seven unchanged files come from --baseline), then run SCRATCH/review/_test_review_tooling_rev.py --baseline <the step 3 folder>. It writes only SCRATCH/mirror, SCRATCH/work and SCRATCH/review/harness_result.json. Required at install only when step 2 found a new shared-check digest; four runs on these exact bytes are already GREEN.",
+   "7. Extracts: for each part WN in W1..W10 run SP/Rev/review/make_part_extract.py --part WN SP/Rev/review/extracts/WN_word_study.v1.jsonl. The tool is create-only: if a file of that name is already there with other bytes it refuses; move such a file aside as a superseded record first, never overwrite. Each run must print verdict WRITTEN, exit 0, and measure exactly the figures in extracts_expected: word_rows, lemma_rows, bytes, sha256, keys_without_lemma_row 0. Then run each once more: verdict NOOP with the same sha256. Then count 0 CR bytes in each file.",
+   "8. Builder proof: one dry run per extract lane on a part whose other inputs are ready (build_review_launch.py --lane L2 --part WN --dry-run; the same for L1F, and for PB and PB2 when their inputs exist). No refusal may name the extract or the layer, and the report must show the extract pinned at its extracts_expected sha256. The builder rebuilds the extract in memory from the installed layer at every render and refuses on any byte difference.",
+   "9. Record: the install record names C1, C2, C3, C4 and T1, the three checks and this ruling, the baseline folder, the shared check's digest, the ten extract digests, and for R2A2 F3 the provenance of the changed installed harness_result.json (finding 1)."
+  ],
+  "after_install": [
+   "L1, L3, FIXUP and RC briefs render byte-identical to before; briefs already rendered for those lanes stay valid.",
+   "L2, PB and PB2 are refused until the part's extract is installed; L1F pins it once the layer is installed.",
+   "Any L1F, L2, PB or PB2 brief rendered before the install and not yet launched is rendered again, so it pins the extract (OW-47 rule 4)."
+  ],
+  "later_changes": {
+   "layer (rev_words, rev_lemmas or MANIFEST)": "The harness pins the three layer digests and the receipt (T1), and every extract header names them. A layer change therefore needs: a tested harness change (new pins) through a build lane, one Fable and one Opus blind check and a Fable boss; a harness run from a scratch copy, 24/24 with A24 GREEN; the ten old extracts moved aside as superseded and all ten re-made; new digests recorded. Until then the builder refuses L2, PB, PB2 and L1F for every part, which is the intended stop. After the re-make every header's witness_check must name both witness files (R2A2 F4) and keys_without_lemma_row must be measured, not assumed 0.",
+   "plan (strategy_plan_Rev.json)": "Every extract header names the plan's digest, so any plan byte change makes all ten extracts stale even when no range moves. Move the ten aside, re-make all ten, record new digests. If a part's range moves, also run the harness from a scratch copy (A22 and A24 check coverage and rows against the plan) before any lane is rendered.",
+   "witness (Rev_rp.txt or Rev_sbl.txt)": "The tool refuses when a witness differs from the manifest's digest, and the harness pins both. A witness change is a layer change: the layer is rebuilt and installed first, then the layer route above.",
+   "tool (make_part_extract.py), builder, templates or harness": "Every extract header names the tool's digest, so a tool change makes all ten stale. Any change to these files is a new tooling change: build lane, one Fable and one Opus blind check, Fable boss (OW-44); harness from a scratch copy; extracts re-made if the tool changed. OW-40 leaves one fix-up round for this change.",
+   "shared campaign files": "_launch_message_check.py replaced: run the harness from a scratch copy, require arm A3 GREEN, record the new digest; no install change. _brief_pin_check.py, _inflight_pin_guard.py or m8_execution_efficiency.py replaced: the harness hard-stops until a tested change un-pins or re-pins it (R2RA2 N4).",
+   "launched lanes": "A lane already launched keeps the extract digest its brief pinned; a stale extract is never edited in place."
+  },
+  "expected_installed_digests": {
+   "build_review_launch.py": "be537baa04c883e435ce9b01d1033a0e4c41a6facdfa1a7bfaa8d3a2a0e281d6",
+   "make_part_extract.py": "71c5100fb41a81674d06584fd02d0efe3c0b9d167f1ebad886cd874196755e70",
+   "_test_review_tooling_rev.py": "0bb8bb8346153c1c04d5684e88efedbb03494161014e303afd3496896eae3ba8",
+   "harness_result.json": "d02db01bbbbf4d3ac8383c5ddb624a524aca46833d03405ea9e19e9804ca19f1",
+   "BRIEF_L1.template.md": "fdf6b6b0fa1b01e02dba3e8d83f34d87bae2ab7fda8d4c177d92897349f35dae",
+   "BRIEF_L2.template.md": "32c597ca6a5eb1273a6f4880fa873d7d050c1707e9e3884224567fabaf32ca4f",
+   "BRIEF_PB.template.md": "df40402217c909d098c6147f6093697d2af20040ddb1b982eefdf684ca9fc5d5"
+  },
+  "extracts_expected": {
+   "W1": {
+    "word_rows": 945,
+    "lemma_rows": 170,
+    "lemma_rows_reached_only_via_contested_keys": 2,
+    "bytes": 10884443,
+    "sha256": "d54c0a3b6ca1e4c3cdf07f79007f11be72589d08e4e64c7339875d27e687d309",
+    "body_sha256": "1eab89dfe76e768fd9bcb7edb7783d0272d890fb700ac963c89320c99b3fef3d",
+    "keys_without_lemma_row": 0,
+    "cr_bytes": 0
+   },
+   "W2": {
+    "word_rows": 2313,
+    "lemma_rows": 286,
+    "lemma_rows_reached_only_via_contested_keys": 3,
+    "bytes": 17158908,
+    "sha256": "e92f3e6f8a8e562b1f6e473f26c9a5530d0665aa5d5eded2c312f6c080670922",
+    "body_sha256": "bc04c224f3865aa6fb690b87d4ef50f404f6f0ad138e51d275031d5b269ac75f",
+    "keys_without_lemma_row": 0,
+    "cr_bytes": 0
+   },
+   "W3": {
+    "word_rows": 1269,
+    "lemma_rows": 179,
+    "lemma_rows_reached_only_via_contested_keys": 3,
+    "bytes": 11327478,
+    "sha256": "15e01400ddea2fdf4f78d51c4d2a9fb7395a826f0d4186ed00cef4e3ebb966e8",
+    "body_sha256": "e99c318e8d7655f5f73c7d876b923b69a383e5001fe97473f169502e5027f5db",
+    "keys_without_lemma_row": 0,
+    "cr_bytes": 0
+   },
+   "W4": {
+    "word_rows": 1843,
+    "lemma_rows": 248,
+    "lemma_rows_reached_only_via_contested_keys": 3,
+    "bytes": 14030455,
+    "sha256": "852098bd905fc08b30e25bddc94ebfe98af26d93368635864417ad0fedbcddd4",
+    "body_sha256": "a50a7283de5875e631d92e0ad40fdf38ac648d1a3b346fd3d12989f912d6589b",
+    "keys_without_lemma_row": 0,
+    "cr_bytes": 0
+   },
+   "W5": {
+    "word_rows": 2679,
+    "lemma_rows": 314,
+    "lemma_rows_reached_only_via_contested_keys": 1,
+    "bytes": 17803036,
+    "sha256": "ab971a75ebaf83e282fa562e0793e29a0f2b9dd9673446c91b39fffa27cef26d",
+    "body_sha256": "6efa470bdad2ebc9a63c61226abcce432a9683a7a568b850171e2d41b0418562",
+    "keys_without_lemma_row": 0,
+    "cr_bytes": 0
+   },
+   "W6": {
+    "word_rows": 2072,
+    "lemma_rows": 261,
+    "lemma_rows_reached_only_via_contested_keys": 2,
+    "bytes": 16419339,
+    "sha256": "77574fd2b30032f40c118ede7939f789695c01880cf44fc3f3622390eb12f4ed",
+    "body_sha256": "cb736de337c7180f56b8e22fb4550394c3e9f58f50c159389eb8130c21406282",
+    "keys_without_lemma_row": 0,
+    "cr_bytes": 0
+   },
+   "W7": {
+    "word_rows": 2481,
+    "lemma_rows": 290,
+    "lemma_rows_reached_only_via_contested_keys": 1,
+    "bytes": 17045403,
+    "sha256": "913f028f8458f9a795e4d81f3544b579511c3fa71ecc034c8051097ce44e5b88",
+    "body_sha256": "a38c49bd2f652dca1f512f79d7a69bbc8d5e7033cd20e840dbec49dd2b7ed260",
+    "keys_without_lemma_row": 0,
+    "cr_bytes": 0
+   },
+   "W8": {
+    "word_rows": 2609,
+    "lemma_rows": 315,
+    "lemma_rows_reached_only_via_contested_keys": 2,
+    "bytes": 17069571,
+    "sha256": "080be45bbb44ca679df85cdda651230f16e16e672ca992bff17f3add3f5352af",
+    "body_sha256": "6e3f3a0d46c77a939d821ef4fd9b4292e15b546629e02252d2664cf345e17437",
+    "keys_without_lemma_row": 0,
+    "cr_bytes": 0
+   },
+   "W9": {
+    "word_rows": 1798,
+    "lemma_rows": 247,
+    "lemma_rows_reached_only_via_contested_keys": 3,
+    "bytes": 15392617,
+    "sha256": "cf86b4dcca62f26c6afd1ce6ffa3c3a961250b3651380945b8b2497ef4c2ac87",
+    "body_sha256": "4c465facb5d235d64bff5419574c2cf55122baf275e4f63996292c19af630132",
+    "keys_without_lemma_row": 0,
+    "cr_bytes": 0
+   },
+   "W10": {
+    "word_rows": 1721,
+    "lemma_rows": 253,
+    "lemma_rows_reached_only_via_contested_keys": 4,
+    "bytes": 14257818,
+    "sha256": "72277025c77f5ec2c02ea850f20ad540dbf000de733d004d3ded6270578efd4e",
+    "body_sha256": "138daa89b0e91a06de4f09d6932a4344c3dbaaa72b46868426591922d6f82b64",
+    "keys_without_lemma_row": 0,
+    "cr_bytes": 0
+   }
+  }
+ },
+ "orchestrator_actions": [
+  "Install by the nine steps above; nothing else is needed before the review round uses the extract.",
+  "Write R2A2 F3's provenance and T1 into the install record.",
+  "Pin lane R0's baseline files and the plan in every later check or boss brief for this harness (R2RA1 N4, R2RA2 N3).",
+  "Carry to the next builder change, not now: the stale '10.8 to 17.7 MB' figure and one sentence that a see_also key may lie outside the part's extract (R2RA1 N2, N3; R2RA2 N2).",
+  "Log as follow-up candidates outside this change: RC W6's crash instead of a clean refusal in lane R0's builder (R2A2 F5); the lemma:<form> rows no word keys (R2RA1 N8, for the layer's lanes); the three shared files still pinned (R2RA2 N4).",
+  "Open question for the orchestrator, not ruled here: L1F lanes launched before this install ran without the extract; whether any is run again is a matter for the campaign's rules and the owner.",
+  "My OUT holds a mirror, ten extracts and fixtures (large); it may be cleared once the install is recorded."
+ ],
+ "not_checked": [
+  "the real strategy_plan_Rev.json was not opened by me; its digest is REPORTED by R2R and confirmed only through the digest rebuild",
+  "FIXUP and RC renders, the in-place guard variants beyond arm A23, and R2RA1's see_also and lemma:<form> counts were not re-measured",
+  "L2, L1F, PB and PB2 rendered bodies were not read line by line; their two differing lines rest on R2R's test 3 and the one-clause builder diff",
+  "whether any lane is in flight now, and the state of SP/Rev/review/extracts: no existence test is allowed to me",
+  "pins were verified once, at the start",
+  "the workspace lifecycle files were not read: this lane ran no git and created no worktree; OUT was assigned by the brief"
+ ],
+ "workspace": {
+  "temporary_root": "C:/Users/lowel/AppData/Local/Temp/claude/s/436798171448/scratchpad/rev_p0/lane_R2B2",
+  "owner": "Revelation orchestrator (directory assigned by BRIEF_R2B2)",
+  "retained_paths": "all of OUT; mirror, work and extracts_boss are large and may be cleared after the install is recorded",
+  "dirty_untracked": "n/a: OUT is not a git worktree",
+  "disposition": "active (held for the orchestrator)"
+ },
+ "e19_selfreport": "I ran no listing and no glob, no recursive search and no existence test. Every Read, Grep and script opened one exact file path. Disclosures: four wait loops (one was moved to the background by the tool) grepped my own harness output file by exact path (the file is made by my own redirect when the run starts); R2R's harness, run from OUT/review, removes and rebuilds its own OUT/mirror and reads a few unpinned SP files by exact path; I copied lane R0's 13 installed review files by exact path after equality with BRIEF_R2R's pins; my first script write went through a shell heredoc that mangled a backslash and failed with a SyntaxError before reading anything (rewritten with the Write tool). Directories were created only inside OUT. No git, receipt, registry or ledger; nothing written outside OUT; nothing under SP/Rom opened; no network.",
+ "limit": "accountable work summary; not chain of thought and not independent proof",
+ "inputs_verified": {
+  "tier": "MEASURED",
+  "brief": [
+   "BRIEF_R2B2.md",
+   "5c74ce738ad22b899abadbd543b0f65848f7f881ea398c365baee0438ad05a48",
+   "equal"
+  ],
+  "efficiency_contract": [
+   "REVIEWER_CONTINUATION_CONTRACT.v1.md",
+   "4577a87363a9dc378bf07d0055b85eac70a3139f9cec97f7bfb22cbdb9ab9d66",
+   "equal"
+  ],
+  "pinned": 43,
+  "mismatches": 0,
+  "cr_bytes_total": 0,
+  "file": "inputs_verified.json",
+  "checked_once": "at start only",
+  "layer_receipt_names_on_disk_digests": {
+   "MANIFEST": true,
+   "words": true,
+   "lemmas": true
+  },
+  "unpinned_reads": [
+   "SP/Rev/review: lane R0's 13 installed files by exact path, each equal to BRIEF_R2R's pin before it was copied to OUT/baseline (the harness needs --baseline; BRIEF_R2B2 pins none of them)",
+   "harness-internal exact-path reads of SP by R2R's harness run from OUT: its COPIES list, Rev/book_strategy_Rev.md, Rev/strategy_plan_Rev.json, Rev/lexical (as R2 and R2R disclosed)",
+   "the ledger ranges offered in the launch message were not opened"
+  ]
+ },
+ "boss_measurements": {
+  "tier": "MEASURED",
+  "gates": {
+   "pins_43_equal": true,
+   "installed_is_lane_r0_13": true,
+   "templates_identical_to_r2": true,
+   "harness_all_ok_24": true,
+   "mirror_tool_is_r2r": true,
+   "ten_bodies_equal_mine": true,
+   "ten_second_make_equal": true,
+   "keys_without_lemma_row_zero": true,
+   "bodies_equal_both_checkers": true,
+   "contested_only_24": true,
+   "coverage_one_part_each": true,
+   "real_plan_digests_rebuilt": true,
+   "witness_check_names_both": true
+  },
+  "harness": {
+   "all_ok": true,
+   "arms": 24,
+   "arms_ok": 24,
+   "subprocess_runs": 513,
+   "refusing_runs": 72,
+   "copied_unpinned_sha256": {
+    "Rev/phase0_lanes/build_launch.py": "52eee27cb5bed83b7f098c3aeed7dad6415728a01c3d87951eba147e5424a718",
+    "campaign/_launch_message_check.py": "6bee41d9235bdcbfa392be5fb135bc33832cdc5e88480ec30b0695b02b997bd8"
+   },
+   "result_sha256": "4479786e647b3e413c1a168fd0285fb2ea84de15cf2b15b478c5e1d20d5d9b16"
+  },
+  "harness_command": "PYTHONUTF8=1 python -I -X utf8 -B OUT/review/_test_review_tooling_rev.py --baseline OUT/baseline",
+  "layer": {
+   "word_rows": 19730,
+   "rp": 9897,
+   "sbl": 9833,
+   "word_rows_with_contested_keys": 62,
+   "all_sbl": true,
+   "key_fields_on_word_rows": {
+    "lexeme_keys": 19730,
+    "contested_keys": 62
+   },
+   "lemma_rows": 938,
+   "duplicate_lemma_keys": 0
+  },
+  "mirror_plan_sha256": "3ce15c575c2f31e7d41261d79d50443eab2399ad32194d58caef0c392cfda92b",
+  "real_plan_digest_rebuild": "each mirror extract's header names the mirror plan's digest exactly once; swapping it for the real plan's digest R2R reported gives R2R's ten test-2 digests exactly (10/10), so R2R's extracts are my bodies under a header that differs in the plan digest only",
+  "files": [
+   "boss_expected.json",
+   "boss_post.json",
+   "setup_report.json",
+   "harness_run1.out.txt",
+   "diffs/"
+  ]
+ },
+ "tool_calls_used": {
+  "value": 46,
+  "tier": "TRANSCRIBED",
+  "how": "my own tally including the call that runs this generator; budget about 45"
+ }
+}

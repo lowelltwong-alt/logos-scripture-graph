@@ -1,0 +1,353 @@
+{
+ "attempt_id": "rev_p0_d_ruling_db_a1",
+ "execution_id": "rev_p0_d_ruling_db_a1#e1",
+ "model": "claude-fable-5-2 (as the harness names it)",
+ "role": "BOSS (OW-42)",
+ "ruling": "ACCEPT_WITH_CORRECTIONS",
+ "reason": "Every figure, verse list, pair and constant of lane D's inventory is reproduced by DA1 and stands. One false value (a WEB slice with a stage marker) and four defects of form are upheld; all have exact, unique find-and-replace corrections in the builder, which I applied to a copy and ran. No fix-up round is needed.",
+ "counts": {
+  "UPHELD": 6,
+  "DISMISSED": 10,
+  "ROUTED_TO_END_REVIEW": 1,
+  "items": 17
+ },
+ "items": [
+  {
+   "id": "I01",
+   "source": "DA1",
+   "finding": "DA1-D1: reading_candidates[69] (nations, Rev.5.9) web_slice carries the stage file's poetry marker ' |q2 '; same value in report.json candidates[69].",
+   "ruling": "UPHELD",
+   "measured_by_me": true,
+   "reason": "The marker is not WEB text. The slice is not in WEB 5:9 as rev_lib.load_web_clean gives it and rev_lib.web_quote_found is False; it is the only one of the 99 slices and 7 G2 WEB texts that fails. Root cause read in the builder: parse_web keeps continuation lines raw and web_slice slices them unstripped. DA1's alternative reading (a slice of the stage file, so only an observation) is dismissed: the key names a WEB quotation.",
+   "evidence": "b1.py: 99 slices + 7 web_text_before_mark tested against load_web_clean; 1 failure (row 69). Rev_web_clean.txt holds 18 ' |q1 ' and 8 ' |q2 ' continuation lines. Corrected copy, run B: the only changed value in the inventory is reading_candidates[69].web_slice = 'out of every tribe, language, people, and nation,'.",
+   "exact_correction": {
+    "file": "SP\\Rev\\phase0_landed\\D\\_build_device_inventory_rev.py",
+    "find": "        for seg in segments:\n            i = seg.find(kw)",
+    "replace": "        for seg in segments:\n            seg = seg.strip()\n            for mark in (\"|q1\", \"|q2\", \"|nb\", \"|m\", \"\\u00b6\"):\n                if seg.startswith(mark):\n                    seg = seg[len(mark):].strip()\n            i = seg.find(kw)"
+   },
+   "note": "The inventory is generated, so the correction is in the builder, not a JSON path. report.json is lane D's record of its own run and is not installed: leave it as landed; its candidates[69].web_slice and its output digests are superseded by this ruling."
+  },
+  {
+   "id": "I02",
+   "source": "DA2",
+   "finding": "DA2-D1: self-assertion 'every count equals the length of its verse list' (line 967) compares len(x) with len(x) and cannot fail.",
+   "ruling": "UPHELD",
+   "measured_by_me": true,
+   "reason": "Read at 612-613 and 967-968: true by construction. BRIEF_D names this assertion. DA2's replacement adds the independent bounded recount for ungapped, unconstrained sequence formulae.",
+   "evidence": "Corrected copy, run B: exit 0, 23 PASS; no count, list or pair changes.",
+   "exact_correction": {
+    "file": "SP\\Rev\\phase0_landed\\D\\_build_device_inventory_rev.py",
+    "find": "        all(e[\"count_rp\"] == len(e[\"verses_rp\"]) and e[\"count_sbl\"] == len(e[\"verses_sbl\"]) for e in f.values()))",
+    "replace": "        all(e[\"count_rp\"] == len(e[\"verses_rp\"]) and e[\"count_sbl\"] == len(e[\"verses_sbl\"]) for e in f.values())\n        and all(e[\"count_\" + w] == e[\"substring_reading\"][w][\"word_bounded_unconstrained_count\"]\n                for e in f.values() for w in (\"rp\", \"sbl\")\n                if e[\"pattern_kind\"] == \"word sequence\" and not e[\"constraints\"]\n                and not any(\" ... \" in a for a in e[\"pattern\"])))"
+   }
+  },
+  {
+   "id": "I03",
+   "source": "DA2",
+   "finding": "DA2-D2 (judgement): seven more self-assertions cannot fail: SA11 (1039), SA12 (1044), SA14 (1079), SA15 (1123), SA16 (1127), SA18 (1180), SA22 (1199).",
+   "ruling": "UPHELD",
+   "measured_by_me": true,
+   "reason": "I read each. SA18 (WEB quotations) is material: its vacuity is what let I01 through, so it becomes a real per-verse test (E2). The other six are construction invariants whose PASS line implies a test that was never made (OW-18); they stay, labelled in the tool: every self_assertions entry gains kind = test or construction_invariant (E6). None of DA2's options A, B, C is taken whole: A leaves the claim in memory only, B removes true statements, C is more code than the invariants are worth. SA16's property is proved by SA08, which can fail.",
+   "evidence": "Run A (pinned builder + E2 only): exit 1, 22 PASS, FAIL 'every WEB quotation (106) is found byte-exact in Rev_web_clean.txt', nothing written: the assertion now fails on the landed defect. Run B (all corrections): exit 0, 23 PASS, 17 kind=test, 6 kind=construction_invariant (indices 10, 11, 13, 14, 15, 21).",
+   "exact_correction": [
+    {
+     "file": "SP\\Rev\\phase0_landed\\D\\_build_device_inventory_rev.py",
+     "find": "    wq = [c[\"web_slice\"] for c in cands if \"web_slice\" in c] + [r_[\"web_text_before_mark\"] for r_ in g2rows\n                                                                 if \"web_text_before_mark\" in r_]\n    chk(\"every WEB quotation (%d) is found byte-exact in Rev_web_clean.txt\" % len(wq), all(q in wtext for q in wq))",
+     "replace": "    wq = [(c[\"verse\"], c[\"web_slice\"]) for c in cands if \"web_slice\" in c] + [\n        (r_[\"verse\"], r_[\"web_text_before_mark\"]) for r_ in g2rows if \"web_text_before_mark\" in r_]\n    chk(\"every WEB quotation (%d) is found byte-exact in Rev_web_clean.txt\" % len(wq),\n        all(q in wtext and q in webf[vk(r)] and G.web_quote_found(q, [webf[vk(r)]]) for r, q in wq))"
+    },
+    {
+     "file": "SP\\Rev\\phase0_landed\\D\\_build_device_inventory_rev.py",
+     "find": "    out[\"self_assertions\"] = [{\"assertion\": n, \"result\": ok} for n, ok in A_]",
+     "replace": "    inv_ = (\"every _PAIRS list is\", \"DEVICE_NO_ONSET is empty\", \"every paragraph-mark count equals\",\n            \"every totals count equals\", \"SBLGNT critical signs never break\", \"each input's sha256 is recorded\")\n    out[\"self_assertions\"] = [{\"assertion\": n, \"result\": ok,\n                               \"kind\": \"construction_invariant\" if n.startswith(inv_) else \"test\"} for n, ok in A_]"
+    }
+   ]
+  },
+  {
+   "id": "I04",
+   "source": "DA2",
+   "finding": "DA2-D3: logic_changes[12] says STOPS are written as escapes; lines 51-52 hold six literal characters.",
+   "ruling": "UPHELD",
+   "measured_by_me": true,
+   "reason": "A false statement about the builder, written into the inventory. Making the code match the statement leaves the inventory unchanged at that key.",
+   "evidence": "Landed builder: find text occurs once; corrected copy holds the six escapes; run B output unchanged outside the three expected differences. Literal U+037E and U+0387 remain once each in census_class (line 840), which the statement does not cover.",
+   "exact_correction": {
+    "file": "SP\\Rev\\phase0_landed\\D\\_build_device_inventory_rev.py",
+    "find": "STOPS = {\".\": \"full_stop\", \";\": \"question\", \";\": \"question\", \"·\": \"ano_teleia\",\n         \"·\": \"ano_teleia\", \"!\": \"exclamation\"}",
+    "replace": "STOPS = {\"\\u002e\": \"full_stop\", \"\\u003b\": \"question\", \"\\u037e\": \"question\", \"\\u00b7\": \"ano_teleia\",\n         \"\\u0387\": \"ano_teleia\", \"\\u0021\": \"exclamation\"}"
+   }
+  },
+  {
+   "id": "I05",
+   "source": "DA2",
+   "finding": "DA2-D4: logic_changes[5] says U+E000 is written as an escape; line 55 holds the literal private-use character.",
+   "ruling": "UPHELD",
+   "measured_by_me": true,
+   "reason": "As I04.",
+   "evidence": "Corrected copy holds 0 literal U+E000; run B and the selftest (13/13) pass.",
+   "exact_correction": {
+    "file": "SP\\Rev\\phase0_landed\\D\\_build_device_inventory_rev.py",
+    "find": "GLUE = \"\"",
+    "replace": "GLUE = \"\\ue000\""
+   }
+  },
+  {
+   "id": "I06",
+   "source": "dispute",
+   "finding": "DA1 finds a wrong value (I01) and calls the WEB-quotation assertion 'literally true'; DA2 says no value is wrong and marks the same assertion as unable to fail (C09 partial).",
+   "ruling": "UPHELD",
+   "measured_by_me": true,
+   "reason": "No real conflict: DA1's defect is the instance that DA2's vacuous assertion could not catch. DA2's 'no count, pair or constant found wrong' stands (a slice is none of those); its wider 'inventory sound' reading does not. Both findings are upheld and closed together by E1 and E2.",
+   "evidence": "Run A and run B, as I01 and I03.",
+   "exact_correction": [
+    {
+     "file": "SP\\Rev\\phase0_landed\\D\\_build_device_inventory_rev.py",
+     "find": "        for seg in segments:\n            i = seg.find(kw)",
+     "replace": "        for seg in segments:\n            seg = seg.strip()\n            for mark in (\"|q1\", \"|q2\", \"|nb\", \"|m\", \"\\u00b6\"):\n                if seg.startswith(mark):\n                    seg = seg[len(mark):].strip()\n            i = seg.find(kw)"
+    },
+    {
+     "file": "SP\\Rev\\phase0_landed\\D\\_build_device_inventory_rev.py",
+     "find": "    wq = [c[\"web_slice\"] for c in cands if \"web_slice\" in c] + [r_[\"web_text_before_mark\"] for r_ in g2rows\n                                                                 if \"web_text_before_mark\" in r_]\n    chk(\"every WEB quotation (%d) is found byte-exact in Rev_web_clean.txt\" % len(wq), all(q in wtext for q in wq))",
+     "replace": "    wq = [(c[\"verse\"], c[\"web_slice\"]) for c in cands if \"web_slice\" in c] + [\n        (r_[\"verse\"], r_[\"web_text_before_mark\"]) for r_ in g2rows if \"web_text_before_mark\" in r_]\n    chk(\"every WEB quotation (%d) is found byte-exact in Rev_web_clean.txt\" % len(wq),\n        all(q in wtext and q in webf[vk(r)] and G.web_quote_found(q, [webf[vk(r)]]) for r, q in wq))"
+    }
+   ]
+  },
+  {
+   "id": "I07",
+   "source": "DA2",
+   "finding": "Latent: a standing-clause hit in SBLGNT's wording only would sit in neither <FAMILY>_PAIRS nor <FAMILY>_SBL_ONLY_PAIRS; only split_zone_hits would name it (home_pair_in_pairs false). BRIEF_D says both that such a hit belongs to the RP pair 13:1 and that pairs come from the RP hits.",
+   "ruling": "DISMISSED",
+   "measured_by_me": false,
+   "reason": "Unreachable on the pinned bytes: no formula hits the clause in either witness (both lanes measured it; split_zone_hits is {}), and the builder is deterministic over pinned inputs. Not a defect of the landed work. Carried forward: the port lane's brief must say that a consumer reads split_zone_hits beside the pair lists, and that a new formula hitting the clause re-opens this question.",
+   "evidence": "DA1 measured[split_zone, G7]; DA2 hard_rules.zones; inventory citation_sweep_constants.split_zone_hits = {} (read by me)."
+  },
+  {
+   "id": "I08",
+   "source": "DA2",
+   "finding": "Observation: the disagreement cause 'wording' is assigned when the verse is in the 262-verse difference set, not when the pattern's own words differ.",
+   "ruling": "DISMISSED",
+   "measured_by_me": false,
+   "reason": "The label says exactly what was tested ('RP and SBLGNT skeletons differ in this verse'); DA2 measured that no landed row is mislabelled.",
+   "evidence": "builder 1155 (read); DA2 observations[0]."
+  },
+  {
+   "id": "I09",
+   "source": "DA2",
+   "finding": "Observation: with --root given and --out omitted the output is written into ROOT.",
+   "ruling": "DISMISSED",
+   "measured_by_me": false,
+   "reason": "It is the installed default (write beside the inputs) and every run of record passed --out. No contract clause is broken.",
+   "evidence": "builder 1499 (read)."
+  },
+  {
+   "id": "I10",
+   "source": "DA2",
+   "finding": "Observation: the bounded re-check of gapped patterns applies no gap limit (SA10 weak for gapped patterns).",
+   "ruling": "DISMISSED",
+   "measured_by_me": false,
+   "reason": "DA1's independent recount, with the gap read as any number of words, reproduces 210 of 210 verse lists, so the GAP limit binds nowhere on these bytes and the weak re-check hides nothing.",
+   "evidence": "DA1 measured[formulae.*]; DA2 checks SA10."
+  },
+  {
+   "id": "I11",
+   "source": "DA2",
+   "finding": "Observation: lane D's report records its own E-19 breach (os.path.exists on two of its own OUT paths) and a first run with another digest (f548b81d...) before the final identical pair (d8bd8e18...).",
+   "ruling": "DISMISSED",
+   "measured_by_me": true,
+   "reason": "Neither touches the artefact: the breach is self-disclosed, confined to lane D's OUT and contained; the builder changed between run 1 and run 2 (the seal member), and each run pair was byte-identical. It is a process record for the orchestrator's ledger (an E-19 recurrence), not an acceptance defect.",
+   "evidence": "report.json e19_selfreport and runs (read by me)."
+  },
+  {
+   "id": "I12",
+   "source": "both",
+   "finding": "Lane D's choices, measured as given by both lanes and judged by neither: the formula set, family membership, family roles (onset_candidate, closing_candidate, evidence), web_triggers and the 17 claim-arm-clean families.",
+   "ruling": "ROUTED_TO_END_REVIEW",
+   "measured_by_me": false,
+   "reason": "Interpretive choices with no single right answer. The inventory states they are not rulings and already names the claim arm in for_fable_end_review; the port lane decides which families carry a claim arm. Routing is not acceptance of a defect.",
+   "evidence": "DA1 what_i_could_not_verify[3]; DA2 observations[4]; inventory for_fable_end_review (4 items, read by me)."
+  },
+  {
+   "id": "I13",
+   "source": "DA1",
+   "finding": "Observation: the meta_tauta candidate family classifies the eidon/ekousa forms only; meta_tauta_any also hits Rev.1.19, 9.12 and 20.3, which carry no candidate row.",
+   "ruling": "DISMISSED",
+   "measured_by_me": true,
+   "reason": "BRIEF_D's candidate is 'meta tauta (eidon / ekousa)', and the three verses are kept in formulae.meta_tauta_any.verses_rp, so nothing is lost.",
+   "evidence": "b2.py: meta_tauta_any (8, 8) holds all three."
+  },
+  {
+   "id": "I14",
+   "source": "DA1",
+   "finding": "Observation: positions of the five all_of formulae say 'internal' for every hit by convention, not by measurement.",
+   "ruling": "DISMISSED",
+   "measured_by_me": true,
+   "reason": "I measured it: in all 39 all_of hits (both witnesses) no pattern word opens the verse or a sentence, so 'internal' is true of every hit. Advisory for the next builder revision: compute it or state the convention.",
+   "evidence": "my inline script over the mirror witnesses with rev_lib.skeleton: 39 hits, 0 exceptions."
+  },
+  {
+   "id": "I15",
+   "source": "DA2",
+   "finding": "Hard-rule notes: no guard that a pattern is in skeleton form; SIGLA4 defined and unused; the signed test looks at a verse's first hit only; 7:5-8 publish raw (pre-removal) pilcrow offsets while the letters publish aligned ones.",
+   "ruling": "DISMISSED",
+   "measured_by_me": false,
+   "reason": "DA2 measured each as sound on the bytes (106 patterns are skeleton fixed points; no instance of the first-hit limit; the offset coordinates are stated in the inventory). Advisory only. Carried forward: the port lane's brief must say that 7:5-8 offsets are pre-removal coordinates.",
+   "evidence": "DA2 hard_rules; builder 1056-1058 (read)."
+  },
+  {
+   "id": "I16",
+   "source": "BOSS",
+   "finding": "Mine: five WEB slices (rows 6, 15, 64, 93, 97) carry the stage file's '[fn]' footnote marker.",
+   "ruling": "DISMISSED",
+   "measured_by_me": true,
+   "reason": "Unlike ' |q2 ', rev_lib's WEB face keeps [fn] (load_web_clean docstring) and web_quote_found removes it; all five are found. Consumers quoting a web_slice pass it through rev_lib.norm_english.",
+   "evidence": "b1.py."
+  },
+  {
+   "id": "I17",
+   "source": "BOSS",
+   "finding": "Mine: is the Romans side (rom_key_crosswalk, the Romans comparisons in logic_changes, the eight Romans control patterns) verified by anyone?",
+   "ruling": "DISMISSED",
+   "measured_by_me": false,
+   "reason": "Not a defect found; a gap named. No check lane and not this lane holds the Romans inputs. The Romans side stands at tier REPORTED (lane D), and the port lane, which reads Romans' citation_sweep.py, must confirm the crosswalk before binding to it.",
+   "evidence": "BRIEF_DA1, BRIEF_DA2 and BRIEF_DB pin no Romans file."
+  }
+ ],
+ "corrections_in_order": [
+  {
+   "id": "E1",
+   "file": "SP\\Rev\\phase0_landed\\D\\_build_device_inventory_rev.py",
+   "find": "        for seg in segments:\n            i = seg.find(kw)",
+   "replace": "        for seg in segments:\n            seg = seg.strip()\n            for mark in (\"|q1\", \"|q2\", \"|nb\", \"|m\", \"\\u00b6\"):\n                if seg.startswith(mark):\n                    seg = seg[len(mark):].strip()\n            i = seg.find(kw)"
+  },
+  {
+   "id": "E2",
+   "file": "SP\\Rev\\phase0_landed\\D\\_build_device_inventory_rev.py",
+   "find": "    wq = [c[\"web_slice\"] for c in cands if \"web_slice\" in c] + [r_[\"web_text_before_mark\"] for r_ in g2rows\n                                                                 if \"web_text_before_mark\" in r_]\n    chk(\"every WEB quotation (%d) is found byte-exact in Rev_web_clean.txt\" % len(wq), all(q in wtext for q in wq))",
+   "replace": "    wq = [(c[\"verse\"], c[\"web_slice\"]) for c in cands if \"web_slice\" in c] + [\n        (r_[\"verse\"], r_[\"web_text_before_mark\"]) for r_ in g2rows if \"web_text_before_mark\" in r_]\n    chk(\"every WEB quotation (%d) is found byte-exact in Rev_web_clean.txt\" % len(wq),\n        all(q in wtext and q in webf[vk(r)] and G.web_quote_found(q, [webf[vk(r)]]) for r, q in wq))"
+  },
+  {
+   "id": "E3",
+   "file": "SP\\Rev\\phase0_landed\\D\\_build_device_inventory_rev.py",
+   "find": "        all(e[\"count_rp\"] == len(e[\"verses_rp\"]) and e[\"count_sbl\"] == len(e[\"verses_sbl\"]) for e in f.values()))",
+   "replace": "        all(e[\"count_rp\"] == len(e[\"verses_rp\"]) and e[\"count_sbl\"] == len(e[\"verses_sbl\"]) for e in f.values())\n        and all(e[\"count_\" + w] == e[\"substring_reading\"][w][\"word_bounded_unconstrained_count\"]\n                for e in f.values() for w in (\"rp\", \"sbl\")\n                if e[\"pattern_kind\"] == \"word sequence\" and not e[\"constraints\"]\n                and not any(\" ... \" in a for a in e[\"pattern\"])))"
+  },
+  {
+   "id": "E4",
+   "file": "SP\\Rev\\phase0_landed\\D\\_build_device_inventory_rev.py",
+   "find": "STOPS = {\".\": \"full_stop\", \";\": \"question\", \";\": \"question\", \"·\": \"ano_teleia\",\n         \"·\": \"ano_teleia\", \"!\": \"exclamation\"}",
+   "replace": "STOPS = {\"\\u002e\": \"full_stop\", \"\\u003b\": \"question\", \"\\u037e\": \"question\", \"\\u00b7\": \"ano_teleia\",\n         \"\\u0387\": \"ano_teleia\", \"\\u0021\": \"exclamation\"}"
+  },
+  {
+   "id": "E5",
+   "file": "SP\\Rev\\phase0_landed\\D\\_build_device_inventory_rev.py",
+   "find": "GLUE = \"\"",
+   "replace": "GLUE = \"\\ue000\""
+  },
+  {
+   "id": "E6",
+   "file": "SP\\Rev\\phase0_landed\\D\\_build_device_inventory_rev.py",
+   "find": "    out[\"self_assertions\"] = [{\"assertion\": n, \"result\": ok} for n, ok in A_]",
+   "replace": "    inv_ = (\"every _PAIRS list is\", \"DEVICE_NO_ONSET is empty\", \"every paragraph-mark count equals\",\n            \"every totals count equals\", \"SBLGNT critical signs never break\", \"each input's sha256 is recorded\")\n    out[\"self_assertions\"] = [{\"assertion\": n, \"result\": ok,\n                               \"kind\": \"construction_invariant\" if n.startswith(inv_) else \"test\"} for n, ok in A_]"
+  },
+  {
+   "id": "E7",
+   "file": "SP\\Rev\\phase0_landed\\D\\_build_device_inventory_rev.py",
+   "find": "               \"statement\": \"a recorded downgrade, not an equivalence: this lane ran on claude-opus-5-5 under OW-25\"}",
+   "replace": "               \"statement\": \"a recorded downgrade, not an equivalence: this lane ran on claude-opus-5-5 under OW-25\",\n               \"corrected_by\": \"rev_p0_d_ruling_db_a1#e1 (Fable BOSS ruling, OW-42): web_slice strips the stage \"\n                               \"file's continuation markers; the count and WEB-quotation assertions made tests; \"\n                               \"self_assertions carry kind; STOPS and GLUE written as escapes\"}"
+  }
+ ],
+ "corrections_note": "Seven find-and-replace edits on the landed builder (sha256 33f8941c...), each find text unique (count 1, measured). E7 is provenance: produced_by gains corrected_by, so the corrected inventory does not pass as lane D's unaided output. The same edits are in OUT/corrections.json (ASCII-escaped JSON).",
+ "expected_after_corrections": {
+  "builder_sha256": "bd2d0af9ac53f1a72964604c5f99cbb6eb7356d644da48ad909afa379bceca5d",
+  "inventory_sha256": "639dc5e5a78310dc93ebaa72c84d3c14d03b3fd1622118871872e4ede9a1e33f",
+  "command": "python -B <corrected builder> --root SP\\Rev --out <file>",
+  "exit": 0,
+  "pass": 23,
+  "fail": 0,
+  "selftest": "13 of 13",
+  "inventory_differences_from_landed": [
+   "reading_candidates[69].web_slice: marker removed",
+   "produced_by.corrected_by: added",
+   "self_assertions[0..22].kind: added (17 test, 6 construction_invariant)"
+  ],
+  "difference_count": 25,
+  "lf_only": true,
+  "my_copies": [
+   "OUT/patched/full/_build_device_inventory_rev.py",
+   "OUT/rerun/rev_device_inventory.json"
+  ]
+ },
+ "builder_runs": [
+  {
+   "run": "A",
+   "what": "copy with E2 only",
+   "exit": 1,
+   "pass": 22,
+   "fail": 1,
+   "written": false
+  },
+  {
+   "run": "B",
+   "what": "copy with E1-E7",
+   "exit": 0,
+   "pass": 23,
+   "fail": 0,
+   "output_sha256": "639dc5e5a78310dc93ebaa72c84d3c14d03b3fd1622118871872e4ede9a1e33f"
+  },
+  {
+   "run": "C",
+   "what": "copy with E1-E7, --selftest",
+   "exit": 0,
+   "pass": 13,
+   "fail": 0
+  }
+ ],
+ "lane_quality": {
+  "DA1": {
+   "did_what_brief_asked": true,
+   "gaps": [
+    "It re-measured with lane D's patterns as given, as briefed; it read no builder logic.",
+    "It proposed correcting report.json too; that file is a run record and stays as landed."
+   ]
+  },
+  "DA2": {
+   "did_what_brief_asked": true,
+   "gaps": [
+    "It did not test the WEB quotations against rev_lib's WEB face, so it marked the assertion vacuous without finding the value it let through.",
+    "Its option list for D2 lacked the in-tool label taken here."
+   ]
+  }
+ },
+ "gaps_closed_by_me": [
+  "The WEB-quotation assertion now fails on the landed defect (run A).",
+  "All 106 WEB quotations tested against rev_lib's WEB face: one failure, row 69.",
+  "The all_of position convention measured true on all 39 hits.",
+  "Inventory inputs (9) equal the pinned digests; the corrected builder and inventory are LF-only."
+ ],
+ "gaps_named_not_closed": [
+  "The Romans side (rom_key_crosswalk and the Romans comparisons) is checked by no lane: tier REPORTED until the port lane confirms it."
+ ],
+ "carry_forward_to_port_lane": [
+  "Read split_zone_hits beside the pair lists (I07).",
+  "7:5-8 mid-verse pilcrow offsets are pre-removal coordinates (I15).",
+  "Pass a web_slice through rev_lib.norm_english before quoting; [fn] markers are kept (I16).",
+  "Confirm rom_key_crosswalk against Romans' own files (I17)."
+ ],
+ "fixup_required": false,
+ "fixup_scope": null,
+ "what_i_could_not_verify": [
+  "OW-42 itself: the brief limits my ledger reading to lines 3412-3434 (OW-36), which I read; OW-36 says no Fable call without new authorization, and the launch message REPORTS that OW-42 supersedes that for Revelation.",
+  "The Romans side of the crosswalk and of logic_changes (no Romans file is pinned for me).",
+  "I did not run the pinned builder unpatched: both check lanes reproduced d8bd8e18..., and my three runs went to the corrected copies.",
+  "The 210 formula lists, pairs and constants were not re-counted by me; DA1 re-counted them and my run B leaves them unchanged against the landed inventory.",
+  "Lane D's OUT (its harness, final_message.md) and the pre-removal RP body behind the pilcrow offsets."
+ ],
+ "e19_selfreport": {
+  "listed_directories": false,
+  "globbed": false,
+  "recursive_search": false,
+  "existence_checks": false,
+  "note": "No listing, no glob, no wildcard, no existence test. mkdir -p created my own OUT subdirectories. grep ran on two named files. The harness spilled four oversized tool outputs to its own tool-results files; I did not open them."
+ },
+ "tool_calls_used": 43,
+ "limit": "This ruling accepts the builder and inventory as corrected by E1-E7. It does not judge the formula set, family roles or triggers (routed), decides no boundary and no onset, and does not vouch for the Romans crosswalk. The stated digests are from my copies; the orchestrator's guarded edit and re-run must reproduce them byte for byte or stop."
+}

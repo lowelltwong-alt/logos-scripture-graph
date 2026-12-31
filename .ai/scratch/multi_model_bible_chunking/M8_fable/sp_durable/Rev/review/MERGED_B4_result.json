@@ -1,0 +1,107 @@
+{
+ "attempt_id": "rev_merged_close_lane_b_a4",
+ "execution_id": "rev_merged_close_lane_b_a4#e1",
+ "verdict": "delivered_with_gaps",
+ "deliverables": [
+  {
+   "name": "postcheck.json",
+   "sha256": "3fc795c1ca54f8f4079fd5803e07dabe755cb31743028c39ecf37276a9ef9226",
+   "bytes": 29926
+  },
+  {
+   "name": "final_check.json",
+   "sha256": "3e6af31d5fef423080223d557abc2f3048caf325787bd4e4f14cdab792e8e357",
+   "bytes": 53457
+  },
+  {
+   "name": "items_20_23.json",
+   "sha256": "993d58c0f72509caab9ecd0178eea22259c6be720367db75eb87c621569ed5cb",
+   "bytes": 6174
+  },
+  {
+   "name": "named_questions.json",
+   "sha256": "92201694841d2fa9287818410015c116cc30cc6533726ec87651546ddfb1ea58",
+   "bytes": 17149
+  },
+  {
+   "name": "lane_meta.json",
+   "sha256": "b0fc47d51d0e8584b42974feb1ef47b806b7519f70e403ed68fb1b1fa260ddee",
+   "bytes": 26577
+  },
+  {
+   "name": "final_message.md",
+   "sha256": "e9c16ed0b372d930776af57fe671401425c16e5e5dea7edcdc6bcff43f9555e8",
+   "bytes": 2714
+  }
+ ],
+ "verification": [
+  {
+   "claim": "model",
+   "how": "runtime model id stated to this lane",
+   "result": "claude-opus-5-5, as the brief's LANE-MODEL line"
+  },
+  {
+   "claim": "pinned inputs",
+   "how": "sha256 of all 93 table entries at start, after every tool and at the end",
+   "result": "93/93 match; no tool changed a pin"
+  },
+  {
+   "claim": "corpus",
+   "how": "sha256 rows_v1_final.jsonl",
+   "result": "48d84041839aa4b11bfa61e03e057540505ebd15a43790ea0beb38f4ada825e7 = pinned"
+  },
+  {
+   "claim": "rows fit to assemble",
+   "how": "s09/s11 scripts over 95 rows (1886 quotations, marks, refs, tiling, edge warrants) + 9 rows read whole",
+   "result": "0 flags; 5 low tier/wording residuals; fit_to_assemble"
+  },
+  {
+   "claim": "item 20",
+   "how": "gen_scholar_record --check, check_scholar_record --check, RD-2 scripts, line reading",
+   "result": "IDENTICAL, 20/20, counts 63=63, ids 72/72; fit"
+  },
+  {
+   "claim": "item 21",
+   "how": "gen_method_v11 --check in place and on a copy; checker copy and selftest",
+   "result": "FAIL on routed pin ee226dca vs 53ece958; 12/13; not fit (medium)"
+  },
+  {
+   "claim": "item 22",
+   "how": "gen_atlas_rows/gen_sidecars --check; check_atlas_rows --out-root OUT copy (+selftest); README recount",
+   "result": "MATCH, PASS, every README number re-measured; fit; feed c3051840"
+  },
+  {
+   "claim": "item 23",
+   "how": "gen_proposals_adjudicated --check; byte comparison of adopted texts and the shared log",
+   "result": "MATCH; 7/7 in v11; log before/after match; fit"
+  },
+  {
+   "claim": "receipt wording (RD-3)",
+   "how": "lane-view receipt preview vs carrier v5 digests and ledger lines",
+   "result": "equal; no fallback text; a3 medium cured"
+  },
+  {
+   "claim": "dry report (RD-1)",
+   "how": "lane view of dry_report_a3_landed",
+   "result": "79 kept / 26 left out / 3 unmet, all close-act inputs"
+  },
+  {
+   "claim": "transcript coverage",
+   "how": "_transcript_coverage_census.py without --write",
+   "result": "171 attempts, 0 transcripts; audit OWED, NOT MET"
+  },
+  {
+   "claim": "e19_selfreport",
+   "how": "self-report",
+   "result": "I ran no listing and no glob, no existence check and no recursive search, on SP, on OUT or anywhere else. Every Read and Grep named one exact file path, and my scripts opened only pinned paths, my own OUT files and the unpinned files named in files_opened. I opened no session or agent transcript, no .output file and no compaction summary, including my own. When my context was compacted I rebuilt from my OUT working files. The harness saved two oversized Bash outputs, and the output of one backgrounded command, to its own files; I opened none of them. I ran no git, wrote no receipt, touched no registry and wrote nothing under SP; all 93 pins re-hashed equal at the end. Disclosure: three commands invoked Python without a script file, against the letter of the rule. (1) `python -B -` fed an empty here-document. (2) `python -B -` with stdin from /dev/null; it hung, the harness moved it to the background, and I stopped it with TaskStop. (3) `python -B -c \"\"`. None carried code and none wrote a file. Cause: a no-op fragment carried over from an earlier command. Control: every later command ran only `python -B <script>.py`."
+  }
+ ],
+ "unresolved_uncertainty": [
+  "whether the orchestrator cures item 21 by regenerating v11 (and re-pointing any record pinning 842929c8) or by dating its count; either needs one blind confirmation under OW-40",
+  "parity tool and validator suite not re-run by this lane (records read)",
+  "the substance of the 14 boss-sourced routed items and lane A's verdicts are unknown to me by design",
+  "whether the Fable boss's ruling on this pair's reconciliation will make the receipt's boss sentence true is a future fact",
+  "REV-FE-ORCH-01: whether 'agrees with the closing seam and decides nothing alone' is a conclusion is for the campaign-end review",
+  "WEB licence term unstated in the book's files; to be confirmed before publication"
+ ]
+}

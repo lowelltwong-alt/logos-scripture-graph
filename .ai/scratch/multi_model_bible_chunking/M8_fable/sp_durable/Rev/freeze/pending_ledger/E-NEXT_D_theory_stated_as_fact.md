@@ -1,0 +1,25 @@
+## E-NEXT (2026-12-09) - A SCHOLARLY HYPOTHESIS STATED AS FACT IN CAMPAIGN PLANNING TEXT (OW-18); AND A SHARED FILE CHANGED BEFORE ITS RECORDED DIGESTS WERE LISTED
+
+**What happened (MEASURED; campaign/hardness_batch_02.erratum_ow18_markan.v1.md).** Campaign planning files stated Markan
+priority as fact: book_hardness_classification.v1.json (three places), lens_plan_remaining_books.v1.json (one place) and
+the historical input hardness_batch_02.json (lines 141, 163, 166). Matthew's session reported it; Mark's blind check C2
+(D09) caught the same class in Mark's own strategy. Under OW-18 the two live files were attributed through
+campaign/_guarded_json_patch.py (tier ASSUMED named; no rating changed), and the historical batch was left unedited and
+covered by an erratum beside it.
+
+**Second item, the orchestrator's own process miss (Revelation session).** The two patches were applied after the
+seven-book pin guard returned CLEAR, but BEFORE the session had listed the records that name the files' old digests. The
+list was made straight afterwards: nine start-readiness records, the lens plan's source block, one owner-escalation
+record and two Ezekiel records. Observed impact: none; no tool, builder or validator opens either file, so no gate
+re-checks those digests (MEASURED by search). Counterfactual: had a close gate or a running lane re-hashed either file
+against a recorded digest, the change would have failed it with no warning to that book.
+
+**Root cause.** The pin guard answers "does a running lane pin this file", not "which records name this file's digest".
+The session treated a CLEAR guard as the whole precondition.
+
+**Control.** Before any change to a shared campaign file: search SP for the file's current digest and for tools that open
+the file, and record the result in the plan, then run the guard, then write. The erratum carries the digest succession
+so that a reader who meets an old digest can verify what changed.
+
+**Reading rule.** A hypothesis of dependence between books (Markan priority, Q, any other) is tier ASSUMED wherever
+campaign text relies on it, and no row may rest a claim on it without naming it as a hypothesis.

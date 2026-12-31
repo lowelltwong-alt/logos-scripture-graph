@@ -1,0 +1,91 @@
+{
+ "attempt_id": "rev_merged_close_lane_a_a1",
+ "execution_id": "rev_merged_close_lane_a_a1#e1",
+ "verdict": "delivered_with_gaps",
+ "deliverables": [
+  {
+   "name": "postcheck.json",
+   "sha256": "1df6865571372aebfedd00cd2d464f6a1529988dc7b5cddb325a843163a5fa3b",
+   "bytes": 22153
+  },
+  {
+   "name": "final_check.json",
+   "sha256": "bab794868d9ad6834a8c8b03de9a698ce9a3f5af7c8b7e68c733db5017cfdbf5",
+   "bytes": 29068
+  },
+  {
+   "name": "items_20_23.json",
+   "sha256": "a78b4f191416c66beb05614e07d7d24a8a7994269e05b6c5df6024f9f9510d5d",
+   "bytes": 8765
+  },
+  {
+   "name": "named_questions.json",
+   "sha256": "eaeef6b05200922138c49b902dc215a260d6f7028c902dcb2746ed687299224c",
+   "bytes": 18213
+  },
+  {
+   "name": "lane_meta.json",
+   "sha256": "06b7ce7e8798dd87544507ad0b9143c07b1e7d0e5d1dbe7cd3da09757487bf87",
+   "bytes": 32525
+  },
+  {
+   "name": "final_message.md",
+   "sha256": "92104fc34679174a951c8f2879414c40b50a40c66f368b79ec64dfbd5d5855d5",
+   "bytes": 2603
+  }
+ ],
+ "verification": [
+  {
+   "claim": "this lane ran on claude-fable-5-2",
+   "how": "the runtime's own statement of its model id, and the brief's LANE-MODEL line",
+   "result": "claude-fable-5-2; not measurable by the lane"
+  },
+  {
+   "claim": "brief and contract digests equal the launch message's",
+   "how": "sha256 by script before reading",
+   "result": "both match"
+  },
+  {
+   "claim": "corpus and every pinned input equal the pin table",
+   "how": "s01_hash.py at the start, after the tool runs, and again in finish.py",
+   "result": "70 pinned, 0 mismatch at the end"
+  },
+  {
+   "claim": "every 'writes nothing' tool wrote nothing outside OUT",
+   "how": "re-hash of all pins after the runs; the two checkers that write a record were run on copies inside OUT",
+   "result": "0 mismatch"
+  },
+  {
+   "claim": "postcheck fit_to_assemble",
+   "how": "28 rows read whole, 7 at warrants, all 95 measured by script",
+   "result": "no high or medium residual; 5 low"
+  },
+  {
+   "claim": "final check fit_to_close, transcript audit owed, end review deferred",
+   "how": "final_check.json close_gate_assessment, one entry per item 1-25 and per binding addendum",
+   "result": "unmet: 13 and the transcript addendum (OWED, NOT MET), the end review (DEFERRED (OW-28)), and in my own words 14, 16, 18, 19, 25 and the deferred-review packet"
+  },
+  {
+   "claim": "items 20-23 fit_to_accept with reservations",
+   "how": "tool checks re-run, copies checked, texts compared byte for byte",
+   "result": "see items_20_23.json; feed sha256 c0121e8131d89350c28031788814b14d64236cf26405756cfeeed2d3061ee43c"
+  },
+  {
+   "claim": "six deliverables are UTF-8, LF only, and the five JSON files parse",
+   "how": "finish.py assertions",
+   "result": "true"
+  },
+  {
+   "e19_selfreport": "I ran no listing and no glob, no recursive search and no directory read. Every Read and Grep call named one exact file. I read no receipts file and no transcript, session output or compaction file, and nothing of lane B. I ran no git and wrote only under my OUT. Things I did otherwise, all disclosed: (1) I opened once a path I had inferred and not been given, the completion-receipt preview beside the pinned dry report; the open failed because no such file is there, which is in effect an existence check; I learned nothing else from it and did not try again. (2) I opened files that are not in the pin table because the brief names them or a pinned record names them with a digest: the dimensions file and the sidecar derivation file (item 22, and the atlas checker's scratch copy), method versions 1 to 10 with the v11 generator, engine, checker and shipped check record (item 21), and the ten accepted part files named by the joined book's manifest (the last rung); each is listed in files_opened with pinned false. (3) Four small scripts were written into OUT/work through a shell here-document that created the file; none was piped to python as code, and no python -c was used. (4) Two command outputs exceeded the size at which my runtime diverts them to a file of its own; I did not open those files and ran the commands again with smaller output. (5) The workspace lifecycle files and the ledger lines offered for the authority were not read: they are not pinned and this lane created no workspace."
+  }
+ ],
+ "unresolved_uncertainty": [
+  "J2 is not fully done: 50 of the 84 repaired rows were measured and not read whole, and 6 more were read only at their warrants.",
+  "Four of the six scholar-record passages were read in part.",
+  "The completion receipt's wording (first-list NQ-5) is UNAVAILABLE to this lane; the parity tool and the close tool are not pinned.",
+  "Whether items 14, 16, 18, 19, the deferred-review packet and the close-evidence pin have been supplied since the pinned dry report is not visible to me; I recorded them unmet, and the close tool will refuse on that until a fresh check sees them.",
+  "The models of every lane but mine and the adjudicator's are REPORTED, not shown by a model field in any pinned record.",
+  "19 rows named by routed items have no disputes entry; I did not establish whether the listing rule required one.",
+  "The fixed type strings were taken from the dry report's deferred_never_met, not from the close tool's UNMET_TYPES, which is not pinned."
+ ]
+}

@@ -1,0 +1,8 @@
+This section covers receipts lines 1-138 (Phase 0) and review receipts lines 1-154.
+OWNER, typed by Lowell in this session on 2026-12-14 after the section of 18:04:32Z, verbatim: "lets continue with fable until revelation is finished i want to make sure it ids done well becasue its a clallanging book".
+WHAT IT SETTLES: this coordinating session stays on claude-fable-5-2 (effort xhigh, as measured at about 17:58Z) until Revelation is finished. It answers the question put to him three times (back to Opus, or normal effort for the Fable lanes, or leave everything as it is): leave it as it is, quality first. Do not raise the session's model again before the close. No effort value is passed on any Agent call.
+WHAT IT DOES NOT CHANGE: "No cap; warn me near 100%" still stands (warn him). Opus never stands in for a Fable role. My own guard stays: no Fable lane starts at or above 96% Fable, so that none dies half-way; if the points run out, the remaining steps wait for the reset of 2026-12-21T14:00Z.
+THE HOLD of 17:56:54Z is released: PB W9 launches now (its gate runs in this step); PB W10 follows when L2 W10 lands.
+IN FLIGHT: L2 W10 and PB W8 (since 17:55Z; their file times are read in this step).
+RELAYS OWED to Lowell, one line each: Acts waits for his answers in its own chat (Fable as one of its two full readers; a hook that blocks inline Python); the repairs chat is paused until the reset and needs his go-ahead typed there; Mark's Fable reader may not start before the reset; Hebrews failed its find test once (the shared index ranked its one low-confidence passage sixth) and reported it to the parent.
+Next body number: 224. Method: the section of 15:54:21Z.

@@ -1,0 +1,555 @@
+{
+ "lane": "DA2",
+ "attempt_id": "rev_p0_d_accept_da2_a1",
+ "execution_id": "rev_p0_d_accept_da2_a1#e1",
+ "model": "claude-fable-5-2 (as the harness names it)",
+ "role": "blind CHECKER (OW-42)",
+ "verdict": "not_fit",
+ "verdict_note": "Four DEFECTs stand under the brief's definition: two of them are checks that cannot fail (D1, D2) and two are false statements in logic_changes (D3, D4). None changes a count, a pair or a constant. D1, D3 and D4 have exact corrections that leave the inventory byte-identical; D2 is the BOSS's to rule.",
+ "clause_counts": {
+  "total": 33,
+  "met": 30,
+  "partial": 3,
+  "not_met": 0
+ },
+ "defect_count": 4,
+ "clauses": [
+  {
+   "id": "C01",
+   "text": "installable at SP/Rev: reads its sibling inputs from its own directory, imports tools/rev_lib.py beside them, writes rev_device_inventory.json beside itself",
+   "met": true,
+   "builder_lines": "43-47, 119-135, 885-900, 1481-1501",
+   "note": "rev_lib bound by exact path, greek_lib path checked (131-133); sys.path untouched"
+  },
+  {
+   "id": "C02",
+   "text": "--root DIR --out FILE redirect inputs and output",
+   "met": true,
+   "builder_lines": "1481-1485, 1499",
+   "note": "with --root and no --out the output goes to ROOT, not beside the builder; harmless as used, stated for the BOSS"
+  },
+  {
+   "id": "C03",
+   "text": "deterministic: two runs byte-identical",
+   "met": true,
+   "builder_lines": "1500-1502",
+   "note": "my run from SP/Rev gave sha256 d8bd8e18..., equal to the landed inventory; every set is sorted before it is written"
+  },
+  {
+   "id": "C04",
+   "text": "self-assert: 22 chapters; 404 RP and WEB; 405 SBLGNT, extra 12:18; 12:18 in no RP or WEB list",
+   "met": true,
+   "builder_lines": "912-920, 1190-1196",
+   "note": ""
+  },
+  {
+   "id": "C05",
+   "text": "self-assert: every verse listed exists in its witness",
+   "met": true,
+   "builder_lines": "1182-1189",
+   "note": "the formula part holds by construction; the pmarks and census parts can fail"
+  },
+  {
+   "id": "C06",
+   "text": "self-assert: every count equals the length of its verse list",
+   "met": "partial",
+   "builder_lines": "967-968 (612-613)",
+   "note": "the assertion exists but compares len(x) with len(x): it cannot fail. Defect D1"
+  },
+  {
+   "id": "C07",
+   "text": "self-assert: every hit of every pattern is found word-bounded in its witness",
+   "met": true,
+   "builder_lines": "969-971, 530-539",
+   "note": "an independent re-check with bounded_find on the verse skeleton; for gapped patterns it applies no gap limit, so it is weaker than the match"
+  },
+  {
+   "id": "C08",
+   "text": "self-assert: every Greek quotation collates at tier byte",
+   "met": true,
+   "builder_lines": "1167-1177, 1249-1252",
+   "note": "covers formula quotes, zone quotes, candidate quotes, G2 quotes and the G7 clause"
+  },
+  {
+   "id": "C09",
+   "text": "self-assert: every WEB quotation is byte-exact in Rev_web_clean.txt",
+   "met": "partial",
+   "builder_lines": "1178-1180 (826-836, 694)",
+   "note": "every WEB quotation is a slice of a line of that same text, so the test cannot fail. Defect D2"
+  },
+  {
+   "id": "C10",
+   "text": "exits non-zero and writes nothing unless every assertion holds",
+   "met": true,
+   "builder_lines": "1492-1503",
+   "note": ""
+  },
+  {
+   "id": "C11",
+   "text": "records each input's sha256 in its output",
+   "met": true,
+   "builder_lines": "885-886, 1289",
+   "note": "9 inputs recorded, all equal to the pins; the assertion about it (1199) cannot fail, Defect D2"
+  },
+  {
+   "id": "C12",
+   "text": "skeleton match, patterns in skeleton Greek, counts of VERSES per witness",
+   "met": true,
+   "builder_lines": "404-420, 462-505, 547-572",
+   "note": "all 106 patterns are skeleton fixed points (measured)"
+  },
+  {
+   "id": "C13",
+   "text": "--selftest over synthetic lines with the nine named cases",
+   "met": true,
+   "builder_lines": "701-788",
+   "note": "13 checks; all nine named cases present; 13/13 PASS, exit 0 on my run"
+  },
+  {
+   "id": "C14",
+   "text": "inventory keys book, produced_by, witness, numbering (2 zones named), numbering_face, obligation, method, inputs, totals",
+   "met": true,
+   "builder_lines": "1265-1293, 1113-1122",
+   "note": ""
+  },
+  {
+   "id": "C15",
+   "text": "formulae entries (gloss, pattern, counts, verse lists, witness_disagreements, in_split_zone); zero-count formulae kept; listed families measured; numerals and hepta not families",
+   "met": true,
+   "builder_lines": "152-292, 608-631",
+   "note": "106 formulae, 19 with zero in both witnesses, all kept"
+  },
+  {
+   "id": "C16",
+   "text": "paragraph_marks: RP pilcrow verses with mid-verse ones and offsets, WEB starts, overlap, G2 and G3 stated",
+   "met": true,
+   "builder_lines": "1046-1103",
+   "note": "offsets are published in pre-removal coordinates with a note; see hard_rules.pilcrow_offsets"
+  },
+  {
+   "id": "C17",
+   "text": "citation_sweep_constants.face stated, with where the faces part",
+   "met": true,
+   "builder_lines": "994-1006",
+   "note": "face WEB = RP; SBLGNT partings named"
+  },
+  {
+   "id": "C18",
+   "text": "<FAMILY>_PAIRS from RP hits, <FAMILY>_SBL_ONLY_PAIRS apart; a 12:18 clause hit belongs to RP pair 13:1 with the zone named",
+   "met": true,
+   "builder_lines": "635-653, 295-339",
+   "note": "39 families; latent ambiguity recorded under hard_rules.zones (no formula hits the clause today)"
+  },
+  {
+   "id": "C19",
+   "text": "DEVICE_NO_ONSET [] with the statement",
+   "met": true,
+   "builder_lines": "1018-1021",
+   "note": ""
+  },
+  {
+   "id": "C20",
+   "text": "claim-arm evidence measured; Romans' claim families measured on Revelation",
+   "met": true,
+   "builder_lines": "974-993, 1022-1031",
+   "note": "the trigger strings are lane D's choice; I did not re-measure them"
+  },
+  {
+   "id": "C21",
+   "text": "how_these_are_used, rom_key_crosswalk, for_fable_end_review",
+   "met": true,
+   "builder_lines": "1314-1339, 1342-1451, 1454-1476",
+   "note": "the Romans side of the crosswalk is hard-coded; the Romans inventory is not one of my inputs, so its key list is unverified"
+  },
+  {
+   "id": "C22",
+   "text": "attribution strings as given",
+   "met": true,
+   "builder_lines": "1304-1306",
+   "note": "both strings equal the brief's"
+  },
+  {
+   "id": "C23",
+   "text": "gaps G2, G3, G6, G7 each measured",
+   "met": true,
+   "builder_lines": "657-697, 1084-1109, 1201-1258",
+   "note": ""
+  },
+  {
+   "id": "C24",
+   "text": "self_assertions: each assertion and its result",
+   "met": true,
+   "builder_lines": "906-907, 1310",
+   "note": "23, all true"
+  },
+  {
+   "id": "C25",
+   "text": "every pattern measured on BOTH witnesses; every disagreeing verse reported per family",
+   "met": true,
+   "builder_lines": "582, 589-597",
+   "note": "27 disagreements: 26 wording, 1 position"
+  },
+  {
+   "id": "C26",
+   "text": "the standing clause is one zone hit, never an SBLGNT-only hit; a disagreement only where the wording differs inside the pattern",
+   "met": true,
+   "builder_lines": "57, 584-606, 615-619, 644",
+   "note": "CLAUSE_WORDS = 7 is asserted against the bytes (932-939)"
+  },
+  {
+   "id": "C27",
+   "text": "SBLGNT critical signs may not break the skeleton match; show that",
+   "met": true,
+   "builder_lines": "400-420, 951-952, 562-563, 763-765",
+   "note": "shown by the tokenisation assertion (951) and selftest case 7; the assertion named for it (1127-1130) cannot fail, Defect D2"
+  },
+  {
+   "id": "C28",
+   "text": "where a substring reading and a word-bounded reading differ, report both counts",
+   "met": true,
+   "builder_lines": "520-527, 564-572, 622-628",
+   "note": ""
+  },
+  {
+   "id": "C29",
+   "text": "model claude-opus-5-5, grader_role grader_fallback (OW-25), recorded as a downgrade",
+   "met": true,
+   "builder_lines": "48-50",
+   "note": ""
+  },
+  {
+   "id": "C30",
+   "text": "each reading candidate classified; unlisted hit verses classified too",
+   "met": true,
+   "builder_lines": "348-382, 1132-1165",
+   "note": "99 rows: 96 listed_hit_both, 2 listed_not_hit (10:11, 17:15), 1 unlisted_hit_rp_only (2:5)"
+  },
+  {
+   "id": "C31",
+   "text": "report.json keys; logic_changes: every way the builder differs from Romans', each true",
+   "met": "partial",
+   "builder_lines": "63-116 against 51-52, 55",
+   "note": "all required report keys present; two logic_changes entries say the builder writes escapes where it writes literal characters. Defects D3, D4"
+  },
+  {
+   "id": "C32",
+   "text": "LF line endings only (E-73)",
+   "met": true,
+   "builder_lines": "1500-1501",
+   "note": "0 CR bytes in the builder; the inventory is written as bytes with \\n"
+  },
+  {
+   "id": "C33",
+   "text": "no segmentation, no ruling, no text-critical preference",
+   "met": true,
+   "builder_lines": "1009-1011, 1314-1339",
+   "note": "roles are labelled hypotheses; DEVICE_NO_ONSET empty"
+  }
+ ],
+ "checks": [
+  {
+   "name": "SA01 22 chapters / 404 / 404 / 405 / 12:18 (912)",
+   "can_fail": true,
+   "note": "tests the loaded witnesses"
+  },
+  {
+   "name": "SA02 per-chapter counts against verse_inventory and verse_check (915)",
+   "can_fail": true,
+   "note": ""
+  },
+  {
+   "name": "SA03 numbering: offset map, 2 zones, rev_lib agreement (922)",
+   "can_fail": true,
+   "note": ""
+  },
+  {
+   "name": "SA04 the standing clause: 7 words, only the verb differs, SBLGNT 13:1 opens at RP's 8th word (937)",
+   "can_fail": true,
+   "note": "this is what makes CLAUSE_WORDS = 7 safe"
+  },
+  {
+   "name": "SA05 load_web_clean and the raw WEB parse carry the same 404 keys (940)",
+   "can_fail": true,
+   "note": ""
+  },
+  {
+   "name": "SA06 262 differing verses recomputed, same set as pmarks (944)",
+   "can_fail": true,
+   "note": ""
+  },
+  {
+   "name": "SA07 264 SBLGNT sign verses recomputed, same set as pmarks (947)",
+   "can_fail": true,
+   "note": ""
+  },
+  {
+   "name": "SA08 tokenisation equals skeleton(verse).split() in every verse (951)",
+   "can_fail": true,
+   "note": "the real proof that signs and punctuation separate words"
+  },
+  {
+   "name": "SA09 every count equals the length of its verse list (967)",
+   "can_fail": false,
+   "note": "count is set to len(list) at 612-613 and then compared with len(list). D1"
+  },
+  {
+   "name": "SA10 every hit found word-bounded by bounded_find (969)",
+   "can_fail": true,
+   "note": "weak for gapped patterns: no gap limit in the re-check"
+  },
+  {
+   "name": "SA11 _PAIRS are RP verses; _SBL_ONLY_PAIRS are SBLGNT verses, not 12:18, not in _PAIRS (1039)",
+   "can_fail": false,
+   "note": "pairs come from RP verse lists and SBL_ONLY is built as sb - rp - {12:18} (643-644): true by construction. D2"
+  },
+  {
+   "name": "SA12 DEVICE_NO_ONSET is empty (1044)",
+   "can_fail": false,
+   "note": "assigned [] at 1018 and compared with [] at 1044. D2"
+  },
+  {
+   "name": "SA13 pmarks as the brief states it: 65 / 15 in 11 / 128 / 13 / 264 / 262 / 49 / overlap tally (1069)",
+   "can_fail": true,
+   "note": ""
+  },
+  {
+   "name": "SA14 every paragraph-mark count equals the length of its list (1079)",
+   "can_fail": false,
+   "note": "len(set) against len(sorted(set)). D2"
+  },
+  {
+   "name": "SA15 every totals count equals the length of its list (1123)",
+   "can_fail": false,
+   "note": "literal 1 against a one-item list; len(x) against len(x). D2"
+  },
+  {
+   "name": "SA16 critical signs never break a skeleton match (1127)",
+   "can_fail": false,
+   "note": "tests only that the key found_if_signs_were_glued is present, and line 563 always sets it; the assertion text itself says 'by construction'. D2"
+  },
+  {
+   "name": "SA17 every Greek quotation collates at tier byte (1176)",
+   "can_fail": true,
+   "note": "quotes are slices of the witness, but collate is an independent function with its own boundary rule"
+  },
+  {
+   "name": "SA18 every WEB quotation byte-exact in Rev_web_clean.txt (1180)",
+   "can_fail": false,
+   "note": "each quotation is a slice of a line of wtext, so 'q in wtext' is always true. D2"
+  },
+  {
+   "name": "SA19 every verse listed exists in its witness (1188)",
+   "can_fail": true,
+   "note": "can fail on pmarks or census data; the formula part is by construction"
+  },
+  {
+   "name": "SA20 12:18 in no RP or WEB list (1195)",
+   "can_fail": true,
+   "note": "can fail if pmarks or RP carried 12:18"
+  },
+  {
+   "name": "SA21 synthetic selftest all pass (1198)",
+   "can_fail": true,
+   "note": ""
+  },
+  {
+   "name": "SA22 each input's sha256 is recorded (1199)",
+   "can_fail": false,
+   "note": "len of a dict built from INPUTS against len(INPUTS). D2"
+  },
+  {
+   "name": "SA23 the G7 clause quotations collate at tier byte (1251)",
+   "can_fail": true,
+   "note": "weak, as SA17"
+  },
+  {
+   "name": "ST01 tokenisation equals skeleton split, signs included (743)",
+   "can_fail": true,
+   "note": ""
+  },
+  {
+   "name": "ST02 letter opening: commission and Tade legei at 2.1 after a synthetic mid-verse mark (744)",
+   "can_fail": true,
+   "note": "the 'mark' is an offset set equal to the Tade index, in a verse with no verse-start pilcrow: it does not exercise the start-pilcrow or second-pilcrow alignment (line 684) that 13 of the 15 real sites need. It can fail, but it would pass with a wrong alignment rule"
+  },
+  {
+   "name": "ST03 hearing formula at 2.7 (749)",
+   "can_fail": true,
+   "note": ""
+  },
+  {
+   "name": "ST04 kai eidon at 5.1 and 13.1, outside the clause; meta tauta eidon and kai idou at 4.1 (751)",
+   "can_fail": true,
+   "note": ""
+  },
+  {
+   "name": "ST05 seal and trumpet formulae at 6.3 and 8.7 (757)",
+   "can_fail": true,
+   "note": ""
+  },
+  {
+   "name": "ST06 beatitude at 1.3; makarioi inside makariois is substring-only (760)",
+   "can_fail": true,
+   "note": "a true word-boundary test"
+  },
+  {
+   "name": "ST07 SBLGNT sign inside a pattern at 1.4; glued sign would not hit (763)",
+   "can_fail": true,
+   "note": ""
+  },
+  {
+   "name": "ST08 one witness only: alleluia RP-only 19.1, SBLGNT-only 19.4 (766)",
+   "can_fail": true,
+   "note": ""
+  },
+  {
+   "name": "ST09 SBLGNT 12.18 with no RP counterpart is never an SBLGNT-only pair (772)",
+   "can_fail": true,
+   "note": ""
+  },
+  {
+   "name": "ST10 the clause at RP 13.1 and SBLGNT 12.18 is ONE zone hit (776)",
+   "can_fail": true,
+   "note": "zone_hit_count is 0 or 1 by construction (617), so 'not two' rests on ZT_PAIRS == [[13, 1]] and ZT_SBL_ONLY_PAIRS == [] (774, 778), which can fail"
+  },
+  {
+   "name": "ST11 a clause hit in one wording only is a zone disagreement (780)",
+   "can_fail": true,
+   "note": ""
+  },
+  {
+   "name": "ST12 every synthetic hit word-bounded (786)",
+   "can_fail": true,
+   "note": ""
+  },
+  {
+   "name": "ST13 every synthetic Greek quotation collates at byte (787)",
+   "can_fail": true,
+   "note": ""
+  }
+ ],
+ "checks_summary": {
+  "self_assertions": 23,
+  "self_assertions_that_cannot_fail": 8,
+  "selftest_cases": 13,
+  "selftest_cases_that_cannot_fail": 0
+ },
+ "hard_rules": {
+  "final_sigma": {
+   "finding": "Sound. greek_lib.skeleton casefolds and folds final sigma (greek_lib 92-96); tokens are skeleton words (412). MEASURED: every word of all 106 patterns is a skeleton fixed point and none holds a final sigma, so no zero is a sigma artefact. My own token matcher reproduces the verse lists of every unconstrained sequence formula in both witnesses. The builder has no guard that a pattern is in skeleton form; a mistyped pattern would count 0 and be kept. Not a defect today; a guard is advisable.",
+   "builder_lines": "404-420, 152-292"
+  },
+  "critical_signs": {
+   "finding": "Sound. A sign is category P, so it is not a word character (400-401) and separates tokens exactly as skeleton does; asserted on every verse (951). MEASURED: 542 signs in SBLGNT, 0 in RP, 0 with word characters on both sides. 32 signed hits in 18 verses; the 5 reported as found_if_signs_were_glued true are gapped or all_of patterns whose sign sits on a non-pattern word. Two limits, neither with an instance in the bytes: the signed test looks at the first hit of a verse only (558-563), and glued_hit re-matches the whole verse (515-517). SIGLA4 (53) is defined and never used; the code uses rev_lib.SIGLA (six signs).",
+   "builder_lines": "400-420, 515-517, 558-563, 951-952, 1127-1130"
+  },
+  "pilcrow_offsets": {
+   "finding": "Sound, with a limit. Pilcrows are absent from Rev_rp.txt, so no match is touched by them; no formula hit straddles a mark site (the commission ends before and Tade legei starts at the mark in 7 of 7; no formula hits 7:5-8). pmarks offsets are pre-removal. The builder's alignment (684: offset less 1 for a verse-start pilcrow, less the count of earlier mid-verse pilcrows) is labelled INFERRED. I MEASURED it on all 15 sites: each aligned offset is a word start in Rev_rp.txt (Tade in the seven letters, ek phyles at both sites of each of 7:5-8); the raw offset is a word start only in 2:1 and 3:1. The inventory publishes aligned offsets for the letters only; 7:5-8 carry raw offsets with the coordinate note, so a consumer must convert them.",
+   "builder_lines": "657-697, 1046-1059, 1084-1103"
+  },
+  "zones": {
+   "finding": "Sound on the bytes. The 7-word clause and the verb difference are asserted (932-939). A 12:18 hit is removed from the disagreement set and from _SBL_ONLY_PAIRS (591, 644) and reported in in_split_zone. MEASURED: no formula hits the clause in either witness (G7 empty, split_zone_hits empty), so the zone code runs only in the selftest. Latent, for the BOSS: when only SBLGNT's wording hits the clause, the hit is in neither <FAMILY>_PAIRS nor <FAMILY>_SBL_ONLY_PAIRS (selftest 784 pins this: ZS_PAIRS == [] and ZS_SBL_ONLY_PAIRS == []); only split_zone_hits names it, with home_pair_in_pairs false. BRIEF_D says such a hit 'belongs to the RP pair 13:1' and also that pairs are 'taken from the RP hits'; the builder followed the second.",
+   "builder_lines": "57, 395-397, 584-606, 615-619, 635-653, 932-939"
+  },
+  "word_bounds": {
+   "finding": "Sound. A match is token equality over word tokens (462-496), so it is word-bounded by construction, and is re-checked with bounded_find on the skeleton (969-971). Substring and word-bounded counts are both reported (622-628); MEASURED substring-only verses exist (oida at 3:17 and 7:14, nikon at 15:2, idou at 22:2, kai ekousa, kai edothe). For every ungapped, unconstrained sequence formula the count equals the independent bounded recount in both witnesses. bounded_find(marks=False) treats a digit as a boundary while the tokenizer treats it as a word character; neither witness holds a digit.",
+   "builder_lines": "400-420, 462-496, 520-572, 622-628, 969-971"
+  },
+  "zero_score_formulae": {
+   "finding": "Sound. Every FORMULAE entry is evaluated and written (581-631); none is filtered. 19 formulae score 0 in both witnesses (letter_commission_to and 18 rom_control forms) and are in the inventory with count 0; true_words_alethinoi_kai_pistoi scores 1 RP, 0 SBLGNT. Names are unique (106). No movable-nu or eidon/idon variant of any pattern adds a verse in either witness (MEASURED), so no zero and no count is an orthographic miss.",
+   "builder_lines": "152-292, 581-631"
+  }
+ },
+ "defects": [
+  {
+   "id": "D1",
+   "finding": "Self-assertion SA09, 'every count equals the length of its verse list', cannot fail: line 612-613 sets each count to len(list) and line 968 compares it with len(list). BRIEF_D names this assertion; as written it tests nothing.",
+   "evidence": "builder 612-613, 967-968. The correction adds an independent recount (the bounded_find count the builder already computes) for ungapped, unconstrained sequence formulae. MEASURED: that predicate holds on the landed inventory, and a copy of the builder with this correction writes a byte-identical inventory (sha256 d8bd8e18...).",
+   "exact_correction": {
+    "find": "        all(e[\"count_rp\"] == len(e[\"verses_rp\"]) and e[\"count_sbl\"] == len(e[\"verses_sbl\"]) for e in f.values()))",
+    "replace": "        all(e[\"count_rp\"] == len(e[\"verses_rp\"]) and e[\"count_sbl\"] == len(e[\"verses_sbl\"]) for e in f.values())\n        and all(e[\"count_\" + w] == e[\"substring_reading\"][w][\"word_bounded_unconstrained_count\"]\n                for e in f.values() for w in (\"rp\", \"sbl\")\n                if e[\"pattern_kind\"] == \"word sequence\" and not e[\"constraints\"]\n                and not any(\" ... \" in a for a in e[\"pattern\"])))"
+   }
+  },
+  {
+   "id": "D2",
+   "finding": "Seven more self-assertions cannot fail: SA11 (1039), SA12 (1044), SA14 (1079), SA15 (1123), SA16 (1127), SA18 (1180), SA22 (1199). Each compares a value with the expression that produced it. They add seven PASS lines to self_assertions that carry no evidence; SA16 and SA18 are the named proofs of two BRIEF_D clauses (signs; WEB quotations).",
+   "evidence": "builder lines as cited; see checks[] for the reason per assertion. The properties themselves hold on the bytes: my rerun reproduces the inventory, and the sign property is proved by SA08.",
+   "judgement": {
+    "options": [
+     "A: accept as landed and have the BOSS record that 8 of the 23 assertions are construction invariants, not tests; the inventory bytes stay as pinned",
+     "B: relabel the seven in the builder as 'by construction' entries outside self_assertions; this changes the inventory bytes and needs a re-pin",
+     "C: replace each with an independent test, for example SA16 by comparing each SBLGNT verse's tokens with its tokens after every sign is replaced by a space, SA18 by rev_lib.web_quote_found over load_web_clean(), SA22 by comparing each recorded digest with a pinned table; this needs a builder change and one more run"
+    ]
+   }
+  },
+  {
+   "id": "D3",
+   "finding": "LOGIC_CHANGES entry 13 (line 114) says 'STOPS are written as escapes (U+002E, U+003B, U+037E, U+00B7, U+0387, U+0021)'. Lines 51-52 hold six LITERAL characters and no backslash. The statement is written into the inventory (logic_changes[12]) and into report.json, and it is false of the landed builder.",
+   "evidence": "raw bytes of lines 51-52: 2E, 3B, CD BE, C2 B7, CE 87, 21; the builder holds 0 occurrences of a backslash followed by u. The six keys are distinct and correct, so no count is affected. The correction makes the code match the statement and leaves the inventory byte-identical (MEASURED on a patched copy). Alternative for the BOSS: correct the statement instead, which changes the inventory bytes.",
+   "exact_correction": {
+    "find": "STOPS = {\".\": \"full_stop\", \";\": \"question\", \";\": \"question\", \"·\": \"ano_teleia\",\n         \"·\": \"ano_teleia\", \"!\": \"exclamation\"}",
+    "replace": "STOPS = {\"\\u002e\": \"full_stop\", \"\\u003b\": \"question\", \"\\u037e\": \"question\", \"\\u00b7\": \"ano_teleia\",\n         \"\\u0387\": \"ano_teleia\", \"\\u0021\": \"exclamation\"}"
+   }
+  },
+  {
+   "id": "D4",
+   "finding": "LOGIC_CHANGES entry 6 (line 87) says found_if_signs_were_glued replaces each sign 'by U+E000 (written as an escape)'. Line 55 holds the literal private-use character, which no editor shows. Same false statement, same place in the inventory (logic_changes[5]).",
+   "evidence": "raw bytes of line 55: EE 80 80 between the quotes. The value is correct (U+E000). The correction leaves the inventory byte-identical (MEASURED on a patched copy). The find text is the start of line 55 up to the closing quote; it contains the literal U+E000.",
+   "exact_correction": {
+    "find": "GLUE = \"\"",
+    "replace": "GLUE = \"\\ue000\""
+   }
+  }
+ ],
+ "observations_not_defects": [
+  "The disagreement cause 'wording' is assigned when the verse is in the 262-verse difference set (596, 1155), not when the pattern's own words differ. MEASURED: no landed row is mislabelled (the one positional formula's rows were checked against kai_eidon).",
+  "With --root given and --out omitted the output is written into ROOT (1499).",
+  "The bounded re-check of gapped patterns applies no gap limit (530-539).",
+  "Lane D's report.json records its own E-19 breach (os.path.exists on two of its OUT paths) and a first run with a different output digest (f548b81d...) before its final two identical runs (d8bd8e18...). Both are disclosed there; they are the BOSS's to weigh.",
+  "LETTER_OPENING, VISION and the other family roles (onset_candidate, closing_candidate, evidence) are lane D's labels; the builder states they are not rulings (1009-1011)."
+ ],
+ "runs": [
+  {
+   "what": "pinned builder, --root SP/Rev --out OUT/rerun/rev_device_inventory.json",
+   "exit": 0,
+   "pass": 23,
+   "fail": 0,
+   "output_sha256": "d8bd8e1851f79e443727aee1b608e050eed7af16abf3b4fd037542389705adf3",
+   "equals_landed_inventory": true
+  },
+  {
+   "what": "pinned builder, --root SP/Rev --selftest",
+   "exit": 0,
+   "pass": 13,
+   "fail": 0
+  },
+  {
+   "what": "a PATCHED COPY in OUT/patched carrying the D1, D3 and D4 corrections, --root SP/Rev --out OUT/patched/rev_device_inventory.from_patched.json",
+   "exit": 0,
+   "pass": 23,
+   "fail": 0,
+   "output_sha256": "d8bd8e1851f79e443727aee1b608e050eed7af16abf3b4fd037542389705adf3",
+   "equals_landed_inventory": true,
+   "note": "counted as the third builder run; the pinned builder itself ran twice"
+  }
+ ],
+ "pinned_inputs_verified": "all 15 digests equal the brief's table before any read; builder and inventory digests re-read unchanged after the runs",
+ "what_i_could_not_verify": [
+  "the Romans side of rom_key_crosswalk and LOGIC_CHANGES (the Romans builder, inventory and citation_sweep.py are not among my inputs)",
+  "lane D's final_message.md (not a pinned input)",
+  "OW-42 itself: my ledger range is 3412-3434 (OW-36), which I read; it says every role runs on Opus and no Fable call without new authorization. The launch message states OW-42 supersedes that for Revelation at ledger line 3974 onward, outside my range",
+  "the witness texts against any printed edition, and the pre-removal RP body the pmarks offsets were counted in",
+  "the WEB trigger strings behind claim_arm_candidates_measured_clean, and the candidate classes beyond their counts",
+  "rev_lib.py lines 331-488 (its selftest body) and greek_lib.py lines 231-418 (loaders) were not read",
+  "I did not re-measure the inventory's counts as a whole; that is the other lane's method. My matcher re-derived the verse lists of unconstrained sequence formulae only, to validate itself"
+ ],
+ "e19_selfreport": {
+  "listed_directories": false,
+  "globbed": false,
+  "recursive_search": false,
+  "existence_checks": false,
+  "note": "no listing, no glob, no wildcard, no existence test; mkdir -p created my own OUT subdirectories; every file was opened by its exact path. Two tool outputs were spilled by the harness to its own tool-results files, which I read by the exact paths it printed."
+ },
+ "tool_calls_used": 22,
+ "limit": "This lane checked the code against BRIEF_D and tested the hard rules on the bytes. It did not re-count the inventory. 'not_fit' here means four defects of form stand by the brief's rule; it does not mean any count, pair or constant is wrong, and I found none that is. The zone code is exercised by the selftest only, because no formula hits the standing clause."
+}

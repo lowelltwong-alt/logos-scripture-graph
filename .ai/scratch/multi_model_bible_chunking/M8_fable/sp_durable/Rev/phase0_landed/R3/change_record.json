@@ -1,0 +1,194 @@
+{
+ "attempt_id": "rev_review_tooling_r3_a1",
+ "execution_id": "rev_review_tooling_r3_a1#e1",
+ "changes": [
+  {
+   "id": "C1",
+   "file": [
+    "build_review_launch.py",
+    "append_review_launch_row.py",
+    "append_review_landing_row.py"
+   ],
+   "what": "lane token L2O: LENS_MODEL opus, ROLE check, TEMPLATE BRIEF_L2, DELIVERABLE lens_L2O_<PART>.json, INSTALL_TO Rev/review/landed/lens_L2O_<PART>.json, SEAM_LANES, BUDGET, WORK, VERBATIM, EXTRACT_LANES required, WORD_STUDY_LANES; model-family guard on L2/L2O; forbidden() lets PB/PB2 see L2O; PB/PB2 append L2O after L2 and refuse through l2o_installed() naming F-02; recorders' LANE_TOKENS, LENS_MODEL (E-92 equality), ROLE and CATCHER gain L2O; install_review_output.py and apply_part_ruling.py need no change (they read the builder's tables by ast, or do not key on lens lanes)",
+   "why": "F-02: Revelation's Greek was reviewed by one model family only (OW-19)",
+   "test": [
+    "A1_render_all",
+    "A25_l2o_lane",
+    "A26_l2_l2o_blind",
+    "A27_pb_needs_l2o",
+    "A28_tools_accept_l2o",
+    "A21_unchanged_core"
+   ],
+   "result": "GREEN"
+  },
+  {
+   "id": "C2",
+   "file": [
+    "BRIEF_L2.template.md",
+    "BRIEF_PB.template.md"
+   ],
+   "what": "L2 lens step 8 (layer re-check: per claim tokens, layer rows by id/key, tier, source, verdict HOLDS | CONFLICTS | UNAVAILABLE; contradiction = finding, over-tier = tier finding), per-row layer_recheck field, end_review field and bullet; PB bullet to rule on every CONFLICTS record of both Greek lenses and every L2/L2O disagreement, layer_rulings and end_review fields, L2O in lens_inputs",
+   "why": "F-03: the ten writer parts predate the original-language layer",
+   "test": [
+    "A33_layer_recheck",
+    "A20_extract_briefs"
+   ],
+   "result": "GREEN"
+  },
+  {
+   "id": "C3",
+   "file": [
+    "BRIEF_L2.template.md",
+    "BRIEF_PB.template.md"
+   ],
+   "what": "## LAYER RULES: X1R2B lens_may_rely_on (7) then lens_must_not (10), byte-copied by s03_generate.py, then the two rules copied by script from BRIEF_R3",
+   "why": "X1R2B's lens rules and the owner's parse answer",
+   "test": [
+    "A29_layer_rules"
+   ],
+   "result": "GREEN"
+  },
+  {
+   "id": "C4",
+   "file": [
+    "BRIEF_L1.template.md",
+    "BRIEF_L2.template.md",
+    "BRIEF_PB.template.md",
+    "BRIEF_FIXUP.template.md",
+    "BRIEF_RC.template.md",
+    "BRIEF_L3.template.md"
+   ],
+   "what": "the hard-stop paragraph, copied by script from BRIEF_R3 with {{OUT}} for <<OUT>>, inserted as its own paragraph directly after the AFFIRMATIVE NO-CHECK LINE paragraph (the first paragraph naming {{OUT}} in all six templates)",
+   "why": "outside-OUT writes",
+   "test": [
+    "A30_hard_stop",
+    "A19_unchanged_briefs"
+   ],
+   "result": "GREEN"
+  },
+  {
+   "id": "C5",
+   "file": [
+    "build_review_launch.py"
+   ],
+   "what": "ow44_hold for a Fable lane = OW44_HOLD (owner's no-cap answer, copied by script from BRIEF_R3); no delivered file carries the lifted percent figure",
+   "why": "the owner lifted the OW-44 rule 3 hold",
+   "test": [
+    "A31_no_lifted_figure"
+   ],
+   "result": "GREEN"
+  },
+  {
+   "id": "C5b",
+   "file": [
+    "build_review_launch.py"
+   ],
+   "what": "WS_TEXT and WS_USE state the ten installed extracts' measured range (10.9 to 17.8 MB, 10,884,443 to 17,803,036 bytes, MEASURED by s03 with os.path.getsize on the pinned files); WS_TEXT ends with one see_also sentence",
+   "why": "R2B2 deferred R2RA1 N2/N3",
+   "test": [
+    "A32_extract_text",
+    "A20_extract_briefs"
+   ],
+   "result": "GREEN"
+  },
+  {
+   "id": "C6",
+   "file": [
+    "_test_review_tooling_rev.py",
+    "harness_result.json"
+   ],
+   "what": "baseline = the fourteen installed files at BRIEF_R3's pins (OUT/baseline, byte copies); byte-identity arms compare with the installed builder; arms A25-A33 added",
+   "why": "BRIEF_R3 C6",
+   "test": [
+    "A1_render_all",
+    "A2_seam_rows",
+    "A3_ow36_list",
+    "A4_e65",
+    "A5_blindness",
+    "A6_lens_model",
+    "A7_second_fixup",
+    "A8_launch_recorder",
+    "A9_landing_recorder",
+    "A10_install_and_relaunch",
+    "A11_pb2_after_fixup",
+    "A12_applier_match",
+    "A13_applier_digest",
+    "A14_applier_verdicts",
+    "A15_extract_determinism",
+    "A16_extract_refusals",
+    "A17_extract_lanes",
+    "A18_l1f_layer",
+    "A19_unchanged_briefs",
+    "A20_extract_briefs",
+    "A21_unchanged_core",
+    "A22_landed_rows",
+    "A23_root_guard",
+    "A24_extract_rows",
+    "A25_l2o_lane",
+    "A26_l2_l2o_blind",
+    "A27_pb_needs_l2o",
+    "A28_tools_accept_l2o",
+    "A29_layer_rules",
+    "A30_hard_stop",
+    "A31_no_lifted_figure",
+    "A32_extract_text",
+    "A33_layer_recheck"
+   ],
+   "result": "all_ok=True, 33 arms"
+  }
+ ],
+ "unchanged_guarantees": {
+  "byte_identical_to_installed": [
+   "make_part_extract.py",
+   "apply_part_ruling.py",
+   "install_review_output.py"
+  ],
+  "make_part_extract_py_identical": true,
+  "builder_core": "A21: MODEL_LINE, seam_context, OTHER_BOOK, the OW-36 guard and every other top-level name unchanged (AST)",
+  "l1_l3_fixup_rc": "A19: written briefs equal the installed builder's plus exactly the paragraph"
+ },
+ "arms_changed": [
+  {
+   "arm": "A1_render_all",
+   "old": "L1,L1F,L2,PB,FIXUP,RC renders; PB W7 lens_inputs [L1,L1F,L2]",
+   "new": "L2O added; PB W7 lens_inputs [L1,L1F,L2,L2O]",
+   "why": "C1"
+  },
+  {
+   "arm": "A17_extract_lanes",
+   "old": "reports equal lane R0's builder's with one extra pin (the extract)",
+   "new": "reports equal the installed builder's: L2 no extra pin; PB/PB2 one extra pin (L2O's lens) and lens_inputs + L2O; Fable ow44_hold = OW44_HOLD (same_report)",
+   "why": "baseline moved to the installed builder; C1; C5"
+  },
+  {
+   "arm": "A18_l1f_layer",
+   "old": "L1F without the layer equals lane R0's builder on the L1 template with the line in place",
+   "new": "L1F without the layer, written, less the hard-stop paragraph, equals the installed builder's render",
+   "why": "baseline moved; C4"
+  },
+  {
+   "arm": "A19_unchanged_briefs",
+   "old": "L1, L3, FIXUP, RC dry-run renders byte-identical to lane R0's builder",
+   "new": "written briefs less exactly the hard-stop paragraph byte-identical to the installed builder's; L1 template diff is exactly the paragraph and a blank line",
+   "why": "C4"
+  },
+  {
+   "arm": "A20_extract_briefs",
+   "old": "briefs less the three extract lines equal lane R0's render of the template less {{WORD_STUDY}}; L1/PB templates differ only by the placeholder, L2 also step 7",
+   "new": "briefs with the C5b text put back (and L2O's four lines out for PB/PB2) equal the installed builder's render of the same new template; each template equals the installed one with exactly lane R3's edits (oracle)",
+   "why": "baseline moved; C1-C5b"
+  },
+  {
+   "arm": "A21_unchanged_core",
+   "old": "AST delta vs lane R0: only main changed, extract names added",
+   "new": "AST delta vs installed: exactly the four added names and the fifteen changed names, each changed constant equal once L2O and C5b are taken out, forbidden() only gains L2O, main() only the L2O/OW44_HOLD lines",
+   "why": "C1, C5, C5b"
+  },
+  {
+   "arm": "A22_landed_rows",
+   "old": "L1/L3 render identical to lane R0; L2/L1F one extra pin",
+   "new": "L1/L3 written less the paragraph identical to the installed builder; L2/L1F no extra pin",
+   "why": "baseline moved; C4"
+  }
+ ]
+}
