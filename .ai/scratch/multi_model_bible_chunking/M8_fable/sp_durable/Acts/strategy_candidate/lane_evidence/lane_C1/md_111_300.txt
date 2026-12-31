@@ -1,0 +1,190 @@
+111 ## §3 Numbering, witness and language discipline
+112 
+113 **Numbering** is offset zero but not identity (EXTRACTED from web_greek_offset_map.json; counts MEASURED by s03):
+114 - WEB and RP print 1004 verses in common in 28 chapters.
+115 - RP prints 1005, adding 24:7 from its separate file ACT24.csv.
+116 - SBLGNT prints 1002. It has no 19:41, 24:7 or 28:29, and no witness prints 8:37 or 15:34.
+117 - A WEB ref is the RP ref, and it is the SBLGNT ref wherever SBLGNT prints that verse number.
+118 - No dual is written anywhere, and every span is `C:V-C:V` on the WEB face with an ASCII hyphen.
+119 - Iterate acts_lib.WEB_VERSES, never range(1, count + 1). In chapters 8, 15 and 24 a chapter's count is one less than its last verse number.
+120 - There is one original language, Greek, and there are no language zones.
+121 
+122 **Token rules** (the validator enforces them):
+123 - a web: token never names 8:37, 15:34 or 24:7;
+124 - an rp: token never names 8:37 or 15:34;
+125 - an sbl: token never names 8:37, 15:34, 19:41, 24:7 or 28:29;
+126 - a span may run across an empty marker but never starts or ends on one.
+127 
+128 **The zones, each dispositioned once:**
+129 
+130 - Acts.8.37 (web_empty_marker): Printed by no staged witness (RP, SBLGNT and the WEB text all lack it; WEB keeps a marker line carrying only a footnote). No row cites it; P10 and W04 run across the marker, and their verse counts exclude it. The verse as other witnesses print it is cross-tradition metadata (§4).
+131 - Acts.15.34 (web_empty_marker): Printed by no staged witness (WEB keeps a marker line only). No row cites it; P20 and W07 run across it. Other witnesses' text is metadata (§4).
+132 - Acts.19.41 (sbl_renumbered): RP and WEB print it as a verse; SBLGNT prints the same words at the end of its 19:40 (MEASURED). It closes P29 on every face. A row holding it quotes RP and discloses SBLGNT's numbering; no sbl: token names it.
+133 - Acts.24.6 (rp_alternate_file_differs): RP's main file is quoted; RP's separate file ACT24.csv prints its own 24:6, not staged for reading here (UNAVAILABLE). A row holding 24:6 discloses that. The seam decisions near it rest on the speech frame of 24:2-8 and the assent of 24:9, which hold in every witness.
+134 - Acts.24.7 (absent_in_sbl, rp_separate_file_only, web_empty_marker): RP prints it only in its separate file (merged by greek_lib); SBLGNT prints no such verse; WEB keeps a marker line only. A row holding 24:6-8 quotes RP 24:7 to disclose it, never as ground for a seam or a rival, and says that the merged sequence joins two RP files. No web: or sbl: token names it; P37's count excludes it.
+135 - Acts.24.8 (rp_alternate_file_differs): As 24:6: the main file is quoted and the separate file's differing text is disclosed as UNAVAILABLE here.
+136 - Acts.28.29 (absent_in_sbl): RP and WEB print it; SBLGNT does not (MEASURED). A row holding it quotes RP and discloses SBLGNT's absence; no sbl: token names it. It falls inside P41 and decides no seam.
+137 
+138 **What each staged witness does at the zone verses** (MEASURED by slicing):
+139 - 8:36-38: the RP verse before ends RP 8:36 «τί κωλύει με βαπτισθῆναι;», and the verse after opens RP 8:38 «Καὶ ἐκέλευσεν στῆναι τὸ». No staged witness prints 8:37: the WEB file keeps the line `[v] 37 [fn]`.
+140 - 15:33-35: the same: RP 15:33 ends RP 15:33 «ἀδελφῶν πρὸς τοὺς ἀποστόλους.», and RP 15:35 opens RP 15:35 «Παῦλος δὲ καὶ Βαρνάβας».
+141 - 19:40-41: RP 19:41 «Καὶ ταῦτα εἰπών, ἀπέλυσεν τὴν ἐκκλησίαν.», against SBLGNT 19:40 «ταύτης. καὶ ταῦτα εἰπὼν ἀπέλυσεν τὴν ἐκκλησίαν.». WEB 19:41 «When he had thus spoken, he dismissed the assembly.»
+142 - 24:6-8: RP 24:6 «ὃς καὶ τὸ ἱερὸν ἐπείρασεν βεβηλῶσαι· ὃν καὶ ἐκρατήσαμεν·», then RP 24:7 «Παρελθὼν δὲ Λυσίας ὁ χιλίαρχος μετὰ πολλῆς βίας ἐκ τῶν χειρῶν ἡμῶν ἀπήγαγεν,» (merged from ACT24.csv), then RP 24:8 «παρ’ οὗ δυνήσῃ, αὐτὸς ἀνακρίνας,». SBLGNT has SBLGNT 24:6 «ὃς καὶ τὸ ἱερὸν ἐπείρασεν βεβηλῶσαι, ὃν καὶ ⸀ἐκρατήσαμεν,», then SBLGNT 24:8 «παρʼ οὗ δυνήσῃ αὐτὸς ἀνακρίνας», and no 24:7. The WEB prints WEB 24:6 «He even tried to profane the temple, and we arrested him.[fn]», and keeps the line `[v] 7 [fn]`.
+143 - 28:29: RP 28:29 «Καὶ ταῦτα αὐτοῦ εἰπόντος, ἀπῆλθον οἱ Ἰουδαῖοι, πολλὴν ἔχοντες ἐν ἑαυτοῖς συζήτησιν.» WEB 28:29 «When he had said these words, the Jews departed, having a great dispute among themselves.[fn]» SBLGNT runs from SBLGNT 28:28 «αὐτοὶ καὶ ⸀ἀκούσονται.» to SBLGNT 28:30 «⸀Ἐνέμεινεν ⸀δὲ διετίαν».
+144 
+145 A disputed passage is a disclosure object. Its textual status is never by itself a reason for a seam or against one. What decides the rows that hold these verses:
+146 - the Ethiopian's question and the halt (8:36, 8:38);
+147 - the stay notices of 15:33 and 15:35;
+148 - the dismissal of 19:41;
+149 - Tertullus's speech frame (24:2-8) and the assent of 24:9;
+150 - the departure that 28:29 narrates in RP and WEB. In SBLGNT the speech of 28:25-28 runs straight into 28:30.
+151 
+152 **Verse-division shifts.** The two Greek witnesses divide eight adjacent pairs differently (MEASURED by s05_shifts.py: at least two words that one witness prints at the end of a verse and the other at the head of the next). The offset map records none of these (phase0_defects):
+153 
+154 | pair | RP end / next head | SBLGNT end / next head | WEB divides as (INFERRED) |
+155 |---|---|---|---|
+156 | 2:10/2:11 | «Ἰουδαῖοί τε καὶ προσήλυτοι,» / «Κρῆτες καὶ Ἄραβες,» | «καὶ οἱ ἐπιδημοῦντες Ῥωμαῖοι,» / «Ἰουδαῖοί τε καὶ» | RP |
+157 | 2:47/3:1 | «καθ’ ἡμέραν τῇ ἐκκλησίᾳ.» / «Ἐπὶ τὸ αὐτὸ» | «ἡμέραν ⸂ἐπὶ τὸ αὐτό⸃.» / «⸂Πέτρος δὲ⸃ καὶ» | neither visibly (WEB renders no word at 3:1's head for the phrase) |
+158 | 3:19/3:20 | «ἀπὸ προσώπου τοῦ κυρίου,» / «καὶ ἀποστείλῃ τὸν» | «ἐξαλειφθῆναι ὑμῶν τὰς ἁμαρτίας,» / «ὅπως ἂν ἔλθωσιν» | RP |
+159 | 5:39/5:40 | «μήποτε καὶ θεομάχοι εὑρεθῆτε.» / «Ἐπείσθησαν δὲ αὐτῷ·» | «εὑρεθῆτε. ἐπείσθησαν δὲ αὐτῷ,» / «καὶ προσκαλεσάμενοι τοὺς» | RP |
+160 | 13:32/13:33 | «αὐτῶν ἡμῖν, ἀναστήσας Ἰησοῦν·» / «ὡς καὶ ἐν» | «τοὺς πατέρας ἐπαγγελίαν γενομένην» / «ὅτι ταύτην ὁ» | SBLGNT |
+161 | 13:38/13:39 | «ὑμῖν ἄφεσις ἁμαρτιῶν καταγγέλλεται·» / «καὶ ἀπὸ πάντων» | «⸀ἐν νόμῳ Μωϋσέως δικαιωθῆναι» / «ἐν τούτῳ πᾶς» | RP |
+162 | 24:18/24:19 | «ἀπὸ τῆς Ἀσίας Ἰουδαῖοι·» / «οὓς δεῖ ἐπὶ» | «ὄχλου οὐδὲ μετὰ θορύβου,» / «τινὲς δὲ ἀπὸ» | not determinable from the slices |
+163 | 25:7/25:8 | «ἃ οὐκ ἴσχυον ἀποδεῖξαι,» / «ἀπολογουμένου αὐτοῦ ὅτι» | «ἃ οὐκ ἴσχυον ἀποδεῖξαι,» / «⸂τοῦ Παύλου ἀπολογουμένου⸃» | a two-word variant, not a clean shift |
+164 
+165 Two of the pairs bear on a seam:
+166 - 2:47/3:1 is a parent seam. The seam holds in both witnesses (a new time, place and cast), and the phrase is disclosed.
+167 - 5:39/5:40 sits where Gamaliel's speech ends and the council assents: RP has RP 5:40 «Ἐπείσθησαν δὲ αὐτῷ·», and SBLGNT closes its 5:39 with the same clause.
+168 
+169 **Witness and quotation discipline** (the 1 Corinthians witness-pair rules, carried as lineage and applied here because Acts again has two editions of one language):
+170 1. Argument runs on RP. A quotation is sliced from RP, and SBLGNT is quoted to disclose and for nothing else. No rival is rejected on a word SBLGNT lacks.
+171 2. An SBLGNT sign marks a variant site only. With no apparatus staged (OW-35), the content of the variant is UNAVAILABLE.
+172 3. (a) Every sign verse inside a row's span is listed as a bare location. (b) An RP quotation in a warrant field, at one of the 689 difference verses, carries the SBLGNT reading whenever its words fall on or across a sign or are not contiguous in SBLGNT. A sign site is not a difference: 42 sign verses show no skeleton difference, and 54 difference verses carry no sign (MEASURED). Measure both witnesses' words before calling a verse a difference.
+173 4. The fields read are named in C7.
+174 
+175 A row holding 24:7 or 28:29 quotes RP and discloses SBLGNT's absence. A row holding 19:40-41 discloses where SBLGNT prints 19:41's words. No row cites 8:37 or 15:34.
+176 
+177 **Attribution lines**, copied verbatim into every writer brief:
+178 - Greek witnesses: Robinson-Pierpont Byzantine Textform (Unlicense), primary; SBLGNT (CC BY 4.0), secondary; their attribution terms travel with any quotation
+179 - World English Bible (WEB); its attribution terms travel with any quotation
+180 
+181 ## §4 Marker policy and cross-tradition scope
+182 
+183 **Three mark types, never conflated:**
+184 1. An RP pilcrow is edition paragraphing: it informs and never decides.
+185 2. WEB paragraph markers, footnotes and quotation marks are translation formatting: they never drive and never corroborate.
+186 3. An SBLGNT sign marks a variant site only.
+187 
+188 **Direction.** Each layer records a mark at the paragraph's FIRST verse. A row's front seam is therefore the mark on its first verse, and its end seam is the mark on the verse after its last (C13).
+189 
+190 **Tallies** (MEASURED from pmarks_Acts.json; each verifies the brief):
+191 - RP pilcrows: 100 at a verse start, plus 10 mid-verse, at ["10:23", "10:34", "13:16", "15:13", "15:7", "20:18", "24:10", "24:2", "7:2", "9:19"].
+192 - WEB paragraph starts: 271 in all, of which 270 fall on printed verses (the other sits on the empty marker 8:37), plus 22 mid-verse starts.
+193 - RP and WEB agree on 81 starts; 19 are RP-only and 189 WEB-only (EXTRACTED).
+194 - SBLGNT sign verses: 677. RP/SBLGNT difference verses: 689. WEB footnote verses: 60, three of them the empty markers.
+195 
+196 **Independence check** (method record section 4; MEASURED, s03):
+197 - Of the 40 parent onsets after 1:1, 35 coincide with a WEB paragraph start and 5 do not (8:4, 12:25, 18:24, 21:27, 22:30). Each of the 35 rests on its own §5 ground; none cites the WEB layer.
+198 - 24 of the 40 coincide with an RP pilcrow. The other 16 are all chapter-first verses, where the RP layer carries no pilcrow anywhere.
+199 - The remaining RP pilcrows fall inside parents and are the rows' evidence.
+200 
+201 **Cross-tradition scope.** The following is METADATA, in prose only, and never a refs entry, boundary evidence or counterevidence:
+202 - readings in witnesses that are not staged, among them:
+203   - the Western text (Codex Bezae; its length figure is REPORTED by the hardness entry and cannot be measured here);
+204   - 8:37, 15:34, 24:6b-8a and 28:29 as other witnesses print them;
+205   - the decree's wording at 15:20, 15:29 and 21:25 in other witnesses;
+206   - the other directions at 12:25;
+207 - the SBLGNT apparatus and other critical editions;
+208 - the ancient versions;
+209 - source and composition theories, among them an itinerary or a first-person source, and Luke-Acts unity theories;
+210 - patristic and later reception.
+211 
+212 **Reception neutrality.** The hardness file's ecclesial_contestedness evidence lists readings on which traditions divide (REPORTED). Each is reported neutrally and attributed to its tradition, and none is adjudicated or allowed to move a seam:
+213 - 2:38-39 and the household baptisms (16:15, 16:33): regeneration, the formula and the infant-baptism debate;
+214 - 2:1-4, 8:14-17, 10:44-46 and 19:1-7: Pentecostal and cessationist readings of the Spirit, and 8:14-17 as a confirmation locus;
+215 - 1:15-26 and 14:23: succession and appointment;
+216 - 6:1-6: the diaconate;
+217 - 15:1-29: the decree, its blood clause and James's role;
+218 - 20:7: Sunday;
+219 - 20:17 and 20:28: elders and overseers, and "his own blood";
+220 - 13:48: predestination;
+221 - 2:42-47 and 4:32-35: the community of goods;
+222 - 5:1-11;
+223 - 3:21: restoration;
+224 - 17:22-31: natural theology.
+225 
+226 ## §5 Parent architecture, byte-anchored
+227 
+228 How to read the table:
+229 - The WEB opening words and the RP onset words are sliced by gen_strategy.py.
+230 - Device memberships are EXTRACTED; sweeps are MEASURED (s03, s04, s05).
+231 - Descriptions of what a verse narrates are INFERRED. Where they go beyond the words sliced in this lane's digests, they rest on this lane's general reading of the book, and a writer checks them against the witness before relying on them.
+232 
+233 A parent seam is placed only where the far side carries an independent frame change. Every contested closure (2:41/2:42, 4:31/4:32, 4:37/5:1, 5:11/5:12, 8:1, 13:3/13:4, 18:22/18:23, 24:27) is left inside a parent for the rows.
+234 
+235 | id | span | verses | WEB opening words (sliced) | seam evidence, both sides |
+236 |---|---|---|---|---|
+237 | P01 | 1:1-1:14 | 14 | The first book I wrote, Theophilus, | Close side: Book opening. Onset: RP «Τὸν μὲν πρῶτον λόγον». First-person preface to Theophilus recalling 'the first book' (the Luke-Acts overlap with Luke 24:36-53 is REPORTED by the hardness entry; Luke is not staged). End side: 1:14/1:15 below. Internal rival seams 1:5/1:6 (NARRATIVE_TRANSITION at 1:6, EXTRACTED; RP pilcrow 1:6) and 1:11/1:12 (travel notice; RP pilcrow 1:12) stay inside for the rows. |
+238 | P02 | 1:15-1:26 | 12 | In these days, Peter stood up | Close side (1:14): 1:14 ends the company's list with a persistence summary (INFERRED). Onset: RP «Καὶ ἐν ταῖς ἡμέραις». Time notice and new action (Peter rises among the brothers); SPEECH_ADDRESS at 1:16 (EXTRACTED); RP pilcrow 1:15 (EXTRACTED). |
+239 | P03 | 2:1-2:47 | 47 | Now when the day of Pentecost | Close side (1:26): 1:26 states the outcome of the lot (Matthias counted with the eleven; INFERRED). Onset: RP «Καὶ ἐν τῷ συμπληροῦσθαι». Time notice for the day of Pentecost. Chapter-first verse: the RP layer has no pilcrow at any chapter's first verse (MEASURED, s04), so its silence here is no evidence. |
+240 | P04 | 3:1-4:22 | 48 | Peter and John were going up | Close side (2:47): 2:47 closes the community summary with a growth clause (the stem προσετ- at 2:41, 2:47, 5:14, 10:48, 11:24 and 13:36, MEASURED, s03; 10:48 and 13:36 are other senses, INFERRED). Onset: RP «Ἐπὶ τὸ αὐτὸ δὲ». New time, place and cast (Peter and John going up to the temple). The witnesses put ἐπὶ τὸ αὐτό on opposite sides of this seam (RP at the head of 3:1, SBLGNT at the end of 2:47; MEASURED, s05): disclosed, never a ground. |
+241 | P05 | 4:23-5:16 | 31 | Being let go, they came to | Close side (4:22): 4:22 closes the hearing with an explanatory age notice (INFERRED). Onset: RP «Ἀπολυθέντες δὲ ἦλθον πρὸς». Release and change of place and audience ('to their own'); RP pilcrow 4:23. |
+242 | P06 | 5:17-5:42 | 26 | But the high priest rose up, | Close side (5:16): 5:16 ends the signs summary 5:12-16 (INFERRED). Onset: RP «Ἀναστὰς δὲ ὁ ἀρχιερεὺς». New actors (the high priest and the Sadducees) rise against the apostles; RP pilcrow 5:17. |
+243 | P07 | 6:1-6:7 | 7 | Now in those days, when the | Close side (5:42): 5:42 is a daily-teaching summary (INFERRED). Onset: RP «Ἐν δὲ ταῖς ἡμέραις». Time notice (NARRATIVE_TRANSITION at 6:1, EXTRACTED) with a new problem in the community. |
+244 | P08 | 6:8-8:3 | 71 | Stephen, full of faith and power, | Close side (6:7): 6:7 growth notice with λόγος and ηὔξανεν (MEASURED in both witnesses). Onset: RP «Στέφανος δὲ πλήρης πίστεως». New subject (Stephen) and an RP pilcrow at 6:8. Rival recorded: 6:1-7 as the opening of the Stephen cycle (Stephen is named in 6:5). |
+245 | P09 | 8:4-8:25 | 22 | Therefore those who were scattered abroad | Close side (8:3): 8:3 ends the persecution notice of 8:1-3 (Saul ravaging the church; INFERRED). Onset: RP «Οἱ μὲν οὖν διασπαρέντες». Resumptive transition (NARRATIVE_TRANSITION, EXTRACTED); the same three-word phrase reopens at 11:19 (MEASURED, s03); RP pilcrow 8:4. No WEB paragraph starts here (EXTRACTED): the seam stands on the Greek alone. |
+246 | P10 | 8:26-8:40 | 14 | Then an angel of the Lord | Close side (8:25): 8:25 return notice with μὲν οὖν (NARRATIVE_TRANSITION, EXTRACTED). Onset: RP «Ἄγγελος δὲ κυρίου ἐλάλησεν». An angel of the Lord speaks to Philip (ANGEL control set, EXTRACTED) and the place changes to the desert road; RP pilcrow 8:26. |
+247 | P11 | 9:1-9:31 | 31 | But Saul, still breathing threats and | Close side (8:40): 8:40 itinerary close (Philip reaches Caesarea; INFERRED). Onset: RP «Ὁ δὲ Σαῦλος ἔτι». Cast change resuming Saul from 8:3. Chapter-first verse (no RP pilcrow can stand here; see P03). |
+248 | P12 | 9:32-9:43 | 12 | As Peter went throughout all those | Close side (9:31): 9:31 churches notice (MEASURED). Onset: RP «Ἐγένετο δὲ Πέτρον διερχόμενον». Ἐγένετο δέ with Peter's travel (NARRATIVE_TRANSITION, EXTRACTED); RP pilcrow 9:32. |
+249 | P13 | 10:1-10:48 | 48 | Now there was a certain man | Close side (9:43): 9:43 is a stay notice opened by Ἐγένετο δέ (a transition device used at a close; EXTRACTED membership, INFERRED role). Onset: RP «Ἀνὴρ δέ τις ἦν». New character and place (a man in Caesarea). Chapter-first verse. |
+250 | P14 | 11:1-11:18 | 18 | Now the apostles and the brothers[fn] | Close side (10:48): 10:48 closes with the request that Peter stay some days (INFERRED). Onset: RP «Ἤκουσαν δὲ οἱ ἀπόστολοι». Change of place (Judea) and audience (the apostles and the brothers hear). Chapter-first verse. |
+251 | P15 | 11:19-11:30 | 12 | They therefore who were scattered abroad | Close side (11:18): 11:18 is the audience's reaction closing Peter's account (ἀκούσαντες δέ, MEASURED, s03). Onset: RP «Οἱ μὲν οὖν διασπαρέντες». The resumptive phrase of 8:4 (MEASURED); RP pilcrow 11:19. |
+252 | P16 | 12:1-12:24 | 24 | Now about that time, King Herod | Close side (11:30): 11:30 mission notice (the relief sent by Barnabas and Saul; INFERRED). Onset: RP «Κατ’ ἐκεῖνον δὲ τὸν». Time notice (MEASURED, s03) and a new actor, Herod. Chapter-first verse. |
+253 | P17 | 12:25-13:12 | 13 | Barnabas and Saul returned to[fn] Jerusalem | Close side (12:24): 12:24 growth notice with λόγος and ηὔξανεν (MEASURED). Onset: RP «Βαρνάβας δὲ καὶ Σαῦλος». Travel notice of Barnabas and Saul; RP pilcrow 12:25; no WEB paragraph start (EXTRACTED). Rival recorded: 12:25/13:1, with 12:25 closing the mission of 11:29-30 (the stem διακονι- at 11:29 and 12:25, MEASURED) and 13:1 opening a new place and cast list. Fable item. |
+254 | P18 | 13:13-13:52 | 40 | Now Paul and his company set | Close side (13:12): 13:12 the proconsul's belief closes the Cyprus episode (INFERRED). Onset: RP «Ἀναχθέντες δὲ ἀπὸ τῆς». Travel notice by sea from Paphos; RP pilcrow 13:13. |
+255 | P19 | 14:1-14:28 | 28 | In Iconium, they entered together into | Close side (13:52): 13:52 closing state of the disciples (joy and the Holy Spirit; INFERRED). Onset: RP «Ἐγένετο δὲ ἐν Ἰκονίῳ,». Ἐγένετο δέ with a new place, Iconium (NARRATIVE_TRANSITION, EXTRACTED). Chapter-first verse. |
+256 | P20 | 15:1-15:35 | 34 | Some men came down from Judea | Close side (14:28): 14:28 stay notice closing the return to Antioch (INFERRED). Onset: RP «Καί τινες κατελθόντες ἀπὸ». New cast (men down from Judea) and a new dispute. Chapter-first verse. |
+257 | P21 | 15:36-16:5 | 11 | After some days Paul said to | Close side (15:35): 15:35 stay notice: Paul and Barnabas remain in Antioch (INFERRED). Onset: RP «Μετὰ δέ τινας ἡμέρας». Time notice and Paul's proposal; RP pilcrow 15:36. |
+258 | P22 | 16:6-16:15 | 10 | When they had gone through the | Close side (16:5): 16:5 churches notice (MEASURED). Onset: RP «Διελθόντες δὲ τὴν Φρυγίαν». Travel notice; RP reads a participle where SBLGNT reads a finite verb (MEASURED, s03): either is a travel notice. RP pilcrow 16:6. |
+259 | P23 | 16:16-16:40 | 25 | As we were going to prayer, | Close side (16:15): 16:15 Lydia's household baptized and the hospitality close (INFERRED). Onset: RP «Ἐγένετο δὲ πορευομένων ἡμῶν». Ἐγένετο δέ (NARRATIVE_TRANSITION, EXTRACTED) on the way to the place of prayer; RP pilcrow 16:16. First-person plural runs across this seam (MEASURED, s03): no ground either way. |
+260 | P24 | 17:1-17:15 | 15 | Now when they had passed through | Close side (16:40): 16:40 departure close (INFERRED). Onset: RP «Διοδεύσαντες δὲ τὴν Ἀμφίπολιν». Travel notice through Amphipolis and Apollonia. Chapter-first verse. |
+261 | P25 | 17:16-17:34 | 19 | Now while Paul waited for them | Close side (17:15): 17:15 escort to Athens and departure (INFERRED). Onset: RP «Ἐν δὲ ταῖς Ἀθήναις». Place notice (Athens) with Paul waiting; RP pilcrow 17:16. |
+262 | P26 | 18:1-18:23 | 23 | After these things Paul departed from | Close side (17:34): 17:34 names the converts: the response close of the Athens scene (INFERRED). Onset: RP «Μετὰ δὲ ταῦτα χωρισθεὶς». Time and departure from Athens. Chapter-first verse. |
+263 | P27 | 18:24-19:7 | 12 | Now a certain Jew named Apollos, | Close side (18:23): 18:23 ends the itinerary 18:18-23 (INFERRED). Onset: RP «Ἰουδαῖος δέ τις Ἀπολλὼς». New character (Apollos) and place (Ephesus); RP pilcrow 18:24; no WEB paragraph start (EXTRACTED). The journey shape's 18:22/18:23 seam stays inside P26 for the rows. |
+264 | P28 | 19:8-19:20 | 13 | He entered into the synagogue and | Close side (19:7): 19:7 number notice (about twelve men; INFERRED close). Onset: RP «Εἰσελθὼν δὲ εἰς τὴν». New phase: Paul enters the synagogue; RP pilcrow 19:8. |
+265 | P29 | 19:21-19:41 | 21 | Now after these things had ended, | Close side (19:20): 19:20 growth notice with λόγος and ηὔξανεν (MEASURED). Onset: RP «Ὡς δὲ ἐπληρώθη ταῦτα,». Ὡς δέ with Paul's resolve for Jerusalem and Rome; RP pilcrow 19:21. |
+266 | P30 | 20:1-20:16 | 16 | After the uproar had ceased, Paul | Close side (19:41): 19:41 dismissal after ταῦτα εἰπών (EXTRACTED; SBLGNT prints these words at the end of its 19:40). Onset: RP «Μετὰ δὲ τὸ παύσασθαι». Time after the uproar and Paul's departure. Chapter-first verse. |
+267 | P31 | 20:17-20:38 | 22 | From Miletus he sent to Ephesus | Close side (20:16): 20:16 purpose notice closing the coasting voyage (INFERRED). Onset: RP «Ἀπὸ δὲ τῆς Μιλήτου». Summons from Miletus: a new audience, the Ephesian elders; RP pilcrow 20:17. |
+268 | P32 | 21:1-21:16 | 16 | When we had departed from them | Close side (20:38): 20:38 the parting escort to the ship (INFERRED). Onset: RP «Ὡς δὲ ἐγένετο ἀναχθῆναι». Departure by sea; first-person plural resumes here after none in RP from 20:16 to 20:38 (MEASURED, s03; narrator use INFERRED). Chapter-first verse. |
+269 | P33 | 21:17-21:26 | 10 | When we had come to Jerusalem, | Close side (21:16): 21:16 the lodging stage with Mnason (INFERRED). Onset: RP «Γενομένων δὲ ἡμῶν εἰς». Arrival at Jerusalem; RP pilcrow 21:17. |
+270 | P34 | 21:27-22:29 | 43 | When the seven days were almost | Close side (21:26): 21:26 completes the plan of 21:23-24 (INFERRED). Onset: RP «Ὡς δὲ ἔμελλον αἱ». Time notice with new actors (Jews from Asia); RP pilcrow 21:27; no WEB paragraph start (EXTRACTED). |
+271 | P35 | 22:30-23:11 | 12 | But on the next day, desiring | Close side (22:29): 22:29 the tribune's fear on learning Paul is a Roman (INFERRED). Onset: RP «Τῇ δὲ ἐπαύριον βουλόμενος». Time notice (NARRATIVE_TRANSITION, EXTRACTED) and the council summoned; RP pilcrow 22:30; no WEB paragraph start (EXTRACTED). |
+272 | P36 | 23:12-23:35 | 24 | When it was day, some of | Close side (23:11): 23:11 the night word to Paul (NARRATIVE_TRANSITION at 23:11, EXTRACTED). Onset: RP «Γενομένης δὲ ἡμέρας, ποιήσαντές». Time notice with new actors (the plotters); RP pilcrow 23:12. |
+273 | P37 | 24:1-25:12 | 38 | After five days, the high priest, | Close side (23:35): 23:35 custody order in Herod's praetorium (INFERRED). Onset: RP «Μετὰ δὲ πέντε ἡμέρας». Time notice and the accusers' arrival. Chapter-first verse. |
+274 | P38 | 25:13-26:32 | 47 | Now when some days had passed, | Close side (25:12): 25:12 Festus's ruling on the appeal (INFERRED). Onset: RP «Ἡμερῶν δὲ διαγενομένων τινῶν,». Time notice with new actors (Agrippa and Bernice); RP pilcrow 25:13. |
+275 | P39 | 27:1-27:44 | 44 | When it was determined that we | Close side (26:32): 26:32 Agrippa's closing verdict (INFERRED). Onset: RP «Ὡς δὲ ἐκρίθη τοῦ». Decision to sail; first-person plural resumes (MEASURED). Chapter-first verse. |
+276 | P40 | 28:1-28:16 | 16 | When we had escaped, then they[fn] | Close side (27:44): 27:44 all brought safe to land (INFERRED). Onset: RP «Καὶ διασωθέντες, τότε ἐπέγνωσαν». Recognition of the island. Counterevidence: the stem διασωθ- chains across the seam (27:44, 28:1, 28:4; MEASURED, s03). Rival recorded: 27:1-28:16 as one voyage parent. Chapter-first verse. |
+277 | P41 | 28:17-28:31 | 15 | After three days Paul called together | Close side (28:16): 28:16 arrival in Rome; the last first-person plural verb (MEASURED, s03). Onset: RP «Ἐγένετο δὲ μετὰ ἡμέρας». Ἐγένετο δέ with a time notice (NARRATIVE_TRANSITION, EXTRACTED) and a SPEECH_ADDRESS in the same verse (EXTRACTED); RP pilcrow 28:17. |
+278 
+279 Same-parent check (MEASURED by gen_strategy.py): 12 of 12 speech-end and reaction or interruption pairs lie in one parent (2:36/2:37, 3:26/4:1, 5:39/5:40, 7:53/7:54, 10:43/10:44, 13:41/13:42, 17:31/17:32, 19:40/19:41, 20:35/20:36, 22:21/22:22, 26:23/26:24, 28:28/28:29); 8 of 8 quotation and letter spans lie in one parent (2:16-2:21, 2:25-2:28, 8:32-8:33, 13:33-13:35, 15:15-15:18, 28:25-28:27, 15:23-15:29, 23:26-23:30). The speech-end verses are INFERRED; the reaction and interruption verses are MEASURED (s03) or sliced (s05).
+280 
+281 ## §6 unit_type vocabulary and granularity
+282 
+283 **Vocabulary:**
+284 - **For rows:** prologue; narrative_episode; speech_with_frame; retold_account (a speech row that retells an event told elsewhere in the book); community_summary; growth_notice; travel_notice; miracle_account; vision_account; hearing_scene; prayer; letter; catalogue (the lists at 1:13, 2:9-11 and 20:4); voyage_narrative.
+285 - **Combined types:** a row takes one type, and a secondary type only where both run the whole row (for example hearing_scene with speech_with_frame at 24:1-21).
+286 
+287 **Granularity:**
+288 - **Target size:** a row is a scene or a speech section of about 4 to 9 verses.
+289 - **Speeches:**
+290   - A speech shorter than about 9 verses, together with its introduction, is one row.
+291   - Longer speeches (2:14-36, 3:12-26, 7:2-53, 13:16-41, 20:18-35, 22:1-21, 26:2-23) are cut only at their own internal signals: a renewed address, a citation formula and the speaker's resumption, a shift from narration to direct indictment (for example 7:51: RP 7:51 «Σκληροτράχηλοι καὶ ἀπερίτμητοι τῇ»), or a time marker inside a narrated history.
+292   - The reaction or interruption opens the next row in the same parent.
+293 - **Retold accounts:** a retelling is cut like any speech and never shares a row with the account it retells.
+294 - **Voyages:** the voyage narrative (27:1-28:16) is cut at its stage and time notices.
+295 - **Single-verse rows:** none is expected. A notice stands as a row only where both of its sides argue for that.
+296 
+297 **Over-split risk.** Acts is long narrative with frequent small transitions: 63 NARRATIVE_TRANSITION verses (EXTRACTED) and 270 WEB paragraph starts. A writer who cuts at every transition, or at every WEB paragraph, produces fragments that separate actions from their outcomes. The test: a row seam needs a frame change argued from both sides, exactly as a parent seam does. A transition device inside a running scene (for example the time notices inside 27:1-44) is texture unless the scene's cast, place or action changes there.
+298 
+299 **Under-split risk.** The long parents are P03, P04, P08, P13, P34, P37, P38 and P39. Each of them is a set of rows, never one row.
+300 

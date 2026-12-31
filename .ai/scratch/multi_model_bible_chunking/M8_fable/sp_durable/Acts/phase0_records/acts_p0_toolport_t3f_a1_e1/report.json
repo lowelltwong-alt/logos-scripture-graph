@@ -1,0 +1,631 @@
+{
+ "attempt_id": "acts_p0_toolport_t3f_a1",
+ "execution_id": "acts_p0_toolport_t3f_a1#e1",
+ "model": "claude-opus-5-5",
+ "grader_role": "grader_fallback (OW-25)",
+ "book": "Acts",
+ "inputs_verified": {
+  "count": 33,
+  "all_match": true,
+  "copies_byte_exact": true,
+  "file": "inputs_verified.json",
+  "file_sha256": "b1d4ecd34658651d36d28c0d8f451719078712b9303f063c9c1b6291e5adf0b4"
+ },
+ "spec_sha256": "c70eed4665845b927883724a6be3a183c477d9262b059aa3500cd4573e0e81cf",
+ "baseline_stage": {
+  "residual_count": 0,
+  "sha256": {
+   "check_marks.py": "d70fa7f9640c8bcc306fdf00a5b48962fb46250e8e1b4dca84a13dc0627a0f47",
+   "normalize_greek_in_json.py": "e76c367e515108f4c6cc30d22f41ddd10f6c7fa981bfcfeee09357ad7b9d023f",
+   "run_validator_suite.py": "f7ff5b0c3bfa38278582c618d781a3e2c0a0deff87b86a3257c19c746baf6981",
+   "_test_marks_tools_acts.py": "53acf3eca30fc793c27265ee039ff6608d43b1a98c6a7ea4f39da42415b34e7b"
+  },
+  "note": "stage run 1/4; the adapter exited 0; its stdout was captured by a PowerShell redirect (BOM) and parsed with utf-8-sig, so stage0_report.raw is not an LF artifact; adapter_report.json is the T3F stage's"
+ },
+ "adapter_run": {
+  "command": "python -B OUT\\mirror\\M8\\sp_durable\\Acts\\tools\\_adapt_tools_acts.py --stage OUT\\stage --extra-spec OUT\\spec_t3.py",
+  "residual_count": 0,
+  "files": {
+   "check_marks.py": {
+    "sha256": "d70fa7f9640c8bcc306fdf00a5b48962fb46250e8e1b4dca84a13dc0627a0f47",
+    "adapter_printed_sha16": "d70fa7f9640c8bcc"
+   },
+   "normalize_greek_in_json.py": {
+    "sha256": "e76c367e515108f4c6cc30d22f41ddd10f6c7fa981bfcfeee09357ad7b9d023f",
+    "adapter_printed_sha16": "e76c367e515108f4"
+   },
+   "run_validator_suite.py": {
+    "sha256": "f7ff5b0c3bfa38278582c618d781a3e2c0a0deff87b86a3257c19c746baf6981",
+    "adapter_printed_sha16": "f7ff5b0c3bfa3827"
+   },
+   "_test_marks_tools_acts.py": {
+    "sha256": "6a17faab75cebd5c35f3fe684208c8e55e73751c5b8e2ee73db0f6fc0eb1d4cf",
+    "adapter_printed_sha16": "6a17faab75cebd5c"
+   }
+  },
+  "stage_runs_used": 2,
+  "unchanged_from_baseline": [
+   "check_marks.py",
+   "normalize_greek_in_json.py",
+   "run_validator_suite.py"
+  ]
+ },
+ "substitutions_added": [
+  {
+   "tool": "_test_marks_tools_acts.py",
+   "old_prefix": "for k in sorted(RPM):\\n    cmv(\"RP mid-verse pilcrow\", JL(217, C)",
+   "what": "after the RP mid-verse vectors: ADJ_RP computed by code (RP starts whose next RP-face verse carries an RP start or mid-verse key), a check pinning its measured count (9), and one created exact-verse vector per adjacent start: 'No pilcrow stands at N.' with no span, expecting false_mark_absence_claim",
+   "why": "gap 1: W1 lets the neighbour meet a positive claim at N, so 'every RP start' cannot see N dropped; check_marks' absence arm reads readings(N) only unless an 'after' word is present (check_marks.py lines 878-882), and with no span there is no seam exclusion"
+  },
+  {
+   "tool": "_test_marks_tools_acts.py",
+   "old_prefix": "_spec.loader.exec_module(_cmm)\\n",
+   "what": "after the in-process import of the check_marks under test: 5 isolated loaded-set checks (build_marks fed each pmarks list alone, compared entry by entry, type-pure), 3 per-type checks on the module's own load path (its load_pmarks then build_marks) both ways, 1 type-vocabulary check, 2 MIDVERSE checks",
+   "why": "gap 1: compare every loaded set with pmarks_Acts.json entry by entry, whatever W1 allows; isolation prevents masking (24:10 is both an RP start and an RP mid-verse key)"
+  }
+ ],
+ "logic_changes": [],
+ "adjacent_rp_starts": {
+  "script": "t3f_build.py",
+  "script_sha256": "0858e3075ffbe993bcf261725ab2485ea64e5b8d80b6b67dceaee8987fddb3d4",
+  "rule": "an RP start N (rp_paragraph_starts) whose next verse on the RP face (acts_lib.RP_VERSES order) carries an RP mark (an rp_paragraph_starts or rp_paragraph_midverse key): W1 lets that neighbour meet a claim at N",
+  "n_rp_starts": 100,
+  "count": 9,
+  "verses": [
+   "6:7",
+   "8:25",
+   "12:24",
+   "15:6",
+   "15:12",
+   "20:17",
+   "22:2",
+   "23:11",
+   "28:16"
+  ],
+  "next_is_start": [
+   "6:7",
+   "8:25",
+   "12:24",
+   "22:2",
+   "23:11",
+   "28:16"
+  ],
+  "next_is_midverse_only": [
+   "15:6",
+   "15:12",
+   "20:17"
+  ],
+  "next_of_12_25": "Acts.13.1",
+  "next_of_12_25_has_rp": false
+ },
+ "loaded_set_checks": {
+  "how": "in-process, against TOOLS/check_marks.py (the copy under test, so --tools-dir broken copies are seen); isolated sets catch a loader drop even where another list carries the same key; the load-path checks catch an added or dropped key per type; they do not see a drop made inside main() - the claim-path vectors cover that",
+  "results_on_staged_tools": [
+   {
+    "name": "Acts T3F: the RP starts whose next RP-face verse carries an RP mark, measured by code: 9 (6:7, 8:25, 12:24, 15:6, 15:12, 20:17, 22:2, 23:11, 28:16)",
+    "ok": true
+   },
+   {
+    "name": "Acts T3F loaded set, RP verse-start pilcrows: build_marks reads each of the 100 rp_paragraph_starts entries as RP and nothing else, entry by entry",
+    "ok": true
+   },
+   {
+    "name": "Acts T3F loaded set, RP mid-verse pilcrows: build_marks reads each of the 10 rp_paragraph_midverse entries as RP and nothing else, entry by entry",
+    "ok": true
+   },
+   {
+    "name": "Acts T3F loaded set, WEB paragraph starts: build_marks reads each of the 271 web_paragraph_starts entries as WEB and nothing else, entry by entry",
+    "ok": true
+   },
+   {
+    "name": "Acts T3F loaded set, WEB mid-verse starts: build_marks reads each of the 22 web_paragraph_midverse entries as WEB and nothing else, entry by entry",
+    "ok": true
+   },
+   {
+    "name": "Acts T3F loaded set, SBLGNT sign sites: build_marks reads each of the 677 sbl_variant_sites entries as SBL and nothing else, entry by entry",
+    "ok": true
+   },
+   {
+    "name": "Acts T3F loaded set on the module's own load path (load_pmarks, build_marks), RP: equal to pmarks_Acts.json both ways, entry by entry (109)",
+    "ok": true
+   },
+   {
+    "name": "Acts T3F loaded set on the module's own load path (load_pmarks, build_marks), WEB: equal to pmarks_Acts.json both ways, entry by entry (283)",
+    "ok": true
+   },
+   {
+    "name": "Acts T3F loaded set on the module's own load path (load_pmarks, build_marks), SBL: equal to pmarks_Acts.json both ways, entry by entry (677)",
+    "ok": true
+   },
+   {
+    "name": "Acts T3F loaded set: the module's load carries the types RP, WEB and SBL and no other",
+    "ok": true
+   },
+   {
+    "name": "Acts T3F loaded set: MIDVERSE[RP] equals rp_paragraph_midverse, entry by entry (10)",
+    "ok": true
+   },
+   {
+    "name": "Acts T3F loaded set: MIDVERSE[WEB] equals web_paragraph_midverse, entry by entry (22)",
+    "ok": true
+   }
+  ],
+  "exact_verse_vectors": [
+   "check_marks t3cm_1275 [exact-verse RP start (W1 out of play)] Acts.6.7: false_mark_absence_claim fires",
+   "check_marks t3cm_1276 [exact-verse RP start (W1 out of play)] Acts.8.25: false_mark_absence_claim fires",
+   "check_marks t3cm_1277 [exact-verse RP start (W1 out of play)] Acts.12.24: false_mark_absence_claim fires",
+   "check_marks t3cm_1278 [exact-verse RP start (W1 out of play)] Acts.15.6: false_mark_absence_claim fires",
+   "check_marks t3cm_1279 [exact-verse RP start (W1 out of play)] Acts.15.12: false_mark_absence_claim fires",
+   "check_marks t3cm_1280 [exact-verse RP start (W1 out of play)] Acts.20.17: false_mark_absence_claim fires",
+   "check_marks t3cm_1281 [exact-verse RP start (W1 out of play)] Acts.22.2: false_mark_absence_claim fires",
+   "check_marks t3cm_1282 [exact-verse RP start (W1 out of play)] Acts.23.11: false_mark_absence_claim fires",
+   "check_marks t3cm_1283 [exact-verse RP start (W1 out of play)] Acts.28.16: false_mark_absence_claim fires"
+  ]
+ },
+ "test_run": {
+  "command": "python -B OUT\\mirror\\M8\\sp_durable\\Acts\\tools\\_test_marks_tools_acts.py --manifest OUT\\tmp\\test_manifest.json",
+  "exit": 0,
+  "checks": 1919,
+  "ok": 1919,
+  "failed": 0,
+  "summary_line": {
+   "checks": 1919,
+   "passed": 1919,
+   "failed": 0,
+   "vectors": 1751,
+   "ported": 1672
+  },
+  "tool_sha256": {
+   "check_marks.py": "d70fa7f9640c8bcc306fdf00a5b48962fb46250e8e1b4dca84a13dc0627a0f47",
+   "normalize_greek_in_json.py": "e76c367e515108f4c6cc30d22f41ddd10f6c7fa981bfcfeee09357ad7b9d023f",
+   "run_validator_suite.py": "f7ff5b0c3bfa38278582c618d781a3e2c0a0deff87b86a3257c19c746baf6981",
+   "_test_marks_tools_acts.py": "6a17faab75cebd5c35f3fe684208c8e55e73751c5b8e2ee73db0f6fc0eb1d4cf"
+  }
+ },
+ "broken_copy_runs": [
+  {
+   "copy": "broken/cm_drop_rp_start_12_25/check_marks.py",
+   "fault": "the loader (build_marks) drops the RP start at 12:25",
+   "copy_sha256": "56ef2e0d1086fe367494f08204e7f7bd8791cf17bdd596bca5cddb49079f0f20",
+   "exit": 1,
+   "checks": 1919,
+   "failed": 3,
+   "failed_checks": [
+    "check_marks t3cm_049 [every RP start] Acts.12.25: paragraph_mark_claim silent",
+    "Acts T3F loaded set, RP verse-start pilcrows: build_marks reads each of the 100 rp_paragraph_starts entries as RP and nothing else, entry by entry",
+    "Acts T3F loaded set on the module's own load path (load_pmarks, build_marks), RP: equal to pmarks_Acts.json both ways, entry by entry (109)"
+   ],
+   "failed_t3f_checks": [
+    "Acts T3F loaded set, RP verse-start pilcrows: build_marks reads each of the 100 rp_paragraph_starts entries as RP and nothing else, entry by entry",
+    "Acts T3F loaded set on the module's own load path (load_pmarks, build_marks), RP: equal to pmarks_Acts.json both ways, entry by entry (109)"
+   ]
+  },
+  {
+   "copy": "broken/cm_conflate_web_rp/check_marks.py",
+   "fault": "the loader reads every WEB mark as an RP mark too (types conflated)",
+   "copy_sha256": "87de1b0862dea6efa39b272ebf00f99617bcfcff7b8f0ed5bd408ea8fd735f36",
+   "exit": 1,
+   "checks": 1919,
+   "failed": 178,
+   "failed_checks": [
+    "check_marks t3cm_004 [typed claims] Acts.1.1: paragraph_mark_claim fires",
+    "check_marks t3cm_005 [typed claims] Acts.1.1: paragraph_mark_claim fires",
+    "check_marks t3cm_011 [symmetry] Acts.1.4-Acts.1.8: mark_symmetry_gap silent",
+    "check_marks t3cm_014 [typed absence] Acts.1.8-Acts.1.10: false_mark_absence_claim silent",
+    "check_marks t3cm_014 [typed absence] Acts.1.8-Acts.1.10: mark_symmetry_gap silent",
+    "check_marks t3cm_016 [typed absence] Acts.1.16-Acts.1.20: false_mark_absence_claim silent",
+    "check_marks t3cm_016 [typed absence] Acts.1.16-Acts.1.20: mark_symmetry_gap silent",
+    "check_marks t3cm_1106 [WEB-only start is no RP claim] Acts.1.1: paragraph_mark_claim fires",
+    "check_marks t3cm_1107 [WEB-only start is no RP claim] Acts.1.7: paragraph_mark_claim fires",
+    "check_marks t3cm_1108 [WEB-only start is no RP claim] Acts.1.9: paragraph_mark_claim fires",
+    "check_marks t3cm_1109 [WEB-only start is no RP claim] Acts.1.21: paragraph_mark_claim fires",
+    "check_marks t3cm_1110 [WEB-only start is no RP claim] Acts.1.23: paragraph_mark_claim fires",
+    "check_marks t3cm_1111 [WEB-only start is no RP claim] Acts.2.1: paragraph_mark_claim fires",
+    "check_marks t3cm_1112 [WEB-only start is no RP claim] Acts.2.22: paragraph_mark_claim fires",
+    "check_marks t3cm_1113 [WEB-only start is no RP claim] Acts.2.29: paragraph_mark_claim fires"
+   ],
+   "failed_t3f_checks": [
+    "Acts T3F loaded set, WEB paragraph starts: build_marks reads each of the 271 web_paragraph_starts entries as WEB and nothing else, entry by entry",
+    "Acts T3F loaded set, WEB mid-verse starts: build_marks reads each of the 22 web_paragraph_midverse entries as WEB and nothing else, entry by entry",
+    "Acts T3F loaded set on the module's own load path (load_pmarks, build_marks), RP: equal to pmarks_Acts.json both ways, entry by entry (109)"
+   ]
+  },
+  {
+   "copy": "broken/cm_accept_sbl_28_29/check_marks.py",
+   "fault": "an SBL sign claim naming 28:29 is accepted (SBLGNT prints no 28:29)",
+   "copy_sha256": "4d5cd89dcb65cfe195734b834da739630c946e9c003275584822a4ca8b0c2ddb",
+   "exit": 1,
+   "checks": 1919,
+   "failed": 5,
+   "failed_checks": [
+    "check_marks t3cm_1645 [SBL sign at a non-site] Acts.28.29: paragraph_mark_claim fires",
+    "check_marks t3cm_1651 [SBLGNT does not print the verse] Acts.28.29: paragraph_mark_claim fires",
+    "check_marks t3cm_1651 [SBLGNT does not print the verse] Acts.28.29: a flag note carries 'SBLGNT does not print this verse'",
+    "check_marks t3cm_1691 [Acts zones (empty WEB markers, RP's separate-file verse, SBLGNT gaps and its renumbered 19:41)] Acts.28.29: paragraph_mark_claim fires",
+    "check_marks t3cm_1691 [Acts zones (empty WEB markers, RP's separate-file verse, SBLGNT gaps and its renumbered 19:41)] Acts.28.29: a flag note carries 'SBLGNT does not print this verse'"
+   ],
+   "failed_t3f_checks": []
+  },
+  {
+   "copy": "broken/norm_accept_nfd_only/normalize_greek_in_json.py",
+   "fault": "a run that matches a witness only in its NFC form (an NFD copy) is counted ok, not fixed",
+   "copy_sha256": "b4506f8382825aff65c5188427ec93438c25cad8f6668ceea5a1fefce230bbe0",
+   "exit": 1,
+   "checks": 1919,
+   "failed": 31,
+   "failed_checks": [
+    "normalizer n03 [Acts_rp.txt 1:1, NFD]: ok == 0",
+    "normalizer n03 [Acts_rp.txt 1:1, NFD]: fixed == 1",
+    "normalizer n03 [Acts_rp.txt 1:1, NFD]: ok_sources.fixed_from_rp == 1",
+    "normalizer n10 [Acts_sbl.txt 1:2, NFD (SBLGNT only)]: ok == 0",
+    "normalizer n10 [Acts_sbl.txt 1:2, NFD (SBLGNT only)]: fixed == 1",
+    "normalizer n10 [Acts_sbl.txt 1:2, NFD (SBLGNT only)]: ok_sources.fixed_from_sbl == 1",
+    "normalizer n20 [Acts_rp.txt 24:7, NFD]: ok == 0",
+    "normalizer n20 [Acts_rp.txt 24:7, NFD]: fixed == 1",
+    "normalizer n20 [Acts_rp.txt 24:7, NFD]: ok_sources.fixed_from_rp == 1",
+    "normalizer n22 [Acts_sbl.txt 1:2, NFD]: ok == 0",
+    "normalizer n22 [Acts_sbl.txt 1:2, NFD]: fixed == 1",
+    "normalizer n22 [Acts_sbl.txt 1:2, NFD]: ok_sources.fixed_from_sbl == 1",
+    "normalizer n23 [Acts_rp.txt 1:5 (an rp_sbl_differences verse, RP wording), NFD]: ok == 0",
+    "normalizer n23 [Acts_rp.txt 1:5 (an rp_sbl_differences verse, RP wording), NFD]: fixed == 1",
+    "normalizer n23 [Acts_rp.txt 1:5 (an rp_sbl_differences verse, RP wording), NFD]: ok_sources.fixed_from_rp == 1"
+   ],
+   "failed_t3f_checks": []
+  },
+  {
+   "copy": "broken/cm_drop_adjacent_rp_start_6_7/check_marks.py",
+   "fault": "main() drops only the RP start at 6:7 from the marks it judges claims against (build_marks untouched)",
+   "copy_sha256": "9914ecb123bc2fa5740bc37d18410522ec15b2417dae781c99463cd2b8308488",
+   "exit": 1,
+   "checks": 1919,
+   "failed": 1,
+   "failed_checks": [
+    "check_marks t3cm_1275 [exact-verse RP start (W1 out of play)] Acts.6.7: false_mark_absence_claim fires"
+   ],
+   "failed_t3f_checks": [
+    "check_marks t3cm_1275 [exact-verse RP start (W1 out of play)] Acts.6.7: false_mark_absence_claim fires"
+   ]
+  },
+  {
+   "copy": "broken/cm_drop_adjacent_rp_start_8_25/check_marks.py",
+   "fault": "main() drops only the RP start at 8:25 from the marks it judges claims against (build_marks untouched)",
+   "copy_sha256": "77787695528d03cd998c5ce260339743448ec2b1864206fa4837e2fdde94c70b",
+   "exit": 1,
+   "checks": 1919,
+   "failed": 1,
+   "failed_checks": [
+    "check_marks t3cm_1276 [exact-verse RP start (W1 out of play)] Acts.8.25: false_mark_absence_claim fires"
+   ],
+   "failed_t3f_checks": [
+    "check_marks t3cm_1276 [exact-verse RP start (W1 out of play)] Acts.8.25: false_mark_absence_claim fires"
+   ]
+  },
+  {
+   "copy": "broken/cm_drop_adjacent_rp_start_12_24/check_marks.py",
+   "fault": "main() drops only the RP start at 12:24 from the marks it judges claims against (build_marks untouched)",
+   "copy_sha256": "b72004815e06c407c54c71633552863293838c60cfb2f6e0bf4b8862906c2ef2",
+   "exit": 1,
+   "checks": 1919,
+   "failed": 1,
+   "failed_checks": [
+    "check_marks t3cm_1277 [exact-verse RP start (W1 out of play)] Acts.12.24: false_mark_absence_claim fires"
+   ],
+   "failed_t3f_checks": [
+    "check_marks t3cm_1277 [exact-verse RP start (W1 out of play)] Acts.12.24: false_mark_absence_claim fires"
+   ]
+  },
+  {
+   "copy": "broken/cm_drop_adjacent_rp_start_15_6/check_marks.py",
+   "fault": "main() drops only the RP start at 15:6 from the marks it judges claims against (build_marks untouched)",
+   "copy_sha256": "14977f1fcd504848ebb4b506efc432141d4872545a755014a8dccf0565d06c6c",
+   "exit": 1,
+   "checks": 1919,
+   "failed": 1,
+   "failed_checks": [
+    "check_marks t3cm_1278 [exact-verse RP start (W1 out of play)] Acts.15.6: false_mark_absence_claim fires"
+   ],
+   "failed_t3f_checks": [
+    "check_marks t3cm_1278 [exact-verse RP start (W1 out of play)] Acts.15.6: false_mark_absence_claim fires"
+   ]
+  },
+  {
+   "copy": "broken/cm_drop_adjacent_rp_start_15_12/check_marks.py",
+   "fault": "main() drops only the RP start at 15:12 from the marks it judges claims against (build_marks untouched)",
+   "copy_sha256": "fa95e3dd031cb034e896be397d1f9a896cd7e8d109f7c8e2530301013ed80940",
+   "exit": 1,
+   "checks": 1919,
+   "failed": 1,
+   "failed_checks": [
+    "check_marks t3cm_1279 [exact-verse RP start (W1 out of play)] Acts.15.12: false_mark_absence_claim fires"
+   ],
+   "failed_t3f_checks": [
+    "check_marks t3cm_1279 [exact-verse RP start (W1 out of play)] Acts.15.12: false_mark_absence_claim fires"
+   ]
+  },
+  {
+   "copy": "broken/cm_drop_adjacent_rp_start_20_17/check_marks.py",
+   "fault": "main() drops only the RP start at 20:17 from the marks it judges claims against (build_marks untouched)",
+   "copy_sha256": "c62507bb47e0e244546bb93dda2ede8590124290c6a35db91abd53f37c0c9503",
+   "exit": 1,
+   "checks": 1919,
+   "failed": 1,
+   "failed_checks": [
+    "check_marks t3cm_1280 [exact-verse RP start (W1 out of play)] Acts.20.17: false_mark_absence_claim fires"
+   ],
+   "failed_t3f_checks": [
+    "check_marks t3cm_1280 [exact-verse RP start (W1 out of play)] Acts.20.17: false_mark_absence_claim fires"
+   ]
+  },
+  {
+   "copy": "broken/cm_drop_adjacent_rp_start_22_2/check_marks.py",
+   "fault": "main() drops only the RP start at 22:2 from the marks it judges claims against (build_marks untouched)",
+   "copy_sha256": "6751455f59e3e7843707d2a23959ba3a3b71c85d3b4cfac0d829480007d414f7",
+   "exit": 1,
+   "checks": 1919,
+   "failed": 1,
+   "failed_checks": [
+    "check_marks t3cm_1281 [exact-verse RP start (W1 out of play)] Acts.22.2: false_mark_absence_claim fires"
+   ],
+   "failed_t3f_checks": [
+    "check_marks t3cm_1281 [exact-verse RP start (W1 out of play)] Acts.22.2: false_mark_absence_claim fires"
+   ]
+  },
+  {
+   "copy": "broken/cm_drop_adjacent_rp_start_23_11/check_marks.py",
+   "fault": "main() drops only the RP start at 23:11 from the marks it judges claims against (build_marks untouched)",
+   "copy_sha256": "bb4eae256e32d0b838ea1c66b961e10e4bfaaed3e6b034a8989f53db649c78c0",
+   "exit": 1,
+   "checks": 1919,
+   "failed": 1,
+   "failed_checks": [
+    "check_marks t3cm_1282 [exact-verse RP start (W1 out of play)] Acts.23.11: false_mark_absence_claim fires"
+   ],
+   "failed_t3f_checks": [
+    "check_marks t3cm_1282 [exact-verse RP start (W1 out of play)] Acts.23.11: false_mark_absence_claim fires"
+   ]
+  },
+  {
+   "copy": "broken/cm_drop_adjacent_rp_start_28_16/check_marks.py",
+   "fault": "main() drops only the RP start at 28:16 from the marks it judges claims against (build_marks untouched)",
+   "copy_sha256": "69434b9539d40ad09a47e435603163bffe982314f934508f6555e4d270f03ed0",
+   "exit": 1,
+   "checks": 1919,
+   "failed": 1,
+   "failed_checks": [
+    "check_marks t3cm_1283 [exact-verse RP start (W1 out of play)] Acts.28.16: false_mark_absence_claim fires"
+   ],
+   "failed_t3f_checks": [
+    "check_marks t3cm_1283 [exact-verse RP start (W1 out of play)] Acts.28.16: false_mark_absence_claim fires"
+   ]
+  }
+ ],
+ "suite_run": {
+  "command": "python -B OUT\\mirror\\M8\\sp_durable\\Acts\\tools\\run_validator_suite.py OUT\\tmp\\suite\\rows.jsonl",
+  "rows": [
+   {
+    "decision_id": "T3F-S1",
+    "span": "Acts.9.10-Acts.9.20",
+    "boundary_rationale": "Synthetic row for the T3F suite run; it quotes no witness text.",
+    "boundary_evidence_refs": [
+     "rp:Acts.9.10 [WARRANT-onset:near] onset of the synthetic unit",
+     "rp:Acts.9.20 [WARRANT-close:near] close of the synthetic unit"
+    ]
+   },
+   {
+    "decision_id": "T3F-S2",
+    "span": "Acts.28.25-Acts.28.31",
+    "boundary_rationale": "Synthetic row for the T3F suite run; it quotes no witness text.",
+    "boundary_evidence_refs": [
+     "rp:Acts.28.25 [WARRANT-onset:near] onset of the synthetic unit"
+    ]
+   }
+  ],
+  "suite_exit": 1,
+  "summary": {
+   "hard_status": "RED",
+   "nfd_hard_e01": false,
+   "triage_flags": 3,
+   "dead_members": [
+    "citation_sweep"
+   ],
+   "worklists": {
+    "refs_mirror": 0,
+    "refs_mirror_listed": 0,
+    "refs_mirror_reconciled": true
+   }
+  },
+  "members": {
+   "citation_sweep": {
+    "one_json_object": false,
+    "status": "ERROR",
+    "exit": 2,
+    "flag_count": null,
+    "entries_read": null,
+    "error_tail": "open file 'C:\\\\Users\\\\lowel\\\\AppData\\\\Local\\\\Temp\\\\claude\\\\s\\\\390119292798\\\\scratchpad\\\\acts_p0\\\\lane_T3F\\\\mirror\\\\M8\\\\sp_durable\\\\Acts\\\\tools\\\\citation_sweep.py': [Errno 2] No such file or directory\n"
+   },
+   "greek_normalize_dryrun": {
+    "one_json_object": true,
+    "status": null,
+    "exit": null,
+    "flag_count": null,
+    "entries_read": null,
+    "error_tail": null
+   },
+   "web_quotes": {
+    "one_json_object": true,
+    "status": "GREEN",
+    "exit": 0,
+    "flag_count": 0,
+    "entries_read": null,
+    "error_tail": null
+   },
+   "refs_mirror": {
+    "one_json_object": true,
+    "status": "GREEN",
+    "exit": 0,
+    "flag_count": null,
+    "entries_read": null,
+    "error_tail": null
+   },
+   "mark_symmetry": {
+    "one_json_object": true,
+    "status": "FLAGS",
+    "exit": 1,
+    "flag_count": 3,
+    "entries_read": null,
+    "error_tail": null
+   },
+   "universals": {
+    "one_json_object": true,
+    "status": "GREEN",
+    "exit": 0,
+    "flag_count": 0,
+    "entries_read": null,
+    "error_tail": null
+   },
+   "ngram7": {
+    "one_json_object": true,
+    "status": "GREEN",
+    "exit": 0,
+    "flag_count": null,
+    "entries_read": null,
+    "error_tail": null
+   },
+   "cap_sweep": {
+    "one_json_object": true,
+    "status": "GREEN",
+    "exit": 0,
+    "flag_count": null,
+    "entries_read": null,
+    "error_tail": null
+   },
+   "register": {
+    "one_json_object": true,
+    "status": "GREEN",
+    "exit": 0,
+    "flag_count": 0,
+    "entries_read": null,
+    "error_tail": null
+   },
+   "role_tokens": {
+    "one_json_object": true,
+    "status": "GREEN",
+    "exit": 0,
+    "flag_count": 0,
+    "entries_read": 3,
+    "error_tail": null
+   },
+   "placeholders": {
+    "one_json_object": true,
+    "status": "GREEN",
+    "exit": 0,
+    "flag_count": null,
+    "entries_read": null,
+    "error_tail": null
+   }
+  },
+  "all_but_citation_sweep_one_object": true,
+  "citation_sweep_dead": true,
+  "report_file": "tmp/suite/rows.jsonl.validator_report.json (written by the suite itself)",
+  "member_write_sites": {
+   "check_web_quotes.py": [
+    "236: p.write_text(json.dumps({\"decision_id\": \"P01-001\", \"device_notes\": text}, ensure_ascii=False) + \"\\n\", encoding"
+   ],
+   "check_refs_mirror.py": [],
+   "check_universals.py": [
+    "215: p.write_text(json.dumps({\"x\": strings}), encoding=\"utf-8\")"
+   ],
+   "ngram7.py": [],
+   "cap_sweep.py": [],
+   "check_register.py": [],
+   "check_role_tokens.py": [],
+   "check_placeholders.py": [],
+   "check_marks.py": [],
+   "normalize_greek_in_json.py": [
+    "190: p.write_text(\"\\n\".join(json.dumps(r, ensure_ascii=False) for r in new) + \"\\n\",",
+    "193: p.write_text(json.dumps(new, indent=1, ensure_ascii=False), encoding=\"utf-8\", newline=\"\\n\")"
+   ],
+   "run_validator_suite.py": [
+    "154: out_path.write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding=\"utf-8\")"
+   ]
+  }
+ },
+ "for_fable_end_review": [],
+ "adapter_findings": [
+  {
+   "finding": "E-73 hazard: _test_marks_tools_acts.py writes --manifest with Path.write_text(...) and no newline='\\n' (staged line 920), and run_validator_suite.py writes its report the same way (line 154); on Windows both carry CRLF",
+   "evidence": {
+    "tmp/test_manifest.json_crlf": 24959,
+    "tmp/suite/rows.jsonl.validator_report.json_crlf": 234
+   },
+   "action": "not changed (an output-encoding fix is a behaviour change this round did not order); this lane re-emitted LF copies of what it needed (test_run.json, suite_run.json); the likely cause of the earlier lane's CRLF manifests"
+  },
+  {
+   "finding": "before T3F, the test could not see any of the 9 adjacent RP starts dropped inside main(): each adjacent broken copy fails exactly one check, its own new exact-verse vector",
+   "evidence": "broken_copy_runs.json"
+  },
+  {
+   "finding": "inherent: a drop of the RP start at 24:10 inside main() changes no observable verdict (24:10 is also an RP mid-verse key, read as RP at the same key); only the isolated loader check sees a loader-level drop there",
+   "evidence": "check_marks.build_marks lines 138-141"
+  },
+  {
+   "finding": "WEB-side adjacency, measured for the record (outside this round's vector scope): WEB starts on the WEB face whose next WEB-face verse carries a WEB mark",
+   "count": 66,
+   "first": [
+    "1:6",
+    "2:36",
+    "2:37",
+    "4:31",
+    "5:9",
+    "5:42",
+    "6:7",
+    "7:1",
+    "8:24",
+    "8:25",
+    "8:26",
+    "8:29"
+   ],
+   "web_start_and_midverse_shared_keys": 10
+  }
+ ],
+ "e19_selfreport": "I ran no listing and no glob: no ls/dir/Get-ChildItem, no Glob tool, no Grep glob or type filter, no shell wildcard, no existence check. Every path was opened by its exact name; Grep was used once inside one named file (WORKSPACE_LIFECYCLE.md), and my scripts searched inside named files only.",
+ "tool_calls_used": 37,
+ "what_i_did_not_check": [
+  "check_brief_vs_suite.py --selftest (not in this round's steps)",
+  "the OW-48 ledger range 4165-4224 (its digest was verified; the text was not read)",
+  "WINDOWS_ADAPTER.md and ACTIVE_WORKTREES.yaml (WORKSPACE_LIFECYCLE.md lines 18-47 read: its preflight targets git clones, worktrees, branches and build roots; this lane ran no git and created only directories under the brief's OUT in the session scratchpad)",
+  "claim-path exact-verse vectors for WEB starts, WEB mid-verse marks and SBL sites (the loader-level loaded-set checks cover a loader drop for every set)",
+  "the write sites listed in suite_run.member_write_sites (check_web_quotes 236, check_universals 215 look like selftest paths; the suite run wrote only its report beside the rows, under OUT/tmp)",
+  "the earlier lane's 18 logic changes and five grade or class questions (no vector of mine fails on the staged tools, so no evidence against any)"
+ ],
+ "limit": {
+  "stage_runs": "2 of 4",
+  "verification_runs": "3 of 4 (test, broken copies, suite); spare unused",
+  "tool_calls": "about 37 of about 40"
+ },
+ "continuation": {
+  "status": "ready_for_final_check",
+  "accepted": false,
+  "next_cursor": null,
+  "pending_checks": [],
+  "completed_units": {
+   "inputs_verified.json": "b1d4ecd34658651d36d28c0d8f451719078712b9303f063c9c1b6291e5adf0b4",
+   "baseline_stage.json": "a6f84abb5d11a3985e0f4a5148d8928db6fa2dbff9e4bff11c0e9da78d050aad",
+   "spec_t3.py": "c70eed4665845b927883724a6be3a183c477d9262b059aa3500cd4573e0e81cf",
+   "adapter_report.json": "bbd7f8021fc623df271aceb85196e755a397a2f77c18c4abed84e1e72bd7ca16",
+   "adjacent_rp_starts.json": "e414587072ca6e9f800931045ad04e5195db8aed3b5f2ec00f60e4c85c4728e1",
+   "mirror_install.json": "a10f5054374bfec8218f9723a616e3e061a5594b17a5f15c92e1cc176654ceed",
+   "test_run.json": "cf2ff8d9fc2a21ca4b56e764cb7c24423a6bc3b79dd7accb87155282dcee2e90",
+   "broken_copy_runs.json": "24d7c9e37d2dd5a40d6b0d9588d84bc643f44cf148038bb3280b9fef5d527a5b",
+   "suite_run.json": "31a0ca073f306f7e817f5f9603378d672ce9539b3305c2c40eca6e2d3e4ee011"
+  }
+ },
+ "retained_temp_paths": [
+  "tmp (test and broken-copy manifests as the test wrote them, CRLF; the suite's rows and report)",
+  "stage0",
+  "stage",
+  "broken",
+  "mirror"
+ ],
+ "output_sha256": "93dae918cd75ba279fcaf0d991a625f53c5d3c1d1eeba9f52ee8b60b801674d6"
+}

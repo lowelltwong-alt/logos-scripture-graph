@@ -1,0 +1,14 @@
+
+# Orchestrator amendment 2026-12-09 (after T3F): two text-mode writes emitted CRLF on Windows (T3F measured 24959 CRLF
+# in the test manifest and 234 in a suite report). LF on every platform (E-73); no other change.
+SUBS['run_validator_suite.py'] = list(SUBS.get('run_validator_suite.py', [])) + [
+    ('out_path.write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8")',
+     'out_path.write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8", newline="\\n")',
+     1),
+]
+SUBS['_test_marks_tools_acts.py'] = list(SUBS['_test_marks_tools_acts.py']) + [
+    ('"predecessor_figures": figures, "results": RESULTS}, ensure_ascii=False, indent=1), encoding="utf-8")',
+     '"predecessor_figures": figures, "results": RESULTS}, ensure_ascii=False, indent=1), encoding="utf-8",\n'
+     '        newline="\\n")',
+     1),
+]

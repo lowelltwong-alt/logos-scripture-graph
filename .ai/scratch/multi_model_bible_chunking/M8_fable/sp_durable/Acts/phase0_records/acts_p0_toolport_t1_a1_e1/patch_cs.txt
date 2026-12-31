@@ -1,0 +1,455 @@
+@@@ L 2-60
+"""Acts citation sweep + dual-cite arithmetic checker (deterministic Tier-0).
+
+Ported from Romans' citation_sweep.py by _adapt_tools_acts.py with the extra spec of lane T1 (acts_p0_toolport_t1_a1#e1,
+claude-opus-5-5, grader_fallback (OW-25)). Every Acts fact below was MEASURED on the pinned Phase-0 files and is
+asserted by _test_tools_acts.py.
+
+NUMBERING. Three ref spaces, each an explicit verse set from acts_lib, never a 1..last-number range: web:
+(Acts_web_clean.txt, WEB_VERSES, 1004 verses), rp: (Robinson-Pierpont, Acts_rp.txt, RP_VERSES, 1005) and sbl: (SBLGNT,
+Acts_sbl.txt, SBL_VERSES, 1002), in 28 chapters. web_greek_offset_map.json records ref_offset_zero_throughout: true and
+identity_throughout: false: no verse moves, but 9 zones of five kinds part the faces at seven verses - 8:37 and 15:34
+(web_empty_marker: WEB prints a verse marker carrying only a footnote and no witness prints a verse there, so a ref to
+either is out of range on every face); 24:7 (web_empty_marker, absent_in_sbl and rp_separate_file_only: WEB prints an
+empty marker, SBLGNT prints nothing, and RP prints it only in its separate file, which greek_lib merges into the RP
+text, so rp: 24:7 is a verse and web: and sbl: 24:7 are not); 24:6 and 24:8 (rp_alternate_file_differs: RP's separate
+file prints its own text of them; the RP face keeps the main file's); 28:29 (absent_in_sbl); and 19:41
+(sbl_renumbered: SBLGNT prints these words at the end of its 19:40 and has no 19:41). The zone set is computed from
+acts_lib (WEB_EMPTY | SBL_ABSENT | RP_SEPARATE_ONLY | RP_SEPARATE_DIFFERS | the SBL_RENUMBERED keys), never typed, and
+SBLGNT's 19:40 is its one host verse (the SBL_RENUMBERED values). web_pairs_in_offset_zone and
+greek_pairs_in_offset_zone test set membership only and never call the crosswalk; the sbl: predicate also counts the
+host verse. What a zone means to their one caller, the zone-disclosure arm: a ref that starts or ends at a zone verse
+its face prints, with no dual cite or qualifier, is listed under zone_ref_warns (WARN), never RED, because the offset
+is zero and a dual cite would mostly restate the same numbers; a zone verse its face does not print is RED before the
+predicate is asked (out of range, or the SBLGNT face arm). Dual cites are checked through the range-guarded crosswalk:
+`web:Acts.a.b = rp:Acts.c.d` must equal acts_lib.web_to_greek; `web:Acts.a.b = sbl:Acts.c.d` and the `(SBL n:m)`
+qualifier must equal acts_lib.sbl_ref, the SBLGNT verse that carries the WEB verse's words, so WEB 19:41 pairs with
+SBLGNT 19:40 and `= sbl:` 19:41 is RED; `rp:`/`sbl:Acts.a.b = web:Acts.c.d` and `(WEB n:m)` must equal
+acts_lib.greek_to_web, and RP 24:7 has no WEB verse, so any WEB pairing of it is RED. A dual cite or qualifier naming a
+verse its witness does not print is RED (8:37, 15:34, web: 24:7, sbl: 19:41, 24:7 and 28:29).
+
+ARMS (RED unless marked WARN):
+- REFS: the grammar `(web|rp|sbl):Acts.C.V[-...]`, the X-X span form, chapter and verse membership per space, verse 0,
+  the range end, the SBLGNT face arm (an sbl: ref that starts or ends at a verse SBLGNT does not print), the dual
+  arithmetic and the zone-disclosure arm (WARN, zone_ref_warns).
+- CROSS (E-23): every witness other than RP and SBLGNT is cross-tradition metadata - the Western text and Codex Bezae,
+  the papyri (by number, the Acts papyri among them, or by the papyrus symbol), the uncials by name, symbol or
+  Gregory-Aland number, the minuscules and manuscripts in general, the fathers' citations, the ancient versions, other
+  critical editions (NA28, Westcott-Hort, the Textus Receptus) and the Septuagint (Swete is reference-only, OW-35), and
+  claims about what other witnesses print (at 8:37, 15:34, 24:6b-8a or 28:29), the eunuch's confession and the decree's
+  golden-rule form. They may stand in prose, never in boundary_evidence_refs. RP and SBLGNT never match; nor does any
+  Acts verse text, any dotted Acts.C.V ref or any bare C:V number.
+- GREEK QUOTE BINDING: every Greek run of three or more letters binds to the nearest rp:/sbl: ref in its own field
+  (in a ref entry: to that entry's own ref) and is collated with acts_lib.collate against THAT ref's own witness, over
+  the verses that witness prints in the ref (an rp: range across 24:6-8 includes RP's merged 24:7). A web: ref never
+  binds a Greek quote, and a Greek run with no rp:/sbl: ref in its field is RED. THE TIER RULE: byte is required. An
+  nfc-tier match is an NFD copy of the witness bytes (nfd_degraded, listed). accent_stripped, skeleton and none are
+  RED: a quote may not stand for a stronger tier than it collates at. Against sbl: a quote may carry the SBLGNT
+  critical signs (it then collates at byte) or omit them; a sign-free quote that is byte-true against the verse with its
+  signs removed is accepted and listed under sbl_sigla_stripped. A quote bound to rp: 24:7 collates against RP's merged
+  separate-file text; an sbl: binding whose every verse SBLGNT does not print (19:41, 24:7, 28:29) cannot bind and is
+  RED; the words of 19:41 bound to sbl: 19:40 bind at byte in SBLGNT's own form and only at skeleton in RP's. No Acts
+  witness carries a double bracket (0 in all three files), so the predecessor's double-bracket handling has no instance
+  here; GREEK_QUOTE still leaves the brackets out of a run (lineage, inert).
+- HEBREW CLAIM ARMS are fabrication classes. No Acts witness carries a Hebrew letter (0 in Acts_rp.txt, Acts_sbl.txt
+  and Acts_web_clean.txt) or any Masoretic device, so the inherited site sets and inventories are EMPTY and every
+  positive claim in a ref annotation is RED, while every denial (the inherited negation logic, unchanged) passes. A
+  Hebrew run inside a ref entry is RED. A Semitic word in Greek letters or in English (Akeldama at 1:19, Tabitha at
+  9:36) triggers no arm.
+- DEVICE arm: every <FAMILY>_PAIRS and <FAMILY>_SBL_ONLY_PAIRS set and DEVICE_NO_ONSET are read at run time from
+  ../acts_device_inventory.json citation_sweep_constants (face WEB, equal to RP verse for verse; SBLGNT lacks 28:29 and
+  prints 19:41's words in its 19:40). DEVICE_NO_ONSET is empty, so the onset arm never fires. The armed families are
+  the inventory's measured-clean candidates (DEVICE_CLAIM_FAMILIES), each keyed on its members' closed Greek formulae
+  as the inventory's formulae record them (and VISION also on its transliteration), never on an English word: a claim
+  naming a verse outside that family's _PAIRS is RED, in a ref annotation and in prose; a denial passes. Romans'
+  claim arms are removed: none of their forms is an Acts family (consumer_keys_absent_in_acts).
+- WEB FOOTNOTE QUOTE (WARN): a curly-quoted WEB span near a web: ref that falls in a WEB footnote verse
+  (pmarks_Acts.json web_footnote_verses, 60 keys, the three empty markers among them, which no web: ref can name), in
+  a row that discloses no footnote anywhere.
+- PROSE dual-pair arithmetic (reported apart from problems, as inherited; an sbl: pair is judged by acts_lib.sbl_ref).
+Usage: citation_sweep.py ROWS (.jsonl, a JSON array or {"decisions": [...]}).
+"""
+@@@ END
+@@@ L 70-71
+from acts_lib import (RP_SEPARATE_DIFFERS, RP_SEPARATE_ONLY, RP_VERSES, SBL_ABSENT, SBL_RENUMBERED, SBL_VERSES, SIGLA,
+                      WEB_EMPTY, WEB_VERSES, collate, greek_to_web, load_pmarks, load_witnesses, sbl_prints, sbl_ref,
+                      web_quote_found, web_to_greek)
+@@@ END
+@@@ L 78-112
+# E-23 / OW-35: cross-tradition witnesses are prose-only metadata. For Acts (T1 logic change, re-pointed from the
+# predecessor's set): every witness other than RP and SBLGNT. Kept from the predecessor: the papyri by number (its list)
+# and by the papyrus symbol, the uncials by name, symbol or Gregory-Aland number, the minuscules, the fathers named
+# there (Marcion, Origen, Rufinus), the versions, other critical editions (the Textus Receptus also as TR) and the
+# Septuagint (Swete is reference-only) with the other sources of the book's scripture quotations. Added for Acts: the
+# Acts papyri (P8, P29, P33, P38, P41, P48, P50, P53, P56, P57, P74, P91, P112, P127), the uncials Laudianus (08) and
+# Mutinensis (014), manuscripts in general, the fathers Irenaeus, Chrysostom and Ephrem, the versions Harclean, Middle
+# Egyptian (Glazier) and Gigas, the edition of Boismard and Lamouille, named text-types ("the Western text", "the
+# Alexandrian witnesses"), what other witnesses print ("some witnesses add", "other manuscripts"), the eunuch's
+# confession (8:37, printed by no witness here) and the decree's golden-rule form. Dropped: the predecessor's placement
+# patterns for its closing doxology and its chapter-form names, which have no Acts instance and fired on Acts' own
+# numbers (16:26) and on ordinary prose about the letters in Acts ("at the end of the letter"). No single capital
+# letter matches; the two Greek sigla capitals match only standing alone. RP (Byzantine Textform) and SBLGNT never
+# match; nor does an Acts verse text, a dotted Acts.C.V ref or a bare C:V number.
+CROSS = re.compile(
+    r"\bLXX\b|\bSeptuagint\b|\bOld Greek\b|\bSwete\b|\bRahlfs\b|\bG(?:ö|oe?)ttingen\b"
+    r"|\bpapyr(?:us|i)\b|\U0001d513\s?\d|\bP(?:2|5|6|8|10|22|26|27|28|29|31|33|36|38|39|40|41|44|45|46|48|50|52|53|55"
+    r"|56|57|59|60|61|63|66|74|75|76|80|84|90|91|93|94|95|99|106|107|108|109|112|113|118|119|120|121|122|127)\b(?!-\d)"
+    r"|\b(?:majuscules?|minuscules?|uncials?|codex|codices|manuscripts?)\b"
+    r"|\b(?:Sinaiticus|Alexandrinus|Vaticanus|Ephraemi|Bezae|Laudianus|Mutinensis|Claromontanus|Augiensis|Boernerianus"
+    r"|Mosquensis|Angelicus|Porphyrianus|Lavrensis|Washingtonianus|Freer|Koridethi|Regius|Borgianus|Sangallensis"
+    r"|Cyprius|Basilensis|Chester\s+Beatty)\b|ℵ|א|(?<![\w.:-])[ΘΨ](?!\w)"
+    r"|(?<![\w.:-])0(?:1|2|3|4|5|6|8|10|12|14|18|19|20|25|29|32|38|44|48|70|83|86|91|109|141|162|172|209|210|219|220"
+    r"|221|233|250|260|285|290)\b"
+    r"|\bf\s?(?:1|13)\b|ƒ\s?(?:1|13)\b|\bfamil(?:y|ies)\s+(?:1|13)\b|\bFerrar\b"
+    r"|\b(?:Vulgate|Old Latin|Itala|Peshitta|Syriac|Harklean|Harclean|Curetonian|Coptic|Sahidic|Bohairic|Achmimic"
+    r"|Middle\s+Egyptian|Glazier|Gigas|Gothic|Armenian|Ethiopic|Georgian|Diatessaron)\b"
+    r"|\bMarcion(?:'s|ite)?\b|\bOrigen(?:'s)?\b|\bRufinus\b|\bIrenaeus\b|\bChrysostom\b|\bEphra?em\b"
+    r"|\bNA2[5-8]\b|\bUBS[345]?\b|\bTHGNT\b|\bTyndale House\b|\bECM\b|\bWestcott\b|\bHort\b|\bTischendorf\b"
+    r"|\bTregelles\b|\bTextus Receptus\b|\bTR\b|\bScrivener\b|\bStephanus\b|\bNestle\b|\bvon Soden\b|\bHodges\b"
+    r"|\bFarstad\b|\bBoismard\b|\bLamouille\b|\bMasoretic\b|\bTargums?\b|\bDSS\b|\bQumran\b"
+    r"|\b(?:Western|Alexandrian|Caesarean|Egyptian)\s+(?:texts?|readings?|witness(?:es)?|recension|version|additions?"
+    r"|forms?|traditions?|text-type)\b"
+    r"|\b(?:some|other|later|several|many|most|a\s+few)\s+(?:witnesses|manuscripts|mss|copies|authorities)\s+"
+    r"(?:print|read|add|omit|insert|include|lack|attest|carry|have|give|supply|place)\w*\b"
+    r"|\beunuch'?s\s+confession\b|\bgolden\s+rule\b",
+    re.I)
+@@@ END
+@@@ L 274-289
+def _range_items(text, lo, hi):
+    """Each C:V or C.V number in text[lo:hi] as a list of (chapter, verse) pairs; a written range counts as all its verses.
+    Acts T1 logic change: a range's verses are the WEB verses inside it (acts_lib WEB_VERSES), stepping over the empty
+    markers 8:37, 15:34 and 24:7; the predecessor stepped through 1..its per-chapter number, which in Acts would name
+    those markers as verses. A single number is kept as written (a claim at 8:37 names no verse and meets no member)."""
+    items = []
+    for m in RANGE_NUM.finditer(text, lo, hi):
+        c1, v1 = int(m.group(1)), int(m.group(2))
+        if m.group(4):
+            c2, v2 = (int(m.group(3)) if m.group(3) else c1), int(m.group(4))
+            pairs = [p for p in sorted(WEB_VERSES) if (c1, v1) <= p <= (c2, v2)][:80]
+            if pairs:
+                items.append(pairs)
+                continue
+        items.append([(c1, v1)])
+    return items
+@@@ END
+@@@ L 322-350
+# DEVICE arm. Every constant is READ AT RUN TIME from the pinned inventory ../acts_device_inventory.json,
+# citation_sweep_constants (face WEB, equal to RP verse for verse; SBLGNT prints no 28:29 and prints 19:41's words in
+# its 19:40), and section 7 of _test_tools_acts.py asserts each against that file. The offset is zero, so one set
+# serves web:, rp: and sbl: wherever the face prints the verse; the one family with a pair at a zone verse is
+# NARRATIVE_TRANSITION (19:41, the inventory's zone_hits), a family with no claim arm.
+INVENTORY = TOOLS.parent / "acts_device_inventory.json"
+_INV = json.loads(INVENTORY.read_text(encoding="utf-8"))
+_CSC = _INV["citation_sweep_constants"]
+
+
+def _pairset(key):
+    return frozenset(tuple(p) for p in _CSC[key])
+
+
+# The families: every *_PAIRS key that is not an _SBL_ONLY_PAIRS or a _PA_PAIRS companion (section 7 reads their
+# number from the inventory). zone_hits and rp_separate_file_hits do not end in _PAIRS, so they are no family.
+DEVICE_FAMILIES = tuple(sorted(k[:-6] for k in _CSC if k.endswith("_PAIRS")
+                               and not k.endswith("_SBL_ONLY_PAIRS") and not k.endswith("_PA_PAIRS")))
+PAIRSETS = {k: _pairset(k) for k in _CSC if k.endswith("_PAIRS")}   # every *_PAIRS key, read at run time
+DEVICE_PAIRS = {fam: _pairset(fam + "_PAIRS") for fam in DEVICE_FAMILIES}
+# The companions. <FAMILY>_SBL_ONLY_PAIRS (the form stands in SBLGNT only) is read and exposed for the test and for
+# consumers, and never widens a claim arm: a claim is judged against <FAMILY>_PAIRS alone. The inventory holds one
+# non-empty set, NARRATIVE_TRANSITION_SBL_ONLY_PAIRS (where RP and SBLGNT disagree), and NARRATIVE_TRANSITION carries no
+# claim arm; section 7 asserts every set exactly and that no armed family has one, so a change to the inventory
+# re-opens the decision instead of silently widening an arm. <FAMILY>_PA_PAIRS is read when present; Acts has none.
+DEVICE_SBL_ONLY_PAIRS = {fam: _pairset(fam + "_SBL_ONLY_PAIRS") for fam in DEVICE_FAMILIES
+                         if fam + "_SBL_ONLY_PAIRS" in _CSC}
+DEVICE_PA_PAIRS = {fam: _pairset(fam + "_PA_PAIRS") for fam in DEVICE_FAMILIES if fam + "_PA_PAIRS" in _CSC}
+DEVICE_NO_ONSET = _pairset("DEVICE_NO_ONSET")   # EMPTY: no Acts ruling restricts onsets (DEVICE_NO_ONSET_statement)
+@@@ END
+@@@ L 388-416
+# Which families carry a claim arm (T1 logic change), decided per family on the inventory's claim_arm_evidence and on
+# this port's own measurement, which section 7 asserts. Armed: the two families of claim_arm_candidates_measured_clean,
+# RESURRECTION_KERYGMA and VISION (closed_formula_clean: no RP/SBLGNT disagreement, no SBLGNT-only pair, no pair in a
+# zone, WEB trigger verses equal to the pairs). Each is keyed on the closed Greek formulae of its members, read at run
+# time from the inventory's formulae (each member's pattern, words joined by any non-word run), whose verses in RP and in
+# SBLGNT are exactly its _PAIRS; a member with a constraint would need more than a pattern, so the arm refuses to load.
+# VISION also matches its scholarly transliteration (en horamati), a closed foreign phrase that English prose does not
+# use otherwise. No arm is keyed on an English word: 'God raised' and 'in a vision' are ordinary English that a row may
+# use without claiming the formula (God raised Jesus at 5:30 too, in other words). The other eight families stay
+# constants only, each for the inventory's own evidence: GROWTH_NOTICE (19:20), SUMMARY_NOTICE (9:31), SPIRIT_FILLING
+# (4:31) and ANGEL (7:30, 27:23) carry an RP/SBLGNT disagreement; NARRATIVE_TRANSITION carries disagreements, three
+# SBLGNT-only pairs and a pair at the zone verse 19:41; SPEECH_ADDRESS ('Brothers'), CITATION ('it is written') and
+# WITNESS ('witnesses') have ordinary English triggers, and their WEB trigger verses differ from their pairs. A device
+# claim at a zone verse (19:40-41, 24:6-8, 28:29) names a verse outside every armed family's pairs, so it is RED; an
+# sbl: ref at 19:41, 24:7 or 28:29 is RED as a ref before any claim in it is read. Romans' eight claim arms are removed
+# by substitution: their forms stand in no Acts family (consumer_keys_absent_in_acts), so a Romans-family claim meets no
+# arm here.
+DEVICE_CLAIM_ARMED = ("RESURRECTION_KERYGMA", "VISION")
+DEVICE_CLAIM_LABELS = {"RESURRECTION_KERYGMA": "resurrection-kerygma formula", "VISION": "en horamati"}
+DEVICE_CLAIM_TRANSLIT = {"VISION": r"\ben[\s-]+horamati\b"}
+
+
+def _family_rx(fam):
+    """The claim trigger of an armed family, built from the inventory's formulae for its members."""
+    alts = []
+    for member in _CSC["family_members"][fam]:
+        f = _INV["formulae"][member]
+        if f.get("constraints"):
+            raise ValueError("formula %s carries constraints; a pattern alone cannot arm it" % member)
+        alts += [_formula(*p.split()) for p in f["pattern"]]
+    if fam in DEVICE_CLAIM_TRANSLIT:
+        alts.append(DEVICE_CLAIM_TRANSLIT[fam])
+    return r"(?<!non-)(?<!non )(?:" + "|".join(alts) + ")"
+
+
+DEVICE_CLAIM_RX = {fam: (FoldRx(_family_rx(fam)), DEVICE_CLAIM_LABELS[fam]) for fam in DEVICE_CLAIM_ARMED}
+DEVICE_CLAIM_FAMILIES = tuple(DEVICE_CLAIM_RX)
+@@@ END
+@@@ L 463-489
+def pair_ok_web_to_greek(wc: int, wv: int, gc: int, gv: int, kind: str = "rp") -> bool:
+    """A WEB/Greek pairing is right iff the crosswalk maps it: for rp:, acts_lib.web_to_greek (offset zero, range-guarded,
+    None at 8:37, 15:34 and 24:7); for sbl:, acts_lib.sbl_ref, the SBLGNT verse that carries the WEB verse's words
+    (19:40 for 19:41; None at 28:29 and wherever WEB prints no verse). Acts T1 logic change: the predecessor judged an
+    sbl: pairing by the RP crosswalk."""
+    if kind == "sbl":
+        return web_to_greek(wc, wv) is not None and sbl_ref(wc, wv) == (gc, gv)
+    return web_to_greek(wc, wv) == (gc, gv)
+
+
+# T1 logic change: the offset map's 9 zones of five kinds at seven verses, computed from acts_lib (never typed), and
+# SBLGNT's host verse 19:40, which carries the words WEB and RP number 19:41.
+ZONE_PAIRS = (frozenset(WEB_EMPTY) | frozenset(SBL_ABSENT) | frozenset(RP_SEPARATE_ONLY) | frozenset(RP_SEPARATE_DIFFERS)
+              | frozenset(SBL_RENUMBERED))
+SBL_HOST_PAIRS = frozenset(SBL_RENUMBERED.values())
+CHAPTERS = frozenset(c for c, _v in RP_VERSES)
+
+
+def web_pairs_in_offset_zone(pairs) -> bool:
+    """True when a web: ref's start or end is a zone verse: 24:6 and 24:8 (RP's separate file prints other text there),
+    19:41 (SBLGNT prints these words in its 19:40) or 28:29 (SBLGNT prints none of it); 8:37, 15:34 and 24:7 are zone
+    verses too, but WEB prints only empty markers there, so a web: ref to them is out of range, RED, first. Set
+    membership only, no crosswalk call. To its caller, the zone-disclosure arm, True means 'WARN when undisclosed',
+    never RED: the offset is zero, so a dual cite mostly restates the same numbers."""
+    return any(tuple(p) in ZONE_PAIRS for p in pairs)
+
+
+def greek_pairs_in_offset_zone(pairs, kind="rp") -> bool:
+    """True when an rp:/sbl: ref's start or end is a zone verse its face may name. For rp: the zone verses (24:6-8,
+    19:41, 28:29; RP prints 24:7 from its separate file). For sbl: the zone verses and SBLGNT's host verse 19:40; an
+    sbl: ref at 19:41, 24:7 or 28:29 is RED before this is asked (the SBLGNT face arm), so for sbl: it is true in a run
+    only at 24:6, 24:8 and 19:40. Set membership only; the caller's use is the same as for the web: predicate."""
+    zone = ZONE_PAIRS | SBL_HOST_PAIRS if kind == "sbl" else ZONE_PAIRS
+    return any(tuple(p) in zone for p in pairs)
+
+
+VERSES = frozenset(RP_VERSES)   # T1 logic change: every verse any face prints (WEB_VERSES and SBL_VERSES lie inside RP_VERSES)
+@@@ END
+@@@ L 507-512
+def ref_pairs(token):
+    """Every (chapter, verse) a written ref token names on its OWN face, or [] when it names none. Acts T1 logic change:
+    web: (or bare) reads WEB_VERSES; rp: and sbl: read RP_VERSES (the Greek numbering space; judge() then drops what
+    SBLGNT does not print, so an sbl: binding at 19:41, 24:7 or 28:29 cannot bind). A range yields the face's verses
+    inside it, so an rp: range across 24:6-8 includes RP's merged 24:7; the predecessor expanded every range on the WEB
+    face, which would drop it."""
+    m = re.match(r"^(?:(web|rp|sbl):)?Acts\.(\d+)\.(\d+)(?:-(?:Acts\.)?(\d+)(?:\.(\d+))?)?$", token.strip())
+    if not m:
+        return []
+    face = WEB_VERSES if (m.group(1) or "web") == "web" else RP_VERSES
+    c1, v1 = int(m.group(2)), int(m.group(3))
+    if m.group(4) is None:
+        return [(c1, v1)] if (c1, v1) in face else []
+    c2, v2 = (c1, int(m.group(4))) if m.group(5) is None else (int(m.group(4)), int(m.group(5)))
+    return [p for p in sorted(face) if (c1, v1) <= p <= (c2, v2)]
+@@@ END
+@@@ L 594-625
+            kind = m.group(1)
+            ch, v = int(m.group(2)), int(m.group(3))
+            e1, e2, tail = m.group(4), m.group(5), m.group(6)
+            # T1 logic change: membership is asked of the face's explicit verse set (acts_lib WEB_VERSES; RP_VERSES for
+            # rp: and sbl:, whose own face is then asked by the SBLGNT FACE arm), never of 1..a per-chapter number
+            space = WEB_VERSES if kind == "web" else RP_VERSES
+            if ch not in CHAPTERS:
+                problems.append(f"{did}: {ref!r} chapter out of range")
+                continue
+            if v == 0:
+                problems.append(f"{did}: {ref!r} - Acts.{ch}.0 is always invalid "
+                                f"(no title pseudo-verses exist in Acts)")
+                continue
+            if (ch, v) not in space:
+                problems.append(f"{did}: {ref!r} out of range for {kind.upper()} numbering (no verse that face prints"
+                                f"{'; WEB prints an empty footnote marker there' if (ch, v) in WEB_EMPTY else ''})")
+                continue
+            # range-END arm
+            end_pair = (ch, v)
+            if e1 is not None:
+                ec, ev = (ch, int(e1)) if e2 is None else (int(e1), int(e2))
+                if ec not in CHAPTERS or (ec, ev) not in space:
+                    problems.append(f"{did}: range END out of range: {ref!r}")
+                elif (ec, ev) < (ch, v):
+                    problems.append(f"{did}: range END precedes start: {ref!r}")
+                else:
+                    end_pair = (ec, ev)
+
+            # SBLGNT FACE arm: SBLGNT prints no 19:41, 24:7 or 28:29, so an sbl: ref that starts or ends there names no
+            # SBLGNT verse
+            if kind == "sbl" and not (sbl_prints(ch, v) and sbl_prints(*end_pair)):
+                bad_ = (ch, v) if not sbl_prints(ch, v) else end_pair
+                problems.append(f"{did}: {ref!r} - SBLGNT prints no {bad_[0]}:{bad_[1]} (acts_lib.sbl_prints"
+                                f"{'; its words close SBLGNT %d:%d' % sbl_ref(*bad_) if sbl_ref(*bad_) else ''})")
+                continue
+@@@ END
+@@@ L 627-685
+            # dual/qualifier arithmetic via the crosswalk (offset zero, range-guarded). T1 logic change: an sbl: pairing
+            # is judged by acts_lib.sbl_ref, a WEB pairing of an rp:/sbl: ref by greek_to_web, and a pairing the
+            # crosswalk maps to no verse is RED, never formatted as a number.
+            has_disclosure = False
+            pair = re.search(r"=\s*(rp|sbl):Acts\.(\d+)\.(\d+)", tail)
+            if kind == "web" and pair:
+                has_disclosure = True
+                got = (int(pair.group(2)), int(pair.group(3)))
+                want = web_to_greek(ch, v) if pair.group(1) == "rp" else sbl_ref(ch, v)
+                if want is None:
+                    problems.append(f"{did}: dual cite names {pair.group(1)}: {got[0]}:{got[1]}, which SBLGNT does not "
+                                    f"print (no SBLGNT verse carries WEB {ch}:{v}; acts_lib.sbl_ref): {ref!r}")
+                elif got != want:
+                    problems.append(f"{did}: dual-cite arithmetic wrong (crosswalk - expected "
+                                    f"{pair.group(1)}:Acts.{want[0]}.{want[1]}): {ref!r}")
+            wpair = re.search(r"=\s*web:Acts\.(\d+)\.(\d+)", tail)
+            if kind != "web" and wpair:
+                has_disclosure = True
+                got = (int(wpair.group(1)), int(wpair.group(2)))
+                want = greek_to_web(ch, v)
+                if want is None:
+                    problems.append(f"{did}: dual cite: {kind}: {ch}:{v} has no WEB verse (WEB prints an empty footnote "
+                                    f"marker there; acts_lib.greek_to_web): {ref!r}")
+                elif got != want:
+                    problems.append(f"{did}: dual-cite arithmetic wrong (crosswalk - "
+                                    f"expected web:Acts.{want[0]}.{want[1]}): {ref!r}")
+            off = re.search(r"\((RP|SBL)\s+(\d+)[:.](\d+)\)", tail)
+            if off:
+                if kind != "web":
+                    problems.append(f"{did}: Greek qualifier on a non-web ref: {ref!r}")
+                else:
+                    has_disclosure = True
+                    want = web_to_greek(ch, v) if off.group(1) == "RP" else sbl_ref(ch, v)
+                    if want is None:
+                        problems.append(f"{did}: SBL qualifier names {off.group(2)}:{off.group(3)}, which SBLGNT does not "
+                                        f"print (no SBLGNT verse carries WEB {ch}:{v}; acts_lib.sbl_ref): {ref!r}")
+                    elif (int(off.group(2)), int(off.group(3))) != want:
+                        problems.append(f"{did}: Greek qualifier wrong (crosswalk - "
+                                        f"expected {off.group(1)} {want[0]}:{want[1]}): {ref!r}")
+            woff = re.search(r"\(WEB\s+(\d+)[:.](\d+)\)", tail)
+            if woff:
+                if kind == "web":
+                    problems.append(f"{did}: WEB qualifier on a web ref: {ref!r}")
+                else:
+                    has_disclosure = True
+                    want = greek_to_web(ch, v)
+                    if want is None or (int(woff.group(1)), int(woff.group(2))) != want:
+                        problems.append(f"{did}: WEB qualifier wrong (crosswalk - expected "
+                                        + (f"WEB {want[0]}:{want[1]}" if want else "no WEB verse: WEB prints an empty "
+                                           "footnote marker there") + f"): {ref!r}")
+
+            # OFFSET-ZONE DISCLOSURE arm (WARN). The predicates are real (the offset map's zones, computed from acts_lib),
+            # but the offset is zero in every zone, so an undisclosed zone ref is listed, never RED.
+            zone_pairs = [(ch, v), end_pair]
+            in_zone = (web_pairs_in_offset_zone(zone_pairs) if kind == "web"
+                       else greek_pairs_in_offset_zone(zone_pairs, kind))
+            if in_zone and not has_disclosure:
+                zone_ref_warns.append(f"{did}: zone ref (24:6-8: RP prints 24:7 only from its separate file, whose "
+                                      f"24:6 and 24:8 differ; 19:41: SBLGNT prints these words in its 19:40; 28:29: "
+                                      f"SBLGNT prints none) with no dual-cite/qualifier disclosure: {ref!r}")
+
+            key = f"Acts.{ch}.{v}"   # one numbering: the web: key is the Greek key
+            # T1 logic change: the verses the ref covers are those its own witness prints inside it (acts_lib
+            # WEB_VERSES, RP_VERSES or SBL_VERSES), never a step through 1..a per-chapter number
+            face_ = {"web": WEB_VERSES, "rp": RP_VERSES, "sbl": SBL_VERSES}[kind]
+            covered = [p for p in sorted(face_) if (ch, v) <= p <= end_pair]
+@@@ END
+@@@ L 687-690
+            # HEBREW CLAIM ARMS (inherited, fabrication classes). The role token is stripped first (#e15 Q6(b)). Each
+            # arm keeps its trigger words; the inherited negation logic decides, so a denial passes and any other
+            # mention is RED, because each inventory is EMPTY in Acts. A Semitic word in Greek letters or in English
+            # (Akeldama, Tabitha) carries none of the trigger words.
+@@@ END
+@@@ S
+PUNCTA_SITE_PAIRS = set()   # EMPTY in Romans: no Romans witness carries U+05C4 or U+05C5 (0 Hebrew letters in Rom_rp.txt and Rom_sbl.txt)
+@@@ TO
+PUNCTA_SITE_PAIRS = set()   # EMPTY in Acts: no Acts witness carries U+05C4 or U+05C5 (0 Hebrew letters in Acts_rp.txt and Acts_sbl.txt)
+@@@ END
+@@@ S
+# Clause and sentence marks. A period ends a clause only before whitespace or the end (so Rom.7.25 and 7.25 never
+@@@ TO
+# Clause and sentence marks. A period ends a clause only before whitespace or the end (so Acts.7.25 and 7.25 never
+@@@ END
+@@@ S
+PUNCTA_KEYS = set()   # verse keys; EMPTY in Romans (no Romans witness carries a Hebrew letter)
+@@@ TO
+PUNCTA_KEYS = set()   # verse keys; EMPTY in Acts (no Acts witness carries a Hebrew letter)
+@@@ END
+@@@ S
+    Romans, so a denied mention is a TRUE absence claim and passes, and any other mention is RED."""
+@@@ TO
+    Acts, so a denied mention is a TRUE absence claim and passes, and any other mention is RED."""
+@@@ END
+@@@ S
+    skeleton or none -> 'red'. The joined text holds only verses the witness prints (judge drops the unprinted sbl: 14:24-26)."""
+@@@ TO
+    skeleton or none -> 'red'. The joined text holds only verses the witness prints (judge drops the unprinted sbl: verses)."""
+@@@ END
+@@@ S
+    # The predecessor's Hebrew inventories (marks, paseq, kq, other_segs, notes_other) have no Romans counterpart:
+    # pmarks_Rom.json carries none of those keys. They are EMPTY, so each Hebrew claim arm below is a fabrication class.
+@@@ TO
+    # The predecessor's Hebrew inventories (marks, paseq, kq, other_segs, notes_other) have no Acts counterpart:
+    # pmarks_Acts.json carries none of those keys. They are EMPTY, so each Hebrew claim arm below is a fabrication class.
+@@@ END
+@@@ S
+        printed = [p for p in pairs if kind != "sbl" or sbl_prints(*p)]   # SBLGNT prints no 14:24-26
+@@@ TO
+        printed = [p for p in pairs if kind != "sbl" or sbl_prints(*p)]   # SBLGNT prints no 19:41, 24:7 or 28:29
+@@@ END
+@@@ S
+        # is EMPTY in Romans (the inventory's DEVICE_NO_ONSET_statement), so this arm never fires here.
+@@@ TO
+        # is EMPTY in Acts (the inventory's DEVICE_NO_ONSET_statement), so this arm never fires here.
+@@@ END
+@@@ S
+        # X-X span-form arm: row spans use the full Rom.a.b-Rom.c.d form
+@@@ TO
+        # X-X span-form arm: row spans use the full Acts.a.b-Acts.c.d form
+@@@ END
+@@@ S
+            # PUNCTA arm (inherited, logic unchanged): U+05C4 stands in no Romans verse, so PUNCTA_KEYS and
+@@@ TO
+            # PUNCTA arm (inherited, logic unchanged): U+05C4 stands in no Acts verse, so PUNCTA_KEYS and
+@@@ END
+@@@ S
+            # an apposition), or, naming no number, when the ref covers no member verse. A denial ('not a me genoito',
+            # 'non-me-genoito') passes.
+@@@ TO
+            # an apposition), or, naming no number, when the ref covers no member verse. A denial ('not an en horamati',
+            # 'non-en-horamati') passes.
+@@@ END
+@@@ S
+        # ---- prose EXPLICIT-PAIR arithmetic arm: a written "web:Rom.a.b = rp:Rom.c.d" (or sbl:) asserts arithmetic
+@@@ TO
+        # ---- prose EXPLICIT-PAIR arithmetic arm: a written "web:Acts.a.b = rp:Acts.c.d" (or sbl:) asserts arithmetic
+@@@ END
+@@@ S
+                    ok = pair_ok_web_to_greek(wc, wv1, oc, ov1)
+                    if wv2 is not None or ov2 is not None:
+                        we = (wc2, wv2) if wv2 is not None else (wc, wv1)
+                        oe = (oc2, ov2) if ov2 is not None else (oc, ov1)
+                        ok = ok and pair_ok_web_to_greek(we[0], we[1], oe[0], oe[1])
+@@@ TO
+                    gk_ = "sbl" if re.search(r"[=(]\s*(?:=\s*)?sbl:", m.group(0)) else "rp"   # T1: an sbl: pair by sbl_ref
+                    ok = pair_ok_web_to_greek(wc, wv1, oc, ov1, gk_)
+                    if wv2 is not None or ov2 is not None:
+                        we = (wc2, wv2) if wv2 is not None else (wc, wv1)
+                        oe = (oc2, ov2) if ov2 is not None else (oc, ov1)
+                        ok = ok and pair_ok_web_to_greek(we[0], we[1], oe[0], oe[1], gk_)
+@@@ END
+@@@ S
+                            f"(offset-zero crosswalk: each WEB verse is the Greek verse of the same number): {m.group(0)!r}")
+@@@ TO
+                            f"(offset-zero crosswalk: each WEB verse is the RP verse of the same number, and its SBLGNT "
+                            f"verse is acts_lib.sbl_ref): {m.group(0)!r}")
+@@@ END

@@ -1,0 +1,27 @@
+```json
+{"attempt_id":"acts_fix_FX3_a1","execution_id":"acts_fix_FX3_a1#e2",
+ "read_whole":["SP\\Acts\\fix_pass\\packs\\pack_FX3.jsonl (Read tool, lines 1-45, 46-90, 91-135, 136-175, 176-215, 216-253; line 254 empty = end of file)","SP\\Acts\\fix_pass\\tools\\BRIEF_FX3_e2.md","SP\\campaign\\REVIEWER_CONTINUATION_CONTRACT.v1.md","SP\\campaign\\grader_models.v1.json","SP\\..\\ERROR_PATTERN_LEDGER.v1.md lines 4165-4224 only (the range the brief allows)"],
+ "items":253,"answers":250,
+ "ways":{"FIX":11,"LEAVE":239,"SPAN":0},
+ "kind_found":{"ON_SIGNED_WORD":0,"EDITION_WORD_NOT_SIGNED":0,"OTHER":253},
+ "tiers_changed":[],
+ "verification":[
+  {"claim":"Inputs are as pinned","how":"SHA-256 of the brief, the contract and all 29 pinned files","result":"all match; no mismatch"},
+  {"claim":"The pack was read whole before any answer","how":"Six ranged Read calls covering lines 1-253 in order. An earlier Read with no offset was refused by the token-economy hook and returned no content","result":"every line 1-253 is in my tool results"},
+  {"claim":"Every pack sentence is in its row field","how":"work/inspect_rows.py on rows_after_sign_rewrite.jsonl, only the 129 rows the pack names","result":"253/253 found byte for byte; 0 bad"},
+  {"claim":"Every item is covered, and the answers apply","how":"apply_fix_acts.py --out work/rows_after_2.jsonl","result":"APPLIED; 250 answers cover 253 items (LEAVE 239 answers for 242 items, with the same-sentence groups 34+35, 40+41 and 43+44; FIX 11 answers for 11 items); rows_changed 10; other_fields_changed 0; rows_after_sha256 8b21459cb2d132c062ab3e0e2476c91d9c02f922ad1b2bd4588a433853336dbe"},
+  {"claim":"My answers add no validator finding","how":"run_validator_suite.py on work/suite_copy_2.jsonl, and on work/baseline_copy.jsonl (an unchanged copy of the input rows); the two reports compared field by field with file names ignored (work/report_diff2.py)","result":"Both are hard RED, from the same citation_sweep problems. Every other check matches the baseline apart from 8 more Greek quotes that normalize ok and 3 more WEB quotes that pass. triage_flags 195 in both. ngram7 GREEN, web_quotes GREEN"},
+  {"claim":"The web_quotes flags from the first run are fixed","how":"Run 1 (work/rows_after_1.jsonl, also APPLIED) flagged two WEB quotes, at 4:1 and 22:6, for having no web: ref in their field. I added the row format's (web:Acts.C.V) tag to all three WEB replacements and ran the applier and the suite again","result":"web_quotes GREEN; flag count back to baseline"},
+  {"claim":"Each new sentence is true of its verse","how":"Each quotation was cut by script from the pack's own rp or web text for that verse (the verse's opening words). Each replaces only the untrue gloss and keeps the mark, the verse number and [EXTRACTED]. Neighbouring verses were checked in Acts_rp.txt (1:7, 4:3, 6:15, 7:23, 7:57, 8:3, 9:30, 10:8, 12:12-13, 12:23, 15:2, 17:4, 17:11, 19:9, 19:15, 20:6, 20:10, 22:5, 25:1, 28:25)","result":"The 11 FIX items are 4:1 (arrest is at 4:3), 4:23 (no home named), 7:26, 10:23, 22:30 twice (next day, no morning named), 16:19 (no anger named), 19:8 (no door named), 22:6 (journey begins at 22:5), 26:2 (no thanks; he counts himself happy), 27:9 (no weeks named)"},
+  {"claim":"Two pinned tools were not needed","how":"Decision","result":"check_signs_and_forms_acts.py was not run because no new text claims SBLGNT signs or counts. lexical_layer.py was not run because I wrote no Strong's number"}],
+ "unresolved":[
+  {"what":"The suite cannot reach hard GREEN as the brief requires. citation_sweep is RED on the unchanged input rows, with the same problem set: SBLGNT signed quotes that fail byte-tier collation in rows outside these answers, e.g. M8-Acts-014, 015, 050, 068, 085, 086","why_it_matters":"The brief's GREEN gate cannot be met from this lane; it needs an orchestrator decision or a separate fix pass"},
+  {"what":"n111 is a NARRATIVE_TRANSITION, a detector signal that no single edition carries. I replaced its gloss with the RP opening words of 10:23","why_it_matters":"The orchestrator may want a different text, or the mid-verse transition words, for detector marks"},
+  {"what":"Row M8-Acts-031 strongest_rejected_alternative still reads 'break at the next morning [INFERRED]' for 7:26. That clause is outside the pack, so it is unchanged","why_it_matters":"It is the same 'morning' problem fixed in n68; the confirm reader may meet it"},
+  {"what":"Some borderline LEAVEs were judged true from the verse or from an immediate referent named in a nearby verse: n8 (2:5 'residents enter'), n19 and n21 (3:1 walk / going up to pray), n49 and n53 (5:27 'hall', from ἐν τῷ συνεδρίῳ), n107 (10:9 'road to Joppa', with 10:8), n162 (16:35 'morning order', from Ἡμέρας δὲ γενομένης), n181 (20:7 'night at Troas', with 20:6)","why_it_matters":"These are judgement calls; the orchestrator may read them more strictly"}],
+ "slips":[],
+ "e19_selfreport":"ran no listing, no glob, no recursive search; read only the exact paths named",
+ "deliverable_sha256":"be7dd8f10ccf5ed24f742a5afc904c03d68a0a483d377fac480b0482af2d805e",
+ "tool_calls_used":39,
+ "limit":"accountable work summary; not chain of thought and not independent proof"}
+```

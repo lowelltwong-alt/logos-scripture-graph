@@ -1,0 +1,138 @@
+358|## §9 Writer part plan
+359|
+360|| id | span | verses | parents | internal parent seams |
+361||---|---|---|---|---|
+362|| W01 | 1:1-2:47 | 73 | P01, P02, P03 | internal parent seam 1:14/1:15; internal parent seam 1:26/2:1 |
+363|| W02 | 3:1-5:42 | 105 | P04, P05, P06 | internal parent seam 4:22/4:23; internal parent seam 5:16/5:17 |
+364|| W03 | 6:1-8:3 | 78 | P07, P08 | internal parent seam 6:7/6:8 |
+365|| W04 | 8:4-9:43 | 79 | P09, P10, P11, P12 | internal parent seam 8:25/8:26; internal parent seam 8:40/9:1; internal parent seam 9:31/9:32 |
+366|| W05 | 10:1-12:24 | 102 | P13, P14, P15, P16 | internal parent seam 10:48/11:1; internal parent seam 11:18/11:19; internal parent seam 11:30/12:1 |
+367|| W06 | 12:25-14:28 | 81 | P17, P18, P19 | internal parent seam 13:12/13:13; internal parent seam 13:52/14:1 |
+368|| W07 | 15:1-16:40 | 80 | P20, P21, P22, P23 | internal parent seam 15:35/15:36; internal parent seam 16:5/16:6; internal parent seam 16:15/16:16 |
+369|| W08 | 17:1-19:41 | 103 | P24, P25, P26, P27, P28, P29 | internal parent seam 17:15/17:16; internal parent seam 17:34/18:1; internal parent seam 18:23/18:24; internal parent seam 19:7/19:8; internal parent seam 19:20/19:21 |
+370|| W09 | 20:1-21:26 | 64 | P30, P31, P32, P33 | internal parent seam 20:16/20:17; internal parent seam 20:38/21:1; internal parent seam 21:16/21:17 |
+371|| W10 | 21:27-23:35 | 79 | P34, P35, P36 | internal parent seam 22:29/22:30; internal parent seam 23:11/23:12 |
+372|| W11 | 24:1-26:32 | 85 | P37, P38 | internal parent seam 25:12/25:13 |
+373|| W12 | 27:1-28:31 | 75 | P39, P40, P41 | internal parent seam 27:44/28:1; internal parent seam 28:16/28:17 |
+374|
+375|**Why twelve parts.** Twelve parts give a mean near 84 verses. No part breaks a parent, and every part boundary is a parent seam. A part may hold several parents, and each internal seam is declared above, so the reviewer of that part holds both sides of it. Review depth is balanced by load rather than by length:
+376|- **Smaller parts for the densest cruxes:**
+377|  - W01 holds the Luke overlap, the first long speech with two quotations, and the first reception cluster.
+378|  - W03 holds Stephen's speech and its witness differences.
+379|  - W06 holds 12:25, the 13:32/13:33 shift and a three-part quotation.
+380|  - W07 holds the decree and the first we-onset.
+381|  - W12 holds the voyage and the open ending.
+382|- **Larger parts for longer runs of narrative:** W02, W05 and W08 carry more verses but fewer cruxes.
+383|- **Kept together on purpose:**
+384|  - W05 keeps both tellings of Cornelius's story (internal parent seam 10:48/11:1) in one reviewer's hands.
+385|  - W11 keeps the Felix, Festus and Agrippa hearings together.
+386|- The three tellings of Paul's call fall in W04, W10 and W11 and are joined by convention C5.
+387|
+388|At most 3 lanes run at a time (OW-31).
+389|
+390|## §10 Self-checks
+391|
+392|**How a reviewer tests this record against the bytes:**
+393|1. Re-run `_validate_strategy_acts.py` on the two files. It re-sums the parents and parts over acts_lib.WEB_VERSES and checks the tokens, the seam disclosures, the headings, the lens record and the coverage.
+394|2. Re-slice every «quotation» against its named witness. gen_strategy.py refuses to write if any slice fails, and reports its count above.
+395|3. Re-run s03_measure.py, s04_more.py and s05_shifts.py, compare their outputs with the counts cited here, and check the five panel notices and the eight shifts by slicing.
+396|4. For each §5 seam, confirm both stated sides from RP, and confirm that no seam's only ground is a WEB mark or an RP pilcrow.
+397|5. Confirm that the device-inventory items, the scrutiny targets and the zone refs in the plan are verbatim.
+398|
+399|**Conventions settled before the writers run** (rule 12, method record section 5). Each is given as a pattern and the check it needs. Whether each check exists yet is not this lane's to settle.
+400|
+401|- **C1, device onsets.**
+402|  - Pattern: no row whose only onset ground is a device-family hit. Every row's onset evidence names a frame-change kind from {time, place, cast, audience, travel} and quotes it from RP.
+403|  - Check: a row-form validator member that fails on a row whose onset field lacks a frame-change kind.
+404|- **C2, notice scope.**
+405|  - Pattern: the five panel notices are parent ends. A row holding 2:41, 2:47, 4:4, 5:14, 11:21 or 11:24 states the notice's scope (closes_preceding, opens_following or stands_alone) and argues both sides.
+406|  - Check: a field check keyed to that verse list.
+407|- **C3, a speech and its frame.**
+408|  - Pattern: 4:1, 10:44, 22:22 and 26:24 (the interruptions) are each the first verse of a row. A speech row opens at the verse holding its introduction and address. Each of the twelve speech-end and reaction pairs of §5 lies in one parent.
+409|  - Check: a row-level arm over those verse lists. The parent arm is MEASURED here.
+410|- **C4, quotation extent.**
+411|  - Pattern: each of 2:16-2:21, 2:25-2:28, 8:32-8:33, 13:33-13:35, 15:15-15:18 and 28:25-28:27 lies inside one row. 15:18 is inside, whatever its status, and 13:32's words are disclosed under the shift.
+412|  - Check: a span-containment arm.
+413|- **C5, retold accounts.**
+414|  - Pattern: the retellings 11:4-17, 22:6-16 and 26:12-18 are speech rows of their own parents. Each such row names the account it retells (9:1-19 or 10:1-48) in a cross-reference field, and differences between the tellings (9:7 against 22:9) are disclosed with both witnesses sliced and never used as seam grounds.
+415|  - Check: a field check for the cross-reference, plus reviewer reading.
+416|- **C6, embedded letters.**
+417|  - Pattern: 15:23-15:29 and 23:26-23:30 each lie inside one row, and the 23:30 farewell's witness split is disclosed.
+418|  - Check: a span-containment arm.
+419|- **C7, witness-difference disclosure.**
+420|  - Pattern: the §3 rules 3(a) and 3(b), reading the warrant, counterevidence and rival fields and every quotation field. A quotation in a field left out supports no seam and no rejection.
+421|  - Check: the sign-listing arm and the difference-disclosure arm, keyed to pmarks_Acts.json.
+422|- **C8, zone references.**
+423|  - Pattern: the §3 token rules, plus the disclosures for 19:40-41, 24:6-8 and 28:29.
+424|  - Check: the validator's token arm, applied to rows.
+425|- **C9, verse-division shifts.**
+426|  - Pattern: a row whose first or last verse belongs to one of the eight shift pairs discloses both witnesses' division by slicing.
+427|  - Check: a row arm keyed to the shift list. That list must first be pinned (phase0_defects).
+428|- **C10, tier form.**
+429|  - Pattern: the bracketed capital tier word after the claim, required in the evidence, counterevidence, rival and disclosure fields.
+430|  - A negative claim ("no mark here") is MEASURED only when a named sweep checked the span, and INFERRED otherwise.
+431|  - The presence of a mark is EXTRACTED; what the mark shows is INFERRED.
+432|  - Acts has no language zone, so a language-zone claim is a defect.
+433|  - The provenance file name goes in the row's provenance field, never in its prose.
+434|  - Check: a regex arm that fails on a required field with no tier word.
+435|- **C11, placeholders.**
+436|  - Pattern: no field contains TBD, TODO, XXX, ???, an angle-bracket or brace placeholder, or a bare ellipsis standing for omitted evidence.
+437|  - Check: a regex arm.
+438|- **C12, unquoted runs.**
+439|  - Pattern, for Greek: 4 consecutive greek_lib.skeleton words.
+440|  - Pattern, for English: 6 consecutive words under acts_lib.norm_english, lower-cased, with punctuation stripped and a hyphenated word counted as one.
+441|  - Both run lengths are ASSUMED until the tool's must-fail fixtures calibrate them.
+442|  - Fields scanned: every prose field, tags and glosses included, except the quotation fields.
+443|  - Compared with: the row's own span plus every verse the field cites.
+444|  - Check: a tool with a must-fail fixture for each clause.
+445|- **C13, mark direction.**
+446|  - Pattern: each layer marks a paragraph's first verse. A claimed front-seam mark must stand on the row's first verse and an end-seam mark on the verse after its last.
+447|  - Check: a disclosure arm with an off-by-one signature and a span-scoped absence arm.
+448|- **C14, the silent pilcrow layer.**
+449|  - Pattern: no row cites the absence of an RP pilcrow at a chapter's first verse as evidence.
+450|  - Check: a regex arm on rows whose span starts at verse 1.
+451|- **C15, reception neutrality.**
+452|  - Pattern: no row field states a contested reading of §4 as the text's meaning without attribution.
+453|  - Check: reviewer reading; it is not a form check.
+454|
+455|Cross-check of the conventions against each other:
+456|- C10 puts file names in the provenance field and C12 scans prose fields, so they do not collide.
+457|- C3 and C4 are compatible: quotations sit inside speech rows.
+458|- C9 and C13 both key on a row's edges, and a row may owe both disclosures.
+459|
+460|A convention changed by a ruling after the writers have run is applied to every row in one sweep, or the close record lists by row id every row left in the earlier form.
+461|
+462|**Pre-writer obligations of the method record** (sliced by gen_strategy.py from the allowed ranges of BIBLE_CHUNKING_METHOD.v9.md):
+463|
+464|| method line | obligation (first words, sliced) | where this strategy meets it |
+465||---|---|---|
+466|| 230 | 1. [pre-writer] Before the writer brief is built, the strategy gives the convent | §10 C1-C15: every convention is given as a pattern and the check it needs; whether each check exists is not this lane's to settle. |
+467|| 231 | 2. [pre-writer] For the tier layer (section 18) the strategy fixes, before any r | §10 C10: the fields, the one annotation form, and the tiers of negative and mark-layer claims (Acts has no language zone). |
+468|| 232 | 3. [pre-writer] The same holds for placeholder strings, and for reference notati | §10 C11 (placeholders) and C8 (zone-verse references). |
+469|| 233 | 4. [pre-writer] Check the conventions against each other before the writers run. | §10 cross-check line: C10 and C12 are stated so that they do not collide (the file name goes in the provenance field, never in row prose). |
+470|| 234 | 5. [pre-writer] A convention introduced or changed by ruling after the writers h | §10 last paragraph: a later ruling is applied in one sweep, or the close record lists the rows left in the earlier form. |
+471|| 316 | 3. [pre-writer] There are two duties and two checks. (a) Every sign verse inside | §3 and §10 C7: duties (a) and (b), restated so as to reach every case the record's text reaches. |
+472|
+473|## §11 Lens record (OW-19)
+474|
+475|**Count: 3.** Two blind lanes are the floor on every unit group, and the third lane is of kind CROSS_BOOK, on every unit group.
+476|
+477|**Why CROSS_BOOK:**
+478|- Acts' connections axis is severe (EXTRACTED).
+479|- Its opening overlaps Luke 24:36-53 (REPORTED).
+480|- It tells Paul's call three times and Cornelius's story twice.
+481|- Its speeches cite scripture at length (MEASURED sweeps).
+482|
+483|**When the third lane counts.** It counts as decorrelated (rung 2, a different evidence base) only if its brief pins cross-book witness slices that the floor lanes do not read: Luke 24:36-53, Gal 1:15-2:14, Rom 15:25-32 and 1 Cor 16:1-4, in RP, SBLGNT and WEB. Without those pins it reaches rung 1 only. It is then recorded as one correlated voice with the floor lanes, and a 2-1 split is never reported as a majority.
+484|
+485|**Why not the other kinds.** RECEPTION_TRADITION and ORIGINAL_LANGUAGE_OR_VERSIONAL are not chosen, because no reception source, ancient version or Western witness is staged (OW-35). Either lane would rest on no pinned file.
+486|
+487|**Model.** Every lane runs on claude-opus-5-5 (OW-25). Model-family decorrelation is unavailable, so the floor is decorrelated by brief, reading order and pinned evidence.
+488|
+489|## Provenance and limits
+490|
+491|- **Inputs.** All 18 pinned inputs were verified by sha256 before use, and lane S wrote only in its OUT directory. Counts cite their script; the scripts and their outputs (s03_out.json, s05_out.json) sit beside this file.
+492|- **What lane S read.** It read the witnesses only through sliced heads, tails and sweeps, never whole. Content descriptions in §5 and §7 beyond those slices are INFERRED from general reading and are for the writers to verify.
+493|- **Not settled here.** No row is pre-decided. The device-onset rule, the panel frame, 12:25, the conventions C3 and C4, the shift handling, the 24:6-8 handling and the family membership all go to Fable at the campaign's end (OW-28).
+494|- **Unavailable.** The SBLGNT apparatus, every Western and versional witness, the Septuagint text of the cited scriptures, Luke's text and ACT24.csv's own 24:6 and 24:8 are not staged for reading here. Every claim about them is REPORTED or UNAVAILABLE.
+495|

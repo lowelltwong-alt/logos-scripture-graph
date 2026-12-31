@@ -1,0 +1,18 @@
+# Lane A2 (acts_strategy_a2_a1#e2): Acts strategy a2 reconcile. claude-opus-5-5, grader_fallback (OW-25), OW-48
+- Inputs: all 22 pinned digests matched before use (verify_inputs.py); OW-48 read at ledger lines 4165-4224. Plan format measured: indent 1, ensure_ascii False, trailing LF reproduces the a1 bytes (asserted in make_a2_acts.py).
+- Exact corrections: 18 of 18 applied from the checks' own JSON (C1: D02-D07, D09, D10; C2: C, D, F, R2-R4, R6-R9). Each matched once in a1 and again at its turn, and none overlaps another. Working answers on corrected text are applied after it (C2 A after D; E after R6; D01 after R7; D08 after D05-D07).
+- C1 D01: re-measured by measure_a2_acts.py under a stated alignment definition. Seven pairs: four strict, three after alignment. 25:7/25:8 is kept as a labelled word-order variant outside the count (option a).
+- C1 D08: 34 of the 36 claims now name measure_a2_acts.py, and each was re-made and asserted. Two are lowered to REPORTED with their source named (line 39 hits; line 481). The tier legend is updated.
+- C1 D11 (option b): C4 is stated as not exhaustive. Its spans are containment defaults, and extents are argued by the rows. The source each text names is sliced from RP (11 sliced; 23:5 names none).
+- C2 A: the interruption or reaction verse opening the next row is now a default. The rival, that it closes the speech row, is named in §6, in C3 and in plan item 4.
+- C2 B: the speech row's first verse at 7:1/7:2, 13:15/13:16, 21:40/22:1 and 26:1/26:2 defaults to the frame-verb verse, with the rival named. Applied to §7 (md and plan), §2 rule 4 (md only, because the plan's cal_no_onset.rule does not carry that sentence) and the device item.
+- C2 E: a tradition is named only where the hardness entry names one (Oneness, Restorationist, Pentecostal, cessationist, Orthodox, Jehovah's Witnesses). Every other reading is marked "no tradition named". No position is adopted.
+- C2 H: W08 is kept, because the brief allows no part boundary to move. The false sentence is replaced and a measured part-load table is added: on a1's lists W11 10 and W08 9; on a2's lists W08 12 and W11 11. The split options are recorded as findings.
+- C2 extras: 6 rivals named (16:5/16:6, 18:23/18:24, 19:7/19:8, 19:20/19:21, 21:16/21:17, 23:11/23:12). 5 silent seams recorded as rival row seams with reasons (15:30, 17:10, 19:1, 19:23, 28:11). All 15 omitted regions added to §7 with C2's reasons. 8 items added to for_fable_end_review in the md and the plan.
+- Validator: GREEN in 1 of 3 runs, problems []; 41 parents and 12 parts, tiling unchanged. make_a2 asserts that parents and parts equal a1's.
+- Quote check (check_a2_acts.py): 121 «» slices, 1 WEB phrase and 41 WEB opening words checked, with 0 failures. 3 Greek lemma or stem labels outside quotations (ἀριθμός, ἐπληθυν-, διακονι-) are labels, not slices.
+- Diff summary: 50 hunks, each mapped to a correction or a working answer. 0 hunks without a source.
+- Disagreement with C2 H: counting distinct zone refs (24:6, 24:7 and 24:8 separately) makes W11 the heaviest on a1's lists, not W08. The definition is stated in §9.
+- Could not do: pin the shift list in a Phase 0 file (it stays in OUT/a2_measure.json); fence plan.lens.reason (C2 calls that edit the orchestrator's); move any part.
+- Runs: make_a2_acts.py 1 of 4; validator 1 of 3; measure 1; check 2. About 57 tool calls (the reconciliation records 55 at its last write).
+- E-19: I ran no listing, no glob, no recursive search and no existence check. Grep was used twice, each time on one exact file path with no glob or type filter.

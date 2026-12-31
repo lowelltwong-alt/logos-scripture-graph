@@ -1,0 +1,427 @@
+{
+ "attempt_id": "acts_writer_tooling_w0_a1",
+ "execution_id": "acts_writer_tooling_w0_a1#e2",
+ "model": "claude-opus-5-5",
+ "grader_role": "grader_fallback (OW-25)",
+ "book": "Acts",
+ "inputs_verified": {
+  "pins": 43,
+  "match": 43,
+  "drift": 0,
+  "record": "pins_verified.json",
+  "sha256": "049f67feee0628c73f7c20d14b4e3e772d5684ef9ed08d602d05247effce26a5"
+ },
+ "files_sha256": {
+  "_validate_writer_part_acts.py": "78c140dd10ef9c767a381725ebd37843bd5d4188c30150182d08a2fb904e3ef3",
+  "_test_validate_writer_part_acts.py": "c38529bbf4bdeb91f091727c306444fb0d4424a80bf0e584e1c767b12ac07a3a",
+  "BRIEF_W.template.md": "8565b2e4e6f86e487a5d72f87a3fbbc6f1b4b886e35374a48a467c5c03f7d782",
+  "build_writer_launch.py": "d48b71a511ef88b43da79e78f1807aa49b6543e94736871855cda36a47da2119",
+  "append_launch_row.py": "f14a67a8cfc34ab81f04670d4377995798b687f8424bf16b2a04b6985130a9b2",
+  "append_landing_row.py": "648cee9c079899c4ae8b9c4a594e95c35ef8e0bf5813f798dbb14acad9ba2bca",
+  "gen_receipt_scripts.py": "991a394bcfb30ff5327a1ca115c4e16f56993c16b3c16c1852cd8f745c1fdb7c",
+  "combine_acts_writer.py": "9543c28486d7e2f3ae960768f857750448ce2e9fc3489cdf52848c8ad27dd587"
+ },
+ "arms": [
+  {
+   "id": "C1",
+   "section_10_text_sha": "cfac191a371e6170f934befc3af8d947943505227638054ddd38c6f69138693b",
+   "predicate": "rationale names an un-negated onset kind and quotes RP byte-exact at the onset",
+   "tier": "L",
+   "site_source": "every row",
+   "fail_fixture": "C1_no_frame_kind",
+   "pass_fixture": "C1_audience_ok",
+   "cases": 4,
+   "all_ok": true,
+   "left_to_reviewers": "is the kind right"
+  },
+  {
+   "id": "C2",
+   "section_10_text_sha": "ee90f06e579571ace79f106209322f895f0f0b6dae83c7f912d1a4439f61887c",
+   "predicate": "notice_scope keyed exactly by the C2 notices in span, values in the 3 scopes; panel notices open nothing",
+   "tier": "L",
+   "site_source": "§10 C2 literal verses; plan cal_no_onset",
+   "fail_fixture": "C2_scope_missing",
+   "pass_fixture": "C2_scope_stands_alone_ok",
+   "cases": 4,
+   "all_ok": true,
+   "left_to_reviewers": "is the scope right"
+  },
+  {
+   "id": "C3",
+   "section_10_text_sha": "2d5b6b7a57cad16e26d133f228218e127006a26712eb64462400b16934267a59",
+   "predicate": "a row opening at a C3 frame verse or a §2 rule-4 pair names the rival or other verse",
+   "tier": "L",
+   "site_source": "§10 C3 literal verses; §2 rule 4 parsed",
+   "fail_fixture": "C3_default_unnamed",
+   "pass_fixture": "C3_default_named_in_rival_ok",
+   "cases": 5,
+   "all_ok": true,
+   "left_to_reviewers": "the weighing itself"
+  },
+  {
+   "id": "C4",
+   "section_10_text_sha": "78e8aec9f1e94cf95269cab58ecc44a239f99e08bcda9d043d49cd726a3a6a82",
+   "predicate": "no seam inside a C4 quotation unless the departure is stated; the named RP source slice is quoted",
+   "tier": "L",
+   "site_source": "§10 C4 bullet parsed; each slice asserted byte-exact in RP",
+   "fail_fixture": "C4_seam_inside_2_16_21",
+   "pass_fixture": "C4_departure_stated_ok",
+   "cases": 3,
+   "all_ok": true,
+   "left_to_reviewers": "extents the bullet names no source for"
+  },
+  {
+   "id": "C5",
+   "section_10_text_sha": "2980a5229c7d38cce0e03fb8dc28bff2c4e466698898c70a13b5ea8f8f8bee40",
+   "predicate": "retold portions carry a speech type (primary or secondary) and a cross_reference; 9:7 and 22:9 name each other",
+   "tier": "A",
+   "site_source": "§10 C5 literal ranges",
+   "fail_fixture": "C5_not_speech_type",
+   "pass_fixture": "C5_combined_type_ok",
+   "cases": 5,
+   "all_ok": true,
+   "left_to_reviewers": "the comparison of the tellings (§10 says reviewer reading)"
+  },
+  {
+   "id": "C6",
+   "section_10_text_sha": "e2c02adfb8c4856be72c107b9ae2eb060fd55ee41d64200a462e68756106b3ef",
+   "predicate": "no seam inside 15:23-29 or 23:26-30; 23:30 needs an sbl: token or an SBLGNT-reads clause",
+   "tier": "L",
+   "site_source": "§10 C6 literals; 23:30 asserted in pmarks rp_sbl_differences",
+   "fail_fixture": "C6_seam_inside_letter",
+   "pass_fixture": "C6_farewell_sbl_reads_ok",
+   "cases": 3,
+   "all_ok": true,
+   "left_to_reviewers": "none"
+  },
+  {
+   "id": "C7",
+   "section_10_text_sha": "3948cb1159a4f4cb711f5571853220db9184e1a4cad75e695fbb6c3121db3c1f",
+   "predicate": "(a) every sign verse in span named; (b) an RP quotation every candidate verse of which needs an undisclosed SBLGNT reading",
+   "tier": "L (a) / A (b)",
+   "site_source": "pmarks sbl_variant_sites, rp_sbl_differences",
+   "fail_fixture": "C7a_sign_verse_unnamed",
+   "pass_fixture": "C7b_sbl_token_ok",
+   "cases": 3,
+   "all_ok": true,
+   "left_to_reviewers": "materiality"
+  },
+  {
+   "id": "C8",
+   "section_10_text_sha": "cdfb705ac6af2711f4b7084a44c068c5c2054517d46b0d28241dcf34a1a81386",
+   "predicate": "zone tokens, naming, absences, separate file, 19:40 and 19:41 in one row",
+   "tier": "L",
+   "site_source": "web_greek_offset_map.json zones == acts_lib sets == plan zone_dispositions",
+   "fail_fixture": "Z_8_37_rp_token",
+   "pass_fixture": "Z_8_37_range_across_ok",
+   "cases": 24,
+   "all_ok": true,
+   "left_to_reviewers": "none"
+  },
+  {
+   "id": "C9",
+   "section_10_text_sha": "6e1c9de7afead1b2e90417522317baffed79a7e8b3843722d03baade65ec9a1d",
+   "predicate": "shift-pair edges disclose both verses with RP and SBLGNT slices; interior pairs warn (S8-R7)",
+   "tier": "A",
+   "site_source": "§3 shift table == §8 rule 7 list",
+   "fail_fixture": "C9_edge_2_47_undisclosed",
+   "pass_fixture": "C9_interior_5_39_warn",
+   "cases": 4,
+   "all_ok": true,
+   "left_to_reviewers": "whether a shift moves the seam"
+  },
+  {
+   "id": "C10",
+   "section_10_text_sha": "d461ab2dfb301c4a0261a3f1610a72544974486cdd3934723703babb4e54ff63",
+   "predicate": "square-bracket tier on every evidential string; paren form, MEASURED marks, language zone, file names RED",
+   "tier": "L",
+   "site_source": "every string field",
+   "fail_fixture": "C10_rationale_untiered",
+   "pass_fixture": "C10_language_zone_negated_ok",
+   "cases": 9,
+   "all_ok": true,
+   "left_to_reviewers": "tier truthfulness"
+  },
+  {
+   "id": "C11",
+   "section_10_text_sha": "6c95dc8a1f567c0d62689aff25616229fe801ebe599f9da36bf45b1fa3408241",
+   "predicate": "no TBD, <...>, {...}, bare ellipsis",
+   "tier": "L",
+   "site_source": "every string field",
+   "fail_fixture": "C11_TBD",
+   "pass_fixture": "C11_mid_ellipsis_ok",
+   "cases": 5,
+   "all_ok": true,
+   "left_to_reviewers": "none"
+  },
+  {
+   "id": "C12",
+   "section_10_text_sha": "9643e69739f07ebbb9c6c0ea5bb8c60a450ab7ab78f1e06572f49e03e6dc5307",
+   "predicate": "no unquoted run of >=4 Greek skeleton words or >=6 English words of the context verses",
+   "tier": "A",
+   "site_source": "acts_lib witnesses",
+   "fail_fixture": "C12_greek_unquoted_5",
+   "pass_fixture": "C12_greek_unquoted_3_ok",
+   "cases": 5,
+   "all_ok": true,
+   "left_to_reviewers": "shorter echoes"
+  },
+  {
+   "id": "C13",
+   "section_10_text_sha": "cb53fc71d36cbe13ac985a9366e66e8fcae5915aa6189f72bd2e846d549041b5",
+   "predicate": "a mark claim names the verse where pmarks records the mark, as the seam it is",
+   "tier": "L",
+   "site_source": "pmarks rp/web paragraph starts and mid-verse",
+   "fail_fixture": "C13_off_by_one",
+   "pass_fixture": "C13_front_ok",
+   "cases": 7,
+   "all_ok": true,
+   "left_to_reviewers": "none"
+  },
+  {
+   "id": "C14",
+   "section_10_text_sha": "edf0a8566efb0aace4bb2311797d12a59c6254637b517a52ec1b1d7f9bac9812",
+   "predicate": "no RP-silence claim at a chapter's first verse",
+   "tier": "L",
+   "site_source": "acts_lib chapter firsts",
+   "fail_fixture": "C14_absence_cited",
+   "pass_fixture": "C14_no_evidence_ok",
+   "cases": 2,
+   "all_ok": true,
+   "left_to_reviewers": "none"
+  },
+  {
+   "id": "C15",
+   "section_10_text_sha": "b23cdb20cb78f7fff9e891fabf7cc7d3ded3e4a7b87dedb266650e191b386198",
+   "predicate": "warnings only: C15-REVIEW always, C15-ATTRIBUTION for a named tradition without attribution",
+   "tier": "warn",
+   "site_source": "none",
+   "fail_fixture": null,
+   "pass_fixture": "C15_review_warn",
+   "cases": 3,
+   "all_ok": true,
+   "left_to_reviewers": "the whole arm (§10 says reviewer reading)"
+  }
+ ],
+ "fields": {
+  "kept": "the 23 Romans fields",
+  "dropped": [],
+  "added": {
+   "counterevidence": "§10 C7 and C10 name counterevidence fields",
+   "cross_reference": "§10 C5 names a cross-reference field",
+   "notice_scope": "§10 C2 asks a field check",
+   "provenance": "§10 C10 names the provenance field",
+   "secondary_unit_type": "§6 combined types"
+  }
+ },
+ "rom_items_dropped_or_replaced": [
+  {
+   "file": "_validate_writer_part_rom.py",
+   "rom_line": null,
+   "what": "C2 me genoito, C4 catenae, C6 14:24-26, C7 16:25, C10 seam grades, HINT 5:12, S6-C/E/F, T reading tier, C1-R5, TB closure machinery",
+   "why": "Romans facts or rulings; Acts §10 has none (line numbers not re-read after compaction)"
+  },
+  {
+   "file": "_validate_writer_part_rom.py",
+   "rom_line": null,
+   "what": "R-5/R-1",
+   "why": "replaced by C15 warnings"
+  },
+  {
+   "file": "BRIEF_W.template.md",
+   "rom_line": null,
+   "what": "{{C_SEAMS}}, {{SECTION8}}, {{SECTION7_LOW}}",
+   "why": "Romans seam grades; Acts §7 goes in whole as {{SECTION7}}"
+  },
+  {
+   "file": "build_writer_launch.py",
+   "rom_line": 44,
+   "what": "COMMON import",
+   "why": "Acts has common(grant, rng)"
+  },
+  {
+   "file": "build_writer_launch.py",
+   "rom_line": 52,
+   "what": "OTHER_BOOK",
+   "why": "E-65 list for Acts (F5)"
+  },
+  {
+   "file": "build_writer_launch.py",
+   "rom_line": 252,
+   "what": "MESSAGE.format(ledger=...)",
+   "why": "Acts MESSAGE takes {authority} from _grant()"
+  },
+  {
+   "file": "append_launch_row.py",
+   "rom_line": 38,
+   "what": "SPANS W1-W9",
+   "why": "rebuilt from the Acts plan"
+  },
+  {
+   "file": "append_launch_row.py",
+   "rom_line": 105,
+   "what": "OW-36",
+   "why": "OW-48 is the Acts grant"
+  },
+  {
+   "file": "combine_rom_writer.py",
+   "rom_line": null,
+   "what": "literal landing digests, 16:25 and 16:24 checks",
+   "why": "--expect digests; Acts ends 28:31, zones 19:40-41 and 8:37/15:34"
+  }
+ ],
+ "write_sites": {
+  "_validate_writer_part_acts.py": "none",
+  "_test_validate_writer_part_acts.py": "--out only",
+  "build_writer_launch.py": "SP/Acts/writer_lanes/BRIEF_W<nn>.md, launch_message_W<nn>.txt (create-only)",
+  "gen_receipt_scripts.py": "--out/append_launch_row.py, --out/append_landing_row.py (create-only)",
+  "append_launch_row.py": "SP/Acts/acts_writer_attempt_receipts.jsonl (+ .lock, atomic tmp)",
+  "append_landing_row.py": "SP/Acts/acts_writer_attempt_receipts.jsonl (+ .lock, atomic tmp)",
+  "combine_acts_writer.py": "--out-dir/draft_rows_combined.jsonl and .report.json (xb)",
+  "BRIEF_W.template.md": "n/a"
+ },
+ "runs": {
+  "harness": [
+   "run1: 84 PASS, 2 FAIL (19:41 and shift-pair naming satisfied by a sign listing), then a fixture assertion; validator and fixture fixed",
+   "run2: 134 cases, 0 failed"
+  ],
+  "driver_run1_mirror_M8": [
+   [
+    "mirror_extra_copies",
+    true,
+    null
+   ],
+   [
+    "gen_receipt_scripts",
+    true,
+    0
+   ],
+   [
+    "place_eight",
+    true,
+    null
+   ],
+   [
+    "builder_1_dry_run_all",
+    false,
+    1
+   ],
+   [
+    "builder_2_injected_romans_refused",
+    false,
+    1
+   ],
+   [
+    "builder_3_real_W01",
+    false,
+    1
+   ],
+   [
+    "combine_wrong_digest_refused",
+    true,
+    1
+   ],
+   [
+    "combine_W01_W02",
+    true,
+    0
+   ],
+   [
+    "combine_create_only_refused",
+    true,
+    1
+   ],
+   [
+    "suite_on_W01_baseline_fixture",
+    false,
+    1
+   ]
+  ],
+  "driver_run2_mirror_M8_fable": [
+   [
+    "mirror_extra_copies",
+    true,
+    null
+   ],
+   [
+    "gen_receipt_scripts",
+    true,
+    0
+   ],
+   [
+    "place_eight",
+    true,
+    null
+   ],
+   [
+    "builder_1_dry_run_all",
+    true,
+    0
+   ],
+   [
+    "builder_2_injected_romans_refused",
+    true,
+    1
+   ],
+   [
+    "builder_3_real_W01",
+    false,
+    1
+   ],
+   [
+    "combine_wrong_digest_refused",
+    true,
+    1
+   ],
+   [
+    "combine_W01_W02",
+    true,
+    0
+   ],
+   [
+    "combine_create_only_refused",
+    true,
+    1
+   ]
+  ],
+  "builder_runs_used": "6 of 6 (run1: 3 refused at _grant; run2: dry-run all 12 OK, injected Romans REFUSED (E-65), real W01 pin_check NO_TABLE + launch_check REFUSED)",
+  "static_checks_after_fix": {
+   "template_has_EFFICIENCY_OUT_line": true,
+   "builder_row_format_two_column": true,
+   "two_column_row_matches_installed_ROW": true
+  }
+ },
+ "findings": [
+  "F1 installed _launch_message_check COMMON requires the ledger path to contain M8_fable\\ERROR_PATTERN_LEDGER.v1.md: a mirror rooted at OUT\\mirror\\M8 (the brief's layout) can never render; run 2 used OUT\\mirror_f\\M8_fable",
+  "F2 installed _brief_pin_check ROW is two-column (ends at the digest cell); my 3-column table gave NO_TABLE. FIXED in the builder (uses moved to a list); NOT re-run (builder cap)",
+  "F3 m8_execution_efficiency.check_launch needs a line EFFICIENCY-OUT: <absolute OUT> in every brief; the template lacked it. FIXED; NOT re-run (builder cap)",
+  "F4 suite on the W01 baseline fixture: hard RED (citation_sweep RED; refs_mirror, mark_symmetry, universals FLAGS; web_quotes, register, placeholders, role_tokens, ngram7, cap_sweep GREEN): part-validator GREEN is not suite GREEN; the five added fields crashed no member",
+  "F5 E-65: Acts names John, Mark, Matthew, the Hebrews and the Romans as people; the builder refuses those names only with a chapter number, Luke exempt (sanctioned Luke 24 overlap)",
+  "F6 §10 marks no arm hardest; the template names the arms §10 leaves to reviewer reading or ASSUMED values",
+  "F7 harness run 1 found two validator predicate holes (a sign-listing clause satisfied 19:41 and shift-pair naming); fixed",
+  "F8 writer OUT root ASSUMED: ...\\390119292798\\scratchpad\\acts_w\\lane_W<nn>; the orchestrator creates it",
+  "F9 the mirror needed the ledger, grader_models and the continuation contract (their use lines say no copy); copied byte-exact, digests checked against my brief's pin table, never read beyond lines 4165-4224",
+  "F10 combiner takes --expect digests per part (Romans had literals; no Acts part has landed)"
+ ],
+ "for_fable_end_review": [
+  "C12 thresholds 4 Greek / 6 English words (ASSUMED)",
+  "C5 'speech type' read as primary or secondary_unit_type",
+  "C7(b) judged at every verse a quotation fits (ASSUMED)",
+  "no quotation field added; C12 exempts quoted text",
+  "C9 list = §3 table until a Phase 0 file pins it",
+  "Romans' C3 quote-mark/WEB-paragraph arm not ported (only §8 rule 5)",
+  "E-65 name policy (F5)"
+ ],
+ "e19_selfreport": "I ran no ls, no shell wildcard, no find, no Glob, no Grep glob or type filter, and no existence check by hand. BREACH: task3_driver.py run 2 called shutil.copytree(OUT\\mirror\\M8 -> OUT\\mirror_f\\M8_fable), which enumerates that tree recursively: a listing inside OUT that E-19 forbids. Contained (no further runs); root cause: a tree copy instead of naming every file. Programs I ran also test their own targets (write_once, the generator's create-only guard, the combiner's xb open, mkdir exist_ok) and the installed _inflight_pin_guard globs the book dir by its own design.",
+ "tool_calls_used": 94,
+ "what_i_did_not_check": [
+  "the real W01 build after the F2/F3 fixes (pin check, launch check)",
+  "both receipt scripts in the mirror, and the wrong --expect-before refusal",
+  "the relaunch (--execution 2) path",
+  "the combiner on all twelve parts",
+  "whether suite members scan the five added fields",
+  "any real writer rows"
+ ],
+ "next_cursor": "orchestrator: allow one builder run (or launch e3): in a mirror rooted at OUT\\mirror_f3\\M8_fable (named-file copies, no copytree), run build_writer_launch.py --part W01 (expect pin_check and launch_check MATCH), then task3_driver.py's receipt steps; then weigh F1-F10",
+ "output_sha256": "c673c171f6267fe924ded705ceda670d790f46a705dd34a187366c4c6b09e18d"
+}

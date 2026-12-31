@@ -1,0 +1,1154 @@
+{
+ "schema": "acts_toolkit_review_k2.v1",
+ "attempt_id": "acts_toolkit_review_k2_a1",
+ "execution_id": "acts_toolkit_review_k2_a1#e1",
+ "model_id": "claude-opus-5-5",
+ "grader_fallback": "OW-25 (grader_models.v1.json: declared_fallback_model claude-opus-5-5, fallback_in_force true)",
+ "authority": "OW-48 (ledger lines 4165-4224 read; grant for Acts, Mark and Luke on OW-36's terms)",
+ "status": "final",
+ "accepted": false,
+ "inputs_sha256_verified": "all 37 pinned inputs matched the brief's table (OUT/digests.py: checked 37 mismatches 0); brief 5ead2af2...0bcf and contract 4577a873...9d66 matched",
+ "verdict": "not_fit",
+ "defects": [
+  {
+   "id": "K2-D1",
+   "section": 1,
+   "finding": "TOOLKIT.md says refs_mirror feeds triage_flags. check_refs_mirror.py prints no flag_count, so the suite's sum adds 0 for it; its count goes to summary.worklists.refs_mirror (TF-2). A reader who trusts triage_flags misses every refs_mirror worklist item.",
+   "evidence": "rvs:145-147 (flag_total sums flag_count of the five members), rvs:48-50 and 87-97 (TF-2: refs_mirror prints no flag_count, triage_flags never counted it), crm:944 (its output's only status key; no flag_count key in the file)",
+   "exact_correction": {
+    "find": "web_quotes, refs_mirror, mark_symmetry, universals, register feed `triage_flags` and are flags only.",
+    "replace": "web_quotes, refs_mirror, mark_symmetry, universals and register are flags only: the `flag_count` of web_quotes, mark_symmetry, universals and register is summed into `summary.triage_flags`; refs_mirror prints no `flag_count`, so it adds nothing there, and its worklist count is reported apart as `summary.worklists.refs_mirror` (TF-2).",
+    "find_count_in_toolkit": 1
+   }
+  },
+  {
+   "id": "K2-D2",
+   "section": 1,
+   "finding": "TOOLKIT.md states the W1 neighbour rule for every claim. In the code only start-keyed RP and WEB claims read the next verse their face prints; a verse-keyed SBLGNT sign claim reads its cited verse only.",
+   "evidence": "cm:38-41 (docstring: 'an SBL claim reads N only'), cm:335-351 (before_readings: keying 'verse' gives the cited verse alone; 'start' adds _next_on(face, ...); face is WEB_VERSES for WEB, RP_VERSES otherwise)",
+   "exact_correction": {
+    "find": "the W1 neighbour rule (a claim at N is met by a start at N or at the next verse its own face prints) steps over the empty markers",
+    "replace": "the W1 neighbour rule (an RP or WEB claim at N is met by a start at N or at the next verse its own face prints; an SBLGNT sign claim reads N only) steps over the empty markers",
+    "find_count_in_toolkit": 1
+   }
+  },
+  {
+   "id": "K2-D3",
+   "section": 1,
+   "finding": "TOOLKIT.md says check_tiling admits no verse outside the range. It expands spans and --range through acts_lib.expand_ref_token, which clamps a range end past a chapter's last WEB verse (and a start at verse 0) to real verses, so a span such as Acts.28.30-Acts.28.40 passes silently; a one-verse span is returned as written, so a one-verse span at a non-verse does land outside the range and is RED.",
+   "evidence": "ct:37, 47 (both through expand_ref_token); al:218-240 (lo = max(v1, 1); hi = min(v2, LAST_VERSE[c]); single token returned as written; docstring al:221 '28:30-40 stops at 28:31')",
+   "exact_correction": {
+    "find": "The decisions must tile the WEB range exactly: no gaps, no overlaps, no verse outside the range, canonical order (WEB numbering).",
+    "replace": "The decisions must tile the WEB range exactly: no gaps, no overlaps, no verse outside the range, canonical order (WEB numbering). Spans and `--range` are expanded by `acts_lib.expand_ref_token`, which skips the empty markers and CLAMPS a range to real verses (an end past a chapter's last WEB verse, a start at verse 0), so a span such as `Acts.28.30-Acts.28.40` covers 28:30-31 and is not flagged; a one-verse span is taken as written, so one at a verse WEB does not print falls outside the range and is RED.",
+    "find_count_in_toolkit": 1
+   }
+  },
+  {
+   "id": "K2-D7",
+   "section": 1,
+   "finding": "TOOLKIT.md says _test_marks_tools_acts.py --tools-dir DIR tests the tools in DIR. Its fixture runs use DIR, but its static -B check of the INSTALLED tools and its brief-checker pair always read the copies beside the test, whatever DIR is.",
+   "evidence": "tmt:41, 44 (TOOLS = DIR), tmt:78 (run uses TOOLS), tmt:937-943 (INSTALLED read from HERE), tmt:944-955 (comment: 'both sides of this pair come from HERE, whatever --tools-dir names')",
+   "exact_correction": {
+    "find": "`--tools-dir DIR` tests the tools in DIR",
+    "replace": "`--tools-dir DIR` runs its fixture tests on the tools in DIR (default: its own directory), while its static `-B` check of the tools in its INSTALLED list and its brief-checker pair (`check_brief_vs_suite.py` with the suite beside it) always read the copies beside the test itself",
+    "find_count_in_toolkit": 1
+   }
+  },
+  {
+   "id": "K2-D6",
+   "section": 2,
+   "finding": "TOOLKIT.md says a quote across an SBLGNT sign either carries the sign or is judged sbl_unsigned by the normalizer. The normalizer tries the ok tier first against RP and the signed SBLGNT, so a sign-free run whose bytes RP also carries is judged ok (from RP) and never sbl_unsigned. For an sbl: binding, only citation_sweep's sbl_sigla_stripped list records it.",
+   "evidence": "ngj:7-12 and 17-21 (tiers, first match wins; ok reads RP then SBLGNT as printed), ngj:101-113 (classify returns ok at 105 before the sbl_unsigned test at 111), cs:597-599",
+   "exact_correction": {
+    "find": "A quote across a sign either carries the sign or is judged\n  `sbl_unsigned` by the normalizer",
+    "replace": "A quote across a sign either carries the sign or, written without it, is judged\n  `sbl_unsigned` by the normalizer, unless RP carries the same bytes, when it is `ok` from RP (RP is tried first) and only `citation_sweep.py`'s `sbl_sigla_stripped` list records it, for an `sbl:` binding",
+    "find_count_in_toolkit": 1
+   }
+  },
+  {
+   "id": "K2-D4",
+   "section": 3,
+   "finding": "TOOLKIT.md says the selfcheck does not check a chapter:verse token written directly after another book's name. The code skips only tokens after a name on its OTHER_BOOK list, which lacks Gal (and Eph, Phil, Col, Tim, Pet, Jas, Phlm, Thess). It also never matches a token followed by a letter (24:6b), and it checks the second half of a cross-book range as an Acts verse. TOOLKIT.md line 202's 'Gal 1:15-2:14' is checked as Acts 1:15 and Acts 2:14 and is not listed under cross_book_cv_skipped.",
+   "evidence": "sc:157 (CV regex with (?![\\w:]), so a letter-suffixed token is never matched), sc:160-165 (OTHER_BOOK alternatives), sc:781-787 (skip only when OTHER_BOOK matches the 24 characters before the token)",
+   "exact_correction": {
+    "find": "and a token written directly after another book's name, which the verdict lists, are not checked)",
+    "replace": "and a token written directly after a book name on its OTHER_BOOK list, which the verdict lists, are not checked; a token followed directly by a letter (`24:6b`) is not checked either, and a token after a book name the list lacks, such as `Gal`, or after a hyphen inside another book's range, is checked as an Acts verse: `Gal 1:15-2:14` is checked as Acts 1:15 and 2:14)",
+    "find_count_in_toolkit": 1
+   }
+  },
+  {
+   "id": "K2-D5",
+   "section": 4,
+   "finding": "TOOLKIT.md lists among the floor's blind spots 'a number the selfcheck's E65_EXEMPT table exempts by file, number and context', which reads as that one occurrence. floor_hits excuses every occurrence of the exempt number in any string value or constant of that file that holds the context anywhere. A Python module's docstring is one constant, so one exemption there excuses the number throughout the docstring.",
+   "evidence": "sc:705-716: stands = e[2] in v and e[1] in NUM.findall(v); excused = e[0] == name and e[1] == x and e[2] in v, for each occurrence x in v; no test that x lies inside e[2]",
+   "exact_correction": {
+    "find": "a number the selfcheck's E65_EXEMPT table exempts by file, number and context",
+    "replace": "every occurrence of a number that the selfcheck's E65_EXEMPT table exempts by file, number and context, in any string value or string constant of that file that holds the context anywhere (the occurrence itself need not lie inside the context, and a module docstring is one constant)",
+    "find_count_in_toolkit": 1
+   }
+  },
+  {
+   "id": "K2-D8",
+   "section": 4,
+   "finding": "TOOLKIT.md's list of what the floor cannot see names a Python comment or integer literal but not a bytes literal. _consts keeps str constants only, so a predecessor figure in b'...' (bytes literals occur in the tools, e.g. cbs:94, tmt:953) is invisible.",
+   "evidence": "sc:319-320 (isinstance(n.value, str))",
+   "exact_correction": {
+    "find": "a\n  Python comment or integer literal",
+    "replace": "a\n  Python comment, integer literal or bytes literal",
+    "find_count_in_toolkit": 1
+   }
+  }
+ ],
+ "what_i_could_not_verify": [
+  "That _test_tools_acts.py asserts every citation_sweep arm, and the arm bodies cs:600-958 line by line: settling either needs a run or a full read beyond this budget.",
+  "That gen_toolkit_acts.py asserts each acts_lib set against the artifacts, and its NEW/OLD/KEEP asserts after gen:426: the ranges were not read.",
+  "check_universals.py's Greek and curly-quote masking, and the rest of check_web_quotes.py's VERBATIM arm (only its docstring and A6, TOOLFIX-5 and neighbour code were read).",
+  "Any exit code or printed output that only a run shows: no pinned file was run (E-67).",
+  "Rules naming tools not given to me: ../_validate_strategy_acts.py, measure_a2_acts.py, SP/campaign/CAPTURE_CONTRACT.v3.md, _close_book.py, _brief_pin_check.py, campaign/_replace_inplace.py. Not guessed.",
+  "The integer sets of the six Acts top-level JSON files other than the device inventory (not pinned for this lane), so the full width of the shared-integer blind spot is unmeasured.",
+  "_launch_message_check.py's full requirement table and the selfcheck's sections 1-4 beyond the ranges read."
+ ],
+ "provenance": [
+  {
+   "where": "TOOLKIT.md 7",
+   "finding": "`PYTHONUTF8=1 python -B ...` is POSIX-shell syntax; under PowerShell the variable must be set separately ($env:PYTHONUTF8 = '1'). An instruction, not a code claim: recorded, not a defect."
+  },
+  {
+   "where": "gen_toolkit_acts.py docstring gen:16",
+   "finding": "says every Acts code point is written as an escape, never typed; gen:35-41 and gen:488 carry the characters literally (OUT/ords.py: U+037E, U+2E00 and others). A generator docstring overstatement, not a TOOLKIT.md statement; for adjudication."
+  },
+  {
+   "where": "defects K2-D1..K2-D8",
+   "finding": "each is a contract stated more strongly than the code supports (OW-18: implication is assertion); each carries an exact correction checked unique in TOOLKIT.md by OUT/build.py"
+  },
+  {
+   "where": "TOOLKIT.md 246 (ngram7)",
+   "finding": "--no-key-strip also stops the licence-string strip (ng:190); the row says only that it turns off the key strip and the mask. A fixture-only flag: noted, not a defect"
+  },
+  {
+   "where": "TOOLKIT.md 244 (check_brief_vs_suite)",
+   "finding": "unstated extra refusal when the suite yields no members (cbs:133); harmless"
+  },
+  {
+   "where": "_toolkit_selfcheck.py docstring sc:35",
+   "finding": "'No other number does' is true of exemptions in TOOLKIT.md, not of the floor's structural blind spots"
+  },
+  {
+   "where": "TOOLKIT.md 307-309 (OW-10)",
+   "finding": "'Enforced by' holds for the verification record; the tool says it does not replace the distinct-checker review itself (cure:50)"
+  },
+  {
+   "where": "TOOLKIT.md 20 vs pin P1",
+   "finding": "the line cites ../web_greek_verse_check.json; the pin reads verse_inventory.json and the witness bytes. The selfcheck's section 2 cross-checks the two files per its docstring (sc:18-22), not re-read here"
+  }
+ ],
+ "rules_naming_tools": [
+  {
+   "rule": "OW-10: verification bound to the exact artifact (artifact_sha256_at_run = the shipped digest) plus a distinct-checker review, 'Enforced by SP/campaign/_cure_verification.py' (TOOLKIT.md 307-309)",
+   "tool_pinned": true,
+   "status": "confirmed, at the record level",
+   "evidence": "cure:3, 13, 19, 22-23, 31, 98-103: refuses a verification whose artifact_sha256_at_run does not match the shipped artifact, a distinct checker naming the author's own attempt, and a non-accepting verdict. cure:50: it 'does not replace the distinct-checker review'; it checks the record of one"
+  },
+  {
+   "rule": "E-62: every launch message is a file _launch_message_check.py MATCHes before launch (TOOLKIT.md 312)",
+   "tool_pinned": true,
+   "status": "confirmed (tool exists; MATCH contract and exit codes as stated); 'before launch' is procedure, which no tool enforces",
+   "evidence": "lmc:2-33 (MATCH requirements; exit 0 on MATCH, 1 on a gap, 2 on usage), lmc:53-60 (E-19 and E-13 required lines). The full requirement table was not re-verified"
+  },
+  {
+   "rule": "E-65 floor run by _toolkit_selfcheck.py",
+   "tool_pinned": true,
+   "status": "confirmed with K2-D5 and K2-D8",
+   "evidence": "section 4"
+  },
+  {
+   "rule": "E-01 (fixed or nfd_degraded is HARD), E-02 (whole-chapter cap HARD), S1-02 (placeholders HARD), E-36 (role_tokens refuses zero refs), E-23 (CROSS arm; punctuation sweep)",
+   "tool_pinned": true,
+   "status": "confirmed",
+   "evidence": "rvs:130-144; cap:2-14, 64-73; cph:2-9, 89; crt:287-288; cs:35-41, 104-125; pbs:5-6, 32"
+  },
+  {
+   "rule": "E-67 write sites",
+   "tool_pinned": true,
+   "status": "confirmed: every write site is stated",
+   "evidence": "tool_table.write_site_census"
+  },
+  {
+   "rule": "E-73 LF",
+   "tool_pinned": true,
+   "status": "confirmed for every SP-facing write (newline='\\n' or bytes) and the selfcheck's CR test on TOOLKIT.md (sc:753). _test_tools_acts.py writes its temporary fixtures without newline='\\n' (tt:462, 1067, 1088): CRLF in a temporary directory only, outside E-73's reach"
+  },
+  {
+   "rule": "OW-25 grader fallback; OW-48 grant (TOOLKIT.md 10)",
+   "tool_pinned": "carrier and ledger, not tools",
+   "status": "confirmed",
+   "evidence": "gm:4-8, 17 (claude-opus-5-5, fallback_in_force true); led:4165-4199 (OW-48: Acts, Mark and Luke on OW-36's terms; Fable has no role unless the owner says so in the book's chat)"
+  },
+  {
+   "rule": "strategy plan 'checked by ../_validate_strategy_acts.py' (TOOLKIT.md 113, 219); 'MEASURED by measure_a2_acts.py' (175-198); CAPTURE_CONTRACT.v3.md (310-311); _close_book.py, _brief_pin_check.py, campaign/_replace_inplace.py (named in the files read)",
+   "tool_pinned": false,
+   "status": "not verified: not among my pins",
+   "evidence": "see what_i_could_not_verify"
+  }
+ ],
+ "tool_table": {
+  "method": "Each claim of the Staged tools table (TOOLKIT.md lines 225-274) read against the tool's source in ranges of at most 120 lines through OUT/rd.py and OUT/fnd.py; the write-site census re-derived independently by OUT/census.py (the generator's WRITE_RX copied, plus a broader write/launch pattern) over all 30 pinned Python files. No pinned file was run.",
+  "run_validator_suite.py": [
+   {
+    "claim": "invocation rows.jsonl [--reviews f1.json ...]",
+    "status": "confirmed",
+    "lines": "rvs:100-113"
+   },
+   {
+    "claim": "runs 11 members: citation_sweep, greek_normalize_dryrun, web_quotes, refs_mirror, mark_symmetry, universals, ngram7, cap_sweep, register, role_tokens, placeholders",
+    "status": "confirmed",
+    "lines": "rvs:114-129"
+   },
+   {
+    "claim": "writes <rows>.validator_report.json beside its input, LF",
+    "status": "confirmed",
+    "lines": "rvs:153-154 (Path(rows) + suffix '.validator_report.json', newline='\\n'). Unstated but consistent: a non-flag path that does not exist still gets a report beside it (every member ERROR, so HARD)"
+   },
+   {
+    "claim": "a missing or flag-shaped first argument writes nothing and exits 2",
+    "status": "confirmed",
+    "lines": "rvs:101-108"
+   },
+   {
+    "claim": "any member whose status is ERROR is HARD and listed in summary.dead_members (K2 D1)",
+    "status": "confirmed",
+    "lines": "rvs:66-71, 136, 144, 151"
+   },
+   {
+    "claim": "HARD set: citation_sweep RED, ngram7 RED, cap_sweep RED or ERROR, role_tokens FLAGS or ERROR, placeholders RED, E-01 (normalizer ERROR, any defect_count, any fixed, any citation_sweep nfd_degraded_count), any ERROR member",
+    "status": "confirmed",
+    "lines": "rvs:130-144, exactly these and no other"
+   },
+   {
+    "claim": "web_quotes, refs_mirror, mark_symmetry, universals, register feed triage_flags and are flags only",
+    "status": "defect",
+    "defect_id": "K2-D1",
+    "lines": "rvs:145-147 sums flag_count; crm prints no flag_count (crm:944 is its only status/flag key line; fnd found no 'flag_count' in crm); rvs:48-50 and 87-97 (TF-2) report refs_mirror apart as summary.worklists"
+   },
+   {
+    "claim": "--reviews adds files for the normalizer, web_quotes and universals",
+    "status": "confirmed",
+    "lines": "rvs:111-120"
+   },
+   {
+    "claim": "no language_zones member",
+    "status": "confirmed",
+    "lines": "rvs:42-46, 114-129"
+   },
+   {
+    "claim": "docstring member note still says citation_sweep is absent (stale)",
+    "status": "confirmed",
+    "lines": "rvs:36-37"
+   },
+   {
+    "claim": "members start with -B (stated in the K2-D6 lineage)",
+    "status": "confirmed",
+    "lines": "rvs:63-65"
+   }
+  ],
+  "citation_sweep.py": [
+   {
+    "claim": "ROWS .jsonl, JSON array or {decisions}; no argument reads ../freeze/frozen_rows_final.jsonl",
+    "status": "confirmed",
+    "lines": "cs:85-86 (SP = TOOLS.parent = SP/Acts), cs:471, cs:573"
+   },
+   {
+    "claim": "writes no file",
+    "status": "confirmed",
+    "lines": "census: no WRITE_RX line and no subprocess/tempfile line"
+   },
+   {
+    "claim": "REFS arm over acts_lib's explicit verse sets, 8:37/15:34 RED on every face, web: 24:7 RED, sbl: 19:41/24:7/28:29 RED, dual arithmetic through web_to_greek/sbl_ref/greek_to_web, zone WARN",
+    "status": "confirmed in the docstring and imports; arm bodies not read line by line",
+    "lines": "cs:8-34 (docstring), cs:81-83 (imports WEB_VERSES, RP_VERSES, SBL_VERSES, WEB_EMPTY, SBL_ABSENT, SBL_RENUMBERED, web_to_greek, greek_to_web, sbl_ref), cs:585, cs:650"
+   },
+   {
+    "claim": "CROSS closed list: Western text and Bezae, papyri (Acts papyri), uncials by name, symbol or GA number, manuscripts in general, versions, fathers Marcion, Origen, Rufinus, Irenaeus, Chrysostom, Ephrem, editions NA28, Westcott-Hort, TR, Boismard and Lamouille, the Septuagint, what-other-witnesses-print phrases, the eunuch's confession, the golden rule; minuscules by number, a bare Latin capital and unnamed fathers not in it",
+    "status": "confirmed",
+    "lines": "cs:104-125 (no single Latin capital; Theta and Psi only standing alone, cs:111; minuscules only as the word and f1/f13, cs:108, 114). The list also holds names the toolkit does not mention (Farstad, Hodges, Tischendorf, Tregelles, Scrivener, Stephanus, Nestle, von Soden, UBS, THGNT, ECM, Masoretic, Targums, DSS, Qumran): an omission, not a misstatement"
+   },
+   {
+    "claim": "GREEK QUOTE BINDING: byte required, nfc listed nfd_degraded, sign-free SBLGNT listed sbl_sigla_stripped, an sbl: binding whose every verse SBLGNT does not print RED",
+    "status": "confirmed",
+    "lines": "cs:42-53, cs:588-600 (judge: unprinted sbl binding RED at 589-593, sigla_stripped at 597-599)"
+   },
+   {
+    "claim": "Hebrew claim arms over empty site sets",
+    "status": "confirmed",
+    "lines": "cs:54-58, 575-577"
+   },
+   {
+    "claim": "DEVICE arm reads every _PAIRS set and DEVICE_NO_ONSET at run time; claim arms on RESURRECTION_KERYGMA and VISION keyed on Greek formulae, VISION also on its transliteration; the other 8 families constants only",
+    "status": "confirmed",
+    "lines": "cs:341-364, 402-438; the inventory's 10 *_PAIRS families measured by OUT/invchk.py"
+   },
+   {
+    "claim": "WEB footnote quote WARN",
+    "status": "confirmed",
+    "lines": "cs:66-68, 578, 584"
+   },
+   {
+    "claim": "_test_tools_acts.py asserts every arm",
+    "status": "not verified (needs a run)",
+    "lines": "see what_i_could_not_verify"
+   }
+  ],
+  "normalize_greek_in_json.py": [
+   {
+    "claim": "every Greek run at any depth looked for word-bounded in RP then SBLGNT; tiers in the docstring; NFC-only match is HARD under E-01",
+    "status": "confirmed",
+    "lines": "ngj:6-25, 101-113 (ok returned at 105 before sbl_unsigned at 111), 151-158; rvs:131-134"
+   },
+   {
+    "claim": "a witness file given as an argument is refused before anything is read (ERROR, exit 2)",
+    "status": "confirmed",
+    "lines": "ngj:66, 165-169 (before build_index at 171)"
+   },
+   {
+    "claim": "--write re-serialises the whole file in place (LF) only when a run is fixed",
+    "status": "confirmed",
+    "lines": "ngj:188-193"
+   }
+  ],
+  "check_marks.py": [
+   {
+    "claim": "three claim types over acts_lib's explicit sets",
+    "status": "confirmed",
+    "lines": "cm:33, 66"
+   },
+   {
+    "claim": "claims at 8:37/15:34 (any type), WEB at 24:7, SBL sign at 19:41/24:7/28:29 flagged; SBL absence claim passes",
+    "status": "confirmed (docstring and the face sets the code reads)",
+    "lines": "cm:12-18, 45, 340-345"
+   },
+   {
+    "claim": "mid-verse mark at a row's first verse is interior, never the onset seam",
+    "status": "confirmed (docstring)",
+    "lines": "cm:9, 489-493"
+   },
+   {
+    "claim": "W1 neighbour rule: a claim at N is met by a start at N or at the next verse its own face prints",
+    "status": "defect",
+    "defect_id": "K2-D2",
+    "lines": "cm:38-41 and code cm:335-351: start-keyed RP and WEB claims read N and the next printed verse; verse-keyed SBL claims read N only"
+   },
+   {
+    "claim": "Hebrew-witness arms keep rule ids over empty inventories",
+    "status": "confirmed",
+    "lines": "cm:27-28, 186, 326"
+   },
+   {
+    "claim": "docstring says RED; printed status only GREEN or FLAGS; writes no file; --marks3d-selftest",
+    "status": "confirmed",
+    "lines": "cm:12-18 vs cm:1005-1007; census none; cm:55"
+   }
+  ],
+  "check_role_tokens.py": [
+   {
+    "claim": "REFUSES when ../verse_inventory.json is not on the WEB face",
+    "status": "confirmed",
+    "lines": "crt:60-61"
+   },
+   {
+    "claim": "phase from --phase, else Acts/tools/role_tokens_phase.json beside the tool, else post; absent or unreadable file means post",
+    "status": "confirmed",
+    "lines": "crt:274-284"
+   },
+   {
+    "claim": "an entry in its own face's zone (RP {24:7}, WEB empty) is counted, not derived",
+    "status": "confirmed",
+    "lines": "crt:21-24, 131-133, 220"
+   },
+   {
+    "claim": "REFUSES zero refs entries (E-36); writes no file; --selftest",
+    "status": "confirmed",
+    "lines": "crt:287-288, 271; census none"
+   }
+  ],
+  "check_brief_vs_suite.py": [
+   {
+    "claim": "overwrites Acts/tools/brief_vs_suite.v1.json whenever the brief resolves anywhere under SP/Acts; outside writes nothing",
+    "status": "confirmed",
+    "lines": "cbs:39 (EZ = SP/Acts), 77 (REPORT), 172-174, 180"
+   },
+   {
+    "claim": "missing brief REFUSED; --selftest writes only to a temporary directory; default brief Acts/AUTHOR_WAVE_BRIEF.v1.md; language_zones out of scope",
+    "status": "confirmed",
+    "lines": "cbs:116; 86-100, 112; 41; 64. Unstated: it also REFUSES when the suite yields no members (cbs:133)"
+   }
+  ],
+  "check_placeholders.py": [
+   {
+    "claim": "HARD RED on the CWO-DAN-01 predicate in any string value at any depth; also matches a percent sign, a space and a word starting s, d, r, i, f or x; other placeholder shapes not caught; no file argument prints ERROR exit 2; writes no file",
+    "status": "confirmed",
+    "lines": "cph:20-21 (the flag class [-+ #0]* admits a space), 34-56, 79-82, 89-90"
+   }
+  ],
+  "ngram7.py": [
+   {
+    "claim": "no file argument: reads no row, prints GREEN",
+    "status": "confirmed",
+    "lines": "ng:167-213"
+   },
+   {
+    "claim": "--gate N, --full-ids, --dump-grams, --no-key-strip",
+    "status": "confirmed",
+    "lines": "ng:168-180, 204-206"
+   },
+   {
+    "claim": "a 7-gram shared by 10 or more rows is RED",
+    "status": "confirmed",
+    "lines": "ng:72, 201"
+   },
+   {
+    "claim": "blind to curly-quoted prose, Greek runs, citation apparatus, the 2 licence strings, WEB 7-grams and the values of 16 named structural keys",
+    "status": "confirmed",
+    "lines": "ng:75-83, 151-156 (16 keys, as listed), 174-199"
+   },
+   {
+    "claim": "strips every formula key containing '_' (78); TOP_LEVEL_KEYS empty; none of the four docstring keys is an inventory key",
+    "status": "confirmed",
+    "lines": "ng:82, 99; OUT/invchk.py: 85 formula keys, 78 with '_', the four top-level keys absent"
+   },
+   {
+    "claim": "Rom V1 mask: attribution lines read at run time, fail closed, built before any row, longest first ahead of keys and licences, exact and case-sensitive; --no-key-strip turns it off but the lines are still required",
+    "status": "confirmed",
+    "lines": "ng:86-108, 179, 190; Greek line 156 chars, English 74 (invchk). Unstated: --no-key-strip also stops the licence-string strip (ng:190)"
+   },
+   {
+    "claim": "writes no file",
+    "status": "confirmed",
+    "lines": "census none"
+   }
+  ],
+  "cap_sweep.py": [
+   {
+    "claim": "whole-chapter span Acts.C.1-Acts.C.LAST_VERSE needs medium_low or low, frontier flag true, VERSE_COUNT substring plus cap phrase in the three fields; phrase has no left word boundary; RED on failure; spanless rows skipped; default rows.jsonl in cwd; writes no file",
+    "status": "confirmed",
+    "lines": "cap:27-78 (cap phrase regex cap:70; count test cap:69)"
+   }
+  ],
+  "acts_lib.py": [
+   {
+    "claim": "binds greek_lib by exact path as sys.modules['greek_lib'] and never changes sys.path",
+    "status": "confirmed",
+    "lines": "al:83-99; no sys.path call in its code (fnd); sc:794-800 probes it"
+   },
+   {
+    "claim": "exposes WEB_VERSES, RP_VERSES, SBL_VERSES, VERSE_COUNT, LAST_VERSE, the six zone sets, web_prints, rp_prints, sbl_prints, web_to_greek, greek_to_web, sbl_ref, REF, SPACES",
+    "status": "confirmed",
+    "lines": "al:122-156, 159-190"
+   },
+   {
+    "claim": "the generator asserts each set against the artifacts",
+    "status": "not verified line by line",
+    "lines": "gen assertions outside the ranges read"
+   }
+  ],
+  "_toolkit_selfcheck.py": [
+   {
+    "claim": "checks artifacts, zones, count-not-last chapters, E-65 floor, import-shadow probe, TOOLKIT_PINS, chapter:verse existence",
+    "status": "confirmed",
+    "lines": "sc:14-42, 402-509, 697-811"
+   },
+   {
+    "claim": "the chapter:verse check skips a range end written bare, a dotted ref, and a token directly after another book's name",
+    "status": "defect",
+    "defect_id": "K2-D4",
+    "lines": "sc:157, 160-165, 781-787: only names on OTHER_BOOK are skipped ('Gal' is not on it); a token followed by a letter (24:6b) is never matched"
+   },
+   {
+    "claim": "--artifacts-only skips the toolkit checks; --toolkit PATH; --absent-ok NAME listed in the verdict",
+    "status": "confirmed",
+    "lines": "sc:514-516, 746-790 (only section 6 is gated; sections 5 and 7 run), 817"
+   },
+   {
+    "claim": "every E-65 exemption must still stand in its file; an unused one fails unless a predecessor source is declared unread (then e65_exempt_unverified)",
+    "status": "confirmed",
+    "lines": "sc:703-742"
+   }
+  ],
+  "gen_toolkit_acts.py": [
+   {
+    "claim": "writes OUT.md create-only, LF; reads only the files it names; writes only OUT.md",
+    "status": "confirmed",
+    "lines": "gen:1046 (open(out, 'xb')); its other WRITE_RX hits gen:347, 417, 459, 465 are string literals inside assert statements (seen), and 410, 461, 464 are INFERRED to be the same pattern"
+   }
+  ],
+  "_test_tools_acts.py / _test_marks_tools_acts.py": [
+   {
+    "claim": "fixtures go only to a temporary directory",
+    "status": "confirmed",
+    "lines": "tt:450, 459-463, 1066-1068, 1087-1092; tmt:613, 951-955"
+   },
+   {
+    "claim": "_test_marks_tools_acts.py --manifest OUT.json writes OUT.json (LF)",
+    "status": "confirmed",
+    "lines": "tmt:967-972"
+   },
+   {
+    "claim": "--tools-dir DIR tests the tools in DIR",
+    "status": "defect",
+    "defect_id": "K2-D7",
+    "lines": "tmt:33, 41, 44 (TOOLS = DIR), but tmt:941 reads the INSTALLED tools from HERE for the -B check and tmt:944-954 takes the brief-checker pair from HERE 'whatever --tools-dir names'"
+   }
+  ],
+  "_test_ngram7_mask.py": [
+   {
+    "claim": "absolute SP; runs pre-image ngram7.py.pre_685ec7b9345c and installed ngram7.py as -B subprocesses (--dump-grams for pairs); SYNTHETIC S1-S5 with 10 rows per case; REAL R1-R3 over W<n>/W<0n>_rows.jsonl for n up to 12, NOT RUN before W0; creates OUT_DIR, writes syn_1..syn_5.jsonl and ngram7_mask_test.json (LF); PASS/FAIL per check; exit 0 only if all ran hold",
+    "status": "confirmed",
+    "lines": "tng:19-23, 35-43, 57-62, 73, 97-129. Note: the REAL arm probes 24 exact writer-row paths with is_file (tng:58-59): exact-path probes, not a listing"
+   }
+  ],
+  "_adapt_tools_acts_spec_ngm.py": [
+   {
+    "claim": "data only (docstring, TOOLS, SUBS, KEEP); 3 exact-count substitutions each once; 1 KEEP",
+    "status": "confirmed",
+    "lines": "adsn:1-6"
+   },
+   {
+    "claim": "the generator asserts every NEW text stands, no OLD text does, each KEEP line is there",
+    "status": "confirmed in part",
+    "lines": "gen:419-426 assert the spec's structure; the NEW/OLD/KEEP asserts after gen:426 not read"
+   }
+  ],
+  "check_web_quotes.py": [
+   {
+    "claim": "FLAGS member; VERBATIM arm with one verse of slack; TOOLFIX-5; e15a/e15b/e15c; A6 run of 5+ words; empty markers verify nothing; NEIGHBOR-ONLY arm inert in Acts; GREEN/FLAGS exit 1; writes no file, selftests in a temporary directory",
+    "status": "confirmed",
+    "lines": "cwq:8-14, 21-22, 37-46, 57-59, 80-105, 221-241, 420-424 (fires only for a PSALM_RULES offset rule; al:145 makes every Acts rule identity), 430-434; census 236 inside TemporaryDirectory at 233"
+   }
+  ],
+  "check_refs_mirror.py": [
+   {
+    "claim": "REFUSES before any row unless verse_inventory is on the WEB face; argued citations compared in WEB space; IN_SPAN/MIXED/AT_SEAM; far-side never a defect; orphan WARNs; REFUSES on a regrouping change; writes no file",
+    "status": "confirmed",
+    "lines": "crm:22, 65-73, 874 (the assert runs first in main), 391, 511-517, 533, 574, 625; census none"
+   }
+  ],
+  "check_universals.py": [
+   {
+    "claim": "sentence-scoped sweep citation, digits or one..ten, domain-size digits rejected; FLAGS; selftest in a temporary directory",
+    "status": "confirmed",
+    "lines": "cu:28, 35-38, 92-101, 175, 213-216, 264-268. The Greek and curly-quote masking was not read"
+   }
+  ],
+  "check_register.py": [
+   {
+    "claim": "content fields and list fields as listed; identity fields never scanned; Greek runs masked; self-reference and sweep shorthand exempt; mark_as_agent within 60 characters; flags only",
+    "status": "confirmed",
+    "lines": "creg:18-25, 51-55, 148, 198, 354-356"
+   }
+  ],
+  "check_tiling.py": [
+   {
+    "claim": "FILE forms, span field, web: tolerated, imports expand_ref_token, --range required, GREEN/RED exit 1, writes no file",
+    "status": "confirmed",
+    "lines": "ct:1-72"
+   },
+   {
+    "claim": "the decisions must tile the WEB range exactly, with no verse outside the range",
+    "status": "defect",
+    "defect_id": "K2-D3",
+    "lines": "ct:37, 47 call al:218-240, which clamps a range end to LAST_VERSE and a start to 1 and returns a one-verse token as written"
+   }
+  ],
+  "sweep.py": [
+   {
+    "claim": "--greek, --skel, --web, --tokens; RP refs annotated with WEB (null at 24:7); verse counts unless --tokens; writes no file",
+    "status": "confirmed",
+    "lines": "sw:5-21, 37-78, 64; al:314-321"
+   }
+  ],
+  "check_atomic_isolation.py": [
+   {
+    "claim": "STAGED, NOT ARMED (ATOMIC_TYPES empty); neighbours over WEB_VERSES; Greek from Acts_rp.txt; 15% stride sample; clusters of at most 8; default ../draft_rows_combined.jsonl; write site as stated",
+    "status": "confirmed",
+    "lines": "cai:59, 63, 69, 71, 98-99, 126, 147-151"
+   }
+  ],
+  "_punct_boundary_sweep.py": [
+   {
+    "claim": "E-23 FLAGS sweep over boundary_rationale and strongest_rejected_alternative; GREEN/FLAGS; writes no file",
+    "status": "confirmed",
+    "lines": "pbs:5-6, 32, 75, 92; census none"
+   }
+  ],
+  "_audit_book_token_transform.py": [
+   {
+    "claim": "report-only; pairs Acts tools with Rom/tools; skips acts_lib and itself; authored_not_ported and unpaired; globs Acts/tools/*.py; --lines only option; writes no file",
+    "status": "confirmed",
+    "lines": "abt:20-22, 33-39, 55-67, 91"
+   }
+  ],
+  "_adapt_tools_acts.py": [
+   {
+    "claim": "--stage DIR writes the tools and a __pycache__ (py_compile), refuses Acts/tools and Rom/tools; --install writes into Acts/tools, refuses on residual, stale staged copy, differing destination, installing tool by tool",
+    "status": "confirmed",
+    "lines": "ad:189-215"
+   }
+  ],
+  "write_site_census": {
+   "status": "confirmed",
+   "finding": "OUT/census.py, with the generator's WRITE_RX over the same 24 files, finds the same 10 writers at the same line numbers TOOLKIT.md prints (lines 272-274). Outside the census list: gen_toolkit_acts.py writes OUT.md (stated in its row); _toolkit_selfcheck.py has no write call and starts its one child with -B and PYTHONDONTWRITEBYTECODE=1 (sc:797-798); the three adapter spec files have none. Write sites WRITE_RX does not match are all temporary directories (cwq:233, cu:213, cbs:91, tt:450, tmt:613, 951), which the rows state. Every child Python launch carries -B (rvs:64, tt:454, tmt:78, 954, tng:36, cwq:237, cu:216, cbs:100, sc:797). No write site goes unstated, so there is no E-67 defect",
+   "suite_hard_list": "matches run_validator_suite.py exactly (rvs:131-144)"
+  }
+ },
+ "invocation_and_encoding": {
+  "run_instruction": {
+   "claim": "Run everything with PYTHONUTF8=1 python -B <tool> from Acts/tools (TOOLKIT.md 7-8)",
+   "status": "confirmed against the code",
+   "evidence": "Imports are cwd-independent: each tool puts its own directory on sys.path (e.g. cap:24, ct:18, ng:62, cs:80, crm:61) and acts_lib binds greek_lib by absolute path (al:83-99). The only cwd-relative defaults are cap_sweep's rows.jsonl (read, cap:44) and whatever relative path a caller passes (the suite's report, normalize --write, _test_ngram7_mask's OUT_DIR, which is created and written: tng:22-23). PYTHONUTF8 is needed: only normalize_greek_in_json.py (ngj:162) and _toolkit_selfcheck.py (sc:513) reconfigure stdout themselves; the others print Greek with ensure_ascii=False (e.g. ng:207-212, cph:88-89). -B is honoured down the tree: every child launch carries -B (rvs:64, tt:454, tmt:78, 954, tng:36, cwq:237, cu:216, cbs:100, sc:797)."
+  },
+  "skeleton": {
+   "status": "confirmed",
+   "code": "gl:92-96",
+   "behaviour": "NFD, then every Unicode Mn mark removed (accents, both breathings, iota subscript, diaeresis), casefold (which already folds final sigma U+03C2 to U+03C3; the explicit replace is redundant but harmless), the five ELISION characters U+02BC, U+2019, U+1FBD, U+1FBF and U+0027 (gl:71) deleted to nothing, every other P*, S* or Z* character to a space (U+037E decomposes to U+003B, U+0387 to U+00B7, and the critical signs U+2E00-2E05 are Po: all become spaces), whitespace collapsed and stripped.",
+   "toolkit_text": "TOOLKIT.md 287-291 matches this exactly.",
+   "generator_probes": "gen:487-489 assert the elision deletions (all five), U+037E and U+2E00 to spaces, and breathing, accent, case and final sigma on ἈΣΆς; OUT/ords.py confirms the probe and both Q037E constants (gen:37, sc:154) are U+037E, not U+003B. One sign of the six is probed; the others follow from the same category test."
+  },
+  "strip_accents": {
+   "status": "no toolkit claim to check; recorded for readers",
+   "code": "gl:70, 88-89",
+   "behaviour": "removes only the TONE marks (U+0300, U+0301, U+0340, U+0341, U+0342) and re-composes NFC: breathings, diaeresis and iota subscript are kept. sweep.py's 'accent-stripped' tier and the normalizer's mention tier use this."
+  },
+  "nfc_and_collate": {
+   "status": "confirmed",
+   "code": "gl:84-85, 120-138; al:212-215",
+   "behaviour": "collate_greek tries byte, nfc, accent_stripped, skeleton in order; ellipsis-aware fragments in order; word-bounded on letters and marks, on letters only at the skeleton tier. acts_lib.collate's docstring says what the code does."
+  },
+  "re_export": {
+   "status": "confirmed",
+   "code": "al:16-18, 101-102",
+   "behaviour": "acts_lib re-exports nfc, strip_accents, skeleton, collate_greek (and is_letter, is_mark, bounded_find, GREEK_RUN) from greek_lib unchanged."
+  },
+  "docstrings": [
+   {
+    "where": "greek_lib nfc, strip_accents, skeleton",
+    "finding": "no docstrings; nothing to contradict"
+   },
+   {
+    "where": "acts_lib module docstring al:55-58 (SBLGNT SIGLA)",
+    "finding": "matches the tiers: a sign-free quote across a sign reaches only skeleton against SBLGNT; its 'or claim skeleton' advice is superseded, as TOOLKIT.md 278-281 says (citation_sweep makes skeleton tier RED, cs:45-47)"
+   },
+   {
+    "where": "normalize_greek_in_json.py comment ngj:59",
+    "finding": "says greek_lib is 'importable once acts_lib has put greek_substrate/tools on the path'; acts_lib puts nothing on sys.path, and the import works because acts_lib registers sys.modules['greek_lib'] (al:94). Stale comment, behaviour correct; not a TOOLKIT.md defect"
+   }
+  ],
+  "quote_tier_note": {
+   "claim": "citation_sweep.py requires a byte quote, lists a sign-free SBLGNT quote as sbl_sigla_stripped and makes a skeleton-tier quote RED (TOOLKIT.md 278-281)",
+   "status": "confirmed",
+   "evidence": "cs:45-51, 588-600"
+  },
+  "witness_semicolons": {
+   "claim": "Q037E handling and 'never convert U+003B to U+037E'",
+   "status": "confirmed as code constants (U+037E in gen:37, sc:154); the counts 71 and 68 are pinned book figures (selfcheck pin P16) and not re-measured here"
+  },
+  "sbl_sign_note": {
+   "claim": "A quote across a sign either carries the sign or is judged sbl_unsigned by the normalizer (TOOLKIT.md 285-286)",
+   "status": "defect",
+   "defect_id": "K2-D6"
+  }
+ },
+ "selfcheck_coverage": {
+  "pins": [
+   {
+    "pin": "P1 WEB verse and chapter totals, RP and SBLGNT totals",
+    "toolkit_line": 20,
+    "reads": "verse_inventory.json total_verses and chapters; RP/SBLGNT line counts from the bytes; pmarks merged/absent/renumbered",
+    "code": "sc:403-408"
+   },
+   {
+    "pin": "P2 offset map flags and every zone by kind",
+    "toolkit_line": 24,
+    "reads": "web_greek_offset_map.json via _zone_desc",
+    "code": "sc:409-415, 372-375"
+   },
+   {
+    "pin": "P3 obligation_on_consumers verbatim",
+    "toolkit_line": 24,
+    "reads": "offset map",
+    "code": "sc:416-417"
+   },
+   {
+    "pin": "P4 verses no witness prints and their WEB marker lines",
+    "toolkit_line": 26,
+    "reads": "pmarks none_prints_verses; marker lines from the WEB bytes",
+    "code": "sc:418-421"
+   },
+   {
+    "pin": "P5 RP's separate-file verse, file and WEB marker line",
+    "toolkit_line": 27,
+    "reads": "pmarks rp_separate_file; WEB bytes",
+    "code": "sc:422-425"
+   },
+   {
+    "pin": "P6 RP separate file's differing verses and the tally",
+    "toolkit_line": 28,
+    "reads": "pmarks",
+    "code": "sc:426-428"
+   },
+   {
+    "pin": "P7 SBLGNT renumbering, word counts, skeleton comparison",
+    "toolkit_line": 29,
+    "reads": "pmarks; RP/SBLGNT bytes, re-derived (_renum_text)",
+    "code": "sc:429-430, 390-399"
+   },
+   {
+    "pin": "P8 verse absent in SBLGNT only",
+    "toolkit_line": 30,
+    "reads": "pmarks",
+    "code": "sc:431-433"
+   },
+   {
+    "pin": "P9 count-is-not-a-last-verse chapters",
+    "toolkit_line": 31,
+    "reads": "re-derived from the bytes (cnl, chap, lv)",
+    "code": "sc:434-437"
+   },
+   {
+    "pin": "P10 divergent chapters and verses not in all three",
+    "toolkit_line": 32,
+    "reads": "web_greek_verse_check.json",
+    "code": "sc:438-441"
+   },
+   {
+    "pin": "P11 RP line and token counts",
+    "toolkit_line": 36,
+    "reads": "RP bytes",
+    "code": "sc:442-444"
+   },
+   {
+    "pin": "P12 SBLGNT line and token counts",
+    "toolkit_line": 36,
+    "reads": "SBLGNT bytes",
+    "code": "sc:445-447"
+   },
+   {
+    "pin": "P13 RP/SBLGNT difference count",
+    "toolkit_line": 37,
+    "reads": "re-derived through the skeleton (ndiff)",
+    "code": "sc:448-449"
+   },
+   {
+    "pin": "P14 critical-sign count over verses",
+    "toolkit_line": 38,
+    "reads": "SBLGNT bytes",
+    "code": "sc:450-451"
+   },
+   {
+    "pin": "P15 double-bracket count",
+    "toolkit_line": 39,
+    "reads": "the three witness files' bytes",
+    "code": "sc:452-453"
+   },
+   {
+    "pin": "P16 NFC exceptions and U+003B counts",
+    "toolkit_line": "282-283 and 213",
+    "reads": "RP/SBLGNT bytes via _q_status",
+    "code": "sc:454-460, 378-387"
+   },
+   {
+    "pin": "P17 paragraph-start tallies",
+    "toolkit_line": 82,
+    "reads": "pmarks",
+    "code": "sc:461-465"
+   },
+   {
+    "pin": "P18 WEB start keyed at an empty marker",
+    "toolkit_line": 82,
+    "reads": "pmarks",
+    "code": "sc:466-468"
+   },
+   {
+    "pin": "P19 every numbering-exception list",
+    "toolkit_line": 85,
+    "reads": "pmarks",
+    "code": "sc:469-476"
+   },
+   {
+    "pin": "P20 WEB footnote verses and marks",
+    "toolkit_line": 86,
+    "reads": "pmarks; [fn] count",
+    "code": "sc:477-481"
+   },
+   {
+    "pin": "P21 formula keys and families",
+    "toolkit_line": 90,
+    "reads": "device inventory",
+    "code": "sc:482-484"
+   },
+   {
+    "pin": "P22 31 self-assertions all holding",
+    "toolkit_line": 92,
+    "reads": "device inventory (and asserts every result is true)",
+    "code": "sc:485-487"
+   },
+   {
+    "pin": "P23 every how-to-use line verbatim",
+    "toolkit_line": "96-107",
+    "reads": "device inventory how_these_are_used",
+    "code": "sc:488-489"
+   },
+   {
+    "pin": "P24 WEB extract line count, [v] N lines, empty markers",
+    "toolkit_line": 215,
+    "reads": "WEB bytes (line count); device inventory web_format.verse_lines + markers (the [v] count is not re-counted from the bytes)",
+    "code": "sc:490-493"
+   },
+   {
+    "pin": "P25 zone and kind counts in the data-file table",
+    "toolkit_line": 221,
+    "reads": "offset map",
+    "code": "sc:494-496"
+   },
+   {
+    "pin": "P26 every plan parent row (id, span, verse count)",
+    "toolkit_line": "117-157",
+    "reads": "strategy_plan_Acts.json",
+    "code": "sc:497-499"
+   },
+   {
+    "pin": "P27 every plan part row (id, span, verse count)",
+    "toolkit_line": "161-172",
+    "reads": "strategy plan",
+    "code": "sc:500-502"
+   },
+   {
+    "pin": "P28 every scrutiny-target disposition",
+    "toolkit_line": "175-189",
+    "reads": "strategy plan",
+    "code": "sc:503-504"
+   },
+   {
+    "pin": "P29 every zone disposition",
+    "toolkit_line": "192-198",
+    "reads": "strategy plan",
+    "code": "sc:505-506"
+   },
+   {
+    "pin": "P30 E-65 floor over TOOLKIT.md",
+    "toolkit_line": "whole file (masked text)",
+    "reads": "the predecessor set 'want'",
+    "code": "sc:507-508"
+   },
+   {
+    "pin": "write-call census (not in TOOLKIT_PINS; section 6 check)",
+    "toolkit_line": "271-274",
+    "reads": "re-derived from the 24 tool files",
+    "code": "sc:264-287, 757-761"
+   },
+   {
+    "pin": "apostrophe clause (section 6 check)",
+    "toolkit_line": 215,
+    "reads": "re-counted from Acts_web_clean.txt",
+    "code": "sc:290-297, 762-766"
+   },
+   {
+    "pin": "chapter:verse existence and no CR byte (section 6 checks)",
+    "toolkit_line": "whole file",
+    "reads": "RP verse keys; the toolkit's bytes",
+    "code": "sc:753, 778-790"
+   }
+  ],
+  "pins_read_from_artifacts_not_literals": {
+   "status": "confirmed",
+   "finding": "every predicate formats its figure from the loaded data (inv, vc, om, pm, dev, plan, the witness bytes, or re-derivations), never from a typed number (sc:402-509). Two nuances, not defects: P1 reads the total from verse_inventory.json while TOOLKIT.md line 20 cites ../web_greek_verse_check.json beside it; P24 takes the [v] N count from the device inventory, not from the WEB bytes it also loads."
+  },
+  "artifacts_only": {
+   "status": "confirmed",
+   "finding": "--artifacts-only gates exactly section 6 (sc:746-790): toolkit readability, its CR check, every pin including the toolkit E-65 floor, the census and apostrophe checks and the chapter:verse check. Sections 1-5 (artifacts and the E-65 floor over Acts JSON and Python) and section 7 (the import-shadow probe and the sys.path edit scan) still run. The verdict then reports scope artifacts_only and toolkit null (sc:815-816)."
+  },
+  "method_for_unguarded": "OUT/pins_cov.py builds a regex from every %-format string constant in TOOLKIT_PINS and the three helpers (35 strings, 141 matches), adds the table-row, disposition, how-to, census and apostrophe spans, and lists the numbers outside them: 201 tokens, of which rule ids (OW-n, E-n), dates and code-point fragments are set aside below.",
+  "unguarded_figures": [
+   {
+    "line": 20,
+    "figures": "longest chapter 7 (60 vv), then 13 (52); shortest 6 (15 vv)"
+   },
+   {
+    "line": 25,
+    "figures": "all 1004 WEB verses (repeat of a pinned total)"
+   },
+   {
+    "line": 37,
+    "figures": "over the 1002 verses SBLGNT prints (repeat)"
+   },
+   {
+    "line": 38,
+    "figures": "per-sign counts U+2E00 840, U+2E01 5, U+2E02 239, U+2E03 239; the inventory's 15 sign-inside pairs and 27 glued-sign misses"
+   },
+   {
+    "line": 40,
+    "figures": "Hebrew-block characters 0"
+   },
+   {
+    "line": 54,
+    "figures": "no chapter 29 and no verse 0"
+   },
+   {
+    "line": 82,
+    "figures": "22 distinct verses; the 81 agreeing starts"
+   },
+   {
+    "line": 83,
+    "figures": "SBLGNT variant-site verses 677 (the pinned 677 is on line 38)"
+   },
+   {
+    "line": 84,
+    "figures": "RP/SBLGNT difference verses 689 (the pinned 689 is on line 37)"
+   },
+   {
+    "line": 90,
+    "figures": "the fourteen per-family formula counts"
+   },
+   {
+    "line": 91,
+    "figures": "position census 36/34, 66/64, 37/39"
+   },
+   {
+    "line": 92,
+    "figures": "39 keys, 10 _PAIRS sets, 0 DEVICE_NO_ONSET entries, 83 reading candidates"
+   },
+   {
+    "line": 93,
+    "figures": "the 4 we-section ranges and their 8, 11, 18 and 60 verse counts"
+   },
+   {
+    "line": 95,
+    "figures": "12 how-to lines, 3 naming a hypothesis"
+   },
+   {
+    "line": 174,
+    "figures": "15 scrutiny targets"
+   },
+   {
+    "line": 191,
+    "figures": "7 zone dispositions"
+   },
+   {
+    "line": 200,
+    "figures": "the cal_no_onset working rule and its verse list"
+   },
+   {
+    "line": 202,
+    "figures": "3 lenses; connections score 3"
+   },
+   {
+    "line": 204,
+    "figures": "5 device review items, 7 zone dispositions, 20 Fable questions, the inventory's 5"
+   },
+   {
+    "line": "212, 213, 220, 222",
+    "figures": "data-table repeats: 1005 lines, 1002 lines, total 1004, divergent [19, 24, 28]"
+   },
+   {
+    "line": 215,
+    "figures": "28 banners; 271 bare and 22 text-bearing paragraph lines; q1 37 and q2 39; 28 blank lines; continuation_lines 98; 62 [fn] marks"
+   },
+   {
+    "line": 283,
+    "figures": "SBLGNT's NFC-exception phrase there (the pinned copy is line 213's)"
+   },
+   {
+    "line": "239-262 (Staged tools)",
+    "figures": "11 suite members; 2 licence strings, 16 structural keys, 78 stripped keys; cap_sweep's 40 and 39 in chapter 8; 10 rows per case and n up to 12; 3 substitutions and 1 KEEP; A6's 5 words; check_register's 60 characters; check_atomic_isolation's 15% and 8 rows. Some are asserted by the generator at generation time; none is re-checked by the selfcheck"
+   },
+   {
+    "line": "315-318",
+    "figures": "the E-65 floor's 36 predecessor JSON files, 2 toolkits and 30 Acts Python files"
+   },
+   {
+    "line": "every chapter:verse token",
+    "figures": "existence-checked only (sc:778-790), never checked for what is said of the verse"
+   }
+  ]
+ },
+ "e65_guard": {
+  "sees": {
+   "predecessor_set": "Integers >= 100 at any depth in the integer values of 36 predecessor JSON files named by exact path under SP (John 7, Dan 7, Ezek 8, 1Cor 7, Rom 7; sc:69-98), plus every number NUM matches in the generated region ('## Book facts' up to '## Staged tools') of John/tools/TOOLKIT.md and Rom/tools/TOOLKIT.md after U+XXXX code points are blanked (sc:101, 250-252, 356-366). From that set it subtracts every integer anywhere in the 7 Acts top-level JSON files (sc:102-103, 367-369).",
+   "searched_in": "the string values of those 7 Acts JSON files (sc:719-723); every str Constant, docstrings and f-string parts included, of the 30 named Acts Python files (sc:104-115, 300-320, 724-731), less the constants assigned at top level to E65_EXEMPT, PREDECESSOR_JSON or PREDECESSOR_TOOLKITS and the OLD side of an adapter spec's SUBS; and TOOLKIT.md as a whole, census line numbers and the apostrophe count masked, unless --artifacts-only (sc:507-508, 746-768)",
+   "token_shape": "NUM = (?<![\\w.:])\\d{1,3}(?:,\\d{3})+(?!\\w) | (?<![\\w.:,])\\d+(?![\\w:,]|\\.\\d) (sc:156)",
+   "fails_when": "a predecessor-set number stands outside an exemption; a named predecessor or Acts source is unreadable and not declared with --absent-ok; an exemption no longer stands in its file; an exemption is unused (unless a predecessor source is declared unread, then e65_exempt_unverified); the predecessor set has fewer than 5 numbers (sc:699-742, 355, 361, 729)",
+   "earlier_book_findings": [
+    {
+     "finding": "ignores every number below 100",
+     "status": "CONFIRMED",
+     "evidence": "sc:369 (x >= 100)"
+    },
+    {
+     "finding": "cannot flag a number that is also a true figure of the book under check",
+     "status": "CONFIRMED, and wider",
+     "evidence": "sc:367-369 subtracts every integer anywhere in the 7 Acts JSON files, a true figure or not. OUT/e65q.py: the device inventory alone holds 81 distinct integers, 20 of them >= 100 (14 in 100-999, max 1931). None of 12 probe values, among them the predecessor totals the exemptions name (433, 430, 879, 437), is one of them. The other six Acts JSON files are not pinned for this lane, so their share is unmeasured here"
+    },
+    {
+     "finding": "blind to non-integers",
+     "status": "CONFIRMED",
+     "evidence": "sc:156 (a digit run touching '.' followed by a digit, or preceded by '.', is not matched), sc:239-247 (_ints keeps int only, so a float in a predecessor JSON never enters the set)"
+    }
+   ],
+   "only_inside_a_span": {
+    "status": "CONFIRMED for exemptions; the claim is the selfcheck's, not TOOLKIT.md's",
+    "evidence": "TOOLKIT.md carries no such sentence (OUT/fnd.py: 0 hits for re-derivation, escape or excuse); the selfcheck docstring does (sc:32-35). In TOOLKIT.md the only masking is census clauses equal to the re-derivation inside the re-derived frame (sc:264-287) and the apostrophe count when its clause stands once and the re-count matches (sc:290-297). E65_EXEMPT is never applied to TOOLKIT.md: P30 tests NUM over floor_text against 'want' directly (sc:507-508). A failed census or apostrophe assertion fails the run (sc:760-766), so nothing is excused silently. 'No other number does' (sc:35) holds for exemptions only: the structural blind spots below still let numbers through unexcused."
+   },
+   "census_matches_generator": {
+    "status": "CONFIRMED",
+    "evidence": "CENSUS_TOOLS (sc:171-176) and gen TOOL_FILES (gen:43-48) are the same 24 names in the same order; the two WRITE_RX patterns are identical (sc:177-178, gen:49-50); both enumerate lines of the same files the same way (sc:269-271, gen:491-492); the selfcheck asserts both constants equal by ast at run time (sc:273-274). OUT/census.py reproduces TOOLKIT.md's clause line numbers exactly."
+   }
+  },
+  "blind_spots": [
+   "numbers of one or two digits (sc:369)",
+   "any predecessor number that is also an integer anywhere in the 7 Acts JSON files (sc:367-369)",
+   "non-integers (sc:156, 239-247)",
+   "K2-D5: an exemption excuses EVERY occurrence of its number in any string or constant of the named file that holds the context anywhere, not only the occurrence inside the context; a module docstring is one constant (sc:705-716)",
+   "books not named: the set comes from John, Daniel, Ezekiel, 1 Corinthians and Romans only (sc:69-101). The other closed books and the books running beside Acts (Revelation, Hebrews, Matthew, Mark and Luke, TOOLKIT.md line 10) contribute nothing. TOOLKIT.md states the class as 'a predecessor figure in a file it does not name'",
+   "the non-generated sections of the two predecessor toolkits (sc:250-252), and the string values and keys of the predecessor JSON files (stated)",
+   "Acts surfaces outside the 7 JSON files, the 30 Python files and TOOLKIT.md: book_strategy_Acts.md, briefs, owner inputs, writer and review rows, CYCLE_STATE.md (stated as 'an Acts file it does not name')",
+   "K2-D8: Python bytes literals (b'...'), because _consts keeps str constants only (sc:319-320); not in TOOLKIT.md's list, which names comments and integer literals",
+   "token shapes stated in TOOLKIT.md (comma, period or colon adjacency, comma-joined digits, chapter:verse, letter-joined, words) and two it does not name: a number split by a space or thin space into thousands (read as two numbers) and a number joined to an underscore (\\w)",
+   "JSON keys of the Acts files (stated)"
+  ],
+  "options": [
+   {
+    "blind_spot": "below 100",
+    "options": [
+     {
+      "option": "keep; review lanes carry a checklist of other books' small figures (chapter counts, short totals)",
+      "cost": "reviewer time each book; no code"
+     },
+     {
+      "option": "scan two-digit predecessor numbers only in labelled contexts ('N chapters', 'N verses')",
+      "cost": "a context grammar and its tests; false hits on Acts' own small numbers need exemptions"
+     }
+    ]
+   },
+   {
+    "blind_spot": "shared with an Acts integer",
+    "options": [
+     {
+      "option": "subtract only the Acts integers under named figure keys, not every integer of the 7 files",
+      "cost": "a per-file key list to maintain; more hits to triage"
+     },
+     {
+      "option": "report shared numbers as WARN with their context for a lane",
+      "cost": "noise in every run"
+     },
+     {
+      "option": "keep",
+      "cost": "a coincident predecessor figure passes silently"
+     }
+    ]
+   },
+   {
+    "blind_spot": "non-integers",
+    "options": [
+     {
+      "option": "collect floats and decimal tokens and match the exact decimal string",
+      "cost": "a small change and one regression vector; few false hits"
+     },
+     {
+      "option": "keep as a lane duty",
+      "cost": "reviewer time"
+     }
+    ]
+   },
+   {
+    "blind_spot": "exemption scope (K2-D5)",
+    "options": [
+     {
+      "option": "require the number's own match to lie inside the context's span in floor_hits",
+      "cost": "a few lines and one adversarial vector; the exemption table may need longer contexts"
+     },
+     {
+      "option": "keep the code and correct TOOLKIT.md's wording (exact correction in K2-D5)",
+      "cost": "the wider excuse stays; a lane must know it"
+     }
+    ]
+   },
+   {
+    "blind_spot": "books not named",
+    "options": [
+     {
+      "option": "add each closed and each live book's stage report, inventory and pmarks by exact path",
+      "cost": "list upkeep at every book start, more exemptions, more reads (E-19 compatible)"
+     },
+     {
+      "option": "a campaign figure registry written at each book close and read by exact path",
+      "cost": "a new artifact with its own review and pins"
+     },
+     {
+      "option": "keep as a lane duty",
+      "cost": "the floor stays five books deep"
+     }
+    ]
+   },
+   {
+    "blind_spot": "non-generated predecessor toolkit sections; predecessor JSON strings",
+    "options": [
+     {
+      "option": "read whole toolkits and string values",
+      "cost": "tool thresholds and ruling counts flood the set; many exemptions"
+     },
+     {
+      "option": "keep",
+      "cost": "figures that predecessors state only in prose are invisible"
+     }
+    ]
+   },
+   {
+    "blind_spot": "Acts surfaces not scanned (strategy, briefs, rows)",
+    "options": [
+     {
+      "option": "run the floor over named Acts .md files and each wave's row files by exact path",
+      "cost": "a run per wave; exemptions for quoted lineage"
+     },
+     {
+      "option": "add an E-65 suite member over rows",
+      "cost": "a new member, its tier decision and tests"
+     }
+    ]
+   },
+   {
+    "blind_spot": "bytes literals, comments, integer literals (K2-D8)",
+    "options": [
+     {
+      "option": "scan them through tokenize",
+      "cost": "line-number and lineage comments raise false hits needing exemptions"
+     },
+     {
+      "option": "keep and complete TOOLKIT.md's list (exact correction in K2-D8)",
+      "cost": "none in code"
+     }
+    ]
+   },
+   {
+    "blind_spot": "token shapes",
+    "options": [
+     {
+      "option": "a second, looser NUM pass reported as WARN",
+      "cost": "noise"
+     },
+     {
+      "option": "keep as a lane duty",
+      "cost": "reviewer time"
+     }
+    ]
+   }
+  ]
+ },
+ "defect_count_by_section": {
+  "1": 4,
+  "2": 1,
+  "3": 1,
+  "4": 2
+ },
+ "e19_selfreport": "I ran no listing, no glob, no recursive search and no existence check, on SP, on OUT or anywhere else; every file was opened by the exact path the brief names. No pinned file was run; my scripts live in OUT and read pinned files read-only.",
+ "tool_calls_used": 58,
+ "limit": "about 60 tool calls (brief)",
+ "next_cursor": "none: review complete"
+}

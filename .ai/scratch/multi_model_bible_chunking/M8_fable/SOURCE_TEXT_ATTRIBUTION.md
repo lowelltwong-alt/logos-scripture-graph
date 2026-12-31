@@ -107,7 +107,8 @@ Bible."
 - **Pinned commit:** `8c00cb244761aa23659421a8cbbbf7a3b27b7d59`
 - **Source file sha256:** `99821bee411626b4aa3e674040297b54b267eff86cb4f9b7ef69a8bdb18b6f90`
 - **What is used here:** short reports of what an entry says about a word, in
-  the reasons for passage boundaries. In Matthew 72 passages name it. The
+  the reasons for passage boundaries. 72 passages in Matthew, 65 in Acts and
+  2 in Revelation name it. The
   lexicon file is not in this repository.
 
 ## STEPBible lexicons of Tyndale House, Cambridge — CC BY 4.0 (short reports only)
@@ -129,8 +130,10 @@ Bible."
   - TEGMC: `9e8443fd4759f112253d7a1858c0687a8cf833f4d537e8fda97bfff74ea4c168`
 - **Cited in this lane as:** `LSJ`, `TBESG` and `TEGMC`
 - **What is used here:** short reports of what an entry says about a word. In
-  Matthew 13 passages report LSJ and 1 reports a TBESG gloss. In 2 passages
-  TEGMC was used to read a grammatical code of the Byzantine text.
+  Matthew 13 passages report LSJ and 1 reports a TBESG gloss; in Revelation 2
+  report TBESG entries. TEGMC was used to read a grammatical code of the
+  Byzantine text in 2 passages of Matthew and 1 of Revelation. The work
+  records of these books and of Acts name these sources in more places.
 - **Changes:** the entries are shortened and partly reworded; short glosses can
   be the lexicon's own words. The lexicon files are not in this repository.
   Tyndale House and STEPBible.org have not endorsed or approved this use.

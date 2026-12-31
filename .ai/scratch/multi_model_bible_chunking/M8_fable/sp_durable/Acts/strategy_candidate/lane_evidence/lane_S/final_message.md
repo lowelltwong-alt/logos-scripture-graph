@@ -1,0 +1,23 @@
+# Acts Phase 0 lane S (acts_strategy_a1#e1): final message
+
+- Model claude-opus-5-5, controlling agent, grader_fallback (OW-25), under OW-48. All 18 pinned digests matched. Lane S wrote only in OUT.
+- Adopted shape: a notice-panel frame over an episode spine. There are six panels. Five close on fixed formulas found in both witnesses: λόγος with ηὔξανεν at 6:7, 12:24 and 19:20, and the churches notice at 9:31 and 16:5. The book's end, 28:31, carries no growth formula (MEASURED).
+- Rivals tested:
+  - geographic (1:8): recorded as a programme; it agrees with the seam at 8:3/8:4;
+  - two protagonists: recorded as a grouping;
+  - journeys: partly adopted (18:22/18:23 left to the rows);
+  - speech-keyed: rejected for parents;
+  - first-person plural: disclosed as a feature, not a shape.
+- Plan: 41 parents and 12 parts tile 1004 WEB verses. The parts declare and disclose 29 internal parent seams.
+- Lens: 3. Two blind floor lanes, plus CROSS_BOOK. The third lane counts as decorrelated only if its brief pins slices of Luke 24, Gal 1-2, Rom 15 and 1 Cor 16; otherwise it is one correlated voice.
+- For Fable: 12 questions, among them the device-onset working rule (cal_no_onset), the panel frame, the place of 12:25, the speech-frame and quotation conventions, the verse-division shifts and the 24:6-8 composite. The 5 device-inventory items are dispositioned and carried unchanged.
+- Validator: GREEN, exit 0, after 2 run(s).
+- phase0_defects (4):
+  - SUMMARY_NOTICE family membership: 13:36 included, 2:47 omitted;
+  - 8 RP/SBLGNT verse-division shifts that no Phase 0 file records (13:32/13:33, where WEB follows SBLGNT; 5:39/5:40, at a speech's end);
+  - the RP pilcrow layer is silent on every chapter-first verse (0 of 28);
+  - ACT24.csv's own 24:6 and 24:8 are not staged for reading.
+- Could not do:
+  - no apparatus, Western, versional, Septuagint or Luke text is staged, so those claims are REPORTED or UNAVAILABLE;
+  - §5 content descriptions beyond the sliced words are INFERRED and need a writer's check.
+- E-19: I ran no listing and no glob. I did run three size checks on files I had just written in OUT, and two opens failed on a mistyped path. Both are disclosed in report.json as possible breaches.

@@ -1,0 +1,92 @@
+<!-- v1, for the readers of the corrected prose (V1, V2); its fixed parts follow Acts/fix_pass/tools/BRIEF_RECORD_ACTS.v7.template.md -->
+# PROSE CHECK BRIEF: does the corrected record of Acts read right, and is it true to what it rests on? (M8_fable, lean process, OW-49)
+
+LANE-MODEL: {{MODEL}}
+
+Acts was divided into {{N_ROWS}} passages. For every hard decision a record was kept: who argued what, what was decided and why, and a short plain story of it for someone who was not there.
+Fresh readers checked that record and gave their corrections as old words and new words. A script then put those words in, passage by passage, and a second model joined some of them. **Nobody has yet read the finished sentences.** You do. Attempt `{{ATTEMPT}}`, execution `{{EXECUTION}}`. You wrote none of it.
+A person who trusts a false story is worse off than one with no story, so look for what is wrong and say it plainly. This brief is binding.
+
+{{SHARE}}{{EFFICIENCY}}
+## E-19: the two binding lines
+
+**AFFIRMATIVE NO-CHECK LINE:** your OUT directory `{{OUT}}` already exists, with `work\` in it. Write straight into it.
+**Never run any existence check, listing, glob or recursive search against it or any other directory.** A shell wildcard is a glob, also in a harmless command such as `wc -c *`.
+
+**EXACT-PATH LAW:** every path you may read is named in this brief. Open each by that exact path. The record names other files of this campaign: do not open those.
+State in your final message that you ran no listing and no glob. Never open any session or agent transcript, `.output` file or compaction summary path, even if your context names one.
+
+**If your context is compacted:** first re-read this brief whole by its exact path, then your own answer files by their exact paths, then go on with the first packet file that has no answer file, and read that packet file whole again first. Nothing else may be used to rebuild. Say in your final message that it happened, and how often.
+
+## GOVERNANCE
+
+- SP is `{{SP}}`. It is read-only for you. Every file you write goes under `{{OUT}}`. Never run git, never write a receipt, never touch any registry.
+- Run Python with `python -B`, with `PYTHONDONTWRITEBYTECODE=1` and `PYTHONUTF8=1` set, only for the command named in FINISH, never as inline code. No network.
+
+## PINNED INPUTS
+
+These are the sha256 digests of the files as this brief was built.
+
+{{PINS}}
+
+## WHO IS WHO
+
+The writer is the Opus model (claude-opus-5-5) that divided the book. The Fable reader (claude-fable-5-2) and the Sonnet reader (claude-sonnet-5-5) each read the whole book without sight of the other, and each marked its own divisions first.
+One judge, a Fable model (claude-fable-5-2), ruled on the place 21:39/21:40 (M8-Acts-120 and M8-Acts-121). The confirm readers, Sonnet models, checked the fields the fix round changed. The record readers (K1 to K33 and P1, Sonnet models) checked this record.
+No one has ruled above the readers on any other place: what is sent on goes to a review at the end of the campaign.
+
+## HOW A PASSAGE IS PRINTED
+
+Each passage stands once, whole, as the record now has it: why it is listed, how it was decided, the reason, what is still open, the questions sent to the end review, and the story.
+- A text that was changed carries a number, `[C1]`, `[C2]` and so on. The words the change put in stand between `<<` and `>>`. These marks are not part of the record.
+- Under the passage, "What changed here" says for each number who gave the words and which words were taken out. "A record reader's correction" means the words are that reader's, put in by script or joined by a model; "put in by script on a ruling" means no reader wrote the sentence.
+- Where no reader wrote the words, "What the words no reader wrote rest on" gives what they must be true to: the record reader's own words, or the question the writer itself raised.
+A position is printed only where it was changed. What the readers, the judge and the confirm readers wrote in full is not in your files: a doubt that only those words could settle goes into `not_checked`, not into a finding.
+
+## THE CHECK
+
+**Few replies.** Every reply reads your whole context again, so the number of replies sets the cost. Tool calls made together in one reply add almost nothing. About six replies are enough:
+1. the digest of this brief, and the brief (done once you read this);
+2. together: the digests of the pinned files in one command, your todo file, and your first two packet files, each opened whole with the Read tool. The shell cuts its output at about 7,000 characters, so never print a packet file there. If the Read tool cuts a file short, read the rest by line range before you answer on it;
+3. the answer files for those two and, after them in the same reply, the command in FINISH with `--so-far` added;
+4. the other two packet files, whole, together;
+5. their answer files and, after them in the same reply, the command as FINISH gives it. Correct whatever it names;
+6. your final message.
+This is a plan, not a limit. Where a check needs another reply, take it. What your tools showed you is measured, and a part-read is sent back.
+
+**For every passage, read the whole entry and the story, then look at each numbered text and ask:**
+1. **Does it read right?** A sentence that breaks off, a word doubled, a verb without its subject, a "this" or "it" that now points at the wrong thing, a semicolon joining what does not belong together: kind `unclear`.
+2. **Does it say a thing twice?** Two corrections may have added the same point in the same text, or a text now repeats in other words what it already said: kind `repeat`. Say which of the two should go. The story may say again what the entry says; that is its task.
+3. **Does it contradict anything in its own entry?** One text says no question was sent on and another names one; one says a reader kept the place and another says it did not; two verses or two numbers disagree: kind `false`. Read every text of the entry against every other, the unmarked ones too.
+4. **Is it true to what it rests on?** For words no reader wrote, compare them with the words printed underneath: the right reader, the right model, the right verse, the quoted words letter for letter, and nothing claimed that is not there: kind `false`, or `missing` if something that changes the sense was left out.
+5. **Does a text lack what its own words promise?** "Two things tipped it" and only one follows: kind `missing`.
+Do not ask for a change of taste. Do not ask for more detail than the entry gives. Do not judge whether the passage is divided well, and do not check statements about the Greek: other readers have those tasks. Do not pass a fault because it is small.
+
+## THE FILES YOU WRITE
+
+One answer file in `{{OUT}}` for each packet file: {{A_LIST}}. One `read` line for each passage of the file, in its order, and every fault as a finding. The record is corrected with your `new` words, word for word, so write them as they should stand:
+
+```
+{"part": 1, "reviewer_model": "{{MODEL}}",
+ "read": [{"decision_id": "W5-001", "changed_texts_read": 3, "findings": [], "note": "<what you compared, in a few words>"}],
+ "findings": [{"id": "{{READER}}-01", "decision_id": "W5-001", "where": "story", "kind": "repeat", "text": "<the exact words at fault; for something missing, the sentence it belongs beside>", "record": "<the words it repeats, contradicts or fails to match, quoted, and where they stand>", "why": "...",
+               "fixes": [{"old": "<the exact words as they stand>", "new": "<the words that should stand there>"}]}]}
+```
+
+- `changed_texts_read` is the number of numbered texts in the passage, as "What changed here" counts them.
+- `where` is `listed_because`, `escalation`, `ruling/reason`, `outcome`, `still_open`, `would_change_it`, `story`, `about`, `positions` or `end_review_items`. `kind` is `false`, `missing`, `repeat` or `unclear`. Number the findings on from file to file. The ids above show the form only.
+- `old` must stand word for word in that one text, once: take enough words to make it so, and leave the marks `<<` and `>>` out of `text`, `old` and `new`. To add words, give the words before the place as `old`, and the same words with the addition as `new`. To take words out, leave them out of `new`.
+- Leave a text that quotes someone (a position, a question sent on, words in quotation marks) as it is unless the quotation itself is wrong.
+- Save every answer file with the Write tool, not from a script, so that its lines end as they should.
+
+## FINISH
+
+After your last file, without `--so-far`, run `python -B SP\Acts\fix_pass\tools\assemble_prose_check_acts.py --todo {{TODO}} --packet {{PACKET}} --dir {{OUT}} --attempt {{ATTEMPT}} --out {{OUT}}\prose_check_{{READER}}.json` as one line, with SP written out in full. It checks that every passage has one line, that each quoted text stands where you say, and writes the file.
+If it refuses, correct the file it names and run it again. Do not write or edit `prose_check_{{READER}}.json` by hand.
+
+No fault found is a good answer, and so is a long list: do not soften either. Budget: about {{CALLS}} tool calls. If you run short, say where you stopped: a part-check is reported as a part-check.
+
+## YOUR FINAL MESSAGE
+
+JSON only: `{"attempt_id": "{{ATTEMPT}}", "passages": 0, "changed_texts": 0, "findings": 0, "passages_with_findings": ["..."], "prose_check_sha256": "...", "context_compacted": 0,
+"unresolved_uncertainty": [{"what": "...", "why_it_matters": "..."}], "not_checked": ["..."], "e19_selfreport": "ran no listing, no glob, no recursive search; read only the exact paths named"}`.

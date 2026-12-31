@@ -1,0 +1,300 @@
+{
+ "schema": "m8_lexical_layer_selftest.v1",
+ "book": "Acts",
+ "tool_sha256": "7b03327665ad2c062fbc43ea9a1b19e0c9a55e6ee00d95385001d89a9bc5a2dd",
+ "result": "PASS_WITH_DECLARED_GAP",
+ "verdict": "PASS WITH DECLARED GAP: Acts.24.7, 13 words unaligned, printed only in ACT24.csv, with no parsed copy upstream",
+ "checks": [
+  {
+   "check": "receipt self-digest and every staged file's size and raw sha256 equal the receipt",
+   "result": "PASS",
+   "detail": {
+    "files": 65,
+    "bad": []
+   }
+  },
+  {
+   "check": "candidates file sha256 equals the receipt's candidates_sha256",
+   "result": "PASS",
+   "detail": "d990398b245d36f315e99409b18557c1cfd27e59ad4c210b77eeda2b00cb22e5"
+  },
+  {
+   "check": "rp witness sha256 equals the pinned value",
+   "result": "PASS",
+   "detail": {
+    "file": "Acts_rp.txt",
+    "size": 243716,
+    "sha256_raw": "ec19d4afc3a3d5b0005afb97d8c3e0d36d25f12f4efa80d5034d5a33a50dbd82"
+   }
+  },
+  {
+   "check": "sbl witness sha256 equals the pinned value",
+   "result": "PASS",
+   "detail": {
+    "file": "Acts_sbl.txt",
+    "size": 243916,
+    "sha256_raw": "8460ad4a9c9a79e5b68f5fad3b4a3eb961f5fc69fcc4c64f13b2d68911433528"
+   }
+  },
+  {
+   "check": "this tool's source holds no Greek or Hebrew code point",
+   "result": "PASS",
+   "detail": 0
+  },
+  {
+   "check": "two builds give identical bytes",
+   "result": "PASS",
+   "detail": {
+    "acts_words.v1.jsonl": true,
+    "acts_lemmas.v1.jsonl": true,
+    "MANIFEST.v1.json": true
+   }
+  },
+  {
+   "check": "every product line is LF, UTF-8, and each jsonl line is one JSON value (splitlines agrees)",
+   "result": "PASS",
+   "detail": {
+    "acts_words.v1.jsonl": true,
+    "acts_lemmas.v1.jsonl": true,
+    "MANIFEST.v1.json": true
+   }
+  },
+  {
+   "check": "products match their MANIFEST sha256",
+   "result": "PASS",
+   "detail": {
+    "acts_words.v1.jsonl": "40be90a84cf8ff070e51dd849dd5789f860c5f968ffe87bef5a8efa9f4cf1e43",
+    "acts_lemmas.v1.jsonl": "1470fd5145bcdc1636a74e6a40387e82d3b98d23f6798be10d60823cd5b4ff64"
+   }
+  },
+  {
+   "check": "rp: every staged token has exactly one row and each row's token equals the staged token at its index",
+   "result": "PASS",
+   "detail": {
+    "staged_tokens": 18684,
+    "rows": 18684,
+    "duplicates": 0,
+    "token_mismatch": 0
+   }
+  },
+  {
+   "check": "sbl: every staged token has exactly one row and each row's token equals the staged token at its index",
+   "result": "PASS",
+   "detail": {
+    "staged_tokens": 18412,
+    "rows": 18412,
+    "duplicates": 0,
+    "token_mismatch": 0
+   }
+  },
+  {
+   "check": "rp: every token with a Greek letter aligned EXCEPT the declared gap, which is exactly as declared",
+   "result": "PASS",
+   "detail": {
+    "ref": "Acts.24.7",
+    "words": 13,
+    "witness": "rp",
+    "reason": "printed only in ACT24.csv, with no parsed copy upstream",
+    "declared_by_caller": {
+     "ref": "Acts.24.7",
+     "words": 13
+    },
+    "problems": []
+   }
+  },
+  {
+   "check": "arms: every departure from the declared gap is refused",
+   "result": "PASS",
+   "detail": {
+    "another word unaligned": true,
+    "the verse aligns after all": true,
+    "one of its words aligns": true,
+    "one word fewer in the text": true,
+    "a count one too low declared": true,
+    "a count one too high declared": true,
+    "another verse declared": true,
+    "a parsed verse differs": true,
+    "a second verse has no parsed text": true
+   }
+  },
+  {
+   "check": "sbl: every token with a Greek letter aligned (V1 under N1)",
+   "result": "PASS",
+   "detail": {
+    "verses_equal": 1002,
+    "verses_differ": 0,
+    "tokens_aligned": 18412,
+    "tokens_total": 18412,
+    "tokens_without_greek_letter": 0
+   }
+  },
+  {
+   "check": "N1 keys of every staged token hold only letters (Unicode category L*); fails above 0",
+   "result": "PASS",
+   "detail": {
+    "rp": 0,
+    "sbl": 0
+   }
+  },
+  {
+   "check": "every set A parse code that occurs is decoded (TEGMC, or the declared suffix rule); a code is excused only when the caller names it with --accept-undecoded, and the verdict lists it",
+   "result": "PASS",
+   "detail": {
+    "distinct": 642,
+    "by_suffix_rule": [
+     "A-APM-S",
+     "A-DPF-S",
+     "A-NPM-S",
+     "A-VSM-S"
+    ],
+    "undecoded": [
+     "COND-K",
+     "N-ASM-S"
+    ],
+    "accepted_by_declaration": [
+     "COND-K",
+     "N-ASM-S"
+    ],
+    "unaccepted": []
+   }
+  },
+  {
+   "check": "every set B parse code that occurs is decoded from the staged README's lists (K_B_DECODE_README; case V by the declared ASSUMED rule)",
+   "result": "PASS",
+   "detail": {
+    "distinct": 445,
+    "missing": []
+   }
+  },
+  {
+   "check": "no indexed Abbott-Smith lemma ends in '_<digits>' (R1); the raw lemma parts that carry one are counted",
+   "result": "PASS",
+   "detail": {
+    "indexed_with_suffix": 0,
+    "raw_lemma_parts_with_suffix": 10
+   }
+  },
+  {
+   "check": "no SBLGNT strongs field carries tier REPORTED (R4); homograph-flagged tokens are counted in the manifest",
+   "result": "PASS",
+   "detail": {
+    "sbl_strongs_REPORTED": 0,
+    "homograph_flagged_tokens": 67
+   }
+  },
+  {
+   "check": "no set A file leaves a non-space residue after its entries and alternative parses are read (R8)",
+   "result": "PASS",
+   "detail": {
+    "residue_tokens_by_file": {},
+    "entries_with_alternative_parse_nt": 28,
+    "files": 15,
+    "book_entries_with_alternative_parse": 1
+   }
+  },
+  {
+   "check": "set B: ASSUMED decode elements occur only for values the README does not list (case V), and every REPORTED decode label occurs in the README (R9)",
+   "result": "PASS",
+   "detail": {
+    "assumed_elements": 124,
+    "assumed_outside_declared": 0,
+    "labels_not_in_readme": 0,
+    "characters_outside_lists": {
+     "case": {
+      "V": 124
+     }
+    }
+   }
+  },
+  {
+   "check": "every value-bearing object in both products carries a tier, and every REPORTED one a src (R14)",
+   "result": "PASS",
+   "detail": {
+    "objects": 286861,
+    "without_tier": 0,
+    "reported_without_src": 0,
+    "inferred_without_src": 0,
+    "entry_objects": 17966,
+    "entry_objects_with_tier": 17966
+   }
+  },
+  {
+   "check": "no object field named letter_not_in_tbesh in either product or the manifest (S6a, S2)",
+   "result": "PASS",
+   "detail": {
+    "fields": 0
+   }
+  },
+  {
+   "check": "every lexical_index element has link; under a lettered key its tier is INFERRED by K_HEB_LEXINDEX_DIGITS (index_entry and bdb keyed so), under a key with no letter REPORTED by K_HEB_STRONG (S6b, S3)",
+   "result": "PASS",
+   "detail": {
+    "elements": 2835,
+    "without_link": 0,
+    "tier_or_key_wrong": 0
+   }
+  },
+  {
+   "check": "every upper-case lettered named item stores at least one TBESH row or carries letter_in_no_tbesh_estrong_or_ustrong (S6c, S1, S2)",
+   "result": "PASS",
+   "detail": {
+    "items": 45,
+    "bad": []
+   }
+  },
+  {
+   "check": "every REPORTED word form and lemma in the words rows occurs in its named source",
+   "result": "PASS",
+   "detail": {
+    "checked": 74166,
+    "missing": 0
+   }
+  },
+  {
+   "check": "every stored lexicon entry equals the source bytes at its offset and length, and its sha256 (no silent cut)",
+   "result": "PASS",
+   "detail": {
+    "entries": 17966,
+    "bad": 0
+   }
+  },
+  {
+   "check": "every named Hebrew form is copied from the entry that names it",
+   "result": "PASS",
+   "detail": {
+    "forms": 5132,
+    "bad": 0
+   }
+  }
+ ],
+ "findings": [
+  {
+   "finding": "declared gap: words with no parsed text, so no lemma, parsing or gloss",
+   "ref": "Acts.24.7",
+   "words": 13,
+   "witness": "rp",
+   "reason": "printed only in ACT24.csv, with no parsed copy upstream",
+   "declared_by_caller": {
+    "ref": "Acts.24.7",
+    "words": 13
+   },
+   "problems": []
+  },
+  {
+   "finding": "no alignment-file digest is pinned for this book in BOOKS; the orchestrator's alignment is not compared",
+   "path": "C:\\wt\\logos-t423-m8-fable\\.ai\\scratch\\multi_model_bible_chunking\\M8_fable\\sp_durable\\Acts\\lexical_alignment\\acts_alignment_check.v1.json"
+  },
+  {
+   "finding": "set A parse codes that no staged file decodes (TEGMC has no line for them and the suffix rule does not apply)",
+   "codes": [
+    "COND-K",
+    "N-ASM-S"
+   ],
+   "tokens": 2,
+   "declared_by_caller_with_--accept-undecoded": [
+    "COND-K",
+    "N-ASM-S"
+   ]
+  }
+ ]
+}

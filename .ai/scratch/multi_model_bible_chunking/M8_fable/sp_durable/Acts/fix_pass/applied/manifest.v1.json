@@ -1,0 +1,48 @@
+{
+ "base": {
+  "path": "Acts/fix_pass/trial/rows_after_sign_rewrite.jsonl",
+  "sha256": "8039d3ac5d871f899b1134e0adf9ae1d03ddb1153eceaa905718e45c4ab9079a"
+ },
+ "answers_sha256": {
+  "FX1": "c546b5d2035a53b3a58f2bfd2b3fdc5fb02038553c3707eda255cb4f75f1ba5c",
+  "FX2": "9805f16f26e44ab9a9a36b22cd1bf8be9c78ff7c8d821b12af614aa4afad456f",
+  "FX3_e2": "be7dd8f10ccf5ed24f742a5afc904c03d68a0a483d377fac480b0482af2d805e"
+ },
+ "steps": [
+  {
+   "tool": "Acts/fix_pass/tools/apply_fix_acts.py",
+   "with": "FX1 answers (fix_pass/landing/FX1/answers.jsonl), pack_FX1",
+   "in_sha256": "8039d3ac5d871f899b1134e0adf9ae1d03ddb1153eceaa905718e45c4ab9079a",
+   "out": "after_FX1.jsonl",
+   "out_sha256": "32f3c37862056682cc122e6eea15be38cc179ff3058aa22bb8d7e7c8fa0a7523"
+  },
+  {
+   "tool": "Acts/fix_pass/tools/apply_fix_acts.py",
+   "with": "FX2 answers (fix_pass/landing/FX2/answers.jsonl), pack_FX2",
+   "in_sha256": "32f3c37862056682cc122e6eea15be38cc179ff3058aa22bb8d7e7c8fa0a7523",
+   "out": "after_FX2.jsonl",
+   "out_sha256": "43a82f01fb80c5f5686b88abedee09c4de27bc051995f134615f23f7ecc7f05f"
+  },
+  {
+   "tool": "Acts/fix_pass/tools/apply_fix_acts.py",
+   "with": "FX3 e2 answers (fix_pass/landing/FX3/e2/answers.jsonl), pack_FX3",
+   "in_sha256": "43a82f01fb80c5f5686b88abedee09c4de27bc051995f134615f23f7ecc7f05f",
+   "out": "after_FX3.jsonl",
+   "out_sha256": "c146420dc7a9d411e38442396650ddc6b382a2d9f25ac0547f94df67f96f56a9"
+  },
+  {
+   "tool": "Acts/fix_pass/tools/add_tag_acts.py",
+   "with": "M8-Acts-113 G2705, the coordinating session's ruling of 04:53Z",
+   "in_sha256": "c146420dc7a9d411e38442396650ddc6b382a2d9f25ac0547f94df67f96f56a9",
+   "out": "after_tag.jsonl",
+   "out_sha256": "d8725987db851949756bafe55fb81a8d707d4a65dc131822eeaea0016f249bad"
+  },
+  {
+   "tool": "Acts/fix_pass/tools/retag_quotes_acts.py",
+   "with": "tag pass v2 (citation_sweep binding)",
+   "in_sha256": "d8725987db851949756bafe55fb81a8d707d4a65dc131822eeaea0016f249bad",
+   "out": "after_retag.jsonl",
+   "out_sha256": "9b4afdd559815116e01984fe02e83f09fa27e4dfc7236f9db5c3732181abac0a"
+  }
+ ]
+}

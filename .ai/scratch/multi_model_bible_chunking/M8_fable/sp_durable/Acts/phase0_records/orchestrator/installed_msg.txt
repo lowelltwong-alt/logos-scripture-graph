@@ -1,0 +1,10 @@
+OW-48 installed (19:16:40Z). The ledger write window is closed; you may resume ledger- and check-pinning launches.
+New digests (fresh sha256sum, LF_CLEAN):
+- M8/ERROR_PATTERN_LEDGER.v1.md: 0dce5c9798725f9200255667edc4e396664d3aa3fbce7eab573a82f6070ffdc4 (was ef2eb25d18b9c3a61f1168d202c5f70426cc2ffbd4e38c02455f749a24459a2c; 4224 lines; OW-48 is lines 4165-4224).
+- sp_durable/campaign/_launch_message_check.py: 6bee41d9235bdcbfa392be5fb135bc33832cdc5e88480ec30b0695b02b997bd8 (was e0cfb4402b614c1e88fb34a5b1f3d8438dd7124dbccc17bc245d981b30d0746b; the old bytes are kept as _launch_message_check.py.pre_e0cfb4402b61).
+Verified by install_ow48.py: guard CLEAR for all seven books on both files before writing; selftest 69 cases PASS; the OW-48 text equals the entry; authority_paragraph builds for Acts, Mark and Luke; grants are OW-36 for Rom, Rev, Heb and Matt and OW-48 for Acts, Mark and Luke.
+What changes:
+- Acts, Mark and Luke: launch messages carry the AUTHORITY paragraph from campaign/_launch_message_check.authority_paragraph(book), which names OW-48 and the ledger lines measured at build time. Do not type it.
+- OW-36 books (Rom, Rev, Heb, Matt): no required line changes. Regression over 116 recorded messages (Rev 71, Rom 42, Matt 1, John 2) gives identical gaps; only two John messages gain the expiry gap.
+- Expiry now reads M8/receipts/<Book>_completion.json. The old SP/receipts path never existed, so no grant ever expired (fail-open).
+Every brief that pins the ledger or the check is now stale: rebuild before launch. Revelation and Romans: re-pin the check's digest in your review harness copies. Revelation appends its entries next; the next book to append re-scans first.

@@ -1,0 +1,22 @@
+I stopped at the first step: the brief's digest does not match the one in the launch message, and the brief says a mismatch is a hard stop.
+
+**Result:** I did not read or carry out `BRIEF_SW4.md`, wrote no entries, and saved no review unit or next cursor.
+
+**Evidence** (`sha256sum` on the raw file bytes):
+- Brief: `C:\wt\logos-t423-m8-fable\.ai\scratch\multi_model_bible_chunking\M8_fable\sp_durable\Acts\decision_trail\story_packets\BRIEF_SW4.md`
+  - Expected: `d32590c2bf458d3ecf4c41fb19bc2b8a4d398ed1a73f7ae51a97c17e75fdb29c`
+  - Actual: `d32590c2bf45741ef3f3d898e0b41e4a69e53d6cfdcf5a7cefedd69a967692a8`
+- Efficiency contract: `C:\wt\logos-t423-m8-fable\.ai\scratch\multi_model_bible_chunking\M8_fable\sp_durable\campaign\REVIEWER_CONTINUATION_CONTRACT.v1.md`. It matches its expected digest, `4577a87363a9dc378bf07d0055b85eac70a3139f9cec97f7bfb22cbdb9ab9d66`.
+
+**Likely cause (my inference, not checked):** the two brief digests share their first 12 hex characters (`d32590c2bf45`) and differ after that. Two different files almost never share 12 leading characters by chance. So the brief has probably not changed. More likely, the full digest in the launch message was built from a 12-character short digest and the rest was not copied from tool output. That is the composition-error class OW-43 covers. A line-ending (LF-only, E-73) check would not explain it: if the raw bytes contained CR characters, the LF-only digest would also lose the shared prefix.
+
+**Next step for the orchestrator:** copy the brief's full sha256 from tool output and relaunch SW4 with the corrected launch message. If the brief should not be hashed on raw bytes, say so in the relaunch.
+
+**Not done:**
+- I did not read the brief, the OW-48 ledger range or the contract.
+- I created no OUT directory and wrote nothing to OUT (`C:\Users\lowel\AppData\Local\Temp\claude\s\390119292798\scratchpad\acts_w\lane_SW4`).
+- I ran no git commands, wrote no receipt and did not touch the registry.
+
+**E-19:** I ran no listing, no glob, no recursive search and no existence check. The only command was one `sha256sum` on the two exact paths given in the launch message.
+
+**Files changed:** None.

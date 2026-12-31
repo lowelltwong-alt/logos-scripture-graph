@@ -1,0 +1,14 @@
+# Acts Phase 0, lane T4: toolkit generator and selfcheck (acts_p0_toolkit_t4_a1#e1, claude-opus-5-5, grader_fallback (OW-25))
+- Result: `gen_toolkit_acts.py`, `_toolkit_selfcheck.py` and `TOOLKIT.md` are in OUT (LF), byte-equal to the mirror run's files.
+- Inputs: brief sha256 verified; 44 pinned inputs verified against their digests, 38 copied into OUT/mirror; no hard stop.
+- Generator: 2 of 6 runs, both exit 0; run 2 wrote TOOLKIT.md (321 lines, 52343 bytes).
+- Selfcheck, mirror run 2: full 191/191 GREEN; --artifacts-only 157/157 GREEN. Run 1 was RED on 3 E-65 floor hits, now exempted with context and reason (check_register's `tier-[134]` regex class; the lineage totals 433/430 named in `_adapt_tools_acts.py` and `_adapt_tools_acts_spec_t3.py`).
+- Broken copies in OUT/broken: verse total 1004 to 1003; zone 28:29 to 28:28; "Romans prints 433 verses" inserted. Each exits 1, RED on exactly its pin.
+- E-65 floor ported unweakened (predecessor-only integers >= 100). Blind spots, measured: 49 Romans figures below 100 are invisible; a predecessor number that is also an Acts JSON integer is dropped (0 such in the mirror, not measured over the full SP source list); non-integers ("433.5", "4.33") match nothing. None fixed: no fix was small and testable inside this budget.
+- CAVEAT: the mirror's floor read only Romans' toolkit. The 36 predecessor JSON files, John's toolkit and `Acts_web.usfm` were declared absent (--absent-ok). The SP run may raise new hits (for example citation_sweep's CROSS manuscript numbers) that need E65_EXEMPT rows.
+- Findings: stale docstring in run_validator_suite.py (citation_sweep "absent until it lands"); stale comment in normalize_greek_in_json.py on acts_lib and sys.path; acts_lib's docstring keeps a superseded quote-tier clause; the plan text carries cross-book refs (Luke 24:36, Rom 15:25, 1 Cor 16:1), which the CV check now skips and lists.
+- GAP against the brief: 9 tools (check_web_quotes, check_refs_mirror, check_universals, check_register, check_tiling, sweep, check_atomic_isolation, _punct_boundary_sweep, _audit_book_token_transform) get their write sites and some refusals in TOOLKIT.md, but no invocation or arm list; like Romans, it defers them to their docstrings. Not fixed: the run and call budget is spent.
+- For the Fable end review (OW-28): the WEB paragraph start keyed at the empty marker 8:37; the floor's blind spots; the cross-book skip rule.
+- E-19: I ran no listing and no glob. The only absence-tolerant steps were opens of named paths (report.json `e19_selfreport`).
+- No git, no receipts, no registry; nothing written outside OUT. Tool calls: about 74, over the budget of about 65.
+- report.json holds the evidence; its `output_sha256` is this file's sha256.

@@ -1,0 +1,674 @@
+{
+ "logic": [
+  {
+   "tool": "check_marks.py",
+   "lines": "54-58",
+   "old_prefix": "from acts_lib import (LAST_VERSE, MT_LAST_VERSE, WEB_EMPTY, expand_ref_token,\n  ",
+   "what": "imports acts_lib's explicit verse sets (RP_VERSES, WEB_VERSES, NONE_PRINTS) instead of LAST_VERSE / MT_LAST_VERSE; adds MIDVERSE (per-type mid-verse keys from pmarks_Acts.json) and face-stepping neighbour helpers _next_on/_prev_on",
+   "why": "in Acts a chapter's verse count is not its last verse (8, 15, 24) and 8:37, 15:34 (and 24:7 on WEB) are numbers inside 1..last that no face prints; every membership test and neighbour step must ask the explicit sets",
+   "evidence": "measure_pmarks.json: count_ne_last {8: [39, 40], 15: [40, 41], 24: [26, 27]}; rp_minus_web [[24, 7]]; web_minus_sbl [[19, 41], [28, 29]]"
+  },
+  {
+   "tool": "check_marks.py",
+   "lines": "255-258",
+   "old_prefix": "pairs, cc, vv = [], c1, v1\n            while (cc, vv) <= (c2, v2) and len(pairs)",
+   "what": "_range_items: a written range C:V-V counts as the RP verses inside it (still capped at 80)",
+   "why": "the predecessor stepped 1..LAST_VERSE, so '8:36-38' named 8:37, which no witness prints",
+   "evidence": "acts_lib NONE_PRINTS {8:37, 15:34}; RP_VERSES 1005 (24:7 included)"
+  },
+  {
+   "tool": "check_marks.py",
+   "lines": "306-322",
+   "old_prefix": "def before_readings(c, v, mtype=None):\n    # W1, per keying (T3). After-keyed PE",
+   "what": "before_readings (W1): the neighbour is the next/previous verse the claim's own face prints (WEB_VERSES for WEB, RP_VERSES otherwise); a WEB claim at a number WEB does not print reads nothing",
+   "why": "the predecessor stepped by +1/-1 inside 1..MT_LAST_VERSE, so an RP claim at 8:36 read 8:37 (no verse) instead of 8:38, and a WEB claim at 24:7 could pass on WEB's 24:8 start",
+   "evidence": "selftest cases 'W1 steps over an empty marker' and 'W1 at a number its face does not print'; brief item 1 (a WEB claim at 24:7 is RED)"
+  },
+  {
+   "tool": "check_marks.py",
+   "lines": "482-494",
+   "old_prefix": "if keying == \"start\":\n        cl, vl = pairs[-1]\n        nxt = (cl, vl + 1) if v",
+   "what": "relevant_by_direction: seams step over empty markers on the WEB face, membership asks WEB_VERSES, and a mid-verse mark (RP or WEB) at the row's first verse is tagged interior instead of onset_seam",
+   "why": "Acts has 10 RP mid-verse pilcrows (Romans 1) and 22 WEB mid-verse starts; a pilcrow inside a row's first verse is inside the row, so the inherited onset-seam tag let a span-scoped or verse-named absence claim pass over it; the numeric seams named 8:37/24:7",
+   "evidence": "measure_pmarks.json rp_midverse_raw (10 offsets 10..66, all inside their verse); test section 'mid-verse pilcrow at the first verse (Acts)' and its control"
+  },
+  {
+   "tool": "check_marks.py",
+   "lines": "543-586",
+   "old_prefix": "# T3 Rom (re-pointed from the predecessor's zone case): web_greek_offset_map.jso",
+   "what": "--marks3d-selftest zone cases rewritten for Acts: WEB face 1004, RP face 1005 (24:7 alone unmapped), SBLGNT gaps 19:41/24:7/28:29, NONE_PRINTS 8:37/15:34, seams across 8:37 and 24:7, chapter 8 closing at 8:40, mid-verse direction, W1 on each face",
+   "why": "the Romans cases asserted 433/430 verses, the 14:24-26 gap and 16:25, and built verse lists from LAST_VERSE",
+   "evidence": "measure_pmarks.json facts; acts_lib sets"
+  },
+  {
+   "tool": "check_marks.py",
+   "lines": "601-605",
+   "old_prefix": "c0, v0 = pairs[0]\n    prev = (c0, v0 - 1) if v0 > 1 else (c0 - 1, LAST_VERSE.get",
+   "what": "relevant(): the onset neighbour is the previous WEB verse and membership asks WEB_VERSES",
+   "why": "the predecessor's numeric neighbour and 1..LAST_VERSE test named empty markers",
+   "evidence": "acts_lib WEB_VERSES (1004), WEB_EMPTY {8:37, 15:34, 24:7}"
+  },
+  {
+   "tool": "check_marks.py",
+   "lines": "637-649",
+   "old_prefix": "def readings(c: int, v: int) -> list[tuple[int, int]]:\n    \"\"\"Both readings of a",
+   "what": "readings(): the direct reading asks RP_VERSES instead of 1..MT_LAST_VERSE",
+   "why": "MT_LAST_VERSE (the RP face's highest number) is 40 in chapter 8 and 41 in 15, so the numeric test returned (8,37) and (15,34) as readings of verses no witness prints",
+   "evidence": "exhaustive test: readings == [p] over 1004 WEB, 1005 RP, 1002 SBLGNT verses; [] at 8:37 and 15:34"
+  },
+  {
+   "tool": "check_marks.py",
+   "lines": "767-777",
+   "old_prefix": "# T3 Rom logic change: 16:25 (rom_lib.WEB_EMPTY) is no verse on any face, so a c",
+   "what": "claim arm notes: 'no verse on any face' at 8:37/15:34 (NONE_PRINTS or no reading), a new 'no verse on the WEB face' note for a WEB claim at 24:7, and the SBLGNT note naming 19:41, 24:7 and 28:29",
+   "why": "the predecessor keyed 'no verse on any face' to WEB_EMPTY, which in Acts holds 24:7, a verse RP prints; a WEB claim at 24:7 needed its own RED",
+   "evidence": "acts_lib WEB_EMPTY {8:37, 15:34, 24:7}, NONE_PRINTS {8:37, 15:34}, RP_SEPARATE_ONLY {24:7}"
+  },
+  {
+   "tool": "check_marks.py",
+   "lines": "796-796",
+   "old_prefix": "named_ += [(ch_, vv_) for vv_ in range(1, MT_LAST_VERSE.get(ch_, 0) + 1)]",
+   "what": "absence arm: 'chapter N' expands to that chapter's RP verses",
+   "why": "the predecessor expanded 1..MT_LAST_VERSE, naming 8:37 and 15:34",
+   "evidence": "acts_lib RP_VERSES"
+  },
+  {
+   "tool": "check_marks.py",
+   "lines": "805-805",
+   "old_prefix": "_seam = {\"after\": \"Acts.%d.%d\" % web_to_mt(*_sp[-1]), \"start\": \"Acts.%d.%d\" % we",
+   "what": "named-absence seam keys are formed from the span pair itself, not from web_to_mt",
+   "why": "web_to_mt returns None at 24:7, 8:37 and 15:34, so a one-verse span there crashed the whole run ('%d' % None); offset zero makes the pair its own key",
+   "evidence": "test vectors 'No pilcrow stands at 24:7/8:37' with span on that verse: check_marks still prints one JSON object"
+  },
+  {
+   "tool": "check_marks.py",
+   "lines": "816-816",
+   "old_prefix": "if t_ in marks.get(k_, []) and k_ != _seam.get(KEYING[t_]):",
+   "what": "named-absence arm: a mid-verse mark at the row's first verse is not dropped as the start-keyed onset seam",
+   "why": "same as relevant_by_direction: the pilcrow stands inside the first verse, so 'no pilcrow at 9:19' on a row opening at 9:19 is false",
+   "evidence": "test section 'mid-verse pilcrow at the first verse (Acts)'"
+  },
+  {
+   "tool": "normalize_greek_in_json.py",
+   "lines": "58-58",
+   "old_prefix": "WITNESSES = (\"Acts_rp.txt\", \"Acts_sbl.txt\", \"Acts_web_clean.txt\")",
+   "what": "WITNESSES adds Acts_web.usfm, so the WEB source file is refused by name or path like the three staged witnesses",
+   "why": "the brief requires the normalizer to refuse every witness path, Acts_web.usfm included; the Romans list held three",
+   "evidence": "test vectors r01/r02/r03 extended and r04 (Acts_web.usfm and ACTS_WEB.USFM refused, exit 2, nothing written)"
+  },
+  {
+   "tool": "normalize_greek_in_json.py",
+   "lines": "70-71",
+   "old_prefix": "\"\"\"NFC everywhere except a canonical-singleton punctuation code point (U+037E GR",
+   "what": "none (docstring): the tolerated punctuation singleton re-measured for Acts",
+   "why": "the Romans docstring named U+037E in three SBLGNT verses; no Acts witness carries it, and the one non-NFC Acts verse is SBLGNT 3:25 (GREEK ANO TELEIA)",
+   "evidence": "measure_nfc.py: {'sbl 3:25': ['U+0387 Po GREEK ANO TELEIA'], letters_nfc true}; gen_spec.py u037e_verses []"
+  },
+  {
+   "tool": "_test_marks_tools_acts.py",
+   "lines": "79-83",
+   "old_prefix": "RP = RPS | RPM   # T3 (Rom, re-measured: the one, 16:20): a mid-verse RP pilcrow",
+   "what": "ALLV is the WEB face (sorted WEB_VERSES), not 1..LAST_VERSE per chapter",
+   "why": "1..LAST_VERSE holds 8:37, 15:34 and 24:7, which WEB does not print",
+   "evidence": "acts_lib WEB_VERSES 1004; count_ne_last 8, 15, 24"
+  },
+  {
+   "tool": "_test_marks_tools_acts.py",
+   "lines": "90-91",
+   "old_prefix": "def nxt(c, v):\n    return (c, v + 1) if v < LAST_VERSE[c] else ((c + 1, 1) if c ",
+   "what": "the test's nxt() steps to the next WEB verse",
+   "why": "the numeric step named 8:37/15:34/24:7",
+   "evidence": "acts_lib WEB_EMPTY"
+  },
+  {
+   "tool": "_test_marks_tools_acts.py",
+   "lines": "123-127",
+   "old_prefix": "rp_int = first(lambda c, v: key(c, v) in RP and v >= 3 and v + 3 <= LAST_VERSE[c",
+   "what": "fixture spans require every verse they cover to be a WEB verse",
+   "why": "the predecessor bounded them by LAST_VERSE only",
+   "evidence": "acts_lib WEB_VERSES"
+  },
+  {
+   "tool": "_test_marks_tools_acts.py",
+   "lines": "240-243",
+   "old_prefix": "# T3 (John's lane, kept for Rom): the ruled negation reading (W2: a negator at m",
+   "what": "SBL_GAP is every RP verse SBLGNT does not print (19:41, 24:7, 28:29)",
+   "why": "over the WEB face it would miss RP's 24:7",
+   "evidence": "acts_lib RP_VERSES - SBL_VERSES"
+  },
+  {
+   "tool": "_test_marks_tools_acts.py",
+   "lines": "263-305",
+   "old_prefix": "# ---------------------------------------------------------------- Rom T3 vector",
+   "what": "zone vectors re-pointed from Romans' doxology/empty-marker section to every Acts zone verse (8:37, 15:34, 19:40, 19:41, 24:6, 24:7, 24:8, 28:29) on all three types, plus crash-guard, 8:37 WEB-start and K/Q note-route vectors",
+   "why": "Romans' zone verses (14:24-26, 16:25) do not exist in Acts; Acts has five zone kinds",
+   "evidence": "web_greek_offset_map.json zones (9, five kinds)"
+  },
+  {
+   "tool": "_test_marks_tools_acts.py",
+   "lines": "613-683",
+   "old_prefix": "# ---------------------------------------------------------------- data, reading",
+   "what": "data/readings section rewritten: exhaustive readings over 1004 WEB, 1005 RP and 1002 SBLGNT verses, the five zone kinds checked against acts_lib, where each zero-offset equality holds and breaks, Acts counts, U+037E verse, footnote markers, mid-verse facts",
+   "why": "the Romans section asserted 433/430 verses, 14:24-26, 16:25, 4 zones, 19 footnotes and its own counts",
+   "evidence": "measure_pmarks.json, measure_fixtures.json"
+  }
+ ],
+ "edits": {
+  "check_marks.py": [
+   [
+    2,
+    41
+   ],
+   [
+    54,
+    58
+   ],
+   [
+    83,
+    83
+   ],
+   [
+    93,
+    93
+   ],
+   [
+    98,
+    101
+   ],
+   [
+    148,
+    148
+   ],
+   [
+    156,
+    156
+   ],
+   [
+    255,
+    258
+   ],
+   [
+    295,
+    295
+   ],
+   [
+    297,
+    297
+   ],
+   [
+    306,
+    322
+   ],
+   [
+    443,
+    443
+   ],
+   [
+    482,
+    494
+   ],
+   [
+    543,
+    586
+   ],
+   [
+    601,
+    605
+   ],
+   [
+    637,
+    649
+   ],
+   [
+    654,
+    657
+   ],
+   [
+    663,
+    666
+   ],
+   [
+    678,
+    678
+   ],
+   [
+    694,
+    694
+   ],
+   [
+    708,
+    709
+   ],
+   [
+    748,
+    748
+   ],
+   [
+    767,
+    777
+   ],
+   [
+    796,
+    796
+   ],
+   [
+    805,
+    805
+   ],
+   [
+    816,
+    816
+   ],
+   [
+    833,
+    838
+   ],
+   [
+    867,
+    867
+   ],
+   [
+    920,
+    920
+   ]
+  ],
+  "normalize_greek_in_json.py": [
+   [
+    2,
+    10
+   ],
+   [
+    26,
+    36
+   ],
+   [
+    55,
+    55
+   ],
+   [
+    58,
+    58
+   ],
+   [
+    70,
+    71
+   ]
+  ],
+  "run_validator_suite.py": [
+   [
+    2,
+    2
+   ],
+   [
+    34,
+    45
+   ],
+   [
+    62,
+    62
+   ]
+  ],
+  "_test_marks_tools_acts.py": [
+   [
+    2,
+    13
+   ],
+   [
+    36,
+    36
+   ],
+   [
+    47,
+    61
+   ],
+   [
+    79,
+    83
+   ],
+   [
+    90,
+    91
+   ],
+   [
+    123,
+    127
+   ],
+   [
+    207,
+    208
+   ],
+   [
+    223,
+    225
+   ],
+   [
+    236,
+    236
+   ],
+   [
+    240,
+    243
+   ],
+   [
+    249,
+    250
+   ],
+   [
+    253,
+    256
+   ],
+   [
+    263,
+    305
+   ],
+   [
+    440,
+    443
+   ],
+   [
+    454,
+    454
+   ],
+   [
+    466,
+    482
+   ],
+   [
+    488,
+    488
+   ],
+   [
+    513,
+    513
+   ],
+   [
+    557,
+    557
+   ],
+   [
+    564,
+    566
+   ],
+   [
+    574,
+    575
+   ],
+   [
+    582,
+    582
+   ],
+   [
+    587,
+    587
+   ],
+   [
+    605,
+    611
+   ],
+   [
+    613,
+    683
+   ],
+   [
+    686,
+    692
+   ],
+   [
+    720,
+    720
+   ],
+   [
+    747,
+    747
+   ],
+   [
+    752,
+    752
+   ]
+  ]
+ },
+ "facts": {
+  "check_marks.py": {
+   "edits": 29,
+   "sha256_expected": "d70fa7f9640c8bcc"
+  },
+  "normalize_greek_in_json.py": {
+   "edits": 5,
+   "sha256_expected": "e76c367e515108f4"
+  },
+  "run_validator_suite.py": {
+   "edits": 3,
+   "sha256_expected": "f7ff5b0c3bfa3827"
+  },
+  "_test_marks_tools_acts.py": {
+   "edits": 29,
+   "sha256_expected": "53acf3eca30fc793"
+  }
+ },
+ "keep": {
+  "check_marks.py": [
+   {
+    "substring": "(T3 port of Romans' check_marks.py",
+    "why": "true lineage (where the line came from), not an Acts fact"
+   },
+   {
+    "substring": "1Cor port from the predecessor's check_marks;",
+    "why": "true lineage (where the line came from), not an Acts fact"
+   },
+   {
+    "substring": "from Romans' port (Rom/tools/check_marks.py)",
+    "why": "true lineage (where the line came from), not an Acts fact"
+   },
+   {
+    "substring": "itself ported from John's, which came by way of the 1Cor port",
+    "why": "true lineage (where the line came from), not an Acts fact"
+   },
+   {
+    "substring": "The Hebrew-witness device arms keep their rule ids",
+    "why": "Hebrew-witness device vocabulary kept with its rule over an EMPTY Acts site set (fabrication class): no Acts witness carries a Hebrew code point or device word (MEASURED: 0 in Acts_rp.txt, Acts_sbl.txt, Acts_web_clean.txt); a positive claim is RED and a denial passes"
+   },
+   {
+    "substring": "identity_throughout: false",
+    "why": "names the offset map's own field to state that Acts is NOT identity (zones at offset zero)"
+   },
+   {
+    "substring": "(re-pointed from Romans' zone case)",
+    "why": "true lineage (where the line came from), not an Acts fact"
+   },
+   {
+    "substring": "puncta_claim_in_ezek",
+    "why": "rule id kept from the predecessor toolkit (lineage); the arm is a fabrication class over an empty Acts site set"
+   },
+   {
+    "substring": "ezek_controlling_rulings",
+    "why": "ruling id (lineage) for a book-neutral clause/negation rule that applies unchanged to Acts rows"
+   },
+   {
+    "substring": "dan_controlling_agent_rulings",
+    "why": "ruling id (lineage) for a book-neutral scan rule that applies unchanged to Acts rows"
+   },
+   {
+    "substring": "paseq",
+    "why": "Hebrew-witness device vocabulary kept with its rule over an EMPTY Acts site set (fabrication class): no Acts witness carries a Hebrew code point or device word (MEASURED: 0 in Acts_rp.txt, Acts_sbl.txt, Acts_web_clean.txt); a positive claim is RED and a denial passes"
+   },
+   {
+    "substring": "K/Q",
+    "why": "Hebrew-witness device vocabulary kept with its rule over an EMPTY Acts site set (fabrication class): no Acts witness carries a Hebrew code point or device word (MEASURED: 0 in Acts_rp.txt, Acts_sbl.txt, Acts_web_clean.txt); a positive claim is RED and a denial passes"
+   },
+   {
+    "substring": "qere",
+    "why": "Hebrew-witness device vocabulary kept with its rule over an EMPTY Acts site set (fabrication class): no Acts witness carries a Hebrew code point or device word (MEASURED: 0 in Acts_rp.txt, Acts_sbl.txt, Acts_web_clean.txt); a positive claim is RED and a denial passes"
+   },
+   {
+    "substring": "ketiv",
+    "why": "Hebrew-witness device vocabulary kept with its rule over an EMPTY Acts site set (fabrication class): no Acts witness carries a Hebrew code point or device word (MEASURED: 0 in Acts_rp.txt, Acts_sbl.txt, Acts_web_clean.txt); a positive claim is RED and a denial passes"
+   },
+   {
+    "substring": "samekh",
+    "why": "Hebrew-witness device vocabulary kept with its rule over an EMPTY Acts site set (fabrication class): no Acts witness carries a Hebrew code point or device word (MEASURED: 0 in Acts_rp.txt, Acts_sbl.txt, Acts_web_clean.txt); a positive claim is RED and a denial passes"
+   },
+   {
+    "substring": "parashah",
+    "why": "Hebrew-witness device vocabulary kept with its rule over an EMPTY Acts site set (fabrication class): no Acts witness carries a Hebrew code point or device word (MEASURED: 0 in Acts_rp.txt, Acts_sbl.txt, Acts_web_clean.txt); a positive claim is RED and a denial passes"
+   },
+   {
+    "substring": "MT ",
+    "why": "the Hebrew Bible tools' key-space name kept for API parity: acts_lib's MT_* names are the RP face at offset zero, so an MT key is the RP key"
+   }
+  ],
+  "normalize_greek_in_json.py": [
+   {
+    "substring": "(T3 port of Romans' port, itself from John's port, which came by way of the 1Cor",
+    "why": "true lineage (where the line came from), not an Acts fact"
+   }
+  ],
+  "run_validator_suite.py": [
+   {
+    "substring": "JER SUITE UPGRADES, inherited by Ezek and then Dan",
+    "why": "true lineage (where the line came from), not an Acts fact (suite amendments carried forward unweakened)"
+   },
+   {
+    "substring": "Dan amendment",
+    "why": "true lineage (where the line came from), not an Acts fact (D1, D2 and the placeholders member, kept unweakened)"
+   },
+   {
+    "substring": "CWO-DAN-01",
+    "why": "predicate id (lineage) of the placeholders member, kept unweakened"
+   },
+   {
+    "substring": "john_controlling_rulings_r1_a1",
+    "why": "ruling id (lineage) of TF-2 (S1-04), book-neutral"
+   },
+   {
+    "substring": "T3 port to Acts (acts_p0_toolport_t3_a1#e1), from Romans' port",
+    "why": "true lineage (where the line came from), not an Acts fact"
+   },
+   {
+    "substring": "(john_p0_toolport_t3_a1#e1) and the 1Cor port before it",
+    "why": "true lineage (where the line came from), not an Acts fact"
+   }
+  ],
+  "_test_marks_tools_acts.py": [
+   {
+    "substring": "'ported' (from Romans' test",
+    "why": "true lineage (where the line came from), not an Acts fact"
+   },
+   {
+    "substring": "the 1Cor test SRC1, the predecessor test DANTEST",
+    "why": "true lineage (where the line came from), not an Acts fact"
+   },
+   {
+    "substring": "DANTEST = \"Dan/tools/",
+    "why": "true lineage (where the line came from), not an Acts fact (a vector's source test path)"
+   },
+   {
+    "substring": "SRC1 = \"1Cor/tools/",
+    "why": "true lineage (where the line came from), not an Acts fact (a vector's source test path)"
+   },
+   {
+    "substring": "SRC0 = \"John/tools/",
+    "why": "true lineage (where the line came from), not an Acts fact (a vector's source test path)"
+   },
+   {
+    "substring": "SRC_ROM = \"Rom/tools/",
+    "why": "true lineage (where the line came from), not an Acts fact (this test's source path)"
+   },
+   {
+    "substring": "Acts T3: a vector carried from Romans' test, which carried it from John's test",
+    "why": "true lineage (where the line came from), not an Acts fact"
+   },
+   {
+    "substring": "return \"ported: %s (Romans lineage: ported: %s line %d (John lineage: %s))\"",
+    "why": "true lineage (where the line came from), not an Acts fact (the lineage label every carried vector gets)"
+   },
+   {
+    "substring": "RC = \"ported: %s (Romans lineage: created)\"",
+    "why": "true lineage (where the line came from), not an Acts fact (the lineage label of a vector Romans' lane created)"
+   },
+   {
+    "substring": "cm_puncta_oshb",
+    "why": "vector id in the Daniel test it is ported from (lineage)"
+   },
+   {
+    "substring": "puncta_claim_in_ezek",
+    "why": "rule id kept from the predecessor toolkit (lineage); ported vectors assert the arm stays a fabrication class over an empty Acts site set"
+   },
+   {
+    "substring": "Romans lacked (sbl_renumbered",
+    "why": "true lineage (where the line came from), not an Acts fact (which zone kinds are new relative to the Romans port)"
+   },
+   {
+    "substring": "acts_lib.VERSE_COUNT",
+    "why": "asserts acts_lib.VERSE_COUNT (verse_inventory counts) against the WEB face: the count-is-not-last-verse trap is what these lines test"
+   },
+   {
+    "substring": "T3 vectors created in John",
+    "why": "true lineage (where the line came from), not an Acts fact"
+   },
+   {
+    "substring": "T3 (John's lane, kept for Romans and Acts)",
+    "why": "true lineage (where the line came from), not an Acts fact"
+   },
+   {
+    "substring": "Acts T3: the John section on its double-bracketed passage",
+    "why": "true lineage (where the line came from), not an Acts fact"
+   },
+   {
+    "substring": "T3 normalizer vectors created in John",
+    "why": "true lineage (where the line came from), not an Acts fact"
+   },
+   {
+    "substring": "Romans T3 (created there, ported here)",
+    "why": "true lineage (where the line came from), not an Acts fact"
+   },
+   {
+    "substring": "John's T3 --write case (ported)",
+    "why": "true lineage (where the line came from), not an Acts fact"
+   },
+   {
+    "substring": "identity_throughout",
+    "why": "asserts the offset map's own field is false (Acts is NOT identity)"
+   },
+   {
+    "substring": "LINEAGE_LINE = re.compile(",
+    "why": "the classifier of lineage lines: it must name the predecessor books to recognise them"
+   },
+   {
+    "substring": "r\"FLAGS-|ruling|",
+    "why": "the classifier of lineage lines: it must name the predecessor books to recognise them"
+   },
+   {
+    "substring": "PRED_TOTALS = {",
+    "why": "the predecessor verse totals, listed so that no tool string may carry one (a guard, lineage)"
+   },
+   {
+    "substring": "no dan_lib import",
+    "why": "a guard that no tool imports the Daniel library"
+   },
+   {
+    "substring": "ketiv",
+    "why": "Hebrew-witness device vocabulary kept with its rule over an EMPTY Acts site set (fabrication class): no Acts witness carries a Hebrew code point or device word (MEASURED: 0 in Acts_rp.txt, Acts_sbl.txt, Acts_web_clean.txt); a positive claim is RED and a denial passes (negative and positive test vectors)"
+   },
+   {
+    "substring": "qere",
+    "why": "Hebrew-witness device vocabulary kept with its rule over an EMPTY Acts site set (fabrication class): no Acts witness carries a Hebrew code point or device word (MEASURED: 0 in Acts_rp.txt, Acts_sbl.txt, Acts_web_clean.txt); a positive claim is RED and a denial passes (negative and positive test vectors)"
+   },
+   {
+    "substring": "Qere",
+    "why": "Hebrew-witness device vocabulary kept with its rule over an EMPTY Acts site set (fabrication class): no Acts witness carries a Hebrew code point or device word (MEASURED: 0 in Acts_rp.txt, Acts_sbl.txt, Acts_web_clean.txt); a positive claim is RED and a denial passes (disabled-vector reasons: Acts has no Qere tier)"
+   },
+   {
+    "substring": "K/Q",
+    "why": "Hebrew-witness device vocabulary kept with its rule over an EMPTY Acts site set (fabrication class): no Acts witness carries a Hebrew code point or device word (MEASURED: 0 in Acts_rp.txt, Acts_sbl.txt, Acts_web_clean.txt); a positive claim is RED and a denial passes (negative and positive test vectors)"
+   },
+   {
+    "substring": "paseq",
+    "why": "Hebrew-witness device vocabulary kept with its rule over an EMPTY Acts site set (fabrication class): no Acts witness carries a Hebrew code point or device word (MEASURED: 0 in Acts_rp.txt, Acts_sbl.txt, Acts_web_clean.txt); a positive claim is RED and a denial passes (negative and positive test vectors)"
+   },
+   {
+    "substring": "MT ",
+    "why": "a ported fabrication vector ('MT C.V carries ... U+05C4 marks') that must stay RED in Acts"
+   }
+  ]
+ }
+}

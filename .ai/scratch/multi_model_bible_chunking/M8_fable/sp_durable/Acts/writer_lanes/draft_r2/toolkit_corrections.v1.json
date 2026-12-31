@@ -1,0 +1,142 @@
+{
+ "book": "Acts",
+ "applies_to": "Acts/tools/TOOLKIT.md, by Acts/tools/gen_toolkit_acts.py",
+ "rule": "each find must occur exactly once in the generated text; replacements apply in this order",
+ "sources": [
+  {
+   "record": "Acts/toolkit_review/k1_e1/toolkit_review_k1.json",
+   "sha256": "80f1c133116964d5ac5cb6b0c0bea39a3fcae36d95f919d2638d40227b62133a"
+  },
+  {
+   "record": "Acts/toolkit_review/k2_e1/toolkit_review_k2.json",
+   "sha256": "e47d72d8a8787184e6d38048f73cb39c0c775da5f87620cddf6fe2bd501803c9"
+  },
+  {
+   "record": "Acts/toolkit_review/k1c_e1/toolkit_review_k1c.json",
+   "sha256": "13a2ba3183b6b6bb710f56f42582fcc9f97ee7cbb5ff648e4a0f7519005edf6b"
+  }
+ ],
+ "corrections": [
+  {
+   "id": "K1-D1",
+   "find": "the letters sigma-epsilon-lambda-alpha zero times in either Greek witness",
+   "replace": "the unaccented byte string sigma-epsilon-lambda-alpha zero times in either Greek witness (accents removed, the letters occur only inside another word, never as a word)",
+   "records": [
+    "Acts/toolkit_review/k1_e1/toolkit_review_k1.json",
+    "Acts/toolkit_review/k1c_e1/toolkit_review_k1c.json"
+   ]
+  },
+  {
+   "id": "K1-D2",
+   "find": "Apostrophes are U+2019 (199 of them; no U+0027).",
+   "replace": "Apostrophes and closing single quotation marks are both U+2019 (199 in all; no U+0027).",
+   "records": [
+    "Acts/toolkit_review/k1_e1/toolkit_review_k1.json",
+    "Acts/toolkit_review/k1c_e1/toolkit_review_k1c.json"
+   ]
+  },
+  {
+   "id": "K2-D1",
+   "find": "web_quotes, refs_mirror, mark_symmetry, universals, register feed `triage_flags` and are flags only.",
+   "replace": "web_quotes, refs_mirror, mark_symmetry, universals and register are flags only: the `flag_count` of web_quotes, mark_symmetry, universals and register is summed into `summary.triage_flags`; refs_mirror prints no `flag_count`, so it adds nothing there, and its worklist count is reported apart as `summary.worklists.refs_mirror` (TF-2).",
+   "records": [
+    "Acts/toolkit_review/k2_e1/toolkit_review_k2.json"
+   ]
+  },
+  {
+   "id": "K2-D2",
+   "find": "the W1 neighbour rule (a claim at N is met by a start at N or at the next verse its own face prints) steps over the empty markers",
+   "replace": "the W1 neighbour rule (an RP or WEB claim at N is met by a start at N or at the next verse its own face prints; an SBLGNT sign claim reads N only) steps over the empty markers",
+   "records": [
+    "Acts/toolkit_review/k2_e1/toolkit_review_k2.json"
+   ]
+  },
+  {
+   "id": "K2-D3",
+   "find": "The decisions must tile the WEB range exactly: no gaps, no overlaps, no verse outside the range, canonical order (WEB numbering).",
+   "replace": "The decisions must tile the WEB range exactly: no gaps, no overlaps, no verse outside the range, canonical order (WEB numbering). Spans and `--range` are expanded by `acts_lib.expand_ref_token`, which skips the empty markers and CLAMPS a range to real verses (an end past a chapter's last WEB verse, a start at verse 0), so a span such as `Acts.28.30-Acts.28.40` covers 28:30-31 and is not flagged; a one-verse span is taken as written, so one at a verse WEB does not print falls outside the range and is RED.",
+   "records": [
+    "Acts/toolkit_review/k2_e1/toolkit_review_k2.json"
+   ]
+  },
+  {
+   "id": "K2-D7",
+   "find": "`--tools-dir DIR` tests the tools in DIR",
+   "replace": "`--tools-dir DIR` runs its fixture tests on the tools in DIR (default: its own directory), while its static `-B` check of the tools in its INSTALLED list and its brief-checker pair (`check_brief_vs_suite.py` with the suite beside it) always read the copies beside the test itself",
+   "records": [
+    "Acts/toolkit_review/k2_e1/toolkit_review_k2.json"
+   ]
+  },
+  {
+   "id": "K2-D6",
+   "find": "A quote across a sign either carries the sign or is judged\n  `sbl_unsigned` by the normalizer",
+   "replace": "A quote across a sign either carries the sign or, written without it, is judged\n  `sbl_unsigned` by the normalizer, unless RP carries the same bytes, when it is `ok` from RP (RP is tried first) and only `citation_sweep.py`'s `sbl_sigla_stripped` list records it, for an `sbl:` binding",
+   "records": [
+    "Acts/toolkit_review/k2_e1/toolkit_review_k2.json"
+   ]
+  },
+  {
+   "id": "K2-D4",
+   "find": "and a token written directly after another book's name, which the verdict lists, are not checked)",
+   "replace": "and a token written directly after a book name on its OTHER_BOOK list, which the verdict lists, are not checked; a token followed directly by a letter (`24:6b`) is not checked either, and a token after a book name the list lacks, such as `Gal`, or after a hyphen inside another book's range, is checked as an Acts verse: `Gal 1:15-2:14` is checked as Acts 1:15 and 2:14)",
+   "records": [
+    "Acts/toolkit_review/k2_e1/toolkit_review_k2.json"
+   ]
+  },
+  {
+   "id": "K2-D5",
+   "find": "a number the selfcheck's E65_EXEMPT table exempts by file, number and context",
+   "replace": "every occurrence of a number that the selfcheck's E65_EXEMPT table exempts by file, number and context, in any string value or string constant of that file that holds the context anywhere (the occurrence itself need not lie inside the context, and a module docstring is one constant)",
+   "records": [
+    "Acts/toolkit_review/k2_e1/toolkit_review_k2.json"
+   ]
+  },
+  {
+   "id": "K2-D8",
+   "find": "a\n  Python comment or integer literal",
+   "replace": "a\n  Python comment, integer literal or bytes literal",
+   "records": [
+    "Acts/toolkit_review/k2_e1/toolkit_review_k2.json"
+   ]
+  },
+  {
+   "id": "K1C-D1",
+   "find": "a domain-size digit (\"of the 8 verses\") does not count",
+   "replace": "a domain-size digit (as in \"of the N verses\", N written in digits) does not count",
+   "records": [
+    "Acts/toolkit_review/k1c_e1/toolkit_review_k1c.json"
+   ]
+  },
+  {
+   "id": "LEX-1",
+   "find": "- **No morphology layer is staged.** A grammatical claim (case, tense, mood) is the author's reading, not a measured\n  fact of these files; say so where it carries a boundary.",
+   "replace": "- **The original-language layer is installed at `SP/Acts/lexical` (owner directive OW-45).** Its `verse` and `lemma`\n  commands only print: each word's lemma, parsing, gloss and occurrences, with a tier beside each. A parsing copied from\n  it is [REPORTED], with `lexical_layer.py` in `provenance`; an entry keyed `K_AS_LEMMA_UNNUMBERED` has reported text and\n  an inferred attachment. RP's 24:7 has no word data there. A grammatical claim (case, tense, mood) of the author's own is\n  a reading [INFERRED], not a measured fact of these files; say so where it carries a boundary. Never run the layer's\n  `build` or `--selftest`.",
+   "records": [
+    "Acts/lexical/INSTALL_RECEIPT.v1.json"
+   ]
+  },
+  {
+   "id": "TAG-1",
+   "find": "It strips every formula key of the device inventory that contains \"_\"",
+   "replace": "In `strong_or_hebrew_tags_used` a list item that is wholly one Strong's number (G or H and 1 to 5 digits) ends a segment and is never counted as prose (ledger E-109). It strips every formula key of the device inventory that contains \"_\"",
+   "records": [
+    "Acts/p0_scripts/port_ngram7_tags_acts.py"
+   ]
+  },
+  {
+   "id": "TAG-2",
+   "find": "| `_adapt_tools_acts_spec_ngm.py` | data only",
+   "replace": "| `_test_ngram7_tags_acts.py PRE_IMAGE CURRENT WORKDIR [ROWS.jsonl]` | the test of ngram7.py's rule on Strong's numbers: it runs an earlier copy and the current tool side by side on made-up rows and writes one case file at a time under WORKDIR, removed after each run |\n| `_adapt_tools_acts_spec_ngm.py` | data only",
+   "records": [
+    "Acts/p0_scripts/port_ngram7_tags_acts.py"
+   ]
+  }
+ ],
+ "notes": [
+  {
+   "id": "K1C-D2",
+   "after": "scrutiny_targets",
+   "text": "Tier note (review K1C-D2): in the two dispositions above for 16:6-7 and 26:28, each word difference is MEASURED by measure_a2_acts.py, but its grammatical description (a participle against a finite verb; an infinitive) is the author's reading, INFERRED, as grammatical claims are treated elsewhere in this toolkit. The plan's wording is kept verbatim here; the label is queued for Fable's end review (OW-28, OW-40)."
+  }
+ ]
+}

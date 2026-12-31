@@ -1,0 +1,27 @@
+{"attempt_id":"acts_fix_FX1_a1","execution_id":"acts_fix_FX1_a1#e1",
+ "read_whole":["SP/Acts/fix_pass/tools/BRIEF_FX1.md","SP/Acts/fix_pass/packs/pack_FX1.jsonl (two pages, lines 1-124)","SP/campaign/REVIEWER_CONTINUATION_CONTRACT.v1.md","SP/Acts/fix_pass/tools/apply_fix_acts.py","SP/Acts/writer_lanes/run_py.sh","SP/../ERROR_PATTERN_LEDGER.v1.md lines 4165-4224 only"],
+ "items":123,"answers":100,
+ "ways":{"FIX":87,"LEAVE":12,"SPAN":1},
+ "kind_found":{"ON_SIGNED_WORD":14,"EDITION_WORD_NOT_SIGNED":19,"OTHER":4},
+ "tiers_changed":[
+  {"n":6,"from":"REPORTED x1","to":"REPORTED x1 + INFERRED x1","why":"no existing tier changed; the added sentence (the omission the judge named, put in counterevidence) carries its own INFERRED mark"},
+  {"n":0,"from":"EXTRACTED x2","to":"EXTRACTED x2 + INFERRED x2","why":"follow-on of SPAN n=1/2, row 028 boundary_rationale: the two EXTRACTED marks stay on the same facts; the two added sentences about inference carry INFERRED"}],
+ "verification":[
+  {"claim":"brief and all 29 pinned inputs match their digests","how":"Get-FileHash SHA256 on each exact path","result":"brief 4f36cd73...; 29 checked, 0 mismatches"},
+  {"claim":"the answers apply cleanly","how":"apply_fix_acts.py run 4 times, each with a new --out (rows_after_1 to rows_after_4)","result":"final run APPLIED: 100 answers, 123 items, 67 rows changed, other_fields_changed 0, rows_after sha256 32f3c37862056682cc122e6eea15be38cc179ff3058aa22bb8d7e7c8fa0a7523"},
+  {"claim":"the validator suite","how":"run_validator_suite.py on work/rows_after_4_vcopy.jsonl, and on an untouched copy of the input rows as a baseline","result":"hard_status RED (citation_sweep RED) both before and after. Baseline 25 citation problems; after my answers 19, 0 new, all in rows and fields no item covers. web_quotes, refs_mirror, ngram7, cap_sweep, role_tokens, placeholders GREEN. mark_symmetry 9->9, register 1->1, universals 185->186 (+1 is the judge's own wording 'for the first time' at 21:37)"},
+  {"claim":"my build script's checks","how":"work/build.py","result":"every old stands once at its turn in applier order; every «» quotation is a substring of the verse in its next tag; WEB quotations are reused from the row; no verse lost; my signed-word extractor equals all 70 pack sblgnt_signed_words lists"},
+  {"claim":"word-layer facts","how":"lexical_layer.py --book Acts lemma for G4342 G3708 G2705 G2805 G4905 G4369","result":"G2705 and G2805 each once in RP Acts, at 20:37; G4905 16 places including 10:45 and 11:12; G4369 6 places including 13:36; G3708 at 7:2, 7:26 and 7:30; G4342 NT set A includes ROM.12.12 and COL.4.2"},
+  {"claim":"claims about the texts that I keep","how":"word-by-word RP/SBLGNT comparison script (look2.py)","result":"same words at 10:18, 20:6, 19:34 and 21:16; each of 7:10-7:16 has a sign; no sign at 8:15, 27:36, 7:2, 7:4 or 7:5; three signs at 27:23; RP 13:39 spells Μωϋσέως like SBLGNT"},
+  {"claim":"the hearing parallels named in the SPAN reasoning","how":"assert in build.py","result":"row 017 covers 4:7-4:12; row 024 covers 5:27-5:32"}],
+ "unresolved":[
+  {"what":"hard_status stays RED: 19 citation_sweep problems already in the input rows (rows 014, 050, 068, 086, 089, 109, 112 device_notes, 114 observed_substrate_signals[2], 117 observed_substrate_signals[3], 119 device_notes, 140, 141, 151, 153)","why_it_matters":"the brief's 'stay hard GREEN' could not be met because the input was already RED; no pack item reaches those fields. In sentences I was already rewriting I cleared 6 such problems by giving a quotation its own tag (no quoted bytes changed)"},
+  {"what":"row 003: the next sentence 'At Romans 12:12, in RP's text, it is prayer too that people persist in [EXTRACTED]'","why_it_matters":"no RP Romans text is among my inputs, so that EXTRACTED tier is unchecked; item 9 is a LEAVE because its own sentence is REPORTED and backed by the layer"},
+  {"what":"row 027's new strongest_rejected_alternative restates WEB paragraph starts at 7:1 and 7:2","why_it_matters":"taken from the row's own EXTRACTED device_notes, not re-measured; the WEB file gave no verse keys in Acts.C.V form"},
+  {"what":"SIGN_NEAR classification is a judgement","why_it_matters":"for several EDITION_WORD_NOT_SIGNED items (for example 94, 96, 104, 105) the description probably names the very RP addition that the SBLGNT sign next to it records; each was fixed to the signed words, so the row text is exact either way"},
+  {"what":"row 113's tag list still lacks G2705","why_it_matters":"a FACT row allows no follow-on change; device_notes now names both G2705 (the kiss) and G2805 (the weeping)"},
+  {"what":"confidence of rows 027 and 028 kept at medium_low","why_it_matters":"stated in the SPAN answer's why: old medium_low, new medium_low, because the edge stays close by the text"}],
+ "slips":["none; I typed no python command. Errors I corrected: the first lexical_layer call lacked --book; item 92's first reason wrongly said RP spells Moses differently at 13:39, and it now reads OTHER with the right reason before the final build"],
+ "e19_selfreport":"ran no listing, no glob, no recursive search; read only the exact paths named. Besides those, I read three files where the harness saved my own oversized command output, at the exact paths it gave; no transcript or .output file was opened",
+ "deliverable_sha256":"c546b5d2035a53b3a58f2bfd2b3fdc5fb02038553c3707eda255cb4f75f1ba5c","tool_calls_used":41,
+ "limit":"accountable work summary; not chain of thought and not independent proof"}

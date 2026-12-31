@@ -1,0 +1,38 @@
+id: T977
+phase: phase_4
+title: M8 desktop lane - chunk Acts under the lean process with two full readers
+mode: build
+status: complete_pending_merge
+owner: claude
+branch: claude/t977-m8-acts-close
+base_ref: origin/main
+summary: Acts under `LEAN_BOOK_PROCESS.v1`, with two full readers who did not see each other's work (chosen by the owner on 2026-12-14), a separate Fable run that judged one disputed break, and a record of 141 hard decisions. **One check, the find test, is recorded as NOT MET.** The owner authorized Acts, and only Acts, to close with it.
+scope:
+  allowed_paths:
+  - .ai/tasks/T977.task.yaml
+  - .ai/handoffs/T977/handoff.md
+  - .ai/control/handoff_ledger.jsonl
+  - .ai/control/roadmap_events.jsonl
+  - ROADMAP_STATE.yaml
+  - .ai/control/PROJECT_STATUS.md
+  - .ai/scratch/multi_model_bible_chunking/M8_fable/book_strategy/Acts.md
+  - .ai/scratch/multi_model_bible_chunking/M8_fable/sp_durable/Acts/
+  - .ai/scratch/multi_model_bible_chunking/M8_fable/book_chunks/Acts/chunks.jsonl
+  - .ai/scratch/multi_model_bible_chunking/M8_fable/receipts/Acts_lean_close.json
+  - .ai/scratch/multi_model_bible_chunking/M8_fable/marathon_progress.yaml
+  - .ai/scratch/multi_model_bible_chunking/M8_fable/model_manifest.yaml
+  - .ai/scratch/multi_model_bible_chunking/M8_fable/SOURCE_TEXT_ATTRIBUTION.md
+  forbidden_paths:
+  - .ai/control/MASTER_CONTEXT.md
+  - data/raw/
+  - .ai/scratch/multi_model_bible_chunking/M8_fable/checks/
+  - .ai/scratch/multi_model_bible_chunking/M8_fable/sp_durable/Rom/
+  - .github/
+acceptance_criteria:
+- The final rows tile every WEB verse of Acts once, in order.
+- Two reviews by models other than the writer, neither shown the other's work, give a verdict for every row.
+- Every hard decision has an entry in disputes.json with both sides, the ruling, the reason and a plain story.
+- lean_close_book.py --book Acts --lane desktop meets every gate.
+required_handoff: .ai/handoffs/T977/handoff.md
+created_at: '2026-12-31'
+updated_at: '2026-12-31'

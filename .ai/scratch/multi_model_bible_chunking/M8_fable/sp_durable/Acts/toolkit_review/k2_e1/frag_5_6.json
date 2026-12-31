@@ -1,0 +1,25 @@
+{
+ "rules_naming_tools": [
+  {"rule": "OW-10: verification bound to the exact artifact (artifact_sha256_at_run = the shipped digest) plus a distinct-checker review, 'Enforced by SP/campaign/_cure_verification.py' (TOOLKIT.md 307-309)", "tool_pinned": true, "status": "confirmed, at the record level", "evidence": "cure:3, 13, 19, 22-23, 31, 98-103: refuses a verification whose artifact_sha256_at_run does not match the shipped artifact, a distinct checker naming the author's own attempt, and a non-accepting verdict. cure:50: it 'does not replace the distinct-checker review'; it checks the record of one"},
+  {"rule": "E-62: every launch message is a file _launch_message_check.py MATCHes before launch (TOOLKIT.md 312)", "tool_pinned": true, "status": "confirmed (tool exists; MATCH contract and exit codes as stated); 'before launch' is procedure, which no tool enforces", "evidence": "lmc:2-33 (MATCH requirements; exit 0 on MATCH, 1 on a gap, 2 on usage), lmc:53-60 (E-19 and E-13 required lines). The full requirement table was not re-verified"},
+  {"rule": "E-65 floor run by _toolkit_selfcheck.py", "tool_pinned": true, "status": "confirmed with K2-D5 and K2-D8", "evidence": "section 4"},
+  {"rule": "E-01 (fixed or nfd_degraded is HARD), E-02 (whole-chapter cap HARD), S1-02 (placeholders HARD), E-36 (role_tokens refuses zero refs), E-23 (CROSS arm; punctuation sweep)", "tool_pinned": true, "status": "confirmed", "evidence": "rvs:130-144; cap:2-14, 64-73; cph:2-9, 89; crt:287-288; cs:35-41, 104-125; pbs:5-6, 32"},
+  {"rule": "E-67 write sites", "tool_pinned": true, "status": "confirmed: every write site is stated", "evidence": "tool_table.write_site_census"},
+  {"rule": "E-73 LF", "tool_pinned": true, "status": "confirmed for every SP-facing write (newline='\\n' or bytes) and the selfcheck's CR test on TOOLKIT.md (sc:753). _test_tools_acts.py writes its temporary fixtures without newline='\\n' (tt:462, 1067, 1088): CRLF in a temporary directory only, outside E-73's reach"},
+  {"rule": "OW-25 grader fallback; OW-48 grant (TOOLKIT.md 10)", "tool_pinned": "carrier and ledger, not tools", "status": "confirmed", "evidence": "gm:4-8, 17 (claude-opus-5-5, fallback_in_force true); led:4165-4199 (OW-48: Acts, Mark and Luke on OW-36's terms; Fable has no role unless the owner says so in the book's chat)"},
+  {"rule": "strategy plan 'checked by ../_validate_strategy_acts.py' (TOOLKIT.md 113, 219); 'MEASURED by measure_a2_acts.py' (175-198); CAPTURE_CONTRACT.v3.md (310-311); _close_book.py, _brief_pin_check.py, campaign/_replace_inplace.py (named in the files read)", "tool_pinned": false, "status": "not verified: not among my pins", "evidence": "see what_i_could_not_verify"}
+ ],
+ "provenance": [
+  {"where": "defects K2-D1..K2-D8", "finding": "each is a contract stated more strongly than the code supports (OW-18: implication is assertion); each carries an exact correction checked unique in TOOLKIT.md by OUT/build.py"},
+  {"where": "TOOLKIT.md 246 (ngram7)", "finding": "--no-key-strip also stops the licence-string strip (ng:190); the row says only that it turns off the key strip and the mask. A fixture-only flag: noted, not a defect"},
+  {"where": "TOOLKIT.md 244 (check_brief_vs_suite)", "finding": "unstated extra refusal when the suite yields no members (cbs:133); harmless"},
+  {"where": "_toolkit_selfcheck.py docstring sc:35", "finding": "'No other number does' is true of exemptions in TOOLKIT.md, not of the floor's structural blind spots"},
+  {"where": "TOOLKIT.md 307-309 (OW-10)", "finding": "'Enforced by' holds for the verification record; the tool says it does not replace the distinct-checker review itself (cure:50)"},
+  {"where": "TOOLKIT.md 20 vs pin P1", "finding": "the line cites ../web_greek_verse_check.json; the pin reads verse_inventory.json and the witness bytes. The selfcheck's section 2 cross-checks the two files per its docstring (sc:18-22), not re-read here"}
+ ],
+ "what_i_could_not_verify": [
+  "Rules naming tools not given to me: ../_validate_strategy_acts.py, measure_a2_acts.py, SP/campaign/CAPTURE_CONTRACT.v3.md, _close_book.py, _brief_pin_check.py, campaign/_replace_inplace.py. Not guessed.",
+  "The integer sets of the six Acts top-level JSON files other than the device inventory (not pinned for this lane), so the full width of the shared-integer blind spot is unmeasured.",
+  "_launch_message_check.py's full requirement table and the selfcheck's sections 1-4 beyond the ranges read."
+ ]
+}
