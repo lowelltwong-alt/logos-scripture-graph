@@ -12,7 +12,7 @@
 - agent_name: claude (writer claude-opus-5-5; blind full readers claude-sonnet-5-5 and claude-fable-5-2; judge claude-fable-5-2; confirm readers and readers of the decision record claude-sonnet-5-5 and claude-sonnet-5-6; find-test readers claude-sonnet-5-6)
 - mode: build
 - stage: final
-- updated_at: 2026-12-31T04:10:18+00:00
+- updated_at: 2026-12-31T04:21:40+00:00
 - handoff_id: 8d19c93bf208bc39
 
 ## Files read
@@ -39,7 +39,7 @@
 
 ## Validation run
 
-- command: `lean_close_book.py --book Matt --lane desktop --close`, in a plain copy of `main` at a1c42d04e3ff
+- command: `lean_close_book.py --book Matt --lane desktop --close`, in a plain copy of `main` at cae503b7caf3
 - result: 22/22 gates
 - Confirming: seven steps. Fresh readers read 163 passages whole and 37 more as a table, and settled all 136 changes that were asked for. No span and no confidence changed after the first step. Fresh readers found eight of ten corrected fields true. In passage 181 the reader found nothing false, and a script checked the part the reader could not. In 065 one clause is false and still stands (see Known risks).
 - The citation suite was red on three of our late versions (batches 7, 8 and 9): two Greek quotations in passage 150 (23:13-15) had no reference. We had not run the suite on those versions until 2026-12-29. Batch 10 added the two references, the suite is green on it, and a fresh reader found the text true.
