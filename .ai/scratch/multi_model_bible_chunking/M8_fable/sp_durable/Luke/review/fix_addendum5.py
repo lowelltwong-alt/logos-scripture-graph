@@ -1,0 +1,22 @@
+"""The second fix after the last round (OW-40, a factual error found late): M8-Luke-072 said that the answer keeps to the Pharisees through the woes at 11:42, 11:43 and 11:44. usage, from SP: fix_addendum5.py OUT_DIR"""
+import hashlib, json, sys
+from pathlib import Path
+O = Path(sys.argv[1]); src = Path("Luke/close/rows_final.v5.jsonl"); D = "M8-Luke-072"; sha = lambda b: hashlib.sha256(b).hexdigest()  # noqa: E731
+E = [("boundary_rationale", "”, and the answer keeps to that group through woes at 11:42, 11:43 and 11:44 (INFERRED).", "”, and three woes follow, at 11:42, 11:43 and 11:44 (INFERRED)."),
+     ("boundary_rationale", "“don’t know it” (INFERRED). Then a different guest", "“don’t know it” (INFERRED). The woes at 11:42 and 11:43 name the Pharisees in both editions; at 11:44 RP names scribes and Pharisees, rp:Luke.11.44 γραμματεῖς καὶ Φαρισαῖοι (RP), and SBLGNT names no one (EXTRACTED). Then a different guest"),
+     ("boundary_rationale", "and the next woes are for his group (INFERRED).", "and the next woes are for his group (INFERRED). So in RP scribes are addressed one verse before a lawyer speaks up, which counts for the longer unit, 11:37-54, and the seam rests on the lawyer's own words at 11:45 (INFERRED)."),
+     ("observed_substrate_signals", "OUAI_HYMIN at 11:42, 11:43 and 11:44, the woes spoken to Pharisees (EXTRACTED)", "OUAI_HYMIN at 11:42, 11:43 and 11:44, the three woes of this unit (EXTRACTED)")]
+assert sha(src.read_bytes()).startswith("1163e0dbf9a0"); old = [x for x in src.read_text(encoding="utf-8").split("\n") if x]; rows = [json.loads(x) for x in old]; assert [json.dumps(r, ensure_ascii=False) for r in rows] == old
+r = next(x for x in rows if x["decision_id"] == D)
+for f, a, b in E:
+    if isinstance(r[f], str): assert r[f].count(a) == 1, a; r[f] = r[f].replace(a, b)
+    else: assert r[f].count(a) == 1, a; r[f] = [b if x == a else x for x in r[f]]
+new = [json.dumps(x, ensure_ascii=False) for x in rows]; diff = [i for i, (x, y) in enumerate(zip(old, new)) if x != y]; assert len(old) == len(new) == 149 and len(diff) == 1; a, b = json.loads(old[diff[0]]), json.loads(new[diff[0]]); assert list(a) == list(b); print("fields changed:", [k for k in a if a[k] != b[k]])
+L = json.loads(Path("Luke/review/r1/FIX_LIST.v5.json").read_text(encoding="utf-8")); G = json.loads(Path("Luke/review/r1/fix/FIX_LOG.v5.json").read_text(encoding="utf-8")); n = len(L["items"]) + 1; assert n == 158
+L["items"].append({"n": n, "rows": [D], "kind": "fact", "finding": "a false statement found after the last round", "fields": ["boundary_rationale", "observed_substrate_signals"], "wrong": " | ".join('%s: "%s"' % (f, x) for f, x, _ in E if "11:44" in x),
+    "evidence": "11:42 and 11:43 name the Pharisees in RP and in SBLGNT. At 11:44 RP reads γραμματεῖς καὶ Φαρισαῖοι, ὑποκριταί, and SBLGNT names no one (Luke_rp.txt, Luke_sbl.txt).", "should_stand": "Say whom each woe names in each edition, and what the scribes at 11:44 in RP mean for the rival.",
+    "source": "a reader of the decision record", "after_the_last_round": True, "stands_now": " | ".join('%s: "%s"' % (f, y) for f, _, y in E),
+    "note": "The false statement was there from the start. The row's own notes gave the editions' words at 11:44 rightly, and no reader before the record check set the two side by side. The coordinating session first left the sentence for the end review as wording and corrected the entry only. The record reader, asked again, still called the reason thin, because the row went on saying what its entry disowned. The coordinating session then changed its ruling and allowed this fix, with one fresh reader after it."})
+G["items"].append({"n": n, "status": "done", "rows": {D: ["boundary_rationale", "observed_substrate_signals"]}, "note": "edited by the orchestrator, by script; the other 148 rows and the rest of this row are byte for byte the same"}); L["extends"] = {"file": "FIX_LIST.v5.json", "sha256": sha(Path("Luke/review/r1/FIX_LIST.v5.json").read_bytes())}
+for f, t in (("rows_fixed.v6.jsonl", "\n".join(new) + "\n"), ("FIX_LIST.v6.json", json.dumps(L, ensure_ascii=False, indent=1) + "\n"), ("FIX_LOG.v6.json", json.dumps(G, ensure_ascii=False, indent=1) + "\n")): (O / f).open("wb").write(t.encode("utf-8"))
+print("rows", len(new), "changed", len(diff), "items", n, "rows sha256", sha((O / "rows_fixed.v6.jsonl").read_bytes())[:12]); print(b["boundary_rationale"])

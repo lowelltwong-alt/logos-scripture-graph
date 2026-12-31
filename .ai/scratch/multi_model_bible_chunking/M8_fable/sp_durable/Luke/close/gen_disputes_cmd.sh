@@ -1,0 +1,2 @@
+# usage (from SP): gen_disputes_cmd.sh OUT
+X=Luke/review/r1; python -X utf8 -B Luke/p0_scripts/gen_disputes.py --rows Luke/close/rows_final.v6.jsonl --out "$1" --confirm Luke/close/confirm.step_1.json --confirm $X/confirm_signs/S1/confirm.json --confirm $X/confirm_signs/S2/confirm.json --confirm $X/confirm_last/L1/confirm.json --confirm $X/confirm_last_2/L2/confirm.json --remarks Luke/close/confirm_remarks.v4.json --fix-log $X/fix/FIX_LOG.v6.json --fix-list $X/FIX_LIST.v6.json

@@ -1,0 +1,10 @@
+"""The record check wants each confirm file to list what its reader found still wrong. The two sittings after round 2 gave that in their verdicts and final messages, not in a list. The reader's own file keeps its bytes under a new name, reader_record.json,
+whose digest is the one the landing receipt gives for confirm.json; confirm.json is then that file plus the list. usage, from SP: add_left_behind.py"""
+import hashlib, json, os
+from pathlib import Path
+rec = [json.loads(l) for l in Path("Luke/luke_review_attempt_receipts.jsonl").read_text(encoding="utf-8").split("\n") if l]; sha = lambda b: hashlib.sha256(b).hexdigest()  # noqa: E731
+for s in ("S1", "S2"):
+    d = Path("Luke/review/r1/confirm_signs") / s; p, q = d / "confirm.json", d / "reader_record.json"; b = p.read_bytes(); want = next(r["outputs"]["confirm.json"] for r in rec if r.get("record_kind") == "completion" and r["attempt_id"] == "luke_confirm_%s_a1" % s)
+    assert sha(b) == want and not q.exists(); o = json.loads(b); t = (d / "final_message.txt").read_text(encoding="utf-8"); m = json.loads(t[t.index("{"):t.rindex("}") + 1]); bad = m["fact_failures"] + m["boundary_failures"]; assert {x["decision_id"] for x in bad} == {r["decision_id"] for r in o["rows"] if r["verdict"] != "pass"}
+    o["left_behind"] = [{"decision_id": x["decision_id"], "what": x["why"], "settled": True, "settled_later": "The sentence was corrected after the last fix round, and a fresh reader then read the whole row and passed it (luke_confirm_L1_a1)."} for x in bad]; o["reader_record"] = {"file": "reader_record.json", "sha256": want}; o["assembled_by"] = "add_left_behind.py; everything but left_behind, reader_record and this line is the reader's file"
+    assert all(x["decision_id"] == "M8-Luke-018" for x in bad); os.rename(p, q); p.open("xb").write((json.dumps(o, ensure_ascii=False, indent=1) + "\n").encode("utf-8")); assert sha(q.read_bytes()) == want; print(s, "left behind", len(bad), "| reader's file kept", want[:12], "| confirm.json now", sha(p.read_bytes())[:12])
