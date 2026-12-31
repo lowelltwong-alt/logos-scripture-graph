@@ -1,0 +1,18 @@
+import copy, json, subprocess, sys
+from pathlib import Path
+H = Path(__file__).parent; I = H.parent / "tp5/T1_ids.json"
+G = {"reason": "The passage opens at 5:13, where Jesus turns to the hearers and says what they are, and it closes at 5:16 with their light before men.", "story": "The passage joins the saying on salt to the saying on light. Before it saw our division, the Sonnet reader drew the same passage, but it was unsure at the end, 5:16/5:17. The Fable reader drew both edges at first too. After reading our reason both readers kept the passage and called it close.", "would_change_it": "UNAVAILABLE", "still_open": "The confidence stands at medium, because the salt could be a passage of its own, cut at 5:13/5:14.",
+     "sources": {"reason": [["W", "T"]], "story": [["T"], ["S1"], ["F1"], ["S2", "F2"]], "would_change_it": [], "still_open": [["W", "N"]]}}
+def run(e):
+    p = H / "s.json"; p.write_text(json.dumps({"021": e}, ensure_ascii=False), encoding="utf-8"); q = subprocess.run([sys.executable, "-B", str(H.parent / "check_stories.py"), str(I), str(p)], capture_output=True, text=True, encoding="utf-8", stdin=subprocess.DEVNULL); return [x for x in (q.stdout + q.stderr[-400:]).splitlines() if x.startswith("  RED")], q.stdout.split("LISTED for reading:")[-1]
+def c(name, want, **k):
+    e = copy.deepcopy(G)
+    for f, v in k.items():
+        if f in ("story_src", "still_src"): e["sources"]["story" if f == "story_src" else "still_open"] = v
+        else: e[f] = v
+    red, l = run(e); ok = (not red) if want is None else any(want in x for x in red) if not want.startswith("L:") else want[2:] in l; print("ok " if ok else "BAD", name, "" if ok else (red, l[:500])); return ok
+st = G["story"]; R = [c("good", None), c("no doubt told", "does not tell that the Sonnet reader was unsure", story=st.replace("but it was unsure at the end, 5:16/5:17", "with its end at 5:16/5:17")), c("doubt lent to the other", "does not tell", story=st.replace("the Sonnet reader drew the same passage, but it was unsure", "the Fable reader drew the same passage, but it was unsure"), story_src=[["T"], ["F1"], ["F1"], ["S2", "F2"]]),
+     c("wrong source", "names the Sonnet reader and cites F1", story_src=[["T"], ["F1"], ["F1"], ["S2", "F2"]]), c("before with later source", "speaks of a first judgement", story_src=[["T"], ["S2"], ["F1"], ["S2", "F2"]]), c("both with one", "names both readers", story_src=[["T"], ["S1"], ["F1"], ["S2"]]), c("after with first source", "speaks of a later judgement", story_src=[["T"], ["S1"], ["F1"], ["S1", "F1"]]),
+     c("too few lists", "4 sentences and 3 source lists", story_src=[["T"], ["S1"], ["F1"]]), c("unknown id", "an unknown one", story_src=[["T"], ["S1"], ["J1"], ["S2", "F2"]]), c("nothing open", "says that nothing is open", still_open="Nothing is open."), c("nothing left", "says that nothing is open", still_open="Nothing was left open by the writer or either reader.", still_src=[["W"]]),
+     c("sent on", "says a question was sent on", still_open="The question was sent to the end review by the Sonnet reader.", still_src=[["S2"]]), c("a count", "L:do not hold the number three", story=st.replace("joins the saying on salt", "joins three sayings, the one on salt")), c("strong", "L:a strong word: throughout", story=st.replace("kept the passage", "kept the passage throughout")), c("lent reason", "L:the Sonnet reader wrote no note", story=st.replace("5:16/5:17.", "5:16/5:17, because the light saying goes on.")), c("judge", "names the judge", story=st + " The judge agreed.", story_src=[["T"], ["S1"], ["F1"], ["S2", "F2"], ["W"]])]
+print(sum(R), "of", len(R))

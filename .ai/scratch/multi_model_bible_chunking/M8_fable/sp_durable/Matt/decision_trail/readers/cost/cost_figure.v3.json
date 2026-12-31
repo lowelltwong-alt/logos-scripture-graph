@@ -1,0 +1,422 @@
+{
+ "schema": "m8_matt_cost_figure.v3",
+ "book": "Matt",
+ "replaces": [
+  {
+   "path": "cost_figure.v1.json",
+   "why": "its straight-line fit misses K70 by -39% and K65 by -38%"
+  },
+  {
+   "path": "cost_figure.v2.json",
+   "why": "its base came from the lean lanes, whose briefs were bigger; it misses K70 by -32% and K69 by -26%"
+  }
+ ],
+ "label": "MEASURED: every lane's real tokens and tool-result characters by usage.py on its own transcript (K65's first run from the usage taken just before its question); K65's later answer and K70. ESTIMATE: everything left, from the fit and the measured rates named here.",
+ "measured_total": 81224156,
+ "cap": 84114393,
+ "left_under_cap": 2890237,
+ "model": {
+  "form": "real = calls x (base + peak) / 2; peak = base + r x tool-result chars; base from K70 (the brief the sittings left use), r fitted on the lean lanes",
+  "base_tokens": 76909,
+  "r_tokens_per_char": 0.4987,
+  "fitted_on": [
+   "K50",
+   "K51",
+   "K52",
+   "K53",
+   "K54",
+   "K55",
+   "K56",
+   "K57",
+   "K58",
+   "K59",
+   "K60",
+   "K61",
+   "K62",
+   "K63",
+   "K64",
+   "K65",
+   "K66",
+   "K67",
+   "K68",
+   "K69",
+   "K70"
+  ],
+  "error_by_lane_at_its_own_calls": {
+   "K6": 0.294,
+   "K7": 0.209,
+   "K8": -0.078,
+   "K9": -0.04,
+   "K10": 0.228,
+   "K11": 0.089,
+   "K50": 0.249,
+   "K51": 0.124,
+   "K52": 0.278,
+   "K53": 0.223,
+   "K54": 0.141,
+   "K55": 0.173,
+   "K56": 0.194,
+   "K57": 0.173,
+   "K58": 0.29,
+   "K59": 0.315,
+   "K60": 0.232,
+   "K61": 0.355,
+   "K69": 0.012,
+   "K62": 0.146,
+   "K63": 0.192,
+   "K64": 0.055,
+   "K65": 0.076,
+   "K66": 0.139,
+   "K67": 0.136,
+   "K68": 0.222,
+   "K70": -0.056
+  },
+  "check": {
+   "K11": {
+    "calls": 13,
+    "tr_chars": 121155,
+    "real": 1516917,
+    "model": 1392565,
+    "error": 0.089
+   },
+   "K65": {
+    "calls": 11,
+    "tr_chars": 241441,
+    "real": 1623239,
+    "model": 1508269,
+    "error": 0.076
+   },
+   "K69": {
+    "calls": 13,
+    "tr_chars": 63610,
+    "real": 1219947,
+    "model": 1206020,
+    "error": 0.012
+   },
+   "K70": {
+    "calls": 7,
+    "tr_chars": 52853,
+    "real": 595116,
+    "model": 630619,
+    "error": -0.056
+   }
+  }
+ },
+ "k70_fixed_vs_share": {
+  "real": 595116,
+  "calls": 7,
+  "model": 630619,
+  "fixed_part": 578668,
+  "share_part": 51951,
+  "share_chars": 29762,
+  "share_tokens_per_char_at_7_calls": 1.75,
+  "plain_rate_overstates": 20.0
+ },
+ "sittings": {
+  "three_small (one decision per sitting)": {
+   "sittings": [
+    {
+     "sitting": "R1",
+     "decisions": [
+      "070"
+     ],
+     "share_chars": 25698,
+     "tr_chars": 48789,
+     "calls_central": 7,
+     "central": 623525,
+     "high": 1157975
+    },
+    {
+     "sitting": "R1",
+     "decisions": [
+      "164"
+     ],
+     "share_chars": 26657,
+     "tr_chars": 49748,
+     "calls_central": 7,
+     "central": 625199,
+     "high": 1161083
+    },
+    {
+     "sitting": "R2",
+     "decisions": [
+      "034"
+     ],
+     "share_chars": 29762,
+     "tr_chars": 52853,
+     "calls_central": 7,
+     "central": 630619,
+     "high": 1171149
+    },
+    {
+     "sitting": "R2",
+     "decisions": [
+      "070"
+     ],
+     "share_chars": 25698,
+     "tr_chars": 48789,
+     "calls_central": 7,
+     "central": 623525,
+     "high": 1157975
+    },
+    {
+     "sitting": "R2",
+     "decisions": [
+      "164"
+     ],
+     "share_chars": 26657,
+     "tr_chars": 49748,
+     "calls_central": 7,
+     "central": 625199,
+     "high": 1161083
+    }
+   ],
+   "central": 3128067,
+   "high": 5809265
+  },
+  "three_large (one sitting per reader)": {
+   "sittings": [
+    {
+     "sitting": "R1",
+     "decisions": [
+      "070",
+      "164"
+     ],
+     "share_chars": 52355,
+     "tr_chars": 75446,
+     "calls_central": 8,
+     "central": 765778,
+     "high": 1340112
+    },
+    {
+     "sitting": "R2",
+     "decisions": [
+      "034",
+      "070",
+      "164"
+     ],
+     "share_chars": 82117,
+     "tr_chars": 105208,
+     "calls_central": 8,
+     "central": 825151,
+     "high": 1444013
+    }
+   ],
+   "central": 1590929,
+   "high": 2784125
+  },
+  "four_large (R205 B 099 108 113 073, one sitting per reader)": {
+   "sittings": [
+    {
+     "sitting": "R1",
+     "decisions": [
+      "099",
+      "108",
+      "113",
+      "073"
+     ],
+     "share_chars": 144891,
+     "tr_chars": 167982,
+     "calls_central": 9,
+     "central": 1069176,
+     "high": 1781961
+    },
+    {
+     "sitting": "R2",
+     "decisions": [
+      "099",
+      "108",
+      "113",
+      "073"
+     ],
+     "share_chars": 144891,
+     "tr_chars": 167982,
+     "calls_central": 9,
+     "central": 1069176,
+     "high": 1781961
+    }
+   ],
+   "central": 2138352,
+   "high": 3563922
+  },
+  "merged (two sittings: R1 the six K70 did not read, R2 all seven)": {
+   "sittings": [
+    {
+     "sitting": "R1",
+     "decisions": [
+      "070",
+      "164",
+      "099",
+      "108",
+      "113",
+      "073"
+     ],
+     "share_chars": 197246,
+     "tr_chars": 220337,
+     "calls_central": 10,
+     "central": 1318528,
+     "high": 2109645
+    },
+    {
+     "sitting": "R2",
+     "decisions": [
+      "034",
+      "070",
+      "164",
+      "099",
+      "108",
+      "113",
+      "073"
+     ],
+     "share_chars": 227008,
+     "tr_chars": 250099,
+     "calls_central": 11,
+     "central": 1532018,
+     "high": 2367664
+    }
+   ],
+   "central": 2850546,
+   "high": 4477309
+  }
+ },
+ "asked_again_ten": {
+  "central": 2946389,
+  "high": 3092104,
+  "readers": {
+   "K52": {
+    "thin": [
+     "076"
+    ],
+    "last_context": 245435,
+    "message_chars": 13943,
+    "central": 274981,
+    "high": 285367
+   },
+   "K56": {
+    "thin": [
+     "111"
+    ],
+    "last_context": 247301,
+    "message_chars": 8606,
+    "central": 265537,
+    "high": 273096
+   },
+   "K57": {
+    "thin": [
+     "117"
+    ],
+    "last_context": 274163,
+    "message_chars": 12977,
+    "central": 301662,
+    "high": 311536
+   },
+   "K59": {
+    "thin": [
+     "135",
+     "136",
+     "140",
+     "141"
+    ],
+    "last_context": 248926,
+    "message_chars": 38398,
+    "central": 330292,
+    "high": 353634
+   },
+   "K60": {
+    "thin": [
+     "142",
+     "145"
+    ],
+    "last_context": 281034,
+    "message_chars": 27752,
+    "central": 339841,
+    "high": 357543
+   },
+   "K61": {
+    "thin": [
+     "157",
+     "158"
+    ],
+    "last_context": 262707,
+    "message_chars": 28575,
+    "central": 323258,
+    "high": 341396
+   },
+   "K62": {
+    "thin": [
+     "167"
+    ],
+    "last_context": 228707,
+    "message_chars": 15003,
+    "central": 260499,
+    "high": 271447
+   },
+   "K63": {
+    "thin": [
+     "168",
+     "169",
+     "171"
+    ],
+    "last_context": 233624,
+    "message_chars": 39044,
+    "central": 316359,
+    "high": 340043
+   },
+   "K66": {
+    "thin": [
+     "194"
+    ],
+    "last_context": 234549,
+    "message_chars": 15702,
+    "central": 267822,
+    "high": 279140
+   },
+   "K67": {
+    "thin": [
+     "204"
+    ],
+    "last_context": 227080,
+    "message_chars": 18432,
+    "central": 266138,
+    "high": 278902
+   }
+  },
+  "basis": "K65's later answer: its prior last context plus the message at the measured rate"
+ },
+ "find_test": {
+  "central": 588594,
+  "high": 647453,
+  "basis": "Luke FIND_FT5, the last find lane (run on the fixed tools): its real use summed from its own transcript by usage.py, 588,594 tokens; the 80,358 the orchestrating session named is the same run's completion-notification subagent_tokens, a different and smaller measure"
+ },
+ "close": {
+  "lane_tokens": 0,
+  "why": "lean_close_book.py and lean_pr.py are scripts; the measured total counts lanes only, not the orchestrating session"
+ },
+ "not_priced": "values the R205 A script proof cannot prove beyond 099/108/113/073 (unknown until the proof runs; each one more decision adds about the per-share-char rate times its part characters to each of two readers' sittings); a blind confirm lane if a B reader finds a byte error (OW-40), about one K70-sized sitting",
+ "totals": {
+  "separate (three_large + four_large)": {
+   "left_central": 7264264,
+   "left_high_with_10pct": 11096364,
+   "book_central": 88488420,
+   "book_high": 92320520,
+   "over_cap_central": 4374027,
+   "over_cap_high": 8206127
+  },
+  "small (three_small + four as eight one-decision sittings)": {
+   "left_central": 11996416,
+   "left_high_with_10pct": 21212136,
+   "book_central": 93220572,
+   "book_high": 102436292,
+   "over_cap_central": 9106179,
+   "over_cap_high": 18321899
+  },
+  "merged": {
+   "left_central": 6385529,
+   "left_high_with_10pct": 9038553,
+   "book_central": 87609685,
+   "book_high": 90262709,
+   "over_cap_central": 3495292,
+   "over_cap_high": 6148316
+  }
+ }
+}

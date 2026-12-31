@@ -2,8 +2,9 @@
 
 This lane quotes and, for some books, redistributes openly licensed source
 texts: a Hebrew Bible, two editions of the Greek New Testament and an English
-translation. It also quotes grammatical codes from an open data set. This
-notice supplies the attribution those licenses require.
+translation. It also quotes grammatical codes from an open data set, and
+reports short word meanings from open Greek lexicons. This notice supplies the
+attribution those licenses require.
 
 Corrected on 2026-12-21: until then this notice did not name the two Greek
 editions, although New Testament books in this lane already quoted them.
@@ -94,6 +95,46 @@ Bible."
   with their lemmas. The quoted codes and lines stay under CC BY-SA 3.0. The
   data set as a whole is not in this repository.
 
+## Abbott-Smith, Manual Greek Lexicon of the New Testament — public domain (as recorded by its transcription project)
+
+- **Title:** A Manual Greek Lexicon of the New Testament (1922)
+- **Author:** G. Abbott-Smith
+- **License:** public domain, as recorded for this campaign from the README of
+  the project that transcribed it. The file itself carries no licence
+  statement.
+- **Source:** https://github.com/translatable-exegetical-tools/Abbott-Smith,
+  file `abbott-smith.tei.xml`
+- **Pinned commit:** `8c00cb244761aa23659421a8cbbbf7a3b27b7d59`
+- **Source file sha256:** `99821bee411626b4aa3e674040297b54b267eff86cb4f9b7ef69a8bdb18b6f90`
+- **What is used here:** short reports of what an entry says about a word, in
+  the reasons for passage boundaries. In Matthew 72 passages name it. The
+  lexicon file is not in this repository.
+
+## STEPBible lexicons of Tyndale House, Cambridge — CC BY 4.0 (short reports only)
+
+- **Titles:** Translators Brief lexicon of Extended Strongs for Greek (TBESG);
+  Translators Formatted full LSJ Bible lexicon (TFLSJ), an edition of the
+  Liddell-Scott-Jones lexicon; Translators Expansion of Greek Morphology
+  Codes (TEGMC)
+- **Attribution:** Data created by www.STEPBible.org based on work at Tyndale
+  House Cambridge
+- **License:** Creative Commons Attribution 4.0 International (CC BY 4.0)
+- **License URL:** https://creativecommons.org/licenses/by/4.0/
+- **Source:** https://STEPBible.github.io/STEPBible-Data
+- **Pinned commit:** `5de0a47f35f0fc13dfe1430d104e5db8a4285f9c`
+- **Source file sha256:**
+  - TBESG: `734a5b64a1152f67604bf09d32f15c0ba537151961752fcf168087b41b4d93ea`
+  - TFLSJ 0-5624: `cada2f6443492162d394bfd6de860c891c00d23814d6732bc1188a751b640959`
+  - TFLSJ extra: `d400de19a8d235e5b4e8fdd58fa8ef40d4cbd7ab6c85775080709542a96ad674`
+  - TEGMC: `9e8443fd4759f112253d7a1858c0687a8cf833f4d537e8fda97bfff74ea4c168`
+- **Cited in this lane as:** `LSJ`, `TBESG` and `TEGMC`
+- **What is used here:** short reports of what an entry says about a word. In
+  Matthew 13 passages report LSJ and 1 reports a TBESG gloss. In 2 passages
+  TEGMC was used to read a grammatical code of the Byzantine text.
+- **Changes:** the entries are shortened and partly reworded; short glosses can
+  be the lexicon's own words. The lexicon files are not in this repository.
+  Tyndale House and STEPBible.org have not endorsed or approved this use.
+
 ## No restricted translations
 
 No restricted-license translation is knowingly quoted or redistributed in this
@@ -105,8 +146,9 @@ NIV, ESV, NASB, NRSV, NKJV, CSB, HCSB, NLT, LEB, and NET did not appear.
 ## Scope of the license
 
 CC BY 4.0 applies to the OSHB-derived and SBLGNT-derived source-text material
-identified above, and CC BY-SA 3.0 to the quoted MorphGNT codes and lines.
-Neither converts this lane's own research output — chunk boundaries,
+and to what is taken from the STEPBible lexicons, as identified above, and
+CC BY-SA 3.0 to the quoted MorphGNT codes and lines. Neither converts this
+lane's own research output — chunk boundaries,
 rationales, reviews, receipts, and registers — into an authority of any kind.
 Those remain candidate-only and non-authorizing, as recorded in
 `model_manifest.yaml` and `M8_PUBLIC_TRANSPARENCY_README.md`. The upstream

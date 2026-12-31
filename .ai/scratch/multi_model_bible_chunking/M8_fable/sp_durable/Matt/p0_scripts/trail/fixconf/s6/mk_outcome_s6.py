@@ -1,0 +1,8 @@
+"""outcome text of FC sitting 6 from its deliverable, measure file and older-words file; tokens and calls from usage.py's output, given as arguments. usage: mk_outcome_s6.py DIR TOKENS CALLS MODEL OUT"""
+import json, sys
+from pathlib import Path
+B = Path(sys.argv[1]); J = lambda n: json.loads((B / n).read_text(encoding="utf-8")); D, M, W = J("fc_verdicts_FC_s6.json"), J("measure_FC_s6.json"), J("older_words_FC_s6.json"); by = {}
+for v in D["items"]: by.setdefault(v["verdict"], []).append(v["id"])
+t = "COMPLETED - confirm lane FC sitting 6, the one confirm read of fix batch 9 ruled in R265 and R269 (%d item of decision_trail/readers/FC/s6/packet, %d part): %s; false %s. Measured on landing against the part file: share %.1f%%, %s (p0_scripts/trail/fixconf/measure_fixconf.py). Older words shown to it: %s; files opened outside the brief: %d (p0_scripts/trail/fixconf/s6/older_words_s6.py). Model measured in its run record: %s. Real use %s tokens over %s model calls (usage.py on its own transcript). The brief's budget of 4 calls was passed (7 by the reader's own count, among them one read of the continuation contract); the part was shown whole." % (
+    len(D["items"]), M["parts"], ", ".join("%d %s" % (len(by.get(k, [])), k) for k in ("true", "false", "incomplete", "cannot_tell")), " ".join(by.get("false", [])) or "none", 100 * M["share"], "accepted" if M["accepted"] else "REFUSED", "none" if W["no_older_words_shown"] else "SOME", len(W["files_outside_the_brief"]), sys.argv[4], format(int(sys.argv[2]), ","), sys.argv[3])
+open(sys.argv[5], "x", encoding="utf-8", newline="\n").write(t + "\n"); print(t)

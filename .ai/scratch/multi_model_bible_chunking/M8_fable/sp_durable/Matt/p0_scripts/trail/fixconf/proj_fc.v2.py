@@ -1,0 +1,13 @@
+"""Projection after the measured FC sittings (the orchestrating session's ruling: 81M stop on measured plus projected central). Generalizes proj_fc.py to any number of measured sittings.
+usage: proj_fc.v2.py R9.json MEASURED (S:TOKENS:CHARS,...) REMAINING_CHARS (comma list, may be empty '-') MEAN_ITEM_CHARS S4_ITEMS_CENTRAL FIND_LOW FIND_MEAN FIND_HIGH OUT.json (create-only)"""
+import json, sys
+a = sys.argv; r9 = json.load(open(a[1], encoding="utf-8")); M = [(s, int(t), int(c)) for s, t, c in (x.split(":") for x in a[2].split(","))]; rem = [int(x) for x in a[3].split(",")] if a[3] != "-" else []
+mi, n4, fl, fm, fh = (float(x) for x in a[4:9]); T, C = sum(t for _, t, _ in M), sum(c for _, _, c in M); rate = T / C; hi = max(t / c for _, t, c in M)
+meas = r9["measured_total"] + T; s4c = n4 * mi * rate
+P = {"low": meas + sum(rem) * min(t / c for _, t, c in M) + s4c + fl, "central": meas + sum(rem) * rate + s4c + fm, "high": meas + sum(rem) * hi + 2 * s4c * hi / rate + fh}
+P["central plus 1 refused sitting"] = P["central"] + max(c for _, _, c in M) * rate
+rep = {"schema": "m8_fixconf_projection.v2", "label": "MEASURED: every lane read through K68 (lean_reprojection_r9 measured_total) and each FC sitting listed (usage.py on its own transcript). ESTIMATE: remaining sittings at the pooled tokens per character of the measured sittings (low = least sitting rate, high = most); a sitting 4 for items found false, incomplete, cannot_tell or shown on a wrong witness (central = S4_ITEMS_CENTRAL items at the mean item size of the packets; high = twice that at the highest rate); the find test from Luke's five measured find lanes (low = least, central = mean, high = most).",
+       "measured_before_fc": r9["measured_total"], "fc_measured": [{"sitting": s, "real_tokens": t, "chars": c, "tokens_per_char": round(t / c, 3)} for s, t, c in M], "pooled_tokens_per_char": round(rate, 3), "measured_total": int(meas),
+       "remaining": {"sitting_chars": rem, "s4_items_central": int(n4), "mean_item_chars": int(mi), "find_test_lanes": 1}, "projection": {k: int(v) for k, v in P.items()},
+       "rule": "over 81M on measured plus projected central -> pause and ask (the orchestrating session's ruling 81M)", "verdict": "GO ON: central under 81M" if P["central"] <= 81e6 else "PAUSE AND ASK: central over 81M", "margin_central_M": round((81e6 - P["central"]) / 1e6, 2)}
+open(a[9], "x", encoding="utf-8", newline="\n").write(json.dumps(rep, ensure_ascii=False, indent=1) + "\n"); print(json.dumps({"measured_total": rep["measured_total"], "pooled": rep["pooled_tokens_per_char"], "projection": rep["projection"], "verdict": rep["verdict"], "margin_central_M": rep["margin_central_M"]}))

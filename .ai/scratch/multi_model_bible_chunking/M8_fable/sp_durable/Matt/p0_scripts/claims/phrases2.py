@@ -1,0 +1,14 @@
+"""The place statements in Acts' hit list that name a phrase and no dictionary number, plus the two finds. usage: phrases2.py SP_MATT OUT.json"""
+import json, sys
+sys.stdout.reconfigure(encoding="utf-8"); M = sys.argv[1]; out = sys.argv[2]; sys.argv = ["x", M, "pack7/J2_arguments.md", "x"]; exec(open("facts_j2.py", encoding="utf-8").read().split("T = [(")[0])
+f = lambda s: [tuple(map(int, x.split(":"))) for x in s.split()]
+C = [("W02-001 seeing clause", r" ιδων δε τουσ οχλουσ ", "5:1 9:36", "RP SBL"), ("W02-011 sees what is hidden", r" βλεπων εν τω κρυ[α-ω]+ ", "6:4 6:6 6:18", "RP SBL"), ("W02-011 to be seen", r" προσ το θεαθηναι ", "6:1 23:5", "RP SBL"), ("W02-022 these words", r" μου τουσ λογουσ τουτουσ | ο ιησουσ τουσ λογουσ τουτουσ ", "7:24 7:26 7:28 19:1", "RP"),
+ ("W07-009 one of these little ones", r" ενα των μικρων τουτων | εισ των μικρων τουτων | εν των μικρων τουτων | ενοσ των μικρων τουτων ", "10:42 18:6 18:10 18:14", "RP"), ("W07-010 in the midst of them", r" εν μεσω αυτων ", "18:2 18:20", "RP SBL"), ("W07-011 likened", r" ωμοιωθη η βασιλεια των ουρανων ανθρωπω ", "13:24 18:23 22:2", "RP SBL"),
+ ("W07-012 plea", r" μακροθυμησον επ ", "18:26 18:29", "RP SBL"), ("W07-013 from the beginning", r" απ αρχησ ", "19:4 19:8 24:21", "RP SBL"), ("W07-008 whoever", r" οσ δ αν | ο?σ δ εαν ", "5:19 5:21 5:22 12:32 16:25 18:6 23:16 23:18", "RP"), ("W07-007 kingdom phrase", r" εν τη βασιλεια των ουρανων ", "5:19 8:11 11:11 18:1 18:4", "RP SBL"),
+ ("W07-015 was brought to him", r" τοτε προσηνεχθη αυτω ", "12:22 19:13", "RP"), ("W08-016 tenants", r" γεωργ[α-ω]+ ", "21:33 21:34 21:35 21:38 21:40 21:41", "RP SBL"), ("W09-007 woe address", r" ουαι (δε )?υμιν γραμματεισ και φαρισαιοι υποκριται ", "23:13 23:14 23:15 23:23 23:25 23:27 23:29", "RP"), ("W11-002 surely not I", r" μητι εγω ειμι ", "26:22 26:25", "RP SBL"),
+ ("W11-008 writings fulfilled", r" πληρωθωσιν αι γραφαι ", "26:54 26:56", "RP SBL"), ("W11-017 whom do you want", r" τινα θελετε ", "27:17 27:21", "RP SBL"), ("W04-009 receive: 10:40", r" δεχ[α-ω]+ | δεξ[α-ω]+ ", "10:14 10:40 10:41 11:14 18:5", "RP SBL"), ("W05-017 home country", r" πατριδ[α-ω]+ ", "13:54 13:57", "RP SBL"),
+ ("W04-014 father in 11:25-27", r" πατ[α-ω]+ ", "", ""), ("W10-002 leading astray", r" πλαν(α|η|ησ|ησω|ω)[α-ω]* ", "18:12 18:13 22:29 24:4 24:5 24:11 24:24", "RP SBL"), ("W01-004 take the child", r" παρ(α|ε)λ(αβ|αμβ)[α-ω]+ το παιδιον ", "2:13 2:14 2:20 2:21", "RP SBL"), ("formula of 12:31", r" δια τουτο λεγω υμιν ", "6:25 12:31 21:43", "RP SBL"), ("two heading words", r" περι δε ", "20:6 22:31 24:36 27:46", "RP")]
+res = []
+for n, p, want, eds in C:
+    for k in eds.split(): g = at(p, k); res.append([n, k, g == f(want), g]); print("ok  " if g == f(want) else "DIFF", n, k, "" if g == f(want) else g)
+open(out, "wb").write((json.dumps(res, ensure_ascii=False, indent=1) + "\n").encode())

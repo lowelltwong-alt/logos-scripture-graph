@@ -1,0 +1,11 @@
+```json
+{"lane": "K11", "deliverable_sha256": "dff17c8819c97831eba9764e5514153535ed84b0223e1aebb8d0864539f88c9e", "verdict": "fail", "grades": {"real": 5, "thin": 0, "false": 0},
+"stories_false": ["M8-Matt-048: would_change_it[1] 'If 9:1 were heard as Jesus doing what the Gergesene town wished, this passage would open at 9:2.' The row concedes that hearing as a point for the losing rival and keeps 9:1 anyway. The row's own condition is 'if 9:1 stopped at the boat'."],
+"stories_incomplete": ["M8-Matt-045: still_open leaves out the writer's own 'second look at the book's end' flag on whether the order and the crossing share a unit. It also leaves out the open question whether the scribe counts as a disciple.", "M8-Matt-046: the story says both readers were unsure at 8:22/8:23 but never gives the rival at that edge (8:18-8:27) or why it lost. It also omits the fix-pass reword of the device note."],
+"entries_false": [],
+"entries_incomplete": ["M8-Matt-045: the escalation says no question was sent on, but the entry omits the writer's own end-of-book flag on 8:18/8:23.", "M8-Matt-047: listed_because lacks 'a question about it was sent on', although the escalation says it was sent on. Entry 048 lists it for the same RF item."],
+"words_false": [], "decisions_missing": [], "units_checked": 5, "row_statements_false": [], "boundary_wrong": [],
+"not_checked": ["The 'sent on to the end review' questions for 044, 046, 047 and 048 sit only in RF's own review_RF.json end_review list (items 13, 14, 17). No matching item exists in routed_items v1, addendum_1 or addendum_2, and the viewer's endreview part was empty for all five. I took this as the book-wide convention and did not count it a fault.", "Lexical counts (G4137 16 times, G0769 once, G1055 once) beyond what the RS, RF and confirm records re-verified.", "RP pilcrow positions, which I took from RF's pmarks check.", "The confirm readers' own first-division marks beyond the joined record the viewer printed.", "The Isaiah text, which is not staged."],
+"e19_selfreport": "I ran no listing and no glob. All 22 input digests matched the brief. The brief digest matched too. The three view files were each read whole once.",
+"limit": "a summary of results, not independent proof"}
+```
