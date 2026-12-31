@@ -1,0 +1,75 @@
+{
+ "schema": "m8_find_test.v1",
+ "book": "Rev",
+ "lane": "WBK2",
+ "reviewer_model": "claude-fable-5-2 (Agent model 'fable'), as a CHECK lane",
+ "index_sha256": "2555ff6455bf8d9c35c6c5077350327e811f1d70d76ac5be9a0dfe611b7f239b",
+ "rows_sha256": "567d58477692f337239eb96ab5864963f365734b03767f16fdc459b9ecf442f7",
+ "disputes_sha256": "c4c175dfbf556d800a3b9bd94ed07440e56f8bfaaa79ea0a3c4c165c52a86b97",
+ "steps": [
+  {
+   "n": 1,
+   "command": "SP=\"C:/wt/logos-t423-m8-fable/.ai/scratch/multi_model_bible_chunking/M8_fable/sp_durable\"; W=\"C:/Users/lowel/AppData/Local/Temp/claude/s/436798171448/scratchpad/rev_p0/lane_WBK2/work\"; mkdir -p \"$W\" && PYTHONIOENCODING=utf-8 python -B \"$SP/campaign/decision_index/show_decision.py\" --index \"$SP/Rev/decision_trail/index/decision_index_Rev.v1.jsonl\" --hardest 10 --book Rev > \"$W/step1_hardest10.txt\" 2>&1; then Read of work\\step1_hardest10.txt",
+   "told_me": "Ten hardest passages of Rev. Five have confidence 'low': W10-009 (22:18-22:20), W4-011 (8:2-8:5), W6-005 (13:1-13:4), W8-008 (18:17-18:20), W10-005 (22:6-22:7). W10-009 is listed first: low, a question sent on and not ruled on yet, score 7.856; 'decided by: score' against W4-011. The closeness columns are n/a for this book."
+  },
+  {
+   "n": 2,
+   "command": "SP=\"C:/wt/logos-t423-m8-fable/.ai/scratch/multi_model_bible_chunking/M8_fable/sp_durable\"; W=\"C:/Users/lowel/AppData/Local/Temp/claude/s/436798171448/scratchpad/rev_p0/lane_WBK2/work\"; PYTHONIOENCODING=utf-8 python -B \"$SP/campaign/decision_index/show_decision.py\" --index \"$SP/Rev/decision_trail/index/decision_index_Rev.v1.jsonl\" --unit W10-009 > \"$W/step2_unit_W10-009.txt\" 2>&1; then Read of work\\step2_unit_W10-009.txt",
+   "told_me": "One page for W10-009, Rev.22.18-Rev.22.20: 'Decided, but something is still open'. The rival was a break at 22:19/22:20 making 22:20 its own passage (and, second, joining 22:20 to 22:21). The judge of this part (claude-fable-5-2) kept it whole at low. Seven items sent to the end review without an answer; the still-open text is cut at 1515 of 1997 characters. 43 recorded steps."
+  },
+  {
+   "n": 3,
+   "command": "SP=\"C:/wt/logos-t423-m8-fable/.ai/scratch/multi_model_bible_chunking/M8_fable/sp_durable\"; W=\"C:/Users/lowel/AppData/Local/Temp/claude/s/436798171448/scratchpad/rev_p0/lane_WBK2/work\"; PYTHONIOENCODING=utf-8 python -B \"$SP/campaign/decision_index/show_decision.py\" --index \"$SP/Rev/decision_trail/index/decision_index_Rev.v1.jsonl\" --unit W10-009 --trail > \"$W/step3_trail_W10-009.txt\" 2>&1; echo exit=$?; wc -c -l \"$W/step3_trail_W10-009.txt\"; cut -c1-260 \"$W/step3_trail_W10-009.txt\" | tail -n +19",
+   "told_me": "The trail is 285 lines, 42670 bytes; the console showed only a 2 KB preview: steps 1 to 6 are the writer (claude-opus-5-5) and five checking lanes (L1F, L1, L2O, L2, L3)."
+  },
+  {
+   "n": 4,
+   "command": "grep -nE \"^ +[0-9]+\\. \" \"$W/step3_trail_W10-009.txt\" | cut -c1-200; echo ----; grep -nE \"WBN10-02|PLAN-13\" \"$W/step3_trail_W10-009.txt\" | cut -c1-900",
+   "told_me": "The 43 step headings: writer; 5 checks; 8 objections (L1F x2, L1 x2, L2O, L2 x2, L3); 6 language disagreements; 'boss: ruled'; 7 part_boss rulings; the disputes record; 7 items routed to the end-of-campaign review and left open; 5 part_boss 'left open'; 2 part_boss language disagreements."
+  },
+  {
+   "n": 5,
+   "command": "sed -n '1,13p;128,131p;149,153p;191,199p;227,243p' \"$W/step3_trail_W10-009.txt\" | cut -c1-1100",
+   "told_me": "Header (signals: confidence 0.947, boundary_contested 1.0, objections 0.642, escalated 0.368, language 1.0, left_open 1.0), the writer's reason and rejected alternative; step 21 'boss: ruled, verdict: CONFIRM'; step 25 the part_boss ruling on L1F-W10-008 with disposition for_fable_end_review and its full reason; step 31 the same as an open routed item; step 35 the parse disagreement in 22:19 (open); step 36 the plan's open item on the contested speakers of 22:6-22:21."
+  },
+  {
+   "n": 6,
+   "command": "grep -niE \"pilcrow|part_boss|part boss|end review|end-of-campaign|rule 6|\\brow\\b.*means|^#\" \"C:/wt/logos-t423-m8-fable/.ai/scratch/multi_model_bible_chunking/M8_fable/sp_durable/campaign/decision_index/GLOSSARY.v1.md\" | cut -c1-420 | head -40",
+   "told_me": "Glossary: an RP pilcrow is a paragraph mark in the RP Greek text that 'informs and never decides' a break; PB / part_boss is the boss ruling for one part, called 'the judge of this part' by the viewer; an item sent to the end review is 'not ruled on yet' while its status is open; §8 rule 6 is described as the rule on how far a hymn runs."
+  }
+ ],
+ "answer_decision_id": "W10-009",
+ "span": "Rev.22.18-Rev.22.20",
+ "answer": "The index ranks the passage 22:18-22:20 (W10-009) as the hardest in Revelation: its confidence is low, a question about it is still unanswered, and its score is the highest among the passages that share both. At stake was whether 22:20 should be a passage of its own, with a break between 22:19 and 22:20. The case for the break: the speech turns from a first-person testimony to a third-person speaking formula that names its speaker, and one Greek edition (RP) prints a paragraph mark at 22:20. The writer had weighed only the change of person, and two checking lanes objected that the rival was understated. The passage was kept whole because the participle of the formula in 22:20 takes up the verb of testimony in 22:18, the amen and response in 22:20 close what precedes, the book's strategy warns that a break at every RP paragraph mark over-splits the ending, and a break would leave a one-verse passage. Joining 22:20 to 22:21 was also weighed and rejected, since the grace at 22:21 is the letter-style frame. It stays at low because who speaks the warning (Jesus or John) is disputed. Note that four other passages also carry 'low'; W10-009 stands first on the tie-breaks, not on a lower confidence label.",
+ "who_decided": "The index names the judge of this part, in the record 'part_boss' (claude-fable-5-2, as ordered): no break at 22:19/22:20, kept at low, the understated rival sent to the end review. A step 'boss: ruled' gives the verdict CONFIRM. The writer of the first version was claude-opus-5-5. The index names no human decider for this passage.",
+ "still_open": "Seven items sent to the end-of-campaign review have no answer yet (REV-FE-PB-W10-05, -08, -16, -17, -23, REV-FE-WBN10-02, REV-FE-PLAN-13). The main one: a ruling on whether a speech-end signal (rule 6) inside the book's ending makes a break or only a turn within a passage; that ruling would settle the 22:19/22:20 question. Also open: no stated conclusion from the RP paragraph marks in the ending, 22:20 among them; evidence labels on five sentences and a wording point at 22:18; a disagreement between the two editions' files on the grammar of two words in 22:19; and the contested speakers of 22:6-22:21.",
+ "quotes": [
+  "A seam at 22:19/22:20 was weighed: the person changes from the first-person testimony to the third-person formula Λέγει ὁ μαρτυρῶν ταῦτα (rp:Rev.22.20) (INFERRED). It is rejected because the participle of 22:20 takes up the verb of 22:18, so 22:20 closes that testimony with its amen and response (INFERRED).",
+  "Joining 22:20 to 22:21 was weighed and rejected because the grace is the epistolary frame that book_strategy_Rev.md §6 assigns to 22:21 (EXTRACTED).",
+  "W10-009 rejects a seam at 22:19/22:20 on the change of person only; it does not weigh the RP pilcrow at 22:20 or that Λέγει ὁ μαρτυρῶν ταῦτα is a speech formula with a named subject, the first end signal of §8 rule 6 for the first-person speech of 22:18-22:19.",
+  "They make the rival stronger than the field says, but the row is already low, and strategy §6 (line 231) warns that a turn per RP pilcrow over-splits the epilogue.",
+  "This lane lets the span stand at low; see seam_decision_22:19_22:20. It is settled by ruling whether a rule 6 end signal inside the epilogue makes a row seam or only a turn within a row.",
+  "At 22:19/22:20: no seam, as the row has it, at low; the under-stated rival goes to the end review (L1F-W10-008, L2-W10-014)",
+  "a split would leave 22:20 a one-verse row.",
+  "Who gives the warning, Jesus or John, is disputed, so the passage stays at low confidence.",
+  "A ruling on whether a rule 6 end signal inside the epilogue makes a row seam or only a turn within a row.",
+  "Parse disagreements between the two editions on two identical forms in 22:19",
+  "Hymn extent and speaker conventions (§8 rules 6 and 7; C2, C3), including the hymn at 12:10-12:12 that no hymn family hits and the contested speakers of 22:6-22:21."
+ ],
+ "could_not_find": [
+  "A human decider: the index shows only model roles (writer, checking lanes, the judge of the part, 'boss') for this passage.",
+  "The whole 'still open' text of the one-page view: it is cut at 1515 of 1997 characters and only --full, which the brief forbids, prints the rest. The trail gave me the seven item ids and the text of three of them.",
+  "What 'seam_decision_22:19_22:20' says: the ruling points to it, and I did not find it in the lines I read.",
+  "A measure that separates the five 'low' passages by sureness itself: the confidence label is the same for all five; the order among them comes from the tie-breaks (question sent on, then score)."
+ ],
+ "hard_to_follow": [
+  "Five passages are 'low'. W10-009 is first only on tie-breaks. W6-005 (13:1-13:4) has a higher score (9.136) but stands third because its 'sent-on' is 'no', although its signals list 'escalated' and 'left_open'. A newcomer cannot tell from the list why 'left_open' is set while 'sent-on' is 'no'.",
+  "The one page says 'WHO DECIDED: the judge of this part', the trail says 'part_boss' and also has 'boss: ruled, verdict: CONFIRM' (step 21) with no reason shown. Whether 'boss' and 'part_boss' are one decider is not said on the page; the glossary line I read joins only PB, part_boss and 'the judge of this part'.",
+  "'Decided, but something is still open' together with 'the stronger case goes to the end review': the passage is decided, yet the very question of the break is among the open items.",
+  "The story speaks of 'the second reviewer and the Greek reviewer'; the decision cites 'L1F-W10-008, L2-W10-014'. The page does not say which lane is which reviewer.",
+  "The glossary describes §8 rule 6 as the rule on how far a hymn runs; the record uses it here for the end signal of a first-person speech (a warning, not a hymn).",
+  "The section 'THE OTHER WAY, AND WHY IT LOST' prints the same text twice, once in brackets and once after 'in the writer's words'.",
+  "Words left to the glossary or not explained on the page: row, seam, RP pilcrow, tier words in capitals, lens names (L1F, L1, L2O, L2, L3), item ids.",
+  "The trail is 42670 bytes for one passage; the answer is on the one page, and the trail repeats long texts (the same reason stands in step 25 and step 31)."
+ ]
+}

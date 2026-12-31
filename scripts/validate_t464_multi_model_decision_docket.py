@@ -126,6 +126,9 @@ RESEARCH_SLOTS = {
     "M7_sol": ("pending_marathon_start", "corrective_rereview_in_progress"),
     "M8_fable": ("pending_marathon_start", "marathon_in_progress"),
 }
+# Slots that finished all 66 books after the archived comparison was made. They must meet every completeness
+# rule of a finished slot. They only stay out of a comparison that was made without them.
+FINISHED_AFTER_COMPARISON = {"M8_fable"}
 M7_ARCHIVED_PROGRESS_SHA256 = "32c2b6f582e3c4c18a3ac1393f2b6cac5c1a5c42eb0ac4cf44b6be2ff1e6d0b6"
 M5_ARCHIVED_MANIFEST_SHA256 = "88b2ea40e23ab2a199b0e2e171baba756d1e8caa1d36a0bbd6aeb6bb92f2b90d"
 ARCHIVED_COMPARISON_SHA256 = "e151cadf919ed3c3f146c75063f4ae26febdf62e74493eb0ff22c167e9790430"
@@ -370,6 +373,23 @@ def _validate_outputs(
             errors.append(f"{label}: source_id must reference agreement or delta ledger")
 
 
+def _finished_after_comparison(
+    root: Path, active: list[str], research: set[str], errors: list[str], blockers: list[str] | None
+) -> set[str]:
+    """Finished slots that the unchanged archived comparison does not cover. Always empty in the strict profile."""
+    matrix = root / "comparison" / "model_agreement_matrix.yaml"
+    if blockers is None or not matrix.is_file() or _sha256(matrix) != ARCHIVED_COMPARISON_SHA256:
+        return set()
+    later = {model for model in active if model in FINISHED_AFTER_COMPARISON and model not in research}
+    for model_id in sorted(later):
+        for filename in ("model_manifest.yaml", "marathon_progress.yaml"):
+            path = root / model_id / filename
+            if path.is_file():
+                _assert_research_non_authorizing(_read_yaml(path), _rel(path), errors)
+        _validate_present_research_artifacts(root / model_id, errors)
+    return later
+
+
 def validate(root: Path = ROOT, *, research_blockers: list[str] | None = None) -> list[str]:
     errors: list[str] = []
     scratch = root / ".ai" / "scratch" / "multi_model_bible_chunking"
@@ -390,10 +410,15 @@ def validate(root: Path = ROOT, *, research_blockers: list[str] | None = None) -
 
     blockers = research_blockers if research_blockers is not None else []
     research = _classify_slots(scratch, manifest, active_models, errors, research_blockers)
-    comparison_models = [model for model in active_models if model not in research]
+    finished_later = _finished_after_comparison(scratch, active_models, research, errors, research_blockers)
+    comparison_models = [model for model in active_models if model not in research | finished_later]
     if len(comparison_models) < 6:
         errors.append("T464 requires six active complete model slots")
     blockers.extend(f"{model}: unfinished, excluded from the completed comparison" for model in sorted(research))
+    blockers.extend(
+        f"{model}: finished after the archived comparison and not in it. A new comparison is required before promotion"
+        for model in sorted(finished_later)
+    )
     _validate_models(scratch, active_models, errors, research=research, blockers=blockers)
 
     for filename in REQUIRED_COMPARISON_FILES:

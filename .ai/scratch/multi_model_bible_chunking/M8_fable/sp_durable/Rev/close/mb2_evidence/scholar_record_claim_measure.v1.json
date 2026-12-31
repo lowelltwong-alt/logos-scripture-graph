@@ -1,0 +1,121 @@
+{
+ "schema": "m8_orchestrator_measure.v1",
+ "book": "Rev",
+ "for": "boss MB2 (rev_merged_close_boss_mb2_a1): lane B3's scholar-record claim, measured before launch as the coordinator ordered",
+ "measured_at": "2026-12-22 (UTC), orchestrator scripts listed below",
+ "tier": "MEASURED",
+ "inputs": {
+  "Rev/scholar_record/REV_SCHOLAR_RECORD.v1.md": "d47124951aa1e7ae3fcb00019348228099339357e652ac3d55bb1df85b4f5e8f",
+  "Rev/scholar_record/gen_scholar_record.py": "6ac8f4d3bb62a7a6ec6fa74df1fcba12396564a313fcacc25c7c193411bbd5be",
+  "Rev/scholar_record/book_params.v1.json": "0ee15342dd82b76dc101e5d8ea4e076bc528b1613f97e366abc5b48bf1b700bd",
+  "Rev/review/landed/fixup_W3_changes.json": "87c55c81fd92933afe3e54a9158f5cc16c52ddee5135ce12a716d72f38ef8508",
+  "Rev/review/landed/fixup_W5_changes.json": "12c6404b490f18d92589feede2006df67fc8d1afdc226a512124afa5d7a310ee"
+ },
+ "claim_B3": "per-entry revision-log counts misattribute fix-up changes on 15 entries (sum 57; the record's own total 63) and all 35 landed-id labels name the wrong passage",
+ "finding_1_counts": {
+  "verdict": "CONFIRMED in substance (16 entries, not 15)",
+  "how_ids_are_keyed": "Every change in both revision logs is keyed by its LANDED id (the row's id before the fix-up): each of the 40 W5 changes carries its row's span, and that span equals the id_map entry of its landed id (32 of 40 match only the landed id); the W3 ids are the landed ids of a merge (W3-002 '(whole row)') and two renumberings (W3-003, W3-004 change decision_id).",
+  "generator_cause": "gen_scholar_record.py lines 433-438 place each change with place_id(inp, ns, row_id), where ns maps ids through a rows file in the NEW id space (ns_span of landed W5-001 = Rev.8.6, of W5-012 = Rev.11.3-6), so after the W5 split at 8:6/8:7 and the W3 merge every later change lands one entry early, and the six changes keyed W3-004 are not placed at all.",
+  "printed_total_placed": 57,
+  "true_total_placed": 63,
+  "changes_in_logs": 63,
+  "entries_with_wrong_count": 16,
+  "wrong_counts_printed_vs_true": {
+   "W3-001": {
+    "printed": 7,
+    "true": 8,
+    "span": "Rev.4.1-Rev.4.11"
+   },
+   "W3-002": {
+    "printed": 1,
+    "true": 9,
+    "span": "Rev.5.1-Rev.5.10"
+   },
+   "W3-003": {
+    "printed": 9,
+    "true": 6,
+    "span": "Rev.5.11-Rev.5.14"
+   },
+   "W5-001": {
+    "printed": 17,
+    "true": 8,
+    "span": "Rev.8.6-Rev.8.6"
+   },
+   "W5-002": {
+    "printed": 0,
+    "true": 9,
+    "span": "Rev.8.7-Rev.8.7"
+   },
+   "W5-003": {
+    "printed": 1,
+    "true": 0,
+    "span": "Rev.8.8-Rev.8.9"
+   },
+   "W5-004": {
+    "printed": 0,
+    "true": 1,
+    "span": "Rev.8.10-Rev.8.11"
+   },
+   "W5-005": {
+    "printed": 5,
+    "true": 0,
+    "span": "Rev.8.12-Rev.8.12"
+   },
+   "W5-006": {
+    "printed": 4,
+    "true": 5,
+    "span": "Rev.8.13-Rev.8.13"
+   },
+   "W5-007": {
+    "printed": 3,
+    "true": 4,
+    "span": "Rev.9.1-Rev.9.12"
+   },
+   "W5-008": {
+    "printed": 0,
+    "true": 3,
+    "span": "Rev.9.13-Rev.9.21"
+   },
+   "W5-009": {
+    "printed": 1,
+    "true": 0,
+    "span": "Rev.10.1-Rev.10.7"
+   },
+   "W5-011": {
+    "printed": 2,
+    "true": 1,
+    "span": "Rev.11.1-Rev.11.2"
+   },
+   "W5-012": {
+    "printed": 5,
+    "true": 2,
+    "span": "Rev.11.3-Rev.11.6"
+   },
+   "W5-013": {
+    "printed": 1,
+    "true": 5,
+    "span": "Rev.11.7-Rev.11.13"
+   },
+   "W5-014": {
+    "printed": 0,
+    "true": 1,
+    "span": "Rev.11.14-Rev.11.14"
+   }
+  },
+  "true_placement_rule": "a change with its own span (all W5) goes to the final entry that span names; otherwise (W3) to the new row the id_map gives for its landed id"
+ },
+ "finding_2_landed_id_labels": {
+  "verdict": "CONFIRMED: every printed landed-id label in the pattern 'Revelation E (..., landed id Revelation Y)' is wrong",
+  "occurrences_in_pattern": 56,
+  "distinct_pairs": 11,
+  "all_mentions_of_landed_id": 72,
+  "cause": "the label renders the landed id through the FINAL id space, so it names the passage that id string carries now (e.g. entry 8:13: landed id W5-005, printed 'Revelation 8:12', which is final W5-005; the landed row W5-005 held 8:13)",
+  "pairs": "entry -> printed / landed row had: 8:8-9 -> 8:7 / 8:8-9; 8:10-11 -> 8:8-9 / 8:10-11; 8:13 -> 8:12 / 8:13; 9:1-12 -> 8:13 / 9:1-12; 9:13-21 -> 9:1-12 / 9:13-21; 10:1-7 -> 9:13-21 / 10:1-7; 10:8-11 -> 10:1-7 / 10:8-11; 11:1-2 -> 10:8-11 / 11:1-2; 11:3-6 -> 11:1-2 / 11:3-6; 11:7-13 -> 11:3-6 / 11:7-13; 11:14 -> 11:7-13 / 11:14",
+  "not_measured": "the 16 'landed id' mentions outside that pattern were not classified; the label for W3 rows was not found in the pattern"
+ },
+ "nature": "factual byte errors in a derived record (counts and passage labels); no row, boundary, finding or ruling text is affected; the fix is in the generator (place each change by its own span or its landed id; render a landed id through the landed rows' id space), then regenerate, --check, and check_scholar_record",
+ "scripts": [
+  "Rev/close/mb2_evidence/measure_sr_changes.py",
+  "Rev/close/mb2_evidence/correct_counts.py"
+ ]
+}

@@ -1,0 +1,91 @@
+{
+ "lane": "MERGED_A",
+ "attempt_id": "rev_merged_close_lane_a_a1",
+ "model": "claude-fable-5-2",
+ "corpus_sha256": "48d84041839aa4b11bfa61e03e057540505ebd15a43790ea0beb38f4ada825e7",
+ "item_20": {
+  "fit_to_accept": true,
+  "reservations": [
+   "I read two of the six ordered passages whole (22:21, lines 19889-20028, and 6:1-2, lines 21559-21721), with section 8 and the head of section 9. The other four (1:8, 11:1-2, 22:8-9, 22:18-20) I measured for shape and tier words and read in part only.",
+   "The per-unit line 'Recorded changes to this entry in the revision logs: 0' can mislead a scholar: on 22:21 and 6:1-2 it prints 0 although close/reviewed_book_changes.v1.json changes those rows in the late round (1 and 2 fields). The line is true of what it names, the two re-draft logs, and section 2 says what those are.",
+   "The replacement of private terms leaves broken phrases ('the reading plan section 6 of the reading plan', 'a cal no onset verse', 'The entry's own the stated reason for the boundary'). Section 9 prints every replacement pattern, so nothing is hidden; the prose is harder to read than a scholar should have to bear.",
+   "Each adjudication's reason is printed twice in a unit (once as the reason, once as what was left open)."
+  ],
+  "findings": [
+   "In both passages read whole the unit's stated reason and rival are the final row's text in the record's own vocabulary, each reader's finding is given with its grade and its fate, the disagreement between the paired readers is listed, and the resolution names what would change the decision.",
+   "The record binds itself to the corpus: its input table carries rows_v1_final.jsonl with the pinned digest (line 30650).",
+   "It says in terms that every reading came from one provider's family, that paired agreement is corroboration within one family, and that no human scholar has examined any unit (line 162).",
+   "94 of 95 units appear in the disputes section, as the record says; the one without a heading is 21:9-14 (MEASURED by heading match)."
+  ],
+  "checks_i_ran": [
+   "gen_scholar_record.py --check: IDENTICAL, 3221082 bytes",
+   "check_scholar_record.py --check: PASS, 17/17",
+   "s13..s16: shape, tier words, headings against the 95 spans, licence lines, corpus binding"
+  ]
+ },
+ "item_21": {
+  "fit_to_accept": true,
+  "reservations": [
+   "Every paragraph v11 adds is one adjudicator's text on the proposer's own model; v11's tail says so, and says that seven of seven adopted is what a correlated reader would also produce.",
+   "Rev-P07 is adopted on a measure that is not yet defined; the tail says so and says the proposal comes back if the measure cannot be taken.",
+   "The controls v11 adds are untried, and the header says to read them so.",
+   "I read the v10 to v11 difference whole (23 hunks) and v10's other text only where the difference touches it."
+  ],
+  "findings": [
+   "v11 differs from v10 in 23 hunks: header, one history table, seven adopted texts, four pointers, five 'Changed here' lines, the provenance tail and three generator lines. No section is added or renumbered (MEASURED by diff).",
+   "The header's figures are true: 95 units, 284 routed questions, 7 proposals, 7 adopted (MEASURED).",
+   "The tail's figures I could test are true: 157 fields in 79 rows against the confirming lane's 155; 62 passages looked for, 58 standing and 4 on a record not given (the adjudication's 62 checks that cite a place: 58 hold, 4 not opened); 16 script names beside MEASURED in the final rows; W1-006 says no morphology layer is staged (MEASURED).",
+   "The copied checker's record equals the shipped method_record_check.v11.json in all 34 values."
+  ],
+  "checks_i_ran": [
+   "built work/m8copy (v1..v11, gen_method_v11.py, method_version_engine.py, check_method_record.py and the four pinned inputs under the same relative paths)",
+   "copied check_method_record.py BIBLE_CHUNKING_METHOD.v11.md: 13/13 PASS, generated_deterministically MATCH 842929c86f82d3c6",
+   "--selftest: PASS, six tamperings caught",
+   "gen_method_v11.py --check in place: MATCH",
+   "s17_method.py: record comparison and v10/v11 diff"
+  ]
+ },
+ "item_22": {
+  "fit_to_accept": true,
+  "reservations": [
+   "README.md carries four stale counts (756/282/491/100 against 758/284/492/101 in the dimensions file). Correct them before the README is published; the data files are right.",
+   "M8-Rev-057's why_low_confidence is only the witnesses' attribution line, and M8-Rev-052, -058, -071 and -075 carry that line as one of their sentences. The field then gives no reason, or a diluted one. Under OW-40 this is wording for the end review; if the generator is changed instead, the feed digest changes and the dry run must be made again.",
+   "M8-Rev-028's reason opens on a sentence about the apparatus and a script's quotation check, which is not why the row is graded low.",
+   "README says the append to the shared feed is the owner's act; the gate's addenda give it to the orchestrator's close run.",
+   "Hardness and blast radius are rule output over word matches, and the record says so; the unit records I sampled carry the hardness under a key my script did not find, so I did not re-count 33/47/15."
+  ],
+  "findings": [
+   "Feed: 50 rows, exactly the low and medium_low rows; span, confidence and signals equal the corpus row in 50 of 50; ids equal the crosswalk's delivered ids in 50 of 50; candidate_hold_state null; non_authorizing true; atlas_promotion_authority none (MEASURED).",
+   "The five ordered rows (M8-Rev-028, -038, -057, -071, -090) were read whole in the feed. 038 and 090 give real grounds; 090 states its contested speaker twice in two orders.",
+   "The four pairs classed possible_inconsistency_unruled were read in the dimensions file; see named question NQ-1 (unruled pairs).",
+   "README claims that hold: 95 units, 50 feed rows (45 and 5), 277 linkages, 217 treated differently, 167/18/28/4 statements, 52/42/1 onsets, 9/48/38 answerable, 42 contested units, 53 with a defect landed, 614 findings with no severity field (header counts of the dimensions file, EXTRACTED)."
+  ],
+  "checks_i_ran": [
+   "gen_atlas_rows.py --check: DETERMINISTIC: MATCH",
+   "gen_sidecars.py --check: MATCH",
+   "check_atlas_rows.py on my scratch copy: 24 checks, 0 failed, 16 tampers, 0 uncaught, PASS; --selftest PASS",
+   "s19..s21: feed against corpus and crosswalk, reason fields, linkage classes, open-question counts"
+  ],
+  "feed_sha256": "c0121e8131d89350c28031788814b14d64236cf26405756cfeeed2d3061ee43c"
+ },
+ "item_23": {
+  "fit_to_accept": true,
+  "reservations": [
+   "One adjudicator, on the proposer's model, adopted seven of seven. That is weak evidence of worth, and both v11 and the adjudication say so.",
+   "Weakest adoptions: Rev-P06 (adds length to a question that stays open and three small untried orders; its counts are of claims the lenses chose and are no rate), Rev-P03 (one correction in 95 rows is the whole measured yield) and Rev-P07 (the measure it rests on is undefined). Each is rated USEFUL and each says what is untried, so I do not hold any of them back.",
+   "Five of the seven are, by the adjudicator's own note, tool changes that the text only records."
+  ],
+  "findings": [
+   "Scope: all seven are changes to the method record's text; none changes a row, a gate or an authority.",
+   "Evidence from this book, tested by me on pinned files: strategy lines 339, 326, 284, 171 and 145 hold the quoted words at the cited lines; the Byzantine paragraph list holds no start at any chapter's first verse (0 of 65); the strategy's table writes 'no pilcrow' on 15 table lines; the class ruling's summary reads 1040 listed, 808 kept, 23 swapped, 209 rewritten; 157 fields in 79 rows (all MEASURED).",
+   "Adjudicator's evidence checks: 82 in all, 73 hold, 2 do not, 7 are without a verdict (4 of them a record it could not open). The two that fail (Rev-P03's joining of two counts of 24; Rev-P04's register figure and 'until') are corrected in the adopted texts, which I read in v11: the figure is given to four members by the confirming lane's count, and 'until' is 'and'.",
+   "Fidelity: the adjudicated file equals the adjudication in verdict, rating and pointer for 7 of 7; gen_proposals_adjudicated.py --check MATCH.",
+   "v11: each adopted_text and each of the four pointer_text values stands exactly once in v11, under the section its target_section names (MEASURED).",
+   "Shared log: 36 rows; the first 29 hash to the recorded digest before, the whole to the digest after, the last 7 lines are the adjudicated file byte for byte, 7 rows carry book Rev, no CR (MEASURED)."
+  ],
+  "checks_i_ran": [
+   "gen_proposals_adjudicated.py --check: MATCH",
+   "s17_method.py, s18_p23.py, s19_atlas.py (evidence-check tally)"
+  ]
+ }
+}

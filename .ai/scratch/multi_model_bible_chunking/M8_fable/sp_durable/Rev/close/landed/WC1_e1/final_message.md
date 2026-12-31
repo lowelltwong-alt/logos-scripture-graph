@@ -1,0 +1,9 @@
+# WC1 final message (attempt rev_close_webfix_confirm_wc1_a1, claude-fable-5-2)
+Verdict: CONFIRMED. Lines 83 and 85 are the only byte-differing lines of 95; in each only `device_notes` changed; applying the listed spans to the old field gives the new field, and swapping the field in the old raw line gives the new raw line. Unlisted differences: none.
+V6 (W9-006, 20:11-20:15): holds. Straight single quotes became curly double quotes around the WEB words 'each one according to his works' and ' (web:Rev.20.13)' was added; the words are an exact substring of WEB 20:13, once, and of no other verse in chapters 20-21.
+V7 (W9-008, 21:5-21:8): holds. Curly double quotes were removed from three Greek signals, each an exact substring of the RP verse it cites (21:5, 21:5, 21:6), letters unchanged; the WEB words 'I will give him these things' got curly double quotes and ' (web:Rev.21.7)', an exact substring of WEB 21:7.
+Member flags BEFORE: line 83: 1 (a6, WEB wording without the convention); line 85: 4 (3 x e15b Greek inside curly double quotes, 1 x a6). Status FLAGS, 5 flags.
+Member flags AFTER: line 83: 0; line 85: 0. Status GREEN, 2 quotes checked, 0 warns.
+Caveat on the member run: it imports rev_lib, which is not pinned to this lane; a direct run failed (ModuleNotFoundError). I ran it on two-row extracts with a lane-written rev_lib shim (WEB chapters 20-21). The e15b flags do not depend on the shim; the a6 and verbatim arms do.
+For the boss: both changed English spans sit in sentences the rows call a rev_web_departures.v1.json line 'copied whole (EXTRACTED)'. That file is not pinned here, so I could not measure whether that claim is still true by bytes after the fix.
+I ran no listing and no glob outside my mirror (and none inside it); every file was opened by its exact path. No git, no receipt, no registry, no write outside OUT.

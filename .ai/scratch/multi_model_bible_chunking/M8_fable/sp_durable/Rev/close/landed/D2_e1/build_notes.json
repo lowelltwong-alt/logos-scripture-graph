@@ -1,0 +1,225 @@
+{
+ "schema": "rev_close_D2_build_notes.v1",
+ "attempt_id": "rev_close_atlas_a1",
+ "execution_id": "rev_close_atlas_a1#e1",
+ "model": "claude-opus-5-5",
+ "tier_note": "counts below are copied by this script from the generator's header record, the checker's record and work/stats.json, all MEASURED by those tools",
+ "ported_from_closed_book_as_form_only": [
+  "Dan gen_atlas_rows.py: the 16-field feed row, the four-kind dimensions record (header/unit/open_question/linkage), clean_sentences (INFERRED-first, filter, min length, caps), the blast-radius rule, the linkage statement rule, the judged hardness rule's shape, the seam-face model, the answerable three-value field, the composed downstream-risk sentences, --check.",
+  "Dan check_atlas_rows.py: checks A1-A8, B1-B6, C1-C6, D1-D3 and the in-memory tamper self-test; the generator --check call.",
+  "Dan gen_sidecars.py: six sidecar fields, why_frontier from strongest_rejected_alternative else boundary_rationale else composed, derivation record, --check/--replace.",
+  "Dan README.md: section layout."
+ ],
+ "changed_and_why": [
+  "Book-agnostic (TE-7): every name, path, digest, regex, vocabulary, lane pairing and output name moved to book_params.v1.json; scripts take --params/--book-root/--out-root; params digest written into header and check record so a changed params changes output bytes.",
+  "Numbering: Revelation's inventory face is WEB (Daniel's was MT with four conversion zones); the generator refuses unless the inventory's face and numbering statement prefix match the params; the SBLGNT-only verse (12:18) is placed at its zone home from the inventory, not by a constant.",
+  "Witness filter: the Hebrew-block filter became a Greek + Greek-extended + critical-sign filter (params prose.bad_bytes_regex); internal-code filter re-derived for this book's codes (L1/L1F/L2/L2O, PB, WB*, P-numbers, finding and fix-up ids).",
+  "Blind lanes: Daniel's LF/OL support-challenge verdicts became two lane pairs per part (L1 Opus with L1F Fable; L2O Opus with L2 Fable), compared on whether each lodged a DEFECT finding, only where both lanes reviewed the unit.",
+  "Severities: Revelation's findings carry no severity field; replaced by kind x tier counts and the disposition in the controlling ruling the final audit names per row; the judged rule's severity term became 'a DEFECT landed (correction or fixup_order)'.",
+  "review_packet_final_state: Daniel's constant became the final audit's per-row verdict mapped through params final_state_map, refusing an unmapped verdict; candidate_hold_state is the row's own field (checker compares equality, not null).",
+  "Renumbering: W3 and W5 lane packets reviewed pre-fix-up ids; generator maps via each fix-up's id_map, checker maps independently by span overlap against the pre-fix-up writer rows file opened by manifest path.",
+  "Packets: selected by a params path regex over the manifest (review/landed and review/coverage .json, pinned rulings excluded and read as rulings), each verified against its manifest digest; the final audit is pinned and read as a packet.",
+  "Harvest: generic walk of every top-level list of dict entries; an entry's unit is its row_id/row value or its finding_id's unit; controlling-ruling entries are every top-level value outside a params skip list; units named via finding ids are recorded separately.",
+  "Routed items: units from the routed record's decision_ids plus ids and finding ids in its text; the 'routed id names no unit' convention rule became 'routed item names no unit'.",
+  "Device map: inventory formulae verses_rp and verses_sbl, families ending _control excluded; seam left face also counts a Robinson-Pierpont paragraph start at the seam; WEB paragraph starts recorded, not counted.",
+  "Checker additions: S1 sidecar check, wrong_final_state and sidecar_drop_row tampers, sidecar generator --check call; is_file existence probes replaced by reading and catching FileNotFoundError."
+ ],
+ "measured_counts": {
+  "final_rows": 95,
+  "feed_rows": 50,
+  "feed_rows_by_confidence": {
+   "low": 5,
+   "medium_low": 45
+  },
+  "feed_rows_by_final_state": {
+   "accepted_candidate": 50
+  },
+  "feed_rows_held": 0,
+  "packets_read": 58,
+  "rulings_read": 22,
+  "rulings_in_manifest_with_the_pinned_digest": 22,
+  "findings_in_lane_packets": 614,
+  "findings_carrying_a_severity_field": 0,
+  "ids_carried_by_a_fixup_map": 1102,
+  "routed_items_sourced_from_a_prefixup_ruling": 15,
+  "units_contested_between_blind_lanes": 42,
+  "units_with_a_defect_landed": 53,
+  "onsets": {
+   "both_faces": 52,
+   "not_both": 42,
+   "book_edge": 1
+  },
+  "answerable": {
+   "a_witness_limit_is_stated": 9,
+   "seam_evidence_present_in_the_witness_layers": 48,
+   "left_out": 38
+  },
+  "units_in_a_numbering_zone": 1,
+  "open_questions": 756,
+  "open_questions_by_kind": {
+   "routed_end_review_item": 282,
+   "unresolved_in_packet": 303,
+   "unresolved_in_ruling": 171
+  },
+  "open_questions_by_blast_radius": {
+   "one_unit": 121,
+   "several_units": 44,
+   "one_book": 491,
+   "campaign_wide": 100
+  },
+  "linkages": 277,
+  "linkages_treated_differently": 217,
+  "statements": {
+   "possible_inconsistency_unruled/a source that names both units uses a wo": 4,
+   "real_distinction/different_recorded_kind": 18,
+   "real_distinction/no_packet_alleges_inconsistency": 28,
+   "real_distinction/standing_after_controlling_ruling": 167,
+   "same_treatment/recorded confidence and unit_type are eq": 60
+  },
+  "hardness": {
+   "high": 33,
+   "medium": 47,
+   "low": 15
+  },
+  "concern_types": {
+   "contested_between_lanes": 26,
+   "numbering_zone_seam": 1,
+   "open_question_carried": 8,
+   "seam_evidence_on_one_face_or_none": 15
+  },
+  "why_low_confidence": {
+   "sentences_kept": 149,
+   "filtered": 367,
+   "capped": 292,
+   "short": 91,
+   "fallback": 0
+  }
+ },
+ "measured_extra": {
+  "bytes_by_record": {
+   "header": 16198,
+   "unit": 532329,
+   "open_question": 993499,
+   "linkage": 752908
+  },
+  "routed_naming_no_unit": 10,
+  "routed_by_class": {
+   "one_book": 159,
+   "several_units": 23,
+   "one_unit": 90,
+   "campaign_wide": 10
+  },
+  "one_unit_by_kind": {
+   "unresolved_in_packet": 22,
+   "routed_end_review_item": 90,
+   "unresolved_in_ruling": 9
+  },
+  "questions_naming_via_finding_only": 60,
+  "questions_stating_witness_limit": 13,
+  "possible_inconsistency_pairs": [
+   [
+    [
+     "Rev.6.1-Rev.6.2",
+     "Rev.7.9-Rev.7.12"
+    ],
+    [
+     "confidence",
+     "unit_type"
+    ]
+   ],
+   [
+    [
+     "Rev.6.1-Rev.6.2",
+     "Rev.8.2-Rev.8.5"
+    ],
+    [
+     "confidence",
+     "unit_type"
+    ]
+   ],
+   [
+    [
+     "Rev.9.1-Rev.9.12",
+     "Rev.11.7-Rev.11.13"
+    ],
+    [
+     "confidence",
+     "unit_type"
+    ]
+   ],
+   [
+    [
+     "Rev.9.13-Rev.9.21",
+     "Rev.11.7-Rev.11.13"
+    ],
+    [
+     "confidence",
+     "unit_type"
+    ]
+   ]
+  ],
+  "link_source_kinds": {
+   "named_inside_a_review_item_on_the_other_unit": 561,
+   "named_together_in_a_controlling_ruling": 641,
+   "named_together_in_an_open_question": 343
+  },
+  "zone_units": [
+   "Rev.13.1-Rev.13.4"
+  ],
+  "feed_suggested_reviewer": {
+   "convergence": 48,
+   "human_owner": 1,
+   "literary_form_reviewer": 1
+  },
+  "feed_hardness": {
+   "high": 28,
+   "medium": 22
+  },
+  "feed_contested": 27,
+  "feed_answerable": {
+   "seam_evidence_present_in_the_witness_layers": 16,
+   "a_witness_limit_is_stated": 7,
+   "left_out": 27
+  },
+  "units_reviewed_by_both_in_every_pair": 95,
+  "disposition_not_named": 0,
+  "dispositions_total": {
+   "correction": 389,
+   "dismissed": 106,
+   "for_fable_end_review": 118
+  }
+ },
+ "check_summary": {
+  "overall": "PASS",
+  "checks": 24,
+  "failed": [],
+  "tampers": 16,
+  "uncaught": [],
+  "generator_check": {
+   "exit": 0,
+   "last_line": "DETERMINISTIC: MATCH"
+  },
+  "sidecar_generator_check": {
+   "exit": 0,
+   "last_line": "MATCH"
+  },
+  "renumbering_by_span_overlap": {
+   "Rev/writer_landed/W3/W3_rows.jsonl": 4,
+   "Rev/writer_landed/W5/W5_rows.jsonl": 13
+  }
+ },
+ "limits": [
+  "The shared atlas feed was not a pinned input and was not read; its 16 field names and the reviewer/action vocabulary are constants carried in the form of the closed book's tool (UNAVAILABLE: comparison with the shared feed).",
+  "Blast-radius classes, linkage statements and hardness are JUDGED_BY_RULE over word matches; a rule can misfile. No one re-read a passage or question to produce them.",
+  "Contested-between-lanes compares whether each paired lane lodged a DEFECT finding on the unit; it does not compare the defects' content. A finding on a pre-fix-up unit that a fix-up split counts on both final halves.",
+  "Severity: 0 of the book's lane findings carry a severity field (MEASURED); kind x tier plus disposition in the controlling ruling stand in. The controlling ruling per row is REPORTED from the final audit.",
+  "Routed items' decision_ids are taken as final ids (ASSUMED); a verse-containment test (work/verify.json) found 0 of 282 routed items with verses outside their named units (246 inside, 36 not comparable); of the 15 sourced from pre-fix-up rulings, 14 inside, 0 outside, 1 not comparable (MEASURED).",
+  "Harvest is by unit id and finding id; a cross-reference written only as chapter:verse is not harvested. draft_book_after_WBC.jsonl (a rows draft, .jsonl) and the decision-trail reader outputs are outside the packet pattern and were not read.",
+  "ruling_WBT.json is in the manifest but not among the brief's pinned controlling rulings; it is read as a packet (digest checked against the manifest), so its entries feed harvest and open questions but not the statement rule's controlling-ruling test.",
+  "The install re-run with default roots was not executed (SP is read-only for this lane). Root independence was tested by re-running --check with a differently spelled book root and params path: both generators printed MATCH. Output bytes carry only manifest-relative paths and the params digest.",
+  "ids_carried_by_a_fixup_map counts id occurrences carried through a fix-up map across every read the generator makes; it is not a count of distinct ids.",
+  "The checker shares no code with the generators but one builder on one model family (claude-opus-5-5) wrote all three; it is not independent review. Gate item 22's Fable completeness/linkage check is still owed.",
+  "No witness text is carried in any output; the witnesses' licence terms were not examined in this build."
+ ],
+ "listing_and_glob": "No listing, glob, recursive search or existence check was run; every path was opened by its exact name from the brief or from the pinned manifest."
+}

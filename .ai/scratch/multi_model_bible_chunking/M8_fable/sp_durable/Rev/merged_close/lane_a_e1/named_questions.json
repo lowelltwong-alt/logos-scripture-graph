@@ -1,0 +1,112 @@
+{
+ "lane": "MERGED_A",
+ "attempt_id": "rev_merged_close_lane_a_a1",
+ "model": "claude-fable-5-2",
+ "corpus_sha256": "48d84041839aa4b11bfa61e03e057540505ebd15a43790ea0beb38f4ada825e7",
+ "key_note": "The brief gives two lists that share the ids NQ-1 to NQ-6. Keys of the first list end in the question's subject; keys of the second list likewise.",
+ "NQ-1_unruled_pairs": {
+  "answer": "Four pairs: 6:1-2 with 7:9-12, 6:1-2 with 8:2-5, 9:1-12 with 11:7-13, 9:13-21 with 11:7-13. In each the two units differ in both confidence and unit type, and each grade has its own stated ground in its row: 6:1-2 medium on the grouped rival 6:1-6:8, 8:2-5 low because its own evidence favours a rival, 11:7-13 medium_low on a contested end of speech, the two trumpets medium. I find no inconsistency of treatment. The word of divergence in the first two comes from one lens finding on part 4 which, by the scholar record's unit for 6:1-2, is the near/far label class raised for all 11 rows of the part. Only the fourth pair is named together by a routed item (REV-FE-ORCH-06); the README calls all four candidates for the end review.",
+  "evidence": "Rev_atlas_dimensions.v1.jsonl linkage records (4 of 277); rows W4-011, W5-007, W5-008, W5-013 read whole, W4-001 in the scholar record, W4-008 at its warrants; routed_items.v1.jsonl",
+  "tier": "MEASURED (the pairs and grades); INFERRED (what the lens finding is: the lens file is not pinned)",
+  "class": "disclosed_residual"
+ },
+ "NQ-2_licence_wording": {
+  "answer": "Section 8 quotes the book's own files: Robinson-Pierpont 'Unlicense (EXTRACTED)', SBLGNT 'CC BY 4.0; attribution: Copyright 2010 by the Society of Biblical Literature and Logos Bible Software', and for both Greek witnesses and the WEB that attribution terms travel with any quotation. It then states its own limit: the book's files give no licence term for the English text, a search of 7 files for 'public domain' found 0, and the English terms should be confirmed before publication. The Greek statements are supported by pinned files: the witness lines stand in book_strategy_Rev.md and are quoted from pmarks_Rev.json and rev_device_inventory.json. The record makes no licence claim of its own.",
+  "evidence": "REV_SCHOLAR_RECORD.v1.md lines 31042-31084, read; the strategy's attribution line also stands verbatim in feed row M8-Rev-057",
+  "tier": "EXTRACTED (I did not re-open the two JSON files' licence keys)",
+  "class": "debt_after_close"
+ },
+ "NQ-3_adjudication": {
+  "answer": "No adopted proposal depends on a rejected or deferred one: none was rejected or deferred. Rev-P02 depends on Rev-P01 and Rev-P06 points to it; all are carried. No adopted text rests on a citation that fails: of 82 evidence checks 73 hold, the 2 that fail and the 4 on a record the adjudicator could not open were written out of the adopted texts, and the one figure taken from that record (157 fields in 79 rows) I measured true.",
+  "evidence": "method_change_adjudications.Rev.v1.json (evidence_checks, adopted_text_differs, cross_proposal_notes); v11 diff read whole; s18_p23.py",
+  "tier": "MEASURED / EXTRACTED",
+  "class": "resolved"
+ },
+ "NQ-4_shared_files": {
+  "answer": "The dry report lists four appends (low_confidence_register.jsonl, frontier_escalation_queue.jsonl, whole_bible_chunk_map.jsonl, atlas_candidate_feed.jsonl) and two edits (marathon_progress.yaml, model_manifest.yaml), beside the book's own chunks, retention manifest and completion receipt. Each is the orchestrator's act, made by running the close tool: item 15 keeps every subagent out of the worktree and has the orchestrator land, and addenda OW-29 and OW-37 point 3 have the orchestrator run --close, with --acf item22 for the atlas append, once the dry run shows 0 unmet. The append of the seven proposals to the shared method log was already made by the orchestrator as a recorded act. Publication (push, PR, merge) stays with the owner. README.md says the atlas merge is the owner's act, which does not agree.",
+  "evidence": "dry_report.json would_write; CAMPAIGN_CLOSE_GATE.v1.md item 15 and addenda; grader_models.v4.json close_action; method_proposals_shared_append.v1.json; deliverables/README.md line 5",
+  "tier": "EXTRACTED",
+  "class": "disclosed_residual"
+ },
+ "NQ-5_completion_receipt_wording": {
+  "answer": "UNAVAILABLE. The receipt preview (Rev_completion.preview.json, 11276 bytes, sha256 6a7f90c6…0590 in the dry report) is not in my pin table, and it is not at the one place I inferred. I did not read its wording, so I cannot say whether what it says of the time after this close, or the directive it cites, agrees with the addenda. What the carrier says the close act is: the orchestrator runs --close without asking on 0 unmet, with --acf item22 and --next-book in OW-36 order, the end review stays DEFERRED under OW-28 and the transcript audit stays OWED.",
+  "evidence": "dry_report.json previews; grader_models.v4.json book_close_shapes.Rev",
+  "tier": "UNAVAILABLE (the wording); EXTRACTED (the carrier)",
+  "class": "disclosed_residual"
+ },
+ "NQ-6_dry_report": {
+  "answer": "Eleven unmet gates: (1) no parameter is PENDING; (2) close evidence pinned for every item due at the close act; (3) landing manifest present; (4) two distinct blind lanes landed and read; (5) fable end packet and generator installed; (6) it reproduces; (7) it is over this corpus with rows equal to the low and medium_low rows; (8) it carries the 284 routed items; (9) it carries the installed sidecars; (10) it records DEFERRED and no held row; (11) --next-book given and valid. Gates 3 and 4 are about this pair; 11 and the NEXT_BOOK part of 1 are the owner's ordered choice. Neither: gate 2 with the CLOSE_EVIDENCE_PIN part of gate 1, and the six gates 5 to 10 of the deferred-review packet that addendum OW-28 makes each close carry.",
+  "evidence": "dry_report_for_merged_lanes/dry_report.json and gates.json (79 gates, 68 met)",
+  "tier": "EXTRACTED",
+  "class": "close_blocker"
+ },
+ "NQ-1_last_rung": {
+  "answer": "rows_v1_final.jsonl differs from the joined book in one value, review_status ('pending' to 'candidate_review_complete'), on all 95 rows; ids and order are the same. Its manifest names three changed fields per row (candidate_hold_basis, candidate_hold_state, review_status); the two hold keys are absent from every row of the joined book and stand as null in every final row, so they were added empty and the manifest is right to name them. The manifest keys its list by writer ids for parts 1 and 3 (W1-1, W3-1) and by part ids elsewhere. The joined book differs from the ten accepted part files in exactly the 157 fields of the changes file and in 88 index moves, nothing else; all ten part digests, the changes digest and both book digests match the manifests; every old-value digest matches its part file. The manifests say exactly that.",
+  "evidence": "s23_nq.py, s27_last.py. The ten part files under review/accepted are not in my pin table; the brief orders the comparison and the manifest names them with digests, and I opened each by that exact path.",
+  "tier": "MEASURED",
+  "class": "resolved"
+ },
+ "NQ-2_boss_record": {
+  "answer": "R-W5: the ruling it names is pinned, its verdict is ACCEPT, and all 14 rows of the part are in the final book as I read them whole; the digest replay it cites is its own script's (REPORTED). R-Q3 (12:17/13:1): true of the rows: neither W6-004 nor W6-005 says in its own voice that the clause closes or opens, both give person as INFERRED and leave the question open. R-LATE: re-measured true: 157 fields in 79 rows, span, unit type, confidence and parent equal in all 95 rows, nothing else changed. The record does not claim more than it can carry: it calls itself a transcription, says it judges nothing new and is not a fresh audit, tiers the verdicts REPORTED and only the script checks MEASURED, and carries null attempt and execution ids. Its word CONFIRM on 95 rows is glossed in verdict_note; a reader who skips the note could take it for a fresh confirmation.",
+  "evidence": "rev_boss_audit.v1.json by key; ruling_PB2_W5.json by key; rows W5-001..014, W6-005 read whole, W6-004 at its 12:18 sentences; s23_nq.py, s27_last.py",
+  "tier": "MEASURED / EXTRACTED / REPORTED as said",
+  "class": "resolved"
+ },
+ "NQ-3_repairs": {
+  "answer": "Late round: each of the 157 ordered new values is the final field (MEASURED, 79 rows). Fix-up rows: all 17 read whole; their text is true to the witnesses and to the rulings' orders as far as the BOSS record reports the replay. The one change the confirming lane refuted (C33, 13:1-13:4, a sentence moved so that 'Both verb forms are singular' followed the wrong verbs) is corrected in the final row: I read W6-005 whole and the sentence follows the two forms of the standing verb again; the follow-up confirms that text (V3) and two rewordings (V4 at 6:1-2, V5 at 22:6-7). Two further fields were changed after that lane read (155 to 157) and were confirmed by one other blind lane according to the BOSS record; that lane's file is not pinned. 50 of the 84 listed rows I did not read whole.",
+  "evidence": "reviewed_book_changes.v1.json; confirm_WBF.json and its follow-up; fixup_W3_changes.json, fixup_W5_changes.json; rev_boss_audit.v1.json R-CONFIRM; rows read",
+  "tier": "MEASURED; REPORTED for the second confirming lane",
+  "class": "disclosed_residual"
+ },
+ "NQ-4_numbering_12_18": {
+  "answer": "Yes. No span names 12:18. The two rows that touch the zone, W6-004 (12:13-12:17) and W6-005 (13:1-13:4), state the same facts as the witness files: SBLGNT prints καὶ ⸀ἐστάθη ἐπὶ τὴν ἄμμον τῆς θαλάσσης as its 12:18, RP prints Καὶ ἐστάθην … at the head of 13:1, the WEB numbers the clause inside 13:1. Person is given as INFERRED. The validator's seven zone warnings are on these two rows' refs and are warnings of form, not of fact. The dry report's numbering family says the same of the inventory: 404 verses on the WEB face, SBLGNT alone 405. verse_inventory.json by key: total_verses 404, numbering_face \"WEB\", chapter 12 17, chapter 13 18.",
+  "evidence": "Rev_rp.txt Rev.13.1, Rev_sbl.txt Rev.12.18, Rev_web_clean.txt 13:1 (s06); rows W6-004, W6-005; validator report citation_sweep; dry_report.json gate_families",
+  "tier": "MEASURED; EXTRACTED for the inventory statement",
+  "class": "resolved"
+ },
+ "NQ-5_row_references": {
+  "answer": "The crosswalk holds one reference, not five: W3-002's rejected alternative names W3-003, delivered id M8-Rev-018. It resolves: W3-003 is 5:11-5:14, place 18. A scan of every text field of all 95 rows finds that one row-id token and no other. In place of the five entries asked for I tested all 95 crosswalk rows: delivered id, place, span and writer id agree with the final rows in 95 of 95, and the 50 feed ids agree with it.",
+  "evidence": "close/row_id_crosswalk.v1.json; s23_nq.py, s24_fix.py",
+  "tier": "MEASURED",
+  "class": "resolved"
+ },
+ "NQ-6_routed_items": {
+  "answer": "None lost or doubled in what I could count: 284 items, ids unique; for the 17 pinned rulings and for confirm_WBF the items routed from each list equal the list's length (12 part rulings 137, three second rulings 26, WBQ1 7, WBQ2 11) or are explained (WBF: 4 of 7, the other 3 being the changes mended in its follow-up). Each cited source digest equals my hash. Not re-counted, their sources not being pinned: five notes files (24), WBT (5), the orchestrator's items (17), the division plan (18); the 35 items taken from the reviewed rows were not matched text for text. REV-FE-ORCH-01 is still true where I tested it: at 15:2 the row before reports the mark with EXTRACTED and uses it against its rival, at 18:4 the row before reports it 'beside that turn' and concludes nothing; for the five marks between the letters the row before names the mark, and I did not read those rows whole to say that no conclusion is drawn.",
+  "evidence": "routed_items.v1.jsonl; the pinned rulings' for_fable_end_review and for_end_review lists; s23_nq.py, s27_last.py",
+  "tier": "MEASURED; partly not assessed as said",
+  "class": "disclosed_residual"
+ },
+ "NQ-7_models": {
+  "answer": "No. Of the records pinned to me only three give a lane's model: the adjudication (claude-fable-5-2, lane D5), the grader carrier v4 (merged lane A claude-fable-5-2, lane B claude-opus-5-5) and, as voices 'as ordered' or 'as launched', disputes.json and the decision index (writer claude-opus-5-5, judges claude-fable-5-2). The BOSS record says its rulings are 'by claude-fable-5-2 lanes' and gives no model per lane. The frozen landed-outputs manifest has no model field on any of its 891 rows. None of the 22 pinned rulings and neither WBF record has a model field. UNAVAILABLE in my pinned records: the models of lenses L1, L2O, L3, L1F, L2, of the fix-ups, and of close lanes D1, D2 and D3 (the proposals name their proposer by execution id only; the adjudicator reports the proposer's model as claude-fable-5-2). No pinned record says that one model ran every lane. grader_models.v4.json still carries the project-wide line that every role runs on claude-opus-5-5 as fallback (OW-25) beside the Revelation exception; a reader of that top-level line alone would be misled.",
+  "evidence": "s23_nq.py model-field scan over 25 records; rev_boss_audit.v1.json tier; grader_models.v4.json; frozen manifest keys",
+  "tier": "MEASURED (absence of the field, searched in every key of each record); REPORTED (what the models were)",
+  "class": "disclosed_residual"
+ },
+ "NQ-8_wording_classes": {
+  "answer": "The class ruling's summary: 1040 listed statements, 808 kept, 23 with side words swapped, 209 rewritten. The follow-up: of 503 listed sentences 61 take INFERRED and 442 are kept, with 3 of the kept named as near the line; 24 more sentences mended in 20 rows; 85 changes in all (61 and 24, MEASURED from its change list). On the final rows: 83 of the 85 new sentences stand verbatim and no old sentence still stands; the other two (U046 in W4-001, P282 in W10-005) were reworded again after the confirming lane's remarks. I did not re-count the first ruling's 1040 statements on the rows: its lists are keyed to packets I am not pinned to. No row I tested still carries wording the follow-up ordered changed.",
+  "evidence": "ruling_WBC.json summary; ruling_WBC_followup.json q2, q3, changes; s23_nq.py, s24_fix.py",
+  "tier": "MEASURED for the follow-up; EXTRACTED for the first ruling's figures",
+  "class": "disclosed_residual"
+ },
+ "NQ-9_decision_trail": {
+  "answer": "disputes.json is bound to the corpus digest and holds 62 entries over 73 rows, some entries covering two adjoining rows. Every low and medium_low row has an entry (50 of 50). Three entries read: 19:1-19:4 with 19:5-19:8 (the longest), 1:4-1:6, and 13:1-13:4 with 13:5-13:10. Each names its voices with role and model 'as ordered', says before and after, what is still open and what would change it. Against the files pinned to me: the 13:1 entry's later ruling is the BOSS record's R-Q3 answer; its change by 'correction 12' and the 19:1 entry's 'correction 14' cite corrections_26.json, which is not pinned, and both rows are in the changes file; the 19:1 entry's escalation about the title at 19:6 is what I found in W8-011. The lens findings behind the positions are not pinned, so I could not follow them. What was not recorded is said plainly (no reader divided the text alone first; no one was asked for closeness), and the index row I printed marks six kinds of record UNAVAILABLE. The index reaches all 95 rows in corpus order; its reason and rival equal each row's fields in 95 of 95; every row's record_depth is NOT_GRADED. 19 rows that a routed item names have no disputes entry (W1-005, W1-006, W1-007, W10-010, W2-001, W2-002, W2-003, W2-006, W2-007, W4-005, W4-007, W4-008, W6-002, W6-007, W7-010, W7-013, W9-001, W9-004, W9-006); whether their routed questions are about a boundary, which is the listing rule, I did not establish. The stories are the orchestrating session's (claude-opus-5-5) and say more than any one source only in their summing up; I found no false sentence in the three.",
+  "evidence": "disputes.json and decision_index_Rev.v1.jsonl by script; three entries read in part (fields cut at 430 characters, stories at 1100); s23_nq.py, s24_fix.py",
+  "tier": "MEASURED (coverage); EXTRACTED (the three entries, read in part)",
+  "class": "debt_after_close"
+ },
+ "NQ-10_two_rows": {
+  "W5-001": {
+   "answer": "confirmed",
+   "evidence": "Span 8:6. RP Rev.8.5 ends on the catalogue of thunders, voices, lightnings and an earthquake; Rev.8.6 opens Καὶ οἱ ἑπτὰ ἄγγελοι and ends ἡτοίμασαν ἑαυτοὺς ἵνα σαλπίσωσιν (SBLGNT ⸀αὑτοὺς, sign in pmarks); Rev.8.7 opens Καὶ ὁ πρῶτος ἐσάλπισεν. Pilcrows at 8:6 and 8:7; no formula family at 8:6. Every quotation stands in its witness. medium_low follows from three live rivals the row weighs. Unit type is declared ASSUMED, not measured. Neighbours W4-011 and W5-002 state the same edges.",
+   "tier": "MEASURED (s03, s04, s06); the judgement of fit is mine",
+   "class": "resolved"
+  },
+  "W5-002": {
+   "answer": "confirmed",
+   "evidence": "Span 8:7. Opens Καὶ ὁ πρῶτος ἐσάλπισεν in both witnesses and ends καὶ πᾶς χόρτος χλωρὸς κατεκάη; Rev.8.8 opens Καὶ ὁ δεύτερος ἄγγελος ἐσάλπισεν. The row's measured claims re-measured true: the noun follows the ordinal at six of the seven trumpet verses and not at 8:7, in both witnesses; the burning verb stands three times in 8:7 in both. The WEB departure line equals the WEB's 8:7. medium_low follows from the rival 8:6-8:7. No sentence gives as measured what is judged. Neighbours W5-001 and W5-003 agree.",
+   "tier": "MEASURED (s03, s04, s06); the judgement of fit is mine",
+   "class": "resolved"
+  },
+  "note": "I read both rows whole, with W4-011 before and W5-003 after, before any ruling on them; the ruling's view is not adopted here. Routed items that name them (REV-FE-PB2-W5-10, REV-FE-PBRW4B-08, REV-FE-ROW-15, REV-FE-ROW-16) stay questions for the end review."
+ }
+}

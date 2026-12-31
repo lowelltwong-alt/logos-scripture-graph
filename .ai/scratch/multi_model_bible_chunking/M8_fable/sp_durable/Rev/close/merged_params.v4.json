@@ -1,0 +1,673 @@
+{
+ "schema": "m8_merged_lane_params.v1",
+ "book": "Rev",
+ "book_lower": "rev",
+ "book_upper": "REV",
+ "attempt_prefix": "rev",
+ "named_rows": [
+  "W3-001",
+  "W3-002",
+  "W3-003",
+  "W5-001",
+  "W5-002",
+  "W5-003",
+  "W5-004",
+  "W5-005",
+  "W5-006",
+  "W5-007",
+  "W5-008",
+  "W5-009",
+  "W5-010",
+  "W5-011",
+  "W5-012",
+  "W5-013",
+  "W5-014"
+ ],
+ "named_rows_basis": {
+  "rebuilt_by_a_fixup_round": [
+   "W3-001",
+   "W3-002",
+   "W3-003",
+   "W5-001",
+   "W5-002",
+   "W5-003",
+   "W5-004",
+   "W5-005",
+   "W5-006",
+   "W5-007",
+   "W5-008",
+   "W5-009",
+   "W5-010",
+   "W5-011",
+   "W5-012",
+   "W5-013",
+   "W5-014"
+  ],
+  "span_changed_after_the_lenses": [
+   "W3-001",
+   "W5-001",
+   "W5-002"
+  ]
+ },
+ "extra_per_lane": 6,
+ "units_per_lane": 6,
+ "ids_per_lane": 5,
+ "scholar_record": "Rev/scholar_record/REV_SCHOLAR_RECORD.v1.md",
+ "unit_regex": "^### Revelation ",
+ "unit_stop_regex": "^## ",
+ "feed": "Rev/deliverables/atlas_candidate_feed_rows.jsonl",
+ "feed_id_key": "chunk_decision_id",
+ "budget": "About 90 tool calls; stop and report at 140.",
+ "work": "this lane grades the close of the book in one pass and changes no file of the book",
+ "item21": "Run `gen_method_v11.py --check` in place (writes nothing). To run the checker, build a copy in `work\\m8copy` in your OUT: copy `BIBLE_CHUNKING_METHOD.v1.md` through `.v11.md`, `gen_method_v11.py`, `method_version_engine.py` and `check_method_record.py` from the M8_fable folder into it, and copy the generator's pinned inputs under the same relative paths (`sp_durable\\Rev\\close\\landed\\D3_e1\\method_change_proposals.Rev.candidate.jsonl`, `sp_durable\\Rev\\close\\landed\\D5_e1\\method_change_adjudications.Rev.v1.json`, `sp_durable\\Rev\\fable_end_review\\routed_items.v1.jsonl`, `sp_durable\\Rev\\rows_v1_final.jsonl`). From inside the copy run the COPY of the checker on `BIBLE_CHUNKING_METHOD.v11.md`, naming that file as its argument, plain and with `--selftest` (with no argument it checks an older version). Compare its record with the shipped `method_record_check.v11.json`; a difference only in path fields is a copy artefact. Read v10 and v11; the older versions are pinned for copying only. Judge whether each change v11 carries would have PREVENTED or caught earlier what this book's evidence shows, or only describes it. Ask what the checker still cannot catch.",
+ "item23_tail": "This adjudication has no REJECT and no DEFER, and it changed the text of all seven proposals: test the weakest ADOPTs instead, name which you chose and why. The adjudicator ran on the proposer's own model, so under §19 its agreement with the proposer is one voice: judge each ADOPT yourself. The adjudicated file (`Rev\\deliverables\\method_change_proposals.Rev.adjudicated.jsonl`) also measures `adopted_text_differs_from_proposal`, transcribes the record's account of the difference and its `pointer_text`, and names the adjudicator's model with no grader fallback (OW-42): is each faithful to the record? Is v11's text for each adopted proposal the adjudicator's `adopted_text`, and each of the four pointer sentences its `pointer_text`, byte for byte, at the place its `target_section` names? Do the seven rows of this book in the shared log equal the adjudicated file byte for byte, and are the rows before them unchanged (`Rev\\close\\method_proposals_shared_append.v1.json` gives both digests)?",
+ "book_questions": [
+  "**NQ-1 the last rung.** Compare `rows_v1_final.jsonl` with `close\\reviewed_book_joined.v1.jsonl` by script, field by field, and that file with the ten accepted part files and the changes file its manifest names. What differs? Do the two manifests say exactly that?",
+  "**NQ-2 the BOSS record.** It was joined by a script from installed rulings. Take three of its 26 conditions, one part ruling (R-W1 to R-W10), one whole-book question (R-Q1 to R-Q10) and R-LATE, and test them on the rows yourself. Does the record claim more than a transcription and a measurement can carry?",
+  "**NQ-3 the repairs.** For each row in the item-25 list, does the row now say what the fix-up round or the whole-book ruling ordered, and is the new sentence true? The blind confirmation (WBF) refuted one late change on its first round: is the corrected text the one in the final rows?",
+  "**NQ-4 the numbering of 12:18.** SBLGNT alone numbers a 12:18; RP and the WEB set its words at the head of 13:1, and every span is on the WEB face. Does every row that touches 12:17 to 13:1 state the same witness facts as the witness files and the verse inventory?",
+  "**NQ-5 row references in the text.** Sample five entries of `close\\row_id_crosswalk.v1.json`. Does each reference resolve to the row it means?",
+  "**NQ-6 the routed items.** Re-count three sources against `fable_end_review\\routed_items.v1.jsonl`. Is one lost or doubled? Is the item on the seven paragraph marks with no conclusion (REV-FE-ORCH-01) still true of the rows?",
+  "**NQ-7 models.** The writers, lenses L1, L2O and L3 and the fix-ups ran on claude-opus-5-5; lenses L1F and L2, every ruling and the one blind confirmation ran on claude-fable-5-2; close lanes D1 and D2 on claude-opus-5-5, D3 and D5 on claude-fable-5-2; merged lane A on claude-fable-5-2 and lane B on claude-opus-5-5. Does every record you are pinned to say so: the BOSS record, the frozen landed-outputs manifest, the lanes' landed files? Name any pinned record that says one model ran every lane, and answer UNAVAILABLE where no pinned record gives a lane's model. You read no receipts file.",
+  "**NQ-8 the wording classes.** The class ruling (WBC) and its follow-up say how many listed statements were kept, had their side words swapped, or were rewritten. Re-count them on the final rows by script. Does any row still carry wording the ruling ordered changed?",
+  "**NQ-9 the decision trail.** `disputes.json` is this book's record of its disputes, and `decision_trail\\index\\decision_index_Rev.v1.jsonl` its decision index. Learn the shape of each by script; do not print either whole. Take three entries of the disputes record, one of them the entry with the longest record. Follow each to the lens finding, the ruling and the change it names, in the files you are pinned to. Does the record say what those files say, with the model and role of each voice, and is what was not recorded said to be UNAVAILABLE? Does the index reach every one of your mandatory rows, and does each such line lead to the ruling that decided the row? Name every row the index does not reach and every entry that says more than its sources.",
+  "**NQ-10 the two rows no blind lens read.** The second ruling on part 5 (`review\\landed\\ruling_PB2_W5.json`, under `unresolved_uncertainty`) records that W5-001 and W5-002 were written by the fix-up round after the lenses had run, so that no blind lens read them and the ruling lane was their only reviewer in that round. You and the other lane, each blind to the other, are their blind confirmation; the ruling's view of them is not yours to adopt. Read both rows whole, with the row before W5-001 and the row after W5-002. For each row, by script extract from the witness files: does the witness show each edge where the row puts it? Does every quotation stand in the witness it is attributed to? Does the stated confidence follow from the stated grounds? Does any sentence give as measured what is judged? Answer for each row `confirmed` or `not_confirmed`, with the bytes that show it, and class the answer by what a reader of the row would be misled about."
+ ],
+ "pins": [
+  [
+   "Rev/rows_v1_final.jsonl",
+   "READ by line",
+   "the corpus being closed: 95 rows, row id `decision_id`. Compute its sha256 yourself"
+  ],
+  [
+   "Rev/rows_v1_final.manifest.json",
+   "READ",
+   "what the final file is built from, and its change rule"
+  ],
+  [
+   "Rev/rows_v1_final.jsonl.validator_report.json",
+   "READ by key",
+   "the suite's report on the corpus"
+  ],
+  [
+   "Rev/close/reviewed_book_joined.v1.jsonl",
+   "READ by script",
+   "the source of the final file (NQ-1)"
+  ],
+  [
+   "Rev/close/reviewed_book_joined.v1.manifest.json",
+   "READ",
+   "the ten part files and the changes file of the join (NQ-1)"
+  ],
+  [
+   "Rev/close/reviewed_book_changes.v1.json",
+   "READ by script",
+   "every field the whole-book rulings changed, once (NQ-1, NQ-3)"
+  ],
+  [
+   "Rev/review/rev_boss_audit.v1.json",
+   "READ by key",
+   "the one BOSS record (NQ-2)"
+  ],
+  [
+   "Rev/close/support_sample.v1.json",
+   "READ",
+   "the item-1 sample: audit each sampled row on the corpus bytes"
+  ],
+  [
+   "Rev/close/row_id_crosswalk.v1.json",
+   "READ by script",
+   "part ids, delivered ids and in-row references (NQ-5)"
+  ],
+  [
+   "Rev/cwo/cwo_parity.rows_v1_final.json",
+   "READ",
+   "the class-order parity record"
+  ],
+  [
+   "Rev/review/landed/fixup_W3_changes.json",
+   "READ by script",
+   "the fix-up round of W3 (NQ-3)"
+  ],
+  [
+   "Rev/review/landed/fixup_W5_changes.json",
+   "READ by script",
+   "the fix-up round of W5 (NQ-3)"
+  ],
+  [
+   "Rev/review/coverage/confirm_WBF.json",
+   "READ by key",
+   "the blind confirmation of the late changes, first round (NQ-3)"
+  ],
+  [
+   "Rev/review/coverage/confirm_WBF_followup.json",
+   "READ by key",
+   "its follow-up (NQ-3)"
+  ],
+  [
+   "Rev/deliverables/method_change_proposals.Rev.adjudicated.jsonl",
+   "READ by script",
+   "the proposals with their verdicts (item 23)"
+  ],
+  [
+   "Rev/close/method_proposals_shared_append.v1.json",
+   "READ",
+   "the act that appended them to the shared log (item 23)"
+  ],
+  [
+   "Rev/deliverables/gen_proposals_adjudicated.py",
+   "RUN with `--check`",
+   "the generator of the adjudicated file (item 23) (Q3, 2026-12-22)"
+  ],
+  [
+   "Rev/rev_device_inventory.json",
+   "READ by key",
+   "devices, attribution lines"
+  ],
+  [
+   "Rev/book_strategy_Rev.md",
+   "READ the sections your rows need",
+   "the rules the rows were written under"
+  ],
+  [
+   "Rev/verse_inventory.json",
+   "READ by key",
+   "the verse inventory on the WEB face (NQ-4)"
+  ],
+  [
+   "Rev/Rev_rp.txt",
+   "READ by script",
+   "primary Greek witness"
+  ],
+  [
+   "Rev/Rev_sbl.txt",
+   "READ by script",
+   "secondary Greek witness"
+  ],
+  [
+   "Rev/Rev_web_clean.txt",
+   "READ by script",
+   "English witness"
+  ],
+  [
+   "Rev/pmarks_Rev.json",
+   "READ by script",
+   "paragraph marks and variant sites"
+  ],
+  [
+   "Rev/fable_end_review/routed_items.v1.jsonl",
+   "READ by line",
+   "every item sent to the end review (NQ-6)"
+  ],
+  [
+   "Rev/disputes.json",
+   "READ by script",
+   "the disputes record of this book (NQ-9)"
+  ],
+  [
+   "Rev/decision_trail/index/decision_index_Rev.v1.jsonl",
+   "READ by script",
+   "the decision index of this book (NQ-9)"
+  ],
+  [
+   "Rev/close/rev_landed_outputs_manifest.frozen_for_merged_lanes.v1.json",
+   "READ by script",
+   "landed outputs, frozen for you"
+  ],
+  [
+   "Rev/close/close_lane_output_repin.v1.json",
+   "READ in full",
+   "why nine close-lane outputs in force differ from their landed bytes (Fix A, 2026-12-22)"
+  ],
+  [
+   "Rev/scholar_record/REV_SCHOLAR_RECORD.v1.md",
+   "READ ONLY the line ranges your items name",
+   "the scholar record"
+  ],
+  [
+   "Rev/scholar_record/gen_scholar_record.py",
+   "RUN with `--check`",
+   "its generator"
+  ],
+  [
+   "Rev/scholar_record/check_scholar_record.py",
+   "RUN with `--check`",
+   "its checker"
+  ],
+  [
+   "Rev/scholar_record/scholar_record_check.v1.json",
+   "READ",
+   "the checker's record"
+  ],
+  [
+   "Rev/deliverables/README.md",
+   "READ in full",
+   "what D2 delivered"
+  ],
+  [
+   "Rev/deliverables/atlas_candidate_feed_rows.jsonl",
+   "READ by script",
+   "the item-22 feed"
+  ],
+  [
+   "Rev/deliverables/gen_atlas_rows.py",
+   "RUN with `--check`",
+   "its generator"
+  ],
+  [
+   "Rev/deliverables/gen_sidecars.py",
+   "RUN with `--check`",
+   "the sidecar generator"
+  ],
+  [
+   "Rev/deliverables/check_atlas_rows.py",
+   "RUN with `--out-root` set to `work\\atlas` in your OUT",
+   "the item-22 checker (Q3, 2026-12-22)"
+  ],
+  [
+   "Rev/sidecar_src_rev.jsonl",
+   "READ by script",
+   "the sidecars"
+  ],
+  [
+   "Rev/close/landed/D3_e1/method_change_proposals.Rev.candidate.jsonl",
+   "READ in full",
+   "the proposals as D3 wrote them"
+  ],
+  [
+   "Rev/close/landed/D5_e1/method_change_adjudications.Rev.v1.json",
+   "READ by script",
+   "the adjudication"
+  ],
+  [
+   "../BIBLE_CHUNKING_METHOD.v11.md",
+   "READ the sections your items name",
+   "the method record after this book"
+  ],
+  [
+   "../method_change_proposals.v1.jsonl",
+   "READ by script, the rows of this book only",
+   "the shared proposals log"
+  ],
+  [
+   "../CAMPAIGN_CLOSE_GATE.v1.md",
+   "READ the items you grade",
+   "the close gate"
+  ],
+  [
+   "campaign/grader_models.v4.json",
+   "READ by key",
+   "the grader carrier v4: the declared fallback model and the owner's words (Q3, 2026-12-22)"
+  ],
+  [
+   "campaign/_transcript_coverage_census.py",
+   "RUN without `--write` (it then writes nothing)",
+   "the census tool: per_book.Rev (Q3, 2026-12-22)"
+  ],
+  [
+   "Rev/close/dry_report_for_merged_lanes/dry_report.json",
+   "READ by key",
+   "the close tool's dry report (Q3, 2026-12-22)"
+  ],
+  [
+   "Rev/close/dry_report_for_merged_lanes/gates.json",
+   "READ by script",
+   "the gates of that dry report (Q3, 2026-12-22)"
+  ],
+  [
+   "Rev/review/landed/ruling_PB_W1.json",
+   "READ when a row, proposal or claim names it",
+   "a ruling in force"
+  ],
+  [
+   "Rev/review/landed/ruling_PB_W2.json",
+   "READ when a row, proposal or claim names it",
+   "a ruling in force"
+  ],
+  [
+   "Rev/review/landed/ruling_PB_W3.json",
+   "READ when a row, proposal or claim names it",
+   "a ruling in force"
+  ],
+  [
+   "Rev/review/landed/ruling_PB2_W3.json",
+   "READ when a row, proposal or claim names it",
+   "a ruling in force"
+  ],
+  [
+   "Rev/review/landed/ruling_PB_W4.json",
+   "READ when a row, proposal or claim names it",
+   "a ruling in force"
+  ],
+  [
+   "Rev/review/landed/ruling_PB_W5.json",
+   "READ when a row, proposal or claim names it",
+   "a ruling in force"
+  ],
+  [
+   "Rev/review/landed/ruling_PB2_W5.json",
+   "READ by script",
+   "a ruling in force"
+  ],
+  [
+   "Rev/review/landed/ruling_PB_W6.json",
+   "READ when a row, proposal or claim names it",
+   "a ruling in force"
+  ],
+  [
+   "Rev/review/landed/ruling_PB_W7.json",
+   "READ when a row, proposal or claim names it",
+   "a ruling in force"
+  ],
+  [
+   "Rev/review/landed/ruling_PB_W8.json",
+   "READ when a row, proposal or claim names it",
+   "a ruling in force"
+  ],
+  [
+   "Rev/review/landed/ruling_PB_W9.json",
+   "READ when a row, proposal or claim names it",
+   "a ruling in force"
+  ],
+  [
+   "Rev/review/landed/ruling_PB_W10.json",
+   "READ when a row, proposal or claim names it",
+   "a ruling in force"
+  ],
+  [
+   "Rev/review/coverage/ruling_PBRW2.json",
+   "READ when a row, proposal or claim names it",
+   "a ruling in force"
+  ],
+  [
+   "Rev/review/coverage/ruling_PBRW4.json",
+   "READ when a row, proposal or claim names it",
+   "a ruling in force"
+  ],
+  [
+   "Rev/review/coverage/ruling_PBRW4B.json",
+   "READ when a row, proposal or claim names it",
+   "a ruling in force"
+  ],
+  [
+   "Rev/review/coverage/ruling_WBQ1.json",
+   "READ when a row, proposal or claim names it",
+   "a ruling in force"
+  ],
+  [
+   "Rev/review/coverage/ruling_WBQ1_followup.json",
+   "READ when a row, proposal or claim names it",
+   "a ruling in force"
+  ],
+  [
+   "Rev/review/coverage/ruling_WBQ1_followup2.json",
+   "READ when a row, proposal or claim names it",
+   "a ruling in force"
+  ],
+  [
+   "Rev/review/coverage/ruling_WBQ2.json",
+   "READ by script",
+   "a ruling in force"
+  ],
+  [
+   "Rev/review/coverage/ruling_WBQ2_followup.json",
+   "READ when a row, proposal or claim names it",
+   "a ruling in force"
+  ],
+  [
+   "Rev/review/coverage/ruling_WBC.json",
+   "READ when a row, proposal or claim names it",
+   "a ruling in force"
+  ],
+  [
+   "Rev/review/coverage/ruling_WBC_followup.json",
+   "READ when a row, proposal or claim names it",
+   "a ruling in force"
+  ],
+  [
+   "campaign/_close_book.py",
+   "READ lines 356-411, 452-532 and 840-922 only",
+   "the close tool's rule on your files (gate_item, due_at_close, the lane gates) and the lines that read the Revelation carrier and write the receipt's fallback, shape and weakness texts"
+  ],
+  [
+   "Rev/close/close_params.v1.json",
+   "READ by key: constants.UNMET_TYPES, constants.DUE_AT_CLOSE, constants.CARRIER_REL and constants.CARRIER_FACTS only",
+   "the constants those lines read"
+  ],
+  [
+   "Rev/close/grader_models_rev.v5.json",
+   "READ by key: ow13_grader_model, declared_fallback_model, fallback_in_force, downgrade_statement, downgrade_statement_sha256, grader_fallback_block, book_close_lane_models.Rev, and in book_close_shapes.Rev only shape, directive, transcript_audit, granted_by, weakness_statement and weakness_statement_sha256; no other key",
+   "the Revelation carrier the close tool reads for this book: the keys named are the ones it reads"
+  ],
+  [
+   "Rev/close/lane_views_a4/gates.lane_view.json",
+   "READ by script",
+   "lane view of the gates of the dry report made after every fix and after the a3 files were landed"
+  ],
+  [
+   "Rev/close/lane_views_a4/dry_report.lane_view.json",
+   "READ by key",
+   "lane view of that dry report"
+  ],
+  [
+   "Rev/close/lane_views_a4/Rev_completion.preview.lane_view.json",
+   "READ by key",
+   "lane view of that dry report's preview of the completion receipt"
+  ],
+  [
+   "Rev/deliverables/Rev_atlas_dimensions.v1.jsonl",
+   "READ by script",
+   "the atlas dimensions file in force"
+  ],
+  [
+   "Rev/fable_end_review/Rev_fable_end_packet.v1.json",
+   "READ by script",
+   "the end-review packet in force"
+  ],
+  [
+   "Rev/scholar_record/book_params.v1.json",
+   "READ by key",
+   "the scholar record's parameters"
+  ],
+  [
+   "Rev/scholar_record/REV_SCHOLAR_RECORD.v1.md.pre_d47124951aa1",
+   "READ by script, and only after RD-2 a to d",
+   "the record you graded at a3, kept byte for byte"
+  ],
+  [
+   "Rev/writer_landed/W3/W3_rows.jsonl",
+   "READ by script",
+   "writer W3's landed rows (RD-2 b, c)"
+  ],
+  [
+   "Rev/writer_landed/W3/W3_rows_fx1.jsonl",
+   "READ by script",
+   "writer W3's fix-up rows (RD-2 b, c)"
+  ],
+  [
+   "Rev/writer_landed/W5/W5_rows.jsonl",
+   "READ by script",
+   "writer W5's landed rows (RD-2 b, c)"
+  ],
+  [
+   "Rev/writer_landed/W5/W5_rows_fx1.jsonl",
+   "READ by script",
+   "writer W5's fix-up rows (RD-2 b, c)"
+  ],
+  [
+   "Rev/review/landed/lens_L3_A.json",
+   "READ by script, finding ids and row ids only",
+   "lens L3, reader A (RD-2 d)"
+  ],
+  [
+   "Rev/review/landed/lens_L3_B.json",
+   "READ by script, finding ids and row ids only",
+   "lens L3, reader B (RD-2 d)"
+  ],
+  [
+   "../ERROR_PATTERN_LEDGER.v1.md",
+   "READ lines 3974-4012 and 4132-4164 only",
+   "OW-42 and OW-44, the owner's words the receipt cites (RD-3)"
+  ]
+ ],
+ "read_every_row": false,
+ "read_every_row_basis": "MEASURED: campaign/close_kit/ruling_duties.py over the 22 ruling files finds 1 sentences that name the merged or blind close lanes. The named rows hold every row a fix-up round rebuilt and every row whose span changed after the two first lenses read it; the low rows join them in make_merged_lanes.py.",
+ "ruling_duties": [
+  {
+   "round": "E7",
+   "where": "/unresolved_uncertainty/1/why_it_matters",
+   "sha256": "f498c99689fc0f1e62cc74a2bf73e8c6252c66511e2027528fd99f9b44c20374",
+   "text": "OW-19 and OW-44 set two blind lanes as the floor for a check;",
+   "carried_by": "DUTY, carried: W5-001 and W5-002 are named rows, so both merged lanes read them whole; they stand in ITEM25_ROWS (J2); and NQ-10 has each lane, blind to the other, confirm their prose on the witness bytes. The pair, one Fable and one Opus lane, is the blind confirmation that OW-19 and OW-44 point 1 set as the floor; the readers of the record are not blind"
+  }
+ ],
+ "ruling_files": [
+  "Rev/review/landed/ruling_PB_W1.json",
+  "Rev/review/landed/ruling_PB_W2.json",
+  "Rev/review/landed/ruling_PB_W3.json",
+  "Rev/review/landed/ruling_PB2_W3.json",
+  "Rev/review/landed/ruling_PB_W4.json",
+  "Rev/review/landed/ruling_PB_W5.json",
+  "Rev/review/landed/ruling_PB2_W5.json",
+  "Rev/review/landed/ruling_PB_W6.json",
+  "Rev/review/landed/ruling_PB_W7.json",
+  "Rev/review/landed/ruling_PB_W8.json",
+  "Rev/review/landed/ruling_PB_W9.json",
+  "Rev/review/landed/ruling_PB_W10.json",
+  "Rev/review/coverage/ruling_PBRW2.json",
+  "Rev/review/coverage/ruling_PBRW4.json",
+  "Rev/review/coverage/ruling_PBRW4B.json",
+  "Rev/review/coverage/ruling_WBQ1.json",
+  "Rev/review/coverage/ruling_WBQ1_followup.json",
+  "Rev/review/coverage/ruling_WBQ1_followup2.json",
+  "Rev/review/coverage/ruling_WBQ2.json",
+  "Rev/review/coverage/ruling_WBQ2_followup.json",
+  "Rev/review/coverage/ruling_WBC.json",
+  "Rev/review/coverage/ruling_WBC_followup.json"
+ ],
+ "source_receipts_rel": "Rev/review/rev_review_attempt_receipts.jsonl",
+ "lane_models": {
+  "A": {
+   "model": "claude-fable-5-2",
+   "agent_model": "fable"
+  },
+  "B": {
+   "model": "claude-opus-5-5",
+   "agent_model": "opus"
+  }
+ },
+ "lane_roles": {
+  "A": "blind merged-verdict close grader, lane A (postcheck, final check, items 20-23, named questions), on claude-fable-5-2 as blind merged-close lane A, the Fable checker of the pair (OW-44 point 1). Changes no file of the book. Writes in OUT only",
+  "B": "blind merged-verdict close grader, lane B (postcheck, final check, items 20-23, named questions), on claude-opus-5-5 as blind merged-close lane B, the Opus checker of the pair (OW-44 point 1). Changes no file of the book. Writes in OUT only"
+ },
+ "task_addendum": "Rev/review/task_MERGED_rev_addendum_a4.md",
+ "task_fill_extra": {
+  "ITEM25_ROWS": "W1-003, W1-006, W2-001, W2-003, W2-005, W2-006, W2-007, W3-001, W3-002, W3-003, W4-001, W4-002, W4-003, W4-004, W4-005, W4-006, W4-007, W4-008, W4-009, W4-010, W4-011, W5-001, W5-002, W5-003, W5-004, W5-005, W5-006, W5-007, W5-008, W5-009, W5-010, W5-011, W5-012, W5-013, W5-014, W6-001, W6-002, W6-003, W6-004, W6-005, W7-001, W7-002, W7-003, W7-004, W7-005, W7-006, W7-007, W7-008, W7-009, W7-010, W7-011, W7-012, W7-013, W7-014, W7-015, W8-001, W8-002, W8-004, W8-005, W8-006, W8-007, W8-008, W8-009, W8-010, W8-011, W8-012, W9-001, W9-002, W9-003, W9-004, W9-005, W9-006, W9-007, W9-008, W10-001, W10-002, W10-003, W10-004, W10-005, W10-006, W10-007, W10-008, W10-009, W10-010",
+  "DUE_ITEMS": "1, 14, 16, 18, 19 and 25",
+  "LANE_A_MODEL": "claude-fable-5-2",
+  "LANE_B_MODEL": "claude-opus-5-5",
+  "NEW_DRY_DIR": "SP\\Rev\\close\\dry_report_a3_landed",
+  "SCHOLAR_LICENCE_LINES": "lines 31208-31233 of SP\\Rev\\scholar_record\\REV_SCHOLAR_RECORD.v1.md, section 8, Licence and attribution",
+  "OLD_SCHOLAR_RECORD": "SP\\Rev\\scholar_record\\REV_SCHOLAR_RECORD.v1.md.pre_d47124951aa1",
+  "CARRIER_REV": "SP\\Rev\\close\\grader_models_rev.v5.json",
+  "CLOSE_TOOL_LINES": "SP\\campaign\\_close_book.py lines 356-411 (lane_map_of, carrier_gates, gate_item, due_at_close), 452-532 (lane_gates) and 840-922 (the completion receipt and its two receipt gates)",
+  "LANDED_ROWS": "SP\\Rev\\writer_landed\\W3\\W3_rows.jsonl and SP\\Rev\\writer_landed\\W5\\W5_rows.jsonl",
+  "ITEM_FORM": "Write `item` as an integer for items 1 to 25 and as a string for an addendum: on the dry report made after the a3 files were landed, the close tool read DUE_AT_CLOSE_ACT entries written as integers and entries written as 'item N' alike, so either form is accepted."
+ },
+ "attempt_suffix": "a4",
+ "reissue_of": {
+  "params": "Rev/close/merged_params.v1.json",
+  "ordered_by": "Rev/merged_close/boss_mb2_e1/ruling.json (rev_merged_close_boss_mb2_a1, claude-fable-5-2): A4_AFTER_FIXES",
+  "supersedes": "Rev/close/merged_params.v3.json (a3, landed at Rev/merged_close/lane_a_e3 and lane_b_e3)",
+  "coordinator": "a4 is the last pair on the coordinator's authority; if a4 still cannot meet the close tool's gates, the book goes to Lowell (no a5)",
+  "boss_text_changed": "none: the boss's task_addendum_text follows v1's addendum word for word",
+  "frozen_manifest": "Rev/close/rev_landed_outputs_manifest.frozen_for_merged_lanes.v1.json kept as a3 had it (see the docstring of gen_merged_params_v4_rev.py)"
+ },
+ "lane_fill": {
+  "A": {
+   "OWN_EARLIER_DIR": "SP\\Rev\\merged_close\\lane_a_e3",
+   "READ_ROWS": "W1-001, W1-004, W1-007, W2-004, W6-006, W8-003",
+   "ITEM20_UNITS": "Revelation 1:8 (lines 667-1003 of SP\\Rev\\scholar_record\\REV_SCHOLAR_RECORD.v1.md); Revelation 11:1–2 (lines 8182-8380 of SP\\Rev\\scholar_record\\REV_SCHOLAR_RECORD.v1.md); Revelation 22:8–9 (lines 19025-19251 of SP\\Rev\\scholar_record\\REV_SCHOLAR_RECORD.v1.md); Revelation 22:18–20 (lines 19655-19896 of SP\\Rev\\scholar_record\\REV_SCHOLAR_RECORD.v1.md); Revelation 22:21 (lines 19897-20037 of SP\\Rev\\scholar_record\\REV_SCHOLAR_RECORD.v1.md); Revelation 6:1–2 (lines 21567-21730 of SP\\Rev\\scholar_record\\REV_SCHOLAR_RECORD.v1.md)"
+  },
+  "B": {
+   "OWN_EARLIER_DIR": "SP\\Rev\\merged_close\\lane_b_e3",
+   "READ_ROWS": "W1-002, W1-005, W2-002, W2-008, W6-007",
+   "ITEM20_UNITS": "Revelation 2:1–7 (lines 1232-1662 of SP\\Rev\\scholar_record\\REV_SCHOLAR_RECORD.v1.md); Revelation 11:15–19 (lines 8679-9071 of SP\\Rev\\scholar_record\\REV_SCHOLAR_RECORD.v1.md); Revelation 12:7–12 (lines 9072-9494 of SP\\Rev\\scholar_record\\REV_SCHOLAR_RECORD.v1.md); Revelation 20:11–15 (lines 17524-17659 of SP\\Rev\\scholar_record\\REV_SCHOLAR_RECORD.v1.md); Revelation 11:14 (lines 22977-23131 of SP\\Rev\\scholar_record\\REV_SCHOLAR_RECORD.v1.md); Revelation 17:1–6 (lines 23337-23518 of SP\\Rev\\scholar_record\\REV_SCHOLAR_RECORD.v1.md)"
+  }
+ },
+ "lane_fill_basis": {
+  "ITEM20_UNITS line ranges": "measured in REV_SCHOLAR_RECORD.v1.md 5b5f950bcd45: each unit's one entry in section 3, heading to the line before the next heading",
+  "SCHOLAR_LICENCE_LINES": "measured: '## 8. Licence and attribution' at line 31208, '## 9.' at 31234",
+  "CLOSE_TOOL_LINES": "measured in campaign/_close_book.py 26316e7c3d64: lane_map_of 356, carrier_gates 364-399, gate_item 400, due_at_close 406-411, lane_gates 452-532, receipt 840-922 (its two receipt gates end at 922)",
+  "OLD_SCHOLAR_RECORD": "the .pre_ copy replace_exact kept when the record was regenerated; sha256 measured d47124951aa1e7ae...",
+  "ITEM_FORM": "measured on Rev/close/dry_report_a3_landed/gates.json: one lane wrote integers, the other 'item N'; only the item-20 entry, typed in words, was left untyped",
+  "ledger ranges": "measured in ERROR_PATTERN_LEDGER.v1.md effb9fef8872: OW-42 heading at 3974; OW-44 heading at 4132, next heading (OW-48) at 4165",
+  "ruling": "a4.per_lane_fill of the boss ruling; OWN_EARLIER_DIR is the directory the suffix-aware landing tool installed each lane's a3 files in"
+ },
+ "lane_pins": {
+  "A": [
+   [
+    "Rev/merged_close/lane_a_e3/final_message.md",
+    "READ, read-only, through scripts of yours",
+    "your own earlier final_message.md, as landed (lane A, a3)"
+   ],
+   [
+    "Rev/merged_close/lane_a_e3/postcheck.json",
+    "READ, read-only, through scripts of yours",
+    "your own earlier postcheck.json, as landed (lane A, a3)"
+   ],
+   [
+    "Rev/merged_close/lane_a_e3/final_check.json",
+    "READ, read-only, through scripts of yours",
+    "your own earlier final_check.json, as landed (lane A, a3)"
+   ],
+   [
+    "Rev/merged_close/lane_a_e3/items_20_23.json",
+    "READ, read-only, through scripts of yours",
+    "your own earlier items_20_23.json, as landed (lane A, a3)"
+   ],
+   [
+    "Rev/merged_close/lane_a_e3/named_questions.json",
+    "READ, read-only, through scripts of yours",
+    "your own earlier named_questions.json, as landed (lane A, a3)"
+   ],
+   [
+    "Rev/merged_close/lane_a_e3/lane_meta.json",
+    "READ, read-only, through scripts of yours",
+    "your own earlier lane_meta.json, as landed (lane A, a3)"
+   ]
+  ],
+  "B": [
+   [
+    "Rev/merged_close/lane_b_e3/final_message.md",
+    "READ, read-only, through scripts of yours",
+    "your own earlier final_message.md, as landed (lane B, a3)"
+   ],
+   [
+    "Rev/merged_close/lane_b_e3/postcheck.json",
+    "READ, read-only, through scripts of yours",
+    "your own earlier postcheck.json, as landed (lane B, a3)"
+   ],
+   [
+    "Rev/merged_close/lane_b_e3/final_check.json",
+    "READ, read-only, through scripts of yours",
+    "your own earlier final_check.json, as landed (lane B, a3)"
+   ],
+   [
+    "Rev/merged_close/lane_b_e3/items_20_23.json",
+    "READ, read-only, through scripts of yours",
+    "your own earlier items_20_23.json, as landed (lane B, a3)"
+   ],
+   [
+    "Rev/merged_close/lane_b_e3/named_questions.json",
+    "READ, read-only, through scripts of yours",
+    "your own earlier named_questions.json, as landed (lane B, a3)"
+   ],
+   [
+    "Rev/merged_close/lane_b_e3/lane_meta.json",
+    "READ, read-only, through scripts of yours",
+    "your own earlier lane_meta.json, as landed (lane B, a3)"
+   ]
+  ]
+ }
+}

@@ -1,0 +1,11 @@
+--- campaign/close_kit/make_merged_lanes.py (installed)
++++ campaign/close_kit/make_merged_lanes.py (patched)
+@@ -128,7 +128,7 @@
+         tab["lanes"][lane] = {"attempt": attempt, "review_lane": "close_" + lane, "out_dir": "%s_close_%s" % (p["attempt_prefix"], lane),
+                               "brief": "BRIEF_" + lane, "deliverable": lane + "_result.json", "keys": KEYS, "verdict_key": "verdict",
+                               "verdicts": ["delivered", "delivered_with_gaps"],
+-                              "role": "blind merged-verdict close grader, lane %s (postcheck, final check, items 20-23, named questions), on Opus as a recorded grader_fallback (OW-25). Changes no file of the book. Writes in OUT only" % L,
++                              "role": (p.get("lane_roles") or {}).get(L) or "blind merged-verdict close grader, lane %s (postcheck, final check, items 20-23, named questions), on Opus as a recorded grader_fallback (OW-25). Changes no file of the book. Writes in OUT only" % L,
+                               "catcher": "the close tool's lane gates; the other blind lane; the campaign-end review, deferred under OW-28"}
+         fill = {"BOOK": B, "ROW_COUNT": str(len(rows)), "MANDATORY_ROWS": ", ".join(mandatory), "EXTRA_ROWS": ", ".join(extras[L]),
+                 "ITEM20_UNITS": "; ".join(unit[L]), "ITEM21": p["item21"], "ITEM22_IDS": ", ".join(atlas[L]), "ITEM23_TAIL": p["item23_tail"],

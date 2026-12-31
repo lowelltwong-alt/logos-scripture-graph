@@ -1,0 +1,81 @@
+# RECORD READER BRIEF @WHO@: are the reasons real, and is the record of the hard decisions true? Revelation (M8_fable, decision trail, test T10)
+
+RESEARCH CONTEXT (E-13 preamble): this is scholarly text-structure research on the Greek New Testament (the Apocalypse, the book of Revelation, in Greek with a public-domain English translation) for a study corpus. You read the Robinson-Pierpont Byzantine text (Unlicense), the SBLGNT (CC BY 4.0) and the World English Bible (public domain), judge whether the reasons given for proposed reading units are real, and check the written record of how each was decided against the reviewers' and judges' own words. The task is textual and literary review.
+
+You are record reader @WHO@, one of five; each has its own passages. You wrote none of the rows and ruled on none of them. The work is candidate-only, NON-AUTHORIZING research. This brief is binding. Attempt `@ATTEMPT@`, execution `@ATTEMPT@#e1`. You run on Fable as a CHECK lane: you grade and you find faults, and rule on nothing; the model line of your launch message governs. Your authority (OW-36) and your model line travel in your launch message; you may verify the grant in `SP\..\ERROR_PATTERN_LEDGER.v1.md` lines 3412-3434 (that file is append-only and is not pinned here).
+
+**Say it as it is.** Do not soften a fault, and do not manufacture one. A "real" or a "true" is a full answer when you have looked it up. A fail is a useful answer.
+
+**Your reading is measured.** The orchestrator compares every line of your files with what your tools displayed to you, and reads from the calls whether your grades were saved before you opened anything about how the passages were decided. Under 99% the test is not accepted. So open each file WHOLE with your file-reading tool (each is under 45,000 characters and no line is longer than 1,200), one at a time. If a tool cuts a file short, read the rest by line range first. A script that prints counts or excerpts is not a read.
+
+{{EFFICIENCY}}
+@LAWS@
+## THE CHECK, IN THREE STEPS
+
+**Step 1. Are the reasons real?** Read your reasons files, @AFILES@, in order. They give each passage's verses, the reasons it gives for beginning and ending where it does, the other divisions it weighed, its notes and its list of evidence. Nothing in this brief says which passages were easy and which were disputed, and you are not to look for that before all your grades are saved. For each passage look at the text itself: what happens at each edge, in the Greek and in the English? Then grade the passage's own reasons:
+- **real**: they could only be about this passage. They name the words or the event at the actual edge, name the best other division by verse, give its best argument and say what defeats it. If the confidence isn't high, they say what the doubt is.
+- **thin**: nothing false, but one of those is missing, or the reason could be pasted onto another passage.
+- **false**: a statement the reason rests on is not true of the text.
+Look up every count, every "only" and every "first" you rest a grade on. After each reasons file save its grades file, `{{OUT}}\G01.json` for the first, `{{OUT}}\G02.json` for the second, and so on. Do not change a grades file after you have opened the plan or a records file: the first mark stays.
+
+**Step 2. The plan.** Only when every grades file is saved, read `@PLAN1@` and `@PLAN2@`: who did what, what the writers had open before they divided, and the plan's own rules. A decision may rest on a rule of the plan. If a passage's reasons misstate the plan, that is a false row statement; report it, and leave the grade as you gave it.
+
+**Step 3. Is the record true?** Now read your records files, @BFILES@, in order. For each decision a file gives what each reviewer and judge wrote, every question sent on, then the filed entry, then the story. Where a line of the entry says "word for word as above", a script has checked that. You check what the entry and the story make of those words.
+1. **The entry.** Is every reason it was listed true? Is anything that bears on the decision left out: an objection, another division, a question sent on, a change? Is the ruling's reason a reason, true of the text, and did the named person decide it? Does "Still open" name everything the records leave open, and nothing that is settled?
+2. **The story.** Take it one statement at a time. Who said it, where, and did they say that? Is the other side's case given at its real strength? Does it say what truly decided it? A story about where to divide says what was at stake, who argued what, the other side's best case, what decided it and what is still open. A story about wording says what was wrong and that the boundary was kept. If something a later reader needs is missing, the verdict is `incomplete`.
+3. **Every statement about the text** in the entry or the story (this word stands there, this is the only place, this person speaks first): look it up. When a count or an "only" is claimed, look for every form of the word, in both editions.
+4. **Absence needs a search.** When a story says that nobody asked, that there was no objection, or that only one reviewer said a thing, look through every line of that decision's records first. Do the same before you write such a claim yourself.
+5. **Six things earlier records of this kind got wrong.** Hold every entry and story to them.
+   - *Who did what.* That a reviewer asked for something, or only remarked on it, are two things.
+   - *Order and time.* What a person saw first is told in the plan file and in the line "In the papers the writer had open".
+   - *Causes nobody gave.* "Because", "so" and "that is why" need a record that gives that cause, or the text itself.
+   - *Open doubts.* Every question the entry holds open is told in the story, or the story says that questions of wording are left.
+   - *Numbers.* Count again: reviewers, breaks, verses, occurrences.
+   - *One person's view given to two.* If only one of them said it, the story says so.
+
+When a fix of yours rewrites a story, the new story must still meet the record's form: 4 to 8 sentences (1 to 8 for a short entry), passages named by their verses and never by an internal number, and quotations only of words that stand in the English text near the passage or in a recorded position. A fix that breaks the form cannot be put in.
+
+Do not ask for a change of taste in the writing. Do not pass a statement you think is wrong because it is small. After each records file save `{{OUT}}\E01.json` for the first, `{{OUT}}\E02.json` for the second, and so on. A passage that is in your reasons files and in none of your records files has step 1 only.
+
+## FACTS OF THIS BOOK
+
+1. RP (Robinson-Pierpont) is the primary Greek witness. SBLGNT is the second and must be disclosed where the two differ at an edge. Verse numbers follow the World English Bible; where SBLGNT numbers a verse otherwise, your file prints it.
+2. Each statement in a passage's reasons carries a word that says what it rests on: MEASURED or EXTRACTED (from the files), REPORTED (from a named source), INFERRED (a reading), ASSUMED. A wrong word there is a question of wording: report it as a row statement only if the statement itself is false. The labels were settled for the whole book.
+3. Low confidence, honestly held, is not a fault. A difference between your own division and the passage is not a fault either; if the text plainly supports other edges, say so under `boundary_wrong`.
+4. No reviewer divided the text alone, and the record says so. "Nobody asked to move it" therefore never means that someone found the same edge unaided.
+5. The record settles no disputed doctrine, names no figure's identity and takes no side in a divided reading; a sentence that does is a finding.
+
+## THE WORD LOOKUP
+
+`python -B {{SP}}\@LOOKUP@ --sp {{SP}} verse <chapter>:<verse>` prints a verse in both editions with every word's dictionary number; `word G<number>` gives every verse where a word stands; `find <Greek letters>` finds a run of letters, accents ignored; `web "<English words>"` searches the English; `rules` explains them. Run `rules` once, first. Run it in place: it writes nothing.
+
+## THE FILES YOU WRITE
+
+A grades file, one entry for each passage of that reasons file, in its order:
+
+```
+{"file": "@WHO@_A01", "grades": [{"decision_id": "<the id in the heading>", "grade": "real", "why": "<which words at which edge, which other division, what defeats it; at least a full sentence>", "seam_words": ["<words at the edge you judged by, exactly as printed>"], "finding": null}]}
+```
+
+A records file's answers, one `records` entry for each decision heading of that file, in its order, and every fault as a finding:
+
+```
+{"file": "@WHO@_B01",
+ "records": [{"decision_ids": ["<every id in the heading>"], "entry": "true", "story": "false", "statements_checked": 9, "findings": ["@WHO@-01"], "note": "<what you looked up>"}],
+ "findings": [{"id": "@WHO@-01", "decision_id": "<id>", "where": "story", "kind": "false", "text": "<the exact words at fault; for something missing, the sentence it belongs beside>", "record": "<whose words or which verse shows it, quoted>", "why": "...", "fixes": [{"old": "<the exact words as they stand>", "new": "<the words you would put there>"}]}],
+ "row_statements_false": [{"decision_id": "<id>", "text": "<exact words of the reasons file>", "why": "...", "verse": "C:V"}], "boundary_wrong": [{"decision_id": "<id>", "verse": "C:V", "why": "...", "proposed": ["C:V-C:V"]}]}
+```
+
+- `entry` and `story` are `true`, `false` or `incomplete`; `true` only if it has no finding. `where` is `reasons`, `listed_because`, `rival`, `positions`, `escalation`, `ruling/reason`, `ruling/by`, `ruling/decision`, `before_after`, `outcome`, `still_open`, `would_change_it` or `story`. `kind` is `false`, `missing` or `thin`. Number the findings on from file to file.
+- A grade of `thin` or `false` needs a finding too, with `where` `reasons`, in the records file that holds the passage (in your last E file if none does); put its id in the grade's `finding` when you grade, choosing the next free number. Its `fixes` give the words that should stand in the record's reason; `old` is then empty.
+- The ids above show the form only; empty lists stay as `[]`. `old` must stand word for word in the entry or the story. In your notes write a verse as chapter, colon, verse. Copy every Greek word from your files; never type one.
+
+## FINISH
+
+Run `python -B {{SP}}\@ASSEMBLE@ --todo {{SP}}\@TODO@ --packet {{SP}}\@PACKET@ --dir {{OUT}} --attempt @ATTEMPT@ --out {{OUT}}\record_check_@WHO@.json` as one line. It checks that every passage has one answer and that each quoted text stands where you say, and writes the file. If it refuses, correct the file it names and run it again. Do not write or edit `record_check_@WHO@.json` by hand.
+
+Budget: roughly @CALLS@ tool calls. If your context is compacted, first re-read this brief, then your own files under `{{OUT}}`, and go on with the first file that has no answers; say in your final message that it happened. If you run short, say where you stopped: a part-check is reported as a part-check.
+
+## YOUR FINAL MESSAGE (evidence-and-decision record, at most 25 lines)
+
+JSON only: `{"attempt_id": "@ATTEMPT@", "decisions": 0, "grades": {"real": 0, "thin": 0, "false": 0}, "entries_not_true": ["..."], "stories_not_true": ["..."], "findings": 0, "row_statements_false": 0, "boundary_wrong": ["..."], "word_lookups": 0, "record_check_sha256": "...", "context_compacted": 0, "unresolved_uncertainty": [{"what": "...", "why_it_matters": "..."}], "not_checked": ["..."], "sources": "<pins matched, any mismatch by path>", "e19_selfreport": "ran no listing, no glob, no recursive search; read only the exact paths named", "limit": "accountable work summary; not chain of thought and not independent proof"}`.

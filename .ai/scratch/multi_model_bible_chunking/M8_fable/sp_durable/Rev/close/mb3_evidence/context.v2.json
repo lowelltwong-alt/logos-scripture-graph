@@ -1,0 +1,642 @@
+{
+ "what": "Copied word for word by script from the files under 'sources'. Nothing here is a judgement except 'routed_item_candidates', which is the coordinator's word search and rules on nothing.",
+ "task_text": {
+  "named_questions_lines_85_112": "  `evidence_from_this_book` claims, and at least two of the adjudicator's `evidence_checks`, against the files that would show\n  them false. Is each REJECT reasoned? Does the adjudicated file say exactly what the adjudication says\n  (`gen_proposals_adjudicated.py --check`)? {{ITEM23_TAIL}}\n\n**Named questions (`named_questions.json`).** A JSON object with one key per id below, each `{answer, evidence, tier, class}`. `tier`\nis one of MEASURED, EXTRACTED, TRANSCRIBED, REPORTED, INFERRED, ASSUMED, UNAVAILABLE: name the tier you actually hold. `class`\nis `close_blocker`, `disclosed_residual`, `debt_after_close` or `resolved`.\n\n- **NQ-1 the unruled pairs.** The atlas marks linked pairs `possible_inconsistency_unruled`. Find every such pair by script. For\n  each, read both rows in the corpus. Is there an inconsistency a reader of the rows would be misled by?\n- **NQ-2 licence wording.** What does the scholar record say about the licences or terms of the source texts? Is each such\n  statement supported by a pinned file, and at what tier?\n- **NQ-3 the adjudication.** One adjudicator ruled, on the same model family as the proposer. Does any adopted proposal depend on\n  a rejected or deferred one? Does any adopted text rest on a citation that does not hold?\n- **NQ-4 the shared files.** At `--close` the close tool appends to files shared across books (read its dry report for the list).\n  Under the close gate's item 15 and its addenda, whose act is each append?\n- **NQ-5 the completion receipt's wording.** Read the text the close tool will write into the completion receipt about what\n  happens after this close and which directive it cites. Is it accurate against the close gate's addenda?\n- **NQ-6 the dry report.** List every unmet gate of your dry report. Which, if any, is neither about this pair of lanes nor an\n  owner's choice?\n{{BOOK_QUESTIONS}}\n\n**Your read order.** {{READ_ORDER}}\n\n**`lane_meta.json`:** {{LANE_META}}\n\n**`final_message.md`:** at most 40 lines: the three verdicts, every high or medium residual, every named question you class\n`close_blocker`, and your limits.",
+  "close_act_lines_140_148": "the late changes touched. Read each whole, with the row before it and the row after it. Say whether the repair did what its ruling\nordered, whether the new text is true, and whether a neighbour now disagrees with it.\n\n**J3 (gate items {{DUE_ITEMS}}).** These fall due at the close act. Say for each what the files you may read already show, and what only the\norchestrator can supply. Do not grade an item MET on a promise.\n\n**J4 (routed items).** An item in `fable_end_review\\routed_items.v1.jsonl` is a question for the campaign-end review, not a hold. Report one\nonly if it states a factual byte error that still stands in the corpus.\n",
+  "answer_types_lines_180_196": "- NQ-15: hash `close\\reviewed_book_joined.v1.jsonl` and compare with the source digest the crosswalk records. Do all 95 entries still resolve?\n\n**RD-5. Rows not yet read whole at this close.** Read whole these rows, which no lane of this close has read whole: {{READ_ROWS}}. Test each as Verdict 1 orders, by script extract of its span from the witnesses, and give each its own line in `rows_read`: what you tested on that row and what you found on it. Say of each finding whether it is a factual byte error (a quotation that is not in its witness, a wrong verse reference, a wrong count) or a matter of tier or wording.\n\n**RD-6. The close tool's rule on your files.** It is a rule of form. It never tells you what to find.\n\n- In `close_gate_assessment` every entry has `met` `true` or `false`. An entry with `met: false` carries in `type` exactly one of three strings and nothing more:\n  - `DEFERRED_OW28_FABLE_END_REVIEW`: the campaign-end architect review that OW-28 deferred;\n  - `OWED_TRANSCRIPT_AUDIT`: the stage-1 transcript audit;\n  - `DUE_AT_CLOSE_ACT`: allowed only on items 1, 14, 16, 18, 19 and 25, and only where what is missing is what the orchestrator supplies at the close act.\n  Each of the first two strings must stand on at least one unmet entry, and never on a met one. Say what is missing in `evidence`, in your own words.\n- {{ITEM_FORM}}\n- If on your evidence some OTHER item is not met, record it `met: false` with a `type` in your own words. The close tool will then refuse, and that is the correct result. Never bend a finding to fit a string.\n- Two things are not entries to grade unmet: the tool's own run condition (it writes only when every gate is met), and the owner's choices `--acf` and `--next-book`.\n- In `named_questions.json` use exactly the sixteen keys of the a3 task, each a JSON object with a non-empty string `answer` at its top level, and `evidence`, `tier`, `class`. No other key begins with `NQ`.\n\n| key | question |"
+ },
+ "gate_item_1_text": "1. **RETRO LF-SUPPORT AUDIT (the B-8 lane, applied backward).** The lane exists because\n   Isaiah's audit found 19/31 sampled LF-supported rows defective (~12/31 LF-attributable,\n   1 high). Books closed BEFORE the lane existed never had it:\n   - REQUIRED SCOPE: the 22 pre-Isaiah books — Gen, Exod, Lev, Num, Deut, Josh, Judg,\n     Ruth, 1Sam, 2Sam, 1Kgs, 2Kgs, 1Chr, 2Chr, Ezra, Neh, Esth, Job, Ps, Prov, Eccl, Song.\n   - Per book: rebuild the LF-support frame from that book's primary packets\n     (sp_durable/<book>/reviews or the durable review record), draw a deterministic\n     sample at a size sustaining a reliability statement (Isa precedent: every 5th of\n     the id-sorted frame, ~20%), audit each sampled row AS SHIPPED in\n     book_chunks/<book>/chunks.jsonl with the OL-grade adversarial lens, and report the\n     defect rate as a digit with its object named. File per-book packets + one campaign\n     roll-up.\n   - Books Isa..Rev carry the lane by default at close; verify each book's receipt\n     records its digits — any book that slipped joins the retro scope.\n   - Findings feed a remediation docket for owner triage; no silent fixes.\n2. **STANDING RE-SCAN QUEUE (ERROR_PATTERN_LEDGER.v1.md).** Run the deterministic sweeps\n   over every completed book's chunks.jsonl: normalize dry-run reading the fixed COUNT",
+ "unmet_gates_in_the_lanes_view": [
+  {
+   "gate": "no parameter is PENDING (every pin measured from disk)",
+   "met": false,
+   "status": "UNMET",
+   "detail": "['CLOSE_EVIDENCE_PIN', 'NEXT_BOOK_EXPECTED']"
+  },
+  {
+   "gate": "close evidence pinned, holding a value for every item due at the close act, none UNAVAILABLE",
+   "met": false,
+   "status": "UNMET",
+   "detail": "{'pinned': False, 'missing': [1, 14, 16, 18, 19, 25]}"
+  },
+  {
+   "gate": "--next-book given and valid (the next open book in the OW-36 order)",
+   "met": false,
+   "status": "UNMET",
+   "detail": "None"
+  }
+ ],
+ "second_boss_ruling_on_the_a3_pair": {
+  "ruling": "A4_AFTER_FIXES",
+  "ruling_reason": "The rows are fit to assemble by both blind lanes, for the second time, and no factual byte error stands in any row. The book cannot close on a3: its receipt would say that both lanes ran on one fallback model, which is untrue, and its scholar record prints 16 wrong counts, 74 wrong passage labels and 6 false sentences. Lane B was right to refuse, and lane A's pass does not outweigh a measure. Every defect is in a derived record or in wording that a carrier supplies; each has an exact fix and a measured result to show, and none needs a row to change. So the fixes are made, and a4, the last pair, confirms them blind. Nothing here weakens a gate.",
+  "item_1": [
+   {
+    "A3": "met, on its own 10 of 10 sample",
+    "B3": "unmet, DUE_AT_CLOSE_ACT",
+    "boss": "Either is allowed by the tool's rule. Both lanes found 10 of 10 sampled rows supported; what is missing is the orchestrator's close evidence."
+   }
+  ],
+  "eight_questions": {
+   "NQ-2": {
+    "A3": "debt_after_close",
+    "B3": "disclosed_residual",
+    "boss": "debt_after_close: the WEB term is to be confirmed before publication (item N1)."
+   },
+   "NQ-3": {
+    "A3": "resolved",
+    "B3": "disclosed_residual",
+    "boss": "disclosed_residual: Rev-P05's 17 stands in v11 and is disclosed there (REV-FE-ORCH-17)."
+   },
+   "NQ-4": {
+    "A3": "disclosed_residual",
+    "B3": "resolved",
+    "boss": "disclosed_residual: README line 5 (ruling a1's item A/F2)."
+   },
+   "NQ-6": {
+    "A3": "close_blocker",
+    "B3": "close_blocker",
+    "boss": "Agree: only the close-act evidence is neither the pair's nor the owner's. It is DUE_AT_CLOSE_ACT, not a finding on the book."
+   },
+   "NQ-8": {
+    "A3": "disclosed_residual",
+    "B3": "resolved",
+    "boss": "disclosed_residual: neither lane re-counted the first class ruling's 1040 statements on the rows; both measured the 85 follow-up changes and the 157 late changes."
+   },
+   "NQ-9": {
+    "A3": "disclosed_residual",
+    "B3": "resolved",
+    "boss": "disclosed_residual: the lens side is UNAVAILABLE to both, and W5-004's index line lacks a trail entry (item N5)."
+   },
+   "NQ-13": {
+    "A3": "disclosed_residual",
+    "B3": "resolved",
+    "boss": "disclosed_residual: each lane left J2 rows unread whole; between them all 84 are covered, as built."
+   },
+   "NQ-16": {
+    "A3": "disclosed_residual",
+    "B3": "debt_after_close",
+    "boss": "debt_after_close: nothing is lost or doubled among the 284. Ruling a1's ten new items are not among them (BOSS/3, DF-5)."
+   }
+  }
+ },
+ "routed_item_candidates": {
+  "A: W8-011 (PANTOKRATOR title wording)": [
+   "REV-FE-PB-W8-12"
+  ],
+  "A: W10-009 (SEAL_ERCHOU family name)": [
+   "REV-FE-BOSS-01"
+  ],
+  "A: W4-005 (quotation placed as the end of 6:8)": [
+   "REV-FE-WBF-02"
+  ],
+  "A: BOOK class (confidence grade not tied to a sentence)": [
+   "REV-FE-BOSS-07"
+  ],
+  "A and B: v11's dated count of 284": [
+   "none found naming the count itself; REV-FE-BOSS-06 is another v11 figure"
+  ],
+  "B: 56 rows, MEASURED names a writer script": [
+   "REV-FE-ORCH-17"
+  ],
+  "B: W1-006 stale 'No morphology layer is staged'": [
+   "REV-FE-ORCH-16"
+  ],
+  "B: W10-002 truncated end quotation 21:21": [
+   "REV-FE-BOSS-05",
+   "REV-FE-ORCH-06"
+  ],
+  "B: W5-008 edge wording 9:12": [
+   "REV-FE-ORCH-06 (same class; check whether it names this row)"
+  ],
+  "B: scholar record section 8, WEB term": [
+   "REV-FE-BOSS-10"
+  ],
+  "B: scholar record, private-term replacement garbles order ids": [
+   "REV-FE-BOSS-09"
+  ],
+  "A: W5-010 rival without its reason; B: W6-007 tier label; B: v11 lacks two things": [
+   "not settled by the search"
+  ]
+ },
+ "routed_items_whole": {
+  "REV-FE-PB-W8-12": {
+   "id": "REV-FE-PB-W8-12",
+   "book": "Rev",
+   "from": "rev_review_pb_w8_a1#e1",
+   "ruling": "Rev/review/landed/ruling_PB_W8.json",
+   "verses": "19:5-19:8",
+   "verses_from": "the row its finding names",
+   "source": {
+    "path": "Rev/review/landed/ruling_PB_W8.json",
+    "sha256": "74005acf7a02b245db8f4907fde3a19873e3b795227ac4986240afc63b0c2528",
+    "list": "for_fable_end_review",
+    "position": 12
+   },
+   "what": "W8-011 lists the signal 'PANTOKRATOR_TITLE 19:6 (SBLGNT, not RP)'. The label reports the inventory correctly: rev_device_inventory.json gives the three-word title sequence at 19:6 for SBLGNT only, because RP prints a possessive between its words (rp:Rev.19.6:23, P-1GP, with no twin). The lens's concern is that the bare label can be read as RP lacking the title at 19:6.",
+   "why": "The label states no false fact, and rewording it changes none, so OW-40 sends it to the end review and not to a correction. Correction 15 now tells the reader that the possessive at 19:6 is RP's and that Rev_sbl.txt prints none there. No edge rests on the signal. L2 raised nothing here.",
+   "status": "open",
+   "tier": "TRANSCRIBED",
+   "finding": "L2O-W8-010",
+   "lens": "L2O",
+   "what_would_settle_it": "A class ruling on how a signal should label a family pair that stands in one edition only (the inventory's own constant is PANTOKRATOR_TITLE_SBL_ONLY_PAIRS), applied to every such signal in the book.",
+   "later_rulings": [
+    {
+     "about": "the seam 19:4/19:5",
+     "by": "the judge of the whole book (claude-fable-5-2)",
+     "decision": "The seam stands, medium_low, at its lower edge."
+    },
+    {
+     "about": "strongest_rejected_alternative",
+     "by": "a later judge; correction C15",
+     "decision": "wording corrected"
+    }
+   ],
+   "decision_ids": [
+    "W8-011"
+   ],
+   "fields_changed_since": [
+    "W8-011 strongest_rejected_alternative"
+   ]
+  },
+  "REV-FE-BOSS-01": {
+   "id": "REV-FE-BOSS-01",
+   "book": "Rev",
+   "from": "the Fable boss ruling on the merged close",
+   "ruling": "none: sent to the end review by the boss ruling",
+   "verses": "22:16-22:17; 22:18-22:20",
+   "verses_from": "the item's own words",
+   "source": {
+    "path": "Rev/merged_close/boss_mb2_e1/ruling.json",
+    "sha256": "3547bcd23915e337cf6e0b62b0e30ac75eeb90ce1b8ef7e298701fe64574b736",
+    "list": "end_review_items",
+    "position": 9
+   },
+   "what": "W10-008 and W10-009 list the signal SEAL_ERCHOU at 22:17 and 22:20. The inventory family is named for the seals, but its pattern is the bare imperative 'Come', which also stands at 6:1, 6:3, 6:5, 6:7. No seal stands at 22:17 or 22:20. Should the label say what stands in the verse, and should the inventory family be renamed for later books?",
+   "why": "A family name that says more than its pattern (OW-18). No seam rests on it. From lane A's postcheck; measured by the boss.",
+   "status": "open",
+   "tier": "TRANSCRIBED",
+   "holds": "A/R2",
+   "carried_from": "Rev/merged_close/boss_mb_e1/ruling.json, item A/R2, text unchanged",
+   "decision_ids": [
+    "W10-008",
+    "W10-009"
+   ]
+  },
+  "REV-FE-WBF-02": {
+   "id": "REV-FE-WBF-02",
+   "book": "Rev",
+   "from": "rev_review_wbf_a1#e1",
+   "ruling": "Rev/review/coverage/confirm_WBF.json",
+   "verses": "6:9-6:11",
+   "verses_from": "the item's own words",
+   "source": {
+    "path": "Rev/review/coverage/confirm_WBF.json",
+    "sha256": "e1d909abb22fd3aea0e43e9c612c58a6c1b5357bf8a79b4d7ea5e53047302926",
+    "list": "for_end_review",
+    "position": 2
+   },
+   "what": "In boundary_rationale the first sentence says the fourth rider's grant 'ends 6:8' and quotes four words that stand in the middle of the last sentence of 6:8; in Rev_rp.txt that sentence goes on after them with the means of killing. The wording is unchanged from BEFORE apart from the side word, and it stands under EXTRACTED.",
+   "why": "The quoted words are not where the verse or the grant ends, so 'ends' is not a file fact as written. It is outside the changed words and I correct nothing; it bears on no edge, since the onset at 6:9 rests on the seal formula.",
+   "status": "open",
+   "tier": "TRANSCRIBED",
+   "decision_ids": [
+    "W4-005"
+   ],
+   "fields_changed_since": [
+    "W4-005 boundary_rationale",
+    "W4-005 boundary_evidence_refs"
+   ]
+  },
+  "REV-FE-BOSS-07": {
+   "id": "REV-FE-BOSS-07",
+   "book": "Rev",
+   "from": "the Fable boss ruling on the merged close",
+   "ruling": "none: sent to the end review by the boss ruling",
+   "verses": "whole book",
+   "verses_from": "the item's own words",
+   "source": {
+    "path": "Rev/merged_close/boss_mb2_e1/ruling.json",
+    "sha256": "3547bcd23915e337cf6e0b62b0e30ac75eeb90ce1b8ef7e298701fe64574b736",
+    "list": "end_review_items",
+    "position": 15
+   },
+   "what": "In 54 of the 95 rows (lane A's word search, a heuristic) no sentence of boundary_rationale, device_notes or strongest_rejected_alternative names the confidence grade and gives its reason. In the four such rows lane A read whole (W5-009, W5-010, W5-013, W5-014) the grounds are present and are not joined to the grade. Should each row say in a sentence why it holds its grade? Lane A's re-check withdrew the count: a second word search gives 80 rows, so neither 54 nor 80 is a measure of the class. Rows W6-003, W8-006 and W8-010, read whole at the re-check, fall in it.",
+   "why": "A wording class across parts W1, W2, W4-W8; no edge is affected.",
+   "status": "open",
+   "tier": "TRANSCRIBED",
+   "holds": "A/R4",
+   "amends": "Rev/merged_close/boss_mb_e1/ruling.json, item A/R4",
+   "decision_ids": []
+  },
+  "REV-FE-ORCH-17": {
+   "id": "REV-FE-ORCH-17",
+   "book": "Rev",
+   "from": "orchestrator",
+   "ruling": "the coordinator's answer of 2026-12-22T07:37Z to questions_for_orchestrator/Rev_2026-12-22T074000Z.md: \"Q2 measure count, ORCH-17 + v11 tail, no re-tier (OW-40, not a Lowell question)\"; ORCHESTRATOR_RULINGS.md, 2026-12-22T07:37Z: \"P05 binds later books from v11\"",
+   "verses": "",
+   "verses_from": "the item's own words",
+   "source": {
+    "path": "Rev/fable_end_review/orchestrator_items.json",
+    "sha256": "31ee158b866e3711c8d6266b69878cac6be229c084c0a2f63e5715f017f16eff",
+    "list": "whole file",
+    "position": 17
+   },
+   "what": "56 of the 95 final rows name, beside MEASURED, one or more of 15 scripts that are not among the landed outputs: build_w6.py, check_fix_w3.py, check_w3.py, dump3.py, fixup_w5_measure.py, gen_rows_w3.py, gen_w4_rows.py, m_w8.py, measure_w3.py, measure_w9.py, rev_lib.py, s07_lists.py, s4_measure.py, w10_measure.py, w5_measure.py. Their rows: W2-001, W2-002, W2-003, W2-004, W2-005, W2-006, W2-007, W2-008, W3-001, W3-002, W3-003, W4-001, W4-002, W4-003, W4-004, W4-005, W4-006, W4-007, W4-008, W4-009, W4-010, W4-011, W5-001, W5-002, W5-007, W6-001, W6-002, W6-003, W6-004, W6-006, W6-007, W8-001, W8-002, W8-003, W8-004, W8-005, W8-006, W8-007, W8-008, W8-009, W8-010, W8-011, W8-012, W9-001, W9-002, W9-003, W9-004, W9-005, W9-006, W9-007, W10-001, W10-003, W10-004, W10-005, W10-006, W10-009. The rows name 16 scripts in all; the sixteenth, cap_sweep.py, is a landed output. Copies of all 15 are kept in the book's folder, under Rev/writer_measures/, Rev/decision_trail/lane_scripts/ and (rev_lib.py) Rev/tools/. The proposer and the adjudicator counted 17 names: the seventeenth, 'nm_w8.py', is the escaped line break before 'm_w8.py' in two rows' JSON, read as part of the name, and no file of that name exists. Rev-P05 binds the books chunked under method v11 and later; Revelation's rows are not re-tiered (OW-40).",
+   "why": "A reader of these rows meets MEASURED beside a script that was not delivered with the rows. The end review decides how the published record states it.",
+   "count": 56,
+   "found_by": "Rev/close/landed/D3_e1/method_change_proposals.Rev.candidate.jsonl, Rev-P05 (sha256 f268fde38e23), and Rev/review/D5_result.json, unresolved_uncertainty[2]; counted by the orchestrator's script over every string field of the 95 final rows (Rev/rows_v1_final.jsonl, sha256 48d84041839a) against the landed-outputs manifest Rev/close/rev_landed_outputs_manifest.v1.json (sha256 57325f7b7bd8)",
+   "status": "open",
+   "tier": "MEASURED: the names, the rows that name them, the landed-outputs check and the copies kept; REPORTED: the proposer's and the adjudicator's figure of 17, explained here",
+   "decision_ids": []
+  },
+  "REV-FE-ORCH-16": {
+   "id": "REV-FE-ORCH-16",
+   "book": "Rev",
+   "from": "orchestrator",
+   "ruling": "the coordinator's answer of 2026-12-22T07:37Z to questions_for_orchestrator/Rev_2026-12-22T074000Z.md: \"Q1 keep row, v11 tail + ORCH-16\"",
+   "verses": "1:12-1:16",
+   "verses_from": "the item's own words",
+   "source": {
+    "path": "Rev/fable_end_review/orchestrator_items.json",
+    "sha256": "31ee158b866e3711c8d6266b69878cac6be229c084c0a2f63e5715f017f16eff",
+    "list": "whole file",
+    "position": 16
+   },
+   "what": "W1-006 (1:12-1:16): its boundary_rationale says 'No morphology layer is staged, so these grammatical labels are readings of the bytes (INFERRED).' That was true for its writer, whose brief (Rev/writer_lanes/BRIEF_W1.md) named no parsing input. It is not true now: a lemma and parsing layer for both Greek editions was installed after the writers had run, as Rev-P06's adopted text says. The row is kept as it is, as Romans' toolkit sentences were kept in method v10, and a boundary field is not changed after the readers' read (R184). Method v11's provenance tail states it.",
+   "why": "A reader of the row would take the sentence as a statement about the project now. The end review decides whether the published record carries a note on it.",
+   "count": 1,
+   "found_by": "Rev/close/landed/D5_e1/method_change_adjudications.Rev.v1.json (sha256 6b951665d7c8) and Rev/review/D5_result.json, unresolved_uncertainty[3] (the Fable adjudicator, rev_close_adjudicator_a1#e1); then the orchestrator's search of every field of the 95 final rows for 'morpholog', which found this one mention",
+   "status": "open",
+   "tier": "MEASURED: the sentence stands in W1-006's boundary_rationale and nowhere else in the rows, and the W1 writer brief names no parsing input; TRANSCRIBED: the row's words",
+   "decision_ids": [
+    "W1-006"
+   ]
+  },
+  "REV-FE-BOSS-05": {
+   "id": "REV-FE-BOSS-05",
+   "book": "Rev",
+   "from": "the Fable boss ruling on the merged close",
+   "ruling": "none: sent to the end review by the boss ruling",
+   "verses": "21:15-21:21",
+   "verses_from": "the item's own words",
+   "source": {
+    "path": "Rev/merged_close/boss_mb2_e1/ruling.json",
+    "sha256": "3547bcd23915e337cf6e0b62b0e30ac75eeb90ce1b8ef7e298701fe64574b736",
+    "list": "end_review_items",
+    "position": 13
+   },
+   "what": "W10-002 says '21:21 ends with the street' and quotes words after which the verse goes on (ὡς ὕελος διαυγής). The same class as REV-FE-ORCH-06, which does not name this row.",
+   "why": "Position wording under EXTRACTED; the quoted words do stand in the verse.",
+   "status": "open",
+   "tier": "TRANSCRIBED",
+   "holds": "B/R4",
+   "carried_from": "Rev/merged_close/boss_mb_e1/ruling.json, item B/R4, text unchanged",
+   "decision_ids": [
+    "W10-002"
+   ]
+  },
+  "REV-FE-ORCH-06": {
+   "id": "REV-FE-ORCH-06",
+   "book": "Rev",
+   "from": "orchestrator",
+   "ruling": "none: measured by the orchestrator",
+   "verses": "6:9-6:11, 8:8-8:9, 8:10-8:11, 9:13-9:21, 11:1-11:2, 11:3-11:6, 11:7-11:13, 12:7-12:12, 14:6-14:13, 14:17-14:20",
+   "verses_from": "the item's own words",
+   "source": {
+    "path": "Rev/fable_end_review/orchestrator_items.json",
+    "sha256": "31ee158b866e3711c8d6266b69878cac6be229c084c0a2f63e5715f017f16eff",
+    "list": "whole file",
+    "position": 6
+   },
+   "what": "These passages say what a verse or a scene closes on or ends with, and quote words that stand before the end of that verse.",
+   "why": "The quoted words belong to the closing clause, but they are not its last words, so a reader may take them for the end of the verse. No division rests on it. The fresh reader of the late changes raised it at 6:9-6:11 (confirm_WBF.json).",
+   "count": 10,
+   "found_by": "ends_check.py",
+   "status": "open",
+   "tier": "MEASURED count; the question is the orchestrator's",
+   "later_rulings": [
+    {
+     "about": "the boundary 6:8/6:9",
+     "by": "a second judge of part 4 (claude-fable-5-2), who saw the complete packets",
+     "decision": "holds"
+    },
+    {
+     "about": "the boundary 6:11/6:12",
+     "by": "a second judge of part 4 (claude-fable-5-2), who saw the complete packets",
+     "decision": "holds"
+    },
+    {
+     "about": "boundary_rationale",
+     "by": "a later judge; correction C2",
+     "decision": "wording corrected"
+    },
+    {
+     "about": "strongest_rejected_alternative",
+     "by": "a later judge; correction C3",
+     "decision": "wording corrected"
+    },
+    {
+     "about": "strongest_rejected_alternative",
+     "by": "a later judge; correction C4",
+     "decision": "wording corrected"
+    },
+    {
+     "about": "what would change this division",
+     "by": "the judge of the whole book (claude-fable-5-2)",
+     "decision": "The division stands; the judge calls it clear."
+    },
+    {
+     "about": "what would change this division",
+     "by": "the judge of the whole book (claude-fable-5-2)",
+     "decision": "The division stands; the judge calls it clear."
+    },
+    {
+     "about": "what would change this division",
+     "by": "the judge of the whole book (claude-fable-5-2)",
+     "decision": "The division stands; the judge calls it clear."
+    },
+    {
+     "about": "what would change this division",
+     "by": "the judge of the whole book (claude-fable-5-2)",
+     "decision": "The division stands; the judge calls it close."
+    },
+    {
+     "about": "what would change this division",
+     "by": "the judge of the whole book (claude-fable-5-2)",
+     "decision": "The division stands; the judge calls it close."
+    },
+    {
+     "about": "what would change this division",
+     "by": "the judge of the whole book (claude-fable-5-2)",
+     "decision": "The division stands; the judge calls it close."
+    },
+    {
+     "about": "what would change this division",
+     "by": "the judge of the whole book (claude-fable-5-2)",
+     "decision": "The division stands; the judge calls it fairly clear."
+    }
+   ],
+   "decision_ids": [
+    "W4-005",
+    "W5-003",
+    "W5-004",
+    "W5-008",
+    "W5-011",
+    "W5-012",
+    "W5-013",
+    "W6-003",
+    "W7-002",
+    "W7-004"
+   ]
+  },
+  "REV-FE-BOSS-10": {
+   "id": "REV-FE-BOSS-10",
+   "book": "Rev",
+   "from": "the Fable boss ruling on the merged close",
+   "ruling": "none: sent to the end review by the boss ruling",
+   "verses": "none (scholar record section 8)",
+   "verses_from": "the item's own words",
+   "source": {
+    "path": "Rev/merged_close/boss_mb2_e1/ruling.json",
+    "sha256": "3547bcd23915e337cf6e0b62b0e30ac75eeb90ce1b8ef7e298701fe64574b736",
+    "list": "end_review_items",
+    "position": 18
+   },
+   "what": "The scholar record states the Robinson-Pierpont and SBLGNT terms from the paragraph-mark layer, and for the English text says only that the book's files name the World English Bible and give no licence term. Confirm the WEB's terms against its own distribution and state them, with their source, before the record is published.",
+   "why": "Both merged-close lanes measured 0 occurrences of 'public domain' in seven of the book's files. Publication is the owner's act.",
+   "status": "open",
+   "tier": "TRANSCRIBED",
+   "holds": "B3/L1; NQ-2",
+   "decision_ids": []
+  },
+  "REV-FE-BOSS-09": {
+   "id": "REV-FE-BOSS-09",
+   "book": "Rev",
+   "from": "the Fable boss ruling on the merged close",
+   "ruling": "none: sent to the end review by the boss ruling",
+   "verses": "whole book (lane A read 22:21 and 6:1-2 whole)",
+   "verses_from": "the item's own words",
+   "source": {
+    "path": "Rev/merged_close/boss_mb2_e1/ruling.json",
+    "sha256": "3547bcd23915e337cf6e0b62b0e30ac75eeb90ce1b8ef7e298701fe64574b736",
+    "list": "end_review_items",
+    "position": 17
+   },
+   "what": "The scholar record prints 'Recorded changes to this entry in the revision logs: 0' on units that the late round changed (the line counts only the two re-draft logs); its replacement of private terms leaves broken phrases (for example 'the reading plan section 6 of the reading plan'); and each adjudication's reason is printed twice in a unit. Should the generator be mended? The line prints 0 on 1:8, 22:8-9 and 22:18-20 although adjudication corrections are printed above it; it counts only the two re-draft logs. In 22:8-9 and 22:18-20 the entry 'as now read' states conclusions from paragraph marks while the findings printed below say none is stated and that the question was left open.",
+   "why": "Wording of a generated record; reported by lane A from its reading, not measured by the boss.",
+   "status": "open",
+   "tier": "TRANSCRIBED",
+   "holds": "A/F5",
+   "amends": "Rev/merged_close/boss_mb_e1/ruling.json, item A/F5",
+   "decision_ids": [
+    "W4-001",
+    "W10-010"
+   ]
+  },
+  "REV-FE-BOSS-02": {
+   "id": "REV-FE-BOSS-02",
+   "book": "Rev",
+   "from": "the Fable boss ruling on the merged close",
+   "ruling": "none: sent to the end review by the boss ruling",
+   "verses": "none (item-22 README)",
+   "verses_from": "the item's own words",
+   "source": {
+    "path": "Rev/merged_close/boss_mb2_e1/ruling.json",
+    "sha256": "3547bcd23915e337cf6e0b62b0e30ac75eeb90ce1b8ef7e298701fe64574b736",
+    "list": "end_review_items",
+    "position": 10
+   },
+   "what": "deliverables/README.md says that merging into the shared atlas feed is the owner's act, and that the owner should compare field names before merging. Both merged-close lanes read the close gate's addenda (OW-29, OW-37 point 3) as giving the append to the orchestrator's close run with --acf item22. Which wording is right for this book?",
+   "why": "A sentence about authority, not a count; left as it is by the byte fix.",
+   "status": "open",
+   "tier": "TRANSCRIBED",
+   "holds": "A/F2",
+   "carried_from": "Rev/merged_close/boss_mb_e1/ruling.json, item A/F2, text unchanged",
+   "decision_ids": []
+  },
+  "REV-FE-BOSS-06": {
+   "id": "REV-FE-BOSS-06",
+   "book": "Rev",
+   "from": "the Fable boss ruling on the merged close",
+   "ruling": "none: sent to the end review by the boss ruling",
+   "verses": "none (method record)",
+   "verses_from": "the item's own words",
+   "source": {
+    "path": "Rev/merged_close/boss_mb2_e1/ruling.json",
+    "sha256": "3547bcd23915e337cf6e0b62b0e30ac75eeb90ce1b8ef7e298701fe64574b736",
+    "list": "end_review_items",
+    "position": 14
+   },
+   "what": "Method v11's adopted text for Rev-P05 gives 17 script names beside MEASURED; the rows hold 16 (the seventeenth is an escaped line break read as a name), and v11's own tail says so. Correct the figure in the next method version.",
+   "why": "A wrong count in a method version, disclosed in that version; versions are never overwritten (OW-17). Reported by lane B; the 16 is measured by both lanes and the boss.",
+   "status": "open",
+   "tier": "TRANSCRIBED",
+   "holds": "B/P2",
+   "carried_from": "Rev/merged_close/boss_mb_e1/ruling.json, item B/P2, text unchanged",
+   "decision_ids": []
+  },
+  "REV-FE-BOSS-14": {
+   "id": "REV-FE-BOSS-14",
+   "book": "Rev",
+   "from": "the Fable boss ruling on the merged close",
+   "ruling": "none: sent to the end review by the boss ruling",
+   "verses": "8:10-8:11",
+   "verses_from": "the item's own words",
+   "source": {
+    "path": "Rev/merged_close/boss_mb2_e1/ruling.json",
+    "sha256": "3547bcd23915e337cf6e0b62b0e30ac75eeb90ce1b8ef7e298701fe64574b736",
+    "list": "end_review_items",
+    "position": 22
+   },
+   "what": "In the decision index the line of W5-004 (8:10-8:11) names ruling_PB2_W5.json three times under trail[].said.ruling but has no trail entry whose file is that ruling and no digest for it under files; the lines of W5-003, W5-005 and W5-006 have both. Is the entry owed?",
+   "why": "An incompleteness of the trail, not a false statement. Reported by lane A in a wider form; measured by the boss.",
+   "status": "open",
+   "tier": "TRANSCRIBED",
+   "holds": "A3/P10",
+   "later_rulings": [
+    {
+     "about": "what would change this division",
+     "by": "the judge of the whole book (claude-fable-5-2)",
+     "decision": "The division stands; the judge calls it clear."
+    }
+   ],
+   "decision_ids": [
+    "W5-004"
+   ]
+  }
+ },
+ "items_added_since_the_kept_list_of_284": {
+  "count": 14,
+  "ids": [
+   "REV-FE-BOSS-01",
+   "REV-FE-BOSS-02",
+   "REV-FE-BOSS-03",
+   "REV-FE-BOSS-04",
+   "REV-FE-BOSS-05",
+   "REV-FE-BOSS-06",
+   "REV-FE-BOSS-07",
+   "REV-FE-BOSS-08",
+   "REV-FE-BOSS-09",
+   "REV-FE-BOSS-10",
+   "REV-FE-BOSS-11",
+   "REV-FE-BOSS-12",
+   "REV-FE-BOSS-13",
+   "REV-FE-BOSS-14"
+  ],
+  "positions_in_the_list_in_force": [
+   232,
+   233,
+   234,
+   235,
+   236,
+   237,
+   238,
+   239,
+   240,
+   241,
+   242,
+   243,
+   244,
+   245
+  ],
+  "kept_list_count": 284,
+  "kept_ids_missing_from_the_list_in_force": [],
+  "kept_items_changed_since": [],
+  "REV-FE-ROW-22_to_35_in_the_kept_list": 14,
+  "distinct_sources_of_the_added": [
+   "{\"path\": \"Rev/merged_close/boss_mb2_e1/ruling.json\", \"sha256\": \"3547bcd23915e337cf6e0b62b0e30ac75eeb90ce1b8ef7e298701fe64574b736\", \"list\": \"end_review_items\", \"position\": 10}",
+   "{\"path\": \"Rev/merged_close/boss_mb2_e1/ruling.json\", \"sha256\": \"3547bcd23915e337cf6e0b62b0e30ac75eeb90ce1b8ef7e298701fe64574b736\", \"list\": \"end_review_items\", \"position\": 11}",
+   "{\"path\": \"Rev/merged_close/boss_mb2_e1/ruling.json\", \"sha256\": \"3547bcd23915e337cf6e0b62b0e30ac75eeb90ce1b8ef7e298701fe64574b736\", \"list\": \"end_review_items\", \"position\": 12}",
+   "{\"path\": \"Rev/merged_close/boss_mb2_e1/ruling.json\", \"sha256\": \"3547bcd23915e337cf6e0b62b0e30ac75eeb90ce1b8ef7e298701fe64574b736\", \"list\": \"end_review_items\", \"position\": 13}",
+   "{\"path\": \"Rev/merged_close/boss_mb2_e1/ruling.json\", \"sha256\": \"3547bcd23915e337cf6e0b62b0e30ac75eeb90ce1b8ef7e298701fe64574b736\", \"list\": \"end_review_items\", \"position\": 14}",
+   "{\"path\": \"Rev/merged_close/boss_mb2_e1/ruling.json\", \"sha256\": \"3547bcd23915e337cf6e0b62b0e30ac75eeb90ce1b8ef7e298701fe64574b736\", \"list\": \"end_review_items\", \"position\": 15}",
+   "{\"path\": \"Rev/merged_close/boss_mb2_e1/ruling.json\", \"sha256\": \"3547bcd23915e337cf6e0b62b0e30ac75eeb90ce1b8ef7e298701fe64574b736\", \"list\": \"end_review_items\", \"position\": 16}",
+   "{\"path\": \"Rev/merged_close/boss_mb2_e1/ruling.json\", \"sha256\": \"3547bcd23915e337cf6e0b62b0e30ac75eeb90ce1b8ef7e298701fe64574b736\", \"list\": \"end_review_items\", \"position\": 17}",
+   "{\"path\": \"Rev/merged_close/boss_mb2_e1/ruling.json\", \"sha256\": \"3547bcd23915e337cf6e0b62b0e30ac75eeb90ce1b8ef7e298701fe64574b736\", \"list\": \"end_review_items\", \"position\": 18}",
+   "{\"path\": \"Rev/merged_close/boss_mb2_e1/ruling.json\", \"sha256\": \"3547bcd23915e337cf6e0b62b0e30ac75eeb90ce1b8ef7e298701fe64574b736\", \"list\": \"end_review_items\", \"position\": 19}",
+   "{\"path\": \"Rev/merged_close/boss_mb2_e1/ruling.json\", \"sha256\": \"3547bcd23915e337cf6e0b62b0e30ac75eeb90ce1b8ef7e298701fe64574b736\", \"list\": \"end_review_items\", \"position\": 20}",
+   "{\"path\": \"Rev/merged_close/boss_mb2_e1/ruling.json\", \"sha256\": \"3547bcd23915e337cf6e0b62b0e30ac75eeb90ce1b8ef7e298701fe64574b736\", \"list\": \"end_review_items\", \"position\": 21}",
+   "{\"path\": \"Rev/merged_close/boss_mb2_e1/ruling.json\", \"sha256\": \"3547bcd23915e337cf6e0b62b0e30ac75eeb90ce1b8ef7e298701fe64574b736\", \"list\": \"end_review_items\", \"position\": 22}",
+   "{\"path\": \"Rev/merged_close/boss_mb2_e1/ruling.json\", \"sha256\": \"3547bcd23915e337cf6e0b62b0e30ac75eeb90ce1b8ef7e298701fe64574b736\", \"list\": \"end_review_items\", \"position\": 9}"
+  ]
+ },
+ "rows_named_in_low_residuals": {
+  "W1-006": {
+   "span": "Rev.1.12-Rev.1.16",
+   "boundary_rationale": "Onset, near side: 1:12 opens with first-person narrative verbs, ἐπέστρεψα βλέπειν τὴν φωνὴν (rp:Rev.1.12) and ἐπιστρέψας εἶδον ἑπτὰ λυχνίας χρυσᾶς (rp:Rev.1.12), and the report turns from hearing to seeing (INFERRED). Onset, far side: 1:11 ends the voice's command on the list of cities, καὶ εἰς Λαοδίκειαν (rp:Rev.1.11) (INFERRED). No RP pilcrow at 1:12 on the record of pmarks_Rev.json (EXTRACTED). The seer's verb εἶδον (rp:Rev.1.12) is no VISION formula here, since the inventory lists no VISION pair at 1:12 on the record of rev_device_inventory.json (EXTRACTED). Inside the row, 1:13-1:16 describe what the seer saw, “one like a son of man” (web:Rev.1.13), in participles and verbless clauses, with one third-person finite verb in the comparison that ends 1:16, and the next first-person finite verb stands at 1:17 (INFERRED). No morphology layer is staged, so these grammatical labels are readings of the bytes (INFERRED). Close, near side: the description ends on ὡς ὁ ἥλιος φαίνει ἐν τῇ δυνάμει αὐτοῦ (rp:Rev.1.16) (INFERRED). Close, far side: 1:17 opens Καὶ ὅτε εἶδον αὐτόν, ἔπεσα (rp:Rev.1.17), a temporal clause and a first-person narrative verb of a new action (INFERRED). The figure's speech then begins in that verse with λέγων (rp:Rev.1.17) (INFERRED). No RP pilcrow at 1:17 on the record of pmarks_Rev.json (EXTRACTED). Both edges are row seams inside P03 per strategy_plan_Rev.json (EXTRACTED). Confidence is medium because neither edge carries an RP mark and both rest on a narrative verb (INFERRED).",
+   "strongest_rejected_alternative": "Rejected: 1:12-1:20 as one row, since the seer's reaction at 1:17 looks back to the sight, ὅτε εἶδον αὐτόν (rp:Rev.1.17), and RP sets no pilcrow at 1:17 on the record of pmarks_Rev.json (EXTRACTED). It is not taken because the description of 1:13-1:16 closes before a new narrative verb and a new speaker's words begin at 1:17 (INFERRED), and book_strategy_Rev.md §8 rule 6 counts such a verb as an end signal (EXTRACTED). Rejected also: 1:9-1:16, for the reason the row for 1:9-1:11 gives (INFERRED)."
+  },
+  "W4-005": {
+   "span": "Rev.6.9-Rev.6.11",
+   "boundary_rationale": "Onset, far side of 6:8/6:9: the fourth rider's grant ends 6:8, ἐπὶ τὸ τέταρτον τῆς γῆς (rp:Rev.6.8), and rev_device_inventory.json lists no closing-family formula in 6:8 (EXTRACTED). Onset, near side: 6:9 heads with the SEAL formula and the ordinal, Καὶ ὅτε ἤνοιξεν τὴν πέμπτην σφραγῖδα (rp:Rev.6.9), and the seer reports what he saw, εἶδον ὑποκάτω τοῦ θυσιαστηρίου (rp:Rev.6.9), in Rev_rp.txt (EXTRACTED). From the far side too, rev_device_inventory.json lists SEAL_ERCHOU at 6:1, 6:3, 6:5 and 6:7 (EXTRACTED). rev_device_inventory.json lists no SEAL_ERCHOU at 6:9 (EXTRACTED). The pattern of the first four members therefore does not run into 6:9 (INFERRED). At 6:9 an RP pilcrow stands, and it informs this onset without settling it (INFERRED). Inside the row the souls cry out, καὶ ἔκραξαν φωνῇ μεγάλῃ, λέγοντες (rp:Rev.6.10), asking Ἕως πότε (rp:Rev.6.10), and receive an answer, Καὶ ἐδόθη αὐτοῖς ἑκάστῳ στολὴ λευκή (rp:Rev.6.11) and καὶ ἐρρέθη αὐτοῖς (rp:Rev.6.11), from Rev_rp.txt (EXTRACTED). Close, near side of 6:11/6:12: the answer completes the exchange that the cry of 6:10 began (INFERRED). Close, far side: 6:12 heads with the VISION and SEAL formulae and the ordinal, Καὶ εἶδον ὅτε ἤνοιξεν τὴν σφραγῖδα τὴν ἕκτην (rp:Rev.6.12), from Rev_rp.txt (EXTRACTED). The RP pilcrow at 6:12 informs this close and decides nothing alone (INFERRED). Both seams carry a seal formula with its ordinal at the head of the verse and an RP pilcrow, and the row holds one exchange between the souls and the answer they receive, which is why it stands at high (INFERRED).",
+   "strongest_rejected_alternative": "Rival: a row boundary at 6:10/6:11 on KAI_EDOTHE, Καὶ ἐδόθη αὐτοῖς ἑκάστῳ στολὴ λευκή (rp:Rev.6.11), which rev_device_inventory.json lists at 6:11 (EXTRACTED). I reject it because book_strategy_Rev.md section 2 lists KAI_EDOTHE as row-internal evidence (EXTRACTED). 6:11 answers the question Ἕως πότε (rp:Rev.6.10) with ἔτι χρόνον (rp:Rev.6.11) (INFERRED). A second rival joins the fifth seal to the sixth, but 6:12 heads with its own formula and ordinal (INFERRED)."
+  },
+  "W5-008": {
+   "span": "Rev.9.13-Rev.9.21",
+   "boundary_rationale": "Onset, far side: 9:12 closes on the notice Ἡ οὐαὶ ἡ μία ἀπῆλθεν (rp:Rev.9.12), WOE_DEPARTED in rev_device_inventory.json (EXTRACTED). Onset, near side: 9:13 opens Καὶ ὁ ἕκτος ἄγγελος ἐσάλπισεν (rp:Rev.9.13) and goes on καὶ ἤκουσα φωνὴν (rp:Rev.9.13), listed under TRUMPET and AUDITION in rev_device_inventory.json (EXTRACTED). The voice addresses the angel of this sounding, τῷ ἕκτῳ ἀγγέλῳ ὁ ἔχων τὴν σάλπιγγα (rp:Rev.9.14), and its command Λῦσον τοὺς τέσσαρας ἀγγέλους (rp:Rev.9.14) ends with 9:14, after which 9:15 narrates with a new subject, Καὶ ἐλύθησαν οἱ τέσσαρες ἄγγελοι (rp:Rev.9.15) (INFERRED). At 9:17 Καὶ οὕτως εἶδον τοὺς ἵππους ἐν τῇ ὁράσει (rp:Rev.9.17) restates the seeing inside the scene, and rev_device_inventory.json lists no VISION hit at 9:17 (EXTRACTED). Close, near side: 9:20 opens on Καὶ οἱ λοιποὶ τῶν ἀνθρώπων (rp:Rev.9.20) and their refusal οὐ μετενόησαν (rp:Rev.9.20), where SBLGNT reads ⸀οὐδὲ μετενόησαν (sbl:Rev.9.20), and 9:21 ends the list (INFERRED) on οὔτε ἐκ τῶν κλεμμάτων αὐτῶν (rp:Rev.9.21) with no closing device in rev_device_inventory.json (EXTRACTED). Close, far side: 10:1 opens Καὶ εἶδον ἄγγελον ἰσχυρὸν (rp:Rev.10.1), a VISION verse in rev_device_inventory.json with a new participant, where SBLGNT reads Καὶ εἶδον ⸀ἄλλον ἄγγελον ἰσχυρὸν (sbl:Rev.10.1) (EXTRACTED). book_strategy_Rev.md grades the onset seam A and the close seam B (EXTRACTED).",
+   "strongest_rejected_alternative": "Rival one: 9:13-9:19, with 9:20-9:21 as a row on the survivors who stay unrepentant (INFERRED). It is set aside because 9:20 opens with Καὶ οἱ λοιποὶ τῶν ἀνθρώπων (rp:Rev.9.20), those whom this sounding's plagues spared, so it stays under the sixth sounding (INFERRED). rev_device_inventory.json lists no family at 9:20 (EXTRACTED). Rival two: no seam at 9:21/10:1, the narration running on to the notice at 11:14 (INFERRED). It is set aside because 10:1 brings a vision formula and a new participant (INFERRED). strategy_plan_Rev.json draws a parent seam at 9:21/10:1 (EXTRACTED)."
+  },
+  "W5-010": {
+   "span": "Rev.10.8-Rev.10.11",
+   "boundary_rationale": "Onset, far side: 10:7 brings the angel's oath to its content, καὶ ἐτελέσθη τὸ μυστήριον τοῦ θεοῦ (rp:Rev.10.7), and a comparison clause ends the verse (INFERRED). Onset, near side: 10:8 opens Καὶ ἡ φωνὴ ἣν ἤκουσα ἐκ τοῦ οὐρανοῦ, πάλιν (rp:Rev.10.8), the voice heard at 10:4 speaking again, and its command Ὕπαγε, λάβε (rp:Rev.10.8) begins the seer's act (INFERRED). 10:9-10:10 narrate the act in the first person, λέγων αὐτῷ δοῦναί μοι (rp:Rev.10.9) and Καὶ ἔλαβον (rp:Rev.10.10), and the angel's words Λάβε καὶ κατάφαγε (rp:Rev.10.9) come true in καὶ ὅτε ἔφαγον αὐτό, ἐπικράνθη ἡ κοιλία μου (rp:Rev.10.10) (INFERRED). At 10:11 unnamed speakers take over with Καὶ λέγουσίν μοι (rp:Rev.10.11), a plural verb with no subject named, and their words Δεῖ σε πάλιν προφητεῦσαι (rp:Rev.10.11) end the commission (INFERRED). Close, near side: 10:11 ends on ἔθνεσιν καὶ γλώσσαις καὶ βασιλεῦσιν πολλοῖς (rp:Rev.10.11), the peoples over whom the seer must prophesy (INFERRED). Close, far side: 11:1 opens Καὶ ἐδόθη μοι (rp:Rev.11.1), KAI_EDOTHE in rev_device_inventory.json, a new object given to the seer (EXTRACTED). book_strategy_Rev.md draws no parent seam at 10:11/11:1 and notes that the seer acts on both sides of it (EXTRACTED).",
+   "strongest_rejected_alternative": "10:8-11:2 as one row, the eaten scroll and the measuring reed as two acts laid on the seer with no parent seam between (INFERRED). It is set aside because rev_device_inventory.json lists KAI_EDOTHE at 11:1, where Καὶ ἐδόθη μοι κάλαμος ὅμοιος ῥάβδῳ (rp:Rev.11.1) gives the seer a new object (EXTRACTED). The measuring command also differs in kind from the charge of 10:11 (INFERRED). A second rival joins this row to 10:1-10:7, because the voice of 10:4 returns at 10:8 (INFERRED)."
+  },
+  "W6-007": {
+   "span": "Rev.13.11-Rev.13.18",
+   "boundary_rationale": "Onset at 13:11: the vision formula with a new participant, Καὶ εἶδον ἄλλο θηρίον ἀναβαῖνον ἐκ τῆς γῆς (rp:Rev.13.11), as Rev_rp.txt prints it (EXTRACTED). pmarks_Rev.json records an RP pilcrow at 13:11 (EXTRACTED). From that mark I conclude that RP's paragraphing agrees with this onset (INFERRED). The verse before ends with the hode saying Ὧδέ ἐστιν ἡ ὑπομονὴ καὶ ἡ πίστις τῶν ἁγίων (rp:Rev.13.10), in Rev_rp.txt (EXTRACTED). The second beast exercises the authority τοῦ πρώτου θηρίου (rp:Rev.13.12) in its presence, ποιεῖ ἐνώπιον αὐτοῦ (rp:Rev.13.12), and its deeds run through the rest of the row (INFERRED). build_w6.py finds ποιεῖ (rp:Rev.13.16) at 13:12, 13:13 and 13:16 (MEASURED). Close at 13:18: the hode saying Ὧδε ἡ σοφία ἐστίν (rp:Rev.13.18) opens the verse and the count ends it, ἑξακόσια ἑξήκοντα ἕξ (rp:Rev.13.18), where SBLGNT prints ⸂ἑξακόσιοι ἑξήκοντα ἕξ⸃ (sbl:Rev.13.18), as Rev_rp.txt and Rev_sbl.txt show (EXTRACTED). 14:1 opens with the vision formula, KAI_IDOU and a new participant, Καὶ εἶδον, καὶ ἰδού, τὸ ἀρνίον (rp:Rev.14.1), in Rev_rp.txt (EXTRACTED). pmarks_Rev.json records no RP pilcrow at 14:1 (EXTRACTED). That missing mark at a chapter's first verse is given no weight, as §8 rule 9 of book_strategy_Rev.md asks (UNAVAILABLE).",
+   "strongest_rejected_alternative": "Rival seam 13:15/13:16: a row onset at Καὶ ποιεῖ πάντας (rp:Rev.13.16), where the marking of the ranks begins (INFERRED). Declined because the subject of 13:16 is read as the beast that is the subject of 13:12-13:14, although the subject named last before it is ἡ εἰκὼν τοῦ θηρίου (rp:Rev.13.15), and the marking runs straight into the count of 13:17-13:18 (INFERRED). The §5 against cell for the parent 13:11-13:18 in book_strategy_Rev.md notes that the first beast continues as a participant (EXTRACTED). This row records that the second beast acts in its presence, ποιεῖ ἐνώπιον αὐτοῦ (rp:Rev.13.12) (INFERRED)."
+  },
+  "W8-011": {
+   "span": "Rev.19.5-Rev.19.8",
+   "unit_type": "hymn",
+   "boundary_rationale": "At the verse preceding the row, 19:4 ends with the elders' response λέγοντες, Ἀμήν· Ἁλληλούϊα (rp:Rev.19.4) (INFERRED). Across the edge, 19:5 opens with a narrative verb and a new subject, Καὶ φωνὴ ἀπὸ τοῦ θρόνου ἐξῆλθεν, λέγουσα (rp:Rev.19.5), and the call is Αἰνεῖτε τὸν θεὸν ἡμῶν (rp:Rev.19.5) (INFERRED). At 19:6 the seer hears the answer, Καὶ ἤκουσα ὡς φωνὴν ὄχλου πολλοῦ (rp:Rev.19.6), listed as AUDITION at 19:6 in rev_device_inventory.json (EXTRACTED). The answer opens Ἁλληλούϊα (rp:Rev.19.6) (INFERRED). m_w8.py finds the first-person plural possessive at 19:1, 19:5 and 19:6 within 19:1-19:8 as RP prints it (MEASURED). At 19:6 Rev_sbl.txt prints no such possessive (EXTRACTED). The hymn gives its ground, ὅτι ἦλθεν ὁ γάμος τοῦ ἀρνίου (rp:Rev.19.7), and 19:8 adds Καὶ ἐδόθη αὐτῇ (rp:Rev.19.8), the KAI_EDOTHE of rev_device_inventory.json, with the gloss τὸ γὰρ βύσσινον τὰ δικαιώματα τῶν ἁγίων ἐστίν (rp:Rev.19.8) (EXTRACTED). On the far side of the closing edge, 19:9 has a change of addressee, speech now directed to the seer with Καὶ λέγει μοι, Γράψον (rp:Rev.19.9), a narrative verb of speaking (INFERRED).",
+   "observed_substrate_signals": [
+    "AUDITION 19:6",
+    "ALLELUIA 19:6",
+    "PANTOKRATOR_TITLE 19:6 (SBLGNT, not RP)",
+    "KAI_EDOTHE 19:8",
+    "change of addressee at 19:9 (verse after)"
+   ]
+  },
+  "W10-002": {
+   "span": "Rev.21.15-Rev.21.21",
+   "boundary_rationale": "Onset, far side: the description of the city that 21:11 takes up ends (INFERRED) in 21:14 with τῶν δώδεκα ἀποστόλων τοῦ ἀρνίου (rp:Rev.21.14), sliced from Rev_rp.txt (EXTRACTED). Onset, near side: 21:15 names the guide by his speech, Καὶ ὁ λαλῶν μετ’ ἐμοῦ (rp:Rev.21.15), taking up ἐλάλησεν μετ’ ἐμοῦ (rp:Rev.21.9), and gives him a new object with a purpose clause, μέτρον κάλαμον χρυσοῦν, ἵνα μετρήσῃ (rp:Rev.21.15), sliced from Rev_rp.txt (EXTRACTED). rev_device_inventory.json lists no family at 21:15 (EXTRACTED). pmarks_Rev.json shows no RP pilcrow at 21:15 (EXTRACTED). Inside the row the measuring is narrated with Καὶ ἐμέτρησεν τὴν πόλιν τῷ καλάμῳ (rp:Rev.21.16) and Καὶ ἐμέτρησεν τὸ τεῖχος αὐτῆς (rp:Rev.21.17), and 21:18-21:21 then name the materials of wall, foundations, gates and street (INFERRED). Close, near side: 21:21 ends with the street, ἡ πλατεῖα τῆς πόλεως χρυσίον καθαρόν (rp:Rev.21.21), sliced from Rev_rp.txt (EXTRACTED). Close, far side: 21:22 opens with a first-person verb of seeing that I read as negated, Καὶ ναὸν οὐκ εἶδον ἐν αὐτῇ (rp:Rev.21.22), and turns from what the city is made of to what it lacks and who may enter (INFERRED). pmarks_Rev.json shows no RP pilcrow at 21:22 (EXTRACTED). Neither edge of this row carries an onset_candidate or closing_candidate family or an RP pilcrow, so both rest on the acts of the guide and the change of subject, and the confidence of the row is lowered (INFERRED).",
+   "strongest_rejected_alternative": "Two rows, 21:15-21:17 for the measuring and 21:18-21:21 for the materials, were weighed and rejected because 21:18 brings no new act of the guide, no first-person verb and no device, and its materials answer the city, gates and wall that 21:15 names (INFERRED). A seam at 21:17/21:18 would also leave the measured wall of 21:17 apart from its material in 21:18 (INFERRED)."
+  },
+  "W10-009": {
+   "span": "Rev.22.18-Rev.22.20",
+   "boundary_rationale": "Onset, far side: 22:17 ends with ὁ θέλων λαβέτω ὕδωρ ζωῆς δωρεάν (rp:Rev.22.17), the invitation that closes the response (INFERRED). Onset, near side: 22:18 opens with Μαρτυρῶ ἐγὼ παντὶ τῷ ἀκούοντι (rp:Rev.22.18), a first-person verb of testimony addressed to the hearers (INFERRED), sliced from Rev_rp.txt (EXTRACTED). pmarks_Rev.json records an RP pilcrow at 22:18 (EXTRACTED). From that mark I conclude this much: RP starts a paragraph with the warning, as the row does (INFERRED). Inside the row, 22:19 continues the conditional of 22:18, ἐάν τις ἐπιθῇ (rp:Rev.22.18) answered by καὶ ἐάν τις ἀφέλῃ (rp:Rev.22.19) (INFERRED). 22:20 opens with a speech formula in the third person (INFERRED), Λέγει ὁ μαρτυρῶν ταῦτα (rp:Rev.22.20), whose participle takes up the verb of 22:18, and within 21:9-22:21 w10_measure.py finds the stem in 22:16, 22:18 and 22:20 (MEASURED). pmarks_Rev.json records an RP pilcrow at 22:20, inside the row (EXTRACTED). The interior mark at 22:20 would let the saying and its answer stand apart, but I keep them in the row because the one who testifies in 22:20 takes up the testimony of 22:18, and I note the mark as a possible finer division (INFERRED). Close, near side: 22:20 ends with Ἀμήν (rp:Rev.22.20) and the response Ναί, ἔρχου, κύριε Ἰησοῦ (rp:Rev.22.20), an amen and a response that §8 rule 6 names as the end of a speech (INFERRED). Close, far side: 22:21 opens with the GRACE_BENEDICTION formula Ἡ χάρις τοῦ κυρίου (rp:Rev.22.21), listed for 22:21 in rev_device_inventory.json (EXTRACTED). pmarks_Rev.json records an RP pilcrow at 22:21 (EXTRACTED). The mark at 22:21 isolates the grace from the answered saying, which is the close drawn here, with the benediction formula as its warrant and the mark as its companion (INFERRED). Who speaks 22:18-22:19 is contested and book_strategy_Rev.md §7 expects low for those verses (REPORTED). The row is therefore held low (INFERRED).",
+   "observed_substrate_signals": [
+    "first-person testimony at 22:18",
+    "speech formula with participle at 22:20",
+    "COMING_SOON, AMEN and SEAL_ERCHOU (22:20)",
+    "RP pilcrows at 22:18, 22:20 and 22:21",
+    "SBLGNT signs at 22:18, 22:19, 22:20"
+   ]
+  }
+ },
+ "verses": {
+  "Rev.6.8": "Καὶ ἰδού, ἵππος χλωρός, καὶ ὁ καθήμενος ἐπάνω αὐτοῦ, ὄνομα αὐτῷ ὁ Θάνατος, καὶ ὁ ᾍδης ἠκολούθει αὐτῷ. Καὶ ἐδόθη αὐτῷ ἐξουσία ἐπὶ τὸ τέταρτον τῆς γῆς ἀποκτεῖναι ἐν ῥομφαίᾳ καὶ ἐν λιμῷ καὶ ἐν θανάτῳ, καὶ ὑπὸ τῶν θηρίων τῆς γῆς.",
+  "Rev.9.12": "Ἡ οὐαὶ ἡ μία ἀπῆλθεν· ἰδού, ἔρχεται ἔτι δύο οὐαὶ μετὰ ταῦτα.",
+  "Rev.21.21": "Καὶ οἱ δώδεκα πυλῶνες, δώδεκα μαργαρῖται· ἀνὰ εἷς ἕκαστος τῶν πυλώνων ἦν ἐξ ἑνὸς μαργαρίτου· καὶ ἡ πλατεῖα τῆς πόλεως χρυσίον καθαρόν, ὡς ὕελος διαυγής.",
+  "Rev.22.17": "Καὶ τὸ πνεῦμα καὶ ἡ νύμφη λέγουσιν, Ἔρχου. Καὶ ὁ ἀκούων εἰπάτω, Ἔρχου. Καὶ ὁ διψῶν ἐρχέσθω· ὁ θέλων λαβέτω ὕδωρ ζωῆς δωρεάν.",
+  "Rev.22.20": "Λέγει ὁ μαρτυρῶν ταῦτα, Ναί, ἔρχομαι ταχύ. Ἀμήν. Ναί, ἔρχου, κύριε Ἰησοῦ."
+ },
+ "measured_by_the_coordinator": {
+  "routed_items": 298,
+  "open": 298,
+  "distinct_source_files": 28,
+  "items_whose_named_source_is_missing_or_has_another_digest_today": [],
+  "note": "All source files were opened by the script, the ones not pinned to the lanes included. It compares digests; it does not compare an item's words with its source."
+ },
+ "sources": {
+  "Rev/merged_close/boss_mb2_e1/ruling.json": "3547bcd23915e337cf6e0b62b0e30ac75eeb90ce1b8ef7e298701fe64574b736",
+  "Rev/fable_end_review/routed_items.v1.jsonl": "53ece9587047bcea31c945449a9c967453788e76402391fea4435894fda24c9f",
+  "Rev/fable_end_review/routed_items.v1.jsonl.pre_ee226dca6da1": "ee226dca6da166b386ad0d67324ac1e8b4b115b313dd1009a5a484025ebccda2",
+  "Rev/close/lane_views_a4/gates.lane_view.json": "63b0014f7b647f57eb88a1e6253c6b5ae33a4a96674c51d6bbf5e596a4a9c8f5",
+  "Rev/rows_v1_final.jsonl": "48d84041839aa4b11bfa61e03e057540505ebd15a43790ea0beb38f4ada825e7",
+  "Rev/Rev_rp.txt": "fd99547277308430ac12d16823daae05aca70b98c7ae0bc6c26e9ee6f6894319",
+  "Rev/review/task_MERGED5.md": "c59b0f0c93def9f2c45a5fad9f772ebc3782b30cd89b5065e95a2352e35b637f",
+  "../CAMPAIGN_CLOSE_GATE.v1.md": "ee2ce9dc92196334229ecabe071cd1a5c7a857f75bd9c44190e4cd09d89f1076"
+ }
+}

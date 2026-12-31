@@ -1,0 +1,7 @@
+--- campaign\close_kit\make_merged_lanes.py
++++ shared_tool_patches\campaign\close_kit\make_merged_lanes.py
+@@ -130,3 +130,3 @@
+                               "verdicts": ["delivered", "delivered_with_gaps"],
+-                              "role": "blind merged-verdict close grader, lane %s (postcheck, final check, items 20-23, named questions), on Opus as a recorded grader_fallback (OW-25). Changes no file of the book. Writes in OUT only" % L,
++                              "role": (p.get("lane_roles") or {}).get(L) or "blind merged-verdict close grader, lane %s (postcheck, final check, items 20-23, named questions), on Opus as a recorded grader_fallback (OW-25). Changes no file of the book. Writes in OUT only" % L,
+                               "catcher": "the close tool's lane gates; the other blind lane; the campaign-end review, deferred under OW-28"}

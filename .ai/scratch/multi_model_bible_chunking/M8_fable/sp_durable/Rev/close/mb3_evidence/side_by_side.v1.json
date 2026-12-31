@@ -1,0 +1,515 @@
+{
+ "what": "The parts where lanes A5 and B5 differ, copied word for word from their filed files. Nothing is judged here.",
+ "named_questions": {
+  "NQ-2": {
+   "A": {
+    "answer": "Section 8 (lines 31208-31233) read whole. Robinson-Pierpont: 'primary comparison witness (OW-31)' and 'Unlicense (EXTRACTED)'. SBLGNT: 'secondary comparison witness (OW-31)' and 'CC BY 4.0; attribution: Copyright 2010 by the Society of Biblical Literature and Logos Bible Software'. World English Bible: 'World English Bible (WEB); its attribution terms travel with any quotation', and the record adds a limit in its own voice: the book's files 'state no licence term for the English text', a search of 7 files for 'public domain' found 0, and 'the English terms should be confirmed against the version's own distribution before this record is published'. Support: 'Unlicense' and 'CC BY 4.0' stand once each in book_strategy_Rev.md, pmarks_Rev.json and rev_device_inventory.json; the Society of Biblical Literature attribution stands in pmarks_Rev.json; 'public domain' stands in none of the five pinned files I searched. So each Greek statement is supported at EXTRACTED, the licences themselves being REPORTED by those files; the record's statement that the English terms are unconfirmed is true of the pinned files. The record makes no licence claim of its own. The passage is unchanged from the one I graded at a3 (no changed line falls in section 8).",
+    "evidence": "sed of lines 31208-31233; grep counts in five pinned files; s15/s16 diff classes (no change in section 8).",
+    "tier": "EXTRACTED",
+    "class": "debt_after_close"
+   },
+   "B": {
+    "answer": "Section 8 (lines 31208-31233) says, of RP: [\"> primary comparison witness (OW-31)\", \"> Unlicense (EXTRACTED)\"]; of SBLGNT: [\"> secondary comparison witness (OW-31)\", \"> CC BY 4.0; attribution: Copyright 2010 by the Society of Biblical Literature and Logos Bible Software\"]; of the WEB: [\"A limit on this section. For the Greek witnesses the terms above are the book's own. For the English text the book's own files name the version and say that its attribution travels with any quotation, but state no licence term for the English text: a search of 7 of the book's files for the words “public domain” found 0 occurrences. The request under which this record was built describes the English version as being i\", \"> World English Bible (WEB); its attribution terms travel with any quotation\"]. The Greek terms are supported by pmarks_Rev.json (counts: {\"pmarks 'Unlicense'\": 1, \"pmarks 'CC BY 4.0'\": 1, \"pmarks 'Society of Biblical Literature'\": 1, \"device inventory 'World English Bible'\": 2}) at tier EXTRACTED. The WEB line states only that 'its attribution terms travel with any quotation'; no pinned file of the book states a licence term for the English text ('public domain' occurs 0 times in four book files), and the record says so and asks that the term be confirmed before publication. The quoted lines carry campaign tokens '(OW-31)' and '(EXTRACTED)' inside the quotation (wording).",
+    "evidence": "REV_SCHOLAR_RECORD.v1.md lines 31208-31233 (read by line); pmarks_Rev.json; rev_device_inventory.json",
+    "tier": "TRANSCRIBED (quotes) / EXTRACTED (support) / MEASURED (counts)",
+    "class": "disclosed_residual",
+    "finding_kind": "tier or wording (a disclosed gap, not a false statement)",
+    "quotes": {
+     "Robinson-Pierpont (RP)": [
+      "> primary comparison witness (OW-31)",
+      "> Unlicense (EXTRACTED)"
+     ],
+     "SBLGNT": [
+      "> secondary comparison witness (OW-31)",
+      "> CC BY 4.0; attribution: Copyright 2010 by the Society of Biblical Literature and Logos Bible Software"
+     ],
+     "World English Bible (WEB)": [
+      "A limit on this section. For the Greek witnesses the terms above are the book's own. For the English text the book's own files name the version and say that its attribution travels with any quotation, but state no licence term for the English text: a search of 7 of the book's files for the words “public domain” found 0 occurrences. The request under which this record was built describes the English version as being i",
+      "> World English Bible (WEB); its attribution terms travel with any quotation"
+     ]
+    }
+   }
+  },
+  "NQ-3": {
+   "A": {
+    "answer": "No adopted proposal depends on a rejected or deferred one, because none was rejected or deferred: 7 of 7 ADOPT (Rev-P01 NECESSARY, Rev-P02 to Rev-P07 USEFUL), each with text changed. Of the adjudicator's 82 evidence checks 73 hold and 9 carry no true verdict (at a3 I told these apart as 2 that fail, in P03 and P04, and 7 without a verdict; my a4 script does not separate the two). Each adopted_text stands exactly once in v11 and under the section heading its target_section names; each of the four pointer_text values (P01, P02, P04, P07) stands exactly once. The two failed citations were written out of the adopted texts (a3 reading, same bytes).",
+    "evidence": "s25_b.py, s26_c.py on the adjudication record, the candidate file, the adjudicated file and v11, all byte-identical to a3.",
+    "tier": "MEASURED",
+    "class": "resolved"
+   },
+   "B": {
+    "answer": "No adopted proposal depends on a rejected or deferred one: all seven (Rev-P01..P07) were adopted. One adopted text rests on a figure that does not hold: Rev-P05's 17 script names is 16 by count, disclosed in the v11 tail. At a4 each adjudicated adopted_text stands byte for byte in v11 in its target section, gen_proposals_adjudicated --check MATCH, and the adjudicated file is unchanged since a3. One adjudicator on the proposer's family is one voice, not two.",
+    "evidence": "D5 adjudications; v11; gen_proposals_adjudicated.py --check; s16/s17",
+    "tier": "MEASURED",
+    "class": "disclosed_residual",
+    "finding_kind": "tier or wording"
+   }
+  },
+  "NQ-4": {
+   "A": {
+    "answer": "The lane view's gates name the shared files the close run touches: appends to low_confidence_register.jsonl, frontier_escalation_queue.jsonl, atlas_candidate_feed.jsonl and whole_bible_chunk_map.jsonl (each 'holds no Rev row' now), and anchors in marathon_progress and model_manifest, beside the book's own chunks file, retention manifest and completion receipt. Each is the orchestrator's act, made by running the close tool: item 15 keeps every subagent out of the worktree and has the orchestrator land; addenda OW-29 and OW-36/OW-37 point 3 have the orchestrator run --close with --acf item22 and --next-book once the dry run shows 0 unmet. The append of the seven proposals to the shared method log was already made as a recorded orchestrator act citing OW-37 point 3 (re-measured: rows before hash to target_sha256_before, the whole to target_sha256_after). Publication stays with the owner. README line 5 still calls the merge into the shared atlas feed the owner's act, which does not agree with the addenda.",
+    "evidence": "gates.lane_view.json gates 56-69, 71-75; CAMPAIGN_CLOSE_GATE lines 608-636 read at a4; close/method_proposals_shared_append.v1.json; README line 5.",
+    "tier": "EXTRACTED",
+    "class": "disclosed_residual"
+   },
+   "B": {
+    "answer": "The a4 dry report (lane view) would write book_chunks/Rev/chunks.jsonl (67b92990), the retention manifest and receipts/Rev_completion.json; APPEND to low_confidence_register, frontier_escalation_queue, whole_bible_chunk_map and atlas_candidate_feed (c3051840); EDIT marathon_progress.yaml and model_manifest.yaml; test_hooks and receipt_files_changed are empty. Item 15: OW-11's scope ended at Daniel's close, and this close runs under the owner's OW-36 grant and the addendum 'OW-36, OW-37 point 3, OW-38'. Each write and append is therefore the orchestrator's close act under OW-37 point 3. The feed append runs only with --acf item22, which the owner chooses; its rule is met. The README calls the feed merge 'the owner's act' without naming OW-37 point 3 (wording, carried).",
+    "evidence": "dry report would_write and acf_options (lane view of dry_report_a3_landed); CAMPAIGN_CLOSE_GATE lines 608-637; README",
+    "tier": "EXTRACTED",
+    "class": "resolved",
+    "finding_kind": "tier or wording"
+   }
+  },
+  "NQ-6": {
+   "A": {
+    "answer": "On the lane view of the new dry report (dry_report_a3_landed): 79 gates kept and 26 left out by the view's rule (every gate whose name begins 'lane ', and the two gates about the pair). Of the 79, 76 are MET and 3 UNMET: (1) 'no parameter is PENDING (every pin measured from disk)': CLOSE_EVIDENCE_PIN and NEXT_BOOK_EXPECTED; (2) 'close evidence pinned, holding a value for every item due at the close act, none UNAVAILABLE': missing 1, 14, 16, 18, 19, 25; (3) '--next-book given and valid'. Gate 3 and the NEXT_BOOK_EXPECTED half of gate 1 are the owner's ordered choice. Neither about this pair nor an owner's choice: gate 2 and the CLOSE_EVIDENCE_PIN half of gate 1, which are the orchestrator's close-act evidence. --acf is chosen (item22, MET). No gate of the view tests the method record; my own run found its check failing (item 21).",
+    "evidence": "s07_gates.py, s08_gnames.py on close/lane_views_a4/gates.lane_view.json (cut_from sha 7cdac711...).",
+    "tier": "EXTRACTED",
+    "class": "disclosed_residual"
+   },
+   "B": {
+    "answer": "The lane view keeps 79 of 105 gates and leaves out 26: every gate whose name begins 'lane ', plus 'two distinct blind lanes, both landed and both read' and 'both lanes answered the same named questions'. Three gates are unmet. (1) 'no parameter is PENDING' [CLOSE_EVIDENCE_PIN, NEXT_BOOK_EXPECTED]. (2) 'close evidence pinned, holding a value for every item due at the close act, none UNAVAILABLE' (pinned false, missing [1, 14, 16, 18, 19, 25]). (3) '--next-book given and valid'. Gate 2 and the CLOSE_EVIDENCE_PIN half of gate 1 are about neither this pair nor an owner's choice. They are the close-evidence pin, which the orchestrator supplies at the close act (items 1, 14, 16, 18, 19, 25). NEXT_BOOK_EXPECTED and --next-book are the owner's choice. No unmet gate is a defect of the rows.",
+    "evidence": "dry report a3_landed gates.json 7cdac711, dry_report.json ce70779c, lane view",
+    "tier": "EXTRACTED",
+    "class": "close_blocker",
+    "finding_kind": "neither (an input missing at the close act, not a defect)"
+   }
+  },
+  "NQ-8": {
+   "A": {
+    "answer": "CARRIED from my a3 answer; the inputs it rests on are byte-identical now (digests MEASURED at a4). a3: The class ruling's summary: of 1040 listed statements 808 kept, 23 with side words swapped, 209 rewritten (180 asked under their own id, 29 repeats). The follow-up: of 503 listed sentences 61 take INFERRED and 442 are kept, 3 named as cannot-tell; 24 more sentences mended in 20 rows; 85 changes. Re-counted on the final rows: 83 of the 85 new sentences stand verbatim and no old sentence still stands; the other two (U046 in W4-001, P282 in W10-005) were reworded again after the confirming lane's remarks, and I read both rows as they now stand. I did not re-count the first ruling's 1040 statements on the rows: its lists are keyed to packets not pinned to me. No row I tested still carries wording the follow-up ordered changed. | a4: not re-counted; ruling_WBC.json, ruling_WBC_followup.json and the corpus are byte-identical to a3.",
+    "evidence": "my a3 scripts; digests re-measured at a4 (s01_pins.py, s10_a3.py changed).",
+    "tier": "TRANSCRIBED",
+    "class": "disclosed_residual"
+   },
+   "B": {
+    "answer": "Unchanged since a3 (the WBC files and the corpus are byte-identical): WBC keep 808, swap 23 and rewrite 209, re-summed from its seven classes. Of the follow-up's 85 changes, 83 stand verbatim in the final rows and 2 (U046 W4-001, P282 W10-005) were superseded by V4/V5, which the WBF follow-up confirmed. No follow-up old text remains. Limit: the 209 main-list rewrites are not mapped one by one to fields (the 157 field changes carry them).",
+    "evidence": "a3 s16/s17/s19/s20 on unchanged files; a4 157/157 change values in the final rows (s11)",
+    "tier": "MEASURED (follow-up) / partial (main list)",
+    "class": "resolved",
+    "finding_kind": "tier or wording"
+   }
+  },
+  "NQ-9": {
+   "A": {
+    "answer": "The decision index was generated again and re-measured at a4: 95 lines, one for each final row; reason and rejected alternative equal the row's fields in 95 of 95, span and confidence in 95 of 95. Every one of my 22 mandatory rows is reached, and each line now names the part ruling that decided the row: the fourteen W5 rows all list ruling_PB2_W5.json beside ruling_PB_W5.json, including W5-004, whose line lacked it at a3 (cured). No row is unreached. disputes.json is byte-identical to a3 and I did not follow its entries again: CARRIED from my a3 answer; the inputs it rests on are byte-identical now (digests MEASURED at a4). a3: disputes.json is bound to the corpus digest and holds 62 entries over 73 rows. Every low and medium_low row and every mandatory row has an entry. Three entries followed: 19:1-4 with 19:5-8 (the longest), 8:6 with 8:7, and 22:18-20. Each names its voices with role and model 'as ordered', gives before and after, what is still open and what was sent on; the 8:6/8:7 entry says the boundary moved and names both part rulings, which agrees with ruling_PB2_W5.json and the fix-up record; the 22:18-20 entry's ruling and its later correction agree with the scholar record's unit, which I read whole. The lens files behind the positions are not pinned, so I could not follow those. What was not recorded is said (no reader divided the text alone first); the index rows printed mark five or six kinds of record UNAVAILABLE. The index reaches all 95 rows; its reason and rival equal the row's fields in 95 of 95. For 21 of my 22 mandatory rows the index line lists the ruling the BOSS record names as deciding the row; W5-004 lists only the first part ruling and not ruling_PB2_W5.json. I found no entry that says more than its sources in the three I followed. From my first pass, not recounted: 19 rows that a routed item names have no disputes entry.",
+    "evidence": "s26_c.py on decision_index_Rev.v1.jsonl and the final rows; disputes.json digest unchanged.",
+    "tier": "TRANSCRIBED",
+    "class": "disclosed_residual"
+   },
+   "B": {
+    "answer": "The decision index has 95 lines and reaches all 22 mandatory rows, each with ruling paths (unreached [], without a ruling path []). disputes.json is unchanged since a3, so the a3 answer is carried. The three entries followed (W8-010/W8-011, the longest; W1-002; one W5/W6 entry) name each voice with model and role, and their ruling files are pinned and name the rows. Their lens and writer files are not pinned (UNAVAILABLE to me), and the record states what was not recorded. I found no entry that says more than the files I could open.",
+    "evidence": "decision_index_Rev.v1.jsonl (s16); disputes.json (a3 s22_nq9)",
+    "tier": "MEASURED / UNAVAILABLE (lens side)",
+    "class": "resolved",
+    "finding_kind": "tier or wording"
+   }
+  },
+  "NQ-13": {
+   "A": {
+    "answer": "CARRIED from my a3 answer; the inputs it rests on are byte-identical now (digests MEASURED at a4). a3: Late round: each of the 157 ordered new values is the final field (79 rows). Fix-up rows of parts 3 and 5: all 17 read whole; true to the witnesses. Of the W5 fix-up record's 40 after-values, 32 stand verbatim in the final row of the same span; the other 8 are list or label fields my text search does not reach; the W3 record is keyed without spans and I did not match it by script. The one late change the confirming lane refuted (C33, 13:1-13:4) is mended in the final row: 'Both verb forms are singular' again follows the two forms of the standing verb, and the follow-up confirms that text (V3) with two rewordings (W4-001, W10-005), both of which I read in the final rows. Of the 84 listed rows I read 52 whole across this pass; 32 I did not (listed in final_check j2_repaired_rows). In the 22 rows owed from the first pass I found no factual byte error; the matters of tier or wording are in postcheck rows_read (W6-003, W7-009, W8-006, W8-010). | a4: the fix-up records, the WBF records, the changes file and the corpus are byte-identical to a3. Added at a4: W5-001 and W5-002 read whole again and true to the witnesses; the six RD-5 rows are not on the item-25 list.",
+    "evidence": "my a3 scripts and reading; digests re-measured at a4; a4 reading of W5-001 and W5-002.",
+    "tier": "TRANSCRIBED",
+    "class": "disclosed_residual"
+   },
+   "B": {
+    "answer": "All 157 ordered changes stand in the final rows (157/157). Fix-up after-texts: 26 equal, 33 inside the final field, 1 changed later by a confirmed change, 3 structural, 0 unexplained. The WBC follow-up's 2 superseded changes (U046, P282) were replaced by V4/V5, which the WBF follow-up confirmed. WBF refuted C33 (13:1-13:4), and the corrected text V3 is the one in W6-005. Every re-measured sentence I tested is true. All 84 listed rows pass the quotation, mark and seam checks by script; at a4 four were read whole and the rest were read by a3 on the same bytes.",
+    "evidence": "s11, s12, a3 s15/s19/s20 on unchanged confirm files",
+    "tier": "MEASURED",
+    "class": "resolved",
+    "finding_kind": "none"
+   }
+  },
+  "NQ-16": {
+   "A": {
+    "answer": "None lost or doubled on my count: 298 items (284 at a3), ids unique, every status open. The 14 new items are REV-FE-ROW-22 to REV-FE-ROW-35, each a row's own open question transcribed from the reviewed row it names. Sources: for 220 items the source file is pinned to me and the item's source digest equals my hash, 0 mismatch; 78 items cite 9 source files not pinned to me (notes and orchestrator lists): UNAVAILABLE, which is no finding. Counts by source again: ruling_PB_W1.json 8, ruling_PB2_W5.json 12, ruling_WBQ2.json 11 (its for_end_review list holds 11), as at a3. The end-review packet carries the same 298 ids in the same order. REV-FE-ORCH-01 is still true of the rows: the sentences are in orch01_sentences. Under J4 no routed item states a factual byte error that still stands in the corpus, on what I read.",
+    "evidence": "s20_multi.py, s26_c.py; gen_deliver.py for the ORCH-01 sentences.",
+    "tier": "MEASURED",
+    "class": "disclosed_residual",
+    "orch01_sentences": {
+     "Rev.2.8": {
+      "row_before": "W2-001",
+      "sentences": [
+       "RP pilcrow at 2:8, verse-start, on the verse after this row, per pmarks_Rev.json (EXTRACTED)"
+      ]
+     },
+     "Rev.2.12": {
+      "row_before": "W2-002",
+      "sentences": [
+       "RP pilcrow at 2:12, verse-start, on the verse after this row, per pmarks_Rev.json (EXTRACTED)"
+      ]
+     },
+     "Rev.2.18": {
+      "row_before": "W2-003",
+      "sentences": [
+       "RP pilcrow at 2:18, verse-start, on the verse after this row, per pmarks_Rev.json (EXTRACTED)"
+      ]
+     },
+     "Rev.3.7": {
+      "row_before": "W2-006",
+      "sentences": [
+       "RP pilcrow at 3:7, verse-start, on the verse after this row, per pmarks_Rev.json (EXTRACTED)"
+      ]
+     },
+     "Rev.3.14": {
+      "row_before": "W2-007",
+      "sentences": [
+       "RP pilcrow at 3:14, verse-start, on the verse after this row, per pmarks_Rev.json (EXTRACTED)"
+      ]
+     },
+     "Rev.15.2": {
+      "row_before": "W7-005",
+      "sentences": [
+       "The next RP pilcrow sits at 15:2, as pmarks_Rev.json records (EXTRACTED)",
+       "Against it, an RP pilcrow at 15:2 divides the two verses, per pmarks_Rev.json (EXTRACTED)"
+      ]
+     },
+     "Rev.18.4": {
+      "row_before": "W8-004",
+      "sentences": [
+       "RP pilcrow at 18:4 per pmarks_Rev.json, beside that turn (EXTRACTED).",
+       "pmarks_Rev.json records an RP pilcrow at 18:4 (EXTRACTED)."
+      ]
+     }
+    }
+   },
+   "B": {
+    "answer": "298 items, 298 unique ids, all open; nothing is lost or doubled. Recounts: ruling_PB_W7 for_fable_end_review 24=24, ruling_PB2_W5 12=12, ruling_WBQ2 for_end_review 11=11. All 220 items whose source is pinned to me match the source digest. 60 have unpinned sources (UNAVAILABLE, not a finding), among them the 14 new items from the merged-close boss ruling, whose substance I did not read in order to stay blind. Open-question renumbering: 278->292, 241->255, 277->291 with identical bodies. REV-FE-ORCH-01 is open. The rows before 2:8, 2:12, 2:18, 3:7 and 3:14 report the mark and add 'It agrees with the closing seam and decides nothing alone (INFERRED)'; W7-005 uses 15:2 against its rival; W8-004 reports 18:4 'beside that turn'. Whether that sentence is the 'conclusion for every mark' the class ruling asks for is the wording question the item routes. I no longer call the item a measured defect, as a3 did.",
+    "evidence": "routed_items.v1.jsonl (s11/s16); ruling files; s21 row sentences",
+    "tier": "MEASURED / UNAVAILABLE (unpinned sources)",
+    "class": "debt_after_close",
+    "finding_kind": "tier or wording"
+   }
+  }
+ },
+ "class_of_all_sixteen": {
+  "NQ-1": {
+   "A": "disclosed_residual",
+   "B": "disclosed_residual"
+  },
+  "NQ-2": {
+   "A": "debt_after_close",
+   "B": "disclosed_residual"
+  },
+  "NQ-3": {
+   "A": "resolved",
+   "B": "disclosed_residual"
+  },
+  "NQ-4": {
+   "A": "disclosed_residual",
+   "B": "resolved"
+  },
+  "NQ-5": {
+   "A": "resolved",
+   "B": "resolved"
+  },
+  "NQ-6": {
+   "A": "disclosed_residual",
+   "B": "close_blocker"
+  },
+  "NQ-7": {
+   "A": "disclosed_residual",
+   "B": "disclosed_residual"
+  },
+  "NQ-8": {
+   "A": "disclosed_residual",
+   "B": "resolved"
+  },
+  "NQ-9": {
+   "A": "disclosed_residual",
+   "B": "resolved"
+  },
+  "NQ-10": {
+   "A": "resolved",
+   "B": "resolved"
+  },
+  "NQ-11": {
+   "A": "resolved",
+   "B": "resolved"
+  },
+  "NQ-12": {
+   "A": "resolved",
+   "B": "resolved"
+  },
+  "NQ-13": {
+   "A": "disclosed_residual",
+   "B": "resolved"
+  },
+  "NQ-14": {
+   "A": "resolved",
+   "B": "resolved"
+  },
+  "NQ-15": {
+   "A": "resolved",
+   "B": "resolved"
+  },
+  "NQ-16": {
+   "A": "disclosed_residual",
+   "B": "debt_after_close"
+  }
+ },
+ "low_residuals": {
+  "A": [
+   {
+    "row_id": "W8-011",
+    "e_class": "OW-18 implication: a pattern hit written as a witness fact",
+    "severity": "low",
+    "origin": "writer W8 (observed_substrate_signals), from the inventory formula kyrios_ho_theos_ho_pantokrator; already sent to the end review by the part's judge (disputes.json entry 'W8-010 W8-011') | carried a3 -> a4",
+    "defective_text": "PANTOKRATOR_TITLE 19:6 (SBLGNT, not RP)",
+    "byte_evidence": "String present in the final row (MEASURED this pass: True). RP Rev.19.6 ends 'κύριος ὁ θεὸς ἡμῶν ὁ παντοκράτωρ'; SBLGNT 'κύριος, ὁ ⸀θεός, ὁ παντοκράτωρ'; the formula hits SBLGNT only, while RP also prints the title (ἡμῶν RP 19:6 re-measured this pass).",
+    "proposed_cure": "signal text: 'PANTOKRATOR_TITLE formula hit 19:6 in SBLGNT only; RP prints the title with a pronoun inside it'. No seam rests on it. Carried from e1 unchanged.",
+    "ow40_kind": "a matter of tier or wording",
+    "a4_status": "still stands; re-measured at a4: True"
+   },
+   {
+    "row_id": "W10-009",
+    "e_class": "OW-18 implication: a family name that says more than the pattern",
+    "severity": "low",
+    "origin": "rev_device_inventory.json formula seal_erchou, carried into observed_substrate_signals of W10-008 and W10-009 | carried a3 -> a4",
+    "defective_text": "COMING_SOON, AMEN and SEAL_ERCHOU (22:20)",
+    "byte_evidence": "Token present in W10-008 and W10-009 (MEASURED this pass: True); the inventory lists the name at 22:17 and 22:20 (512 device-name claims against the inventory crosswalk, 0 wrong); 22:17 and 22:20 hold no seal.",
+    "proposed_cure": "name the signal by what stands in the verse (the imperative 'Come'), or add 'inventory family name; no seal stands here'. A class question for the next inventory. Carried from e1 unchanged.",
+    "ow40_kind": "a matter of tier or wording",
+    "a4_status": "still stands; re-measured at a4: True"
+   },
+   {
+    "row_id": "W5-010",
+    "e_class": "rejected alternative without its reason in the row",
+    "severity": "low",
+    "origin": "writer W5 | carried a3 -> a4",
+    "defective_text": "A second rival joins this row to 10:1-10:7, because the voice of 10:4 returns at 10:8 (INFERRED).",
+    "byte_evidence": "Sentence present in strongest_rejected_alternative of the final row (MEASURED this pass: True); row read whole: the ground against stands in the neighbour W5-009, not here.",
+    "proposed_cure": "add the sentence W5-009 already carries (at 10:8 the seer is given a command and acts on it). Carried from e1 unchanged.",
+    "ow40_kind": "a matter of tier or wording",
+    "a4_status": "still stands; re-measured at a4: True"
+   },
+   {
+    "row_id": "BOOK (class; rows read whole in it this pass include W5-009, W5-010, W5-013, W5-014, W6-003, W8-006, W8-010)",
+    "e_class": "confidence grade not tied to a ground in a sentence of the row",
+    "severity": "low",
+    "origin": "writers, parts W1, W2, W4-W8 | carried a3 -> a4",
+    "defective_text": "(absence) no sentence of boundary_rationale, device_notes or strongest_rejected_alternative names the grade and its reason",
+    "byte_evidence": "e1 counted 54 of 95 rows by one word search; a different word search this pass gives 80 rows without a grade-and-reason phrase, so the count depends on the words searched and I give neither as a measure of the class. On reading: in each row named here the grounds for the grade are in the row and are not joined to the grade. Some rows do join them (W4-001, W4-008).",
+    "proposed_cure": "none before assembly; a wording class for the campaign-end review. A reader is not misled about any edge. Carried from e1; the count is now given as heuristic.",
+    "ow40_kind": "a matter of tier or wording",
+    "a4_status": "class finding carried from a3 unchanged in substance; not re-counted at a4 (its count was already given as heuristic)"
+   },
+   {
+    "row_id": "W4-005",
+    "e_class": "a quotation placed as if it ended the verse (position wording under EXTRACTED)",
+    "severity": "low",
+    "origin": "writer W4; already routed as REV-FE-WBF-02 (open) | carried a3 -> a4",
+    "defective_text": "Onset, far side of 6:8/6:9: the fourth rider's grant ends 6:8, ἐπὶ τὸ τέταρτον τῆς γῆς (rp:Rev.6.8)",
+    "byte_evidence": "MEASURED this pass: the words stand in the final row and RP Rev.6.8 does not end on them (True); the verse goes on with the means of killing. The quotation itself is in its witness.",
+    "proposed_cure": "quote the verse's last words, or say 'the grant, which begins ..., closes 6:8'. Wording about position, not a false byte. Carried from e1 once (e1 listed it twice by a slip).",
+    "ow40_kind": "a matter of tier or wording",
+    "a4_status": "still stands; re-measured at a4: True"
+   },
+   {
+    "row_id": "BOOK-RECORD: BIBLE_CHUNKING_METHOD.v11.md (no row of the corpus)",
+    "e_class": "a dated count in a derived record is not the count now in force, and the record does not say that the list grew",
+    "severity": "low",
+    "origin": "arose at a4 as a medium factual byte error (the method record did not reproduce, after fable_end_review/routed_items.v1.jsonl gained 14 items); at a5 that error is cured on my measure and this remainder stands",
+    "defective_text": "v11 line 16: 'Measured when written: the book's final rows file holds **95** units; **284** questions are carried open to the end review'. v11 names neither the routed list it counted nor its digest; gen_method_v11.py lines 33-34 do (ROUTED_REL sp_durable/Rev/fable_end_review/routed_items.v1.jsonl.pre_ee226dca6da1, ROUTED_SHA ee226dca6da1...).",
+    "byte_evidence": "MEASURED at a5: the kept list routed_items.v1.jsonl.pre_ee226dca6da1 hashes ee226dca6da166b386ad0d67324ac1e8b4b115b313dd1009a5a484025ebccda2 and holds 284 items, 284 unique ids; the list in force hashes 53ece9587047bcea31c945449a9c967453788e76402391fea4435894fda24c9f and holds 298 unique ids; all 284 kept items stand in it equal as JSON objects, 14 are added. `python -B gen_method_v11.py --check` in place: exit 0, 'regenerated 842929c86f82d3c6, on disk 842929c86f82d3c6: MATCH'. Copy of check_method_record.py on BIBLE_CHUNKING_METHOD.v11.md in work/m8copy: exit 0, 13 of 13, PASS; --selftest: SELFTEST: PASS, exit 0. The copy's record is byte-equal to the shipped method_record_check.v11.json (6ca3987832c1...). v11's digest is unchanged (842929c8..., the pin). At a4 the three runs gave exit 1, 12 of 13 and SELFTEST: FAIL.",
+    "proposed_cure": "None is needed before the close. For the campaign-end review (OW-40): in the next version of the method record, or in the close record, say that Revelation carried 298 questions to the end review at its close and that v11's 284 is the count of the day v11 was written. Keep Rev/fable_end_review/routed_items.v1.jsonl.pre_ee226dca6da1 where it is with its bytes, because gen_method_v11.py --check and the checker's thirteenth check fail without it.",
+    "ow40_kind": "a matter of tier or wording (a dated count, true of the bytes it was measured on and labelled 'Measured when written'); the factual byte error of a4 is cured",
+    "a4_status": "at a4: new, medium, a factual byte error. At a5: that error is cured on my measure; this low matter of wording stands"
+   }
+  ],
+  "B": [
+   {
+    "row_id": "56 rows (Rev-P05 class)",
+    "e_class": "tier: MEASURED names a writer script not in evidence",
+    "severity": "low",
+    "origin": "writer waves W2-W10; routed as REV-FE-ORCH-17 (v11 provenance tail)",
+    "defective_text": "e.g. '... as gen_w4_rows.py confirms on the skeleton (MEASURED)' (W4-007); 16 script names stand beside MEASURED, 15 of them not among the landed outputs",
+    "byte_evidence": "s21_fix.py over every string field: 16 distinct names (my first count of 17 was an escape artifact, corrected). I re-measured the counts my rows rest on: katekae 3x in 8:7 RP and SBL; angelos after the ordinal at 8:8, 8:10, 8:12, 9:1, 9:13, 11:15 and not at 8:7; menas pente at 9:5, 9:10; erchomai tachy at 3:11, 22:7, 22:12, 22:20; martyr- in 21:9-22:21 at 22:16, 22:18, 22:20; mia hora at 18:10, 18:17, 18:19; ekrinen at 18:20, 19:2; eis ten eremon at 12:6, 12:14. Every one holds (MEASURED, s18_verify.py, s19_verify2.py).",
+    "proposed_cure": "None at this close (OW-40: tier questions after the second fix-up round go to the end review). Re-tier to REPORTED or deliver the scripts at the campaign-end review.",
+    "finding_kind": "tier or wording",
+    "ow40_route": "campaign-end review (deferred, not dropped)",
+    "status_a4": "stands (corpus unchanged, 48d84041)"
+   },
+   {
+    "row_id": "W1-006",
+    "e_class": "stale statement",
+    "severity": "low",
+    "origin": "writer W1; routed as REV-FE-ORCH-16",
+    "defective_text": "'No morphology layer is staged' (row for 1:12-1:16)",
+    "byte_evidence": "case-insensitive search over the corpus: one row; v11 tail lines 1034-1038 say the same and keep the row",
+    "proposed_cure": "None at close; the end review decides.",
+    "finding_kind": "tier or wording",
+    "ow40_route": "campaign-end review (deferred, not dropped)",
+    "status_a4": "stands (corpus unchanged, 48d84041)"
+   },
+   {
+    "row_id": "W5-008",
+    "e_class": "edge wording",
+    "severity": "low",
+    "origin": "writer W5 (fix-up round)",
+    "defective_text": "'9:12 closes on the notice Ἡ οὐαὶ ἡ μία ἀπῆλθεν (rp:Rev.9.12)'",
+    "byte_evidence": "Rev_rp.txt 9:12 begins with those words and ends '... ἔτι δύο οὐαὶ μετὰ ταῦτα'. Read as 'the fifth trumpet's unit closes on the notice of 9:12' the sentence is true; read as the verse's last words it is not (MEASURED edge test s19_verify2.py; reading INFERRED)",
+    "proposed_cure": "Optional wording at the end review: '9:12, the notice Ἡ οὐαὶ ἡ μία ἀπῆλθεν ..., closes the fifth trumpet'.",
+    "finding_kind": "tier or wording",
+    "ow40_route": "campaign-end review (deferred, not dropped)",
+    "status_a4": "stands (corpus unchanged, 48d84041)"
+   },
+   {
+    "row_id": "W10-002",
+    "e_class": "edge wording (truncated end quotation)",
+    "severity": "low",
+    "origin": "writer W10",
+    "defective_text": "'21:21 ends with the street, ἡ πλατεῖα τῆς πόλεως χρυσίον καθαρόν (rp:Rev.21.21)'",
+    "byte_evidence": "Rev_rp.txt 21:21 ends '... χρυσίον καθαρόν ὡς ὕελος διαυγής'; the quoted words stand in the verse but are not its end (MEASURED, s19_verify2.py)",
+    "proposed_cure": "Optional: add the closing simile or say 'ends with the clause of the street'.",
+    "finding_kind": "tier or wording",
+    "ow40_route": "campaign-end review (deferred, not dropped)",
+    "status_a4": "stands (corpus unchanged, 48d84041)"
+   },
+   {
+    "row_id": "W6-007",
+    "e_class": "tier label weaker than the evidence",
+    "severity": "low",
+    "origin": "writer wave W6",
+    "defective_text": [
+     "boundary_rationale: That missing mark at a chapter's first verse is given no weight, as §8 rule 9 of book_strategy_Rev.md asks (UNAVAILABLE)."
+    ],
+    "byte_evidence": "book_strategy_Rev.md line 284 (§8 rule 9) does say to 'conclude nothing from the absence of a pilcrow at a chapter's first verse' and gives the cause as UNAVAILABLE; pmarks has no RP pilcrow at 14:1 (MEASURED by me). The citation of the rule is EXTRACTED; the label echoes the rule's own word for the cause. It misleads no reader.",
+    "proposed_cure": "label the rule citation EXTRACTED",
+    "finding_kind": "tier or wording",
+    "ow40_route": "campaign-end review (deferred, not dropped)",
+    "status_a4": "new at a4 (RD-5 whole reading); bytes unchanged since a3"
+   },
+   {
+    "row_id": "none (item 21: BIBLE_CHUNKING_METHOD.v11.md, line 16)",
+    "e_class": "dated count that does not name the bytes it counted",
+    "severity": "low",
+    "origin": "v11 was written when the routed list held 284 items; the list in force grew to 298 afterwards. The repair pointed the generator at the kept older list and left v11's text as it was",
+    "defective_text": "v11 line 16: 'Measured when written: the book's final rows file holds **95** units; **284** questions are carried open to the end review'",
+    "byte_evidence": "The count is true as dated: the kept list routed_items.v1.jsonl.pre_ee226dca6da1 (sha256 ee226dca6da166b3...) has 284 lines and 284 unique ids. The list in force (53ece9587047bcea...) has 298, and all 284 ids stand in it with unchanged content. v11 names neither the list nor its digest (0 hits for 'routed_items' and for 'ee226dca'); only gen_method_v11.py, which v11's tail names, pins it. In my probe copies --check still gave MATCH, and the checker still passed, when the list in force had grown by a line and when it was absent, so neither tool can notice that the count in force has moved on",
+    "proposed_cure": "Leave v11's bytes alone: its own section 10 has a generated record re-issued as the next version and not overwritten. Let the next version say which bytes v11 counted (ee226dca, 284) and that 298 questions stood at Revelation's close",
+    "finding_kind": "tier or wording",
+    "ow40_route": "campaign-end review (deferred, not dropped)"
+   },
+   {
+    "row_id": "none (item 20 scholar record section 8, lines 31042-31067)",
+    "e_class": "licence term of the English text not stated (the record discloses it)",
+    "severity": "low",
+    "origin": "book files carry no WEB licence term",
+    "defective_text": "Section 8 states RP and SBLGNT terms but, for the English text, only that the book's files name WEB and say its attribution travels; it says the public-domain description 'should be confirmed ... before this record is published'.",
+    "byte_evidence": "s17: 'public domain' occurs 0 times in pmarks, the formula inventory, the strategy, the verse inventory, the WEB file, the rows and their manifest; the WEB line in the inventory, strategy and rows reads 'World English Bible (WEB); its attribution terms travel with any quotation' (MEASURED).",
+    "proposed_cure": "State WEB's licence term from a pinned source before publication (publication is the owner's act).",
+    "finding_kind": "tier or wording (a disclosed gap; the record says the English term must be confirmed before publication)",
+    "status_a4": "stands; section 8 is now lines 31208-31233"
+   },
+   {
+    "row_id": "none (item 20: REV_SCHOLAR_RECORD.v1.md)",
+    "e_class": "private-term replacement garbles revision-order identifiers",
+    "severity": "low",
+    "origin": "the record's replacement of private vocabulary (section 9) also rewrites the order ids of the revision logs",
+    "defective_text": "e.g. line 22805: 'Upheld in round 1 (FX-an entry outside the list its report names and FX-an entry outside the list its report names)'",
+    "byte_evidence": "'FX-an entry outside the list its report names' occurs 101 times on 92 lines of the record now and 101 times in the a3 record (unchanged; MEASURED)",
+    "proposed_cure": "exempt order identifiers from the replacement or print the order's own words beside it",
+    "finding_kind": "tier or wording",
+    "ow40_route": "campaign-end review (deferred, not dropped)"
+   },
+   {
+    "row_id": "none (item 21: BIBLE_CHUNKING_METHOD.v11.md, header, section 10 and tail)",
+    "e_class": "two things the method record does not carry yet",
+    "severity": "low",
+    "origin": "(a) v10's tail names five controls from Romans that no book had run, and its adjudicator says a later generation should drop any untried control that the next books do not run. (b) This close taught that a generated record must pin a kept copy of any input that can still grow; that was learned after v11 was written",
+    "defective_text": "an omission; no sentence of v11 is false on this account. Nearest text, v11 line 20: 'untried until a book runs it'",
+    "byte_evidence": "(a) none of the 80 lines v11 has and v10 has not says whether Revelation ran any of the five; a search of those lines for the names of the five controls gives no hit that speaks of them. (b) section 10 tells a generation to keep the generator and to re-issue rather than overwrite, and gives no rule for an input that is still growing (v11 read whole). The a4 failure of the regeneration came from exactly that",
+    "proposed_cure": "In the next version: one line for each control still untried, saying whether the book since then ran it, and a section 10 rule to pin a kept copy of every input that can still grow",
+    "finding_kind": "tier or wording (an omission)",
+    "ow40_route": "campaign-end review (deferred, not dropped)"
+   }
+  ]
+ },
+ "item_1": {
+  "A": {
+   "item": 1,
+   "met": true,
+   "type": "book share measured by this lane",
+   "evidence": "close/support_sample.v1.json (unchanged since a3): frame 47, every 5th, 10 rows, corpus sha = the pin. At a3 I re-derived both edges of each of the 10 from the witness files: 10 of 10 supported. At a4 by script: in each of the 10 the warrant pointers stand on the span's own edge verses and every marked quotation is in its witness (0 fail); W1-001 of the sample was read whole again. J3: what is missing is only the orchestrator's close-evidence pin.",
+   "tier": "MEASURED (the sample audit); EXTRACTED (the sample record, the dry gate)"
+  },
+  "B": {
+   "item": 1,
+   "met": false,
+   "type": "DUE_AT_CLOSE_ACT",
+   "evidence": "Close evidence for this item is the close act's own: the lane-view dry report's gate 'close evidence pinned' lists missing [1, 14, 16, 18, 19, 25] and parameter CLOSE_EVIDENCE_PIN is PENDING; only the orchestrator can supply it. J1: support_sample names 10 of the frame of 47 (W1-001, W10-001, W2-003, W4-002, W4-008, W5-005, W5-012, W7-014, W8-008, W9-004); on corpus 48d84041 both edges of each re-derived by script and supported by the row's stated evidence.",
+   "tier": "MEASURED (J1); EXTRACTED (dry report)"
+  }
+ },
+ "a_items_due_at_the_close_act": {
+  "1": "shown: the sample and my 10 of 10; orchestrator supplies: the close-evidence value",
+  "14": "shown: ids on 891 outputs, census 168 attempts; orchestrator supplies: capture index, cure bindings, their verification",
+  "16": "shown: nothing; orchestrator supplies: the status update",
+  "18": "shown: nothing; orchestrator supplies: playbook entry, learning-log lines, metrics",
+  "19": "shown: nothing; orchestrator supplies: the quality-over-budget statement",
+  "25": "shown: four blind lanes per part (REPORTED), my blind reading of W5-001 and W5-002; orchestrator supplies: both merged lanes landed and read"
+ },
+ "process_findings": {
+  "A": [
+   "CURED at a5 on my measure (at a4: new, medium, a factual byte error, the method record v11 did not reproduce). gen_method_v11.py now reads the routed list as it stood when v11 was written (routed_items.v1.jsonl.pre_ee226dca6da1, 284 items): --check gives MATCH, the copied checker 13/13, its self-test PASS, and the copy's record is byte-equal to the shipped method_record_check.v11.json. The owner should know two things. The cure kept v11 and froze its input; it did not generate v11 again, so v11 still prints 284 routed questions where the list in force holds 298 (a dated count, low, tier or wording, for the campaign-end review). And the checker can no longer see such a count go out of date. Detail in items_20_23 item_21.",
+   "NEW: my brief's RD-1 says every record that pins or counts the routed file was generated again. That is not true of BIBLE_CHUNKING_METHOD.v11.md, gen_method_v11.py and method_record_check.v11.json. No gate of the lane view tests the method record, so the close tool alone would not have caught this.",
+   "CURED since a3, on my measure: the receipt preview's weakness statement and fallback block (now from the Revelation carrier v5; no fallback recorded for this pair; both lanes named as the brief names them); the crosswalk's source digest; the decision index line of W5-004; the scholar record's per-entry counts, landed ids and the six 'no ruling' sentences.",
+   "CARRIED: deliverables/README.md line 5 still says that merging into the shared atlas feed is the owner's act, against the gate's addenda (OW-29, OW-37 point 3). Exact change: name the orchestrator's close run as the actor of the append, leaving publication with the owner. Wording.",
+   "CARRIED: feed row M8-Rev-057 has as its whole why_low_confidence the attribution line of the Greek witnesses, and M8-Rev-071 opens the field on it (re-measured at a4; a3 also named M8-Rev-052, -058, -075). The checker passes them because it tests form. Wording.",
+   "CARRIED, re-measured: no pinned ruling, confirmation, fix-up record, manifest or the BOSS record carries a model field; the L3 lens files do (model_ordered). The models of most lanes are known to me as ordered or as reported (NQ-7).",
+   "CARRIED, updated: the census finds no retained transcript for any of this book's 171 attempts (168 at a3).",
+   "CARRIED: the gate file carries no addendum for OW-42 or OW-44, while item 10 still names claude-fable-5-1; the authority for this pair stands in the carrier and the ledger lines I read at a4.",
+   "NEW, low, wording: the lane view of the dry report carries grader_model_from_carrier = claude-fable-5-1, and the end-review packet names claude-fable-5-1 as the campaign-end reviewer; neither lane of this pair ran on that model. The receipt says so in its fallback statement; the bare field could be misread alone.",
+   "CARRIED, low: grader_models.v4.json keeps its project-wide top-level fallback line and a schema string that says v3; for this book the close tool now reads v5.",
+   "The lane view of the new dry report: 79 gates kept, 26 left out, 3 unmet: the orchestrator's close-evidence pin (items 1, 14, 16, 18, 19, 25), the PENDING parameters that follow from it and from --next-book, and --next-book itself.",
+   "DISCLOSURE of my own conduct: see lane_meta e19_selfreport (one empty here-document, one grep that printed two lines of the carrier outside the permitted keys, a key scan that walked whole pinned JSON files, copies of two unpinned files needed to run ordered tools)."
+  ],
+  "B": [
+   "RD-1 says every record that pins or counts the routed file was generated again. For the method record that is still not so to the letter: v11 was left as it was, with its count of 284, and its generator was pointed at the kept older list instead. That is a sound cure, because v11 now regenerates and its check record reproduces (MEASURED at a5), but RD-1's sentence does not describe it. The close tool did not evaluate item 21 when I read its report at a4 (not_evaluated_by_this_tool), so no gate of that report checks it.",
+   "The receipt's fable_end_review.reviewer is hard-coded 'claude-fable-5-1, at the campaign's end' (_close_book.py line 866). OW-42 names claude-fable-5-2 for Revelation's Fable roles and leaves the OW-28 review unchanged; the end-review model is a future fact and the id may not hold (EXTRACTED; carried from a3).",
+   "The weakness statement says a Fable BOSS lane on claude-fable-5-2 'ruled on their reconciliation'. That is true of this pair only once the boss rules on its reconciliation before --close; it cannot be told from the files pinned to me (INFERRED).",
+   "The scholar record's private-term replacement garbles revision-order ids ('FX-an entry outside the list its report names', 101 occurrences, unchanged since a3): a scholar cannot tell which order a sentence means (MEASURED; wording).",
+   "The scholar record now quotes the WBQ2 notes on the six L3 findings after its private-term replacement (MEASURED -> 'counted', end review -> 'final review', tier error -> 'evidence grade error'), so the block quotes are not verbatim; section 9 discloses the rule (EXTRACTED; wording).",
+   "Blindness exposure: a sample I printed from the dimensions file carried the first sentence of one routed item sourced from the merged-close boss ruling (REV-FE-BOSS-01). I used none of it and read the text of no other boss-sourced item; those 14 items' substance is UNAVAILABLE to this lane by choice.",
+   "REV-FE-ORCH-01 (open, routed): a3 called it still true. Re-read at a4: the rows before 2:8, 2:12, 2:18, 3:7 and 3:14 each follow the mark with 'It agrees with the closing seam and decides nothing alone (INFERRED)', and W8-004 says 'beside that turn'. Whether that sentence is 'a conclusion for every mark' is the wording question the item routes to the campaign-end review; I no longer state the item as a measured defect (tier/wording; corpus unchanged).",
+   "The README calls merging the feed the owner's act; the receipt and the gate addendum ground the --acf item22 append on OW-37 point 3 (the orchestrator's close act under the owner's grant). Consistent in effect, imprecise in the README (carried).",
+   "Rev-P05's adopted figure 17 is 16 by count; the v11 tail discloses it (carried).",
+   "W5-001 and W5-002 were reviewed in their round only by the ruling lane; this pair is their blind confirmation; I confirm both again (NQ-10).",
+   "The census counts 171 Revelation attempts against a3's 168.",
+   "Dropped from a3, with causes: (a) receipt one-family/fallback text: the preview now carries the carrier v5 statements (sha fa05828c, 2e340190), no 'one fallback' text, and each sentence tested (RD-3); (b) scholar record counts and landed-id labels: 0 mismatches, 72/72 (RD-2); (c) crosswalk source sha: now the joined file's 063cd23d; (d) carrier v4 weakness text citing OW-25: the close tool now reads the Revelation carrier v5 (CARRIER_REL)."
+  ]
+ },
+ "verdict_and_statement": {
+  "A": {
+   "verdict": "fit_to_close",
+   "statement": "Fit to close on the evidence I read, with the stage-1 transcript audit owed and the campaign-end review deferred. The one ground of my a4 not_fit, the method record v11 (item 21), is cured on my a5 measure: its generator's --check gives MATCH, its checker passes 13 of 13 with its self-test, and the shipped check record reproduces byte for byte. What stands on item 21 is low and a matter of wording: v11 prints the 284 routed questions of the day it was written, and 298 are carried now. a5 re-graded item 21 only. Everything else in this file is my a4 grading, copied unchanged, on the versions of the files I read then.",
+   "transcript_coverage": {
+    "attempts_total": 171,
+    "attempts_with_a_transcript": 0,
+    "attempts_with_no_transcript": 171,
+    "bytes_audited_by_stage1": 0,
+    "reconcile_verdict": "NOT_RUN",
+    "statement": "The stage-1 transcript audit is OWED, NOT MET. The census counts 171 attempts for Revelation and no retained transcript for any of them; no stage-1 packet exists and I read no transcript."
+   }
+  },
+  "B": {
+   "verdict": "fit_to_close",
+   "statement": "fit_to_close. This means fit on the evidence read, with the stage-1 transcript audit OWED, NOT MET, and the campaign-end review DEFERRED (OW-28). It says no more than that. At a4 one medium residual held this lane at not_fit: the method record v11 could not be regenerated (item 21). I read item 21 again at a5, on claude-opus-5-6. v11 is byte-unchanged, its generator now reads the kept copy of the routed list that v11 was written from, the regeneration matches, and the checker passes 13/13. Item 21 is met on my evidence, and the two residuals left on it are low. Everything else in this file was graded on claude-opus-5-5 at a4 and is copied: there the rows were fit to assemble and both a3 medium residuals were cured. Files that moved after a4 and are no input of item 21, the decision record among them, were not read again. Named question NQ-6 keeps its a4 class, close_blocker: the close evidence was not yet pinned and the next book not yet named. Those are inputs of the close act and no defect, so they do not make the book unfit, but the close cannot run until they are supplied.",
+   "transcript_coverage": {
+    "attempts_total": 171,
+    "attempts_with_a_transcript": 0,
+    "attempts_with_no_transcript": 171,
+    "bytes_audited_by_stage1": 0,
+    "reconcile_verdict": "NOT_RUN",
+    "statement": "The stage-1 transcript audit is OWED, NOT MET: the census finds 171 Revelation attempts and no retained transcript, and no audit of any transcript was run for this close."
+   }
+  }
+ },
+ "sources": {
+  "Rev/review/landed_a5/MERGED_A5/named_questions.json": "aab356c2750d11e8d3bb949909a4ecdf8b12906e3ed39c690aa6a11c76cd2313",
+  "Rev/review/landed_a5/MERGED_A5/final_check.json": "d9f254f32e1abc5e866e4ad8156ca34ce397b464a0ea9c1226b2ac683dc7045b",
+  "Rev/review/landed_a5/MERGED_B5/named_questions.json": "83241a19108c56ed180f93de6dec8f7dcaa5165a463b08791112ea838d482b8b",
+  "Rev/review/landed_a5/MERGED_B5/final_check.json": "b53dc01c4d0f9a4d3e60855bca6220e41e8af4f127017248c436b131d9869284"
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "schema": "m8_review_delta.v1",
+ "reviewer_id": "rev_close_kit_check_ck1c1_a1",
+ "execution_id": "rev_close_kit_check_ck1c1_a1#e1",
+ "model": "claude-fable-5-2",
+ "input_identities": {
+  "BRIEF_CK1C1.md": "9b923159832c3dff1302dd822d0eead866a1d1336129e48204cff63c7c15644d",
+  "REVIEWER_CONTINUATION_CONTRACT.v1.md": "4577a87363a9dc378bf07d0055b85eac70a3139f9cec97f7bfb22cbdb9ab9d66",
+  "pinned_inputs": "85 of 85 matched; detail in work/inputs_verified.json"
+ },
+ "previous": null,
+ "completed_units": [
+  {"id": "U1_inputs", "evidence": "work/verify_inputs.py: 85 pinned inputs hashed, 0 mismatches"},
+  {"id": "U2_authority_quotes", "evidence": "work/diff_ports.py: the six quotes of report.json authority_quotes are substrings of ledger lines 3985, 3988, 3990, 4141, 4142, 4089; none is carried verbatim in an install file"},
+  {"id": "U3_static_read", "evidence": "read whole: BRIEF_CK1, report.json, INSTALL_PLAN, final_message, pairs, README, _close_book.py, Rom install receipt, lane_params, close_lanes, builder, recorder, three generators, land_merged_lanes, make_close_lanes, make_merged_lanes(20-160), install_close_outputs; diffs in work/*.diff",
+   "candidate_findings": [
+    "F1: append_close_row_rev.py completion row (lines 125-131) drops tool_uses and tokens_notification_unit, which campaign/close_kit/land_merged_lanes.py line 93 reads by subscript; Romans' recorder (lines 118-119 of the source) writes both. Step 12 would stop with KeyError on a create-only receipts row.",
+    "F2: INSTALL_PLAN step 16 is stale: campaign/_close_book.py on disk (0c84ae72) already carries the per-lane model map (lane_map_of, lines 356-361, 373-381, 456); CK1 was built against bc0e73af.",
+    "F3: INSTALL_PLAN step 12 names no step that puts Rev/review/MERGED_<L>_result.json in place, which land_merged_lanes.py line 69 reads.",
+    "F4: E-65 wording: gen_support_sample_rev.py lines 7 and 10 and append_close_row_rev.py line 6 name another book outside a path."
+   ]}
+ ],
+ "next_cursor": "build the mirror (work/mirror.py), run the generators twice, make_close_lanes, the four dry briefs, the closer dry run, the refusals; then the fact checks of lane_params and the generators' texts; then INSTALL_PLAN step by step",
+ "pending_checks": ["mirror run", "refusals", "fact checks", "install plan", "lane models as found"],
+ "status": "partial",
+ "accepted": false
+}
