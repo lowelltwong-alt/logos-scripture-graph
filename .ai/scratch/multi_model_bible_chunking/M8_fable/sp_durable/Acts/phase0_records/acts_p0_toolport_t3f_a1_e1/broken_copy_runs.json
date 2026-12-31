@@ -1,0 +1,230 @@
+[
+ {
+  "copy": "broken/cm_drop_rp_start_12_25/check_marks.py",
+  "fault": "the loader (build_marks) drops the RP start at 12:25",
+  "copy_sha256": "56ef2e0d1086fe367494f08204e7f7bd8791cf17bdd596bca5cddb49079f0f20",
+  "exit": 1,
+  "checks": 1919,
+  "failed": 3,
+  "failed_checks": [
+   "check_marks t3cm_049 [every RP start] Acts.12.25: paragraph_mark_claim silent",
+   "Acts T3F loaded set, RP verse-start pilcrows: build_marks reads each of the 100 rp_paragraph_starts entries as RP and nothing else, entry by entry",
+   "Acts T3F loaded set on the module's own load path (load_pmarks, build_marks), RP: equal to pmarks_Acts.json both ways, entry by entry (109)"
+  ],
+  "failed_t3f": [
+   "Acts T3F loaded set, RP verse-start pilcrows: build_marks reads each of the 100 rp_paragraph_starts entries as RP and nothing else, entry by entry",
+   "Acts T3F loaded set on the module's own load path (load_pmarks, build_marks), RP: equal to pmarks_Acts.json both ways, entry by entry (109)"
+  ],
+  "stderr_tail": ""
+ },
+ {
+  "copy": "broken/cm_conflate_web_rp/check_marks.py",
+  "fault": "the loader reads every WEB mark as an RP mark too (types conflated)",
+  "copy_sha256": "87de1b0862dea6efa39b272ebf00f99617bcfcff7b8f0ed5bd408ea8fd735f36",
+  "exit": 1,
+  "checks": 1919,
+  "failed": 178,
+  "failed_checks": [
+   "check_marks t3cm_004 [typed claims] Acts.1.1: paragraph_mark_claim fires",
+   "check_marks t3cm_005 [typed claims] Acts.1.1: paragraph_mark_claim fires",
+   "check_marks t3cm_011 [symmetry] Acts.1.4-Acts.1.8: mark_symmetry_gap silent",
+   "check_marks t3cm_014 [typed absence] Acts.1.8-Acts.1.10: false_mark_absence_claim silent",
+   "check_marks t3cm_014 [typed absence] Acts.1.8-Acts.1.10: mark_symmetry_gap silent",
+   "check_marks t3cm_016 [typed absence] Acts.1.16-Acts.1.20: false_mark_absence_claim silent",
+   "check_marks t3cm_016 [typed absence] Acts.1.16-Acts.1.20: mark_symmetry_gap silent",
+   "check_marks t3cm_1106 [WEB-only start is no RP claim] Acts.1.1: paragraph_mark_claim fires",
+   "check_marks t3cm_1107 [WEB-only start is no RP claim] Acts.1.7: paragraph_mark_claim fires",
+   "check_marks t3cm_1108 [WEB-only start is no RP claim] Acts.1.9: paragraph_mark_claim fires",
+   "check_marks t3cm_1109 [WEB-only start is no RP claim] Acts.1.21: paragraph_mark_claim fires",
+   "check_marks t3cm_1110 [WEB-only start is no RP claim] Acts.1.23: paragraph_mark_claim fires",
+   "check_marks t3cm_1111 [WEB-only start is no RP claim] Acts.2.1: paragraph_mark_claim fires",
+   "check_marks t3cm_1112 [WEB-only start is no RP claim] Acts.2.22: paragraph_mark_claim fires",
+   "check_marks t3cm_1113 [WEB-only start is no RP claim] Acts.2.29: paragraph_mark_claim fires"
+  ],
+  "failed_t3f": [
+   "Acts T3F loaded set, WEB paragraph starts: build_marks reads each of the 271 web_paragraph_starts entries as WEB and nothing else, entry by entry",
+   "Acts T3F loaded set, WEB mid-verse starts: build_marks reads each of the 22 web_paragraph_midverse entries as WEB and nothing else, entry by entry",
+   "Acts T3F loaded set on the module's own load path (load_pmarks, build_marks), RP: equal to pmarks_Acts.json both ways, entry by entry (109)"
+  ],
+  "stderr_tail": ""
+ },
+ {
+  "copy": "broken/cm_accept_sbl_28_29/check_marks.py",
+  "fault": "an SBL sign claim naming 28:29 is accepted (SBLGNT prints no 28:29)",
+  "copy_sha256": "4d5cd89dcb65cfe195734b834da739630c946e9c003275584822a4ca8b0c2ddb",
+  "exit": 1,
+  "checks": 1919,
+  "failed": 5,
+  "failed_checks": [
+   "check_marks t3cm_1645 [SBL sign at a non-site] Acts.28.29: paragraph_mark_claim fires",
+   "check_marks t3cm_1651 [SBLGNT does not print the verse] Acts.28.29: paragraph_mark_claim fires",
+   "check_marks t3cm_1651 [SBLGNT does not print the verse] Acts.28.29: a flag note carries 'SBLGNT does not print this verse'",
+   "check_marks t3cm_1691 [Acts zones (empty WEB markers, RP's separate-file verse, SBLGNT gaps and its renumbered 19:41)] Acts.28.29: paragraph_mark_claim fires",
+   "check_marks t3cm_1691 [Acts zones (empty WEB markers, RP's separate-file verse, SBLGNT gaps and its renumbered 19:41)] Acts.28.29: a flag note carries 'SBLGNT does not print this verse'"
+  ],
+  "failed_t3f": [],
+  "stderr_tail": ""
+ },
+ {
+  "copy": "broken/norm_accept_nfd_only/normalize_greek_in_json.py",
+  "fault": "a run that matches a witness only in its NFC form (an NFD copy) is counted ok, not fixed",
+  "copy_sha256": "b4506f8382825aff65c5188427ec93438c25cad8f6668ceea5a1fefce230bbe0",
+  "exit": 1,
+  "checks": 1919,
+  "failed": 31,
+  "failed_checks": [
+   "normalizer n03 [Acts_rp.txt 1:1, NFD]: ok == 0",
+   "normalizer n03 [Acts_rp.txt 1:1, NFD]: fixed == 1",
+   "normalizer n03 [Acts_rp.txt 1:1, NFD]: ok_sources.fixed_from_rp == 1",
+   "normalizer n10 [Acts_sbl.txt 1:2, NFD (SBLGNT only)]: ok == 0",
+   "normalizer n10 [Acts_sbl.txt 1:2, NFD (SBLGNT only)]: fixed == 1",
+   "normalizer n10 [Acts_sbl.txt 1:2, NFD (SBLGNT only)]: ok_sources.fixed_from_sbl == 1",
+   "normalizer n20 [Acts_rp.txt 24:7, NFD]: ok == 0",
+   "normalizer n20 [Acts_rp.txt 24:7, NFD]: fixed == 1",
+   "normalizer n20 [Acts_rp.txt 24:7, NFD]: ok_sources.fixed_from_rp == 1",
+   "normalizer n22 [Acts_sbl.txt 1:2, NFD]: ok == 0",
+   "normalizer n22 [Acts_sbl.txt 1:2, NFD]: fixed == 1",
+   "normalizer n22 [Acts_sbl.txt 1:2, NFD]: ok_sources.fixed_from_sbl == 1",
+   "normalizer n23 [Acts_rp.txt 1:5 (an rp_sbl_differences verse, RP wording), NFD]: ok == 0",
+   "normalizer n23 [Acts_rp.txt 1:5 (an rp_sbl_differences verse, RP wording), NFD]: fixed == 1",
+   "normalizer n23 [Acts_rp.txt 1:5 (an rp_sbl_differences verse, RP wording), NFD]: ok_sources.fixed_from_rp == 1"
+  ],
+  "failed_t3f": [],
+  "stderr_tail": ""
+ },
+ {
+  "copy": "broken/cm_drop_adjacent_rp_start_6_7/check_marks.py",
+  "fault": "main() drops only the RP start at 6:7 from the marks it judges claims against (build_marks untouched)",
+  "copy_sha256": "9914ecb123bc2fa5740bc37d18410522ec15b2417dae781c99463cd2b8308488",
+  "exit": 1,
+  "checks": 1919,
+  "failed": 1,
+  "failed_checks": [
+   "check_marks t3cm_1275 [exact-verse RP start (W1 out of play)] Acts.6.7: false_mark_absence_claim fires"
+  ],
+  "failed_t3f": [
+   "check_marks t3cm_1275 [exact-verse RP start (W1 out of play)] Acts.6.7: false_mark_absence_claim fires"
+  ],
+  "stderr_tail": ""
+ },
+ {
+  "copy": "broken/cm_drop_adjacent_rp_start_8_25/check_marks.py",
+  "fault": "main() drops only the RP start at 8:25 from the marks it judges claims against (build_marks untouched)",
+  "copy_sha256": "77787695528d03cd998c5ce260339743448ec2b1864206fa4837e2fdde94c70b",
+  "exit": 1,
+  "checks": 1919,
+  "failed": 1,
+  "failed_checks": [
+   "check_marks t3cm_1276 [exact-verse RP start (W1 out of play)] Acts.8.25: false_mark_absence_claim fires"
+  ],
+  "failed_t3f": [
+   "check_marks t3cm_1276 [exact-verse RP start (W1 out of play)] Acts.8.25: false_mark_absence_claim fires"
+  ],
+  "stderr_tail": ""
+ },
+ {
+  "copy": "broken/cm_drop_adjacent_rp_start_12_24/check_marks.py",
+  "fault": "main() drops only the RP start at 12:24 from the marks it judges claims against (build_marks untouched)",
+  "copy_sha256": "b72004815e06c407c54c71633552863293838c60cfb2f6e0bf4b8862906c2ef2",
+  "exit": 1,
+  "checks": 1919,
+  "failed": 1,
+  "failed_checks": [
+   "check_marks t3cm_1277 [exact-verse RP start (W1 out of play)] Acts.12.24: false_mark_absence_claim fires"
+  ],
+  "failed_t3f": [
+   "check_marks t3cm_1277 [exact-verse RP start (W1 out of play)] Acts.12.24: false_mark_absence_claim fires"
+  ],
+  "stderr_tail": ""
+ },
+ {
+  "copy": "broken/cm_drop_adjacent_rp_start_15_6/check_marks.py",
+  "fault": "main() drops only the RP start at 15:6 from the marks it judges claims against (build_marks untouched)",
+  "copy_sha256": "14977f1fcd504848ebb4b506efc432141d4872545a755014a8dccf0565d06c6c",
+  "exit": 1,
+  "checks": 1919,
+  "failed": 1,
+  "failed_checks": [
+   "check_marks t3cm_1278 [exact-verse RP start (W1 out of play)] Acts.15.6: false_mark_absence_claim fires"
+  ],
+  "failed_t3f": [
+   "check_marks t3cm_1278 [exact-verse RP start (W1 out of play)] Acts.15.6: false_mark_absence_claim fires"
+  ],
+  "stderr_tail": ""
+ },
+ {
+  "copy": "broken/cm_drop_adjacent_rp_start_15_12/check_marks.py",
+  "fault": "main() drops only the RP start at 15:12 from the marks it judges claims against (build_marks untouched)",
+  "copy_sha256": "fa95e3dd031cb034e896be397d1f9a896cd7e8d109f7c8e2530301013ed80940",
+  "exit": 1,
+  "checks": 1919,
+  "failed": 1,
+  "failed_checks": [
+   "check_marks t3cm_1279 [exact-verse RP start (W1 out of play)] Acts.15.12: false_mark_absence_claim fires"
+  ],
+  "failed_t3f": [
+   "check_marks t3cm_1279 [exact-verse RP start (W1 out of play)] Acts.15.12: false_mark_absence_claim fires"
+  ],
+  "stderr_tail": ""
+ },
+ {
+  "copy": "broken/cm_drop_adjacent_rp_start_20_17/check_marks.py",
+  "fault": "main() drops only the RP start at 20:17 from the marks it judges claims against (build_marks untouched)",
+  "copy_sha256": "c62507bb47e0e244546bb93dda2ede8590124290c6a35db91abd53f37c0c9503",
+  "exit": 1,
+  "checks": 1919,
+  "failed": 1,
+  "failed_checks": [
+   "check_marks t3cm_1280 [exact-verse RP start (W1 out of play)] Acts.20.17: false_mark_absence_claim fires"
+  ],
+  "failed_t3f": [
+   "check_marks t3cm_1280 [exact-verse RP start (W1 out of play)] Acts.20.17: false_mark_absence_claim fires"
+  ],
+  "stderr_tail": ""
+ },
+ {
+  "copy": "broken/cm_drop_adjacent_rp_start_22_2/check_marks.py",
+  "fault": "main() drops only the RP start at 22:2 from the marks it judges claims against (build_marks untouched)",
+  "copy_sha256": "6751455f59e3e7843707d2a23959ba3a3b71c85d3b4cfac0d829480007d414f7",
+  "exit": 1,
+  "checks": 1919,
+  "failed": 1,
+  "failed_checks": [
+   "check_marks t3cm_1281 [exact-verse RP start (W1 out of play)] Acts.22.2: false_mark_absence_claim fires"
+  ],
+  "failed_t3f": [
+   "check_marks t3cm_1281 [exact-verse RP start (W1 out of play)] Acts.22.2: false_mark_absence_claim fires"
+  ],
+  "stderr_tail": ""
+ },
+ {
+  "copy": "broken/cm_drop_adjacent_rp_start_23_11/check_marks.py",
+  "fault": "main() drops only the RP start at 23:11 from the marks it judges claims against (build_marks untouched)",
+  "copy_sha256": "bb4eae256e32d0b838ea1c66b961e10e4bfaaed3e6b034a8989f53db649c78c0",
+  "exit": 1,
+  "checks": 1919,
+  "failed": 1,
+  "failed_checks": [
+   "check_marks t3cm_1282 [exact-verse RP start (W1 out of play)] Acts.23.11: false_mark_absence_claim fires"
+  ],
+  "failed_t3f": [
+   "check_marks t3cm_1282 [exact-verse RP start (W1 out of play)] Acts.23.11: false_mark_absence_claim fires"
+  ],
+  "stderr_tail": ""
+ },
+ {
+  "copy": "broken/cm_drop_adjacent_rp_start_28_16/check_marks.py",
+  "fault": "main() drops only the RP start at 28:16 from the marks it judges claims against (build_marks untouched)",
+  "copy_sha256": "69434b9539d40ad09a47e435603163bffe982314f934508f6555e4d270f03ed0",
+  "exit": 1,
+  "checks": 1919,
+  "failed": 1,
+  "failed_checks": [
+   "check_marks t3cm_1283 [exact-verse RP start (W1 out of play)] Acts.28.16: false_mark_absence_claim fires"
+  ],
+  "failed_t3f": [
+   "check_marks t3cm_1283 [exact-verse RP start (W1 out of play)] Acts.28.16: false_mark_absence_claim fires"
+  ],
+  "stderr_tail": ""
+ }
+]

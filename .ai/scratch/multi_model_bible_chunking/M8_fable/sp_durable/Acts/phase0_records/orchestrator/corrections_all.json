@@ -1,0 +1,148 @@
+[
+ {
+  "src": "toolkit_review_k1.json",
+  "id": "K1-D1",
+  "section": "1_book_facts",
+  "finding": "Line 49 says the letters sigma-epsilon-lambda-alpha occur zero times in either Greek witness. That holds only for the unaccented byte string: at acts_lib.skeleton (accents removed, the level at which 'the letters' are read) the string occurs 3 times in RP and 3 times in SBLGNT, each time inside the word proselabonto (Acts.18.26, Acts.27.36, Acts.28.2). The absence is true of the bytes but the sentence implies more than the bytes show (OW-18).",
+  "find": "the letters sigma-epsilon-lambda-alpha zero times in either Greek witness",
+  "replace": "the unaccented byte string sigma-epsilon-lambda-alpha zero times in either Greek witness (accents removed, the letters occur only inside another word, never as a word)",
+  "judgement": null,
+  "find_count": 1
+ },
+ {
+  "src": "toolkit_review_k1.json",
+  "id": "K1-D2",
+  "section": "2_data_files_and_encoding",
+  "finding": "Line 215 calls all 199 U+2019 characters apostrophes. In the WEB extract U+2019 is both the apostrophe and the closing single quotation mark (opening quotes are U+2018), so 199 is the count of U+2019, not of apostrophes.",
+  "find": "Apostrophes are U+2019 (199 of them; no U+0027).",
+  "replace": "Apostrophes and closing single quotation marks are both U+2019 (199 in all; no U+0027).",
+  "judgement": null,
+  "find_count": 1
+ },
+ {
+  "src": "toolkit_review_k2.json",
+  "id": "K2-D1",
+  "section": 1,
+  "finding": "TOOLKIT.md says refs_mirror feeds triage_flags. check_refs_mirror.py prints no flag_count, so the suite's sum adds 0 for it; its count goes to summary.worklists.refs_mirror (TF-2). A reader who trusts triage_flags misses every refs_mirror worklist item.",
+  "find": "web_quotes, refs_mirror, mark_symmetry, universals, register feed `triage_flags` and are flags only.",
+  "replace": "web_quotes, refs_mirror, mark_symmetry, universals and register are flags only: the `flag_count` of web_quotes, mark_symmetry, universals and register is summed into `summary.triage_flags`; refs_mirror prints no `flag_count`, so it adds nothing there, and its worklist count is reported apart as `summary.worklists.refs_mirror` (TF-2).",
+  "judgement": null,
+  "find_count": 1
+ },
+ {
+  "src": "toolkit_review_k2.json",
+  "id": "K2-D2",
+  "section": 1,
+  "finding": "TOOLKIT.md states the W1 neighbour rule for every claim. In the code only start-keyed RP and WEB claims read the next verse their face prints; a verse-keyed SBLGNT sign claim reads its cited verse only.",
+  "find": "the W1 neighbour rule (a claim at N is met by a start at N or at the next verse its own face prints) steps over the empty markers",
+  "replace": "the W1 neighbour rule (an RP or WEB claim at N is met by a start at N or at the next verse its own face prints; an SBLGNT sign claim reads N only) steps over the empty markers",
+  "judgement": null,
+  "find_count": 1
+ },
+ {
+  "src": "toolkit_review_k2.json",
+  "id": "K2-D3",
+  "section": 1,
+  "finding": "TOOLKIT.md says check_tiling admits no verse outside the range. It expands spans and --range through acts_lib.expand_ref_token, which clamps a range end past a chapter's last WEB verse (and a start at verse 0) to real verses, so a span such as Acts.28.30-Acts.28.40 passes silently; a one-verse span is returned as written, so a one-verse span at a non-verse does land outside the range and is RED.",
+  "find": "The decisions must tile the WEB range exactly: no gaps, no overlaps, no verse outside the range, canonical order (WEB numbering).",
+  "replace": "The decisions must tile the WEB range exactly: no gaps, no overlaps, no verse outside the range, canonical order (WEB numbering). Spans and `--range` are expanded by `acts_lib.expand_ref_token`, which skips the empty markers and CLAMPS a range to real verses (an end past a chapter's last WEB verse, a start at verse 0), so a span such as `Acts.28.30-Acts.28.40` covers 28:30-31 and is not flagged; a one-verse span is taken as written, so one at a verse WEB does not print falls outside the range and is RED.",
+  "judgement": null,
+  "find_count": 1
+ },
+ {
+  "src": "toolkit_review_k2.json",
+  "id": "K2-D7",
+  "section": 1,
+  "finding": "TOOLKIT.md says _test_marks_tools_acts.py --tools-dir DIR tests the tools in DIR. Its fixture runs use DIR, but its static -B check of the INSTALLED tools and its brief-checker pair always read the copies beside the test, whatever DIR is.",
+  "find": "`--tools-dir DIR` tests the tools in DIR",
+  "replace": "`--tools-dir DIR` runs its fixture tests on the tools in DIR (default: its own directory), while its static `-B` check of the tools in its INSTALLED list and its brief-checker pair (`check_brief_vs_suite.py` with the suite beside it) always read the copies beside the test itself",
+  "judgement": null,
+  "find_count": 1
+ },
+ {
+  "src": "toolkit_review_k2.json",
+  "id": "K2-D6",
+  "section": 2,
+  "finding": "TOOLKIT.md says a quote across an SBLGNT sign either carries the sign or is judged sbl_unsigned by the normalizer. The normalizer tries the ok tier first against RP and the signed SBLGNT, so a sign-free run whose bytes RP also carries is judged ok (from RP) and never sbl_unsigned. For an sbl: binding, only citation_sweep's sbl_sigla_stripped list records it.",
+  "find": "A quote across a sign either carries the sign or is judged\n  `sbl_unsigned` by the normalizer",
+  "replace": "A quote across a sign either carries the sign or, written without it, is judged\n  `sbl_unsigned` by the normalizer, unless RP carries the same bytes, when it is `ok` from RP (RP is tried first) and only `citation_sweep.py`'s `sbl_sigla_stripped` list records it, for an `sbl:` binding",
+  "judgement": null,
+  "find_count": 1
+ },
+ {
+  "src": "toolkit_review_k2.json",
+  "id": "K2-D4",
+  "section": 3,
+  "finding": "TOOLKIT.md says the selfcheck does not check a chapter:verse token written directly after another book's name. The code skips only tokens after a name on its OTHER_BOOK list, which lacks Gal (and Eph, Phil, Col, Tim, Pet, Jas, Phlm, Thess). It also never matches a token followed by a letter (24:6b), and it checks the second half of a cross-book range as an Acts verse. TOOLKIT.md line 202's 'Gal 1:15-2:14' is checked as Acts 1:15 and Acts 2:14 and is not listed under cross_book_cv_skipped.",
+  "find": "and a token written directly after another book's name, which the verdict lists, are not checked)",
+  "replace": "and a token written directly after a book name on its OTHER_BOOK list, which the verdict lists, are not checked; a token followed directly by a letter (`24:6b`) is not checked either, and a token after a book name the list lacks, such as `Gal`, or after a hyphen inside another book's range, is checked as an Acts verse: `Gal 1:15-2:14` is checked as Acts 1:15 and 2:14)",
+  "judgement": null,
+  "find_count": 1
+ },
+ {
+  "src": "toolkit_review_k2.json",
+  "id": "K2-D5",
+  "section": 4,
+  "finding": "TOOLKIT.md lists among the floor's blind spots 'a number the selfcheck's E65_EXEMPT table exempts by file, number and context', which reads as that one occurrence. floor_hits excuses every occurrence of the exempt number in any string value or constant of that file that holds the context anywhere. A Python module's docstring is one constant, so one exemption there excuses the number throughout the docstring.",
+  "find": "a number the selfcheck's E65_EXEMPT table exempts by file, number and context",
+  "replace": "every occurrence of a number that the selfcheck's E65_EXEMPT table exempts by file, number and context, in any string value or string constant of that file that holds the context anywhere (the occurrence itself need not lie inside the context, and a module docstring is one constant)",
+  "judgement": null,
+  "find_count": 1
+ },
+ {
+  "src": "toolkit_review_k2.json",
+  "id": "K2-D8",
+  "section": 4,
+  "finding": "TOOLKIT.md's list of what the floor cannot see names a Python comment or integer literal but not a bytes literal. _consts keeps str constants only, so a predecessor figure in b'...' (bytes literals occur in the tools, e.g. cbs:94, tmt:953) is invisible.",
+  "find": "a\n  Python comment or integer literal",
+  "replace": "a\n  Python comment, integer literal or bytes literal",
+  "judgement": null,
+  "find_count": 1
+ },
+ {
+  "src": "toolkit_review_k1c.json",
+  "id": "K1-D1",
+  "section": "1_book_facts",
+  "finding": "Line 49 says the letters sigma-epsilon-lambda-alpha occur zero times in either Greek witness. That holds only for the unaccented byte string: at acts_lib.skeleton (accents removed, the level at which 'the letters' are read) the string occurs 3 times in RP and 3 times in SBLGNT, each time inside the word proselabonto (Acts.18.26, Acts.27.36, Acts.28.2). The absence is true of the bytes but the sentence implies more than the bytes show (OW-18).",
+  "find": "the letters sigma-epsilon-lambda-alpha zero times in either Greek witness",
+  "replace": "the unaccented byte string sigma-epsilon-lambda-alpha zero times in either Greek witness (accents removed, the letters occur only inside another word, never as a word)",
+  "judgement": null,
+  "find_count": 1
+ },
+ {
+  "src": "toolkit_review_k1c.json",
+  "id": "K1-D2",
+  "section": "2_data_files_and_encoding",
+  "finding": "Line 215 calls all 199 U+2019 characters apostrophes. In the WEB extract U+2019 is both the apostrophe and the closing single quotation mark (opening quotes are U+2018), so 199 is the count of U+2019, not of apostrophes.",
+  "find": "Apostrophes are U+2019 (199 of them; no U+0027).",
+  "replace": "Apostrophes and closing single quotation marks are both U+2019 (199 in all; no U+0027).",
+  "judgement": null,
+  "find_count": 1
+ },
+ {
+  "src": "toolkit_review_k1c.json",
+  "id": "K1C-D1",
+  "section": "4_numbers",
+  "finding": "Line 256 (check_universals.py row) carries the number 8 in the example \"of the 8 verses\". It is not an Acts figure re-measured anywhere, it is not labelled as lineage, and it is not a setting of the tool (it illustrates input the rule ignores). Under the brief every `neither` number is a DEFECT; it also leaves line 14's claim (no figure from another book unless labelled lineage) unbacked for this number.",
+  "find": "a domain-size digit (\"of the 8 verses\") does not count",
+  "replace": "a domain-size digit (as in \"of the N verses\", N written in digits) does not count",
+  "judgement": null,
+  "find_count": 1
+ },
+ {
+  "src": "toolkit_review_k1c.json",
+  "id": "K1C-D2",
+  "section": "6_provenance",
+  "finding": "Two scrutiny targets put a grammatical classification under MEASURED: line 184 (16:6, 'RP participle against SBLGNT finite verb ... MEASURED by measure_a2_acts.py') and line 187 (26:28, 'differ in the infinitive (MEASURED ...)'). The word-level differences reproduce on the bytes, but the toolkit's own rule (line 293: no morphology layer is staged; a grammatical claim is the author's reading, not a measured fact) and its own practice at 7:14-7:43 (line 178, 'its kind INFERRED') and 13:48 (line 182, 'that the difference is the verb's number is INFERRED') make the classification INFERRED. The label is stronger than its evidence (OW-18).",
+  "find": null,
+  "replace": null,
+  "judgement": {
+   "options": [
+    "A (recommended): amend the two scrutiny texts in strategy_plan_Acts.json / book_strategy_Acts.md, re-run _validate_strategy_acts.py, and regenerate TOOLKIT.md with gen_toolkit_acts.py; the regenerated lines should read as in option B.",
+    "B: guarded toolkit-only edits, recording the divergence from the plan: find \"(RP participle against SBLGNT finite verb; 'of Jesus' in SBLGNT only; MEASURED by measure_a2_acts.py)\" replace \"(RP participle against SBLGNT finite verb; 'of Jesus' in SBLGNT only; each difference MEASURED by measure_a2_acts.py, the participle and finite-verb reading INFERRED)\"; find \"At 26:28 the witnesses differ in the infinitive (MEASURED by measure_a2_acts.py)\" replace \"At 26:28 the witnesses differ in one verb and RP has one word more (each difference MEASURED by measure_a2_acts.py; that the differing verb is an infinitive in both is INFERRED)\".",
+    "C: rule that line 293's duty binds only where a grammatical claim carries a boundary (these two are disclosures), and accept the wording with a recorded note; this leaves the tier inconsistent with lines 178 and 182."
+   ]
+  },
+  "find_count": null
+ }
+]

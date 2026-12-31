@@ -1,0 +1,22 @@
+```json
+{"attempt_id":"acts_fix_FX3_a1","execution_id":"acts_fix_FX3_a1#e1",
+ "read_whole":["SP\\Acts\\fix_pass\\tools\\BRIEF_FX3.md","SP\\campaign\\REVIEWER_CONTINUATION_CONTRACT.v1.md","SP\\Acts\\fix_pass\\packs\\pack_FX3.jsonl (all 253 items, read through a verse-grouped view with repeats removed: work/pack_view.txt)","SP\\campaign\\grader_models.v1.json","SP\\..\\ERROR_PATTERN_LEDGER.v1.md lines 4165-4224 only","SP\\Acts\\fix_pass\\tools\\apply_fix_acts.py"],
+ "items":253,"answers":250,
+ "ways":{"FIX":17,"LEAVE":233,"SPAN":0},
+ "kind_found":{"ON_SIGNED_WORD":0,"EDITION_WORD_NOT_SIGNED":0,"OTHER":0},
+ "tiers_changed":[],
+ "verification":[
+  {"claim":"The brief and all 29 pinned inputs match their digests","how":"sha256sum on each exact path, compared with the brief's table","result":"brief f0661492... matches; 29/29 OK"},
+  {"claim":"The applier accepts every answer","how":"apply_fix_acts.py --answers answers.jsonl --out work/rows_after_1.jsonl","result":"APPLIED: 250 answers, 253 items, LEAVE 233, FIX 17, 15 rows changed, other_fields_changed 0, rows_after_sha256 9b301259368b10d3402199924edd9c15ac88fef1faa1ec990b3e21b95c2ef07e"},
+  {"claim":"My changes add no validator finding","how":"run_validator_suite.py on work/suite_copy_1.jsonl and on work/baseline_copy.jsonl (an untouched copy of the input rows), then a full diff of the two reports by script","result":"Hard status is RED in both. The reports differ only in two counts: greek_normalize ok 3153 to 3163 with 0 defects, and web_quotes checked 397 to 404 (GREEN). ngram7, cap_sweep, refs_mirror, role_tokens and placeholders are GREEN in both runs."},
+  {"claim":"No SBLGNT sign or count statement changes","how":"check_signs_and_forms_acts.py on the baseline rows and on the fixed rows, then diff of the outputs","result":"exit 0 for both; 18 lines; 0 lines differ"},
+  {"claim":"Every new quotation stands in its verse","how":"build_answers.py takes the quoted words from the pack's rp and web fields and checks that each «» and “” run is a substring of its verse; the applier also checks the Greek against Acts_rp.txt and Acts_sbl.txt","result":"pass; I re-read all 17 new sentences against their verses"}],
+ "unresolved":[
+  {"what":"The suite was hard RED before my answers and is still RED after them: citation_sweep reports 25 problems in 19 rows, the same 25 in both runs. Example: M8-Acts-085 device_notes, where the SBLGNT quote '⸀διὰ' does not match at the byte tier. None of the 25 is in a field I changed or in a pack item.","why_it_matters":"The brief requires the suite to 'stay hard GREEN', but it was not GREEN to begin with. Fixing these 25 is outside this pack and needs its own owner."},
+  {"what":"n111 (10:23): the NARRATIVE_TRANSITION hit is in the middle of the verse. I quoted the transition's own words, «Τῇ δὲ ἐπαύριον ὁ Πέτρος ἐξῆλθεν» (rp:Acts.10.23), instead of the verse's first words, which are about the lodging.","why_it_matters":"This is a judgement call against the literal 'opening words' ruling. The orchestrator should confirm it."},
+  {"what":"Some LEAVEs depend on readings that need context. 'Enter', 'comes in' and 'comes back' are read as a person entering the story (n8, n93, n99, n100, n244). Some referents are taken from nearby verses: Stephen at n63, the council at n83 and n86, Beroea at n166, Troas at n181, Joppa at n107. 'On the road' is read as travelling (n89, n190).","why_it_matters":"A confirm reader may draw the line between true and untrue differently on these."}],
+ "slips":[],
+ "e19_selfreport":"ran no listing, no glob, no recursive search; read only the exact paths named",
+ "deliverable_sha256":"9861c3d9339e15c6870c2113e13abdcdef48d375e3f549ccafca3267b8a449fb","tool_calls_used":36,
+ "limit":"accountable work summary; not chain of thought and not independent proof"}
+```

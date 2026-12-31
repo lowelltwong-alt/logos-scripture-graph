@@ -1,0 +1,481 @@
+=== check_refs_mirror.py (915 lines)
+2*|"""Refs-mirror checker: every Romans verse argued in a row's prose must appear in
+  ...
+5*|ROM NOTE (T2 port from John): WEB and RP share one verse numbering in Romans
+6*|(433 verses: rom_lib LAST_VERSE and MT_LAST_VERSE), so mt_to_web_all() returns
+7*|the same numerals for an rp:-prefixed token. SBLGNT prints 430 of them, with no
+8*|14:24-26 (SBL_ABSENT), so an sbl: token there contributes no verse. WEB's 16:25
+9*|is an empty footnote marker, not a verse: a bare or web: token at 16:25 now
+  ...
+12*|character or a dot, so xRom.1.1 is never read as Romans (and Romans.1.1 is not
+  ...
+17*|All comparison happens in WEB space: rp:/sbl:-prefixed tokens and "MT n:m"
+  ...
+19*|bare Rom.C.V tokens and bare C:V colon cites are read as WEB numbering
+  ...
+35*| b) MT_COLON accepts chapter-qualified range ends ("MT 88:11-88:13"); the old
+  ...
+43*| e) WITNESS-PREFIX-AWARE matching: an unprefixed Rom.C.V token inside a refs
+  ...
+57*|# #e13 R2: every arithmetic consumer ASSERTS the numbering face it expects. LAST_VERSE is built from
+  ...
+71*|from acts_lib import (LAST_VERSE, MT_LAST_VERSE, PSALM_RULES, expand_ref_token,
+  ...
+77*|             # finding, carried to Jer at Phase 0 per lesson b, inherited by Ezek and then Dan):
+  ...
+79*|             # (e.g. "F1 Rom.1.1-Rom.1.32") — structural metadata, not an
+  ...
+86*|# attributed to the witness that governs it even when written "rp: Rom.x.y"
+  ...
+89*|# rev-round (b): chapter-qualified range ends ("MT 88:11-88:13") — the old
+  ...
+103*|                        r"paseq|selah|segs?)\b", re.I)
+  ...
+120*|    WEB ranges). Colon cites inside an 'MT n:m' qualifier are handled by
+  ...
+136*|    if c1 not in LAST_VERSE or not (1 <= v1 <= LAST_VERSE[c1]):
+  ...
+145*|    if c2 not in LAST_VERSE or not (1 <= v2 <= LAST_VERSE[c2]) or (c2, v2) < (c1, v1):
+  ...
+150*|        hi = v2 if c == c2 else LAST_VERSE[c]
+  ...
+156*|    """'MT n:m(-k)' / 'MT n:m-n:k' qualifiers -> WEB pairs via mt_to_web_all
+157*|    (exactly one WEB ref per RP verse in Romans - the offset-zero crosswalk; SBLGNT prints no 14:24-26)."""
+  ...
+165*|    """The WEB verses ONE 'MT n:m' qualifier contributes. Extracted for the same reason as
+  ...
+188*|    3 at verse 14" — the 3 is a paseq COUNT, not verse 3; "verses 10-11, 2
+  ...
+222*|# A DOTTED CONTINUATION of an OSIS-style list: the "4.14" in "rp:Rom.4.9, 4.14 and 4.17".
+  ...
+236*|    inside one entry (the OL-c18 rule): "rp:Rom.4.9, 4.14" means the Greek witnesses' 4:14. RP is offset zero in Romans,
+  ...
+246*|        is_greek, sbl_face = gm is not None, gm is not None and gm.group(1) == "sbl"   # T2: SBLGNT prints no 14:24-26
+  ...
+248*|        space = MT_LAST_VERSE if is_greek else LAST_VERSE
+  ...
+264*|        is_greek, sbl_face = gm is not None, gm is not None and gm.group(1) == "sbl"   # T2: SBLGNT prints no 14:24-26
+  ...
+266*|        space = MT_LAST_VERSE if is_greek else LAST_VERSE
+  ...
+276|def parse_verse_expr_groups(expr: str) -> list[tuple[frozenset, str]]:
+277|    """The SAME state machine as parse_verse_expr, returning the expression's CITATION GROUPS instead of a flat
+278|    verse set: a dash join extends the current group (a range), a comma or "and" join STARTS A NEW ONE
+279|    (DEF-A4-ARGUED clause 2). 'vv. 1-3, 5' -> [({1,2,3}, "range"), ({5}, "single")].
+280|
+281|    The invariant that makes this safe to introduce: the UNION of the groups equals parse_verse_expr(expr)
+282|    exactly. Citation granularity regroups what is argued; it must never change WHICH verses are argued. The
+283|    selftest asserts it on vectors and analyze_row asserts it on every row of every run.
+284|
+285|    Every guard of the original is preserved and for the same measured reasons: a non-ascending continuation
+286|    numeral is a count, not a verse, and a numeral followed by a count-unit noun is a size.
+287|    """
+288|    groups: list[list[int]] = []
+289|    prev = None
+290|    pending_range = False
+291|    for m in VERSE_PART.finditer(expr):
+292|        tok = m.group(0)
+293|        if tok.isdigit():
+294|            n = int(tok)
+295|            if COUNT_UNIT.match(expr[m.end():]):
+296|                pending_range = False
+297|                continue
+298|            if prev is None:
+299|                groups.append([n])
+300|            elif pending_range:
+301|                if n > prev and groups:
+302|                    groups[-1].extend(range(prev, n + 1))
+303|                else:
+304|                    pending_range = False
+305|                    continue
+306|            elif n > prev:
+307|                groups.append([n])
+308|            else:
+309|                continue                        # descending = not a verse list
+310|            pending_range = False
+311|            prev = n
+312|        elif tok in ("-", "\u2013"):
+313|            pending_range = True
+314|        else:                                   # comma or "and" - LIST join, so a NEW citation
+315|            pending_range = False
+316|    return [(frozenset(g), "range" if len(set(g)) > 1 else "single") for g in groups]
+317|
+318|
+  ...
+329*|            if c in LAST_VERSE and 1 <= v <= LAST_VERSE[c]:
+  ...
+336*|        # Rom T2 logic change: a verse WEB does not print (16:25, an empty footnote marker) names no verse
+337*|        return [p for p in expand_ref_token(tok) if 1 <= p[1] <= LAST_VERSE.get(p[0], 0)]
+338*|    # T2 logic change: an sbl: verse SBLGNT does not print (14:24-26, SBL_ABSENT) names no verse, dropped first
+  ...
+340*|    # mt_to_web_all: exactly one WEB ref per RP verse in Romans (offset zero)
+  ...
+376*|# DEF-A4-ARGUED, written by the controlling agent in #e14, binding for Ezekiel and proposed to method section 17:
+  ...
+391*|                   "DISCLOSURE-kq", "DISCLOSURE-mark", "DISCLOSURE-paseq", "DISCLOSURE-note",
+  ...
+428*|            continue                            # an 'MT n:m' qualifier - the MT arm owns it
+  ...
+442*|                           if ch in LAST_VERSE and 1 <= v <= LAST_VERSE[ch]],
+  ...
+578*|    entry ("web:Rom.4.1 = rp:Rom.4.1") never lets its Greek token stand as WEB
+  ...
+580*|    entry's last explicit prefix (covers "rp: Rom.4.6" and continuation
+  ...
+583*|    non-identity psalm ("mirror satisfied lexically, not semantically")."""
+  ...
+585|    cur_greek, cur_face = False, ""
+586|    for m in ENTRY_SCAN.finditer(ref):
+587|        if m.group(1):
+588|            cur_greek, cur_face = m.group(1) in ("rp", "sbl"), m.group(1)
+589|            continue
+590|        out.extend(token_pairs_web(m.group(0), cur_greek, cur_face))
+591|    return out
+592|
+593|
+594|def covered(row) -> set[tuple[int, int]]:
+595|    out = set()
+596|    for ref in row.get("boundary_evidence_refs", []):
+597|        out.update(entry_pairs(ref))
+598|    return out
+599|
+  ...
+612*|    out.add((c0, v0 - 1) if v0 > 1 else (c0 - 1, LAST_VERSE.get(c0 - 1, 0)))
+613*|    out.add((c1, v1 + 1) if v1 < LAST_VERSE.get(c1, 0) else (c1 + 1, 1))
+  ...
+640*|    return (ch - 1, LAST_VERSE[ch - 1]) if (ch - 1) in LAST_VERSE else None
+  ...
+645*|    if vs < LAST_VERSE.get(ch, 0):
+  ...
+647*|    return (ch + 1, 1) if (ch + 1) in LAST_VERSE else None
+  ...
+660|    whose span ends at the book's final verse all of its references.
+661|    """
+662|    if not own_span:
+663|        return set(), {"resolved": False, "why": "the row has no resolvable span"}
+664|    ordered = sorted(own_span)
+665|    lo, hi = _prev_verse(*ordered[0]), _next_verse(*ordered[-1])
+666|    win = set(ordered)
+667|    diag = {"resolved": True, "span_verses": len(ordered),
+668|            "onset_seam": ("Acts.%d.%d" % lo) if lo else "NONE - the span opens the book",
+669|            "close_seam": ("Acts.%d.%d" % hi) if hi else "NONE - the span closes the book"}
+670|    if lo is not None:
+671|        win.add(lo)
+672|    if hi is not None:
+673|        win.add(hi)
+674|    if lo is None or hi is None:
+675|        diag["boundary_at_the_book_edge"] = True
+676|    return win, diag
+677|
+678|
+679|def _a4_selftest():
+  ...
+691*|                  (10, LAST_VERSE[10]) in w))
+  ...
+693*|    w, d = a4_window({(10, LAST_VERSE[10] - 1), (10, LAST_VERSE[10])})
+  ...
+702*|    last_ch = max(LAST_VERSE)
+703*|    w, d = a4_window({(last_ch, LAST_VERSE[last_ch])})
+  ...
+705*|                  (last_ch, LAST_VERSE[last_ch]) in w))
+  ...
+771*|    # ---- the dotted continuation (ledger E-33), both sides. Rom (ported from John, re-pointed; RP offset zero), so the list is
+  ...
+789*|    # ---- Rom (ported from John's created T2 fixtures, re-pointed): a token preceded by a word character (xRom) and
+790*|    # the non-OSIS Romans.C.V are never read as Romans, and an sbl: token at a verse SBLGNT does not print
+791*|    # (14:24-26) contributes no verse, on the prose side or the refs side
+  ...
+793*|             "rationale": "compare Romans.4.7 and xRom.1.5 and web:xRom.4.8, 4.9"}
+794*|    cases.append(("T2: a Romans.C.V or xRom.C.V token, plain or prefixed, and its dotted continuation are not Acts citations",
+  ...
+804*|    cases.append(("T2: an sbl: refs entry at 14:24, a verse SBLGNT does not print, mirrors nothing",
+  ...
+806*|    cases.append(("T2 control: rp:Acts.14.24 mirrors web:Acts.14.24 (RP prints the doxology there; offset zero)",
+  ...
+810*|    cases.append(("T2: an sbl: prose token at 14:24 names no verse, so it is not a citation",
+  ...
+813*|              "rationale": "the doxology verse at web:Acts.14.25"}
+  ...
+815*|    cases.append(("Acts (re-pointed from the predecessor's zone case): a doxology verse is read and mirrored as any other WEB verse",
+=== check_role_tokens.py (272 lines)
+22*|is counted, not derived, and its other face is not re-derived by arithmetic. The zone is read from rom_lib's
+23*|crosswalk, never typed; Romans is offset zero between WEB and RP, so both zone sets are empty. SBLGNT's lack of
+24*|14:24-26 is an omission, checked per entry, and a web: or rp: ref past its face's last verse (16:25, WEB's empty
+  ...
+37*|from acts_lib import LAST_VERSE, MT_LAST_VERSE, mt_to_web, sbl_prints, web_to_mt  # noqa: E402
+  ...
+40*|         "DISCLOSURE-kq", "DISCLOSURE-mark", "DISCLOSURE-paseq", "DISCLOSURE-note", "DISCLOSURE-device", "QUOTE",
+  ...
+44*|DEVICE_WORD = re.compile(r"samekh|petuchah|setumah|\bpe\b|messenger|utterance|recognition|refrain|word[- ]event|"
+45*|                         r"dateline|son of man|transport|paseq|ketiv|qere|K/Q|qinah|colophon|hand|oath|formula|mark",
+  ...
+51*|ZONE_WEB = {(c, v) for c, n in LAST_VERSE.items() for v in range(1, n + 1) if web_to_mt(c, v) != (c, v)}
+  ...
+60|
+61|
+62|CH = None
+63|
+64|
+65|def prev_v(c, v):
+66|    return (c, v - 1) if v > 1 else ((c - 1, CH[c - 1]) if c - 1 in CH else None)
+67|
+68|
+69|def next_v(c, v):
+70|    return (c, v + 1) if v < CH[c] else ((c + 1, 1) if c + 1 in CH else None)
+71|
+72|
+73|def check_rows(rows, phase):
+74|    global CH
+75|    CH = CH or chapters()
+76|    flags, counts = [], {"tokened_entries": 0, "qualified": 0, "unqualified_warrants": 0, "rivals": 0,
+77|                         "zone_entries_not_derived": 0, "entries_read": 0}
+78|    for r in rows:
+79|        rid = r.get("decision_id")
+80|        vs = SPANV.findall(str(r.get("span", "")))
+81|        if not vs:
+82|            continue
+83|        first, last = (int(vs[0][0]), int(vs[0][1])), (int(vs[-1][0]), int(vs[-1][1]))
+84|        for e in r.get("boundary_evidence_refs") or []:
+  ...
+95*|            if sbl_bad:                                   # T2 logic change: SBLGNT prints no 14:24-26
+  ...
+100*|                        and not 1 <= int(x[2]) <= (LAST_VERSE if x[0] == "web" else MT_LAST_VERSE).get(int(x[1]), 0)]
+101*|            if face_bad:                                  # Rom T2 logic change: 16:25 is an empty WEB marker, no verse
+102*|                f("a %s: ref names no verse on its face (16:25 is WEB's empty footnote marker, not a verse)" % face_bad[0][0])
+  ...
+110|            if token in QUALIFIED and not qual:
+111|                counts["unqualified_warrants"] += 1
+112|                if phase == "post":
+113|                    f("an unqualified %s after step 4 - clause 6 v2 requires :near, :far or :interior" % token)
+114|                continue
+115|            if qual:
+116|                counts["qualified"] += 1
+117|                if qual not in ("near", "far", "interior", "merge"):
+118|                    f("qualifier :%s is not :near, :far, :interior or :merge" % qual)
+119|                    continue
+120|                if qual == "merge" and token != "WARRANT-rival":
+121|                    f(":merge is defined only for WARRANT-rival (#e16 C1)")
+122|                    continue
+123|            face = g[0]
+124|            cv = (int(g[1]), int(g[2]))
+125|            zone = ZONE_MT if face in ("rp", "sbl") else ZONE_WEB
+126|            if cv in zone or (g[3] and (int(g[3]), int(g[4])) in zone):
+127|                counts["zone_entries_not_derived"] += 1
+128|                continue
+129|            if token in ("WARRANT-onset", "WARRANT-close"):
+130|                if token == "WARRANT-onset":
+131|                    derived = "near" if cv == first else ("far" if cv == prev_v(*first) else
+132|                                                          ("interior" if first < cv <= last else None))
+133|                else:
+134|                    derived = "near" if cv == last else ("far" if cv == next_v(*last) else
+135|                                                         ("interior" if first <= cv < last else None))
+136|                if derived is None:
+137|                    f("the verse is neither the seam verse, the verse across the seam, nor in span - no face derives")
+138|                elif derived != qual:
+139|                    f("qualifier :%s but the verse against the span derives :%s" % (qual, derived))
+140|                elif qual == "interior" and not DEVICE_WORD.search(note):
+141|                    f(":interior is permitted only when the annotation names the device")
+142|            elif token == "WARRANT-rival":
+143|                counts["rivals"] += 1
+144|                sm = SEAM.match(note.strip())
+145|                if not sm:
+146|                    f("a WARRANT-rival annotation's first token names the seam pair, e.g. '9.11/9.12'")
+147|                    continue
+148|                a, b = (int(sm.group(1)), int(sm.group(2))), (int(sm.group(3)), int(sm.group(4)))
+149|                # #e16 C1/C2: a MERGE rival contests the row's OWN seam - the pair is that seam, the reference is the
+150|                # absorbed material, and no near/far polarity applies
+151|                own_onset, own_close = (prev_v(*first), first), (last, next_v(*last))
+152|                is_own = (a, b) in (own_onset, own_close)
+153|                ref_end = (int(g[3]), int(g[4])) if g[3] else cv
+154|                if next_v(*a) != b:
+155|                    f("the seam pair %s/%s is not two adjacent verses" % (a, b))
+156|                elif qual == "merge":
+157|                    counts["merge_rivals"] = counts.get("merge_rivals", 0) + 1
+158|                    if not is_own:
+159|                        f("a :merge rival's pair must be the row's own onset or close seam (#e16 C1)")
+160|                    elif (a, b) == own_close and cv != b:
+161|                        f("a close-seam :merge reference must begin on the verse after the row's last verse (#e16 C1)")
+162|                    elif (a, b) == own_onset and ref_end != a:
+163|                        f("an onset-seam :merge reference must end on the verse before the row's first verse (#e16 C1)")
+164|                elif is_own:
+165|                    f("the pair %s/%s is the row's own seam - a merge rival is written :merge (#e16 C2)" % (a, b))
+166|                elif cv not in (a, b):
+167|                    f("the ref's verse is not one side of the seam pair it names")
+168|                elif (cv == b and qual != "near") or (cv == a and qual != "far"):
+169|                    f("the rival's candidate onset verse is :near and the verse behind it :far - this entry has :%s"
+170|                      % qual)
+171|    return flags, counts
+172|
+173|
+174|def selftest():
+175|    global CH
+176|    CH = chapters()
+177|    row = {"decision_id": "T", "span": "Acts.9.10-Acts.9.20", "boundary_evidence_refs": [
+178|        "rp:Acts.9.10 [WARRANT-onset:near] fixture: the onset seam verse",
+179|        "rp:Acts.9.9 [WARRANT-onset:far] fixture: the verse behind the onset",
+180|        "rp:Acts.9.20 [WARRANT-close:near] fixture: the close seam verse",
+181|        "web:Acts.9.21 [WARRANT-close:far] fixture: the verse after the close",
+182|        "rp:Acts.9.12 [WARRANT-rival:near] 9.11/9.12 fixture: a candidate onset inside the span",
+183|        "rp:Acts.9.11 [WARRANT-rival:far] 9.11/9.12 fixture: the verse behind the rival",
+184|        "rp:Acts.9.13 [WARRANT-absence] fixture: an absence inside the span",
+185|        "rp:Acts.9.14 [WARRANT-absence-over-range] alias accepted",
+186|        "this row's pre-wave descriptive entry carries no token"]}
+187|    bad = dict(row, boundary_evidence_refs=[
+188|        "rp:Acts.9.10 [WARRANT-onset:far] mislabelled onset",
+189|        "rp:Acts.9.15 [WARRANT-close:interior] no device named",
+190|        "rp:Acts.9.12 [WARRANT-rival:near] fixture: a rival with no seam pair",
+191|        "rp:Acts.9.12 [WARRANT-rival:far] 9.11/9.12 wrong side",
+192|        "rp:Acts.9.13 [DISCLOSURE-mark:near] qualifier on a disclosure",
+193|        "rp:Acts.9.13 [WARRANT-maybe] unknown token"])
+194|    unq = dict(row, boundary_evidence_refs=["rp:Acts.9.10 [WARRANT-onset] onset"])
+  ...
+197*|    # #e16 tool-order fixtures for the :merge arm (shaped as Ezek rows P03-011, P01-006, P03-012; refs carried by the John port's token swap, each checked against Romans verse counts, ported)
+  ...
+207*|    # Rom (ported from John, logic change): offset-zero numbering, so no ref lies in a numbering zone and none is counted
+  ...
+215*|    # Rom (re-pointed from John's created T2 fixture, logic change): SBLGNT prints no 14:24-26, so an sbl: entry at
+216*|    # 14:24 names no verse on its face
+  ...
+218*|        "sbl:Acts.14.24 [WARRANT-absence] planted: SBLGNT prints no 14:24",
+219*|        "rp:Acts.14.24 [WARRANT-absence] the RP face prints 14:24"]}
+  ...
+221*|    zone_cases.append(("T2: an sbl: entry at 14:24 is flagged and its rp: twin is not",
+  ...
+236|             ("an unqualified warrant is counted, not flagged, before step 4", not u_pre),
+237|             ("an unqualified warrant IS flagged after step 4", len(u_post) == 1),
+238|             ("the far face of a chapter-opening onset is the previous chapter's last verse", not c_flags),
+239|             ("the denominator is nonzero", g_counts["entries_read"] == 9)] + merge_cases + zone_cases
+240|    failed = [n for n, ok in cases if not ok]
+241|    print(json.dumps({"selftest_cases": len(cases), "failed": failed,
+242|                      "planted_defects_flagged": [x["problem"][:70] for x in b_flags]}, indent=1))
+243|    return 1 if failed else 0
+244|
+245|
+246|def main():
+247|    if "--selftest" in sys.argv:
+248|        return selftest()
+249|    # THE PHASE IS PINNED IN A FILE BESIDE THE MEMBER, not read from the environment: a suite run that forgot an
+250|    # environment variable would silently judge leniently. An absent or unreadable phase file means STRICT (post).
+251|    if "--phase" in sys.argv:
+252|        phase = sys.argv[sys.argv.index("--phase") + 1]
+253|    else:
+254|        try:
+255|            phase = json.loads((Path(__file__).resolve().parent / "role_tokens_phase.json")
+256|                               .read_text(encoding="utf-8")).get("phase", "post")
+257|        except Exception:
+258|            phase = "post"
+259|    if phase not in ("pre", "post"):
+260|        raise SystemExit("REFUSED: phase must be pre or post, got %r" % phase)
+261|    rows = [json.loads(l) for l in Path(sys.argv[1]).read_text(encoding="utf-8").splitlines() if l.strip()]
+262|    flags, counts = check_rows(rows, phase)
+263|    if counts["entries_read"] == 0:
+264|        raise SystemExit("REFUSED: zero refs entries read (E-36)")
+265|    print(json.dumps({"member": "role_tokens", "phase": phase, "counts": counts, "flag_count": len(flags),
+266|                      "flags": flags, "status": "GREEN" if not flags else "FLAGS"}, ensure_ascii=False, indent=1))
+267|    return 0 if not flags else 1
+268|
+269|
+270|if __name__ == "__main__":
+271|    raise SystemExit(main())
+272|
+=== sweep.py (85 lines)
+2*|"""Book-wide occurrence sweep (backs every universal/exclusivity claim), Romans.
+  ...
+10*|each annotated with its WEB counterpart (the same numbers: Romans is offset zero between WEB and RP);
+  ...
+43*|    web, rp = load_verse_maps()   # Rom: the second map is RP
+  ...
+60|            if args.greek and strip_accents(q) in strip_accents(t):
+61|                tiers["accent_stripped"].append(r)
+62|            if skeleton(q) in skeleton(t):
+63|                tiers["skeleton"].append(r)
+64|        web_alias = {r: rp[r]["web"] for r in tiers["skeleton"]}
+65|        if not args.greek:
+66|            # --skel mode never evaluates byte/accent tiers — omit them so a
+67|            # raw-JSON reader cannot mistake them for "0 matches" (OL-c08)
+68|            tiers.pop("byte"); tiers.pop("accent_stripped")
+69|        out = {"query": q, "mode": "greek", "numbering": "RP_with_web_alias",
+70|               "count_unit": "verses",
+71|               "counts": {k: len(v) for k, v in tiers.items()},
+72|               "refs": tiers, "web_refs": web_alias}
+73|        if args.tokens:
+74|            sq = skeleton(q)
+75|            out["token_occurrences_skeleton"] = sum(
+76|                skeleton(rp[r]["text"]).count(sq) for r in tiers["skeleton"])
+77|    else:
+78|        ap.error("one of --greek/--skel/--web required")
+79|    print(json.dumps(out, ensure_ascii=False, indent=1))
+80|    return 0
+81|
+82|
+83|if __name__ == "__main__":
+84|    raise SystemExit(main())
+85|
+=== check_tiling.py (72 lines)
+6*|Usage: check_tiling.py FILE --range Rom.1.1-Rom.2.29
+  ...
+8*|from each decision's "span" field ("Rom.C.V-Rom.C.V" or single verse;
+  ...
+10|"""
+11|from __future__ import annotations
+12|
+13|import argparse
+14|import json
+15|import sys
+16|from pathlib import Path
+17|
+18|sys.path.insert(0, str(Path(__file__).resolve().parent))
+19|from acts_lib import expand_ref_token
+20|
+21|
+22|def rows_from(p: Path):
+23|    text = p.read_text(encoding="utf-8-sig")
+24|    if p.suffix == ".jsonl":
+25|        return [json.loads(l) for l in text.splitlines() if l.strip()]
+26|    data = json.loads(text)
+27|    if isinstance(data, dict):
+28|        return data.get("decisions", [v for v in data.values() if isinstance(v, dict)])
+29|    return data
+30|
+31|
+32|def main() -> int:
+33|    ap = argparse.ArgumentParser()
+34|    ap.add_argument("file", type=Path)
+35|    ap.add_argument("--range", required=True, dest="rng")
+36|    args = ap.parse_args()
+37|    want = expand_ref_token(args.rng.replace("web:", ""))
+38|    if not want:
+39|        print(json.dumps({"status": "RED", "error": f"bad range {args.rng!r}"}))
+40|        return 1
+41|    problems = []
+42|    seen: list[tuple[int, int]] = []
+43|    prev_last = None
+44|    for row in rows_from(args.file):
+45|        did = row.get("decision_id", "?")
+46|        span = str(row.get("span", "")).replace("web:", "")
+47|        pairs = expand_ref_token(span)
+48|        if not pairs:
+49|            problems.append(f"{did}: unparseable span {span!r}")
+50|            continue
+51|        if prev_last is not None and pairs[0] <= prev_last:
+52|            problems.append(f"{did}: out of canonical order or overlaps previous "
+53|                            f"(starts {pairs[0]}, previous ended {prev_last})")
+54|        prev_last = pairs[-1]
+55|        seen.extend(pairs)
+56|    dup = sorted({p for p in seen if seen.count(p) > 1})
+57|    missing = sorted(set(want) - set(seen))
+58|    outside = sorted(set(seen) - set(want))
+59|    for label, items in (("overlap", dup), ("gap", missing), ("outside_range", outside)):
+60|        for c, v in items[:20]:
+61|            problems.append(f"{label}: Acts.{c}.{v}")
+62|    print(json.dumps({"file": args.file.name, "range": args.rng,
+63|                      "verses_expected": len(want), "verses_covered": len(set(seen)),
+64|                      "decisions": len([1 for _ in rows_from(args.file)]),
+65|                      "problems": problems,
+66|                      "status": "GREEN" if not problems else "RED"}, indent=1))
+67|    return 1 if problems else 0
+68|
+69|
+70|if __name__ == "__main__":
+71|    raise SystemExit(main())
+72|

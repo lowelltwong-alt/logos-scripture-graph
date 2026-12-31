@@ -1,0 +1,45 @@
+{
+ "schema": "m8_find_test_check.v1",
+ "run": "acts_find_FT2_a1#e1",
+ "deliverable_sha256": "983435d56e1803b287aedf439c02ac650fbbd584f33330fd3d1d326a209a5ab2",
+ "answer_decision_id": "M8-Acts-028",
+ "three_hardest": [
+  "M8-Acts-028",
+  "M8-Acts-027",
+  "M8-Acts-069"
+ ],
+ "lookup_script_runs": [
+  "--index \"$SP/Acts/decision_trail/index/decision_index_Acts.v1.jsonl\" --hardest 10",
+  "--index \"$SP/Acts/decision_trail/index/decision_index_Acts.v1.jsonl\" --unit M8-Acts-028",
+  "--index \"$I\" --unit M8-Acts-028 --trail",
+  "--index \"$I\" --unit M8-Acts-028 --open"
+ ],
+ "steps_as_the_standard_counts": 4,
+ "help_runs_not_counted": 1,
+ "steps_by_its_own_report": 4,
+ "index_sha256_named": "eee93582935dd5e1764115dd8109164c158e462de651c7f834f0e691710a32e1",
+ "quotes": 8,
+ "quotes_not_in_the_index": [],
+ "limit": 3,
+ "tool_calls": 13,
+ "models": {
+  "claude-sonnet-5-6": 19
+ },
+ "fits": {
+  "three_steps_or_fewer": false,
+  "one_of_the_three_hardest": true,
+  "gives_a_reason": true,
+  "index_is_the_one_given": true,
+  "rows_named_right": true,
+  "record_named_right": true,
+  "every_quote_in_the_index": true
+ },
+ "to_judge": [
+  {
+   "why": "the index was opened without the lookup script (its own quote check is allowed)",
+   "command": "OUT=\"C:/Users/lowel/AppData/Local/Temp/claude/s/390119292798/scratchpad/acts_w/lane_FIND_FT2\"; cd \"$OUT/work\" && cat > build.py <<'EOF'\nimport json,hashlib,sys\nidx=sys.argv[1]; out=sys.argv[2]\nraw=open(idx,'rb').read()\nstrs=[]\ndef walk(o):\n    if isinstance(o,str): strs.append(o)\n    elif isinstance(o,dict):\n        for v in o.values(): walk(v)\n    elif isinstance(o,list):\n        for v in o: walk(v)\nfor line in raw.decode('utf-8').splitlines():\n    if line.strip(): walk(json.loads(line))\nS=\"python -B SP\\\\campaign\\\\decision_index\\\\show_decision.py --index SP\\\\Acts\\\\decision_trail\\\\index\\\\decis"
+  }
+ ],
+ "passed": false,
+ "passed_if_the_listed_calls_are_allowed": false
+}

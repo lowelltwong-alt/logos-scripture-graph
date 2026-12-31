@@ -1,0 +1,30 @@
+```json
+{"attempt_id":"acts_fix_FX2_a1","execution_id":"acts_fix_FX2_a1#e1",
+ "read_whole":["SP/Acts/fix_pass/tools/BRIEF_FX2.md","SP/campaign/REVIEWER_CONTINUATION_CONTRACT.v1.md","SP/Acts/fix_pass/packs/pack_FX2.jsonl (all 245 items, read in two pages)","SP/campaign/grader_models.v1.json","SP/Acts/writer_lanes/run_py.sh","SP/Acts/fix_pass/tools/apply_fix_acts.py","SP/../ERROR_PATTERN_LEDGER.v1.md lines 4165-4224 only","SP/Acts/lexical/lexical_layer.py lines 1-60 only (usage)"],
+ "items":245,"answers":228,
+ "ways":{"FIX":6,"LEAVE":222,"SPAN":0},
+ "kind_found":{"ON_SIGNED_WORD":0,"EDITION_WORD_NOT_SIGNED":0,"OTHER":0},
+ "tiers_changed":[],
+ "fixes":[
+  {"n":[1],"row":"M8-Acts-007","what":"G5456 is at 2:6, not 2:4. Added 'at 2:6'."},
+  {"n":[7],"row":"M8-Acts-025","what":"G0818's one place is 5:41, not the flogging verse 5:40. Added 'at 5:41'."},
+  {"n":[8],"row":"M8-Acts-028","what":"Tag G1860 changed to G1861. The promise at 7:5 uses the verb G1861; the noun G1860 first appears at 7:17, outside 7:2-7:8."},
+  {"n":[16],"row":"M8-Acts-056","what":"G4906 also stands at 10:41, so 'no shared meal in chapter 10' is narrowed to Cornelius' household, and 11:3, where the charge is made, is now named."},
+  {"n":[96],"row":"M8-Acts-047","what":"At 6:7, G4129 describes the number of disciples, while the word's growing there is G0837. Only at 12:24 is G4129 said of the word. The sentence now says this."},
+  {"n":[230],"row":"M8-Acts-149","what":"G3194 is the name Malta, not the plain noun for island. The sentence now glosses it and names G3520 (island) as the word that carries on."}],
+ "verification":[
+  {"claim":"brief, contract and 29 pinned inputs match their digests","how":"Get-FileHash SHA256 on each exact path","result":"0 mismatches"},
+  {"claim":"every number, place and count checked against the word layer","how":"lexical_layer.py lemma for all 194 numbers in the pack, and verse for 30 verses, all run through run_py.sh. Outputs are in work/lem and work/vv and were parsed by work/analyze.py, vsum.py, tagctx.py and peek.py","result":"RP/SBLGNT places and counts and the Abbott-Smith entries agree with every LEAVE reason; 6 errors found and fixed"},
+  {"claim":"answers apply","how":"apply_fix_acts.py --out work/rows_after_1.jsonl","result":"APPLIED, 228 answers, 245 items, rows_changed 6, other_fields_changed 0, rows_after_sha256 df741b7adc655271d1dd95e4b637124971a9268bd399e9f8980ab3cf3bf9d278"},
+  {"claim":"suite on the applied rows","how":"run_validator_suite.py on work/suite_copy_1.jsonl, and on work/suite_copy_base.jsonl (a copy of the input rows) for comparison, then work/cmp_report.py","result":"Hard RED both before and after. The RED comes only from citation_sweep: 25 problems in 19 rows, the same before and after, and none in the 6 rows I changed. ngram7, web_quotes, refs_mirror, cap_sweep, role_tokens and placeholders are GREEN. After ignoring file names, no list in the report differs between the two runs."},
+  {"claim":"each new sentence read again against its verse","how":"verse dumps 2:6, 5:41, 7:5, 11:3, 10:41, 6:7, 12:24, 28:1","result":"every word cited stands where the new text puts it"},
+  {"claim":"deliverable bytes","how":"work/check_out.py","result":"228 lines, UTF-8, LF only (0 CR), every line valid JSON"}],
+ "unresolved":[{"what":"The suite cannot be hard GREEN: it is already hard RED on the input rows rows_after_sign_rewrite.jsonl. The cause is citation_sweep: sign quotes in device_notes do not collate at byte tier, in rows 014, 015, 050, 068, 085, 086, 089, 109, 112, 114, 117, 119, 136, 137, 138, 140, 141, 151 and 153.","why_it_matters":"The brief requires hard GREEN, but this RED was there before this lane and lies outside it. My answers leave it unchanged, and it needs an orchestrator decision."}],
+ "slips":["One E-19 breach: a shell wildcard (a glob), \"$W/lem/G4391\"*.txt, in grep, inside my own OUT/work folder. I used it to read a file I had written whose name had a mapped CR in it. It matched only that file, which the exact-path grep in the same command had already read. No other glob or listing was run.","work/numbers.txt was written with CRLF, so the 194 lemma outputs have U+F00D before '.txt' in their names. They were opened afterwards by that exact name."],
+ "e19_selfreport":"Ran no directory listing and no recursive search. Ran one shell wildcard by mistake, inside my own OUT/work (see slips). Otherwise read only the exact paths named in the brief and files I wrote in OUT. Ran no git, wrote no receipt, did not touch the registry, started no agent, typed no inline python, and opened no transcript or .output file except my own background command's notification output file, read for its 'done' line.",
+ "deliverable_sha256":"9805f16f26e44ab9a9a36b22cd1bf8be9c78ff7c8d821b12af614aa4afad456f",
+ "deliverable":"C:\\Users\\lowel\\AppData\\Local\\Temp\\claude\\s\\390119292798\\scratchpad\\acts_w\\lane_FX2\\answers.jsonl",
+ "continuity":"C:\\Users\\lowel\\AppData\\Local\\Temp\\claude\\s\\390119292798\\scratchpad\\acts_w\\lane_FX2\\work\\delta_001.json (status ready_for_final_check, accepted false)",
+ "tool_calls_used":55,
+ "limit":"accountable work summary; not chain of thought and not independent proof"}
+```

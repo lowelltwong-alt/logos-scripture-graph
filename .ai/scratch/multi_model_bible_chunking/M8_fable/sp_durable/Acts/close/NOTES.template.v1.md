@@ -1,0 +1,97 @@
+# Acts: notes for whoever reads this book's chunks later
+
+Process LEAN_BOOK_PROCESS.v1 (OW-49). 154 chunks over 1,004 WEB verses, rows sha256 `@@ROWS_SHA@@`. Not closed when this was written.
+
+**One check is not met.** A new reader, given only the index and the lookup script, must find one of the three hardest decisions, and why it was made so, in three lookups or fewer. Two readers tried, one after the other. Both found the right passage (7:1-8) and explained it, and both used four lookups. The limit was not changed, no third reader was sent, and the check stands as not met.
+
+**What "confirmed" means here, and what it does not.** Two readers, each working alone, read all 154 rows. After that, 128 rows were changed, and fresh readers checked 129 rows against the change list. Those last readers judged the wording. They were not asked about the boundaries.
+Every reader and judge is a Claude model, and nobody outside the project has read this division. A row says why the text was divided there. It doesn't say what the passage teaches.
+
+| Step | Who (model as measured) | Result |
+|---|---|---|
+| 1 Text check, strategy, word layer | claude-opus-5-5 lanes | Byzantine text (RP) first, SBLGNT second, English WEB; `book_strategy_Acts.md`, `strategy_plan_Acts.json`; the checks and reviews are in `phase0_records/` |
+| 2 Writers | claude-opus-5-5, 12 parts, and one repair run for statements about signs, places and counts | 154 rows; two parts needed a second sitting |
+| 3 Two full readers, each working alone | Fable (claude-fable-5-2) and Sonnet (claude-sonnet-5-5), three parts each | Both asked for the speech of Stephen to open at 7:1 instead of 7:2, and both called one word number at 20:37 wrong. Fable alone asked for a correction of fact in 20:28-35 and wanted 21:37-39 joined to 21:40-22:5 |
+| 4 Judge | Fable (claude-fable-5-2) | One contested seam, 21:39/21:40: the break stays, at medium_low |
+| 5 Fix pass | claude-opus-5-5, three lanes, and scripts | 128 rows changed; one break moved, from 7:1/7:2 to 6:15/7:1 |
+| 6 Confirm pass | Sonnet (claude-sonnet-5-5), four fresh readers, two of them with a second sitting | 129 rows checked, 5 sentences flagged. Three had lost or doubled words by a fault of a script; they were set right and confirmed in the second sittings. Two are questions of wording and went to the end review |
+| 7 Record of the hard decisions | Written by claude-opus-5-5 (three entries later by claude-opus-5-6); checked by readers of claude-sonnet-5-5 and claude-sonnet-5-6 | 140 hard decisions. **Every reader who graded the write-up gave it the verdict fail**; see below |
+| 8 A newcomer finds a hard decision | claude-sonnet-5-6, twice | **Not met**: four lookups each time, limit three (`decision_trail/find_tests/`) |
+| 9 Close | not run | [at the close: the closer's result and its receipt] |
+
+Confidence: high 19, medium 82, medium_low 53, low 0. The rows are in `fix_pass/applied/rows_after_fix_lanes.v3.jsonl`. The hard decisions, each with a short story, are in `disputes.json`. Every worker run, with its measured model, instructions and launch message, is in `decision_trail/worker_runs.v3.jsonl` (101 runs). What is left for the review at the end of the campaign is in `fable_end_review/` (202 lines; 3 of them were settled by the fix pass and say so). 14 passages have no entry among the hard decisions: @@NO_ENTRY@@.
+
+## How to look something up
+
+The index `decision_trail/index/decision_index_Acts.v1.jsonl` is read with `campaign/decision_index/show_decision.py`. Without a passage it lists the hardest decisions; with `--unit M8-Acts-028` it shows one passage: what was decided, why, the rival, and what is still open. Two of its labels can mislead:
+- In the longer view (`--trail`), every question sent to the end review is headed "left open", also one that the fix pass has settled. The answer stands on the next line.
+- The page of one passage may show questions that also concern its neighbour.
+
+## What the readers' first marks are worth
+
+Each full reader divided a stretch of text before opening any row of ours or the book plan. Their Greek was in small letters only. The table compares those first marks with our breaks.
+
+| | Breaks | Sonnet drew | Fable drew | Both drew | Neither drew |
+|---|---|---|---|---|---|
+| Rows as the readers got them | 153 | 104 | 98 | 89 | 40 |
+| Rows now, after the one move | 153 | 105 | 99 | 90 | 39 |
+
+Sonnet met 10:17 in two of its text files. It made a break there in one and marked the place unsure in the other. It is counted as drawn; without it Sonnet's figure is one lower.
+
+**39 of our breaks were drawn first by no reader.** After reading our reasons both readers kept 38 of them, and the reasons may have swayed them; Fable asked for the break at 21:40 to go (see below). At 17 of them both had marked the place unsure, at 15 one had, and at 7 neither had: @@NONE@@. All 39 begin at: @@NEITHER@@. Each is an open question for the end review.
+
+**Four breaks that both readers drew are not ours**: 9:31, 12:20, 13:1 and 24:24. Eight more were drawn by Sonnet alone: @@ONE@@. All stand as open questions too.
+
+What could have shown them our breaks:
+- **The edges of their text files** (`decision_trail/readers/places_for_the_parent.v1.json`). Each file began 3 to 5 verses after one of our breaks and ended 2 to 4 verses after another. Both readers drew 61% of the 23 breaks near an edge and 58% of the others, so this shows no strong effect. No reader made a break at a file's first verse.
+- **7:1 was not shown to them.** A script looked through everything each reader had been given before it divided the text (`decision_trail/readers/seven_one_not_shown.v1.json`).
+- **SBLGNT's capitals were taken out of their text.** SBLGNT prints a capital letter where it begins a sentence group of its own (inferred), and our writers saw those capitals. Of our 135 breaks at such a capital both readers drew 86 (64%). Of our 18 without one they drew 3 (17%). Of the 71 capitals where we have no break they drew 5 (7%). These counts are from the rows before the move at 7:1.
+
+How close each reader called our boundaries, Sonnet first: @@CLOSE@@.
+
+## The break that moved: 7:1
+
+The rows first put 7:1, the high priest's question, at the end of the passage before (6:8-7:1) and opened Stephen's speech at 7:2, where the speaker changes. Both readers had drawn the break at 7:1 before they saw that. Both then asked for the change, because Stephen's reply names no speaker and leans on the question. Both said that the other end, 7:8/7:9, holds. The passages are now 6:8-15 and 7:1-8, both at medium_low as before. Still open for the end review: 7:1 or 7:2, and the breaks at 7:8/7:9 and 7:34/7:35.
+
+## The break that was judged: 21:39/21:40
+
+Fable wanted 21:37-39 and 21:40-22:5 as one passage; Sonnet kept them apart. A fresh Fable judge divided the text itself first and did not cut there, but marked the place unsure. It then set 24:10 and 26:1, where Acts opens a speech in the same way, beside 21:40, and ruled that the break stays, at medium_low. **The judge is the same model as the reader who asked for the join.** It ruled against that reader, but its own first division leaned the same way. The place is on the end-review list with that fact.
+
+## Verses that the texts print differently
+
+- 8:37 and 15:34: none of our three texts prints them. No row names them. The passages 8:36-40 and 15:30-35 run across the gaps.
+- 24:7: RP has it only in a separate file, SBLGNT has no such verse, and WEB keeps an empty marker. The row for 24:1-9 quotes it to disclose it, never as a reason. The word layer has no grammar data for its 13 words (`decision_trail/acts_24_7_word_data.v1.md`).
+- 19:41: SBLGNT prints these words at the end of its 19:40.
+- 28:29: SBLGNT doesn't print it. RP and WEB do, and **28:23-29 ends there**: the visitors leaving at 28:29 is one of the reasons for that end. In SBLGNT the same break would stand after 28:28.
+- RP and SBLGNT parse 23 shared words differently (`decision_trail/acts_greek_parse_disagreements.v2.json`). Each was checked: no boundary rests on one of them.
+
+## Twenty statements in the rows that a reader called false
+
+They stand in 17 rows. **The rows were not changed**, so that the rows that were read are the rows that are published. Each one is set right in the entry of its passage in `disputes.json` and is a question for the end review. None of the readers asked for a different break because of them. The full list is `fix_pass/row_statements_called_false.v3.json`.
+
+| Passage | The row says | The reader says |
+|---|---|---|
+@@FALSE@@
+
+## The write-up of the hard decisions, and what its readers found
+
+- 25 readers graded the reasons of 142 passages (one more, P1, tried the method on four passages first; those grades are kept apart): the 140 with an entry, and two without (1:12-14 and 10:34-43). 122 were real, 9 thin and 11 false at first. Together with P1 and four readers of the prose they made 321 findings; 33 were not followed, each with its reason (`decision_trail/trail_reader_test.v1.json`, which also lists ten changes that came from rulings or from us).
+- After the corrections, 15 of the same readers looked again at 19 of the 20 thin or false ones. 18 are now called real. One, 24:10-21, is still thin and is on the end-review list. The last of the 20, 2:42-47, was settled by following its reader's own words.
+- The readers saw several versions of the record, and none graded all of it on one version.
+- An outside check of the new wording called six sentences hard to read (in 014, 037, 071, 119, 121 and 130). They were replaced in its own words, and nobody has read those six since.
+- After the first of the two newcomers' tests, nine more sentences were corrected, all about 7:1 or 7:2 and 7:8/7:9: they still called the break at 7:1 open as if it had not moved. One outside check read them and found no fault.
+- Four of these readers (K4, K5, K6, K8), and two of the four who read only the prose (V1, V2), were cut short in some parts by the length of their own reading. Those parts don't count and were read again by others.
+- Two readers (K25 and K29) broke a rule of their brief. Their work stands by a ruling, each with a receipt.
+- 34 entries say UNAVAILABLE under what would change the decision.
+
+## Known limits
+
+- **The third fix lane ran twice.** The first run was refused, because it had not read its instructions whole. The second counts. The two differ in 13 items: 6 that the first run fixed and the second left (rows 023, 024, 031, 063, 085, 107), and 7 that they fixed in different words. The confirm readers judged the six against their verses.
+- **A script damaged four sentences.** It rewrote 112 sentences about SBLGNT's critical signs (`fix_pass/confirm/v2/sign_sentences.jsonl`), and in four rows (008, 068, 113, 120) it doubled or lost words. The confirm readers found all four, and a search over all 154 rows found only one more, a harmless repeat in row 043. Three were set right; the one in 068 (13:20) is on the end-review list.
+- [at the close: which files are left out of the public folder and why; the word files built from the lexicons and the reading packets stay out]
+- [at the close: which scripts run from the repository, tested in a copy of main]
+- Many files hold the local Windows account name in folder paths.
+
+## Source and licence of the grammatical parsing
+
+The grammatical parsing quoted for words of the SBL edition comes from MorphGNT: SBLGNT Edition, version 6.12 (J. K. Tauber, ed., 2017; https://github.com/morphgnt/sblgnt), licensed CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/). The codes are quoted unchanged.

@@ -1,0 +1,14 @@
+# Acts Phase 0 lane T4F (acts_p0_toolkit_t4f_a1#e1, claude-opus-5-5, grader_fallback (OW-25))
+- Inputs: all 49 pinned digests matched disk; brief and contract digests matched.
+- Item 1 (V1): generator now asserts Rom V1 as installed (AST: device_key_pattern() calls attribution_lines(); fail-closed lines; order); TOOLKIT.md states the mask, --no-key-strip, the test and its NOT RUN real arm.
+- Item 2 (gap): rows with invocation, arguments, arms, reads and writes for the nine tools plus _test_ngram7_mask.py and _adapt_tools_acts_spec_ngm.py, each clause asserted against source.
+- Item 3 (E-65): 21 E65_EXEMPT rows, one per (file, number), for the five measured hits; contexts located in source; the two new files join OWN_PY.
+- Generator: normal, writes OUT/TOOLKIT.md rc=0; broken copy B4: ngram7.py with the call to attribution_lines() removed rc=1.
+- Selfcheck: artifacts-only GREEN 160/160; full GREEN 194/194.
+- Broken copies: B1 rc=1 failed=["every chapter:verse named in TOOLKIT.md exists or is a named non-verse (not: ['28:99'])"]; B2 rc=1 failed=['TOOLKIT.md carries no predecessor-only number of three or more digits (E-65 floor)']; B3 rc=1 failed=["sweep.py emits no predecessor-only number (has ['134'])"]; B4 rc=1 failed=REFUSED.
+- --absent-ok: 38 unpinned files (36 predecessor JSON, John's toolkit and unmirrored staging inputs), listed in report.json.
+- Deviation: Rom/tools/TOOLKIT.md (pinned, use line READ) was copied byte-exact into the mirror so the floor reads it; --absent-ok is barred for pinned files.
+- Could not do: show the 21 new exemptions in use (their numbers live in unpinned predecessor files); the selfcheck lists them as e65_exempt_unverified in such a run. Only the orchestrator's SP run can confirm them.
+- Could not rerun T4's own three broken copies (unnamed in my inputs); B1-B3 are reconstructions.
+- Self-disclosed: one empty `python -B -c ""` ran in a Bash chain (no effect), against the no-inline-Python rule.
+- E-19: no listing, glob, recursive search or existence check was run.

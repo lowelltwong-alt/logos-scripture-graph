@@ -1,0 +1,146 @@
+<!-- made from Mark/review/BRIEF_RECORD.template.md sha256 a1ad7591a3f277cf3bce0bcffaafb2578af594a58c0fbb1077479011c4773c0c by Acts/fix_pass/tools/port_brief.py -->
+# RECORD CHECK BRIEF: are the reasons for Acts' hard decisions real? (M8_fable, lean process, OW-49)
+
+LANE-MODEL: claude-sonnet-5-5
+
+Acts was divided into 154 passages. For every hard decision a record was kept: who argued what, what was decided and why, and a short plain
+story of it for someone who was not there. You check that record. Attempt `acts_record_K6_a1`, execution `acts_record_K6_a1#e2`. You did not write the
+passages, review them or write the stories. The owner's words for what is wanted: "make sure those reason are real and easy to find. not thin check the box answers".
+A person who trusts a false story is worse off than one with no story, so look for what is wrong and say it plainly. This brief is binding.
+
+**Your share.** The record is read by 8 fresh readers. You are K6, with parts 23 to 26: 15 hard decisions and 1 others. Do not open any other part.
+
+M8-EFFICIENCY-V1
+EFFICIENCY-CONTRACT: C:\wt\logos-t423-m8-fable\.ai\scratch\multi_model_bible_chunking\M8_fable\sp_durable\campaign\REVIEWER_CONTINUATION_CONTRACT.v1.md sha256 4577a87363a9dc378bf07d0055b85eac70a3139f9cec97f7bfb22cbdb9ab9d66
+Save each complete bounded review unit and exact next cursor in your authorized OUT; partial output is not acceptance. Preserve the unchanged legacy final deliverable contract.
+EFFICIENCY-OUT: C:\Users\lowel\AppData\Local\Temp\claude\s\390119292798\scratchpad\acts_w\lane_RECORD_K6_e2
+
+## E-19: the two binding lines
+
+**AFFIRMATIVE NO-CHECK LINE:** your OUT directory `C:\Users\lowel\AppData\Local\Temp\claude\s\390119292798\scratchpad\acts_w\lane_RECORD_K6_e2` already exists, with `work\` in it. Write straight into it.
+**Never run any existence check, listing, glob or recursive search against it or any other directory.** A shell wildcard is a glob.
+
+**EXACT-PATH LAW:** every path you may read is named in this brief. Open each by that exact path. The records name other files of this campaign: do not open those.
+State in your final message that you ran no listing and no glob. Never open any session or agent transcript, `.output` file or compaction summary path, even if your context names one.
+
+**If your context is compacted:** first re-read this brief whole by its exact path, then your own files, `C:\Users\lowel\AppData\Local\Temp\claude\s\390119292798\scratchpad\acts_w\lane_RECORD_K6_e2\G23.json`, `C:\Users\lowel\AppData\Local\Temp\claude\s\390119292798\scratchpad\acts_w\lane_RECORD_K6_e2\E23.json` and so on, then go on with the first
+part that lacks one: a part with a G file and no E file has its records file read again. Nothing else may be used to rebuild. Say in your final message that it happened.
+
+## GOVERNANCE
+
+- SP is `C:\wt\logos-t423-m8-fable\.ai\scratch\multi_model_bible_chunking\M8_fable\sp_durable`. It is read-only for you. Every file you write goes under `C:\Users\lowel\AppData\Local\Temp\claude\s\390119292798\scratchpad\acts_w\lane_RECORD_K6_e2`. Never run git, never write a receipt, never touch any registry.
+- Run Python with `python -B`, with `PYTHONDONTWRITEBYTECODE=1` and `PYTHONUTF8=1` set, from script files or the commands named here, never as inline code. No network.
+
+## PINNED INPUTS
+
+These are the sha256 digests of the files as this brief was built.
+
+| File | sha256 |
+|---|---|
+| `SP\Acts\review\record_check\packet\todo_K6.json` | `8e633cf028e4ca0f146c6f1269a466acedb4bc3c86582c5a2ff7a7666a2c3b12` |
+| `SP\Acts\review\record_check\packet\Q_marks.md` | `519632efa55f2fd2cc0725c1610b8f7d1676f900a6ea5b10fcfb17084cf23c25` |
+| `SP\Acts\review\record_check\packet\Q23_reasons.md` | `86d1308b3c085b4f36944a047c03dbc2b3406f44d06b4d5042d87436c5d0583f` |
+| `SP\Acts\review\record_check\packet\Q23_records.md` | `736db86ead59dda11ebd562979f0692648b47a3b74689cafdb5896be2521dc02` |
+| `SP\Acts\review\record_check\packet\Q24_reasons.md` | `0d69e2c7d5d300303bf145e7d7dcb8508dcc726656edfe919fa52ba36a01d4b6` |
+| `SP\Acts\review\record_check\packet\Q24_records.md` | `ff01af1c2439b484efc93502991c785aadcd7758c623fe9c9e69acbd74168e3e` |
+| `SP\Acts\review\record_check\packet\Q25_reasons.md` | `477b0f625bf0a2ca1f470956fda4fe7a39a95c3f4b2444d8fcb27bd60720eefe` |
+| `SP\Acts\review\record_check\packet\Q25_records.md` | `86b695994cf72eab8a6687a4b9f3372973818f9f3e32795950c1fd4c8cd2ca53` |
+| `SP\Acts\review\record_check\packet\Q26_reasons.md` | `6607ab07c5c30097cc315d4eb12105c1338a2f9e3782963f8fb0a6a318c5c9d5` |
+| `SP\Acts\review\record_check\packet\Q26_records.md` | `8ea07bd0ba7c0b6c2212ac1bb6601800f7e927c4bdd18a1e73d885039e9964aa` |
+| `SP\Acts\review\word_lookup.py` | `7f81233a308d8632e859c98d4e95227430d1101f944da1d0a76c95ed8364a4b9` |
+| `SP\Acts\fix_pass\tools\assemble_record_check_acts.py` | `31ece0020112af2280094f19cea45e470d35df231b9f03c97506f383cc7dec9b` |
+| `SP\campaign\grader_models.v1.json` | `cf88544383c707c6e2d87c75829740d696ede0e537403284da0ee84cc239526d` |
+| `SP\campaign\REVIEWER_CONTINUATION_CONTRACT.v1.md` | `4577a87363a9dc378bf07d0055b85eac70a3139f9cec97f7bfb22cbdb9ab9d66` |
+| `SP\..\ERROR_PATTERN_LEDGER.v1.md` | `746813bb791c2d3e85022617059535d1ff3cc8a98d9450a4638bdd3389f7e7f1` |
+
+How each pinned file is used:
+
+- `SP\Acts\review\record_check\packet\todo_K6.json`: READ whole, FIRST; your parts, their passages and the digests of your files.
+- `SP\Acts\review\record_check\packet\Q_marks.md`: READ whole, in this order; Q_marks.md first; then each part's reasons file before its records file.
+- `SP\Acts\review\record_check\packet\Q23_reasons.md`: READ whole, in this order; part 23.
+- `SP\Acts\review\record_check\packet\Q23_records.md`: READ whole, in this order; part 23.
+- `SP\Acts\review\record_check\packet\Q24_reasons.md`: READ whole, in this order; part 24.
+- `SP\Acts\review\record_check\packet\Q24_records.md`: READ whole, in this order; part 24.
+- `SP\Acts\review\record_check\packet\Q25_reasons.md`: READ whole, in this order; part 25.
+- `SP\Acts\review\record_check\packet\Q25_records.md`: READ whole, in this order; part 25.
+- `SP\Acts\review\record_check\packet\Q26_reasons.md`: READ whole, in this order; part 26.
+- `SP\Acts\review\record_check\packet\Q26_records.md`: READ whole, in this order; part 26.
+- `SP\Acts\review\word_lookup.py`: RUN in place, with the words folder as the brief shows it; do not open it as text, and never open a word extract itself; the word lookup: every word of a verse, or every verse of Acts where a word stands, in both editions.
+- `SP\Acts\fix_pass\tools\assemble_record_check_acts.py`: RUN once at the end, as FINISH says; do not edit; it checks your answer files and writes your report.
+- `SP\campaign\grader_models.v1.json`: READ; the grader carrier: the OW-25 fallback model and its statement.
+- `SP\campaign\REVIEWER_CONTINUATION_CONTRACT.v1.md`: READ whole; the continuation contract the efficiency block names.
+- `SP\..\ERROR_PATTERN_LEDGER.v1.md`: READ lines 4165-4224 only; the M8 ledger: OW-48, the owner's grant for this book.
+
+The word lookup: `python -B SP\Acts\review\word_lookup.py C:\Users\lowel\AppData\Local\Temp\claude\s\390119292798\scratchpad\acts_rv\words_t` with `verse 18:5` (every word of a verse, both editions), `word G2718` (every verse of Acts where a word stands) or `rules` (run `rules` once, first).
+
+## WHO IS WHO
+
+The writer is the Opus model (claude-opus-5-5) that divided the book. The Fable reader (claude-fable-5-2) and the Sonnet reader (claude-sonnet-5-5) each read the whole book without sight of the other, and each marked its own divisions on bare text before it was shown our rows.
+One judge, a Fable model (claude-fable-5-2), ruled on the place 21:39/21:40 (M8-Acts-120 and M8-Acts-121). The confirm readers, Sonnet models, checked the fields the fix round changed, and at follow-up sittings the corrected wording.
+The stories were written by the Opus model that ran the work. No one has ruled above the readers on any other place: what is sent on goes to a Fable review at the end of the campaign.
+
+## THE CHECK
+
+**First** read `Q_marks.md`, the table of every first mark.
+
+**Then work through your 4 parts, 23 to 26, in order. Each part has two steps, and their order is checked from the record.** Open the files themselves, never a filtered or shortened copy. What your tools showed you is
+measured, and a part-read is sent back. If a tool cuts a file short, read the rest by line range first.
+
+**Step 1. Are the reasons real?** Read `Q23_reasons.md` whole, and do not open its records file yet. For each passage look at the verses in RP, SBLGNT and the WEB: what happens at each edge? Then grade the passage's own reasons against the text:
+- **real**: they could only be about this passage. They name the words or the event at the actual edge, name the best rival by verse, give its best argument and say what defeats it. If the confidence is not high, they say what the doubt is.
+- **thin**: nothing false, but one of those is missing, or the reason could be pasted onto another passage. "No shared word" alone is thin.
+- **false**: a statement the reason rests on is not true of the text.
+Save `C:\Users\lowel\AppData\Local\Temp\claude\s\390119292798\scratchpad\acts_w\lane_RECORD_K6_e2\G23.json` before you go on, and do not change it afterwards.
+
+**Step 2. Is the record true?** Only now read `Q23_records.md` whole. For each passage it gives what each reader, judge and confirm reader wrote, the changes asked for, then the filed entry, then the story. (A script has checked that every reader's and judge's
+own words in the record file are word for word those in their own files. You check what the entry and the story make of them.)
+1. **The entry.** Is every reason it was listed true? Is anything that bears on the decision left out: an objection, a rival, a question sent on, a change? Is the ruling's reason a reason, true of the text, and did the named people decide it? Is the escalation true? Does "Still open" name everything the records leave open, and nothing that is settled?
+2. **The story.** Take it one statement at a time. Who said it, where, and did they say that? "Close" and "very close" are different words in the records. Is the other side's case given at its real strength? Does it say what truly decided it?
+   A story about where to divide says what was at stake, who argued what, the other side's best case, what decided it and what is still open. A story about wording only says what was wrong and that the boundary was kept. If something a later reader would need is missing, the verdict is `incomplete`.
+3. **Every statement about the text** in the entry or the story (this word stands there, this is the only place, this person speaks first): look it up. When a count or an "only" is claimed, look for every form of the word, in both editions.
+4. **Absence needs a search.** When a story says that only one reader said a thing, that nobody asked, or that there was no objection, look through every line of that passage's records and `Q_marks.md` before you accept it. Do the same before you write such a claim yourself.
+Do not ask for a change of taste in the writing. Do not pass a statement you think is wrong because it is small. The passages with no entry (`M8-Acts-114`) are a fixed-rule tenth of the ones that were not hard: they have step 1 only.
+Then save `C:\Users\lowel\AppData\Local\Temp\claude\s\390119292798\scratchpad\acts_w\lane_RECORD_K6_e2\E23.json`, and only then open the next part.
+
+## ACTS' FACTS YOU NEED
+
+1. RP (Robinson-Pierpont) is the primary Greek witness. SBLGNT is the second and must be disclosed where the two differ and it bears on an edge. Verse numbers follow the World English Bible. Where an edition does not print a verse, your files say so.
+2. In your files both Greek texts stand in small letters. A capital in a word the record quotes is not a fault.
+3. Low confidence, honestly held, is not a fault. A difference between your own cut and the passage is not a fault either; if the text plainly supports other edges, say so under `boundary_wrong`.
+4. "UNAVAILABLE" under what would change a decision means that nobody said. That is an honest answer, not a fault.
+5. The book plan is not in your files: a statement that rests on the plan goes into `not_checked`. A claim about the whole book (only, first, every, a count) is settled with the word lookup: look for every form of the word, in both editions. The lookup prints each word as its edition prints it, capitals included.
+
+## THE FILES YOU WRITE
+
+`C:\Users\lowel\AppData\Local\Temp\claude\s\390119292798\scratchpad\acts_w\lane_RECORD_K6_e2\G23.json` to `C:\Users\lowel\AppData\Local\Temp\claude\s\390119292798\scratchpad\acts_w\lane_RECORD_K6_e2\G26.json`, one entry for each passage of the part, in its order:
+
+```
+{"part": 23, "reviewer_model": "claude-sonnet-5-5", "grades": [{"decision_id": "W5-001", "grade": "real", "why": "<which words at which edge, which rival, what defeats it; at least a full sentence>", "seam_words": ["<words at the edge you judged by, exactly as printed>"], "finding": null}]}
+```
+
+`C:\Users\lowel\AppData\Local\Temp\claude\s\390119292798\scratchpad\acts_w\lane_RECORD_K6_e2\E23.json` to `C:\Users\lowel\AppData\Local\Temp\claude\s\390119292798\scratchpad\acts_w\lane_RECORD_K6_e2\E26.json`, one `records` entry for each passage that has an entry, and every fault as a finding:
+
+```
+{"part": 23, "reviewer_model": "claude-sonnet-5-5",
+ "records": [{"decision_id": "W5-001", "entry": "true", "story": "false", "statements_checked": 9, "findings": ["K6-01"], "note": "<what you looked up>"}],
+ "findings": [{"id": "K6-01", "decision_id": "W5-001", "where": "story", "kind": "false", "text": "<the exact words at fault; for something missing, the sentence it belongs beside>", "record": "<whose words or which verse shows it, quoted>", "why": "...",
+               "fixes": [{"old": "<the exact words as they stand>", "new": "<the words you would put there>"}]}],
+ "row_statements_false": [{"decision_id": "W5-001", "text": "<exact words of the reasons file>", "why": "...", "verse": "Acts.C.V"}], "boundary_wrong": [{"decision_id": "W5-001", "verse": "Acts.C.V", "why": "...", "proposed": ["Acts.C.V-Acts.C.V"]}]}
+```
+
+- `entry` and `story` are `true`, `false` or `incomplete`; `true` only if it has no finding. `where` is `reasons`, `listed_because`, `escalation`, `ruling/reason`, `ruling/by`, `outcome`, `still_open`, `would_change_it`, `story`, `about`, `positions`, `before_after` or `end_review_items`. `kind` is `false`, `missing` or `thin`. Number the findings on from part to part.
+- A grade of `thin` or `false` needs a finding too, written into that part's E file with `where` `reasons`; put its id in the grade's `finding` (choose the next free number when you grade). Its `fixes` give the words that should stand in the record's reason (`ruling/reason`), because the passages themselves are closed: `old` is then empty.
+- The ids above show the form only; empty lists stay as `[]`.
+- `old` must stand word for word in the entry or the story. In your notes write a verse as chapter, colon, verse.
+
+## FINISH
+
+Run `python -B SP\Acts\fix_pass\tools\assemble_record_check_acts.py --todo C:\wt\logos-t423-m8-fable\.ai\scratch\multi_model_bible_chunking\M8_fable\sp_durable\Acts\review\record_check\packet\todo_K6.json --packet C:\wt\logos-t423-m8-fable\.ai\scratch\multi_model_bible_chunking\M8_fable\sp_durable\Acts\review\record_check\packet --dir C:\Users\lowel\AppData\Local\Temp\claude\s\390119292798\scratchpad\acts_w\lane_RECORD_K6_e2 --attempt acts_record_K6_a1 --out C:\Users\lowel\AppData\Local\Temp\claude\s\390119292798\scratchpad\acts_w\lane_RECORD_K6_e2\record_check_K6.json` as one line, with SP written out in full. It checks that every passage has one answer, that each
+quoted text stands where you say, and writes the file. If it refuses, correct the file it names and run it again. Do not write or edit `record_check_K6.json` by hand.
+
+A fail is a useful answer: do not soften it. Budget: about 92 tool calls. If you run short, say where you stopped: a part-check is reported as a part-check.
+
+## YOUR FINAL MESSAGE
+
+JSON only: `{"attempt_id": "acts_record_K6_a1", "decisions": 0, "grades": {"real": 0, "thin": 0, "false": 0}, "entries_not_true": ["..."], "stories_not_true": ["..."], "findings": 0, "words_not_true": [0], "missing_from_the_list": ["..."], "row_statements_false": 0, "boundary_wrong": ["..."], "record_check_sha256": "...", "context_compacted": 0,
+"unresolved_uncertainty": [{"what": "...", "why_it_matters": "..."}], "not_checked": ["..."], "e19_selfreport": "ran no listing, no glob, no recursive search; read only the exact paths named"}`.
