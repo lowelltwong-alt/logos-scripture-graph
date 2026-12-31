@@ -1,0 +1,830 @@
+{
+ "attempt_id": "rom_review_tooling_r2_a1",
+ "execution_id": "rom_review_tooling_r2_a1#e1",
+ "model": "claude-opus-5-5",
+ "grader_role": "build (tooling change), grader_fallback (OW-25)",
+ "book": "Rom",
+ "inputs_verified": {
+  "count": 76,
+  "all_match": true,
+  "ledger": "MATCH",
+  "file": "inputs_verified.json",
+  "brief_sha256": "cbb94968da017fff1480b2193863e11d239050eb195a86cba9e7defb899dec6d",
+  "contract_sha256": "4577a87363a9dc378bf07d0055b85eac70a3139f9cec97f7bfb22cbdb9ab9d66"
+ },
+ "sha256": {
+  "build_review_launch.py": "d617524c70450c7c28571c01b0ed0dc54f6929dfb1bee1cce3a16bb96688e3c5",
+  "append_review_launch_row.py": "4a2bb45489de13eefedafa495b7c7ba4cebed28d5f5094e56ed1510c43c485d3",
+  "append_review_landing_row.py": "4cb2e639168c2fcb3d79f648c6e20ac27de025198bbe431b00a2a1c994b406cf",
+  "_test_review_tooling_rom.py": "616bbd8b56647f96e485397d84f6f730848801b935a1988b306462c052b11583",
+  "BRIEF_L1.template.md": "d0e770372c7661b21a72efe8241bd13d7f3954c370d7977d373db9034673da46",
+  "BRIEF_L2.template.md": "6989b2a186a36394759ac630079d291549a83f292f126a2cce50d0f33e2481ea",
+  "BRIEF_PB.template.md": "f2a2b00ef02d331eebc3512fbe2ef4eb8d4c7ebb5477dc1abef202c0ddd7c581",
+  "BRIEF_PBB.template.md": "c4628c8f6fe3245a7bbc147304e9bc756ff5d5e8f8f16277755efea535915e86",
+  "diff_summary.json": "5ebc5ec8f947d196f051ae18c66670a702e56538f884ca3bb9eab76a92a23a3c",
+  "final_message.md": "314af27f7a12bbba3c3679848a8d94cbd5e53065c7f64b262a46ddf5d7ce53ea"
+ },
+ "design": [
+  {
+   "point": 1,
+   "what": "L2 to Fable; FABLE_CHECK line; BOSS-never-Opus and no-line rules kept",
+   "where": "build_review_launch.py module tables (LENS_MODEL, MODEL_LINE, FABLE_CHECK_LANES) and load checks",
+   "proof": [
+    {
+     "harness_case": "a lens moved to Fable is refused at load",
+     "result": "OK"
+    },
+    {
+     "harness_case": "a BOSS lane moved to Opus is refused at load",
+     "result": "OK"
+    },
+    {
+     "harness_case": "(R2) FIXUP moved to Fable (no model line for fable as build) refused at load",
+     "result": "OK"
+    },
+    {
+     "harness_case": "(R2) RC moved to Fable (a check lane outside FABLE_CHECK_LANES) refused at load",
+     "result": "OK"
+    },
+    {
+     "harness_case": "(R2) FABLE_CHECK_LANES naming L1, which is on Opus refused at load",
+     "result": "OK"
+    },
+    {
+     "harness_case": "(R2) L2 moved back to Opus while FABLE_CHECK_LANES names it refused at load",
+     "result": "OK"
+    }
+   ]
+  },
+  {
+   "point": 2,
+   "what": "FABLE_CHECK sentence replaces the one OW-25 sentence, count-asserted; ANSWERS_C/ANSWER_TEXT_C; L2 refused without the answer text",
+   "where": "build_review_launch.py main (answer files, model lines, launch message)",
+   "proof": [
+    {
+     "harness_case": "(R2) L2 refused when owner_answers_2026-12-09c.md lacks the answer text",
+     "result": "OK"
+    },
+    {
+     "harness_case": "(R2) L2 refused when owner_answers_2026-12-09c.md is missing",
+     "result": "OK"
+    },
+    {
+     "harness_case": "lane L2 on W1: message MATCH, pin check MATCH, MESSAGE intact but the model sentence",
+     "result": "OK"
+    },
+    {
+     "harness_case": "MESSAGE model-sentence/OW-36 guard: zero",
+     "result": "OK"
+    },
+    {
+     "harness_case": "MESSAGE model-sentence/OW-36 guard: two",
+     "result": "OK"
+    }
+   ]
+  },
+  {
+   "point": 3,
+   "what": "per-lane check role text (RC unchanged)",
+   "where": "build_review_launch.py check_role_text, main",
+   "proof": [
+    {
+     "harness_case": "(R2) per-lens check role text (L1 told of Fable, L2 of Opus) and only the L2 brief pins the third answer file",
+     "result": "OK"
+    }
+   ]
+  },
+  {
+   "point": 4,
+   "what": "L2 pins owner_answers_2026-12-09c.md READ whole; no other lane's pins change",
+   "where": "build_review_launch.py main (pins)",
+   "proof": [
+    {
+     "harness_case": "(R2) per-lens check role text (L1 told of Fable, L2 of Opus) and only the L2 brief pins the third answer file",
+     "result": "OK"
+    },
+    {
+     "harness_case": "(R2) an L1 dry build does not depend on the third answer file",
+     "result": "OK"
+    }
+   ]
+  },
+  {
+   "point": 5,
+   "what": "template sentences made false corrected",
+   "where": "BRIEF_L1/L2/PB/PBB.template.md",
+   "changes": {
+    "BRIEF_L1.template.md / BRIEF_L2.template.md / BRIEF_PB.template.md": [
+     {
+      "where": "binding-sections heading",
+      "old": "the model of every lane follows the owner's answer of 2026-12-09, which post-dates the strategy)",
+      "new": "the model of every lane follows the owner's answers of 2026-12-09, which post-date the strategy)",
+      "why": "L2's model now follows the third answer, not the first; the singular named the first answer"
+     },
+     {
+      "where": "§11 staffing note, sentence 1",
+      "old": "a literary-form lens (L1) and an original-language lens (L2), both on claude-opus-5-5.",
+      "new": "a literary-form lens (L1) on claude-opus-5-5 and an original-language lens (L2) on claude-fable-5-2.",
+      "why": "false after the move"
+     },
+     {
+      "where": "§11 staffing note, sentence 3",
+      "old": "predates the owner's answer of 2026-12-09, which puts the BOSS on claude-fable-5-2;",
+      "new": "predates the owner's answers of 2026-12-09, which put the BOSS and lens L2 on claude-fable-5-2;",
+      "why": "it named the BOSS as the only departure from 'every role on claude-opus-5-5'; L2 now departs too"
+     }
+    ],
+    "BRIEF_PBB.template.md": [
+     {
+      "where": "§11 staffing note, sentence 1",
+      "old": "a literary-form lens (L1) and an original-language lens (L2), both on claude-opus-5-5.",
+      "new": "a literary-form lens (L1) on claude-opus-5-5 and an original-language lens (L2) on claude-fable-5-2.",
+      "why": "false after the move"
+     },
+     {
+      "where": "§11 staffing note, sentence 3",
+      "old": "predates the owner's answers of 2026-12-09, which put the BOSS on claude-fable-5-2;",
+      "new": "predates the owner's answers of 2026-12-09, which put the BOSS and lens L2 on claude-fable-5-2;",
+      "why": "as above"
+     }
+    ],
+    "all four": [
+     {
+      "where": "TEMPLATE-HEADER line 1 (stripped before rendering)",
+      "change": "an R2 note appended"
+     }
+    ],
+    "considered and left unchanged": [
+     "BRIEF_L2 line 25 and BRIEF_L1 line 25 'Another blind lane reviews these same rows under another lens' (still true)",
+     "§11 note sentence 2 'a third claude-opus-5-5 lane would be one correlated voice' (still true: correlated with L1)",
+     "BRIEF_PB header line 1 'two blind Opus lenses (no L1F)' is R0's port history inside the stripped header; R2 note appended instead"
+    ]
+   },
+   "proof": [
+    {
+     "harness_case": "lane L1 on W1: message MATCH, pin check MATCH, MESSAGE intact but the model sentence",
+     "result": "OK"
+    }
+   ]
+  },
+  {
+   "point": 6,
+   "what": "recorders' LENS_MODEL; launch recorder accepts FABLE_CHECK for L2 only, refuses OW-25 on L2 and a Fable line on L1, FIXUP, RC",
+   "where": "append_review_launch_row.py (MINE, marks, model-line check, producer); append_review_landing_row.py (LENS_MODEL)",
+   "proof": [
+    {
+     "harness_case": "(R2) launch recorder: LENS_MODEL drift (L2 on Opus) refused at load (E-92)",
+     "result": "OK"
+    },
+    {
+     "harness_case": "(R2) launch recorder: FABLE_CHECK_LANES drift refused at load (E-92)",
+     "result": "OK"
+    },
+    {
+     "harness_case": "(R2) landing recorder: LENS_MODEL drift (L2 on Opus) refused at load (E-92)",
+     "result": "OK"
+    },
+    {
+     "harness_case": "launch recorder: an L1 message with a Fable line (a BOSS line) is refused",
+     "result": "OK"
+    },
+    {
+     "harness_case": "launch recorder: an L1 message with a FABLE_CHECK sentence (lens L2) is refused",
+     "result": "OK"
+    },
+    {
+     "harness_case": "launch recorder: an L1 message with a FABLE_CHECK sentence naming L1 is refused",
+     "result": "OK"
+    },
+    {
+     "harness_case": "launch recorder: an L2 message carrying the OW-25 sentence is refused",
+     "result": "OK"
+    },
+    {
+     "harness_case": "(R2) launch recorder: an L2 message carrying a Fable BOSS line instead of its FABLE_CHECK line is refused",
+     "result": "OK"
+    },
+    {
+     "harness_case": "(R2) launch recorder: an L2 FABLE_CHECK line that does not cite owner_answers_2026-12-09c.md is refused",
+     "result": "OK"
+    },
+    {
+     "harness_case": "(R2) launch recorder: a Fable line on FIXUP is refused",
+     "result": "OK"
+    },
+    {
+     "harness_case": "(R2) launch recorder: a Fable line on RC is refused",
+     "result": "OK"
+    }
+   ]
+  },
+  {
+   "point": 7,
+   "what": "harness extended; build_launch.py pin = pinned copy (751b44f9..., already so; byte-unchanged)",
+   "where": "_test_review_tooling_rom.py (r2_arms_early, r2_l2_message_arms, chain_w1_lenses, chain_w1_rulings, final_checks, COPYSET)",
+   "proof": [
+    {
+     "harness_case": "(R2) L2 dry build with fixture lexical pins: model claude-fable-5-2, line FABLE_CHECK; its real build's launch message check MATCH",
+     "result": "OK"
+    }
+   ],
+   "arms_ok": 126,
+   "arms_total": 126
+  },
+  {
+   "point": 8,
+   "what": "budgets and other lanes unchanged",
+   "where": "build_review_launch.py BUDGET untouched (diff_summary)",
+   "proof": [
+    {
+     "harness_case": "lane L1 on W1: message MATCH, pin check MATCH, MESSAGE intact but the model sentence",
+     "result": "OK"
+    }
+   ]
+  },
+  {
+   "point": 9,
+   "what": "slots replaced whatever their value, one assignment line asserted; arm on a filled TB_QUESTIONS",
+   "where": "_test_review_tooling_rom.py set_slots, slot_values, fixture_builder, setup (emptied copy)",
+   "proof": [
+    {
+     "harness_case": "(9) a builder copy whose TB_QUESTIONS is already filled: the slot is replaced by the fixture pin (one line) and TB passes its questions block",
+     "result": "OK"
+    },
+    {
+     "harness_case": "(9) the same filled copy emptied by the slot replacement: TB refused while TB_QUESTIONS is empty",
+     "result": "OK"
+    },
+    {
+     "harness_case": "(9) a builder carrying two BB_QUESTIONS assignment lines stops the slot replacement",
+     "result": "OK"
+    },
+    {
+     "harness_case": "TB refused while TB_QUESTIONS is empty",
+     "result": "OK"
+    },
+    {
+     "harness_case": "L2 refused while LEXICAL_PINS is empty",
+     "result": "OK"
+    },
+    {
+     "harness_case": "BB refused while BB_QUESTIONS is empty",
+     "result": "OK"
+    }
+   ],
+   "installed_builder_slots": {
+    "installed_builder_slots": {
+     "LEXICAL_PINS": "empty",
+     "BB_QUESTIONS": "empty",
+     "TB_QUESTIONS": "filled (1 entries: Rom/review/questions/tb_questions.v1.md)"
+    }
+   }
+  }
+ ],
+ "refusals": [
+  {
+   "name": "L2 refused while LEXICAL_PINS is empty",
+   "harness_case": "L2 refused while LEXICAL_PINS is empty",
+   "result": "OK"
+  },
+  {
+   "name": "BB refused while BB_QUESTIONS is empty",
+   "harness_case": "BB refused while BB_QUESTIONS is empty",
+   "result": "OK"
+  },
+  {
+   "name": "L2 refused when a lexical pin drifts",
+   "harness_case": "L2 refused when a lexical pin drifts",
+   "result": "OK"
+  },
+  {
+   "name": "MESSAGE model-sentence/OW-36 guard: zero",
+   "harness_case": "MESSAGE model-sentence/OW-36 guard: zero",
+   "result": "OK"
+  },
+  {
+   "name": "MESSAGE model-sentence/OW-36 guard: two",
+   "harness_case": "MESSAGE model-sentence/OW-36 guard: two",
+   "result": "OK"
+  },
+  {
+   "name": "MESSAGE model-sentence/OW-36 guard: ow36",
+   "harness_case": "MESSAGE model-sentence/OW-36 guard: ow36",
+   "result": "OK"
+  },
+  {
+   "name": "a BOSS lane moved to Opus is refused at load",
+   "harness_case": "a BOSS lane moved to Opus is refused at load",
+   "result": "OK"
+  },
+  {
+   "name": "a lens moved to Fable is refused at load",
+   "harness_case": "a lens moved to Fable is refused at load",
+   "result": "OK"
+  },
+  {
+   "name": "builder refuses: unfilled placeholder",
+   "harness_case": "builder refuses: unfilled placeholder",
+   "result": "OK"
+  },
+  {
+   "name": "builder refuses: E-65 other book outside verbatim",
+   "harness_case": "builder refuses: E-65 other book outside verbatim",
+   "result": "OK"
+  },
+  {
+   "name": "builder refuses: blindness: another lane's deliverable",
+   "harness_case": "builder refuses: blindness: another lane's deliverable",
+   "result": "OK"
+  },
+  {
+   "name": "builder refuses: #e1 twice",
+   "harness_case": "builder refuses: #e1 twice",
+   "result": "OK"
+  },
+  {
+   "name": "--template without --dry-run refused",
+   "harness_case": "--template without --dry-run refused",
+   "result": "OK"
+  },
+  {
+   "name": "rows not at the writer landing digest refused",
+   "harness_case": "rows not at the writer landing digest refused",
+   "result": "OK"
+  },
+  {
+   "name": "a neighbour (W7) off its landing digest refused for W6",
+   "harness_case": "a neighbour (W7) off its landing digest refused for W6",
+   "result": "OK"
+  },
+  {
+   "name": "a neighbour row that does not touch the edge refused",
+   "harness_case": "a neighbour row that does not touch the edge refused",
+   "result": "OK"
+  },
+  {
+   "name": "a missing pin refused on a real build",
+   "harness_case": "a missing pin refused on a real build",
+   "result": "OK"
+  },
+  {
+   "name": "pin guard PINNED refuses the build",
+   "harness_case": "pin guard PINNED refuses the build",
+   "result": "OK"
+  },
+  {
+   "name": "PB precondition refused on W2 with nothing installed",
+   "harness_case": "PB precondition refused on W2 with nothing installed",
+   "result": "OK"
+  },
+  {
+   "name": "FIXUP precondition refused on W2 with nothing installed",
+   "harness_case": "FIXUP precondition refused on W2 with nothing installed",
+   "result": "OK"
+  },
+  {
+   "name": "PB2 precondition refused on W2 with nothing installed",
+   "harness_case": "PB2 precondition refused on W2 with nothing installed",
+   "result": "OK"
+  },
+  {
+   "name": "RC precondition refused on W2 with nothing installed",
+   "harness_case": "RC precondition refused on W2 with nothing installed",
+   "result": "OK"
+  },
+  {
+   "name": "second FIXUP refused (--execution 2)",
+   "harness_case": "second FIXUP refused (--execution 2)",
+   "result": "OK"
+  },
+  {
+   "name": "BB refused before every part is ruled",
+   "harness_case": "BB refused before every part is ruled",
+   "result": "OK"
+  },
+  {
+   "name": "(a) a LEXICAL_PINS entry with a missing witness refused",
+   "harness_case": "(a) a LEXICAL_PINS entry with a missing witness refused",
+   "result": "OK"
+  },
+  {
+   "name": "(a) a LEXICAL_PINS entry with a other witness refused",
+   "harness_case": "(a) a LEXICAL_PINS entry with a other witness refused",
+   "result": "OK"
+  },
+  {
+   "name": "(c) a BB questions file of whitespace only refused",
+   "harness_case": "(c) a BB questions file of whitespace only refused",
+   "result": "OK"
+  },
+  {
+   "name": "(c) a TB questions file of 0 bytes refused",
+   "harness_case": "(c) a TB questions file of 0 bytes refused",
+   "result": "OK"
+  },
+  {
+   "name": "builder refuses: (d) lower-case other book outside verbatim (E-65)",
+   "harness_case": "builder refuses: (d) lower-case other book outside verbatim (E-65)",
+   "result": "OK"
+  },
+  {
+   "name": "builder refuses: (d) upper-case other book outside verbatim (E-65)",
+   "harness_case": "builder refuses: (d) upper-case other book outside verbatim (E-65)",
+   "result": "OK"
+  },
+  {
+   "name": "builder refuses: (d) capitalised Mark outside verbatim (E-65)",
+   "harness_case": "builder refuses: (d) capitalised Mark outside verbatim (E-65)",
+   "result": "OK"
+  },
+  {
+   "name": "builder refuses: (f) Samuel outside verbatim (E-65)",
+   "harness_case": "builder refuses: (f) Samuel outside verbatim (E-65)",
+   "result": "OK"
+  },
+  {
+   "name": "builder refuses: (f) Ecclesiastes outside verbatim (E-65)",
+   "harness_case": "builder refuses: (f) Ecclesiastes outside verbatim (E-65)",
+   "result": "OK"
+  },
+  {
+   "name": "builder refuses: (f) an abbreviation outside verbatim (E-65)",
+   "harness_case": "builder refuses: (f) an abbreviation outside verbatim (E-65)",
+   "result": "OK"
+  },
+  {
+   "name": "TB refused while TB_QUESTIONS is empty",
+   "harness_case": "TB refused while TB_QUESTIONS is empty",
+   "result": "OK"
+  },
+  {
+   "name": "TB refused with --part",
+   "harness_case": "TB refused with --part",
+   "result": "OK"
+  },
+  {
+   "name": "TB refused before all nine L1 are installed",
+   "harness_case": "TB refused before all nine L1 are installed",
+   "result": "OK"
+  },
+  {
+   "name": "PBB refused with a part for --part",
+   "harness_case": "PBB refused with a part for --part",
+   "result": "OK"
+  },
+  {
+   "name": "PBB refused before its lenses are installed",
+   "harness_case": "PBB refused before its lenses are installed",
+   "result": "OK"
+  },
+  {
+   "name": "make_lexical_extract.py refuses an --out that exists with other bytes",
+   "harness_case": "make_lexical_extract.py refuses an --out that exists with other bytes",
+   "result": "OK"
+  },
+  {
+   "name": "make_lexical_extract.py refuses a product row without the witness key",
+   "harness_case": "make_lexical_extract.py refuses a product row without the witness key",
+   "result": "OK"
+  },
+  {
+   "name": "the builder refuses L2 when a product row lacks the witness key",
+   "harness_case": "the builder refuses L2 when a product row lacks the witness key",
+   "result": "OK"
+  },
+  {
+   "name": "(R2) FIXUP moved to Fable (no model line for fable as build) refused at load",
+   "harness_case": "(R2) FIXUP moved to Fable (no model line for fable as build) refused at load",
+   "result": "OK"
+  },
+  {
+   "name": "(R2) RC moved to Fable (a check lane outside FABLE_CHECK_LANES) refused at load",
+   "harness_case": "(R2) RC moved to Fable (a check lane outside FABLE_CHECK_LANES) refused at load",
+   "result": "OK"
+  },
+  {
+   "name": "(R2) FABLE_CHECK_LANES naming L1, which is on Opus refused at load",
+   "harness_case": "(R2) FABLE_CHECK_LANES naming L1, which is on Opus refused at load",
+   "result": "OK"
+  },
+  {
+   "name": "(R2) L2 moved back to Opus while FABLE_CHECK_LANES names it refused at load",
+   "harness_case": "(R2) L2 moved back to Opus while FABLE_CHECK_LANES names it refused at load",
+   "result": "OK"
+  },
+  {
+   "name": "(R2) L2 refused when owner_answers_2026-12-09c.md lacks the answer text",
+   "harness_case": "(R2) L2 refused when owner_answers_2026-12-09c.md lacks the answer text",
+   "result": "OK"
+  },
+  {
+   "name": "(R2) L2 refused when owner_answers_2026-12-09c.md is missing",
+   "harness_case": "(R2) L2 refused when owner_answers_2026-12-09c.md is missing",
+   "result": "OK"
+  },
+  {
+   "name": "(9) the same filled copy emptied by the slot replacement: TB refused while TB_QUESTIONS is empty",
+   "harness_case": "(9) the same filled copy emptied by the slot replacement: TB refused while TB_QUESTIONS is empty",
+   "result": "OK"
+  },
+  {
+   "name": "(9) a builder carrying two BB_QUESTIONS assignment lines stops the slot replacement",
+   "harness_case": "(9) a builder carrying two BB_QUESTIONS assignment lines stops the slot replacement",
+   "result": "OK"
+  },
+  {
+   "name": "(R2) launch recorder: LENS_MODEL drift (L2 on Opus) refused at load (E-92)",
+   "harness_case": "(R2) launch recorder: LENS_MODEL drift (L2 on Opus) refused at load (E-92)",
+   "result": "OK"
+  },
+  {
+   "name": "(R2) launch recorder: FABLE_CHECK_LANES drift refused at load (E-92)",
+   "harness_case": "(R2) launch recorder: FABLE_CHECK_LANES drift refused at load (E-92)",
+   "result": "OK"
+  },
+  {
+   "name": "(R2) landing recorder: LENS_MODEL drift (L2 on Opus) refused at load (E-92)",
+   "harness_case": "(R2) landing recorder: LENS_MODEL drift (L2 on Opus) refused at load (E-92)",
+   "result": "OK"
+  },
+  {
+   "name": "write_once: an existing brief that differs refused",
+   "harness_case": "write_once: an existing brief that differs refused",
+   "result": "OK"
+  },
+  {
+   "name": "launch recorder: stale --expect-before refused",
+   "harness_case": "launch recorder: stale --expect-before refused",
+   "result": "OK"
+  },
+  {
+   "name": "launch recorder: unmeasured --launched-at refused",
+   "harness_case": "launch recorder: unmeasured --launched-at refused",
+   "result": "OK"
+  },
+  {
+   "name": "launch recorder: E-92 table drift refused at load",
+   "harness_case": "launch recorder: E-92 table drift refused at load",
+   "result": "OK"
+  },
+  {
+   "name": "launch recorder: E-92 BATCHES drift refused at load (R1)",
+   "harness_case": "launch recorder: E-92 BATCHES drift refused at load (R1)",
+   "result": "OK"
+  },
+  {
+   "name": "launch recorder: PBB with a part refused (R1)",
+   "harness_case": "launch recorder: PBB with a part refused (R1)",
+   "result": "OK"
+  },
+  {
+   "name": "launch recorder: an L1 message with a Fable line (a BOSS line) is refused",
+   "harness_case": "launch recorder: an L1 message with a Fable line (a BOSS line) is refused",
+   "result": "OK"
+  },
+  {
+   "name": "launch recorder: an L1 message with a FABLE_CHECK sentence (lens L2) is refused",
+   "harness_case": "launch recorder: an L1 message with a FABLE_CHECK sentence (lens L2) is refused",
+   "result": "OK"
+  },
+  {
+   "name": "launch recorder: an L1 message with a FABLE_CHECK sentence naming L1 is refused",
+   "harness_case": "launch recorder: an L1 message with a FABLE_CHECK sentence naming L1 is refused",
+   "result": "OK"
+  },
+  {
+   "name": "launch recorder: a second launch row for one execution refused",
+   "harness_case": "launch recorder: a second launch row for one execution refused",
+   "result": "OK"
+  },
+  {
+   "name": "relaunch without a landing row refused",
+   "harness_case": "relaunch without a landing row refused",
+   "result": "OK"
+  },
+  {
+   "name": "landing recorder: an attempt id the builder never builds refused",
+   "harness_case": "landing recorder: an attempt id the builder never builds refused",
+   "result": "OK"
+  },
+  {
+   "name": "landing recorder: dict outputs refused",
+   "harness_case": "landing recorder: dict outputs refused",
+   "result": "OK"
+  },
+  {
+   "name": "landing recorder: a second landing row refused",
+   "harness_case": "landing recorder: a second landing row refused",
+   "result": "OK"
+  },
+  {
+   "name": "relaunch after a non-stop landing refused",
+   "harness_case": "relaunch after a non-stop landing refused",
+   "result": "OK"
+  },
+  {
+   "name": "install: a scratch output off its digest refused",
+   "harness_case": "install: a scratch output off its digest refused",
+   "result": "OK"
+  },
+  {
+   "name": "(e) install --dry-run fails closed when an in-flight lane pins a file under the guarded ancestor",
+   "harness_case": "(e) install --dry-run fails closed when an in-flight lane pins a file under the guarded ancestor",
+   "result": "OK"
+  },
+  {
+   "name": "PB refused with L1 installed and L2 not",
+   "harness_case": "PB refused with L1 installed and L2 not",
+   "result": "OK"
+  },
+  {
+   "name": "launch recorder: an L2 message carrying the OW-25 sentence is refused",
+   "harness_case": "launch recorder: an L2 message carrying the OW-25 sentence is refused",
+   "result": "OK"
+  },
+  {
+   "name": "(R2) launch recorder: an L2 message carrying a Fable BOSS line instead of its FABLE_CHECK line is refused",
+   "harness_case": "(R2) launch recorder: an L2 message carrying a Fable BOSS line instead of its FABLE_CHECK line is refused",
+   "result": "OK"
+  },
+  {
+   "name": "(R2) launch recorder: an L2 FABLE_CHECK line that does not cite owner_answers_2026-12-09c.md is refused",
+   "harness_case": "(R2) launch recorder: an L2 FABLE_CHECK line that does not cite owner_answers_2026-12-09c.md is refused",
+   "result": "OK"
+  },
+  {
+   "name": "(b) PB refused when LEXICAL_PINS changed since the part's L2 launched",
+   "harness_case": "(b) PB refused when LEXICAL_PINS changed since the part's L2 launched",
+   "result": "OK"
+  },
+  {
+   "name": "(b) PB refused on a builder whose LEXICAL_PINS were emptied after the L2 launched",
+   "harness_case": "(b) PB refused on a builder whose LEXICAL_PINS were emptied after the L2 launched",
+   "result": "OK"
+  },
+  {
+   "name": "PBB refused before the TB ruling is installed",
+   "harness_case": "PBB refused before the TB ruling is installed",
+   "result": "OK"
+  },
+  {
+   "name": "(b) PBB refused when LEXICAL_PINS changed since a part's L2 launched",
+   "harness_case": "(b) PBB refused when LEXICAL_PINS changed since a part's L2 launched",
+   "result": "OK"
+  },
+  {
+   "name": "PB refused on a part a PBB execution in flight covers",
+   "harness_case": "PB refused on a part a PBB execution in flight covers",
+   "result": "OK"
+  },
+  {
+   "name": "PB refused on a part PBB ruled",
+   "harness_case": "PB refused on a part PBB ruled",
+   "result": "OK"
+  },
+  {
+   "name": "install: a PB ruling on a part PBB ruled refused",
+   "harness_case": "install: a PB ruling on a part PBB ruled refused",
+   "result": "OK"
+  },
+  {
+   "name": "launch recorder: a Fable message that does not cite the second answer file refused (R1)",
+   "harness_case": "launch recorder: a Fable message that does not cite the second answer file refused (R1)",
+   "result": "OK"
+  },
+  {
+   "name": "PBB refused on a batch with a part PB ruled",
+   "harness_case": "PBB refused on a batch with a part PB ruled",
+   "result": "OK"
+  },
+  {
+   "name": "applier: a FIXUP verdict refused",
+   "harness_case": "applier: a FIXUP verdict refused",
+   "result": "OK"
+  },
+  {
+   "name": "(R2) launch recorder: a Fable line on FIXUP is refused",
+   "harness_case": "(R2) launch recorder: a Fable line on FIXUP is refused",
+   "result": "OK"
+  },
+  {
+   "name": "second FIXUP refused (a receipt row exists)",
+   "harness_case": "second FIXUP refused (a receipt row exists)",
+   "result": "OK"
+  },
+  {
+   "name": "PB2 refused before the FIXUP rows are installed",
+   "harness_case": "PB2 refused before the FIXUP rows are installed",
+   "result": "OK"
+  },
+  {
+   "name": "applier: 0 matches refused",
+   "harness_case": "applier: 0 matches refused",
+   "result": "OK"
+  },
+  {
+   "name": "applier: 2+ matches refused",
+   "harness_case": "applier: 2+ matches refused",
+   "result": "OK"
+  },
+  {
+   "name": "applier: a span correction refused",
+   "harness_case": "applier: a span correction refused",
+   "result": "OK"
+  },
+  {
+   "name": "applier: an unknown row refused",
+   "harness_case": "applier: an unknown row refused",
+   "result": "OK"
+  },
+  {
+   "name": "applier: a ruling on other rows refused",
+   "harness_case": "applier: a ruling on other rows refused",
+   "result": "OK"
+  },
+  {
+   "name": "applier: a result off expected_rows_sha256_after refused",
+   "harness_case": "applier: a result off expected_rows_sha256_after refused",
+   "result": "OK"
+  },
+  {
+   "name": "applier: a ruling that is not the installed copy refused",
+   "harness_case": "applier: a ruling that is not the installed copy refused",
+   "result": "OK"
+  },
+  {
+   "name": "(R2) launch recorder: a Fable line on RC is refused",
+   "harness_case": "(R2) launch recorder: a Fable line on RC is refused",
+   "result": "OK"
+  }
+ ],
+ "write_sites": [
+  {
+   "file": "build_review_launch.py",
+   "path": "SP/Rom/review/BRIEF_<LANE>_<SCOPE>[_e<N>].md, launch_message_<LANE>_<SCOPE>[_e<N>].txt, extracts/lex_<SCOPE>.jsonl (L2, PBB)",
+   "condition": "unchanged by R2: without --dry-run, create-only via write_once"
+  },
+  {
+   "file": "append_review_launch_row.py / append_review_landing_row.py",
+   "path": "SP/Rom/rom_review_attempt_receipts.jsonl (+ .lock, .tmp)",
+   "condition": "unchanged by R2"
+  },
+  {
+   "file": "_test_review_tooling_rom.py",
+   "path": "--mirror (<...>/mirror/M8_fable) and --result",
+   "condition": "unchanged; R2 adds edits of mirror files only (messages and answer c, restored)"
+  },
+  {
+   "file": "this lane",
+   "path": "C:\\Users\\lowel\\AppData\\Local\\Temp\\claude\\s\\765481833964\\scratchpad\\rom_p0\\lane_R2",
+   "condition": "every write of R2 (tools/, mirror/, run/, tooling_set/, work/, outputs)"
+  }
+ ],
+ "runs": [
+  {
+   "run": "tools/verify_pins.py",
+   "result": "76 inputs MATCH"
+  },
+  {
+   "run": "tools/make_src_mirror.py",
+   "result": "72 byte-exact copies to OUT/mirror/M8_fable, digest-checked"
+  },
+  {
+   "run": "tools/gen_r2.py #1",
+   "result": "8 files written"
+  },
+  {
+   "run": "_test_review_tooling_rom.py #1",
+   "result": "HARNESS STOP: builder carries 'FABLE_CHECK_LANES = [\"L2\"]' 2 times (my docstring quoted the literal); fixed the docstring"
+  },
+  {
+   "run": "_test_review_tooling_rom.py #2",
+   "result": "HARNESS STOP: same in the launch recorder docstring; fixed"
+  },
+  {
+   "run": "_test_review_tooling_rom.py #3 (final)",
+   "result": "126/126 OK in 94.9s; receipts rows 88",
+   "result_file": "run/harness_result_3.json"
+  }
+ ],
+ "findings": [
+  "BRIEF_R2 point 7 names arms 'an L2 message with a Fable line is refused' and 'an L1 message with a Fable line is refused'; the installed harness carries neither by name (its nearest was the builder load arm 'a lens moved to Fable is refused at load'). R2 adds both as launch-recorder arms and keeps the load arm with a new needle.",
+  "BRIEF_BB.template.md line 57 carries the same section-11 staffing note, now false ('both on claude-opus-5-5' and 'puts the BOSS on claude-fable-5-2'); it is outside the eight-file hand-back set and was not changed.",
+  "The amendment says tb_questions.v1.md (d8f8b18d2bb1...) is 'as pinned in your inputs'; it is not in BRIEF_R2's pin table, so it was not opened. The harness never needs it (TB runs on the fixture or the emptied copy).",
+  "The installed harness docstring said the build_launch.py pin was 'unchanged at b3a03246...' and that the installed builder 'keeps all three lists empty'; the constant is 751b44f9... and TB_QUESTIONS is filled. R2 corrects both statements in the docstring."
+ ],
+ "for_fable_end_review": [
+  "The CORE/TB/PB/PBB pin descriptions of owner_answers_2026-12-09.md ('two blind Opus reviewers per check') describe that file's content truthfully but no longer the round's staffing; left unchanged under 'change nothing else'.",
+  "Answer c's option text also lifts the 80% stop for Romans; no file in this set enforces that stop, so nothing was changed for it."
+ ],
+ "e19_selfreport": "I ran no listing and no glob, and no existence check; every file was opened by its exact path. No git, no receipt, no registry; nothing written under SP.",
+ "tool_calls_used": 44,
+ "what_i_did_not_check": [
+  "a real (non-mirror) build under SP",
+  "the real tb_questions.v1.md",
+  "a second harness run for determinism",
+  "BRIEF_BB/TB/RC/FIXUP templates beyond a grep for staffing text",
+  "make_lexical_extract.py, apply_part_ruling.py, install_review_output.py beyond what the harness exercises"
+ ],
+ "output_sha256": "314af27f7a12bbba3c3679848a8d94cbd5e53065c7f64b262a46ddf5d7ce53ea"
+}

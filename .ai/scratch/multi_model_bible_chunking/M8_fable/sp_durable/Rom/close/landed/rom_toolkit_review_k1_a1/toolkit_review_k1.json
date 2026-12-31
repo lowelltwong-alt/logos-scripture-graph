@@ -1,0 +1,3261 @@
+{
+ "schema": "m8_toolkit_review.k1",
+ "attempt_id": "rom_toolkit_review_k1_a1",
+ "execution_id": "rom_toolkit_review_k1_a1#e1",
+ "model": "claude-opus-5-5",
+ "grader_role": "grader_fallback (OW-25)",
+ "input_identities": {
+  "Rom\\tools\\TOOLKIT.md": "92ba8e80081d8510bb76bcdd14259f0ce082fb9ad9e17c6f5dd1483ed43e3286",
+  "Rom\\Rom_rp.txt": "4013bb8f1b08fe296c60d8d7ef19bc2d7404231bb78e72c505f321dd5f48e203",
+  "Rom\\Rom_sbl.txt": "9c179cfd84670f12f1067da89a22404816e9651997039f9bfa4f34425bc316e6",
+  "Rom\\Rom_web_clean.txt": "addf345a043ff73612494f85924ab8f74c572295f76f62aa84c923f9e20b2b50",
+  "Rom\\pmarks_Rom.json": "434cac73952f3cb572fb694626173652c7bed397080357478b5d92695345e29f",
+  "Rom\\web_greek_offset_map.json": "8fd4273cc4607d919d1257b885f705dbc39296a289d0b9292e373f8cbcab89ff",
+  "Rom\\verse_inventory.json": "d26ebe0c78bf98cccc20da0b7569e5e9d7ddb0a180e4ea7dde4ff66918bf1881",
+  "Rom\\web_greek_verse_check.json": "7d125dc25a035ab967d7781f5d755840f8ad89682e3faf8766eaf4d68653cf77",
+  "Rom\\Rom_web.usfm": "871701dbefcf2937c8baa7cfd8280ef33401d5c7c0a33ee02b0d92f8d28f8f03",
+  "Rom\\rom_stage_report.json": "2295936cabbbc1226214d6cea26c8b7fc1a670cbd0b2dd09569355325782468a",
+  "Rom\\rom_device_inventory.json": "ef8e4df71166858fa7c27a32c0f9df62a99557932bc6adeaf6706a9cc5c4efea",
+  "Rom\\book_strategy_Rom.md": "0d1135d6a8496810f5edb336a615cb3f25c822d1ba6891a0cd1bdbb5fcdb47f8",
+  "Rom\\strategy_plan_Rom.json": "152496e0924e63ec0fe5090259d9062f1f1dff07ea0bf2e777ad0b0f956797c0",
+  "Rom\\_validate_strategy_rom.py": "c69a43474c8ec4b91d51442b930966f20908360850100a79e02e524558f702e0",
+  "Rom\\tools\\rom_lib.py": "f7c1db160697efb370878af11c849277b7387d8fb03ac9016c1b11451f0d55d1",
+  "..\\greek_substrate\\tools\\greek_lib.py": "a0bab9868a824784af2c521ff584bb5079738ed16e5cb72b4f300614b0911dfd",
+  "campaign\\grader_models.v1.json": "cf88544383c707c6e2d87c75829740d696ede0e537403284da0ee84cc239526d",
+  "campaign\\REVIEWER_CONTINUATION_CONTRACT.v1.md": "4577a87363a9dc378bf07d0055b85eac70a3139f9cec97f7bfb22cbdb9ab9d66",
+  "..\\ERROR_PATTERN_LEDGER.v1.md": "65e977aacf2b6d26a88ac12453f4cafe0a6a9697e0feeb03f90f3a370845cc9d"
+ },
+ "input_digests_all_match_brief": true,
+ "verdict": "not_fit",
+ "verdict_basis": "5 DEFECTs stand: none is a wrong book figure (every measured figure reproduces); they are 3 strategy-text faults, 1 provenance overreach and 1 numbers-class issue",
+ "defect_count_by_section": {
+  "strategy": 3,
+  "provenance": 1,
+  "numbers": 1
+ },
+ "book_facts": [
+  {
+   "line": 27,
+   "claim": "433 verses/16 chapters on WEB and RP; SBLGNT 430 (no 14:24-26)",
+   "script": "k1_measure.py",
+   "measured": {
+    "vc_totals": {
+     "web": 433,
+     "rp": 433,
+     "sbl": 430
+    },
+    "rp_lines": 433,
+    "sbl_lines": 430,
+    "sbl_has_any_14_24_26": false
+   },
+   "status": "confirmed"
+  },
+  {
+   "line": 27,
+   "claim": "Longest chapter 8 (39), then 11 (36); shortest 13 (14); counts on WEB face",
+   "script": "k1_measure.py",
+   "measured": {
+    "longest": [
+     [
+      "8",
+      39
+     ],
+     [
+      "11",
+      36
+     ]
+    ],
+    "shortest": [
+     "13",
+     14
+    ]
+   },
+   "status": "confirmed"
+  },
+  {
+   "line": 31,
+   "claim": "identity_throughout false, ref_offset_zero_throughout true; 4 zones at offset 0: 3 absent_in_sbl (14:24-26), 1 web_empty_marker (16:25)",
+   "script": "k1_measure.py",
+   "measured": {
+    "flags": [
+     false,
+     true
+    ],
+    "zones": [
+     {
+      "ref": "Rom.14.24",
+      "kind": "absent_in_sbl",
+      "offset": 0
+     },
+     {
+      "ref": "Rom.14.25",
+      "kind": "absent_in_sbl",
+      "offset": 0
+     },
+     {
+      "ref": "Rom.14.26",
+      "kind": "absent_in_sbl",
+      "offset": 0
+     },
+     {
+      "ref": "Rom.16.25",
+      "kind": "web_empty_marker",
+      "offset": 0
+     }
+    ]
+   },
+   "status": "confirmed"
+  },
+  {
+   "line": 31,
+   "claim": "A WEB ref is the RP ref in all 433 verses; SBLGNT ref wherever SBLGNT prints",
+   "script": "k1_checks2.py",
+   "measured": {
+    "web_keys_eq_rp_keys": true,
+    "web_verse_keys": 433,
+    "rp_perch_eq_inventory": true,
+    "sbl_perch_differs_only_ch14": {
+     "14": 23
+    }
+   },
+   "status": "confirmed"
+  },
+  {
+   "line": 32,
+   "claim": "14:24-26 absent in SBLGNT (pmarks sbl_absent_verses); divergent chapters [14]; 4 verses not in all three (3 SBL-absent, 1 empty WEB marker)",
+   "script": "k1_measure.py",
+   "measured": {
+    "pm_absent": [
+     "Rom.14.24",
+     "Rom.14.25",
+     "Rom.14.26"
+    ],
+    "vc_div": [
+     14
+    ],
+    "vc_notall3": 4
+   },
+   "status": "confirmed"
+  },
+  {
+   "line": 33,
+   "claim": "16:25: WEB line '[v] 25 [fn]'; no witness prints it; listed_as_a_verse false; ch16 ends 16:24 in all three",
+   "script": "k1_measure.py",
+   "measured": {
+    "web_line_present": true,
+    "rp_16_25": false,
+    "sbl_16_25": false,
+    "rp_ch16_last": 24,
+    "sbl_ch16_last": 24,
+    "pm_empty": [
+     "Rom.16.25"
+    ]
+   },
+   "status": "confirmed"
+  },
+  {
+   "line": 34,
+   "claim": "WEB and RP print the doxology at 14:24-26; staged SBLGNT prints it nowhere (ch14 ends 14:23, ch16 16:24); pmarks doxology_note REPORTS the WEB 16:25 footnote's TR end-of-letter placement",
+   "script": "k1_checks2.py",
+   "measured": {
+    "sbl_ch14_last": 23,
+    "sbl_doxology_phrase_hits": {
+     "τω δε δυναμενω": 0,
+     "μονω σοφω θεω": 0,
+     "κατα αποκαλυψιν μυστηριου": 0
+    },
+    "rp_doxology_phrases_at": {
+     "τω δε δυναμενω": [
+      "14:24"
+     ],
+     "μονω σοφω θεω": [
+      "14:26"
+     ],
+     "κατα αποκαλυψιν μυστηριου": [
+      "14:24"
+     ]
+    },
+    "web_14_24_26_chars": [
+     189,
+     165,
+     83
+    ],
+    "usfm_16_25_footnote_names_TR": true
+   },
+   "status": "confirmed"
+  },
+  {
+   "line": 35,
+   "claim": "Every ref in the Phase 0 artifacts is on the WEB face (pmarks numbering)",
+   "script": "k1_checks3.py",
+   "measured": {
+    "pmarks_numbering_ends": "n. Every ref is WEB."
+   },
+   "status": "confirmed",
+   "note": "REPORTED by pmarks ('Every ref is WEB.'); other Phase 0 artifacts declare numbering_face WEB (verse_inventory, device inventory)."
+  },
+  {
+   "line": 39,
+   "claim": "RP 433 lines, 7210 whitespace tokens; SBLGNT 430 lines, 7055 whitespace tokens",
+   "script": "k1_measure.py",
+   "measured": {
+    "rp": [
+     433,
+     7210
+    ],
+    "sbl": [
+     430,
+     7055
+    ],
+    "whole_line_counts_incl_ref_field": [
+     7643,
+     7485
+    ],
+    "device_census_sums": {
+     "rp": 7210,
+     "sbl": 7055
+    }
+   },
+   "status": "confirmed",
+   "note": "Counts are of the text field after the TAB; counting the ref field too gives 7643/7485. The device position census sums to the same 7210/7055."
+  },
+  {
+   "line": 40,
+   "claim": "RP and SBLGNT differ in 166 verses after the skeleton, over the 430 both print",
+   "script": "k1_measure.py",
+   "measured": {
+    "mine": 166,
+    "shared": 430,
+    "set_equals_pmarks": true
+   },
+   "status": "confirmed"
+  },
+  {
+   "line": 41,
+   "claim": "282 SBLGNT critical signs over 163 verses (2E00 174, 2E01 2, 2E02 53, 2E03 53); skeleton turns a sign into a space; 2 device hits with a sign inside the span",
+   "script": "k1_measure.py",
+   "measured": {
+    "total": 282,
+    "verses": 163,
+    "per_cp": [
+     174,
+     2,
+     53,
+     53
+    ],
+    "2E04_2E05": [
+     0,
+     0
+    ],
+    "verse_set_equals_pmarks_sites": true,
+    "skeleton_sign_mid": "α β",
+    "device_sign_in_span": {
+     "count": 2,
+     "would_be_missed_if_signs_were_not_separators": 2
+    }
+   },
+   "status": "confirmed"
+  },
+  {
+   "line": 42,
+   "claim": "U+27E6/U+27E7: 0 in all three extracts",
+   "script": "k1_measure.py",
+   "measured": {
+    "rp": [
+     0,
+     0
+    ],
+    "sbl": [
+     0,
+     0
+    ],
+    "web": [
+     0,
+     0
+    ]
+   },
+   "status": "confirmed"
+  },
+  {
+   "line": 43,
+   "claim": "Hebrew-block characters: 0",
+   "script": "k1_measure.py",
+   "measured": {
+    "rp": 0,
+    "sbl": 0,
+    "web": 0
+   },
+   "status": "confirmed",
+   "note": "Swept U+0590-05FF and U+FB1D-FB4F."
+  },
+  {
+   "line": 50,
+   "claim": "pmarks has no PE/SAMEKH, Ketiv/Qere, paseq, puncta, special-letter or selah key; zero Hebrew code points; 'selah' 0 in WEB; σελα 0 in either Greek witness",
+   "script": "k1_measure.py",
+   "measured": {
+    "pmarks_keys_checked": "see k1_keys.py output: no such key",
+    "hebrew": {
+     "rp": 0,
+     "sbl": 0,
+     "web": 0
+    },
+    "selah_web_case_insensitive": 0,
+    "sela_raw_bytes": 0,
+    "sela_skeleton_substring": {
+     "rp": 2,
+     "sbl": 2
+    },
+    "sela_word_bounded": 0
+   },
+   "status": "confirmed",
+   "note": "Literal 'σελα' occurs 0 times on the raw bytes and 0 times as a skeleton word; as a skeleton SUBSTRING it occurs twice in each witness, inside προσελάβετο (14:3, 15:7). True as worded; 'as a word' would make the sweep's scope explicit."
+  },
+  {
+   "line": 57,
+   "claim": "No chapter 17 and no verse 0 in any space",
+   "script": "k1_checks2.py",
+   "measured": {
+    "any_verse0_or_ch17": false
+   },
+   "status": "confirmed"
+  },
+  {
+   "line": 59,
+   "claim": "SBLGNT has no 14:24-26",
+   "script": "k1_measure.py",
+   "measured": {
+    "sbl_has_any": false
+   },
+   "status": "confirmed"
+  },
+  {
+   "line": 62,
+   "claim": "16:25 is a footnote marker, not a verse; no witness prints it",
+   "script": "k1_measure.py",
+   "measured": {
+    "rp": false,
+    "sbl": false,
+    "web_dict_has_16_25": false
+   },
+   "status": "confirmed"
+  },
+  {
+   "line": 64,
+   "claim": "Staged WEB and RP print the doxology at 14:24-26 and SBLGNT prints it nowhere",
+   "script": "k1_checks2.py",
+   "measured": {
+    "sbl_doxology_phrase_hits": {
+     "τω δε δυναμενω": 0,
+     "μονω σοφω θεω": 0,
+     "κατα αποκαλυψιν μυστηριου": 0
+    }
+   },
+   "status": "confirmed"
+  },
+  {
+   "line": 77,
+   "claim": "RP carries no critical sign, no double bracket, no U+037E and no pilcrow",
+   "script": "k1_measure.py",
+   "measured": {
+    "U+2E00_block": 0,
+    "brackets": [
+     0,
+     0
+    ],
+    "U+037E": 0,
+    "pilcrow": 0
+   },
+   "status": "confirmed"
+  },
+  {
+   "line": 82,
+   "claim": "RP paragraph starts 34 + 1 mid-verse (16:20); WEB 97 + 1 mid-verse in 1 verse; agree on 31",
+   "script": "k1_measure.py",
+   "measured": {
+    "counts": {
+     "rp_paragraph_starts": 34,
+     "rp_paragraph_midverse": 1,
+     "web_paragraph_starts": 97,
+     "web_paragraph_midverse": 1,
+     "sbl_variant_sites": 163,
+     "rp_sbl_differences": 166,
+     "web_footnote_verses": 19,
+     "sbl_absent_verses": 3,
+     "web_empty_verse_markers": 1
+    },
+    "rp_mid": {
+     "Rom.16.20": 74
+    },
+    "web_mid": [
+     "Rom.16.20"
+    ],
+    "agree": 31,
+    "rp_16_20_at_offset_74": "Ἡ χάρις τοῦ κυρί"
+   },
+   "status": "confirmed"
+  },
+  {
+   "line": 83,
+   "claim": "SBLGNT variant-site verses 163",
+   "script": "k1_measure.py",
+   "measured": 163,
+   "status": "confirmed"
+  },
+  {
+   "line": 84,
+   "claim": "RP/SBLGNT difference verses 166",
+   "script": "k1_measure.py",
+   "measured": 166,
+   "status": "confirmed"
+  },
+  {
+   "line": 85,
+   "claim": "SBLGNT-absent verses 3 (14:24-26); WEB empty markers 1 (16:25)",
+   "script": "k1_measure.py",
+   "measured": [
+    [
+     "Rom.14.24",
+     "Rom.14.25",
+     "Rom.14.26"
+    ],
+    [
+     "Rom.16.25"
+    ]
+   ],
+   "status": "confirmed"
+  },
+  {
+   "line": 86,
+   "claim": "WEB footnote verses 19 carrying 19 [fn]; 1 is 16:25, so 18 verses of the book",
+   "script": "k1_measure.py",
+   "measured": {
+    "fn_verses_from_clean": 19,
+    "fn_marks": 19,
+    "equals_pmarks": true
+   },
+   "status": "confirmed"
+  },
+  {
+   "line": 90,
+   "claim": "80 formula keys in 27 families, family counts as listed",
+   "script": "k1_checks2.py",
+   "measured": {
+    "keys": 80,
+    "families": 27,
+    "list_equals_inventory": true
+   },
+   "status": "confirmed"
+  },
+  {
+   "line": 91,
+   "claim": "Position census RP/SBLGNT",
+   "script": "k1_measure.py",
+   "measured": {
+    "rp": {
+     "after_comma": 665,
+     "after_other_punct": 10,
+     "internal": 5883,
+     "sentence_start": 606,
+     "verse_initial_mid_sentence": 46
+    },
+    "sbl": {
+     "after_comma": 441,
+     "after_other_punct": 1,
+     "internal": 5997,
+     "sentence_start": 522,
+     "verse_initial_mid_sentence": 94
+    }
+   },
+   "status": "confirmed"
+  },
+  {
+   "line": 92,
+   "claim": "citation_sweep_constants 57 keys, 20 _PAIRS each with _SBL_ONLY_PAIRS; DEVICE_NO_ONSET 0; reading candidates 86; 24 self-assertions all result:true; produced by rom_p0_device_inventory_a1#e1 on claude-opus-5-5 grader_fallback",
+   "script": "k1_measure.py",
+   "measured": {
+    "keys": 57,
+    "pairs": 20,
+    "sbl_only": 20,
+    "each_paired": true,
+    "no_onset": 0,
+    "reading_candidates": 86,
+    "self_assertions": [
+     24,
+     24
+    ],
+    "produced_by": "rom_p0_device_inventory_a1#e1 claude-opus-5-5"
+   },
+   "status": "confirmed"
+  },
+  {
+   "line": 94,
+   "claim": "How to use the spine: 12 lines, 2 open as a hypothesis to test, verbatim",
+   "script": "k1_checks2.py",
+   "measured": {
+    "key": "how_these_are_used",
+    "n": 12,
+    "hyp": 2,
+    "verbatim": true
+   },
+   "status": "confirmed"
+  },
+  {
+   "line": 105,
+   "claim": "Families tried with a count of 0 stay listed",
+   "script": "k1_checks3.py",
+   "measured": {
+    "keys_with_count_rp_and_sbl_zero": 15
+   },
+   "status": "confirmed"
+  }
+ ],
+ "data_files_and_encoding": [
+  {
+   "line": 197,
+   "claim": "Rom_rp.txt 433 lines, NFC, pilcrows removed",
+   "script": "k1_measure.py",
+   "measured": {
+    "lines": 433,
+    "nfc": true,
+    "pilcrow": 0,
+    "cr": 0
+   },
+   "status": "confirmed"
+  },
+  {
+   "line": 198,
+   "claim": "Rom_sbl.txt 430 lines; NFC except 3 U+037E in 2:23, 6:21, 13:3; NFC would rewrite each to U+003B",
+   "script": "k1_measure.py",
+   "measured": {
+    "lines": 430,
+    "nfc": false,
+    "037e": 3,
+    "verses": [
+     "2:23",
+     "6:21",
+     "13:3"
+    ],
+    "nfc_target": "0x3b",
+    "nfc_after_mapping_037e": true
+   },
+   "status": "confirmed"
+  },
+  {
+   "line": 199,
+   "claim": "Rom_web.usfm digest recorded in the stage report",
+   "script": "k1_measure.py",
+   "measured": {
+    "pinned_sha_matches_stage_report_outputs": true
+   },
+   "status": "confirmed",
+   "note": "'verbatim' against the source member is not verifiable: the source archive is not pinned. 'no tool here reads it' is a code claim (other lane)."
+  },
+  {
+   "line": 200,
+   "claim": "Rom_web_clean.txt 635 lines: 16 banners, 434 [v] lines, ¶ 96 bare + 1 text, continuation m 1/q1 35/q2 36, 16 blank; classes sum to line count; [fn] 19; U+2019 134, U+0027 0",
+   "script": "k1_measure.py",
+   "measured": {
+    "lines": 635,
+    "classes": {
+     "blank": 16,
+     "banner": 16,
+     "para_bare": 96,
+     "verse": 434,
+     "cont": 72,
+     "para_text": 1
+    },
+    "cont": {
+     "q1": 35,
+     "q2": 36,
+     "m": 1
+    },
+    "sum": 635,
+    "unclassified": [],
+    "fn": 19,
+    "u2019": 134,
+    "u0027": 0,
+    "usfm_markers": "p 97, m 1, q1 35, q2 36, v 434, c 16, f 19 (k1_plan_peek.py)"
+   },
+   "status": "confirmed"
+  },
+  {
+   "line": 205,
+   "claim": "verse_inventory per-chapter WEB counts, total 433 (WEB face)",
+   "script": "k1_measure.py",
+   "measured": {
+    "total": 433,
+    "sum": 433
+   },
+   "status": "confirmed"
+  },
+  {
+   "line": 206,
+   "claim": "offset map: 4 zones, all at offset 0",
+   "script": "k1_measure.py",
+   "measured": [
+    {
+     "ref": "Rom.14.24",
+     "kind": "absent_in_sbl",
+     "offset": 0
+    },
+    {
+     "ref": "Rom.14.25",
+     "kind": "absent_in_sbl",
+     "offset": 0
+    },
+    {
+     "ref": "Rom.14.26",
+     "kind": "absent_in_sbl",
+     "offset": 0
+    },
+    {
+     "ref": "Rom.16.25",
+     "kind": "web_empty_marker",
+     "offset": 0
+    }
+   ],
+   "status": "confirmed"
+  },
+  {
+   "line": 207,
+   "claim": "verse check: per-chapter counts in three witnesses; divergent [14]",
+   "script": "k1_measure.py",
+   "measured": {
+    "div": [
+     14
+    ],
+    "differing_chapters": {
+     "14": {
+      "web": 26,
+      "rp": 26,
+      "sbl": 23
+     }
+    }
+   },
+   "status": "confirmed"
+  },
+  {
+   "line": 245,
+   "claim": "RP NFC throughout; SBLGNT NFC except U+037E in 3 verses",
+   "script": "k1_measure.py",
+   "measured": {
+    "rp_nfc": true,
+    "sbl_037e_verses": [
+     "2:23",
+     "6:21",
+     "13:3"
+    ]
+   },
+   "status": "confirmed"
+  },
+  {
+   "line": 249,
+   "claim": "skeleton: NFD + drop marks, casefold, fold final sigma, delete elision marks U+02BC/2019/1FBD/1FBF/0027 (nothing, not a space), other punctuation incl. U+037E and signs to spaces",
+   "script": "k1_checks3.py",
+   "measured": {
+    "elision_no_space": {
+     "2019": "δεμου",
+     "02BC": "δεμου",
+     "1FBD": "δεμου",
+     "1FBF": "δεμου",
+     "0027": "δεμου",
+     "sign_mid": "α β",
+     "037E_mid": "α β",
+     "2E03_mid": "α β"
+    },
+    "with_space": {
+     "elision_2019": "δ εμου",
+     "elision_02BC": "δ εμου",
+     "elision_1FBD": "δ εμου",
+     "elision_1FBF": "δ εμου",
+     "elision_0027": "δ εμου",
+     "q037E": "τι ουν",
+     "sign2E00": "λογοσ",
+     "sign2E02": "η χαρισ",
+     "final_sigma": "λογοσ λογοσ",
+     "comma": "α β",
+     "middot": "α β",
+     "dash": "α β",
+     "hyphen": "α β"
+    }
+   },
+   "status": "confirmed"
+  }
+ ],
+ "strategy": [
+  {
+   "line": 114,
+   "claim": "Parent table: 39 parents, spans, verse counts and titles equal the plan; counts re-derived from verse_inventory",
+   "script": "k1_strategy.py",
+   "measured": {
+    "rows": 39,
+    "mismatches": [],
+    "tiling_exactly_433_verses_no_gap_no_overlap": true
+   },
+   "status": "confirmed"
+  },
+  {
+   "line": 156,
+   "claim": "Part table: 9 parts, spans, counts, parents, internal seams equal the plan and the parent ends/starts",
+   "script": "k1_strategy.py",
+   "measured": {
+    "rows": 9,
+    "mismatches": [],
+    "sum": 433
+   },
+   "status": "confirmed"
+  },
+  {
+   "line": 168,
+   "claim": "9 scrutiny targets; targets and sections equal the plan; each disposition text equals the plan's (as a prefix check: exact)",
+   "script": "k1_strategy.py",
+   "measured": {
+    "n": 9,
+    "prefix_all": true
+   },
+   "status": "confirmed",
+   "note": "See D2 (plan dispositions are clipped) and D3 (5:13-17 wording disagrees with the md)."
+  },
+  {
+   "line": 179,
+   "claim": "4 zone dispositions equal the plan",
+   "script": "k1_strategy.py",
+   "measured": [
+    [
+     true,
+     "Rom.14.24"
+    ],
+    [
+     true,
+     "Rom.14.25"
+    ],
+    [
+     true,
+     "Rom.14.26"
+    ],
+    [
+     true,
+     "Rom.16.25"
+    ]
+   ],
+   "status": "confirmed"
+  },
+  {
+   "line": 185,
+   "claim": "cal_no_onset rule and 46 verses equal the plan's verses_web",
+   "script": "k1_strategy.py",
+   "measured": {
+    "rule_in_tk": true,
+    "verses_equal": true,
+    "n": 46
+   },
+   "status": "confirmed"
+  },
+  {
+   "line": 187,
+   "claim": "Lens count 3; reason text equals plan; 166/430/163",
+   "script": "k1_strategy.py",
+   "measured": {
+    "count": 3,
+    "reason_verbatim": true
+   },
+   "status": "confirmed",
+   "note": "See D1: 7:25 is not a connective-level difference on the bytes."
+  },
+  {
+   "line": 189,
+   "claim": "5 device review items, 4 zone dispositions, 19 Fable questions; device inventory for_fable_end_review 5",
+   "script": "k1_strategy.py",
+   "measured": {
+    "dri": 5,
+    "zones": 4,
+    "ffe": 19,
+    "dev_ffe": 5
+   },
+   "status": "confirmed"
+  },
+  {
+   "line": 112,
+   "claim": "Strategy validator on the pinned md and plan",
+   "script": "k1_strategy.py (+ _validate_strategy_rom.py run as allowed)",
+   "measured": {
+    "verdict": "GREEN",
+    "problems": []
+   },
+   "status": "confirmed"
+  },
+  {
+   "line": 169,
+   "claim": "Scrutiny byte facts: 1:3, 1:4, 1:17 neither difference nor sign site; 3:22, 3:25, 3:26, 8:26 both; 8:27 difference not site; 16:24 sign site not difference; 1:26 opens Διὰ τοῦτο; 3:19 opens Οἴδαμεν δὲ ὅτι ὅσα; 5:12 ends ἥμαρτον- (RP) / ἥμαρτον— (SBL) and carries ὥσπερ; 5:18 opens Ἄρα οὖν; 7:13 μὴ γένοιτο; 9:5 endings and comma after ἐπὶ πάντων in both; 10:5 only of 10:5-8 and 15:9, 15:12 only of 15:9-12 in the citation family; 15:7 Διὸ; 15:30 appeal; 15:33 benediction + amen; 16:7 Ἰουνίαν / ⸀Ἰουνίαν; 16:20 RP pilcrow at offset 74 before Ἡ χάρις; 16:24 SBL inside ⸂...⸃",
+   "script": "k1_checks2.py",
+   "measured": {
+    "verse_status": {
+     "1:3": {
+      "diff": false,
+      "site": false
+     },
+     "1:4": {
+      "diff": false,
+      "site": false
+     },
+     "1:17": {
+      "diff": false,
+      "site": false
+     },
+     "3:22": {
+      "diff": true,
+      "site": true
+     },
+     "3:26": {
+      "diff": true,
+      "site": true
+     },
+     "3:25": {
+      "diff": true,
+      "site": true
+     },
+     "8:26": {
+      "diff": true,
+      "site": true
+     },
+     "8:27": {
+      "diff": true,
+      "site": false
+     },
+     "8:28": {
+      "diff": true,
+      "site": true
+     },
+     "8:29": {
+      "diff": false,
+      "site": false
+     },
+     "8:30": {
+      "diff": false,
+      "site": false
+     },
+     "16:24": {
+      "diff": false,
+      "site": true
+     },
+     "2:17": {
+      "diff": true,
+      "site": true
+     },
+     "3:28": {
+      "diff": true,
+      "site": true
+     },
+     "7:25": {
+      "diff": true,
+      "site": true
+     },
+     "12:20": {
+      "diff": true,
+      "site": true
+     },
+     "5:1": {
+      "diff": false,
+      "site": true
+     },
+     "8:1": {
+      "diff": true,
+      "site": true
+     },
+     "16:7": {
+      "diff": true,
+      "site": true
+     },
+     "9:5": {
+      "diff": false,
+      "site": false
+     },
+     "5:12": {
+      "diff": false,
+      "site": false
+     }
+    },
+    "slices": {
+     "rp_16_7_has_Iounian": true,
+     "sbl_16_7_has_signIounian": true,
+     "rp_5_12_end": "φ’ ᾧ πάντες ἥμαρτον-",
+     "sbl_5_12_end": "φʼ ᾧ πάντες ἥμαρτον—",
+     "rp_9_5_end": "λογητὸς εἰς τοὺς αἰῶνας. Ἀμήν.",
+     "sbl_9_5_end": "λογητὸς εἰς τοὺς αἰῶνας· ἀμήν.",
+     "rp_9_5_commas": 3,
+     "sbl_9_5_commas": 3,
+     "rp_9_5_sarka_comma": true,
+     "sbl_9_5_sarka_comma": true,
+     "rp_3_19_head": "Οἴδαμεν δὲ ὅτι ὅσα ὁ νόμος λέγ",
+     "rp_1_26_head": "Διὰ τοῦτο παρέδωκεν αὐτοὺ",
+     "rp_13_1_head": "Πᾶσα ψυχὴ ἐξουσίαις ὑπερεχούσα",
+     "rp_16_24": "Ἡ χάρις τοῦ κυρίου ἡμῶν Ἰησοῦ χριστοῦ μετὰ πάντων ὑμῶν. Ἀμήν",
+     "sbl_16_24": "⸂Ἡ χάρις τοῦ κυρίου ἡμῶν Ἰησοῦ Χριστοῦ μετὰ πάντων ὑμῶν.⸃ ⸀Ἀμήν.",
+     "rp_16_20_len": 122
+    },
+    "5_12_cps": [
+     "0x2d",
+     "0x2014"
+    ],
+    "hosper": [
+     true,
+     true
+    ],
+    "5_18": [
+     "Ἄρα οὖν ὡς δ",
+     "Ἄρα οὖν ὡς δ"
+    ],
+    "7_13": true,
+    "9_5": [
+     " ὁ ὢν ἐπὶ πάντων, θεὸς",
+     " ὁ ὢν ἐπὶ πάντων, θεὸς"
+    ],
+    "cit_10": [
+     "Rom.10.5"
+    ],
+    "cit_15": [
+     "Rom.15.9",
+     "Rom.15.12"
+    ],
+    "15_7": "Διὸ πρ",
+    "appeal": [
+     "Rom.12.1",
+     "Rom.15.30",
+     "Rom.16.17"
+    ],
+    "benediction": [
+     "Rom.15.33",
+     "Rom.16.20",
+     "Rom.16.24"
+    ],
+    "15_33": [
+     "ς μετὰ πάντων ὑμῶν. Ἀμήν.",
+     "ς μετὰ πάντων ὑμῶν· ἀμήν."
+    ],
+    "16_20": "Ἡ χάρις τοῦ κυρί"
+   },
+   "status": "confirmed",
+   "note": "RP's 5:12 'dash' is U+002D HYPHEN-MINUS, quoted byte-faithfully in the toolkit."
+  }
+ ],
+ "numbers_audit": [
+  {
+   "text": "0",
+   "line": 1,
+   "class": "excluded",
+   "script": null,
+   "measured": null,
+   "reason": "identifier (phase/tier/section/model/env/ladder/ledger-like id), not a figure"
+  },
+  {
+   "text": "1",
+   "line": 7,
+   "class": "excluded",
+   "script": null,
+   "measured": null,
+   "reason": "identifier (phase/tier/section/model/env/ladder/ledger-like id), not a figure"
+  },
+  {
+   "text": "14",
+   "line": 13,
+   "class": "excluded",
+   "script": null,
+   "measured": null,
+   "reason": "chapter or verse reference"
+  },
+  {
+   "text": "16",
+   "line": 13,
+   "class": "excluded",
+   "script": null,
+   "measured": null,
+   "reason": "chapter or verse reference"
+  },
+  {
+   "text": "5",
+   "line": 14,
+   "class": "excluded",
+   "script": null,
+   "measured": null,
+   "reason": "identifier (phase/tier/section/model/env/ladder/ledger-like id), not a figure"
+  },
+  {
+   "text": "5",
+   "line": 14,
+   "class": "excluded",
+   "script": null,
+   "measured": null,
+   "reason": "identifier (phase/tier/section/model/env/ladder/ledger-like id), not a figure"
+  },
+  {
+   "text": "0",
+   "line": 25,
+   "class": "excluded",
+   "script": null,
+   "measured": null,
+   "reason": "identifier (phase/tier/section/model/env/ladder/ledger-like id), not a figure"
+  },
+  {
+   "text": "433",
+   "line": 27,
+   "class": "rom_measured",
+   "script": "k1_measure.py",
+   "measured": 433
+  },
+  {
+   "text": "16",
+   "line": 27,
+   "class": "rom_measured",
+   "script": "k1_measure.py",
+   "measured": 16
+  },
+  {
+   "text": "430",
+   "line": 27,
+   "class": "rom_measured",
+   "script": "k1_measure.py",
+   "measured": 430
+  },
+  {
+   "text": "8",
+   "line": 27,
+   "class": "rom_measured",
+   "script": "k1_measure.py",
+   "measured": 8
+  },
+  {
+   "text": "39",
+   "line": 27,
+   "class": "rom_measured",
+   "script": "k1_measure.py",
+   "measured": 39
+  },
+  {
+   "text": "11",
+   "line": 27,
+   "class": "rom_measured",
+   "script": "k1_measure.py",
+   "measured": 11
+  },
+  {
+   "text": "36",
+   "line": 27,
+   "class": "rom_measured",
+   "script": "k1_measure.py",
+   "measured": 36
+  },
+  {
+   "text": "13",
+   "line": 27,
+   "class": "rom_measured",
+   "script": "k1_measure.py",
+   "measured": 13
+  },
+  {
+   "text": "14",
+   "line": 27,
+   "class": "rom_measured",
+   "script": "k1_measure.py",
+   "measured": 14
+  },
+  {
+   "text": "4",
+   "line": 31,
+   "class": "rom_measured",
+   "script": "k1_measure.py",
+   "measured": 4
+  },
+  {
+   "text": "0",
+   "line": 31,
+   "class": "rom_measured",
+   "script": "k1_measure.py",
+   "measured": 0
+  },
+  {
+   "text": "3",
+   "line": 31,
+   "class": "rom_measured",
+   "script": "k1_measure.py",
+   "measured": 3
+  },
+  {
+   "text": "1",
+   "line": 31,
+   "class": "rom_measured",
+   "script": "k1_measure.py",
+   "measured": 1
+  },
+  {
+   "text": "433",
+   "line": 31,
+   "class": "rom_measured",
+   "script": "k1_measure.py",
+   "measured": 433
+  },
+  {
+   "text": "14",
+   "line": 32,
+   "class": "rom_measured",
+   "script": "k1_measure.py",
+   "measured": 14
+  },
+  {
+   "text": "4",
+   "line": 32,
+   "class": "rom_measured",
+   "script": "k1_measure.py",
+   "measured": 4
+  },
+  {
+   "text": "3",
+   "line": 32,
+   "class": "rom_measured",
+   "script": "k1_measure.py",
+   "measured": 3
+  },
+  {
+   "text": "1",
+   "line": 32,
+   "class": "rom_measured",
+   "script": "k1_measure.py",
+   "measured": 1
+  },
+  {
+   "text": "25",
+   "line": 33,
+   "class": "excluded",
+   "script": null,
+   "measured": null,
+   "reason": "chapter or verse reference"
+  },
+  {
+   "text": "16",
+   "line": 33,
+   "class": "excluded",
+   "script": null,
+   "measured": null,
+   "reason": "chapter or verse reference"
+  },
+  {
+   "text": "14",
+   "line": 34,
+   "class": "excluded",
+   "script": null,
+   "measured": null,
+   "reason": "chapter or verse reference"
+  },
+  {
+   "text": "16",
+   "line": 34,
+   "class": "excluded",
+   "script": null,
+   "measured": null,
+   "reason": "chapter or verse reference"
+  },
+  {
+   "text": "0",
+   "line": 35,
+   "class": "excluded",
+   "script": null,
+   "measured": null,
+   "reason": "identifier (phase/tier/section/model/env/ladder/ledger-like id), not a figure"
+  },
+  {
+   "text": "433",
+   "line": 39,
+   "class": "rom_measured",
+   "script": "k1_measure.py",
+   "measured": 433
+  },
+  {
+   "text": "7210",
+   "line": 39,
+   "class": "rom_measured",
+   "script": "k1_measure.py",
+   "measured": 7210
+  },
+  {
+   "text": "430",
+   "line": 39,
+   "class": "rom_measured",
+   "script": "k1_measure.py",
+   "measured": 430
+  },
+  {
+   "text": "7055",
+   "line": 39,
+   "class": "rom_measured",
+   "script": "k1_measure.py",
+   "measured": 7055
+  },
+  {
+   "text": "166",
+   "line": 40,
+   "class": "rom_measured",
+   "script": "k1_measure.py",
+   "measured": 166
+  },
+  {
+   "text": "430",
+   "line": 40,
+   "class": "rom_measured",
+   "script": "k1_measure.py",
+   "measured": 430
+  },
+  {
+   "text": "282",
+   "line": 41,
+   "class": "rom_measured",
+   "script": "k1_measure.py",
+   "measured": 282
+  },
+  {
+   "text": "163",
+   "line": 41,
+   "class": "rom_measured",
+   "script": "k1_measure.py",
+   "measured": 163
+  },
+  {
+   "text": "174",
+   "line": 41,
+   "class": "rom_measured",
+   "script": "k1_measure.py",
+   "measured": 174
+  },
+  {
+   "text": "2",
+   "line": 41,
+   "class": "rom_measured",
+   "script": "k1_measure.py",
+   "measured": 2
+  },
+  {
+   "text": "53",
+   "line": 41,
+   "class": "rom_measured",
+   "script": "k1_measure.py",
+   "measured": 53
+  },
+  {
+   "text": "53",
+   "line": 41,
+   "class": "rom_measured",
+   "script": "k1_measure.py",
+   "measured": 53
+  },
+  {
+   "text": "2",
+   "line": 41,
+   "class": "rom_measured",
+   "script": "k1_measure.py",
+   "measured": 2
+  },
+  {
+   "text": "0",
+   "line": 42,
+   "class": "rom_measured",
+   "script": "k1_measure.py",
+   "measured": 0
+  },
+  {
+   "text": "0",
+   "line": 43,
+   "class": "rom_measured",
+   "script": "k1_measure.py",
+   "measured": 0
+  },
+  {
+   "text": "17",
+   "line": 57,
+   "class": "excluded",
+   "script": null,
+   "measured": null,
+   "reason": "chapter or verse reference"
+  },
+  {
+   "text": "0",
+   "line": 57,
+   "class": "excluded",
+   "script": null,
+   "measured": null,
+   "reason": "chapter or verse reference"
+  },
+  {
+   "text": "34",
+   "line": 82,
+   "class": "rom_measured",
+   "script": "k1_measure.py",
+   "measured": 34
+  },
+  {
+   "text": "1",
+   "line": 82,
+   "class": "rom_measured",
+   "script": "k1_measure.py",
+   "measured": 1
+  },
+  {
+   "text": "97",
+   "line": 82,
+   "class": "rom_measured",
+   "script": "k1_measure.py",
+   "measured": 97
+  },
+  {
+   "text": "1",
+   "line": 82,
+   "class": "rom_measured",
+   "script": "k1_measure.py",
+   "measured": 1
+  },
+  {
+   "text": "1",
+   "line": 82,
+   "class": "rom_measured",
+   "script": "k1_measure.py",
+   "measured": 1
+  },
+  {
+   "text": "31",
+   "line": 82,
+   "class": "rom_measured",
+   "script": "k1_measure.py",
+   "measured": 31
+  },
+  {
+   "text": "4",
+   "line": 82,
+   "class": "excluded",
+   "script": null,
+   "measured": null,
+   "reason": "identifier (phase/tier/section/model/env/ladder/ledger-like id), not a figure"
+  },
+  {
+   "text": "163",
+   "line": 83,
+   "class": "rom_measured",
+   "script": "k1_measure.py",
+   "measured": 163
+  },
+  {
+   "text": "166",
+   "line": 84,
+   "class": "rom_measured",
+   "script": "k1_measure.py",
+   "measured": 166
+  },
+  {
+   "text": "3",
+   "line": 85,
+   "class": "rom_measured",
+   "script": "k1_measure.py",
+   "measured": 3
+  },
+  {
+   "text": "1",
+   "line": 85,
+   "class": "rom_measured",
+   "script": "k1_measure.py",
+   "measured": 1
+  },
+  {
+   "text": "19",
+   "line": 86,
+   "class": "rom_measured",
+   "script": "k1_measure.py",
+   "measured": 19
+  },
+  {
+   "text": "19",
+   "line": 86,
+   "class": "rom_measured",
+   "script": "k1_measure.py",
+   "measured": 19
+  },
+  {
+   "text": "1",
+   "line": 86,
+   "class": "rom_measured",
+   "script": "k1_measure.py",
+   "measured": 1
+  },
+  {
+   "text": "18",
+   "line": 86,
+   "class": "rom_measured",
+   "script": "k1_measure.py",
+   "measured": 18
+  },
+  {
+   "text": "80",
+   "line": 90,
+   "class": "rom_measured",
+   "script": "k1_measure.py",
+   "measured": 80
+  },
+  {
+   "text": "27",
+   "line": 90,
+   "class": "rom_measured",
+   "script": "k1_measure.py",
+   "measured": 27
+  },
+  {
+   "text": "1",
+   "line": 90,
+   "class": "rom_measured",
+   "script": "k1_measure.py",
+   "measured": 1
+  },
+  {
+   "text": "1",
+   "line": 90,
+   "class": "rom_measured",
+   "script": "k1_measure.py",
+   "measured": 1
+  },
+  {
+   "text": "2",
+   "line": 90,
+   "class": "rom_measured",
+   "script": "k1_measure.py",
+   "measured": 2
+  },
+  {
+   "text": "1",
+   "line": 90,
+   "class": "rom_measured",
+   "script": "k1_measure.py",
+   "measured": 1
+  },
+  {
+   "text": "2",
+   "line": 90,
+   "class": "rom_measured",
+   "script": "k1_measure.py",
+   "measured": 2
+  },
+  {
+   "text": "1",
+   "line": 90,
+   "class": "rom_measured",
+   "script": "k1_measure.py",
+   "measured": 1
+  },
+  {
+   "text": "11",
+   "line": 90,
+   "class": "rom_measured",
+   "script": "k1_measure.py",
+   "measured": 11
+  },
+  {
+   "text": "2",
+   "line": 90,
+   "class": "rom_measured",
+   "script": "k1_measure.py",
+   "measured": 2
+  },
+  {
+   "text": "1",
+   "line": 90,
+   "class": "rom_measured",
+   "script": "k1_measure.py",
+   "measured": 1
+  },
+  {
+   "text": "2",
+   "line": 90,
+   "class": "rom_measured",
+   "script": "k1_measure.py",
+   "measured": 2
+  },
+  {
+   "text": "1",
+   "line": 90,
+   "class": "rom_measured",
+   "script": "k1_measure.py",
+   "measured": 1
+  },
+  {
+   "text": "1",
+   "line": 90,
+   "class": "rom_measured",
+   "script": "k1_measure.py",
+   "measured": 1
+  },
+  {
+   "text": "9",
+   "line": 90,
+   "class": "rom_measured",
+   "script": "k1_measure.py",
+   "measured": 9
+  },
+  {
+   "text": "1",
+   "line": 90,
+   "class": "rom_measured",
+   "script": "k1_measure.py",
+   "measured": 1
+  },
+  {
+   "text": "3",
+   "line": 90,
+   "class": "rom_measured",
+   "script": "k1_measure.py",
+   "measured": 3
+  },
+  {
+   "text": "5",
+   "line": 90,
+   "class": "rom_measured",
+   "script": "k1_measure.py",
+   "measured": 5
+  },
+  {
+   "text": "1",
+   "line": 90,
+   "class": "rom_measured",
+   "script": "k1_measure.py",
+   "measured": 1
+  },
+  {
+   "text": "1",
+   "line": 90,
+   "class": "rom_measured",
+   "script": "k1_measure.py",
+   "measured": 1
+  },
+  {
+   "text": "4",
+   "line": 90,
+   "class": "rom_measured",
+   "script": "k1_measure.py",
+   "measured": 4
+  },
+  {
+   "text": "1",
+   "line": 90,
+   "class": "rom_measured",
+   "script": "k1_measure.py",
+   "measured": 1
+  },
+  {
+   "text": "5",
+   "line": 90,
+   "class": "rom_measured",
+   "script": "k1_measure.py",
+   "measured": 5
+  },
+  {
+   "text": "2",
+   "line": 90,
+   "class": "rom_measured",
+   "script": "k1_measure.py",
+   "measured": 2
+  },
+  {
+   "text": "13",
+   "line": 90,
+   "class": "rom_measured",
+   "script": "k1_measure.py",
+   "measured": 13
+  },
+  {
+   "text": "2",
+   "line": 90,
+   "class": "rom_measured",
+   "script": "k1_measure.py",
+   "measured": 2
+  },
+  {
+   "text": "1",
+   "line": 90,
+   "class": "rom_measured",
+   "script": "k1_measure.py",
+   "measured": 1
+  },
+  {
+   "text": "4",
+   "line": 90,
+   "class": "rom_measured",
+   "script": "k1_measure.py",
+   "measured": 4
+  },
+  {
+   "text": "2",
+   "line": 90,
+   "class": "rom_measured",
+   "script": "k1_measure.py",
+   "measured": 2
+  },
+  {
+   "text": "665",
+   "line": 91,
+   "class": "rom_measured",
+   "script": "k1_measure.py",
+   "measured": 665
+  },
+  {
+   "text": "441",
+   "line": 91,
+   "class": "rom_measured",
+   "script": "k1_measure.py",
+   "measured": 441
+  },
+  {
+   "text": "10",
+   "line": 91,
+   "class": "rom_measured",
+   "script": "k1_measure.py",
+   "measured": 10
+  },
+  {
+   "text": "1",
+   "line": 91,
+   "class": "rom_measured",
+   "script": "k1_measure.py",
+   "measured": 1
+  },
+  {
+   "text": "5883",
+   "line": 91,
+   "class": "rom_measured",
+   "script": "k1_measure.py",
+   "measured": 5883
+  },
+  {
+   "text": "5997",
+   "line": 91,
+   "class": "rom_measured",
+   "script": "k1_measure.py",
+   "measured": 5997
+  },
+  {
+   "text": "606",
+   "line": 91,
+   "class": "rom_measured",
+   "script": "k1_measure.py",
+   "measured": 606
+  },
+  {
+   "text": "522",
+   "line": 91,
+   "class": "rom_measured",
+   "script": "k1_measure.py",
+   "measured": 522
+  },
+  {
+   "text": "46",
+   "line": 91,
+   "class": "rom_measured",
+   "script": "k1_measure.py",
+   "measured": 46
+  },
+  {
+   "text": "94",
+   "line": 91,
+   "class": "rom_measured",
+   "script": "k1_measure.py",
+   "measured": 94
+  },
+  {
+   "text": "57",
+   "line": 92,
+   "class": "rom_measured",
+   "script": "k1_measure.py",
+   "measured": 57
+  },
+  {
+   "text": "20",
+   "line": 92,
+   "class": "rom_measured",
+   "script": "k1_measure.py",
+   "measured": 20
+  },
+  {
+   "text": "0",
+   "line": 92,
+   "class": "rom_measured",
+   "script": "k1_measure.py",
+   "measured": 0
+  },
+  {
+   "text": "86",
+   "line": 92,
+   "class": "rom_measured",
+   "script": "k1_measure.py",
+   "measured": 86
+  },
+  {
+   "text": "24",
+   "line": 92,
+   "class": "rom_measured",
+   "script": "k1_measure.py",
+   "measured": 24
+  },
+  {
+   "text": "5",
+   "line": 92,
+   "class": "excluded",
+   "script": null,
+   "measured": null,
+   "reason": "identifier (phase/tier/section/model/env/ladder/ledger-like id), not a figure"
+  },
+  {
+   "text": "5",
+   "line": 92,
+   "class": "excluded",
+   "script": null,
+   "measured": null,
+   "reason": "identifier (phase/tier/section/model/env/ladder/ledger-like id), not a figure"
+  },
+  {
+   "text": "12",
+   "line": 94,
+   "class": "rom_measured",
+   "script": "k1_checks2.py",
+   "measured": 12
+  },
+  {
+   "text": "2",
+   "line": 94,
+   "class": "rom_measured",
+   "script": "k1_checks2.py",
+   "measured": 2
+  },
+  {
+   "text": "0",
+   "line": 105,
+   "class": "rom_measured",
+   "script": "k1_checks3.py",
+   "measured": 0
+  },
+  {
+   "text": "7",
+   "line": 116,
+   "class": "rom_measured",
+   "script": "k1_strategy.py",
+   "measured": 7
+  },
+  {
+   "text": "10",
+   "line": 117,
+   "class": "rom_measured",
+   "script": "k1_strategy.py",
+   "measured": 10
+  },
+  {
+   "text": "15",
+   "line": 118,
+   "class": "rom_measured",
+   "script": "k1_strategy.py",
+   "measured": 15
+  },
+  {
+   "text": "16",
+   "line": 119,
+   "class": "rom_measured",
+   "script": "k1_strategy.py",
+   "measured": 16
+  },
+  {
+   "text": "13",
+   "line": 120,
+   "class": "rom_measured",
+   "script": "k1_strategy.py",
+   "measured": 13
+  },
+  {
+   "text": "8",
+   "line": 121,
+   "class": "rom_measured",
+   "script": "k1_strategy.py",
+   "measured": 8
+  },
+  {
+   "text": "12",
+   "line": 122,
+   "class": "rom_measured",
+   "script": "k1_strategy.py",
+   "measured": 12
+  },
+  {
+   "text": "11",
+   "line": 123,
+   "class": "rom_measured",
+   "script": "k1_strategy.py",
+   "measured": 11
+  },
+  {
+   "text": "25",
+   "line": 124,
+   "class": "rom_measured",
+   "script": "k1_strategy.py",
+   "measured": 25
+  },
+  {
+   "text": "11",
+   "line": 125,
+   "class": "rom_measured",
+   "script": "k1_strategy.py",
+   "measured": 11
+  },
+  {
+   "text": "10",
+   "line": 126,
+   "class": "rom_measured",
+   "script": "k1_strategy.py",
+   "measured": 10
+  },
+  {
+   "text": "14",
+   "line": 127,
+   "class": "rom_measured",
+   "script": "k1_strategy.py",
+   "measured": 14
+  },
+  {
+   "text": "9",
+   "line": 128,
+   "class": "rom_measured",
+   "script": "k1_strategy.py",
+   "measured": 9
+  },
+  {
+   "text": "6",
+   "line": 129,
+   "class": "rom_measured",
+   "script": "k1_strategy.py",
+   "measured": 6
+  },
+  {
+   "text": "19",
+   "line": 130,
+   "class": "rom_measured",
+   "script": "k1_strategy.py",
+   "measured": 19
+  },
+  {
+   "text": "17",
+   "line": 131,
+   "class": "rom_measured",
+   "script": "k1_strategy.py",
+   "measured": 17
+  },
+  {
+   "text": "13",
+   "line": 132,
+   "class": "rom_measured",
+   "script": "k1_strategy.py",
+   "measured": 13
+  },
+  {
+   "text": "9",
+   "line": 133,
+   "class": "rom_measured",
+   "script": "k1_strategy.py",
+   "measured": 9
+  },
+  {
+   "text": "5",
+   "line": 134,
+   "class": "rom_measured",
+   "script": "k1_strategy.py",
+   "measured": 5
+  },
+  {
+   "text": "24",
+   "line": 135,
+   "class": "rom_measured",
+   "script": "k1_strategy.py",
+   "measured": 24
+  },
+  {
+   "text": "25",
+   "line": 136,
+   "class": "rom_measured",
+   "script": "k1_strategy.py",
+   "measured": 25
+  },
+  {
+   "text": "10",
+   "line": 137,
+   "class": "rom_measured",
+   "script": "k1_strategy.py",
+   "measured": 10
+  },
+  {
+   "text": "14",
+   "line": 138,
+   "class": "rom_measured",
+   "script": "k1_strategy.py",
+   "measured": 14
+  },
+  {
+   "text": "8",
+   "line": 139,
+   "class": "rom_measured",
+   "script": "k1_strategy.py",
+   "measured": 8
+  },
+  {
+   "text": "4",
+   "line": 140,
+   "class": "rom_measured",
+   "script": "k1_strategy.py",
+   "measured": 4
+  },
+  {
+   "text": "8",
+   "line": 141,
+   "class": "rom_measured",
+   "script": "k1_strategy.py",
+   "measured": 8
+  },
+  {
+   "text": "13",
+   "line": 142,
+   "class": "rom_measured",
+   "script": "k1_strategy.py",
+   "measured": 13
+  },
+  {
+   "text": "7",
+   "line": 143,
+   "class": "rom_measured",
+   "script": "k1_strategy.py",
+   "measured": 7
+  },
+  {
+   "text": "7",
+   "line": 144,
+   "class": "rom_measured",
+   "script": "k1_strategy.py",
+   "measured": 7
+  },
+  {
+   "text": "12",
+   "line": 145,
+   "class": "rom_measured",
+   "script": "k1_strategy.py",
+   "measured": 12
+  },
+  {
+   "text": "11",
+   "line": 146,
+   "class": "rom_measured",
+   "script": "k1_strategy.py",
+   "measured": 11
+  },
+  {
+   "text": "3",
+   "line": 147,
+   "class": "rom_measured",
+   "script": "k1_strategy.py",
+   "measured": 3
+  },
+  {
+   "text": "13",
+   "line": 148,
+   "class": "rom_measured",
+   "script": "k1_strategy.py",
+   "measured": 13
+  },
+  {
+   "text": "8",
+   "line": 149,
+   "class": "rom_measured",
+   "script": "k1_strategy.py",
+   "measured": 8
+  },
+  {
+   "text": "12",
+   "line": 150,
+   "class": "rom_measured",
+   "script": "k1_strategy.py",
+   "measured": 12
+  },
+  {
+   "text": "2",
+   "line": 151,
+   "class": "rom_measured",
+   "script": "k1_strategy.py",
+   "measured": 2
+  },
+  {
+   "text": "14",
+   "line": 152,
+   "class": "rom_measured",
+   "script": "k1_strategy.py",
+   "measured": 14
+  },
+  {
+   "text": "4",
+   "line": 153,
+   "class": "rom_measured",
+   "script": "k1_strategy.py",
+   "measured": 4
+  },
+  {
+   "text": "4",
+   "line": 154,
+   "class": "rom_measured",
+   "script": "k1_strategy.py",
+   "measured": 4
+  },
+  {
+   "text": "48",
+   "line": 158,
+   "class": "rom_measured",
+   "script": "k1_strategy.py",
+   "measured": 48
+  },
+  {
+   "text": "44",
+   "line": 159,
+   "class": "rom_measured",
+   "script": "k1_strategy.py",
+   "measured": 44
+  },
+  {
+   "text": "60",
+   "line": 160,
+   "class": "rom_measured",
+   "script": "k1_strategy.py",
+   "measured": 60
+  },
+  {
+   "text": "51",
+   "line": 161,
+   "class": "rom_measured",
+   "script": "k1_strategy.py",
+   "measured": 51
+  },
+  {
+   "text": "51",
+   "line": 162,
+   "class": "rom_measured",
+   "script": "k1_strategy.py",
+   "measured": 51
+  },
+  {
+   "text": "57",
+   "line": 163,
+   "class": "rom_measured",
+   "script": "k1_strategy.py",
+   "measured": 57
+  },
+  {
+   "text": "39",
+   "line": 164,
+   "class": "rom_measured",
+   "script": "k1_strategy.py",
+   "measured": 39
+  },
+  {
+   "text": "47",
+   "line": 165,
+   "class": "rom_measured",
+   "script": "k1_strategy.py",
+   "measured": 47
+  },
+  {
+   "text": "36",
+   "line": 166,
+   "class": "rom_measured",
+   "script": "k1_strategy.py",
+   "measured": 36
+  },
+  {
+   "text": "9",
+   "line": 168,
+   "class": "rom_measured",
+   "script": "k1_strategy.py",
+   "measured": 9
+  },
+  {
+   "text": "7",
+   "line": 169,
+   "class": "excluded",
+   "script": null,
+   "measured": null,
+   "reason": "identifier (phase/tier/section/model/env/ladder/ledger-like id), not a figure"
+  },
+  {
+   "text": "7",
+   "line": 170,
+   "class": "excluded",
+   "script": null,
+   "measured": null,
+   "reason": "identifier (phase/tier/section/model/env/ladder/ledger-like id), not a figure"
+  },
+  {
+   "text": "2",
+   "line": 170,
+   "class": "excluded",
+   "script": null,
+   "measured": null,
+   "reason": "identifier (phase/tier/section/model/env/ladder/ledger-like id), not a figure"
+  },
+  {
+   "text": "26",
+   "line": 171,
+   "class": "excluded",
+   "script": null,
+   "measured": null,
+   "reason": "chapter or verse reference"
+  },
+  {
+   "text": "7",
+   "line": 171,
+   "class": "excluded",
+   "script": null,
+   "measured": null,
+   "reason": "identifier (phase/tier/section/model/env/ladder/ledger-like id), not a figure"
+  },
+  {
+   "text": "7",
+   "line": 172,
+   "class": "excluded",
+   "script": null,
+   "measured": null,
+   "reason": "identifier (phase/tier/section/model/env/ladder/ledger-like id), not a figure"
+  },
+  {
+   "text": "3",
+   "line": 172,
+   "class": "excluded",
+   "script": null,
+   "measured": null,
+   "reason": "identifier (phase/tier/section/model/env/ladder/ledger-like id), not a figure"
+  },
+  {
+   "text": "1",
+   "line": 172,
+   "class": "excluded",
+   "script": null,
+   "measured": null,
+   "reason": "identifier (phase/tier/section/model/env/ladder/ledger-like id), not a figure"
+  },
+  {
+   "text": "6",
+   "line": 173,
+   "class": "excluded",
+   "script": null,
+   "measured": null,
+   "reason": "chapter or verse reference"
+  },
+  {
+   "text": "8",
+   "line": 173,
+   "class": "excluded",
+   "script": null,
+   "measured": null,
+   "reason": "chapter or verse reference"
+  },
+  {
+   "text": "7",
+   "line": 173,
+   "class": "excluded",
+   "script": null,
+   "measured": null,
+   "reason": "identifier (phase/tier/section/model/env/ladder/ledger-like id), not a figure"
+  },
+  {
+   "text": "3",
+   "line": 173,
+   "class": "excluded",
+   "script": null,
+   "measured": null,
+   "reason": "identifier (phase/tier/section/model/env/ladder/ledger-like id), not a figure"
+  },
+  {
+   "text": "9",
+   "line": 174,
+   "class": "excluded",
+   "script": null,
+   "measured": null,
+   "reason": "chapter or verse reference"
+  },
+  {
+   "text": "11",
+   "line": 174,
+   "class": "excluded",
+   "script": null,
+   "measured": null,
+   "reason": "chapter or verse reference"
+  },
+  {
+   "text": "7",
+   "line": 174,
+   "class": "excluded",
+   "script": null,
+   "measured": null,
+   "reason": "identifier (phase/tier/section/model/env/ladder/ledger-like id), not a figure"
+  },
+  {
+   "text": "2",
+   "line": 174,
+   "class": "excluded",
+   "script": null,
+   "measured": null,
+   "reason": "identifier (phase/tier/section/model/env/ladder/ledger-like id), not a figure"
+  },
+  {
+   "text": "11",
+   "line": 174,
+   "class": "excluded",
+   "script": null,
+   "measured": null,
+   "reason": "chapter or verse reference (truncation fragment of '11:25-27', see D2)"
+  },
+  {
+   "text": "7",
+   "line": 175,
+   "class": "excluded",
+   "script": null,
+   "measured": null,
+   "reason": "identifier (phase/tier/section/model/env/ladder/ledger-like id), not a figure"
+  },
+  {
+   "text": "2",
+   "line": 175,
+   "class": "excluded",
+   "script": null,
+   "measured": null,
+   "reason": "identifier (phase/tier/section/model/env/ladder/ledger-like id), not a figure"
+  },
+  {
+   "text": "7",
+   "line": 176,
+   "class": "excluded",
+   "script": null,
+   "measured": null,
+   "reason": "identifier (phase/tier/section/model/env/ladder/ledger-like id), not a figure"
+  },
+  {
+   "text": "14",
+   "line": 177,
+   "class": "excluded",
+   "script": null,
+   "measured": null,
+   "reason": "chapter or verse reference"
+  },
+  {
+   "text": "15",
+   "line": 177,
+   "class": "excluded",
+   "script": null,
+   "measured": null,
+   "reason": "chapter or verse reference"
+  },
+  {
+   "text": "16",
+   "line": 177,
+   "class": "excluded",
+   "script": null,
+   "measured": null,
+   "reason": "chapter or verse reference"
+  },
+  {
+   "text": "7",
+   "line": 177,
+   "class": "excluded",
+   "script": null,
+   "measured": null,
+   "reason": "identifier (phase/tier/section/model/env/ladder/ledger-like id), not a figure"
+  },
+  {
+   "text": "3",
+   "line": 177,
+   "class": "excluded",
+   "script": null,
+   "measured": null,
+   "reason": "identifier (phase/tier/section/model/env/ladder/ledger-like id), not a figure"
+  },
+  {
+   "text": "4",
+   "line": 179,
+   "class": "rom_measured",
+   "script": "k1_strategy.py",
+   "measured": 4
+  },
+  {
+   "text": "3",
+   "line": 180,
+   "class": "excluded",
+   "script": null,
+   "measured": null,
+   "reason": "identifier (phase/tier/section/model/env/ladder/ledger-like id), not a figure"
+  },
+  {
+   "text": "3",
+   "line": 181,
+   "class": "excluded",
+   "script": null,
+   "measured": null,
+   "reason": "identifier (phase/tier/section/model/env/ladder/ledger-like id), not a figure"
+  },
+  {
+   "text": "3",
+   "line": 182,
+   "class": "excluded",
+   "script": null,
+   "measured": null,
+   "reason": "identifier (phase/tier/section/model/env/ladder/ledger-like id), not a figure"
+  },
+  {
+   "text": "3",
+   "line": 183,
+   "class": "excluded",
+   "script": null,
+   "measured": null,
+   "reason": "identifier (phase/tier/section/model/env/ladder/ledger-like id), not a figure"
+  },
+  {
+   "text": "4",
+   "line": 183,
+   "class": "excluded",
+   "script": null,
+   "measured": null,
+   "reason": "identifier (phase/tier/section/model/env/ladder/ledger-like id), not a figure"
+  },
+  {
+   "text": "2",
+   "line": 185,
+   "class": "excluded",
+   "script": null,
+   "measured": null,
+   "reason": "identifier (phase/tier/section/model/env/ladder/ledger-like id), not a figure"
+  },
+  {
+   "text": "3",
+   "line": 187,
+   "class": "rom_measured",
+   "script": "k1_strategy.py",
+   "measured": 3
+  },
+  {
+   "text": "3",
+   "line": 187,
+   "class": "rom_measured",
+   "script": "k1_strategy.py",
+   "measured": 3
+  },
+  {
+   "text": "166",
+   "line": 187,
+   "class": "rom_measured",
+   "script": "k1_measure.py",
+   "measured": 166
+  },
+  {
+   "text": "430",
+   "line": 187,
+   "class": "rom_measured",
+   "script": "k1_measure.py",
+   "measured": 430
+  },
+  {
+   "text": "163",
+   "line": 187,
+   "class": "rom_measured",
+   "script": "k1_measure.py",
+   "measured": 163
+  },
+  {
+   "text": "1",
+   "line": 187,
+   "class": "excluded",
+   "script": null,
+   "measured": null,
+   "reason": "identifier (phase/tier/section/model/env/ladder/ledger-like id), not a figure"
+  },
+  {
+   "text": "2",
+   "line": 187,
+   "class": "neither",
+   "script": null,
+   "measured": null,
+   "note": "'2-1 split': a governance ruling shape (OW-19), not a book figure"
+  },
+  {
+   "text": "1",
+   "line": 187,
+   "class": "neither",
+   "script": null,
+   "measured": null,
+   "note": "'2-1 split': a governance ruling shape (OW-19), not a book figure"
+  },
+  {
+   "text": "5",
+   "line": 187,
+   "class": "excluded",
+   "script": null,
+   "measured": null,
+   "reason": "identifier (phase/tier/section/model/env/ladder/ledger-like id), not a figure"
+  },
+  {
+   "text": "5",
+   "line": 187,
+   "class": "excluded",
+   "script": null,
+   "measured": null,
+   "reason": "identifier (phase/tier/section/model/env/ladder/ledger-like id), not a figure"
+  },
+  {
+   "text": "5",
+   "line": 189,
+   "class": "rom_measured",
+   "script": "k1_strategy.py",
+   "measured": 5
+  },
+  {
+   "text": "4",
+   "line": 189,
+   "class": "rom_measured",
+   "script": "k1_strategy.py",
+   "measured": 4
+  },
+  {
+   "text": "19",
+   "line": 189,
+   "class": "rom_measured",
+   "script": "k1_strategy.py",
+   "measured": 19
+  },
+  {
+   "text": "5",
+   "line": 189,
+   "class": "rom_measured",
+   "script": "k1_measure.py",
+   "measured": 5
+  },
+  {
+   "text": "433",
+   "line": 197,
+   "class": "rom_measured",
+   "script": "k1_measure.py",
+   "measured": 433
+  },
+  {
+   "text": "430",
+   "line": 198,
+   "class": "rom_measured",
+   "script": "k1_measure.py",
+   "measured": 430
+  },
+  {
+   "text": "3",
+   "line": 198,
+   "class": "rom_measured",
+   "script": "k1_measure.py",
+   "measured": 3
+  },
+  {
+   "text": "3",
+   "line": 198,
+   "class": "rom_measured",
+   "script": "k1_measure.py",
+   "measured": 3
+  },
+  {
+   "text": "635",
+   "line": 200,
+   "class": "rom_measured",
+   "script": "k1_measure.py",
+   "measured": 635
+  },
+  {
+   "text": "16",
+   "line": 200,
+   "class": "rom_measured",
+   "script": "k1_measure.py",
+   "measured": 16
+  },
+  {
+   "text": "434",
+   "line": 200,
+   "class": "rom_measured",
+   "script": "k1_measure.py",
+   "measured": 434
+  },
+  {
+   "text": "25",
+   "line": 200,
+   "class": "excluded",
+   "script": null,
+   "measured": null,
+   "reason": "chapter or verse reference"
+  },
+  {
+   "text": "96",
+   "line": 200,
+   "class": "rom_measured",
+   "script": "k1_measure.py",
+   "measured": 96
+  },
+  {
+   "text": "1",
+   "line": 200,
+   "class": "rom_measured",
+   "script": "k1_measure.py",
+   "measured": 1
+  },
+  {
+   "text": "1",
+   "line": 200,
+   "class": "rom_measured",
+   "script": "k1_measure.py",
+   "measured": 1
+  },
+  {
+   "text": "35",
+   "line": 200,
+   "class": "rom_measured",
+   "script": "k1_measure.py",
+   "measured": 35
+  },
+  {
+   "text": "36",
+   "line": 200,
+   "class": "rom_measured",
+   "script": "k1_measure.py",
+   "measured": 36
+  },
+  {
+   "text": "16",
+   "line": 200,
+   "class": "rom_measured",
+   "script": "k1_measure.py",
+   "measured": 16
+  },
+  {
+   "text": "19",
+   "line": 200,
+   "class": "rom_measured",
+   "script": "k1_measure.py",
+   "measured": 19
+  },
+  {
+   "text": "134",
+   "line": 200,
+   "class": "rom_measured",
+   "script": "k1_measure.py",
+   "measured": 134
+  },
+  {
+   "text": "433",
+   "line": 205,
+   "class": "rom_measured",
+   "script": "k1_measure.py",
+   "measured": 433
+  },
+  {
+   "text": "4",
+   "line": 206,
+   "class": "rom_measured",
+   "script": "k1_measure.py",
+   "measured": 4
+  },
+  {
+   "text": "0",
+   "line": 206,
+   "class": "rom_measured",
+   "script": "k1_measure.py",
+   "measured": 0
+  },
+  {
+   "text": "14",
+   "line": 207,
+   "class": "rom_measured",
+   "script": "k1_measure.py",
+   "measured": 14
+  },
+  {
+   "text": "0",
+   "line": 210,
+   "class": "excluded",
+   "script": null,
+   "measured": null,
+   "reason": "identifier (phase/tier/section/model/env/ladder/ledger-like id), not a figure"
+  },
+  {
+   "text": "0",
+   "line": 213,
+   "class": "excluded",
+   "script": null,
+   "measured": null,
+   "reason": "identifier (phase/tier/section/model/env/ladder/ledger-like id), not a figure"
+  },
+  {
+   "text": "11",
+   "line": 219,
+   "class": "rom_measured",
+   "script": "k1_checks3.py",
+   "measured": 11
+  },
+  {
+   "text": "2",
+   "line": 219,
+   "class": "neither",
+   "script": null,
+   "measured": null,
+   "note": "exit code of run_validator_suite.py: a code constant, not verifiable from the pinned bytes"
+  },
+  {
+   "text": "0",
+   "line": 219,
+   "class": "rom_measured",
+   "script": "k1_measure.py",
+   "measured": 0
+  },
+  {
+   "text": "0",
+   "line": 220,
+   "class": "excluded",
+   "script": null,
+   "measured": null,
+   "reason": "chapter or verse reference"
+  },
+  {
+   "text": "8",
+   "line": 220,
+   "class": "rom_measured",
+   "script": "k1_checks3.py",
+   "measured": 8
+  },
+  {
+   "text": "02",
+   "line": 225,
+   "class": "excluded",
+   "script": null,
+   "measured": null,
+   "reason": "identifier (phase/tier/section/model/env/ladder/ledger-like id), not a figure"
+  },
+  {
+   "text": "01",
+   "line": 225,
+   "class": "excluded",
+   "script": null,
+   "measured": null,
+   "reason": "identifier (phase/tier/section/model/env/ladder/ledger-like id), not a figure"
+  },
+  {
+   "text": "7",
+   "line": 226,
+   "class": "neither",
+   "script": null,
+   "measured": null,
+   "note": "7-gram window of ngram7.py: a code constant, not verifiable from the pinned bytes"
+  },
+  {
+   "text": "10",
+   "line": 226,
+   "class": "neither",
+   "script": null,
+   "measured": null,
+   "note": "10-row RED threshold of ngram7.py: a code constant, not verifiable from the pinned bytes"
+  },
+  {
+   "text": "7",
+   "line": 226,
+   "class": "neither",
+   "script": null,
+   "measured": null,
+   "note": "7-gram window of ngram7.py: a code constant, not verifiable from the pinned bytes"
+  },
+  {
+   "text": "16",
+   "line": 226,
+   "class": "rom_measured",
+   "script": "k1_checks3.py",
+   "measured": 16
+  },
+  {
+   "text": "79",
+   "line": 226,
+   "class": "rom_measured",
+   "script": "k1_measure.py",
+   "measured": 79
+  },
+  {
+   "text": "0",
+   "line": 229,
+   "class": "excluded",
+   "script": null,
+   "measured": null,
+   "reason": "identifier (phase/tier/section/model/env/ladder/ledger-like id), not a figure"
+  },
+  {
+   "text": "3",
+   "line": 245,
+   "class": "rom_measured",
+   "script": "k1_measure.py",
+   "measured": 3
+  },
+  {
+   "text": "4",
+   "line": 262,
+   "class": "excluded",
+   "script": null,
+   "measured": null,
+   "reason": "identifier (phase/tier/section/model/env/ladder/ledger-like id), not a figure"
+  },
+  {
+   "text": "29",
+   "line": 276,
+   "class": "rom_measured",
+   "script": "k1_checks3.py",
+   "measured": 29
+  },
+  {
+   "text": "1",
+   "line": 277,
+   "class": "rom_measured",
+   "script": "k1_checks3.py",
+   "measured": 1
+  },
+  {
+   "text": "28",
+   "line": 279,
+   "class": "neither",
+   "script": null,
+   "measured": null,
+   "note": "number of Romans Python files _toolkit_selfcheck.py names: not derivable from any pinned input"
+  },
+  {
+   "text": "U+2E00",
+   "line": 41,
+   "class": "rom_measured",
+   "script": "k1_measure.py / k1_checks3.py",
+   "measured": 174,
+   "note": "code point named by a measured claim (count, NFC target or skeleton behaviour)"
+  },
+  {
+   "text": "U+2E01",
+   "line": 41,
+   "class": "rom_measured",
+   "script": "k1_measure.py / k1_checks3.py",
+   "measured": 2,
+   "note": "code point named by a measured claim (count, NFC target or skeleton behaviour)"
+  },
+  {
+   "text": "U+2E02",
+   "line": 41,
+   "class": "rom_measured",
+   "script": "k1_measure.py / k1_checks3.py",
+   "measured": 53,
+   "note": "code point named by a measured claim (count, NFC target or skeleton behaviour)"
+  },
+  {
+   "text": "U+2E03",
+   "line": 41,
+   "class": "rom_measured",
+   "script": "k1_measure.py / k1_checks3.py",
+   "measured": 53,
+   "note": "code point named by a measured claim (count, NFC target or skeleton behaviour)"
+  },
+  {
+   "text": "U+27E6",
+   "line": 42,
+   "class": "rom_measured",
+   "script": "k1_measure.py / k1_checks3.py",
+   "measured": 0,
+   "note": "code point named by a measured claim (count, NFC target or skeleton behaviour)"
+  },
+  {
+   "text": "U+27E7",
+   "line": 42,
+   "class": "rom_measured",
+   "script": "k1_measure.py / k1_checks3.py",
+   "measured": 0,
+   "note": "code point named by a measured claim (count, NFC target or skeleton behaviour)"
+  },
+  {
+   "text": "U+037E",
+   "line": 77,
+   "class": "rom_measured",
+   "script": "k1_measure.py / k1_checks3.py",
+   "measured": 3,
+   "note": "code point named by a measured claim (count, NFC target or skeleton behaviour)"
+  },
+  {
+   "text": "U+037E",
+   "line": 198,
+   "class": "rom_measured",
+   "script": "k1_measure.py / k1_checks3.py",
+   "measured": 3,
+   "note": "code point named by a measured claim (count, NFC target or skeleton behaviour)"
+  },
+  {
+   "text": "U+003B",
+   "line": 198,
+   "class": "rom_measured",
+   "script": "k1_measure.py / k1_checks3.py",
+   "measured": "0x3b",
+   "note": "code point named by a measured claim (count, NFC target or skeleton behaviour)"
+  },
+  {
+   "text": "U+2019",
+   "line": 200,
+   "class": "rom_measured",
+   "script": "k1_measure.py / k1_checks3.py",
+   "measured": 134,
+   "note": "code point named by a measured claim (count, NFC target or skeleton behaviour)"
+  },
+  {
+   "text": "U+0027",
+   "line": 200,
+   "class": "rom_measured",
+   "script": "k1_measure.py / k1_checks3.py",
+   "measured": 0,
+   "note": "code point named by a measured claim (count, NFC target or skeleton behaviour)"
+  },
+  {
+   "text": "U+037E",
+   "line": 245,
+   "class": "rom_measured",
+   "script": "k1_measure.py / k1_checks3.py",
+   "measured": 3,
+   "note": "code point named by a measured claim (count, NFC target or skeleton behaviour)"
+  },
+  {
+   "text": "U+003B",
+   "line": 245,
+   "class": "rom_measured",
+   "script": "k1_measure.py / k1_checks3.py",
+   "measured": "0x3b",
+   "note": "code point named by a measured claim (count, NFC target or skeleton behaviour)"
+  },
+  {
+   "text": "U+02BC",
+   "line": 250,
+   "class": "rom_measured",
+   "script": "k1_measure.py / k1_checks3.py",
+   "measured": "δεμου",
+   "note": "code point named by a measured claim (count, NFC target or skeleton behaviour)"
+  },
+  {
+   "text": "U+2019",
+   "line": 250,
+   "class": "rom_measured",
+   "script": "k1_measure.py / k1_checks3.py",
+   "measured": 134,
+   "note": "code point named by a measured claim (count, NFC target or skeleton behaviour)"
+  },
+  {
+   "text": "U+1FBD",
+   "line": 250,
+   "class": "rom_measured",
+   "script": "k1_measure.py / k1_checks3.py",
+   "measured": "δεμου",
+   "note": "code point named by a measured claim (count, NFC target or skeleton behaviour)"
+  },
+  {
+   "text": "U+1FBF",
+   "line": 250,
+   "class": "rom_measured",
+   "script": "k1_measure.py / k1_checks3.py",
+   "measured": "δεμου",
+   "note": "code point named by a measured claim (count, NFC target or skeleton behaviour)"
+  },
+  {
+   "text": "U+037E",
+   "line": 251,
+   "class": "rom_measured",
+   "script": "k1_measure.py / k1_checks3.py",
+   "measured": 3,
+   "note": "code point named by a measured claim (count, NFC target or skeleton behaviour)"
+  }
+ ],
+ "numbers_audit_summary": {
+  "rom_measured": 198,
+  "lineage": 0,
+  "neither": 7,
+  "excluded_refs_or_identifiers": 59,
+  "rom_measured_disagreeing": 0,
+  "exclusions_not_listed_per_item": "300 chapter:verse references, 39 ledger ids, 1 date, 170 alphanumeric identifiers (P01..P39, W1..W9, q1/q2, v1..v3, 1Cor, etc.) were stripped by k1_numbers_extract.py before classification"
+ },
+ "rules": [
+  {
+   "rule": "Phase 0 data are keyed to the WEB face; WEB ref = RP ref in all 433 verses; SBL at offset zero where it prints",
+   "line": "31,35",
+   "status": "consistent_with_bytes",
+   "evidence": "WEB verse keys == RP keys (433); verse_inventory/device inventory numbering_face WEB; pmarks 'Every ref is WEB.'"
+  },
+  {
+   "rule": "14:24-26: quote RP, disclose SBLGNT absence; no sbl: ref",
+   "line": "32,59,180-182",
+   "status": "consistent_with_bytes",
+   "evidence": "SBL lacks 14:24-26 and every doxology phrase anywhere (0 skeleton hits of τω δε δυναμενω / μονω σοφω θεω / κατα αποκαλυψιν μυστηριου); RP has them at 14:24/14:26"
+  },
+  {
+   "rule": "16:25 is no verse; cite nothing to it",
+   "line": "33,62,183",
+   "status": "consistent_with_bytes",
+   "evidence": "not in RP/SBL; WEB line is '[v] 25 [fn]' only; load_web_clean omits it"
+  },
+  {
+   "rule": "Never NFC-normalize SBLGNT; never quote its U+037E as ';'",
+   "line": "198,245",
+   "status": "consistent_with_bytes",
+   "evidence": "3 U+037E; NFC maps U+037E to U+003B; file is otherwise NFC-stable"
+  },
+  {
+   "rule": "A quote across an SBL sign carries the sign or is judged unsigned; disclose the sign",
+   "line": "41,247",
+   "status": "consistent_with_bytes",
+   "evidence": "282 signs inline in 163 verses; skeleton turns a sign into a space (α⸀β -> 'α β')"
+  },
+  {
+   "rule": "A claim that RP marks a variant is false on the bytes",
+   "line": "77",
+   "status": "consistent_with_bytes",
+   "evidence": "RP: 0 U+2E00-block, 0 brackets, 0 U+037E, 0 pilcrow"
+  },
+  {
+   "rule": "Hebrew-witness device claims are fabrications in Romans",
+   "line": "50",
+   "status": "consistent_with_bytes",
+   "evidence": "0 Hebrew code points; no such pmarks key; selah/σελα 0 as words"
+  },
+  {
+   "rule": "No chapter 17, no verse 0",
+   "line": "57",
+   "status": "consistent_with_bytes",
+   "evidence": "max chapter 16; min verse 1 in all three"
+  },
+  {
+   "rule": "16:20b (grace clause after RP's mid-verse pilcrow) cannot be split on the verse face",
+   "line": "177",
+   "status": "consistent_with_bytes",
+   "evidence": "pmarks 16:20 offset 74; RP[16:20][74:] begins 'Ἡ χάρις τοῦ κυρί'"
+  },
+  {
+   "rule": "E-73 LF only",
+   "line": "289",
+   "status": "consistent_with_bytes",
+   "evidence": "0 CR bytes in TOOLKIT.md, Rom_rp.txt, Rom_sbl.txt, Rom_web_clean.txt"
+  },
+  {
+   "rule": "16:25 is the only out-of-range verse reference the toolkit writes",
+   "line": "various",
+   "status": "consistent_with_bytes",
+   "evidence": "all out-of-range C:V refs in TOOLKIT.md are 16:25 (13 lines), each a deliberate mention of the non-verse"
+  },
+  {
+   "rule": "observation (not a defect): the Romans device inventory carries families named john_control (13 keys) and cor_control (2 keys)",
+   "line": "90",
+   "status": "observation",
+   "evidence": "family names are labels taken verbatim from the inventory; their counts are Romans-measured. Whether such control families belong in a Romans spine is for the adjudicator, not a byte fact"
+  }
+ ],
+ "provenance": [
+  {
+   "line": 25,
+   "statement": "'Phase 0 verified: trust these'",
+   "status": "supported",
+   "evidence": "every figure from Book facts through DEVICE SPINE reproduces on the pinned bytes (book_facts above)"
+  },
+  {
+   "line": "19-21",
+   "statement": "sections GENERATED by gen_toolkit_rom.py; no figure typed in; _toolkit_selfcheck re-checks pins",
+   "status": "not_verifiable",
+   "evidence": "generator and selfcheck are not pinned inputs; figures do reproduce"
+  },
+  {
+   "line": "47-48, 290",
+   "statement": "'Every absence below was byte-swept ... over' the three extracts and pmarks",
+   "status": "defect",
+   "evidence": "see D4"
+  },
+  {
+   "line": 34,
+   "statement": "doxology_note REPORTS the WEB footnote",
+   "status": "supported",
+   "evidence": "USFM 16:25 footnote: 'TR places Romans 14:24-26 at the end of Romans ... numbers these verses 16:25-27' (sliced)"
+  },
+  {
+   "line": 92,
+   "statement": "24 self-assertions recorded as holding, labelled as the file's own report",
+   "status": "supported",
+   "evidence": "24/24 result true; correctly tiered as REPORTED"
+  },
+  {
+   "line": "169-177",
+   "statement": "EXTRACTED labels on difference/sign-site facts",
+   "status": "supported",
+   "evidence": "verse_status matches every EXTRACTED claim checked"
+  },
+  {
+   "line": 187,
+   "statement": "'connective-level differences at or near seams (2:17, 3:28, 7:25, 12:20)'",
+   "status": "defect",
+   "evidence": "see D1"
+  },
+  {
+   "line": 172,
+   "statement": "'5:13-17 is a parenthesis whose row extent the writer weighs'",
+   "status": "defect",
+   "evidence": "see D3"
+  }
+ ],
+ "defects": [
+  {
+   "id": "K1-D1",
+   "section": "strategy",
+   "finding": "The lens reason (line 187, verbatim from strategy_plan_Rom.json lens.reason) lists 7:25 among 'connective-level differences at or near seams (2:17, 3:28, 7:25, 12:20)'. On the skeleton, 2:17 (ιδε / ει δε), 3:28 (ουν / γαρ) and 12:20 (ουν deleted, αλλα inserted) are connective differences; 7:25 is not: RP εὐχαριστῶ τῷ θεῷ against SBLGNT χάρις τῷ θεῷ, a thanksgiving-formula difference with no connective involved.",
+   "evidence": {
+    "script": "k1_checks2.py",
+    "skeleton_opcodes": {
+     "2:17": [
+      [
+       "replace",
+       [
+        "ιδε"
+       ],
+       [
+        "ει",
+        "δε"
+       ]
+      ],
+      [
+       "delete",
+       [
+        "τω"
+       ],
+       []
+      ]
+     ],
+     "3:28": [
+      [
+       "replace",
+       [
+        "ουν"
+       ],
+       [
+        "γαρ",
+        "δικαιουσθαι"
+       ]
+      ],
+      [
+       "delete",
+       [
+        "δικαιουσθαι"
+       ],
+       []
+      ]
+     ],
+     "7:25": [
+      [
+       "replace",
+       [
+        "ευχαριστω"
+       ],
+       [
+        "χαρισ"
+       ]
+      ]
+     ],
+     "12:20": [
+      [
+       "insert",
+       [],
+       [
+        "αλλα"
+       ]
+      ],
+      [
+       "delete",
+       [
+        "ουν"
+       ],
+       []
+      ]
+     ]
+    }
+   },
+   "judgement": {
+    "options": [
+     "Correct the plan's lens.reason to 'connective- or formula-level differences at or near seams (2:17, 3:28, 7:25, 12:20)' and regenerate TOOLKIT.md",
+     "Drop 7:25 from that list in the plan and regenerate",
+     "Keep the wording and record why the εὐχαριστῶ/χάρις difference is counted as connective-level"
+    ],
+    "why_not_exact": "TOOLKIT.md line 112 makes the plan the contract; an edit to the toolkit alone would make the two differ"
+   }
+  },
+  {
+   "id": "K1-D2",
+   "section": "strategy",
+   "finding": "Eight of the nine scrutiny-target dispositions (lines 169-171, 173-177) are clipped. The six that are exactly 600 characters long end mid-sentence, five of them mid-word: 'its relation to t', 'so t', '3:28 is the', '8:28 is an RP/SBLGNT differ', '... expositions. 11', '16:24 is an SBLGNT sign site, not a d'. The clipping is in strategy_plan_Rom.json (the two shorter ones lose a closing 'Expected: ...' sentence that the md carries), and the toolkit reproduces it with no clipping marker, presenting it as 'the disposition is the plan's'. book_strategy_Rom.md carries the full text. A reader of the toolkit gets incomplete statements, among them a bare '11' left by a cut verse reference.",
+   "evidence": {
+    "script": "k1_strategy.py",
+    "plan_lengths": [
+     600,
+     600,
+     600,
+     758,
+     600,
+     600,
+     522,
+     232,
+     600
+    ],
+    "cut_tails": [
+     "ording; its relation to t",
+     "Οἴδαμεν δὲ ὅτι ὅσα), so t",
+     " adjudicated. 3:28 is the",
+     " extent the writer weighs",
+     "28 is an RP/SBLGNT differ",
+     " with its expositions. 11",
+     "1 (not in the family, §2)",
+     "etadata (CROSS_BOOK lens)",
+     "SBLGNT sign site, not a d"
+    ]
+   },
+   "judgement": {
+    "options": [
+     "Carry the full dispositions in the plan and regenerate TOOLKIT.md",
+     "Keep the plan's cap, but make the generator append an explicit '[clipped; full text in book_strategy_Rom.md §7]' marker",
+     "Accept as is, and state in the toolkit header that the dispositions are clipped at 600 characters"
+    ]
+   }
+  },
+  {
+   "id": "K1-D3",
+   "section": "strategy",
+   "finding": "The 5:1-21 disposition (line 172, from the plan) states '5:13-17 is a parenthesis whose row extent the writer weighs'. book_strategy_Rom.md says the writer weighs 'whether a parenthesis runs 5:13-14 or 5:13-17'. The toolkit and plan therefore settle an extent that the md leaves open: they disagree with the md, and the wording claims more than its source.",
+   "evidence": {
+    "script": "k1_checks3.py",
+    "plan_tail": " 5:18 (ara oun), and 5:13-17 is a parenthesis whose row extent the writer weighs",
+    "md_slice": "ow by itself; the comparison resumes at 5:18 (ara oun), and the writer weighs whether a parenthesis runs 5:13-14 or 5:13-17 (the comparison wording returns at 5:15 and again at 5:1"
+   },
+   "judgement": {
+    "options": [
+     "Align the plan with the md ('the writer weighs whether a parenthesis runs 5:13-14 or 5:13-17') and regenerate",
+     "Align the md with the plan, if the 5:13-17 extent was a later reconciled decision, and record that decision"
+    ]
+   }
+  },
+  {
+   "id": "K1-D4",
+   "section": "provenance",
+   "finding": "Line 47 says 'Every absence below was byte-swept ... over ../Rom_rp.txt, ../Rom_sbl.txt and ../Rom_web_clean.txt ... and ../pmarks_Rom.json', and line 290 repeats 'Every absence in the fabrication list above was byte-swept.' Some absences in that list are not byte facts of those files and cannot be swept on them: 'no tool or brief opens it' (the SBLGNT apparatus), 'no tool here can verify it' (the OT source wording), and 'which manuscripts stand behind a sign is not derivable from any staged file'. Every byte-level absence I re-swept holds: Hebrew code points, selah/σελα, the pmarks keys, chapter 17 and verse 0, SBL 14:24-26, 16:25, and RP's signs, brackets, U+037E and pilcrows. The blanket 'every absence' is the overreach.",
+   "evidence": {
+    "script": "k1_measure.py, k1_checks2.py",
+    "byte_absences_rechecked": "all hold (book_facts lines 42,43,50,57,59,62,64,77)"
+   },
+   "exact_correction": [
+    {
+     "find": "Every absence below was byte-swept by the generator of this file over",
+     "replace": "Every byte-level absence below (code points, words, keys and verses) was byte-swept by the generator of this file over",
+     "find_count_in_toolkit": 1
+    },
+    {
+     "find": "- **Absence must be proven, not assumed.** Every absence in the fabrication list above was byte-swept.",
+     "replace": "- **Absence must be proven, not assumed.** Every byte-level absence in the fabrication list above was byte-swept; its statements about tools and unstaged sources are tool contracts or rulings, not sweeps.",
+     "find_count_in_toolkit": 1
+    }
+   ],
+   "note": "The correction falls in a GENERATED section, so the orchestrator applies it in gen_toolkit_rom.py and regenerates; the find strings are unique in TOOLKIT.md as pinned."
+  },
+  {
+   "id": "K1-D5",
+   "section": "numbers",
+   "finding": "Seven numbers in TOOLKIT.md cannot be classed rom_measured or lineage, so they are class 'neither': line 187 '2-1' (2, 1; a ruling shape), line 219 'exits 2' (an exit code), line 226 '7-gram' (twice) and '10 or more rows' (ngram7 constants), and line 279 '28 Romans Python files' (a count of the files the selfcheck names, which no pinned input lets me measure). None of them is a Romans book figure. Lines 285-286 class thresholds and ruling counts as 'code constants or rulings', but they do not label any of these as another book's figure, and the brief makes every 'neither' a DEFECT.",
+   "evidence": {
+    "script": "k1_numbers_classify.py",
+    "items": [
+     [
+      187,
+      "2",
+      "'2-1 split': a governance ruling shape (OW-19), not a book figure"
+     ],
+     [
+      187,
+      "1",
+      "'2-1 split': a governance ruling shape (OW-19), not a book figure"
+     ],
+     [
+      219,
+      "2",
+      "exit code of run_validator_suite.py: a code constant, not verifiable from the pinned bytes"
+     ],
+     [
+      226,
+      "7",
+      "7-gram window of ngram7.py: a code constant, not verifiable from the pinned bytes"
+     ],
+     [
+      226,
+      "10",
+      "10-row RED threshold of ngram7.py: a code constant, not verifiable from the pinned bytes"
+     ],
+     [
+      226,
+      "7",
+      "7-gram window of ngram7.py: a code constant, not verifiable from the pinned bytes"
+     ],
+     [
+      279,
+      "28",
+      "number of Romans Python files _toolkit_selfcheck.py names: not derivable from any pinned input"
+     ]
+    ]
+   },
+   "judgement": {
+    "options": [
+     "Have the adjudicator rule that lines 285-286 exempt labelled code constants and ruling shapes from E-65, and record that ruling",
+     "Label each such number inline in the generator as a code constant (e.g. '7-gram (code constant)'), and have lane K2 confirm the values against the tool code",
+     "For '28': have the generator derive it from the selfcheck's named list, as it does for the 29 predecessor files, so that a reviewer can count it"
+    ]
+   }
+  }
+ ],
+ "what_i_could_not_verify": [
+  "Whether gen_toolkit_rom.py generated the sections, refuses on a failed sweep, or that _toolkit_selfcheck.py checks what lines 20 and 229 say (neither is pinned)",
+  "Every tool-contract statement in 'Staged tools' (members, arms, HARD set, write sites, thresholds): these belong to the other lane",
+  "'Rom_web.usfm ... verbatim' against the source member (the archive is not pinned)",
+  "The '28 Romans Python files' and the 7/10/exit-2 constants (code)",
+  "Interpretive statements in the scrutiny targets (reception, readings), which are not byte facts; only their byte anchors were checked"
+ ],
+ "e19_selfreport": "I ran no listing, no glob and no recursive search, and used no shell wildcard. Every file was opened by the exact path in the brief; my own OUT files and two harness-named tool-result files were opened by exact path.",
+ "tool_calls_used": 31,
+ "limit": "about 50 (brief)",
+ "continuity": {
+  "completed_units": [
+   "digests",
+   "toolkit_read",
+   "book_facts",
+   "data_files_and_encoding",
+   "strategy",
+   "numbers_audit",
+   "rules",
+   "provenance"
+  ],
+  "next_cursor": null,
+  "status": "ready_for_final_check",
+  "accepted": false
+ },
+ "scripts": [
+  "k1_digests.py",
+  "k1_slice.py",
+  "k1_keys.py",
+  "k1_peek.py",
+  "k1_probe.py",
+  "k1_measure.py",
+  "k1_sela.py",
+  "k1_plan_peek.py",
+  "k1_strategy.py",
+  "k1_strat2.py",
+  "k1_checks2.py",
+  "k1_checks3.py",
+  "k1_numbers_extract.py",
+  "k1_numbers_classify.py",
+  "k1_build.py"
+ ]
+}

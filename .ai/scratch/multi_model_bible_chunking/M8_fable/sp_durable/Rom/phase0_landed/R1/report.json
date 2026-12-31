@@ -1,0 +1,378 @@
+{
+ "attempt_id": "rom_review_tooling_r1_a1",
+ "execution_id": "rom_review_tooling_r1_a1#e1",
+ "model": "claude-opus-5-5",
+ "grader_role": "grader_fallback (OW-25)",
+ "book": "Rom",
+ "inputs_verified": {
+  "pins_unique": 71,
+  "ok": 71,
+  "mismatch": [],
+  "ledger": "exact match, no prefix case",
+  "brief_sha256": "7ca194bd71fbeacff5007c99fdbff5661da0321bb2650159908688575b5db3d3",
+  "contract_sha256": "4577a87363a9dc378bf07d0055b85eac70a3139f9cec97f7bfb22cbdb9ab9d66",
+  "detail": "work/inputs_verified.json"
+ },
+ "produced_sha256": {
+  "build_review_launch.py": "e91d0f3617cc9695c1c3d706820d519a885c758fc39e00635764e98b074deae1",
+  "append_review_launch_row.py": "8eb9dbd6165f06bf587b0859fa4f1de41bda5481df28350b2ff5a1526bb37cca",
+  "append_review_landing_row.py": "73644e687c69bc6731101dc5604073aefd9637c115e50c73c5e63aa1d25cc684",
+  "install_review_output.py": "2e6064e1c18680c2dfd2f92fa28b5c27835f6a494bb239574a2a38cb83119dde",
+  "_test_review_tooling_rom.py": "346991ff8b12ab8798590af34242f250dc889daa86d8cc079e28091957881a10",
+  "BRIEF_TB.template.md": "6a87548694071162017e376407a528644f5006fd2418b8c4ad555a36be147b50",
+  "BRIEF_PBB.template.md": "c14158849d92b2d28d87669bac092ba1b5fb20e92f07c386b27638adeb6442eb",
+  "make_lexical_extract.py": "3e7b7f75fb41de180f25ae9bc8c94760f05b6fea9e62e9898902801b521a5074",
+  "diff_summary.json": "d90dbd2588f835404ae42bb8e12b311d92cff909c703c5663b7465c57c19b7b8",
+  "final_message.md": "034a675f6660f36366224469447a5bd3aba640874bbf9b7c56a5205c1bb9a198"
+ },
+ "design": [
+  {
+   "point": "1 TB lane",
+   "file": "build_review_launch.py",
+   "function": "main (TB branch), tb_questions_block, BRIEF_TB.template.md",
+   "harness_case": [
+    "TB refused while TB_QUESTIONS is empty",
+    "TB refused with --part",
+    "TB refused before all nine L1 are installed",
+    "TB dry build (fixture questions) passes",
+    "lane TB on BOOK: message MATCH, pin check MATCH, MESSAGE intact but the model sentence"
+   ]
+  },
+  {
+   "point": "2 PBB lane",
+   "file": "build_review_launch.py, install_review_output.py",
+   "function": "main (PBB branch), pb_order_check, install main",
+   "harness_case": [
+    "PBB refused with a part for --part",
+    "PBB refused before its lenses are installed",
+    "PBB refused before the TB ruling is installed",
+    "PBB A dry build (fixture L2, TB and lexical products) passes",
+    "PBB B: four rulings installed by one receipt append, each at PB's path",
+    "PB refused on a part PBB ruled",
+    "PBB refused on a batch with a part PB ruled",
+    "PB refused on a part a PBB execution in flight covers",
+    "install: a PB ruling on a part PBB ruled refused"
+   ]
+  },
+  {
+   "point": "3 make_lexical_extract.py",
+   "file": "make_lexical_extract.py, build_review_launch.py",
+   "function": "extract, extract_for",
+   "harness_case": [
+    "make_lexical_extract.py on A twice gives the same bytes",
+    "make_lexical_extract.py refuses a product row without the witness key",
+    "make_lexical_extract.py refuses an --out that exists with other bytes"
+   ]
+  },
+  {
+   "point": "4a witness",
+   "file": "build_review_launch.py",
+   "function": "lexical_block",
+   "harness_case": [
+    "(a) a LEXICAL_PINS entry with a missing witness refused",
+    "(a) a LEXICAL_PINS entry with a other witness refused"
+   ]
+  },
+  {
+   "point": "4b L2 lexical pins",
+   "file": "build_review_launch.py",
+   "function": "l2_lexical_match",
+   "harness_case": [
+    "(b) PB refused when LEXICAL_PINS changed since the part's L2 launched",
+    "(b) PBB refused when LEXICAL_PINS changed since a part's L2 launched"
+   ]
+  },
+  {
+   "point": "4c blank questions",
+   "file": "build_review_launch.py",
+   "function": "nonblank",
+   "harness_case": [
+    "(c) a BB questions file of whitespace only refused",
+    "(c) a TB questions file of 0 bytes refused"
+   ]
+  },
+  {
+   "point": "4d case-insensitive other book",
+   "file": "build_review_launch.py",
+   "function": "other_book_hit",
+   "harness_case": [
+    "builder refuses: (d) lower-case other book outside verbatim (E-65)",
+    "builder refuses: (d) upper-case other book outside verbatim (E-65)"
+   ]
+  },
+  {
+   "point": "4e install dry run",
+   "file": "install_review_output.py",
+   "function": "nearest_dir, main",
+   "harness_case": [
+    "(e) install --dry-run with landed/ absent guards Rom/review, passes and creates nothing",
+    "(e) install --dry-run fails closed when an in-flight lane pins a file under the guarded ancestor"
+   ]
+  },
+  {
+   "point": "4f books Romans quotes",
+   "file": "build_review_launch.py",
+   "function": "OTHER_BOOK",
+   "harness_case": [
+    "builder refuses: (f) Samuel outside verbatim (E-65)",
+    "builder refuses: (f) Ecclesiastes outside verbatim (E-65)",
+    "builder refuses: (f) an abbreviation outside verbatim (E-65)"
+   ]
+  },
+  {
+   "point": "5 Fable boss line",
+   "file": "build_review_launch.py, append_review_launch_row.py",
+   "function": "main (model sentence), FABLE_MARK_B",
+   "harness_case": [
+    "MESSAGE model-sentence/OW-36 guard: zero",
+    "MESSAGE model-sentence/OW-36 guard: two",
+    "launch recorder: a Fable message that does not cite the second answer file refused (R1)",
+    "lane PBB on B: message MATCH, pin check MATCH, MESSAGE intact but the model sentence"
+   ]
+  },
+  {
+   "point": "6 budgets",
+   "file": "build_review_launch.py",
+   "function": "BUDGET, WORK",
+   "harness_case": [
+    "TB dry build (fixture questions) passes",
+    "lane PBB on A: message MATCH, pin check MATCH, MESSAGE intact but the model sentence"
+   ]
+  },
+  {
+   "point": "7 harness",
+   "file": "_test_review_tooling_rom.py",
+   "function": "all",
+   "harness_case": [
+    "forbidden-superset: every R0 forbidden name of L1, L2, PB, PB2, FIXUP, RC and BB is still forbidden"
+   ]
+  }
+ ],
+ "refusals": [
+  {
+   "name": "(a) a LEXICAL_PINS entry with a missing witness refused",
+   "harness_case": "(a) a LEXICAL_PINS entry with a missing witness refused",
+   "result": "OK"
+  },
+  {
+   "name": "(a) a LEXICAL_PINS entry with a other witness refused",
+   "harness_case": "(a) a LEXICAL_PINS entry with a other witness refused",
+   "result": "OK"
+  },
+  {
+   "name": "(c) a BB questions file of whitespace only refused",
+   "harness_case": "(c) a BB questions file of whitespace only refused",
+   "result": "OK"
+  },
+  {
+   "name": "(c) a TB questions file of 0 bytes refused",
+   "harness_case": "(c) a TB questions file of 0 bytes refused",
+   "result": "OK"
+  },
+  {
+   "name": "builder refuses: (d) lower-case other book outside verbatim (E-65)",
+   "harness_case": "builder refuses: (d) lower-case other book outside verbatim (E-65)",
+   "result": "OK"
+  },
+  {
+   "name": "builder refuses: (d) upper-case other book outside verbatim (E-65)",
+   "harness_case": "builder refuses: (d) upper-case other book outside verbatim (E-65)",
+   "result": "OK"
+  },
+  {
+   "name": "builder refuses: (d) capitalised Mark outside verbatim (E-65)",
+   "harness_case": "builder refuses: (d) capitalised Mark outside verbatim (E-65)",
+   "result": "OK"
+  },
+  {
+   "name": "builder refuses: (f) Samuel outside verbatim (E-65)",
+   "harness_case": "builder refuses: (f) Samuel outside verbatim (E-65)",
+   "result": "OK"
+  },
+  {
+   "name": "builder refuses: (f) Ecclesiastes outside verbatim (E-65)",
+   "harness_case": "builder refuses: (f) Ecclesiastes outside verbatim (E-65)",
+   "result": "OK"
+  },
+  {
+   "name": "builder refuses: (f) an abbreviation outside verbatim (E-65)",
+   "harness_case": "builder refuses: (f) an abbreviation outside verbatim (E-65)",
+   "result": "OK"
+  },
+  {
+   "name": "TB refused while TB_QUESTIONS is empty",
+   "harness_case": "TB refused while TB_QUESTIONS is empty",
+   "result": "OK"
+  },
+  {
+   "name": "TB refused with --part",
+   "harness_case": "TB refused with --part",
+   "result": "OK"
+  },
+  {
+   "name": "TB refused before all nine L1 are installed",
+   "harness_case": "TB refused before all nine L1 are installed",
+   "result": "OK"
+  },
+  {
+   "name": "PBB refused with a part for --part",
+   "harness_case": "PBB refused with a part for --part",
+   "result": "OK"
+  },
+  {
+   "name": "PBB refused before its lenses are installed",
+   "harness_case": "PBB refused before its lenses are installed",
+   "result": "OK"
+  },
+  {
+   "name": "make_lexical_extract.py refuses an --out that exists with other bytes",
+   "harness_case": "make_lexical_extract.py refuses an --out that exists with other bytes",
+   "result": "OK"
+  },
+  {
+   "name": "make_lexical_extract.py refuses a product row without the witness key",
+   "harness_case": "make_lexical_extract.py refuses a product row without the witness key",
+   "result": "OK"
+  },
+  {
+   "name": "the builder refuses L2 when a product row lacks the witness key",
+   "harness_case": "the builder refuses L2 when a product row lacks the witness key",
+   "result": "OK"
+  },
+  {
+   "name": "launch recorder: E-92 BATCHES drift refused at load (R1)",
+   "harness_case": "launch recorder: E-92 BATCHES drift refused at load (R1)",
+   "result": "OK"
+  },
+  {
+   "name": "launch recorder: PBB with a part refused (R1)",
+   "harness_case": "launch recorder: PBB with a part refused (R1)",
+   "result": "OK"
+  },
+  {
+   "name": "(e) install --dry-run fails closed when an in-flight lane pins a file under the guarded ancestor",
+   "harness_case": "(e) install --dry-run fails closed when an in-flight lane pins a file under the guarded ancestor",
+   "result": "OK"
+  },
+  {
+   "name": "(b) PB refused when LEXICAL_PINS changed since the part's L2 launched",
+   "harness_case": "(b) PB refused when LEXICAL_PINS changed since the part's L2 launched",
+   "result": "OK"
+  },
+  {
+   "name": "(b) PB refused on a builder whose LEXICAL_PINS were emptied after the L2 launched",
+   "harness_case": "(b) PB refused on a builder whose LEXICAL_PINS were emptied after the L2 launched",
+   "result": "OK"
+  },
+  {
+   "name": "PBB refused before the TB ruling is installed",
+   "harness_case": "PBB refused before the TB ruling is installed",
+   "result": "OK"
+  },
+  {
+   "name": "(b) PBB refused when LEXICAL_PINS changed since a part's L2 launched",
+   "harness_case": "(b) PBB refused when LEXICAL_PINS changed since a part's L2 launched",
+   "result": "OK"
+  },
+  {
+   "name": "PB refused on a part a PBB execution in flight covers",
+   "harness_case": "PB refused on a part a PBB execution in flight covers",
+   "result": "OK"
+  },
+  {
+   "name": "PB refused on a part PBB ruled",
+   "harness_case": "PB refused on a part PBB ruled",
+   "result": "OK"
+  },
+  {
+   "name": "install: a PB ruling on a part PBB ruled refused",
+   "harness_case": "install: a PB ruling on a part PBB ruled refused",
+   "result": "OK"
+  },
+  {
+   "name": "launch recorder: a Fable message that does not cite the second answer file refused (R1)",
+   "harness_case": "launch recorder: a Fable message that does not cite the second answer file refused (R1)",
+   "result": "OK"
+  },
+  {
+   "name": "PBB refused on a batch with a part PB ruled",
+   "harness_case": "PBB refused on a batch with a part PB ruled",
+   "result": "OK"
+  }
+ ],
+ "write_sites": [
+  {
+   "file": "build_review_launch.py",
+   "path": "SP/Rom/review/BRIEF_<lane>_<scope>.md, launch_message_<lane>_<scope>.txt",
+   "condition": "R0's, write_once after the pin guard is CLEAR; TB scope BOOK, PBB scope A|B"
+  },
+  {
+   "file": "build_review_launch.py",
+   "path": "SP/Rom/review/extracts/lex_<scope>.jsonl",
+   "condition": "NEW: write_once for L2 (scope W1..W9) and PBB (A|B) on a real build; create-only, so no pin guard; refused when it exists with other bytes"
+  },
+  {
+   "file": "make_lexical_extract.py",
+   "path": "the --out file",
+   "condition": "run by hand: create-only; same bytes is a no-op"
+  },
+  {
+   "file": "install_review_output.py",
+   "path": "SP/Rom/review/landed/ruling_TB_BOOK.json; SP/Rom/review/landed/ruling_PB_<P>.json for each P of a PBB batch; SP/Rom/rom_review_attempt_receipts.jsonl",
+   "condition": "R0's rules; a PBB execution's rulings by one receipt append; --dry-run creates nothing"
+  },
+  {
+   "file": "append_review_launch_row.py, append_review_landing_row.py",
+   "path": "SP/Rom/rom_review_attempt_receipts.jsonl",
+   "condition": "unchanged from R0"
+  },
+  {
+   "file": "_test_review_tooling_rom.py",
+   "path": "--mirror (a folder <...>/mirror/M8_fable) and --result",
+   "condition": "unchanged from R0"
+  }
+ ],
+ "runs": [
+  {
+   "what": "R1 harness on the R1 tooling set",
+   "mirror": "OUT/work/h/mirror/M8_fable",
+   "result": "103/103 arms OK",
+   "seconds": 163.6,
+   "file": "work/harness_result_r1.json"
+  },
+  {
+   "what": "R0 harness (pinned) on the R0 tooling set, baseline",
+   "mirror": "OUT/work/h0/mirror/M8_fable",
+   "result": "58/58 arms OK",
+   "file": "work/harness_result_r0_baseline.json"
+  },
+  {
+   "what": "every R0 arm name present and OK in the R1 run",
+   "result": "58/58"
+  }
+ ],
+ "findings": [
+  "review_tooling_install_receipt.v1.json gives installed_sha256 1ae2efa5... for _test_review_tooling_rom.py; the brief's pin and the disk copy are 1702f131...: the receipt contradicts disk.",
+  "The harness's pin of Rom/phase0_lanes/build_launch.py is b3a03246..., equal to the brief's pin; it already was and is unchanged.",
+  "apply_part_ruling.py needs no change: it checks the ruling's install row by path and digest only; PBB rulings use PB's schema at PB's path.",
+  "R0's install --dry-run called the pin guard on a destination whose folder did not exist; the guard's anchored() raises on a target with no existing folder (exit 2), so the dry run was refused (fix e).",
+  "The two owner answer files are not marked copy byte-exact in the brief but the harness COPYSET needs them; they were copied into OUT's mirror at their verified pins."
+ ],
+ "for_fable_end_review": [
+  "PBB pins, beyond the brief's narrow list, COMMON, both owner answer files and apply_part_ruling.py (for --digest-only); TB likewise pins the strategy, plan, device inventory, validator, writer template, builder and both answer files.",
+  "PBB and TB carry the strategy sections and plan facts VERBATIM without pinning book_strategy_Rom.md or strategy_plan_Rom.json.",
+  "BB does not receive the TB ruling; a PB single-part re-rule does not either.",
+  "E-65 exempts the lowercase English word 'mark'; a lowercase reference like 'mark 1:1' would pass.",
+  "The extract carries rows of every product whose ref parses as Romans or as a bare chapter:verse; rows of other books are counted and skipped.",
+  "A target that names two parts of a PBB batch is copied once, under the first part, with a cross-reference under the second."
+ ],
+ "e19_selfreport": "I ran no listing and no glob, no recursive search and no existence check on SP or anywhere else; every file was opened by the exact path in the brief or one I wrote. The installer's nearest_dir (os.stat on named ancestors) and the harness's dir_absent are code under test, run only inside the mirror. No git, no receipt, no registry write.",
+ "tool_calls_used": 80,
+ "what_i_did_not_check": [
+  "No real lexical product was read: only STAGING_RECEIPT.v1.json, per the brief; the extract was proved on fixture products with the ref and witness keys.",
+  "No Fable lane was launched; TB and PBB briefs were proved by build, the message check and the pin check only.",
+  "The real SP pin guard and receipts were never run against SP; every run was in the mirror.",
+  "Python versions other than the local 3.12."
+ ],
+ "output_sha256": "034a675f6660f36366224469447a5bd3aba640874bbf9b7c56a5205c1bb9a198"
+}

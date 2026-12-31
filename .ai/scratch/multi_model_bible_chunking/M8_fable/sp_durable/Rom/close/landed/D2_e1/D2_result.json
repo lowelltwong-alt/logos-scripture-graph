@@ -1,0 +1,130 @@
+{
+ "attempt_id": "rom_close_atlas_a1",
+ "execution_id": "rom_close_atlas_a1#e1",
+ "verdict": "delivered",
+ "deliverables": [
+  {
+   "name": "deliverables/gen_atlas_rows.py",
+   "sha256": "5ebcb4d598a70b1e08aa3ade7d418b6b778620cb44f271bc4a55c843f287b21a",
+   "bytes": 45994
+  },
+  {
+   "name": "deliverables/check_atlas_rows.py",
+   "sha256": "67eb1ee7abf8674570c6869d41c3724ddf9cb3179319013e36ee97d136b6d92f",
+   "bytes": 30421
+  },
+  {
+   "name": "deliverables/gen_sidecars.py",
+   "sha256": "7f7c2fc740a60f8b60a4875cee68e025a2f37a79161d7d97be554dde789a59f4",
+   "bytes": 7609
+  },
+  {
+   "name": "deliverables/atlas_candidate_feed_rows.jsonl",
+   "sha256": "e2c0edf6420a49d1825e041c008dfcd15fe15456b063d867e6d37fb1f49d66f2",
+   "bytes": 78920
+  },
+  {
+   "name": "deliverables/Rom_atlas_dimensions.v1.jsonl",
+   "sha256": "039e5aeceea21623a9a729241e76d98ad46e86ebc9ead3b29ff211b4b0daa99c",
+   "bytes": 1627937
+  },
+  {
+   "name": "deliverables/Rom_sidecar_derivation.v1.jsonl",
+   "sha256": "a05ca8e8633d8548caabb4b6a552b7e6b4859a0746c7b301a6127622c35146c0",
+   "bytes": 122345
+  },
+  {
+   "name": "deliverables/atlas_rows_check.v1.json",
+   "sha256": "7d26d614264eac704e1bfd138fc7b78fec6393fbe5ba5a37c9ecec7ff63cfe23",
+   "bytes": 9219
+  },
+  {
+   "name": "deliverables/book_params.v1.json",
+   "sha256": "b3969e7a32f4a844a89462d4317225e2d7c09fedd6776d0d11ba2f08d2afb6e5",
+   "bytes": 31758
+  },
+  {
+   "name": "deliverables/README.md",
+   "sha256": "98d7e187d62474cf0dffe728217b0fc98ec23c6c0ae999678e635cd2d602e656",
+   "bytes": 4049
+  },
+  {
+   "name": "sidecar_src_rom.jsonl",
+   "sha256": "eebe9650d504ba2b76e284e091e4b209f735c37104a775cfcf5d1954a19b117b",
+   "bytes": 65036
+  },
+  {
+   "name": "build_notes.json",
+   "sha256": "1018654e056d95bf692a5fe18c016cbdabaa8b33688c2bd6f8a127411b95ca40",
+   "bytes": 16662
+  }
+ ],
+ "verification": [
+  {
+   "claim": "the brief and all 33 pinned inputs match their digests",
+   "how": "work/pins.py, sha256 of each file by exact path",
+   "result": "confirmed"
+  },
+  {
+   "claim": "one feed row per final row graded low or medium_low: 52 ({\"low\": 2, \"medium_low\": 50})",
+   "how": "check_atlas_rows.py A3, A4: re-selected from the final rows; hold state and final state taken from the row and the audit record",
+   "result": "PASS"
+  },
+  {
+   "claim": "the sidecar has exactly those rows, six non-empty fields, unique why_low_confidence, every transcribed sentence found verbatim in its row",
+   "how": "checks A6, A7, F1 to F4",
+   "result": "PASS"
+  },
+  {
+   "claim": "417 question records, each with a blast-radius class; no convention question is filed as one unit",
+   "how": "checks C1 to C5; this lane also read the question line (cut at 150 characters) of every routed item against its class",
+   "result": "PASS; by class {\"one_unit\": 21, \"several_units\": 17, \"one_book\": 282, \"campaign_wide\": 97}"
+  },
+  {
+   "claim": "310 linkages, each source re-opened and naming both units; 260 treated differently, each with a statement",
+   "how": "checks D1 to D4",
+   "result": "PASS; statements {\"inconsistency_carried_to_the_end_review\": 18, \"possible_inconsistency\": 38, \"real_distinction\": 204, \"same_treatment\": 50}"
+  },
+  {
+   "claim": "row ids are resolved in the right numbering",
+   "how": "check E1: places where a packet writes an id beside a span that tells the numberings apart",
+   "result": "PASS; evidence is thin for the lens files"
+  },
+  {
+   "claim": "the checker catches planted faults",
+   "how": "22 tampers on in-memory copies",
+   "result": "all caught"
+  },
+  {
+   "claim": "both generators and the checker rebuild identical bytes with default arguments from the installed place",
+   "how": "work/mirror.py: a private tree laid out like SP/Rom with the 89 input files, --check run with no path arguments; one changed input byte was refused",
+   "result": "MATCH three times"
+  },
+  {
+   "claim": "the scripts hold no book name, digest or count, and no directory scan",
+   "how": "work/mirror.py, pattern search over the three scripts",
+   "result": "no hit"
+  },
+  {
+   "e19_selfreport": "I ran no listing, no glob, no existence check and no recursive search. Every input was opened by its exact path from the brief or the pinned manifest. I opened no transcript, .output file, final-message file or compaction summary. I wrote only in OUT. Printed output over the display limit was saved by the harness to its tool-results files, and I read some of those back by the exact paths it gave."
+  }
+ ],
+ "unresolved_uncertainty": [
+  {
+   "what": "148 end-review entries of landed packets are carried by no routed item by text or position: {\"strategy\": 15, \"tooling\": 133} by packet role. Eleven routed items (the RCPT ones) summarize some tooling entries from receipt notes, and this build cannot match them one to one. The strategy entries include whether 5:1, 5:12 or 6:1 is the letter's macro seam.",
+   "why_it_matters": "The atlas records them as open, but nothing here shows whether they were settled or should be routed before the close."
+  },
+  {
+   "what": "The atlas carries 18 pairs of rows as inconsistencies for the end review and 38 as possible inconsistencies of confidence between writers.",
+   "why_it_matters": "They are stated, not fixed. This lane changes no row."
+  },
+  {
+   "what": "Most real_distinction statements rest on no packet naming the pair as like.",
+   "why_it_matters": "Silence in the packets is weaker than a ruling; a reader should use the basis field."
+  },
+  {
+   "what": "Item 22 also asks that a Fable execution check the atlas for completeness and unsupported linkage.",
+   "why_it_matters": "This lane did not do that check, and its own checker is not independent."
+  }
+ ]
+}

@@ -1,0 +1,14 @@
+# Rom Phase 0 lane T3 (rom_p0_toolport_t3_a1#e1, claude-opus-5-5, grader_fallback (OW-25)): final message
+- All 32 pinned digests matched; adapter staged twice (empty-spec probe, then spec_t3.py); residual_count 0, all four files compile; staged == my target byte for byte.
+- check_marks logic: import drops PA_ALTERNATE (absent in rom_lib; the pass-1 file failed at import) and adds WEB_EMPTY; the double-bracket note arm is disabled (0 double brackets in any Romans witness).
+- check_marks logic: a mark claim at 16:25 is RED with its own "no verse on any face" note, and a cited number outside Romans gets its own note; an SBL claim at 14:24-26 stays RED (SBLGNT note).
+- check_marks logic: the MARKS-3D self-test is re-pointed to 433 verses, the SBLGNT gap 14:24-26 (430 printed) and a 16:25 case. Kept: the RP mid-verse pilcrow keyed at its own verse (16:20, offset 74; 16:21 is a start), W1, S1-22, the nearest-match diagnostic, the empty Hebrew arms and the closed K/Q note route.
+- Normalizer and suite: prose only (the tiers read Rom_rp.txt/Rom_sbl.txt, the doxology binds to RP alone, refusal of the three witness files, language_zones out of scope). No logic change was needed.
+- Test logic: every John vector is relabelled JL(John line, John lineage). The mid-verse fixture is re-pointed (span ends at 16:20 and its 16:21 close seam is disclosed). Nine double-bracket vectors are DISABLED with the reason. Added: 40 created vectors, note~ expectations, zone/offset-map/U+037E/device-word checks, and comment scanning.
+- Test run (mirror): 853/853 checks ok, 731 vectors (691 ported, 40 created). MARKS-3D self-test 24/24. check_brief_vs_suite --selftest PASS (6 cases).
+- Suite on synthetic rows: RED only by D1 (citation_sweep.py not among my inputs, so it is dead). The other 10 members each returned one JSON object.
+- Broken copies (drop RP 1:8, WEB folded into RP, SBL accepted at 14:24, NFD accepted as ok): 104/853 checks failed. Only the first 40 names were captured (all conflation/typed-claim failures), because the test prints 40 and I ran without --manifest.
+- In the broken run the 1:8 drop is masked by the conflation (1:8 is also a WEB start). The SBL-14:24 and NFD failures are INFERRED, not shown.
+- For Fable (OW-28): G5 (WEB \m before 8:37) tested as the inventory holds it; W1 reads "after 16:19" as the mid-verse pilcrow; the sbl_variant_note span-disclosure duty is enforced by no tool; an SBLGNT absence claim at 14:24-26 passes vacuously; doxology placement.
+- Could not do: capture the broken run's other 64 failure names within the run budget. The orchestrator can rerun: _test_marks_tools_rom.py --tools-dir OUT\broken --manifest X.
+- E-19: I ran no listing, no glob, no recursive search and no existence check; every path was opened by its exact name.

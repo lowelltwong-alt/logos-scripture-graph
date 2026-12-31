@@ -1,0 +1,1067 @@
+{
+ "schema": "atlas_book_params.v1",
+ "what": "everything about this book that the three book-agnostic atlas scripts need; the scripts hold no book name, path, digest or count",
+ "book": "Rom",
+ "book_title": "Romans",
+ "model_id": "M8_fable",
+ "chunk_id_format": "M8-Rom-%03d",
+ "outputs": {
+  "feed": "deliverables/atlas_candidate_feed_rows.jsonl",
+  "dimensions": "deliverables/Rom_atlas_dimensions.v1.jsonl",
+  "check": "deliverables/atlas_rows_check.v1.json",
+  "sidecar": "sidecar_src_rom.jsonl",
+  "derivation": "deliverables/Rom_sidecar_derivation.v1.jsonl"
+ },
+ "schemas": {
+  "dimensions": "rom_atlas_dimensions.v1",
+  "check": "rom_atlas_rows_check.v1",
+  "derivation": "rom_sidecar_derivation.v1"
+ },
+ "manifest_path_prefix": "sp_durable/Rom/",
+ "ledger_path_prefix": "Rom/",
+ "inputs": {
+  "manifest": {
+   "path": "close/rom_landed_outputs_manifest.frozen_for_close_lanes.v1.json",
+   "sha256": "1916651617ebddb348bcc92eeb53acab5c86813ea034218e040086e2c4f1059f"
+  },
+  "rows": {
+   "path": "rows_v1_final.jsonl",
+   "sha256": "664aea2cdd20c306f0392ffb56bfcc9bdaa54ec0fe2332ba1d80d5881b974313"
+  },
+  "routed": {
+   "path": "fable_end_review/routed_items.v2.jsonl",
+   "sha256": "6c99c31ab7532c450f3fe75877e3e88e101305cddec56b062954729ea3885487"
+  },
+  "primary_witness": {
+   "path": "Rom_rp.txt",
+   "sha256": "4013bb8f1b08fe296c60d8d7ef19bc2d7404231bb78e72c505f321dd5f48e203"
+  },
+  "secondary_witness": {
+   "path": "Rom_sbl.txt",
+   "sha256": "9c179cfd84670f12f1067da89a22404816e9651997039f9bfa4f34425bc316e6"
+  },
+  "english_witness": {
+   "path": "Rom_web_clean.txt",
+   "sha256": "addf345a043ff73612494f85924ab8f74c572295f76f62aa84c923f9e20b2b50"
+  },
+  "marks": {
+   "path": "pmarks_Rom.json",
+   "sha256": "434cac73952f3cb572fb694626173652c7bed397080357478b5d92695345e29f"
+  },
+  "inventory": {
+   "path": "rom_device_inventory.json",
+   "sha256": "ef8e4df71166858fa7c27a32c0f9df62a99557932bc6adeaf6706a9cc5c4efea"
+  }
+ },
+ "expected_counts": {
+  "primary_verses": 433,
+  "secondary_verses": 430,
+  "differing_verses": 166,
+  "final_rows": 86
+ },
+ "patterns": {
+  "row_id": "(?<![\\w-])W[1-9]-\\d{3}(?!\\d)",
+  "english_chapter": "===== ROMANS (\\d+) =====",
+  "english_verse": "\\[v\\] (\\d+)\\b(.*)",
+  "english_note": "\\[fn\\]",
+  "witness_script": "[Ͱ-Ͽἀ-῿⸀-⸍]"
+ },
+ "id_epochs": {
+  "writer": [
+   {
+    "path": "writer/W1_rows.jsonl",
+    "sha256": "35dd84fd1238c6f9c71e7cd9d0c5c414a3d204be8e0215e144b4dab25f023f5f",
+    "in_manifest": true
+   },
+   {
+    "path": "writer/W2_rows.jsonl",
+    "sha256": "4ef3c55caf79a707981ec7540e4917773c7cdbfa69dfc4da9e83fbbe7b200d5c",
+    "in_manifest": true
+   },
+   {
+    "path": "writer/W3_rows.jsonl",
+    "sha256": "9d05290fcd6032eeb0add8978e37e1172965ea83549c2103f66d7e23d988d92f",
+    "in_manifest": true
+   },
+   {
+    "path": "writer/W4_rows.jsonl",
+    "sha256": "3f8a602b2238d64a9726d0c7d1aa4ecad827644a343e97d97c73b567b009a2fb",
+    "in_manifest": true
+   },
+   {
+    "path": "writer/W5_rows.jsonl",
+    "sha256": "feb7693ba8f293c40557ec23d5ccf800b8d2a9fdbc14229541ed09ba208bbb0a",
+    "in_manifest": true
+   },
+   {
+    "path": "writer/W6_rows.jsonl",
+    "sha256": "401912f5f78ecd9e4710dfa5e3fe7885a41a7acb200f13cdad488f26e74536d9",
+    "in_manifest": true
+   },
+   {
+    "path": "writer/W7_rows.jsonl",
+    "sha256": "cce5ce5150bb7699e98664b3a299e11e7f797dd1bba0107324b34f77c6c5ef22",
+    "in_manifest": true
+   },
+   {
+    "path": "writer/W8_rows.jsonl",
+    "sha256": "adaf6773babdccc1c4b82bb4fd5df4c470adb4ce73549317e97642b5a539dfb3",
+    "in_manifest": true
+   },
+   {
+    "path": "writer/W9_rows.jsonl",
+    "sha256": "cdd2d496c32e1530bfeafb5a8d02b7be31ca83685020060c7022cd8686c9b4ef",
+    "in_manifest": true
+   }
+  ],
+  "fixup": [
+   {
+    "path": "review/landed/W1_rows_fx1.jsonl",
+    "sha256": "e1735fba3bb573f63c0a9dad95a35912e3a73fcc924451377c80b350c08fc1af",
+    "in_manifest": true
+   },
+   {
+    "path": "writer/W2_rows.jsonl",
+    "sha256": "4ef3c55caf79a707981ec7540e4917773c7cdbfa69dfc4da9e83fbbe7b200d5c",
+    "in_manifest": true
+   },
+   {
+    "path": "review/landed/W3_rows_fx1.jsonl",
+    "sha256": "e2126bbc0156e1f6d3dc53982101b4d6474f1319483839594f60013e3570ec6d",
+    "in_manifest": true
+   },
+   {
+    "path": "writer/W4_rows.jsonl",
+    "sha256": "3f8a602b2238d64a9726d0c7d1aa4ecad827644a343e97d97c73b567b009a2fb",
+    "in_manifest": true
+   },
+   {
+    "path": "writer/W5_rows.jsonl",
+    "sha256": "feb7693ba8f293c40557ec23d5ccf800b8d2a9fdbc14229541ed09ba208bbb0a",
+    "in_manifest": true
+   },
+   {
+    "path": "writer/W6_rows.jsonl",
+    "sha256": "401912f5f78ecd9e4710dfa5e3fe7885a41a7acb200f13cdad488f26e74536d9",
+    "in_manifest": true
+   },
+   {
+    "path": "writer/W7_rows.jsonl",
+    "sha256": "cce5ce5150bb7699e98664b3a299e11e7f797dd1bba0107324b34f77c6c5ef22",
+    "in_manifest": true
+   },
+   {
+    "path": "writer/W8_rows.jsonl",
+    "sha256": "adaf6773babdccc1c4b82bb4fd5df4c470adb4ce73549317e97642b5a539dfb3",
+    "in_manifest": true
+   },
+   {
+    "path": "review/landed/W9_rows_fx1.jsonl",
+    "sha256": "9616aabb1409c0edbcca2c0987714ced6ff99147738058195aa6d2d9ed4daadc",
+    "in_manifest": true
+   }
+  ],
+  "final": [
+   {
+    "path": "rows_v1_final.jsonl",
+    "sha256": "664aea2cdd20c306f0392ffb56bfcc9bdaa54ec0fe2332ba1d80d5881b974313"
+   }
+  ]
+ },
+ "entry_epochs": {
+  "review/rom_boss_audit.v1.json unresolved_uncertainty[0]": "writer"
+ },
+ "entry_epochs_why": "this audit entry speaks of the first round's fix-up orders, which are numbered by the writers' rows",
+ "writer_epoch": "writer",
+ "writer_decision_id_epoch": "fixup",
+ "default_epoch": "final",
+ "marks": {
+  "primary_starts": "rp_paragraph_starts",
+  "secondary_signs": "sbl_variant_sites"
+ },
+ "devices": {
+  "constants": "citation_sweep_constants",
+  "roles": "family_role",
+  "members": "family_members",
+  "formulae": "formulae",
+  "primary_key": "verses_rp",
+  "secondary_key": "verses_sbl",
+  "closing_role": "closing_candidate",
+  "onset_role": "onset_candidate"
+ },
+ "select_confidence": [
+  "low",
+  "medium_low"
+ ],
+ "blind_lanes": [
+  "L1",
+  "L2"
+ ],
+ "dismissed_word": "dismissed",
+ "seam_or_grade_fields": [
+  "confidence",
+  "span",
+  "unit_type"
+ ],
+ "treatment_fields": [
+  "confidence",
+  "unit_type"
+ ],
+ "final_state": {
+  "candidate_review_complete|None|CONFIRM": "accepted_candidate"
+ },
+ "end_review_list": "for_fable_end_review",
+ "routed_open_status": "open",
+ "packets": [
+  {
+   "path": "close/landed/rom_p0_device_inventory_a1/build/rom_device_inventory.json",
+   "sha256": "ef8e4df71166858fa7c27a32c0f9df62a99557932bc6adeaf6706a9cc5c4efea",
+   "in_manifest": true,
+   "role": "tooling",
+   "epoch": "final",
+   "label": "rom_p0_device_inventory_a1/build/rom_device_inventory"
+  },
+  {
+   "path": "close/landed/rom_p0_device_inventory_a1/report.json",
+   "sha256": "39bc27e92f7352111dbe56b712e44414a855b741a131f0c416ee54f46d3b1b92",
+   "in_manifest": true,
+   "role": "tooling",
+   "epoch": "final",
+   "label": "rom_p0_device_inventory_a1"
+  },
+  {
+   "path": "close/landed/rom_p0_toolkit_t4_a1/report.json",
+   "sha256": "d3be9530376fed66e70a17bfdfa2a93a1de9a034627b1c003f63537321eba8da",
+   "in_manifest": true,
+   "role": "tooling",
+   "epoch": "final",
+   "label": "rom_p0_toolkit_t4_a1"
+  },
+  {
+   "path": "close/landed/rom_p0_toolport_t1_a1/report.json",
+   "sha256": "8e46657b6d35789941bade88dc4a82e0876f7c92db6da2c5b3cb91d78d62ab4b",
+   "in_manifest": true,
+   "role": "tooling",
+   "epoch": "final",
+   "label": "rom_p0_toolport_t1_a1"
+  },
+  {
+   "path": "close/landed/rom_p0_toolport_t2_a1/report.json",
+   "sha256": "9d77c09674314ad08103d18da7215b31f65e19eb9261088102cfd87a0955c98f",
+   "in_manifest": true,
+   "role": "tooling",
+   "epoch": "final",
+   "label": "rom_p0_toolport_t2_a1"
+  },
+  {
+   "path": "close/landed/rom_p0_toolport_t3_a1/report.json",
+   "sha256": "2f2d1c0c6690db7b6afd214905c758456c2e4f84bf360279715ab60760d1880d",
+   "in_manifest": true,
+   "role": "tooling",
+   "epoch": "final",
+   "label": "rom_p0_toolport_t3_a1"
+  },
+  {
+   "path": "close/landed/rom_review_tooling_check_r1c1_a1/check_r1c1.json",
+   "sha256": "15d833273dbf221095a370b6d41102f343cbd36307f4d20d07b32d7c8dca171a",
+   "in_manifest": true,
+   "role": "tooling",
+   "epoch": "final",
+   "label": "rom_review_tooling_check_r1c1_a1/check_r1c1"
+  },
+  {
+   "path": "close/landed/rom_review_tooling_check_r1c2_a1/check_r1c2.json",
+   "sha256": "6e59ad757ac72ad05e3dbcb8b2854da481b35afc9da8291b5552eb11014bd076",
+   "in_manifest": true,
+   "role": "tooling",
+   "epoch": "final",
+   "label": "rom_review_tooling_check_r1c2_a1/check_r1c2"
+  },
+  {
+   "path": "close/landed/rom_review_tooling_check_r2c1_a1/check_r2c1.json",
+   "sha256": "e32d56856d88f4384edb21ee884c6bdb5f2e97dde2725f29ca021a827e0032f1",
+   "in_manifest": true,
+   "role": "tooling",
+   "epoch": "final",
+   "label": "rom_review_tooling_check_r2c1_a1/check_r2c1"
+  },
+  {
+   "path": "close/landed/rom_review_tooling_check_r2c2_a1/check_r2c2.json",
+   "sha256": "28c7e2137ed3047627b0d8a82f7349889b4f1ee7dd5836faf04672ad7000f7fb",
+   "in_manifest": true,
+   "role": "tooling",
+   "epoch": "final",
+   "label": "rom_review_tooling_check_r2c2_a1/check_r2c2"
+  },
+  {
+   "path": "close/landed/rom_review_tooling_check_ra1_a1/check_ra1.json",
+   "sha256": "651a52ba948d160582c59a07dc8c0dae6ecd059ccdad4b870dcc7b4c3c216a7f",
+   "in_manifest": true,
+   "role": "tooling",
+   "epoch": "final",
+   "label": "rom_review_tooling_check_ra1_a1/check_ra1"
+  },
+  {
+   "path": "close/landed/rom_review_tooling_check_ra2_a1/check_ra2.json",
+   "sha256": "258643bdd9c25e9a1b0eebfa78bbd4dc874bc5eef5ea8277deed21941644dc49",
+   "in_manifest": true,
+   "role": "tooling",
+   "epoch": "final",
+   "label": "rom_review_tooling_check_ra2_a1/check_ra2"
+  },
+  {
+   "path": "close/landed/rom_strategy_a1/report.json",
+   "sha256": "283fe14549c7dbc4b391364f546df2af15931a3707b88c00f765a6e5046269e6",
+   "in_manifest": true,
+   "role": "strategy",
+   "epoch": "final",
+   "label": "rom_strategy_a1"
+  },
+  {
+   "path": "close/landed/rom_writer_tooling_w0_a1/report.json",
+   "sha256": "77f343c5c8fe0c53feed24374d38f5098b90149cf8147601211463347c8a1b3a",
+   "in_manifest": true,
+   "role": "tooling",
+   "epoch": "final",
+   "label": "rom_writer_tooling_w0_a1"
+  },
+  {
+   "path": "phase0_landed/H1/report.json",
+   "sha256": "84a3cb882d12442d346a894df4aabba22be11837b855a02bdd6c2500ff111ddc",
+   "in_manifest": true,
+   "role": "tooling",
+   "epoch": "final",
+   "label": "H1"
+  },
+  {
+   "path": "phase0_landed/H1C1/check_h1c1.json",
+   "sha256": "ca3b7d5ddda8917a5b6eca7915283b38561718ccca7bd56f0f595d65698399ab",
+   "in_manifest": true,
+   "role": "tooling",
+   "epoch": "final",
+   "label": "H1C1/check_h1c1"
+  },
+  {
+   "path": "phase0_landed/H1C2/check_h1c2.json",
+   "sha256": "51bc69ee110a20729a1c464a8dc9227098f5db096209b4f9c1aa82b2e135455b",
+   "in_manifest": true,
+   "role": "tooling",
+   "epoch": "final",
+   "label": "H1C2/check_h1c2"
+  },
+  {
+   "path": "phase0_landed/LX1/check_lx1.json",
+   "sha256": "211abaddffe93df3ab52405449ac495e31ef798acb44e229d174b20b71061570",
+   "in_manifest": true,
+   "role": "tooling",
+   "epoch": "final",
+   "label": "LX1/check_lx1"
+  },
+  {
+   "path": "phase0_landed/LX2/check_lx2.json",
+   "sha256": "ba444ed56bfac598a9e35944b1f1cefca713d578278eead8ef2d25c0054bd6be",
+   "in_manifest": true,
+   "role": "tooling",
+   "epoch": "final",
+   "label": "LX2/check_lx2"
+  },
+  {
+   "path": "phase0_landed/R0/report.json",
+   "sha256": "8e056f09ddf520898f24f79d704195520d5536b474c70d8e40d47349adef2324",
+   "in_manifest": true,
+   "role": "tooling",
+   "epoch": "final",
+   "label": "R0"
+  },
+  {
+   "path": "phase0_landed/R1/report.json",
+   "sha256": "c3c9ea2b38c3a21e122ddb8a02048fc5d67c46a109a4aed244301e720f3105b6",
+   "in_manifest": true,
+   "role": "tooling",
+   "epoch": "final",
+   "label": "R1"
+  },
+  {
+   "path": "phase0_landed/R2/report.json",
+   "sha256": "bf36ac1d73d0bb2e01a6cbd5acd1de9a82c7df55d02614392257b54deccc677a",
+   "in_manifest": true,
+   "role": "tooling",
+   "epoch": "final",
+   "label": "R2"
+  },
+  {
+   "path": "phase0_landed/S1/report.json",
+   "sha256": "472648fc31118d0b06fa0c1c461130ab9c34cf601acba01c66717a0b5c44f86e",
+   "in_manifest": true,
+   "role": "tooling",
+   "epoch": "final",
+   "label": "S1"
+  },
+  {
+   "path": "phase0_landed/S1C1/check_s1c1.json",
+   "sha256": "9d89670e91ad77fc1cdba5052e5de3756158c1cefa91b38cc96efcc03f825f99",
+   "in_manifest": true,
+   "role": "tooling",
+   "epoch": "final",
+   "label": "S1C1/check_s1c1"
+  },
+  {
+   "path": "phase0_landed/S1C2/check_s1c2.json",
+   "sha256": "cc94a25c8b2f435573d295cc19f91d47cd334d06115eb87b164ce12afd62db1c",
+   "in_manifest": true,
+   "role": "tooling",
+   "epoch": "final",
+   "label": "S1C2/check_s1c2"
+  },
+  {
+   "path": "phase0_landed/TF1/confirm_tf1.json",
+   "sha256": "70a49af3cce769f26a85ec5acd9adea45b933df43c8a4da7ef57c2d63d979732",
+   "in_manifest": true,
+   "role": "tooling",
+   "epoch": "final",
+   "label": "TF1/confirm_tf1"
+  },
+  {
+   "path": "phase0_landed/TF2/confirm_tf2.json",
+   "sha256": "82201323733b8e532f1cced336f14f6f5c1db9d0e1697bf5f668c286e2c84f10",
+   "in_manifest": true,
+   "role": "tooling",
+   "epoch": "final",
+   "label": "TF2/confirm_tf2"
+  },
+  {
+   "path": "phase0_landed/TF3/confirm_tf3.json",
+   "sha256": "a8def918a87433efcd2f73d648c01f936ccc963bacbd9ee1a1b3ed1fba18e2ea",
+   "in_manifest": true,
+   "role": "tooling",
+   "epoch": "final",
+   "label": "TF3/confirm_tf3"
+  },
+  {
+   "path": "phase0_landed/TF4/confirm_tf4.json",
+   "sha256": "6534647b4f61ccc1b3397f1fc992b95de89e96368b27e483206431bb58a7e0fa",
+   "in_manifest": true,
+   "role": "tooling",
+   "epoch": "final",
+   "label": "TF4/confirm_tf4"
+  },
+  {
+   "path": "phase0_landed/V1/report.json",
+   "sha256": "c334c000a0d55bcc2afdfcba9a6104451fc4da4223cfc8756427ceb19f96f103",
+   "in_manifest": true,
+   "role": "tooling",
+   "epoch": "final",
+   "label": "V1"
+  },
+  {
+   "path": "phase0_landed/V1C1/check_v1c1.json",
+   "sha256": "66774a9ecd265f6bfd7d15b80733637cad892291fb4e459b9f67beffc669bd4c",
+   "in_manifest": true,
+   "role": "tooling",
+   "epoch": "final",
+   "label": "V1C1/check_v1c1"
+  },
+  {
+   "path": "phase0_landed/V1C2/check_v1c2.json",
+   "sha256": "84cb7de0ad41d9279d63561de38a2576aab43a4369183a1a13a4d6de258477d9",
+   "in_manifest": true,
+   "role": "tooling",
+   "epoch": "final",
+   "label": "V1C2/check_v1c2"
+  },
+  {
+   "path": "review/landed/lens_L1_W1.json",
+   "sha256": "c5a81613f69f238e4d447fa229eec32af24f30808259d69c320d6923492f7151",
+   "in_manifest": true,
+   "role": "lens",
+   "epoch": "writer",
+   "label": "lens_L1_W1",
+   "lane": "L1",
+   "part": "W1"
+  },
+  {
+   "path": "review/landed/lens_L1_W2.json",
+   "sha256": "f1805207f6bb5ce994c5163bb223839f5de3a856013e5e9d165e6bf762df0d8d",
+   "in_manifest": true,
+   "role": "lens",
+   "epoch": "writer",
+   "label": "lens_L1_W2",
+   "lane": "L1",
+   "part": "W2"
+  },
+  {
+   "path": "review/landed/lens_L1_W3.json",
+   "sha256": "c731c28882964ead638624bbb062bc868c6296e740654d472dd8d5773e37b424",
+   "in_manifest": true,
+   "role": "lens",
+   "epoch": "writer",
+   "label": "lens_L1_W3",
+   "lane": "L1",
+   "part": "W3"
+  },
+  {
+   "path": "review/landed/lens_L1_W4.json",
+   "sha256": "08aa7afc9298e9164073f03660e6bae0f6a266f5f772283f21705170f8e38c77",
+   "in_manifest": true,
+   "role": "lens",
+   "epoch": "writer",
+   "label": "lens_L1_W4",
+   "lane": "L1",
+   "part": "W4"
+  },
+  {
+   "path": "review/landed/lens_L1_W5.json",
+   "sha256": "3793bfd8f055a525081f419f4b5321c5008bc40020d3f47db8eebde8772ff517",
+   "in_manifest": true,
+   "role": "lens",
+   "epoch": "writer",
+   "label": "lens_L1_W5",
+   "lane": "L1",
+   "part": "W5"
+  },
+  {
+   "path": "review/landed/lens_L1_W6.json",
+   "sha256": "28c070df9d42d01b144a56000216995ba07de02e9ac4247ea9765ca93308b3a9",
+   "in_manifest": true,
+   "role": "lens",
+   "epoch": "writer",
+   "label": "lens_L1_W6",
+   "lane": "L1",
+   "part": "W6"
+  },
+  {
+   "path": "review/landed/lens_L1_W7.json",
+   "sha256": "26352ea9ec19cc2ccd0d3cfd916aa51f3a79e85c552bce3ce57118c139f0b40d",
+   "in_manifest": true,
+   "role": "lens",
+   "epoch": "writer",
+   "label": "lens_L1_W7",
+   "lane": "L1",
+   "part": "W7"
+  },
+  {
+   "path": "review/landed/lens_L1_W8.json",
+   "sha256": "c3bc27dbb462b28f658325bacd810257afec4c3646af4beabfd207814cc11e10",
+   "in_manifest": true,
+   "role": "lens",
+   "epoch": "writer",
+   "label": "lens_L1_W8",
+   "lane": "L1",
+   "part": "W8"
+  },
+  {
+   "path": "review/landed/lens_L1_W9.json",
+   "sha256": "5035fa1ddbe3a9cc6d96ef648515fcfd32687564d6e37341ecd8c8fbed1e7cb5",
+   "in_manifest": true,
+   "role": "lens",
+   "epoch": "writer",
+   "label": "lens_L1_W9",
+   "lane": "L1",
+   "part": "W9"
+  },
+  {
+   "path": "review/landed/lens_L2_W1.json",
+   "sha256": "d5e50debe8d9062483cddff428ea7f37a6ee293466b8d8f4806fb72e6336ba41",
+   "in_manifest": true,
+   "role": "lens",
+   "epoch": "writer",
+   "label": "lens_L2_W1",
+   "lane": "L2",
+   "part": "W1"
+  },
+  {
+   "path": "review/landed/lens_L2_W2.json",
+   "sha256": "8d77407f79ddbacf8bd0bdafa83e909e6a9b1b6477b929889bfdfa7ef04f7c32",
+   "in_manifest": true,
+   "role": "lens",
+   "epoch": "writer",
+   "label": "lens_L2_W2",
+   "lane": "L2",
+   "part": "W2"
+  },
+  {
+   "path": "review/landed/lens_L2_W3.json",
+   "sha256": "cb6a7e893b1f0838f825467267c63e31cf0efac5cbafab8132585e6457bf6ade",
+   "in_manifest": true,
+   "role": "lens",
+   "epoch": "writer",
+   "label": "lens_L2_W3",
+   "lane": "L2",
+   "part": "W3"
+  },
+  {
+   "path": "review/landed/lens_L2_W4.json",
+   "sha256": "ee702c4e146015a0afd901270fbf7b1840957ddeb2c3076663f7378b88c59e9f",
+   "in_manifest": true,
+   "role": "lens",
+   "epoch": "writer",
+   "label": "lens_L2_W4",
+   "lane": "L2",
+   "part": "W4"
+  },
+  {
+   "path": "review/landed/lens_L2_W5.json",
+   "sha256": "481e94de8f8234e48acfdc6e2c9ab99a2acb0caef81d9b140209a1871c93b43c",
+   "in_manifest": true,
+   "role": "lens",
+   "epoch": "writer",
+   "label": "lens_L2_W5",
+   "lane": "L2",
+   "part": "W5"
+  },
+  {
+   "path": "review/landed/lens_L2_W6.json",
+   "sha256": "3565de49cd9d7aa629c106afa026326772177b0f086417ed44f7fe5128b2e2c6",
+   "in_manifest": true,
+   "role": "lens",
+   "epoch": "writer",
+   "label": "lens_L2_W6",
+   "lane": "L2",
+   "part": "W6"
+  },
+  {
+   "path": "review/landed/lens_L2_W7.json",
+   "sha256": "caee13e93fa9e4094ef9bd2f8df4ea2a58811947512fae671721e7179eafe53d",
+   "in_manifest": true,
+   "role": "lens",
+   "epoch": "writer",
+   "label": "lens_L2_W7",
+   "lane": "L2",
+   "part": "W7"
+  },
+  {
+   "path": "review/landed/lens_L2_W8.json",
+   "sha256": "6f60890e99e18addf681484e2e00dfe219f58521a1f4f5451a615228935a29f6",
+   "in_manifest": true,
+   "role": "lens",
+   "epoch": "writer",
+   "label": "lens_L2_W8",
+   "lane": "L2",
+   "part": "W8"
+  },
+  {
+   "path": "review/landed/lens_L2_W9.json",
+   "sha256": "127b726fa6099b0715fa3d0942cb8a80259148de884af592e02f66d2a7f7217e",
+   "in_manifest": true,
+   "role": "lens",
+   "epoch": "writer",
+   "label": "lens_L2_W9",
+   "lane": "L2",
+   "part": "W9"
+  },
+  {
+   "path": "review/landed/ruling_BB_BOOK.json",
+   "sha256": "11da512765594b4c5b582ae3571cb206637aa6885bcd953a49b938636ff5bd75",
+   "in_manifest": true,
+   "role": "whole_book",
+   "epoch": "final",
+   "label": "ruling_BB_BOOK"
+  },
+  {
+   "path": "review/landed/ruling_BB_BOOK_BQ6_amendment.json",
+   "sha256": "116294aa9a6583eced41ef34d5fa712c5ddb26439dc32469219b8c3c15d63651",
+   "role": "whole_book",
+   "epoch": "final",
+   "label": "ruling_BB_BOOK_BQ6_amendment"
+  },
+  {
+   "path": "review/landed/ruling_PB2_W1.json",
+   "sha256": "37f0611fa139da89ecbea8586f302dff2ceaa8a5da69dd7ea7dc4617a0fac003",
+   "in_manifest": true,
+   "role": "boss",
+   "epoch": "fixup",
+   "label": "ruling_PB2_W1",
+   "part": "W1",
+   "round": "second"
+  },
+  {
+   "path": "review/landed/ruling_PB2_W3.json",
+   "sha256": "c9367d29c2dcf120225dd8fe57ed089080f8109aceb80fac9656015913d526b7",
+   "in_manifest": true,
+   "role": "boss",
+   "epoch": "fixup",
+   "label": "ruling_PB2_W3",
+   "part": "W3",
+   "round": "second"
+  },
+  {
+   "path": "review/landed/ruling_PB2_W9.json",
+   "sha256": "fbdce521335e70cf7469a204c90abb57e5dac54e9ff993cc758611212719c498",
+   "in_manifest": true,
+   "role": "boss",
+   "epoch": "fixup",
+   "label": "ruling_PB2_W9",
+   "part": "W9",
+   "round": "second"
+  },
+  {
+   "path": "review/landed/ruling_PB_W1.json",
+   "sha256": "0309d3cc624e3549d166a6347226b6a56e88ed6b5132717d144af2d0676889ad",
+   "in_manifest": true,
+   "role": "boss",
+   "epoch": "writer",
+   "label": "ruling_PB_W1",
+   "part": "W1",
+   "round": "first"
+  },
+  {
+   "path": "review/landed/ruling_PB_W2.json",
+   "sha256": "5f8b3277e4d9e32df7a25cd55c3944d27540f058e02dc57646c9902c5f1dd872",
+   "in_manifest": true,
+   "role": "boss",
+   "epoch": "writer",
+   "label": "ruling_PB_W2",
+   "part": "W2",
+   "round": "first"
+  },
+  {
+   "path": "review/landed/ruling_PB_W3.json",
+   "sha256": "ae39c6cd2795e3dc603dc4e78d372e389034a2d37e882c0f320186bf2fe9cbc6",
+   "in_manifest": true,
+   "role": "boss",
+   "epoch": "writer",
+   "label": "ruling_PB_W3",
+   "part": "W3",
+   "round": "first"
+  },
+  {
+   "path": "review/landed/ruling_PB_W4.json",
+   "sha256": "13eacbdd8dc3ff4e6ed4ac32e1e37428b5ed95546371962e898c2e22a48f7250",
+   "in_manifest": true,
+   "role": "boss",
+   "epoch": "writer",
+   "label": "ruling_PB_W4",
+   "part": "W4",
+   "round": "first"
+  },
+  {
+   "path": "review/landed/ruling_PB_W5.json",
+   "sha256": "3fe8f4dc20aca676910705a294abd944e4d0c782807af8de999b6f8fc6f3a72c",
+   "in_manifest": true,
+   "role": "boss",
+   "epoch": "writer",
+   "label": "ruling_PB_W5",
+   "part": "W5",
+   "round": "first"
+  },
+  {
+   "path": "review/landed/ruling_PB_W6.json",
+   "sha256": "eda5232b59d0d9a72d779f7ed149789090246cb86c633071a30c17bd0cc99d24",
+   "in_manifest": true,
+   "role": "boss",
+   "epoch": "writer",
+   "label": "ruling_PB_W6",
+   "part": "W6",
+   "round": "first"
+  },
+  {
+   "path": "review/landed/ruling_PB_W7.json",
+   "sha256": "6e9ff0230caf7025c0db61d440595da4ff77c1ce4010f94d1fc1b314d224af5d",
+   "in_manifest": true,
+   "role": "boss",
+   "epoch": "writer",
+   "label": "ruling_PB_W7",
+   "part": "W7",
+   "round": "first"
+  },
+  {
+   "path": "review/landed/ruling_PB_W8.json",
+   "sha256": "e8380c0a9e32bf9bad3c980cf8d212791f9a6b44dec672ce014d8142501fe376",
+   "in_manifest": true,
+   "role": "boss",
+   "epoch": "writer",
+   "label": "ruling_PB_W8",
+   "part": "W8",
+   "round": "first"
+  },
+  {
+   "path": "review/landed/ruling_PB_W9.json",
+   "sha256": "ff7d571de7ba5aa0551f6004c8304b2821aa6d62228fc8dc53f336394b600cd2",
+   "in_manifest": true,
+   "role": "boss",
+   "epoch": "writer",
+   "label": "ruling_PB_W9",
+   "part": "W9",
+   "round": "first"
+  },
+  {
+   "path": "review/landed/ruling_TB_BOOK.json",
+   "sha256": "f204142fba4e8d6fa5291af4c15b1725e16431b7154a694c61fada679724e979",
+   "in_manifest": true,
+   "role": "class",
+   "epoch": "writer",
+   "label": "ruling_TB_BOOK"
+  },
+  {
+   "path": "review/landed/ruling_TB_BOOK_N3_amendment.json",
+   "sha256": "2622a16f75b135355c61f9b48d216fabf638bcf0206bebbab43f9626f0396fe4",
+   "role": "class",
+   "epoch": "final",
+   "label": "ruling_TB_BOOK_N3_amendment"
+  },
+  {
+   "path": "review/landed/ruling_TB_BOOK_NG2_amendment.json",
+   "sha256": "f9819acbdedfcadfd730bdaade2ea0d3ca7841a2c3a2a9595d689e4c48588351",
+   "role": "class",
+   "epoch": "final",
+   "label": "ruling_TB_BOOK_NG2_amendment"
+  },
+  {
+   "path": "review/rom_boss_audit.v1.json",
+   "sha256": "bef420d4d3d0d63d7e2a90b2e6a69bae9211dc4f1e69bb34d897a0ce7c1e954d",
+   "role": "audit",
+   "epoch": "final",
+   "label": "rom_boss_audit.v1"
+  },
+  {
+   "path": "strategy_candidate/strategy_plan_Rom.a1.json",
+   "sha256": "72f674a72730501816396dec925eff7b532812570799e86624d6ac842342d3de",
+   "in_manifest": true,
+   "role": "strategy",
+   "epoch": "final",
+   "label": "strategy_plan_Rom.a1"
+  }
+ ],
+ "linkage_lists": {
+  "lens": [
+   "findings",
+   "rows_checked",
+   "target_answers"
+  ],
+  "boss": [
+   "rulings",
+   "corrections_in_order",
+   "fixup_orders",
+   "target_answers"
+  ],
+  "class": [
+   "class_rulings",
+   "notes_for_part_bosses",
+   "families"
+  ],
+  "whole_book": [
+   "answers",
+   "row_changes_requested",
+   "seams_re_ruled"
+  ],
+  "audit": [
+   "rows"
+  ]
+ },
+ "rules": {
+  "pair_cap": 6,
+  "wide_at": 8,
+  "confidence_points": {
+   "low": 2,
+   "medium_low": 1
+  },
+  "medium_at": 2,
+  "high_at": 4
+ },
+ "vocabulary": {
+  "strip_before_matching": "campaign[- ]end review|(?:the )?fable end[- ]review|end[- ]review|end of the campaign",
+  "campaign": "\\bcampaign\\b|campaign-wide|method record|other books?\\b|every book|books still to c\\w+|later books?\\b|next book|next generation|validator|toolkit|\\bsuite\\b|\\bngram7|\\bschema\\b|all books|\\bharness|receipt|applier|apply_part_ruling|install_supplement|supplement|\\bbriefs\\b|norm_english|negator|final_rows|whole_book_record|whole-book record",
+  "convention": "\\bconvention|\\bclass(?:es)?\\b|\\brules?\\b|\\bpolicy\\b|\\bstrategy\\b|\\u00a7|\\bsections? \\d|class T\\b|\\btier (?:sweep|grammar|form)|T-mix|\\bC\\d+-R\\d|\\bfamil(?:y|ies)\\b|vocabulary|every row|all rows|each row|\\bcorpus\\b|whole book|book-wide|for the book|across the book|across parts|\\binventory\\b|unit_type|\\btyped\\b|literature_type_guess|\\bnumbering\\b|\\bregister\\b|\\blabels?\\b|calibrat|\\bscale\\b|morpholog|\\bparsing\\b|lexical layer|\\bbracket|every part|\\bhabit|entry form|\\bgrades?\\b|\\bspine\\b|device[- ]onset|device famil",
+  "witness_limit": "single[- ]witness|\\bUNAVAILABLE\\b|not testable|NOT_TESTABLE|no (?:second|third|other) witness|in no staged|no staged (?:witness|file|source)|not staged|is staged|outside the (?:pinned|staged)|neither witness|witness(?:es)? (?:do|does) not|SBLGNT prints no|absent (?:from|in) SBL",
+  "field_words": {
+   "unit_type": "\\bunit_type\\b|\\btyped\\b|\\btype\\b",
+   "confidence": "\\bconfidence\\b|medium_low|\\bmedium\\b|\\bhigh\\b|calibrat|\\bscale\\b"
+  }
+ },
+ "treatment_ruling": {
+  "path": "review/landed/ruling_BB_BOOK.json",
+  "list": "answers",
+  "key": "question_id",
+  "id": "BQ2",
+  "field": "ruling",
+  "unlike_from": "Cases where like rows are treated differently with no stated reason:",
+  "distinct_from": "Not unlike cases:",
+  "end": "None of (a) to (c)",
+  "calibration_sentence": "is not calibrated alike between writers",
+  "calibration_field": "confidence"
+ },
+ "named_divergences": [
+  {
+   "matter": "disclosure_that_the_secondary_witness_lacks_14:26",
+   "verdict": "inconsistency_carried_to_the_end_review",
+   "basis": "one_row_cites_the_verse_without_the_disclosure_and_the_other_makes_it",
+   "source": "routed:ROM-FE-BB-06",
+   "anchors": [
+    "without saying SBLGNT prints no such verse; W8-005 says it"
+   ],
+   "pairs": [
+    [
+     "W8-005",
+     "W8-007"
+    ]
+   ]
+  },
+  {
+   "matter": "how_an_unstaged_scriptural_source_is_stated",
+   "verdict": "inconsistency_carried_to_the_end_review",
+   "basis": "two_rows_presuppose_a_source_that_two_others_state_as_an_open_question",
+   "source": "routed:ROM-FE-BB-07",
+   "anchors": [
+    "W1-008 and W7-006 show the form that states the question openly"
+   ],
+   "pairs": [
+    [
+     "W1-008",
+     "W5-009"
+    ],
+    [
+     "W1-008",
+     "W6-004"
+    ],
+    [
+     "W5-009",
+     "W7-006"
+    ],
+    [
+     "W6-004",
+     "W7-006"
+    ]
+   ]
+  },
+  {
+   "matter": "basis_on_which_the_conditional_series_is_counted",
+   "verdict": "inconsistency_carried_to_the_end_review",
+   "basis": "the_two_rows_count_one_series_on_two_bases",
+   "source": "routed:ROM-FE-PB2-W3-02",
+   "anchors": [
+    "the two rows should count on one stated basis"
+   ],
+   "pairs": [
+    [
+     "W3-009",
+     "W3-010"
+    ]
+   ]
+  },
+  {
+   "matter": "plan_grade_of_the_shared_seam_stated_on_one_side_only",
+   "verdict": "inconsistency_carried_to_the_end_review",
+   "basis": "a_difference_of_completeness_that_the_whole_book_ruling_names_and_calls_no_contradiction",
+   "source": "ruling_BB_BOOK:BQ1",
+   "path": "review/landed/ruling_BB_BOOK.json",
+   "list": "answers",
+   "key": "question_id",
+   "id": "BQ1",
+   "anchors": [
+    "The plan grade is stated by one side only at 3:31/4:1 (W3-001), 11:32/11:33 (W6-012) and 13:14/14:1 (W8-001)"
+   ],
+   "pairs": [
+    [
+     "W2-008",
+     "W3-001"
+    ],
+    [
+     "W6-012",
+     "W7-001"
+    ],
+    [
+     "W7-009",
+     "W8-001"
+    ]
+   ]
+  },
+  {
+   "matter": "secondary_witness_reading_at_4:1_disclosed_on_one_side_only",
+   "verdict": "inconsistency_carried_to_the_end_review",
+   "basis": "a_difference_of_completeness_that_the_whole_book_ruling_names_and_calls_no_contradiction",
+   "source": "ruling_BB_BOOK:BQ1",
+   "path": "review/landed/ruling_BB_BOOK.json",
+   "list": "answers",
+   "key": "question_id",
+   "id": "BQ1",
+   "anchors": [
+    "says nothing of SBLGNT there",
+    "W3-001, discloses it"
+   ],
+   "pairs": [
+    [
+     "W2-008",
+     "W3-001"
+    ]
+   ]
+  },
+  {
+   "matter": "pronoun_census_at_the_shared_seam_given_on_one_side_only",
+   "verdict": "inconsistency_carried_to_the_end_review",
+   "basis": "a_difference_of_completeness_that_the_whole_book_ruling_names_and_calls_no_contradiction",
+   "source": "ruling_BB_BOOK:BQ1",
+   "path": "review/landed/ruling_BB_BOOK.json",
+   "list": "answers",
+   "key": "question_id",
+   "id": "BQ1",
+   "anchors": [
+    "Only W1-009 gives the pronoun census at 2:16/2:17"
+   ],
+   "pairs": [
+    [
+     "W1-009",
+     "W2-001"
+    ]
+   ]
+  }
+ ],
+ "prose": {
+  "min_sentence": 40,
+  "reason_limit": 2,
+  "reason_fields": [
+   [
+    "boundary_rationale",
+    9
+   ],
+   [
+    "strongest_rejected_alternative",
+    0
+   ],
+   [
+    "device_notes",
+    2
+   ]
+  ],
+  "rival_field": "strongest_rejected_alternative",
+  "rival_prefix": "Recorded alternative: ",
+  "rival_remark_prefix": "On the recorded alternative: ",
+  "rival_pattern": "(?:rejected: |also rejected: |\\([a-z]\\) |second rival[:,]? |rival(?: [a-z])?: |at row level the rival is )*(?:an? (?:row |second |row-level )*(?:seam|rival|split|onset|edge|unit)|no seam|one (?:row|unit)|joining|merging|attaching|moving|carry|rows? \\d|the (?:rival|seam|rows))",
+  "frontier_fields": [
+   [
+    "strongest_rejected_alternative",
+    "Rival reading on record: "
+   ],
+   [
+    "boundary_rationale",
+    "Boundary reasoning on record: "
+   ]
+  ],
+  "sentence_splits": [
+   "(?<=\\.)\\s+(?=[A-Z0-9(])",
+   "(?<=[.;])\\s+"
+  ],
+  "ignore_case": [
+   "process",
+   "boilerplate"
+  ],
+  "filters": {
+   "witness_script": "[Ͱ-Ͽἀ-῿⸀-⸍]",
+   "quotation": "[\"“”]|(?<!\\w)['‘](?=\\w)[^'’]*['’](?!\\w)",
+   "internal_code": "\\bW\\d\\b|\\bW\\d+-\\d+|\\b(?:PB|TB|BB|OW|FX|L\\d)-|\\b[CGTS]\\d{1,2}(?:-\\w+)?\\b|\\bBQ\\d|\\.(?:jsonl?|md|txt|py)\\b|\\b(?!medium_low\\b)[A-Za-z]+_\\w+",
+   "process": "\\blanes?\\b|\\bfable\\b|\\bbuilder\\b|the review's|the writer had|fix-?up|\\blens\\b|\\bscript\\b|validator|\\bboss\\b|queued|\\bbrief\\b|this part\\b",
+   "boilerplate": "attribution terms|pilcrow|sign verse|difference verse|sign site|web start|words-of-jesus|translation format|mark set|mark layers|bare location|licence|robinson-pierpont|unlicense|cc by|world english bible"
+  },
+  "reason_ranks": [
+   "medium_low|\\bheld at\\b|held below|caps? (?:this|the) row|weaker (?:edge|seam)|expected to yield|\\bconfidence\\b",
+   "^against|\\bweakens?\\b|nearest rival|\\brival (?:stays|is|remains)|contested|stays live|not decided|undecided|uncertain",
+   "\\blink(?:s|ed)?\\b|across (?:the|this|that|it)\\b|runs on|returns at|\\bthough\\b",
+   "INFERRED"
+  ]
+ },
+ "checker": {
+  "own_row_id": "(?:^|[^\\w-])W([1-9])-(\\d{3})(?=\\D|$)",
+  "own_convention_words": "convention|\\bclass\\b|\\brule\\b|\\bpolicy\\b|unit_type|famil",
+  "own_bad_code": "\\bW\\d+-\\d+\\b|\\bOW-\\d+|\\.json|\\bC\\d+-R\\d|\\blane\\b",
+  "own_bad_quote": "[\"“”]"
+ }
+}

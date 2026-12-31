@@ -1,0 +1,807 @@
+{
+ "attempt_id": "rom_review_l1_w3_a1",
+ "execution_id": "rom_review_l1_w3_a1#e1",
+ "book": "Rom",
+ "lane": "L1",
+ "part": "W3",
+ "model_ordered": "claude-opus-5-5",
+ "rows_file": {
+  "path": "Rom/writer/W3_rows.jsonl",
+  "sha256": "9d05290fcd6032eeb0add8978e37e1172965ea83549c2103f66d7e23d988d92f"
+ },
+ "rows_reviewed": [
+  "W3-001",
+  "W3-002",
+  "W3-003",
+  "W3-004",
+  "W3-005",
+  "W3-006",
+  "W3-007",
+  "W3-008",
+  "W3-009",
+  "W3-010",
+  "W3-011",
+  "W3-012",
+  "W3-013",
+  "W3-014",
+  "W3-015"
+ ],
+ "findings": [
+  {
+   "id": "L1-W3-001",
+   "row_id": "W3-012",
+   "field": "boundary_rationale",
+   "kind": "DEFECT",
+   "tier": "row",
+   "evidence": [
+    "strategy_plan_Rom.json cal_no_onset.verses_web holds 5:18 (my script audit2.py: in-range list 4:1, 4:16, 5:12, 5:18, 6:1, 6:3, 6:15)",
+    "rom_device_inventory.json formulae.ara_oun (family INFERENTIAL) verses_rp includes Rom.5.18; RP rp:Rom.5.18 \"Ἄρα οὖν\"",
+    "§10 C1 and the §2 device-onset decision: an INFERENTIAL opens a ROW only when the row before has closed (me genoito answer, citation end, doxology, amen, benediction, addressee change); RP 5:17 ends rp:Rom.5.17 \"διὰ τοῦ ἑνὸς Ἰησοῦ χριστοῦ.\" with none of these, and no inventory family of those kinds hits 5:17 (audit.py family list in range: none at 5:17)",
+    "The row itself states that no C1-list closure stands before 5:18, then says the onset 'rests on the plan's own seam'; the brief's PART_FACTS list the internal parent seams as 4:25/5:1, 5:11/5:12 and 5:21/6:1 only, so 5:17/5:18 is no plan seam and that clause is false for this row (it is the parent-seam wording also used at W3-010 and W3-013)",
+    "§2: an INFERENTIAL transition is tested as a conclusion of the preceding row first, and ara oun is 'a conclusion at its own verse more often than an onset'; the row concedes 5:18 concludes the comparison begun at 5:12",
+    "The part validator and the suite pass this row GREEN: the C1 phrase test is met by the negated list ('no me genoito answer, citation end, ...'), so a GREEN here is form only",
+    "Wording, same sentence: 'near side' names 5:18 in the row's first sentence and the verse before the seam in the C1 sentence"
+   ],
+   "exact_correction": null,
+   "no_correction_reason": "The remedy moves a seam: either 5:15-5:21 (or 5:12-5:21) becomes one row so that 5:18 opens none, or the BOSS rules that the target's 'comparison resumes at 5:18' licenses a non-C1 row onset; both need a ruling and new prose, not a string swap."
+  },
+  {
+   "id": "L1-W3-002",
+   "row_id": "W3-015",
+   "field": "strongest_rejected_alternative",
+   "kind": "DEFECT",
+   "tier": "tier",
+   "evidence": [
+    "RP 6:3 opens rp:Rom.6.3 \"Ἢ ἀγνοεῖτε\", a second person plural verb (INFERRED label), so a second person plural stands in P12 before 6:11",
+    "my script audit.py swept 6:1-6:14 for second person plural pronouns and endings: the pronoun first stands at 6:11 (rp:Rom.6.11 \"Οὕτως καὶ ὑμεῖς\"), matching the row's own rationale, which says 'pronouns'",
+    "the MEASURED claim 'the second person plural begins at 6:11' covers the person, which the measurement (pronouns) does not reach"
+   ],
+   "exact_correction": {
+    "field": "strongest_rejected_alternative",
+    "old": "the second person plural begins at 6:11, not 6:12 (MEASURED)",
+    "new": "the second person plural pronoun first stands at 6:11, not 6:12 (MEASURED)"
+   }
+  },
+  {
+   "id": "L1-W3-003",
+   "row_id": "W3-014",
+   "field": "boundary_rationale",
+   "kind": "CONCERN",
+   "tier": "row",
+   "evidence": [
+    "RP rp:Rom.6.3 \"Ἢ ἀγνοεῖτε\" addresses the readers in the second person plural at 6:3, inside P12 and before this row",
+    "the close 6:10/6:11 is argued as a turn to the second person plural; on the bytes 6:11 is a return to that person with its first pronoun, not a first address, so the far-side signal is weaker than stated",
+    "§6 granularity: a row closes on a closure or a change of voice, addressee or subject; the addressee here is unchanged from 6:3"
+   ],
+   "exact_correction": {
+    "field": "boundary_rationale",
+    "old": "Far side: 6:11 turns to the second person plural with",
+    "new": "Far side: 6:11 turns to the second person plural, already used in the verb of rp:Rom.6.3 \"Ἢ ἀγνοεῖτε\", so the turn is a return to the readers and no first address (INFERRED), with"
+   }
+  },
+  {
+   "id": "L1-W3-004",
+   "row_id": "W3-015",
+   "field": "boundary_rationale",
+   "kind": "CONCERN",
+   "tier": "row",
+   "evidence": [
+    "RP rp:Rom.6.11 \"λογίζεσθε\": the present middle-passive second person plural has one form for imperative and indicative (INFERRED, grammatical label; no morphology layer staged)",
+    "the row's onset warrant and its unit_type paraenesis both lean on reading 6:11 as an imperative; the unambiguous imperatives of the row stand at 6:12-6:13 (rp:Rom.6.12 \"Μὴ οὖν βασιλευέτω\"; rp:Rom.6.13 \"ἀλλὰ παραστήσατε ἑαυτοὺς\")",
+    "the ambiguity bears on the rival seam 6:11/6:12 the row itself records"
+   ],
+   "exact_correction": {
+    "field": "boundary_rationale",
+    "old": "with a second person plural imperative (EXTRACTED) [sliced; mood label (INFERRED)]",
+    "new": "with a second person plural verb read here as imperative, though the same form serves the indicative (INFERRED) [sliced (EXTRACTED)]"
+   }
+  },
+  {
+   "id": "L1-W3-005",
+   "row_id": "W3-015",
+   "field": "boundary_rationale",
+   "kind": "CONCERN",
+   "tier": "row",
+   "evidence": [
+    "rp:Rom.6.14 \"ὑπὸ νόμον, ἀλλ’ ὑπὸ χάριν\" closes 6:14 and rp:Rom.6.15 \"ὑπὸ νόμον, ἀλλ’ ὑπὸ χάριν\" stands in the 6:15 question: the same bytes (audit.py MINE check, both True)",
+    "6:15 is an RP/SBLGNT difference verse (pmarks_Rom.json rp_sbl_differences) and SBLGNT reads sbl:Rom.6.15 \"ὑπὸ νόμον ἀλλὰ ὑπὸ χάριν\"",
+    "the far-side row W4-001 (read-only context in the brief) weighs this repetition against the 6:14/6:15 seam; this row's close names only the question formula and its me genoito, so the near side of its own close omits a link that counts against the seam (OW-3 both-sides test)"
+   ],
+   "exact_correction": {
+    "field": "boundary_rationale",
+    "old": "(EXTRACTED); the plan sets the parent seam 6:14/6:15 there",
+    "new": "(EXTRACTED); the 6:15 question repeats the closing antithesis of 6:14, rp:Rom.6.15 \"ὑπὸ νόμον, ἀλλ’ ὑπὸ χάριν\" where SBLGNT reads sbl:Rom.6.15 \"ὑπὸ νόμον ἀλλὰ ὑπὸ χάριν\" (EXTRACTED) [sliced], a word link that counts against the seam (INFERRED); the plan sets the parent seam 6:14/6:15 there"
+   }
+  },
+  {
+   "id": "L1-W3-006",
+   "row_id": "W3-005",
+   "field": "boundary_rationale",
+   "kind": "CONCERN",
+   "tier": "row",
+   "evidence": [
+    "rp:Rom.4.17 \"Πατέρα πολλῶν ἐθνῶν\" (the quotation inside the CITATION kathos_gegraptai at 4:17) and rp:Rom.4.18 \"πατέρα πολλῶν ἐθνῶν\" (the purpose clause of 4:18): the same three words on the skeleton, differing only in the capital (audit.py MINE check)",
+    "neither W3-004 (close 4:17) nor W3-005 (onset 4:18) names this repetition; both name only the relative pronoun as the link across 4:17/4:18",
+    "§2 ruling 2: a citation stays in the row of the argument it serves; 4:18 applies the 4:17 quotation to Abraham's hope, which bears on where that citation's argument ends"
+   ],
+   "exact_correction": {
+    "field": "boundary_rationale",
+    "old": "The onset is a relative clause and therefore weak (INFERRED).",
+    "new": "The onset is a relative clause and therefore weak (INFERRED). The purpose clause of 4:18 repeats the words of the 4:17 quotation, rp:Rom.4.18 \"πατέρα πολλῶν ἐθνῶν\" beside rp:Rom.4.17 \"Πατέρα πολλῶν ἐθνῶν\" (EXTRACTED) [sliced], a word link across the seam that counts against it (INFERRED)."
+   }
+  },
+  {
+   "id": "L1-W3-007",
+   "row_id": "W3-001",
+   "field": "boundary_rationale",
+   "kind": "CONCERN",
+   "tier": "row",
+   "evidence": [
+    "RP 4:3 quotes rp:Rom.4.3 \"Ἐπίστευσεν δὲ Ἀβραὰμ τῷ θεῷ, καὶ ἐλογίσθη αὐτῷ εἰς δικαιοσύνην.\"",
+    "RP 4:4 rp:Rom.4.4 \"οὐ λογίζεται κατὰ χάριν\" and 4:5 rp:Rom.4.5 \"λογίζεται ἡ πίστις αὐτοῦ εἰς δικαιοσύνην.\" expound the reckoning verb and the faith-to-righteousness wording of that quotation",
+    "§2 ruling 2 and §6: a citation stays in the row of the argument it serves; the seam 4:3/4:4 puts the 4:3 quotation in W3-001 and its exposition in W3-002 (typed scriptural_exposition of a text outside its own span)",
+    "the row defends the cut only by the smallest-unit rule and calls its own close weak (INFERRED); it records the 4:1-4:8 merge as its main rival, so the conflict with ruling 2 is open for the BOSS"
+   ],
+   "exact_correction": null,
+   "no_correction_reason": "The remedy moves a seam (a merge 4:1-4:5 or 4:1-4:8, or a ruling that 4:3 serves the question of 4:1 rather than 4:4-4:5); that needs a BOSS decision and new prose."
+  },
+  {
+   "id": "L1-W3-008",
+   "row_id": "W3-010",
+   "field": "boundary_rationale",
+   "kind": "CONCERN",
+   "tier": "row",
+   "evidence": [
+    "the brief's target for 5:1-21: 'the writer weighs whether a parenthesis runs 5:13-14 or 5:13-17'",
+    "the rationale states that 5:14 rp:Rom.5.14 \"ὅς ἐστιν τύπος τοῦ μέλλοντος.\" 'closes the parenthesis', which takes the shorter extent as fact, while the row's device_notes and strongest_rejected_alternative say both extents are live and not decided",
+    "§8 rule 4 (contested extents: state the rivals, decide nothing that cannot be measured); the row's seam at 5:14/5:15 must stand on one extent, but the rationale should say which and that it is a choice"
+   ],
+   "exact_correction": {
+    "field": "boundary_rationale",
+    "old": "which closes the parenthesis by naming Adam as type (INFERRED)",
+    "new": "which closes the parenthesis on its shorter extent, 5:13-5:14, by naming Adam as type, the longer extent to 5:17 staying live (INFERRED)"
+   }
+  },
+  {
+   "id": "L1-W3-009",
+   "row_id": "W3-010",
+   "field": "device_notes",
+   "kind": "CONCERN",
+   "tier": "tier",
+   "evidence": [
+    "§8 rule 8: the tier word qualifies the claim it follows; '(UNAVAILABLE)' here follows 'the readings are attributed, not adjudicated', a statement of the row's own practice, not of missing evidence",
+    "§8 rule 7 lists 5:12 among the divided readings to be attributed to their traditions; the row attributes the relative reading to the Latin interpretive tradition (ASSUMED) and the causal reading only to 'some traditions', so one side carries no named tradition",
+    "RP 5:12 phrase rp:Rom.5.12 \"ἐφ’ ᾧ\" is quoted correctly (byte-found)"
+   ],
+   "exact_correction": {
+    "field": "device_notes",
+    "old": "no reception source is staged and the readings are attributed, not adjudicated (UNAVAILABLE)",
+    "new": "no reception source is staged (UNAVAILABLE), and the readings are reported, not adjudicated (INFERRED)"
+   }
+  },
+  {
+   "id": "L1-W3-010",
+   "row_id": "W3-010",
+   "field": "boundary_rationale",
+   "kind": "CONCERN",
+   "tier": "wording",
+   "evidence": [
+    "the rationale's first sentence uses 'near side' for 5:12, the row's own opening verse, and its evidence refs tag rp:Rom.5.11 as [WARRANT-onset:far]",
+    "the C1 sentence then says no listed closure 'stands on the near side of this seam', meaning 5:11; one word names opposite sides of one seam in one field",
+    "§5 and §2 of the strategy use 'near side' for the verse before a seam, so a reader of the C1 sentence and a reader of the tags take different verses"
+   ],
+   "exact_correction": {
+    "field": "boundary_rationale",
+    "old": "stands on the near side of this seam",
+    "new": "stands at the verse before this seam"
+   }
+  },
+  {
+   "id": "L1-W3-011",
+   "row_id": "W3-013",
+   "field": "boundary_rationale",
+   "kind": "CONCERN",
+   "tier": "wording",
+   "evidence": [
+    "the rationale's first sentence uses 'near side' for 6:1 and tags rp:Rom.5.21 as [WARRANT-onset:far]; its C1 sentence uses 'near side of this seam' for 5:21",
+    "same inversion as at W3-010; it bears on reading the C1 disclosure at a parent seam the plan grades A"
+   ],
+   "exact_correction": {
+    "field": "boundary_rationale",
+    "old": "stands on the near side of this seam",
+    "new": "stands at the verse before this seam"
+   }
+  }
+ ],
+ "rows_checked": [
+  {
+   "row_id": "W3-001",
+   "checks": [
+    {
+     "step": "1 seam from both sides (OW-3)",
+     "result": "4:1 opens with ti_oun_eroumen (DIATRIBE_QUESTION; inventory verses_rp Rom.4.1) after the me_genoito answer at 3:31 (inventory verses_rp Rom.3.31): C1 met at cal_no_onset verse 4:1; the W2 context row W2-008 closes on the same 3:31 answer and records the same 3:30/3:31 rival, so both sides agree. Close 4:3/4:4: near side the 4:3 quotation answers the question in its own verse; far side 4:4 carries no device and glosses the quoted verb, which the row calls a weak close"
+    },
+    {
+     "step": "2 devices",
+     "result": "inventory confirms ti_oun_eroumen at 4:1, legei_he_graphe (CITATION) at 4:3 and ti_gar at 4:3 (no family; the §2 sweep question list holds 4:3); no device in 4:1-4:4 goes unweighed"
+    },
+    {
+     "step": "3 voice extent",
+     "result": "4:1-4:2 put in the first person plural and answered in the writer's voice; no interlocutor extent claimed; no WEB mark used as evidence (C3 scan clean)"
+    },
+    {
+     "step": "4 citations and catenae",
+     "result": "the 4:3 citation is kept with the question it answers, but the exposition of its verb at 4:4-4:5 falls in W3-002 (finding L1-W3-007); no C4 catena in 4:1-6:14"
+    },
+    {
+     "step": "5 parents, typing, granularity, confidence",
+     "result": "inside P09 (4:1-4:25, seam A); diatribe_exchange is in the §6 list; 3 verses; medium_low matches the admitted weak close; C10 not engaged (no C seam in W3)"
+    },
+    {
+     "step": "6 disputed passages and reception",
+     "result": "no verse of 14:24-26 or 16:25; no §8 rule-7 reading at stake in 4:1-4:3"
+    },
+    {
+     "step": "7 quotations, tiers, unquoted runs",
+     "result": "10 tagged Greek quotes byte-found; sign 4:1, 4:2 and difference 4:1, 4:2 listed as pmarks_Rom.json holds them; tier word after each claim; suite ngram7 and citation_sweep GREEN"
+    }
+   ]
+  },
+  {
+   "row_id": "W3-002",
+   "checks": [
+    {
+     "step": "1 seam from both sides (OW-3)",
+     "result": "onset 4:4 carries no device and is not a cal_no_onset verse; its near side 4:3 ends a CITATION (a citation end); close 4:8/4:9: the David beatitudes end at 4:8 and 4:9 resumes their noun with oun in a new question, which the row names"
+    },
+    {
+     "step": "2 devices",
+     "result": "inventory confirms david_legei (CITATION) at 4:6; no other family hits 4:4-4:8"
+    },
+    {
+     "step": "3 voice extent",
+     "result": "quotation extent 4:7-4:8 taken from the 4:6 formula and the return of the writer's question at 4:9, not from WEB marks"
+    },
+    {
+     "step": "4 citations and catenae",
+     "result": "the 4:6-4:8 citation stays with the gloss of 4:4-4:5 it serves; the 4:3 text this row expounds is in W3-001 (finding L1-W3-007)"
+    },
+    {
+     "step": "5 parents, typing, granularity, confidence",
+     "result": "inside P09; scriptural_exposition is in §6; 5 verses; medium_low fits two weak seams"
+    },
+    {
+     "step": "6 disputed passages and reception",
+     "result": "no disputed passage; no rule-7 reading"
+    },
+    {
+     "step": "7 quotations, tiers, unquoted runs",
+     "result": "8 tagged Greek quotes byte-found; sign and difference 4:8 listed as pmarks holds them; no pilcrow at 4:4-4:9 (pmarks: none)"
+    }
+   ]
+  },
+  {
+   "row_id": "W3-003",
+   "checks": [
+    {
+     "step": "1 seam from both sides (OW-3)",
+     "result": "onset 4:9: no family hits 4:9 (inventory) and it is not a cal_no_onset verse; demonstrative with oun resumes the beatitude noun of 4:6; near side 4:8 ends a citation. Close 4:12/4:13: the gar of 4:13 is weighed against the seam, and the promise stem first stands at 4:13 in chapter 4 as the row says"
+    },
+    {
+     "step": "2 devices",
+     "result": "4:10 is a §2 sweep question form answered in the same verse; jn_semeion (a john_control formula, no Romans family) hits 4:11 and bears on no seam"
+    },
+    {
+     "step": "3 voice extent",
+     "result": "questions of 4:9-4:10 put and answered in the writer's voice; no extent contested"
+    },
+    {
+     "step": "4 citations and catenae",
+     "result": "4:9 restates the 4:3 quotation inside the argument; no catena"
+    },
+    {
+     "step": "5 parents, typing, granularity, confidence",
+     "result": "inside P09; scriptural_exposition; 4 verses; medium with non-device seams on both sides, no C seam"
+    },
+    {
+     "step": "6 disputed passages and reception",
+     "result": "no disputed passage; no rule-7 reading"
+    },
+    {
+     "step": "7 quotations, tiers, unquoted runs",
+     "result": "11 tagged Greek quotes byte-found; signs 4:9, 4:11, 4:12 and differences 4:9, 4:11, 4:12 as pmarks holds them"
+    }
+   ]
+  },
+  {
+   "row_id": "W3-004",
+   "checks": [
+    {
+     "step": "1 seam from both sides (OW-3)",
+     "result": "onset 4:13 (negated gar clause; not cal_no_onset) after 4:12; close 4:17/4:18: kathos_gegraptai at 4:17 ends a citation; the far-side relative pronoun of 4:18 is weighed against the seam, but the repetition of the quotation's words at 4:18 is not (finding L1-W3-006, on W3-005)"
+    },
+    {
+     "step": "2 devices",
+     "result": "dia_touto (INFERENTIAL) at 4:16, a cal_no_onset verse, is tested first as a conclusion and opens no row, as §2 asks; kathos_gegraptai (CITATION) at 4:17 confirmed in the inventory"
+    },
+    {
+     "step": "3 voice extent",
+     "result": "no contested voice extent; the quotation of 4:17 inside the relative clause of 4:16 is read from syntax, not punctuation"
+    },
+    {
+     "step": "4 citations and catenae",
+     "result": "4:17 citation kept with the argument of 4:16 it serves; the 4:18 formula is the sweep's (not a family), carried to the next row"
+    },
+    {
+     "step": "5 parents, typing, granularity, confidence",
+     "result": "inside P09; scriptural_exposition; 5 verses; medium_low"
+    },
+    {
+     "step": "6 disputed passages and reception",
+     "result": "no disputed passage; no rule-7 reading"
+    },
+    {
+     "step": "7 quotations, tiers, unquoted runs",
+     "result": "9 tagged Greek quotes byte-found; signs 4:13, 4:15 and differences 4:13, 4:15 as pmarks holds them"
+    }
+   ]
+  },
+  {
+   "row_id": "W3-005",
+   "checks": [
+    {
+     "step": "1 seam from both sides (OW-3)",
+     "result": "onset 4:18 (relative pronoun; not cal_no_onset) after the 4:17 citation end; the repetition of the 4:17 quotation at 4:18 goes unweighed (finding L1-W3-006). Close 4:22/4:23: dio (non-family inferential, §2 a2 list) tested first as a conclusion; 4:23 moves the reference to the readers"
+    },
+    {
+     "step": "2 devices",
+     "result": "kata_to_eiremenon at 4:18 is on the §2 sweep citation list, not a family, as the row says; no family hits 4:18-4:22 (inventory)"
+    },
+    {
+     "step": "3 voice extent",
+     "result": "no contested extent"
+    },
+    {
+     "step": "4 citations and catenae",
+     "result": "the 4:18 citation stays with the hope portrait it serves; 4:22 repeats the 4:3 wording as conclusion"
+    },
+    {
+     "step": "5 parents, typing, granularity, confidence",
+     "result": "inside P09; scriptural_exposition; 5 verses; medium_low"
+    },
+    {
+     "step": "6 disputed passages and reception",
+     "result": "no disputed passage; no rule-7 reading"
+    },
+    {
+     "step": "7 quotations, tiers, unquoted runs",
+     "result": "10 tagged Greek quotes byte-found; signs 4:19, 4:22 and differences 4:19, 4:20, 4:22 as pmarks holds them"
+    }
+   ]
+  },
+  {
+   "row_id": "W3-006",
+   "checks": [
+    {
+     "step": "1 seam from both sides (OW-3)",
+     "result": "onset 4:23 (contrast clause, non-device) after the dio conclusion of 4:22; close at the parent seam 4:25/5:1 (grade B) weighed from both sides, the justification word link counted against it"
+    },
+    {
+     "step": "2 devices",
+     "result": "no family hits 4:23-4:25 (inventory); the 4:25 confessional formula is REPORTED from §5, not an inventory family, and the row tiers it so"
+    },
+    {
+     "step": "3 voice extent",
+     "result": "no contested extent"
+    },
+    {
+     "step": "4 citations and catenae",
+     "result": "no citation; 4:23 speaks of the writing of 4:3 without a formula"
+    },
+    {
+     "step": "5 parents, typing, granularity, confidence",
+     "result": "P09 ends at 4:25 and the row does not cross 4:25/5:1; argument; 3 verses; medium on a B seam (no cap)"
+    },
+    {
+     "step": "6 disputed passages and reception",
+     "result": "the 5:1 macro hinge is disclosed and left to Fable per §1; the 4:25 reception note decides nothing"
+    },
+    {
+     "step": "7 quotations, tiers, unquoted runs",
+     "result": "5 tagged Greek quotes byte-found; no sign or difference verse in 4:23-4:25 (pmarks)"
+    }
+   ]
+  },
+  {
+   "row_id": "W3-007",
+   "checks": [
+    {
+     "step": "1 seam from both sides (OW-3)",
+     "result": "onset 5:1 at the B parent seam (no device) after the 4:25 formula; close 5:5/5:6: the gar of 5:6 is weighed; the love stem also links 5:5 and 5:8 across this seam (my audit.py: the stem in 5:1-5:11 stands at 5:5 and 5:8 only), and W3-008 weighs that tie, so the seam's two sides are reported between the two rows"
+    },
+    {
+     "step": "2 devices",
+     "result": "ou_monon_de (OU_MONON_DE, role evidence) at 5:3 used as interior texture, never as an onset, as §2 requires"
+    },
+    {
+     "step": "3 voice extent",
+     "result": "no contested extent"
+    },
+    {
+     "step": "4 citations and catenae",
+     "result": "no citation"
+    },
+    {
+     "step": "5 parents, typing, granularity, confidence",
+     "result": "inside P10 (grade B); argument; 5 verses; medium"
+    },
+    {
+     "step": "6 disputed passages and reception",
+     "result": "5:1 is a sign site and not a difference verse (pmarks); the indicative-or-hortatory question is kept as metadata, as the target asks"
+    },
+    {
+     "step": "7 quotations, tiers, unquoted runs",
+     "result": "3 tagged Greek quotes byte-found; signs 5:1, 5:3 listed; no difference verse (pmarks)"
+    }
+   ]
+  },
+  {
+   "row_id": "W3-008",
+   "checks": [
+    {
+     "step": "1 seam from both sides (OW-3)",
+     "result": "onset 5:6 (gar) with its link to 5:5 weighed; close 5:8/5:9: 5:9 is not a family hit or cal_no_onset verse; the row reads its a fortiori form as a new step"
+    },
+    {
+     "step": "2 devices",
+     "result": "no family hits 5:6-5:8; RP 5:6 and 5:8 both end on the same aorist, as the row's MEASURED claim says"
+    },
+    {
+     "step": "3 voice extent",
+     "result": "no contested extent"
+    },
+    {
+     "step": "4 citations and catenae",
+     "result": "no citation"
+    },
+    {
+     "step": "5 parents, typing, granularity, confidence",
+     "result": "inside P10; argument; 3 verses; medium_low"
+    },
+    {
+     "step": "6 disputed passages and reception",
+     "result": "no disputed passage; no rule-7 reading"
+    },
+    {
+     "step": "7 quotations, tiers, unquoted runs",
+     "result": "6 tagged Greek quotes byte-found; sign and difference 5:6 listed (pmarks)"
+    }
+   ]
+  },
+  {
+   "row_id": "W3-009",
+   "checks": [
+    {
+     "step": "1 seam from both sides (OW-3)",
+     "result": "onset 5:9 after the 5:8 frame; close at the A parent seam 5:11/5:12: near side ou_monon_de at 5:11, far side dia_touto at 5:12, RP pilcrow at 5:12 reported as informing only"
+    },
+    {
+     "step": "2 devices",
+     "result": "ou_monon_de (5:11) and dia_touto (5:12) confirmed in the inventory; OU_MONON_DE is used on the closing side only"
+    },
+    {
+     "step": "3 voice extent",
+     "result": "no contested extent"
+    },
+    {
+     "step": "4 citations and catenae",
+     "result": "no citation"
+    },
+    {
+     "step": "5 parents, typing, granularity, confidence",
+     "result": "P10 ends at 5:11; argument; 3 verses; medium; the one-verse rival is rejected on §6"
+    },
+    {
+     "step": "6 disputed passages and reception",
+     "result": "no disputed passage; no rule-7 reading"
+    },
+    {
+     "step": "7 quotations, tiers, unquoted runs",
+     "result": "4 tagged Greek quotes byte-found; no sign or difference in 5:9-5:11; pilcrow 5:12 as pmarks holds it"
+    }
+   ]
+  },
+  {
+   "row_id": "W3-010",
+   "checks": [
+    {
+     "step": "1 seam from both sides (OW-3)",
+     "result": "onset 5:12 at the A parent seam (dia_touto); the row discloses that no C1-list closure stands at 5:11 (a plan-level conflict, see unresolved_uncertainty); close 5:14/5:15 on the parenthesis, with the 5:18 resumption weighed as rival"
+    },
+    {
+     "step": "2 devices",
+     "result": "dia_touto (INFERENTIAL) at 5:12 and ara_oun at 5:18 confirmed in the inventory; the hosper and houtos counts in device_notes match RP 5:12-5:21"
+    },
+    {
+     "step": "3 voice extent",
+     "result": "the parenthesis extent (5:13-14 or 5:13-17) is stated as live, but the rationale takes the shorter one as fact (finding L1-W3-008)"
+    },
+    {
+     "step": "4 citations and catenae",
+     "result": "no citation"
+    },
+    {
+     "step": "5 parents, typing, granularity, confidence",
+     "result": "inside P11 (grade A); argument; 3 verses; medium_low as the target expects for 5:12-5:17"
+    },
+    {
+     "step": "6 disputed passages and reception",
+     "result": "eph' ho at 5:12 is kept row-internal and both readings are reported; one tier word is misplaced and one reading lacks a named tradition (finding L1-W3-009)"
+    },
+    {
+     "step": "7 quotations, tiers, unquoted runs",
+     "result": "6 tagged Greek quotes byte-found; difference 5:14 disclosed, no sign site in 5:12-5:14; pilcrow 5:12 (pmarks)"
+    }
+   ]
+  },
+  {
+   "row_id": "W3-011",
+   "checks": [
+    {
+     "step": "1 seam from both sides (OW-3)",
+     "result": "onset 5:15 (negated comparison, non-device) after 5:14; close 5:17/5:18: far side ara_oun (INFERENTIAL) at 5:18, a cal_no_onset verse with no C1-list closure at 5:17 (finding L1-W3-001, on W3-012)"
+    },
+    {
+     "step": "2 devices",
+     "result": "no family hits 5:15-5:17 (inventory)"
+    },
+    {
+     "step": "3 voice extent",
+     "result": "the parenthesis extent is carried by reference to W3-010"
+    },
+    {
+     "step": "4 citations and catenae",
+     "result": "no citation"
+    },
+    {
+     "step": "5 parents, typing, granularity, confidence",
+     "result": "inside P11; argument; 3 verses; medium_low as the target expects"
+    },
+    {
+     "step": "6 disputed passages and reception",
+     "result": "no disputed passage; no rule-7 reading"
+    },
+    {
+     "step": "7 quotations, tiers, unquoted runs",
+     "result": "5 tagged Greek quotes byte-found; no sign or difference in 5:15-5:17 (pmarks)"
+    }
+   ]
+  },
+  {
+   "row_id": "W3-012",
+   "checks": [
+    {
+     "step": "1 seam from both sides (OW-3)",
+     "result": "onset 5:18 (ara_oun, cal_no_onset) has no C1-list closure at 5:17 and is no plan seam (finding L1-W3-001); close at the A parent seam 5:21/6:1 weighed from both sides"
+    },
+    {
+     "step": "2 devices",
+     "result": "ara_oun at 5:18 and ti_oun_eroumen at 6:1 confirmed; the verse-final 'our Lord' phrase at 5:21 is used as closing texture, as §2 allows"
+    },
+    {
+     "step": "3 voice extent",
+     "result": "no contested extent"
+    },
+    {
+     "step": "4 citations and catenae",
+     "result": "no citation"
+    },
+    {
+     "step": "5 parents, typing, granularity, confidence",
+     "result": "P11 ends at 5:21; argument; 4 verses; medium_low"
+    },
+    {
+     "step": "6 disputed passages and reception",
+     "result": "the 5:18 scope note is reported and not adjudicated (5:18 is not on the rule-7 list)"
+    },
+    {
+     "step": "7 quotations, tiers, unquoted runs",
+     "result": "3 tagged Greek quotes byte-found; no sign, difference or pilcrow in 5:18-6:1 (pmarks)"
+    }
+   ]
+  },
+  {
+   "row_id": "W3-013",
+   "checks": [
+    {
+     "step": "1 seam from both sides (OW-3)",
+     "result": "onset 6:1 at the A parent seam (ti_oun_eroumen) with the me genoito answer at 6:2 inside the row (C2 met); the row discloses that no C1-list closure stands at 5:21 (plan-level, see unresolved_uncertainty); close 6:4/6:5 with the gar link weighed"
+    },
+    {
+     "step": "2 devices",
+     "result": "ti_oun_eroumen (6:1), me_genoito (6:2) and e_agnoeite (6:3; DIATRIBE_QUESTION; cal_no_onset) confirmed; the 6:2/6:3 rival is weighed and rejected because 6:2 ends on a counter-question"
+    },
+    {
+     "step": "3 voice extent",
+     "result": "the objector's question of 6:1 ends where the me genoito begins; extent decided without WEB marks"
+    },
+    {
+     "step": "4 citations and catenae",
+     "result": "no citation"
+    },
+    {
+     "step": "5 parents, typing, granularity, confidence",
+     "result": "inside P12 (grade A); diatribe_exchange; 4 verses; medium"
+    },
+    {
+     "step": "6 disputed passages and reception",
+     "result": "no disputed passage; no rule-7 reading"
+    },
+    {
+     "step": "7 quotations, tiers, unquoted runs",
+     "result": "9 tagged Greek quotes byte-found; sign and difference 6:1 disclosed (pmarks)"
+    }
+   ]
+  },
+  {
+   "row_id": "W3-014",
+   "checks": [
+    {
+     "step": "1 seam from both sides (OW-3)",
+     "result": "onset 6:5 (gar conditional) after 6:4; close 6:10/6:11 argued as a turn to the second person plural, which 6:3 already used (finding L1-W3-003)"
+    },
+    {
+     "step": "2 devices",
+     "result": "no family hits 6:5-6:10 (inventory); the death-stem verses named match RP"
+    },
+    {
+     "step": "3 voice extent",
+     "result": "no contested extent"
+    },
+    {
+     "step": "4 citations and catenae",
+     "result": "no citation"
+    },
+    {
+     "step": "5 parents, typing, granularity, confidence",
+     "result": "inside P12; argument; 6 verses; medium"
+    },
+    {
+     "step": "6 disputed passages and reception",
+     "result": "no disputed passage; no rule-7 reading"
+    },
+    {
+     "step": "7 quotations, tiers, unquoted runs",
+     "result": "5 tagged Greek quotes byte-found; no sign or difference in 6:5-6:10 (pmarks)"
+    }
+   ]
+  },
+  {
+   "row_id": "W3-015",
+   "checks": [
+    {
+     "step": "1 seam from both sides (OW-3)",
+     "result": "onset 6:11 after 6:10, with the comparative link weighed; close at the A parent seam 6:14/6:15, matching W4-001's onset (ti_oun_bare with me_genoito at 6:15), but the repetition of 6:14's antithesis in 6:15, which W4-001 weighs, goes unweighed here (finding L1-W3-005)"
+    },
+    {
+     "step": "2 devices",
+     "result": "ti_oun_bare and me_genoito at 6:15 confirmed; the 'our Lord' phrase at 6:11 is RP-only, as the row says: SBLGNT ends 6:11 sbl:Rom.6.11 \"ἐν Χριστῷ ⸀Ἰησοῦ.\""
+    },
+    {
+     "step": "3 voice extent",
+     "result": "no contested extent"
+    },
+    {
+     "step": "4 citations and catenae",
+     "result": "no citation"
+    },
+    {
+     "step": "5 parents, typing, granularity, confidence",
+     "result": "P12 ends at 6:14; paraenesis is in §6; 4 verses; medium_low (§7 names 6:11-6:15); the 6:11 imperative reading is ambiguous (finding L1-W3-004)"
+    },
+    {
+     "step": "6 disputed passages and reception",
+     "result": "no disputed passage; no rule-7 reading"
+    },
+    {
+     "step": "7 quotations, tiers, unquoted runs",
+     "result": "15 tagged Greek quotes byte-found; signs 6:11-6:13 and differences 6:11-6:14 as pmarks holds them; pilcrows 6:12, 6:15; one MEASURED claim overreaches (finding L1-W3-002)"
+    }
+   ]
+  }
+ ],
+ "target_answers": [
+  {
+   "target": "5:1-21 (5:1 variant; 5:12 eph' ho; anacoluthon)",
+   "rows": [
+    "W3-007",
+    "W3-008",
+    "W3-009",
+    "W3-010",
+    "W3-011",
+    "W3-012"
+   ],
+   "follows_disposition": true,
+   "evidence": [
+    "5:1 variant: W3-007 lists 5:1 as a sign site, not a difference verse (pmarks_Rom.json: sign site yes, difference no) and keeps the indicative-or-hortatory question as metadata; no row decides the hinge (W3-006 and W3-007 leave it to Fable)",
+    "5:12 eph' ho: row-internal to W3-010 (5:12-5:14), readings reported and not adjudicated; attribution and tier need repair (L1-W3-009)",
+    "anacoluthon: no row closes at 5:12; W3-010 treats the dash as edition punctuation that decides nothing and names the hosper clause as the signal; both parenthesis extents are weighed (W3-010 strongest_rejected_alternative), though the rationale leans on the shorter (L1-W3-008)",
+    "expected medium_low for 5:12-5:17: W3-010 and W3-011 are medium_low",
+    "separate from the disposition: the row onset at 5:18 fails C1 (L1-W3-001); the target names the resumption at 5:18 but does not license a row onset there"
+   ]
+  }
+ ],
+ "tool_runs": [
+  {
+   "tool": "work/pins.py (own script)",
+   "args": "sha256 of 35 pinned inputs; copy W3_rows.jsonl to work",
+   "rc": 0,
+   "result": "35 digests, 0 mismatch; copy sha256 9d05290fcd6032eeb0add8978e37e1172965ea83549c2103f66d7e23d988d92f"
+  },
+  {
+   "tool": "SP/Rom/tools/check_tiling.py",
+   "args": "work/W3_rows.copy.jsonl --range Rom.4.1-Rom.6.14",
+   "rc": 0,
+   "result": "GREEN; 60 of 60 verses; 15 decisions; 0 problems"
+  },
+  {
+   "tool": "SP/Rom/writer_lanes/_validate_writer_part_rom.py",
+   "args": "work/W3_rows.copy.jsonl --part W3 --attempt rom_writer_W3_a1",
+   "rc": 0,
+   "result": "GREEN; tiling EXACT; 0 problems; 15 warnings, one per row, each an untiered clause in the licence attribution line of device_notes; c2_plan_conflict_sites [3:31]"
+  },
+  {
+   "tool": "SP/Rom/tools/run_validator_suite.py",
+   "args": "work/W3_rows.copy.jsonl",
+   "rc": 0,
+   "result": "hard_status GREEN; triage_flags 178 (universals 79 word-level, register 99 mostly file names and 'row before', refs_mirror 1 worklist range in W3-014); citation_sweep, web_quotes, ngram7, cap_sweep, role_tokens, placeholders, mark_symmetry GREEN; greek_normalize ok=118 defects=0"
+  },
+  {
+   "tool": "SP/Rom/writer_lanes/_validate_writer_part_rom.py",
+   "args": "work/W3_rows.corrected_probe.jsonl --part W3 --attempt rom_writer_W3_a1 (the rows with every exact_correction of this deliverable applied, built by work/build.py)",
+   "rc": 0,
+   "result": "GREEN; 0 problems: the nine corrections compose and keep the part's form"
+  },
+  {
+   "tool": "work/ctx.py and work/audit.py and work/audit2.py (own scripts)",
+   "args": "RP 3:31-6:15; inventory formula hits; pmarks per row; cal_no_onset; quote collation; stem sweeps",
+   "rc": 0,
+   "result": "109 tagged row quotes byte-found, 0 missing, 0 untagged Greek runs; per-row sign, difference and pilcrow lists equal the rows' disclosures; cal_no_onset in range 4:1, 4:16, 5:12, 5:18, 6:1, 6:3, 6:15"
+  }
+ ],
+ "greek_collation": {
+  "strings_checked": 24,
+  "all_found": true,
+  "method": "work/build.py: every maximal Greek-script run in the deliverable (quotes, corrections and checks) searched as an exact substring of the RP (Rom_rp.txt) and SBLGNT (Rom_sbl.txt) verse lines 3:31-6:15 via rom_lib.load_witnesses; every new quotation was spliced from those lines with an asserted substring test before writing"
+ },
+ "summary": {
+  "defects": 2,
+  "concerns": 9,
+  "by_tier": {
+   "byte": 0,
+   "row": 7,
+   "tier": 2,
+   "wording": 2
+  }
+ },
+ "unresolved_uncertainty": [
+  {
+   "what": "At the A parent seams 5:11/5:12 (W3-010) and 5:21/6:1 (W3-013) the row before closes on texture (OU_MONON_DE; the verse-final 'our Lord' phrase), none of the C1 list, while 5:12 and 6:1 are cal_no_onset verses and §2 opens a PARENT only with such a closure",
+   "why_it_matters": "the plan and C1 conflict at two parent seams; the rows disclose it and cannot move a parent seam, so it is the BOSS's ruling, not a row defect"
+  },
+  {
+   "what": "The part validator's C1 predicate is satisfied by a row that lists the closure kinds in order to deny them (W3-010, W3-012, W3-013)",
+   "why_it_matters": "a GREEN C1 at 5:18 hid a real C1 failure; the predicate may need a negation guard"
+  },
+  {
+   "what": "Whether the target's sentence 'the comparison resumes at 5:18 (ara oun)' was meant to allow a row onset at 5:18 despite C1",
+   "why_it_matters": "decides whether L1-W3-001 stands as a DEFECT or becomes a plan exception"
+  },
+  {
+   "what": "The near/far labels: row tags use near = the row's own side, the strategy's §5 prose uses near = the side before the seam",
+   "why_it_matters": "C1 sentences in W3-010, W3-012 and W3-013 read differently under the two senses (L1-W3-010, L1-W3-011)"
+  }
+ ],
+ "e19_selfreport": "I ran no listing and no glob: every file was opened by the exact path the brief names or by a path under my OUT written by my own scripts; no directory was listed, globbed or searched, and no transcript was opened.",
+ "limit": "one lens; candidate-only, non-authorizing research review"
+}

@@ -1,0 +1,67 @@
+{
+ "schema": "rom_byte_fix_record.v1",
+ "book": "Rom",
+ "made_at": "2026-12-14T17:35:42Z",
+ "author": "orchestrator",
+ "status": "CANDIDATE until its one blind confirm lane (OW-40) returns",
+ "raised_by": "rom_ot_source_fix_confirm_tf5_a1#e1, check 5",
+ "ground": "The confirm lane of the first correction searched every field of every row for the same kind of statement and found two more that are false and one that it could not settle. This corrects those three and nothing else.",
+ "starts_from": "the rows after OT_SOURCE_fix.json",
+ "parts": {
+  "W5": {
+   "before": {
+    "path": "Rom/review/byte_fix/W5_rows_fixed.jsonl",
+    "sha256": "fac1d6f52d3ac8602a9bf16dd1f5bf782d46d347598b30f78e19288ec763047c"
+   },
+   "after": {
+    "path": "Rom/review/byte_fix/W5_rows_fixed.v2.jsonl",
+    "sha256": "0fa86d8120aedc868278ae63e03669f044a0fe09fb5e7bbcf4c3f8b1b2a79850"
+   },
+   "changes": [
+    {
+     "row_id": "W5-003",
+     "field": "device_notes",
+     "old": "what reading stands behind that sign is not staged (UNAVAILABLE)",
+     "new": "what reading stands behind that sign was not read, because the writer was not given the SBLGNT apparatus (UNAVAILABLE)",
+     "found_by": "the confirm lane TF5, D1; its own correction",
+     "span": "Rom.8.28-Rom.8.30"
+    }
+   ]
+  },
+  "W9": {
+   "before": {
+    "path": "Rom/review/accepted/W9_rows.jsonl",
+    "sha256": "b5caab052e706f38abbe29ea172d784a350e247adbf83cd61a703750211e138d"
+   },
+   "after": {
+    "path": "Rom/review/byte_fix/W9_rows_fixed.jsonl",
+    "sha256": "64cb54c4687054ecaef2d66afa3383aeef74a05b46c20d52e46098dfc97c0a50"
+   },
+   "changes": [
+    {
+     "row_id": "W9-001",
+     "field": "device_notes",
+     "old": "and none is staged (UNAVAILABLE)",
+     "new": "and none is staged for this book (UNAVAILABLE)",
+     "found_by": "the confirm lane TF5, D2; its own correction",
+     "span": "Rom.15.22-Rom.15.29"
+    },
+    {
+     "row_id": "W9-007",
+     "field": "device_notes",
+     "old": "are cross-tradition metadata, unstaged (UNAVAILABLE)",
+     "new": "are cross-tradition metadata that the writer's inputs do not hold (UNAVAILABLE)",
+     "found_by": "the confirm lane TF5, check 5: not settled without the SBLGNT apparatus, which no lane may open; the orchestrator worded it so that it is true either way",
+     "span": "Rom.16.21-Rom.16.24"
+    }
+   ]
+  }
+ },
+ "joined_sha256_before": "10b3107c862cd7aa6f4a3cd4262dfe38577624713a82347b8ff133fae96c94b8",
+ "joined_sha256_after": "482a2d6e34dddb812b498a1fbcf17269aa18850ff244c087b6777d895ced2dee",
+ "checks": {
+  "part_validators": "GREEN 9/9",
+  "suite": "suite hard GREEN",
+  "tiling": "rc 0"
+ }
+}

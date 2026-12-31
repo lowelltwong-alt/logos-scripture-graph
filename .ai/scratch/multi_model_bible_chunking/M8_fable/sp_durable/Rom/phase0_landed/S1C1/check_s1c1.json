@@ -1,0 +1,306 @@
+{
+ "attempt_id": "rom_review_tooling_check_s1c1_a1",
+ "execution_id": "rom_review_tooling_check_s1c1_a1#e1",
+ "model": "claude-opus-5-5",
+ "role": "blind Opus checker by running (OW-19), grader_fallback (OW-25)",
+ "inputs_verified": {
+  "brief_sha256": "886cc60699fec4f5573da2d1dcd4748bdb569c885efd27cbbddc606f9cbe1db1 MATCH",
+  "contract_sha256": "4577a87363a9dc378bf07d0055b85eac70a3139f9cec97f7bfb22cbdb9ab9d66 MATCH",
+  "pinned": 95,
+  "match": 95,
+  "mismatched": [],
+  "ledger": "exact digest match",
+  "detail": "work/inputs_verified.json"
+ },
+ "verdict": "fit",
+ "defects": [],
+ "checked_and_held": [
+  {
+   "what": "harness: S1 162/162 OK; every prior arm (139 by name, installed harness 139/139) present and OK",
+   "how": "ran tool_s1/_test_review_tooling_rom.py and tool_inst/_test_review_tooling_rom.py in separate mirrors; work/summary.json"
+  },
+  {
+   "what": "each new guard is load-bearing: 11/11 mutants killed (base digest, expected digest, gap in k at install, span, author landing, other-book guard, file without install row, install row without file, gap in k at the applier, idempotence, TB authority)",
+   "how": "work/mut_all.py replaces one refusal call with a no-op in a tooling COPY and runs S1's s1_supplement_arms() via work/mut_one.py; the target arm FAILS in each; control 23/23 OK; work/mutation_results.json (patch and sha256 for each mutant)"
+  },
+  {
+   "what": "no-supplement path byte-identical: rc, stdout and stderr equal for installed and S1 applier --digest-only on all nine rulings",
+   "how": "work/real_rows.py, no_supplement_equality in work/real_rows.json"
+  },
+  {
+   "what": "real rows: GAP reproduced; W2 and W4 GREEN after the sweep; W5-W8 keep exactly GAP's (C8)/(C1) problems and no (A-1); final digests equal S1's report",
+   "how": "apply() result, make_class_sweeps --rows, applier --digest-only --supplement, installed validator 7a2c3e8c on the final bytes; work/real_rows.json",
+   "parts": {
+    "W1": {
+     "verdict": "FIXUP",
+     "stage_sha256": "35dd84fd1238c6f9c71e7cd9d0c5c414a3d204be8e0215e144b4dab25f023f5f",
+     "after_sha256": "a31f4e91206089a2fdb7b19ad0aa28bee0d38039a40c4098c6de0e08288664f5",
+     "sweep1": {
+      "rc": 0,
+      "verdict": "WRITTEN",
+      "n_swapped": 27,
+      "a_rows_changed": 10
+     },
+     "sweep2": "NO_CORRECTION",
+     "validator_after": null,
+     "stage_eq_gap": null,
+     "class_a_bad": []
+    },
+    "W2": {
+     "verdict": "ACCEPT_WITH_CORRECTIONS",
+     "stage_sha256": "521218ffa8ba5d6a40f019e4d2d8dab9f67300be61ee5976f116dda7027f1d17",
+     "after_sha256": "df2cf37df07b7a16134b0941ec3aeb699a6982850427bd7439f96eefb3e88a68",
+     "sweep1": {
+      "rc": 0,
+      "verdict": "WRITTEN",
+      "n_swapped": 22,
+      "a_rows_changed": 8
+     },
+     "sweep2": "NO_CORRECTION",
+     "validator_after": {
+      "verdict": "GREEN",
+      "n_A1": 0,
+      "warnings": 17,
+      "other_eq_gap": true,
+      "other": []
+     },
+     "stage_eq_gap": true,
+     "class_a_bad": []
+    },
+    "W3": {
+     "verdict": "FIXUP",
+     "stage_sha256": "9d05290fcd6032eeb0add8978e37e1172965ea83549c2103f66d7e23d988d92f",
+     "after_sha256": "708b6b68c5706000b5828b296b1b900f39aa327f7367f789751a21220df29dad",
+     "sweep1": {
+      "rc": 0,
+      "verdict": "WRITTEN",
+      "n_swapped": 42,
+      "a_rows_changed": 15
+     },
+     "sweep2": "NO_CORRECTION",
+     "validator_after": null,
+     "stage_eq_gap": null,
+     "class_a_bad": []
+    },
+    "W4": {
+     "verdict": "ACCEPT_WITH_CORRECTIONS",
+     "stage_sha256": "0994582b29d6dfa8950c8175fb75d0c653112f24a1570a1a585b3de28558a2a2",
+     "after_sha256": "c5c7818b8d746371a7bb983a5bf62556cad20863fc93281161cfddcb81f22df2",
+     "sweep1": {
+      "rc": 0,
+      "verdict": "WRITTEN",
+      "n_swapped": 27,
+      "a_rows_changed": 9
+     },
+     "sweep2": "NO_CORRECTION",
+     "validator_after": {
+      "verdict": "GREEN",
+      "n_A1": 0,
+      "warnings": 21,
+      "other_eq_gap": true,
+      "other": []
+     },
+     "stage_eq_gap": true,
+     "class_a_bad": []
+    },
+    "W5": {
+     "verdict": "ACCEPT_WITH_CORRECTIONS",
+     "stage_sha256": "e14a88e417939edb6dd2b854489511ee4bad3a8ef42f07f0eef006d871ce02f6",
+     "after_sha256": "2c700be46855e4f55cf39ff7a03230be0c0fd0cf95349a007947a13049e2bfd9",
+     "sweep1": {
+      "rc": 0,
+      "verdict": "WRITTEN",
+      "n_swapped": 0,
+      "a_rows_changed": 10
+     },
+     "sweep2": "NO_CORRECTION",
+     "validator_after": {
+      "verdict": "RED",
+      "n_A1": 0,
+      "warnings": 22,
+      "other_eq_gap": true,
+      "other": [
+       "W5-001 boundary_evidence_refs[1]: a pilcrow claim is tiered ['INFERRED'], not (EXTRACTED) (C8): 'rp:Rom.8.18 (far side: first-person judgment with gar, RP pi'",
+       "W5-001 boundary_evidence_refs[4]: a pilcrow claim is tiered ['INFERRED'], not (EXTRACTED) (C8): 'rp:Rom.8.26 (verse after the row: comparative connective, ne'",
+       "W5-002 boundary_evidence_refs[1]: a pilcrow claim is tiered ['INFERRED'], not (EXTRACTED) (C8): 'rp:Rom.8.26 (far side: comparative connective, the Spirit as'",
+       "W5-003 boundary_evidence_refs[0]: a pilcrow claim is tiered ['INFERRED'], not (EXTRACTED) (C8): \"rp:Rom.8.28 (far side: knowledge clause on God's purpose, no\"",
+       "W5-009 boundary_evidence_refs[1]: a pilcrow claim is tiered ['INFERRED'], not (EXTRACTED) (C8): 'rp:Rom.9.19 (far side: DIATRIBE_OBJECTOR ereis_oun, RP only,'"
+      ]
+     },
+     "stage_eq_gap": true,
+     "class_a_bad": []
+    },
+    "W6": {
+     "verdict": "ACCEPT_WITH_CORRECTIONS",
+     "stage_sha256": "e993d05ca85c651f103a1b7aa44471480bdf938644cdf139354389932af3d599",
+     "after_sha256": "0e20c10e5e22ad226bd785d1864923fbcabae74db187d98e8d290545149e996c",
+     "sweep1": {
+      "rc": 0,
+      "verdict": "WRITTEN",
+      "n_swapped": 0,
+      "a_rows_changed": 12
+     },
+     "sweep2": "NO_CORRECTION",
+     "validator_after": {
+      "verdict": "RED",
+      "n_A1": 0,
+      "warnings": 16,
+      "other_eq_gap": true,
+      "other": [
+       "W6-001: opens at device-onset verse 9:30, the plan parent start of P21, and its onset evidence lacks the declared form: the parent id, 'plan', 'seam', and an un-negated closure clause or 'no listed closure' (C1)",
+       "W6-006: opens at device-onset verse 11:1, the plan parent start of P22, and its onset evidence lacks the declared form: the parent id, 'plan', 'seam', and an un-negated closure clause or 'no listed closure' (C1)",
+       "W6-008: opens at device-onset verse 11:11, the plan parent start of P23, and its onset evidence lacks the declared form: the parent id, 'plan', 'seam', and an un-negated closure clause or 'no listed closure' (C1)",
+       "W6-011: opens at device-onset verse 11:25, the plan parent start of P24, and its onset evidence lacks the declared form: the parent id, 'plan', 'seam', and an un-negated closure clause or 'no listed closure' (C1)"
+      ]
+     },
+     "stage_eq_gap": true,
+     "class_a_bad": []
+    },
+    "W7": {
+     "verdict": "ACCEPT_WITH_CORRECTIONS",
+     "stage_sha256": "90e257d133aafa1a9e9765f14823a5cf599fc12b09805b70b2b936e42e7900b2",
+     "after_sha256": "553af30c5c822270f763e613a1183da53f85d4345ef28b756cf806f52aef29e7",
+     "sweep1": {
+      "rc": 0,
+      "verdict": "WRITTEN",
+      "n_swapped": 0,
+      "a_rows_changed": 9
+     },
+     "sweep2": "NO_CORRECTION",
+     "validator_after": {
+      "verdict": "RED",
+      "n_A1": 0,
+      "warnings": 12,
+      "other_eq_gap": true,
+      "other": [
+       "W7-002: opens at device-onset verse 12:1, the plan parent start of P26, and its onset evidence lacks the declared form: the parent id, 'plan', 'seam', and an un-negated closure clause or 'no listed closure' (C1)"
+      ]
+     },
+     "stage_eq_gap": true,
+     "class_a_bad": []
+    },
+    "W8": {
+     "verdict": "ACCEPT_WITH_CORRECTIONS",
+     "stage_sha256": "fec8900e1b8b5500b4d143f52c4204e39e15e262419e0c2dcb9199d3140bc5db",
+     "after_sha256": "553ee9388a3bfbeec194fa8d78ee269b83b78a5e5ab3c011de615c66df23ff06",
+     "sweep1": {
+      "rc": 0,
+      "verdict": "WRITTEN",
+      "n_swapped": 0,
+      "a_rows_changed": 9
+     },
+     "sweep2": "NO_CORRECTION",
+     "validator_after": {
+      "verdict": "RED",
+      "n_A1": 0,
+      "warnings": 7,
+      "other_eq_gap": true,
+      "other": [
+       "W8-009: opens at device-onset verse 15:14, the plan parent start of P34, and its onset evidence lacks the declared form: the parent id, 'plan', 'seam', and an un-negated closure clause or 'no listed closure' (C1)"
+      ]
+     },
+     "stage_eq_gap": true,
+     "class_a_bad": []
+    },
+    "W9": {
+     "verdict": "FIXUP",
+     "stage_sha256": "cdd2d496c32e1530bfeafb5a8d02b7be31ca83685020060c7022cd8686c9b4ef",
+     "after_sha256": "0671713bc712a9c2ef02f23608570d6c139f4a28002e7eda5794ad417099e0aa",
+     "sweep1": {
+      "rc": 0,
+      "verdict": "WRITTEN",
+      "n_swapped": 0,
+      "a_rows_changed": 7
+     },
+     "sweep2": "NO_CORRECTION",
+     "validator_after": null,
+     "stage_eq_gap": null,
+     "class_a_bad": []
+    }
+   }
+  },
+  {
+   "what": "sweep idempotent on all nine parts; class A edits replace only the tail and end with attribution.greek once; no other field changed",
+   "how": "second make_class_sweeps run on the first's result gives NO_CORRECTION; field-by-field row comparison in work/real_rows.py"
+  },
+  {
+   "what": "class N: 20/20 sampled tags agree with N-1 (10 swapped: onset tags at the row's first verse to far, at the verse before to near; rival by its seam. 10 unswapped: close tags and W5 parentheticals already in N-1 sense)",
+   "how": "work/n_sample.py deterministic spread over 118 swapped and 111 unswapped tagged entries; each decided by hand against the row span and TB N-1"
+  },
+  {
+   "what": "B4: one line changed in BRIEF_FIXUP.template.md (self-check 2); builder carries no template-text pin; FIXUP build arms pass",
+   "how": "diff tool_inst vs tool_s1 template; grep of build_review_launch.py"
+  },
+  {
+   "what": "diff_summary.json digests: before/after shas of all five files equal the files",
+   "how": "work/check_diff.py"
+  },
+  {
+   "what": "write sites",
+   "how": "read of the three tools: apply_part_ruling.py writes only Rom/review/accepted/ (mkdir, <P>_rows.pending.jsonl by O_EXCL, unlink on refusal, os.replace to <P>_rows.jsonl); install_supplement.py writes Rom/review/landed/supplement_<LANE>_<P>_<k>.json via .tmp (O_EXCL, os.replace), and Rom/rom_review_attempt_receipts.jsonl via .lock (O_EXCL, removed), .tmp_append (os.replace) and a rollback write; make_class_sweeps.py writes only --out (mkdir parents, write_bytes). Subprocesses: pin guard and part validator (read-only)"
+  }
+ ],
+ "s1_findings_assessed": [
+  {
+   "id": "S1-F1",
+   "agree": "yes",
+   "evidence": "GAP attribution_sentence_forms_on_landed_rows has 8 entries (25+22+9+9+9+7+6+2)"
+  },
+  {
+   "id": "S1-F2",
+   "agree": "no",
+   "evidence": "measured: W4 after the sweep is GREEN with 21 warnings (its own real_row_measurements says 21); the finding text says 27, which is the warning count before the sweep (GAP). The rest of F2 holds: W2 GREEN, W5-W8 exactly GAP's problems, no (A-1)"
+  },
+  {
+   "id": "S1-F3",
+   "agree": "yes",
+   "evidence": "118 swaps in W1-W4, none in close tags; 20/20 sampled decisions agree with N-1. Whether the writers meant row-relative onset tags stays an end-review question"
+  },
+  {
+   "id": "S1-F4",
+   "agree": "yes",
+   "evidence": "make_class_sweeps CANON; changed English-form rows end AE + '. ' + AG"
+  },
+  {
+   "id": "S1-F5",
+   "agree": "yes",
+   "evidence": "install_supplement.books_with_receipts uses SP.iterdir() and rglob, as B2 requires"
+  },
+  {
+   "id": "S1-F6",
+   "agree": "yes",
+   "evidence": "the author_landing mutant shows the install-row ('did not rule') check refuses on its own"
+  },
+  {
+   "id": "S1-F7",
+   "agree": "cannot_tell",
+   "evidence": "a self-report about S1's own session; no transcript read (blind)"
+  },
+  {
+   "id": "S1-F8",
+   "agree": "cannot_tell",
+   "evidence": "S1's mirror not read; the landed files carry no receipts or TB copy"
+  },
+  {
+   "id": "S1-F9",
+   "agree": "yes",
+   "evidence": "reproduced for --digest-only on 9/9; full mode is not repeated here (the harness's real-rows arms run it)"
+  }
+ ],
+ "for_fable_end_review": [
+  "Recovery gap (concern, no byte run): install_supplement writes the supplement file before it takes the receipts lock. If the append then stops ('receipts changed under the lock'), the file stands with no install row. After that the applier refuses the part, and so does install_supplement on a re-run, because chain_rows(upto=k) reads file k through installed_supplements. The orchestrator would have to remove the file by hand.",
+  "apply_part_ruling --digest-only --supplement does not check that the drafts' k values run 1, 2, ... in the given order (check_supplement is called without k). This is harmless for digests but differs from the installed path.",
+  "make_class_sweeps embeds the --rows file name in counts.stage, so a supplement's sha256 depends on the stage file's name (W2: S1 f829b649..., this lane 5eb6309e... for the same corrections). It is deterministic only for a fixed name; the installed-chain mode is not affected.",
+  "The amendment landing-row check overlaps the 'did not rule' install-row check: with the first removed, the second still refuses. Both are kept; this is noted only so a future simplification does not drop the stricter one.",
+  "S1-F3 / S1-F4 semantics (the writers' intended tag sense; F5 'is the English face' read as an English line) are carried forward as S1 raised them."
+ ],
+ "e19_selfreport": "I ran no listing and no glob. Every SP file was opened by its exact path from the brief. Inside OUT, scripts named their files; the harness runs (S1's pin guard rglob and install_supplement's book scan) list directories only inside the OUT mirrors. I copied no receipts or TB ruling into a mirror; the TB ruling was read in place for --tb-ruling.",
+ "tool_calls_used": 45,
+ "what_i_did_not_check": [
+  "applier full (non-digest-only) mode on the real rows with a real installed supplement (no real receipts were copied; covered synthetically by the harness)",
+  "make_class_sweeps on the installed-chain mode with the real rows",
+  "the V1 landed files beyond mirroring them (out of S1's scope)",
+  "a crash-injection run for the recovery gap above",
+  "all 229 class N tagged entries by hand (20 sampled)"
+ ]
+}

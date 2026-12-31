@@ -1,0 +1,15 @@
+# Romans Phase 0, lane S (rom_strategy_a1#e1): final message
+
+- Model claude-opus-5-5 in the controlling role as a recorded grader_fallback (OW-25); no git, no receipt, no registry; writes only in OUT.
+- All 18 pinned inputs match their digests (inputs_verified.json); the brief and contract digests matched before reading.
+- Shape adopted: an epistolary frame (1:1-1:17 opening; 15:14-16:24 close) around a body keyed to the letter's dialogue and closure signals, with ONE spine level, so every contested macro hinge (5:1, 5:12, 6:1, 7:7, 8:1, 9:1, 12:1, 15:14, 16:1) is an ordinary parent seam and none is promoted.
+- Rivals tested (report.json tested_shapes): doctrinal-paraenetic (kept as a descriptive frame only), rhetorical (rejected as a seam source), the chapter-5 and 6-8 hinge debate (all candidates are parent seams; the macro choice goes to Fable), dialogue (adopted for 3:1-11:32 onsets), scripture (closing-side corroboration only), epistolary formulae (adopted for the frame).
+- Spine: 39 parents and 9 parts, each tiling all 433 WEB verses; seam grades A 20, B 15, C 4; the doxology 14:24-14:26 is its own parent (P32); the last tiled verse is 16:24; 16:25 is in no span.
+- Lens count 3 (floor of two plus an ORIGINAL_LANGUAGE_OR_VERSIONAL lane, rung 1 unless a version or apparatus is staged; falls to two if it cannot be staffed decorrelated).
+- Device-onset rule (cal_no_onset) stated as an INFERRED working rule over 46 verses; 17 of them open a parent.
+- To the Fable end review: 15 questions (macro hinges, 1:15/1:16, 7:25b, 8:17/8:18, 9:33/10:1, 12:2/12:3, 13:10/13:11, the device-onset rule, family membership, connective differences at seams, a seam-grade ceiling on row confidence, the 'I' of 7:7-25, part-plan rivals, staged SBLGNT fidelity at the letter's end, the lens) plus the 5 device-inventory items.
+- Upward reports (phase0_defects): the CITATION family misses 9 formula verses (9:25 opens a hardness catena); the question family misses 8 measured question forms (3:27 opens a hardness diatribe span); the staged SBLGNT prints 16:24 in a sign span and no doxology, which should be checked against the edition (this lane's claim about the edition is ASSUMED).
+- Validator: 2 runs, last verdict GREEN with exit code 0 and no problems; 144 Greek and English slices re-checked against the witnesses, 0 failed.
+- Could not do: measure the 'about sixty quotations' figure (no quotation census without a scripture text; only formulae counted); read the SBLGNT apparatus, versions or reception (not staged); read the WEB footnote text (not in the cleaned file); test the method record's obligations outside its use-line ranges; prove any B or C judgement beyond its stated evidence.
+- E-19: I ran no listing, no glob and no directory search; every file was opened by its exact path. One Grep content search ran on this lane's own single output file (book_strategy_Rom.md) to proof-read it.
+- Outputs: book_strategy_Rom.md, strategy_plan_Rom.json, report.json, this file, the continuity record and the scripts, all in OUT.

@@ -1,0 +1,229 @@
+{
+ "attempt_id": "rom_review_tooling_check_v1c1_a1",
+ "execution_id": "rom_review_tooling_check_v1c1_a1#e1",
+ "model": "claude-opus-5-5",
+ "role": "blind Opus checker V1C1 (by running), grader_fallback (OW-25), OW-36 grant",
+ "inputs_verified": {
+  "count": 75,
+  "all_match": true,
+  "ledger": "OK",
+  "brief_sha256": "800317e501a7e3ea418bbfb1811bf61c79b64d08fa30f49aba7078e1ee32a449 (matched)",
+  "contract_sha256": "4577a87363a9dc378bf07d0055b85eac70a3139f9cec97f7bfb22cbdb9ab9d66 (matched)",
+  "per_file": {
+   "Rom\\phase0_landed\\V1\\_validate_writer_part_rom.py": "OK",
+   "Rom\\phase0_landed\\V1\\ngram7.py": "OK",
+   "Rom\\phase0_landed\\V1\\_test_validate_writer_part_rom.py": "OK",
+   "Rom\\phase0_landed\\V1\\_test_review_tooling_rom.py": "OK",
+   "Rom\\phase0_landed\\V1\\diff_summary.json": "OK",
+   "Rom\\phase0_landed\\V1\\measure.json": "OK",
+   "Rom\\phase0_landed\\V1\\report.json": "OK",
+   "Rom\\phase0_landed\\V1\\final_message.md": "OK",
+   "Rom\\phase0_lanes\\BRIEF_V1.md": "OK",
+   "Rom\\review\\landed\\ruling_TB_BOOK.json": "OK",
+   "Rom\\writer_lanes\\_test_validate_writer_part_rom.py": "OK",
+   "Rom\\Rom_rp.txt": "OK",
+   "Rom\\Rom_sbl.txt": "OK",
+   "Rom\\Rom_web_clean.txt": "OK",
+   "Rom\\pmarks_Rom.json": "OK",
+   "Rom\\web_greek_offset_map.json": "OK",
+   "Rom\\verse_inventory.json": "OK",
+   "Rom\\web_greek_verse_check.json": "OK",
+   "Rom\\rom_device_inventory.json": "OK",
+   "Rom\\tools\\TOOLKIT.md": "OK",
+   "Rom\\book_strategy_Rom.md": "OK",
+   "Rom\\strategy_plan_Rom.json": "OK",
+   "Rom\\owner_inputs\\owner_answers_2026-12-09.md": "OK",
+   "Rom\\owner_inputs\\owner_answers_2026-12-09b.md": "OK",
+   "Rom\\owner_inputs\\owner_answers_2026-12-09c.md": "OK",
+   "Rom\\owner_inputs\\owner_words_2026-12-09.md": "OK",
+   "Rom\\rom_writer_attempt_receipts.jsonl": "OK",
+   "Rom\\writer\\W1_rows.jsonl": "OK",
+   "Rom\\writer\\W2_rows.jsonl": "OK",
+   "Rom\\writer\\W3_rows.jsonl": "OK",
+   "Rom\\writer\\W4_rows.jsonl": "OK",
+   "Rom\\writer\\W5_rows.jsonl": "OK",
+   "Rom\\writer\\W6_rows.jsonl": "OK",
+   "Rom\\writer\\W7_rows.jsonl": "OK",
+   "Rom\\writer\\W8_rows.jsonl": "OK",
+   "Rom\\writer\\W9_rows.jsonl": "OK",
+   "Rom\\writer\\draft_rows_combined.jsonl": "OK",
+   "Rom\\writer\\draft_rows_combined.report.json": "OK",
+   "Rom\\writer\\combined_checks.v1.json": "OK",
+   "Rom\\writer_lanes\\_validate_writer_part_rom.py": "OK",
+   "Rom\\writer_lanes\\build_writer_launch.py": "OK",
+   "Rom\\writer_lanes\\BRIEF_W.template.md": "OK",
+   "Rom\\writer_lanes\\append_launch_row.py": "OK",
+   "Rom\\writer_lanes\\append_landing_row.py": "OK",
+   "campaign\\_inflight_pin_guard.py": "OK",
+   "campaign\\m8_execution_efficiency.py": "OK",
+   "campaign\\_brief_pin_check.py": "OK",
+   "campaign\\_launch_message_check.py": "OK",
+   "Rom\\tools\\run_validator_suite.py": "OK",
+   "Rom\\tools\\check_tiling.py": "OK",
+   "Rom\\tools\\citation_sweep.py": "OK",
+   "Rom\\tools\\normalize_greek_in_json.py": "OK",
+   "Rom\\tools\\ngram7.py": "OK",
+   "Rom\\tools\\rom_lib.py": "OK",
+   "..\\greek_substrate\\tools\\greek_lib.py": "OK",
+   "Rom\\phase0_lanes\\build_launch.py": "OK",
+   "Rom\\review\\build_review_launch.py": "OK",
+   "Rom\\review\\append_review_launch_row.py": "OK",
+   "Rom\\review\\append_review_landing_row.py": "OK",
+   "Rom\\review\\apply_part_ruling.py": "OK",
+   "Rom\\review\\install_review_output.py": "OK",
+   "Rom\\review\\_test_review_tooling_rom.py": "OK",
+   "Rom\\review\\BRIEF_L1.template.md": "OK",
+   "Rom\\review\\BRIEF_L2.template.md": "OK",
+   "Rom\\review\\BRIEF_PB.template.md": "OK",
+   "Rom\\review\\BRIEF_FIXUP.template.md": "OK",
+   "Rom\\review\\BRIEF_RC.template.md": "OK",
+   "Rom\\review\\BRIEF_BB.template.md": "OK",
+   "Rom\\review\\BRIEF_TB.template.md": "OK",
+   "Rom\\review\\BRIEF_PBB.template.md": "OK",
+   "Rom\\review\\make_lexical_extract.py": "OK",
+   "Rom\\review\\review_tooling_install_r2_receipt.v1.json": "OK",
+   "campaign\\grader_models.v1.json": "OK",
+   "campaign\\REVIEWER_CONTINUATION_CONTRACT.v1.md": "OK",
+   "..\\ERROR_PATTERN_LEDGER.v1.md": "OK"
+  }
+ },
+ "verdict": "not_fit",
+ "defects": [
+  {
+   "id": "D1",
+   "file": "SP/Rom/phase0_landed/V1/_test_review_tooling_rom.py (with the V1 validator)",
+   "severity": "blocking",
+   "what": "With the two new pins the harness cannot pass, and V1's finding 1 understates the blast radius: besides the stop at line 1028, four earlier arms FAIL silently (PBB's ruling applied on W6..W9: validator RED), and once W1 is corrected the run stops in chain_rest at 'apply PB W2 failed' (C1). Every real-row applier arm (W1..W9) needs a part that is GREEN under V1, and all nine parts are RED today. V1's proposed remedy ('the A sweep first') is insufficient: W1 also has R-5 x2, W2/W7 have only C1, W9 has S6-C/S6-E/C1.",
+   "evidence": {
+    "reproduced_stop": "hrun_v1/stderr.txt: FileNotFoundError accepted/W1_rows.jsonl at line 1028 (rc 1)",
+    "diagnostic_failed_arms": [
+     "apply_part_ruling.py (unchanged) accepts PBB's ruling on W6",
+     "apply_part_ruling.py (unchanged) accepts PBB's ruling on W7",
+     "apply_part_ruling.py (unchanged) accepts PBB's ruling on W8",
+     "apply_part_ruling.py (unchanged) accepts PBB's ruling on W9",
+     "applier: ACCEPT_WITH_CORRECTIONS on the real W1 rows, validator GREEN, accepted written",
+     "applier: a re-run with the same bytes is a no-op"
+    ],
+    "diagnostic_arms_total": 115,
+    "after_w1_correction": "hrun_fix/stderr.txt: HARNESS STOP: apply PB W2 failed: W2-005 ... (C1)",
+    "w1_correction_partial": {
+     "find_count_before": 1,
+     "sha256_before": "32a6cb784491d915ee42e90508870480f3aa3b210bb0849ad7c6ff3370e13b1d",
+     "sha256_after": "ed2d9fbb0e466b299d3c35e83fa8b2c877010a084c41fff2605d75f0931b27a0",
+     "where": "chain_w1_rulings, the FIXUP fixture landing (V1 copy lines 987-989)",
+     "patched_copy": "OUT/patched/_test_review_tooling_rom.py"
+    }
+   },
+   "exact_correction": null,
+   "exact_correction_null_reason": "No correction confined to TB's deterministic sweeps (A and N) or to exact field corrections keeps the PB/PBB real-row arms for W2..W9 honest: W2 (3), W7 (1) and W9 (1) carry C1 problems at plan parent starts that need the C1-R1 statement written per row, W3-012 needs a merge or C1-R4 warrant, and W9 needs the S6-C merge and the S6-E cut at 16:19 (writer and span changes). Running those arms on the pre-V1 validator needs its bytes pinned as a new SP file and leaves the positive path untested on the validator being installed, which weakens the arms. The W1 part of the fix is given above as a partial correction (it clears the two W1 arms). Remedy for the orchestrator: install V1 with the post-FIXUP rows (and the A sweep) pinned into the harness's real-row arms, or re-point those arms to V1-GREEN synthetic parts by their own lane."
+  },
+  {
+   "id": "D2",
+   "file": "SP/Rom/phase0_landed/V1/_validate_writer_part_rom.py",
+   "severity": "minor",
+   "what": "C1 (1)'s negator test misses contracted 'not': a row at the non-parent device onset 1:13 whose rationale says the row before \"doesn't end on a doxology, amen, benediction, citation end, catena end, me genoito answer or change of addressee\" names every closure kind only to deny it and passes C1 (GREEN).",
+   "evidence": {
+    "fixture": "OUT/fx/W1__C1C_neg_contraction_1_13.jsonl",
+    "v1_verdict": "GREEN",
+    "with_fix_verdict": "RED (C1)",
+    "fix_regression": "CASES 95 FAILED 0 GREEN; real-row problems and warnings identical on W1..W9 ({})"
+   },
+   "exact_correction": {
+    "file": "SP/Rom/phase0_landed/V1/_validate_writer_part_rom.py",
+    "find": "NEGATOR = re.compile(r\"\\b(?:no|not|none|neither|nor|without|never|lacks|absent)\\b\", re.I)",
+    "replace": "NEGATOR = re.compile(r\"\\b(?:no|not|none|neither|nor|without|never|lacks|absent)\\b|n['\\u2019]t\\b\", re.I)",
+    "find_count_before": 1,
+    "sha256_after": "ac5eb9b731f0c8ad5b544bf1ae8c65ed336fce4512eeea213a4a5f9c784f4fa0",
+    "measured_on": "OUT/mirror/M8_fable/sp_durable/Rom/writer_lanes/_validate_writer_part_rom__negfix.py"
+   },
+   "note": "Reads TB's 'not' as covering its contracted form; the harness pin for the validator would change again with it."
+  }
+ ],
+ "checked_and_held": [
+  {
+   "what": "V1 validator test on my mirror",
+   "how": "95 cases, 0 failed (vt_v1/stdout.txt)"
+  },
+  {
+   "what": "old cases under V1",
+   "how": "pre-V1 test file against the V1 validator: 19 of 69 fail, all by (C1) at fixture parent starts, S6-E at the 16:20 baseline, or S6-C from the 11:2 split; each is a fixture change V1 states (row() DECL_RAT, baseline 16:20, C1_closure_named_ok split); every old case name passes in V1's file"
+  },
+  {
+   "what": "TB's six must-catch rows with fixtures V1 does not use",
+   "how": "[{\"case\": \"C1C_neg_neither_nor_1_13\", \"verdict\": \"RED\", \"ok\": true}, {\"case\": \"C1C_neg_contraction_1_13\", \"verdict\": \"GREEN\", \"ok\": false}, {\"case\": \"C1C_neg_nothing_1_13\", \"verdict\": \"GREEN\", \"ok\": false}, {\"case\": \"C1C_neg_contraction_1_13\", \"verdict\": \"RED\", \"ok\": true}, {\"case\": \"C1C_closure_claim_1_13_ok\", \"verdict\": \"GREEN\", \"ok\": true}, {\"case\": \"C1C_R5_plan_seam_1_10\", \"verdict\": \"RED\", \"ok\": true}, {\"case\": \"C1C_R5_parent_seam_1_13\", \"verdict\": \"RED\", \"ok\": true}, {\"case\": \"C1C_S6C_one_verse_greeting_16_16\", \"verdict\": \"RED\", \"ok\": true}, {\"case\": \"C1C_S6E_16_20_retyped\", \"verdict\": \"RED\", \"ok\": true}, {\"case\": \"C1C_R5_belongs_its_tradition_sra\", \"verdict\": \"RED\", \"ok\": true}, {\"case\": \"C1C_R5_respective_traditions_rationale\", \"verdict\": \"RED\", \"ok\": true}, {\"case\": \"C1C_R5_ascribed_probe\", \"verdict\": \"GREEN\", \"ok\": false}, {\"case\": \"C1C_A1_near_copy\", \"verdict\": \"RED\", \"ok\": true}, {\"case\": \"C1C_A1_twice_across_fields\", \"verdict\": \"RED\", \"ok\": true}, {\"case\": \"C1C_clean_baseline\", \"verdict\": \"GREEN\", \"ok\": true}, {\"case\": \"C1C_clean_plus_english_line\", \"verdict\": \"GREEN\", \"ok\": true}, {\"case\": \"C1C_clean_plus_greek_claim_tiered\", \"verdict\": \"RED\", \"ok\": false}]"
+  },
+  {
+   "what": "clean row and exact lines",
+   "how": "baseline W1 GREEN; + English line: no new warning; + Greek and the exact line once: {\"case\": \"C1C_clean_greek_plus_exact_line_once\", \"verdict\": \"GREEN\", \"problems\": [], \"new_warnings\": []}"
+  },
+  {
+   "what": "measure.json",
+   "how": "s04_measure.py: pinned and V1 validators on W1..W9: verdicts, problems and warnings by tag, new-check row ids: 0 differences; totals equal"
+  },
+  {
+   "what": "ngram7 kept grams",
+   "how": "pinned vs V1 ngram7 on draft_rows_combined.jsonl --full-ids: 24 -> 16, 8 gone all inside the attribution text, 0 new, no kept gram changed its row count"
+  },
+  {
+   "what": "harness diff",
+   "how": "difflib: only lines 134 and 148 differ (the two pins)"
+  },
+  {
+   "what": "authority",
+   "how": "ledger lines 3412-3434 read: OW-36 label and authorization_ref match the launch message"
+  }
+ ],
+ "v1_findings_assessed": [
+  {
+   "id": "finding_1_harness_block",
+   "agree": "no",
+   "evidence": "The stop at line 1028 reproduces, but it is not the only failure: 4 earlier FAIL arms (W6..W9) and, after W1 is fixed, a stop at apply PB W2 (C1). 'The A sweep first' does not unblock it (D1)."
+  },
+  {
+   "id": "finding_2_N_tags",
+   "agree": "cannot_tell",
+   "evidence": "The N tag census was not recomputed by this lane."
+  },
+  {
+   "id": "finding_3_A_65_rows",
+   "agree": "yes",
+   "evidence": "A-1 problems 65, all in W1, W3, W4, W5, W6, W8; none in W2, W7, W9 (s04)."
+  },
+  {
+   "id": "finding_4_S6F_citation_pairs",
+   "agree": "cannot_tell",
+   "evidence": "CITATION_PAIRS use read in the diff; the inventory family list for 3:19 and 7:7 not checked."
+  },
+  {
+   "id": "finding_5_C1_17",
+   "agree": "yes",
+   "evidence": "C1 problems 17 with the same row ids per part (s04); the reasons per row not re-read."
+  },
+  {
+   "id": "finding_6_docstring_tension",
+   "agree": "yes",
+   "evidence": "harness diff is the two pin lines only."
+  },
+  {
+   "id": "finding_7_ngram_24_16",
+   "agree": "yes",
+   "evidence": "24 -> 16 reproduced; gone set equals measure.json."
+  }
+ ],
+ "for_fable_end_review": [
+  "C1 negator list: 'Nothing like a doxology, amen, ... closes the row before' passes C1 under V1 (fixture C1C_neg_nothing_1_13, GREEN); TB's list does not hold 'nothing'. Whether to widen it is TB's design choice.",
+  "R-5: 'is ascribed to its tradition' passes (fixture C1C_R5_ascribed_probe, GREEN); TB's rule text says 'or the like', its validator_change names only 'attributed to' / 'belongs to'.",
+  "One gone ngram7 gram, 'attribution terms travel with any quotation g', holds one token beyond the English line; masking the line removes it by design (V1 docstring: a gram touching any token of the line is no longer caught).",
+  "S6-E is satisfied by any MEASURED clause naming 16:20 (TB's wording), however trivial.",
+  "D1 partial correction (W1 only) is recorded with its digest for whichever lane re-points the harness."
+ ],
+ "e19_selfreport": "I ran no listing and no glob. Every file was opened by its exact path from the brief or under OUT; grep/sed ran on named files only. The harness copies I ran read their own marker file inside their OUT mirror as their setup does.",
+ "tool_calls_used": 44,
+ "what_i_did_not_check": [
+  "the N tag census and its 83 entries",
+  "S6-F's stem test beyond V1's own cases",
+  "the rest of the harness after chain_rest (it never ran past W2)",
+  "the second blind lane's work (not seen)",
+  "any semantic reading of a row"
+ ]
+}

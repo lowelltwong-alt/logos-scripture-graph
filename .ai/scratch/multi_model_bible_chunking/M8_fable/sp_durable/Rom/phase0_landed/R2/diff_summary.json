@@ -1,0 +1,294 @@
+{
+ "attempt_id": "rom_review_tooling_r2_a1",
+ "files": {
+  "build_review_launch.py": {
+   "old_sha256": "d145744394292a4de14eeb4f6b48f7fd88f03eb12bdaca39869399727c2c5fec",
+   "new_sha256": "d617524c70450c7c28571c01b0ed0dc54f6929dfb1bee1cce3a16bb96688e3c5",
+   "changed": true,
+   "changes": [
+    {
+     "function": "module docstring",
+     "change": "adds the R2 section (what R2 changed, function by function)"
+    },
+    {
+     "function": "module constants",
+     "change": "adds ANSWERS_C and ANSWER_TEXT_C (the owner's third answer and its verbatim label)"
+    },
+    {
+     "function": "module tables (LENS_MODEL comment)",
+     "change": "notes the second amendment of the same day"
+    },
+    {
+     "function": "module tables (LENS_MODEL)",
+     "change": "LENS_MODEL[\"L2\"]: \"opus\" -> \"fable\""
+    },
+    {
+     "function": "module tables (MODEL_LINE, FABLE_CHECK_LANES)",
+     "change": "adds (fable, check) -> FABLE_CHECK and FABLE_CHECK_LANES"
+    },
+    {
+     "function": "module load checks",
+     "change": "refuses a FABLE_CHECK lane outside FABLE_CHECK_LANES, and a listed lane not on Fable as check"
+    },
+    {
+     "function": "check_role_text (new)",
+     "change": "the check role text per lens (L1 told of Fable, L2 told of Opus; R0 wording otherwise)"
+    },
+    {
+     "function": "main (pins)",
+     "change": "a FABLE_CHECK lane (L2) pins owner_answers_2026-12-09c.md, READ whole; no other lane's pins change"
+    },
+    {
+     "function": "main (answer files)",
+     "change": "refuses a FABLE_CHECK build unless owner_answers_2026-12-09c.md exists and carries ANSWER_TEXT_C (dry runs too)"
+    },
+    {
+     "function": "main (model lines)",
+     "change": "adds the FABLE_CHECK sentence (L2)"
+    },
+    {
+     "function": "main (role text)",
+     "change": "the check role text is per lens (check_role_text); boss, build, RC, TB and PBB unchanged"
+    },
+    {
+     "function": "main (launch message)",
+     "change": "swaps the OW-25 sentence for the FABLE_CHECK sentence on L2, count-asserted as for the BOSS line; refuses a line kind with no message line"
+    }
+   ]
+  },
+  "append_review_launch_row.py": {
+   "old_sha256": "8eb9dbd6165f06bf587b0859fa4f1de41bda5481df28350b2ff5a1526bb37cca",
+   "new_sha256": "4a2bb45489de13eefedafa495b7c7ba4cebed28d5f5094e56ed1510c43c485d3",
+   "changed": true,
+   "changes": [
+    {
+     "function": "module docstring",
+     "change": "adds the R2 section"
+    },
+    {
+     "function": "module tables (LENS_MODEL)",
+     "change": "LENS_MODEL[\"L2\"]: \"opus\" -> \"fable\" (E-92 equal to the builder's)"
+    },
+    {
+     "function": "module tables (FABLE_CHECK_LANES, MINE)",
+     "change": "adds FABLE_CHECK_LANES and compares it with the builder's at load"
+    },
+    {
+     "function": "module marks",
+     "change": "adds FABLE_CHECK_MARK, FABLE_MARK_C and FABLE_ANY"
+    },
+    {
+     "function": "model-line check",
+     "change": "exactly the lane's own line kind: OPUS (L1, FIXUP, RC), FABLE_CHECK (L2 only), FABLE_BOSS; a FABLE_CHECK line must cite owner_answers_2026-12-09c.md"
+    },
+    {
+     "function": "receipt row (producer)",
+     "change": "names the line kind's producer (the check role for L2)"
+    }
+   ]
+  },
+  "append_review_landing_row.py": {
+   "old_sha256": "73644e687c69bc6731101dc5604073aefd9637c115e50c73c5e63aa1d25cc684",
+   "new_sha256": "4cb2e639168c2fcb3d79f648c6e20ac27de025198bbe431b00a2a1c994b406cf",
+   "changed": true,
+   "changes": [
+    {
+     "function": "module docstring",
+     "change": "adds the R2 section"
+    },
+    {
+     "function": "module tables (LENS_MODEL)",
+     "change": "LENS_MODEL[\"L2\"]: \"opus\" -> \"fable\" (E-92 equal to the builder's)"
+    }
+   ]
+  },
+  "_test_review_tooling_rom.py": {
+   "old_sha256": "101797efda605fdeca6e9d4dc0f6d0c186d0c2898aa666ad211107f143332c3a",
+   "new_sha256": "616bbd8b56647f96e485397d84f6f730848801b935a1988b306462c052b11583",
+   "changed": true,
+   "changes": [
+    {
+     "function": "module docstring",
+     "change": "adds the R2 section"
+    },
+    {
+     "function": "module docstring (mirror notes)",
+     "change": "the emptiness refusals run on the emptied copy"
+    },
+    {
+     "function": "imports",
+     "change": "imports ast (set_slots)"
+    },
+    {
+     "function": "COPYSET",
+     "change": "adds the owner's third answer file"
+    },
+    {
+     "function": "module constants",
+     "change": "adds the Fable line openers, SLOTS and the fixture model lines"
+    },
+    {
+     "function": "setup",
+     "change": "records the installed builder's slot states and writes the emptied builder copy"
+    },
+    {
+     "function": "set_slots, slot_values, fixture_builder",
+     "change": "point 9: replace each slot's whole assignment whatever it holds, count-asserted; optional source text"
+    },
+    {
+     "function": "refusal_arms_early",
+     "change": "the L2 and BB emptiness arms run on the emptied copy (point 9)"
+    },
+    {
+     "function": "refusal_arms_early",
+     "change": "the L1-to-Fable arm keeps its tamper; its needle is now FABLE_CHECK_LANES (R2 gives (fable, check) a line)"
+    },
+    {
+     "function": "r1_early_arms",
+     "change": "the TB emptiness arm runs on the emptied copy, needle 'TB_QUESTIONS is empty' (point 9)"
+    },
+    {
+     "function": "r2_arms_early (new)",
+     "change": "load rules, the third answer file, point-9 slot arms, recorder E-92 drift"
+    },
+    {
+     "function": "chain_w1_lenses",
+     "change": "an L1 message with a Fable line (BOSS line, FABLE_CHECK sentence naming L2 or L1) refused"
+    },
+    {
+     "function": "chain_w1_lenses",
+     "change": "L2 W1: dry build, real build, the R2 message arms, then launch, land and install"
+    },
+    {
+     "function": "chain_w1_lenses",
+     "change": "the emptied-LEXICAL_PINS PB arm runs on the emptied copy (point 9)"
+    },
+    {
+     "function": "r2_l2_message_arms (new)",
+     "change": "L2 dry/real build model and line kind, per-lens role text, the answer-c pin, and the recorder's refusals of a wrong model line on L2"
+    },
+    {
+     "function": "chain_w1_rulings",
+     "change": "a Fable line on FIXUP refused by the launch recorder"
+    },
+    {
+     "function": "chain_w1_rulings",
+     "change": "a Fable line on RC refused by the launch recorder"
+    },
+    {
+     "function": "final_checks",
+     "change": "reads L2's FABLE_CHECK line as it reads a BOSS line; it must cite all three answer files"
+    },
+    {
+     "function": "final_checks",
+     "change": "records the model line kind in each row"
+    },
+    {
+     "function": "main",
+     "change": "runs r2_arms_early after r1_early_arms"
+    },
+    {
+     "function": "main (result)",
+     "change": "discloses the R2 synthetic edits"
+    }
+   ]
+  },
+  "BRIEF_L1.template.md": {
+   "old_sha256": "ecb3ec628fd1b081d4fe36042ad76b582dd56ce9abd1f5fb88fa3dfcde44a6fb",
+   "new_sha256": "d0e770372c7661b21a72efe8241bd13d7f3954c370d7977d373db9034673da46",
+   "changed": true,
+   "changes": [
+    {
+     "function": "binding-sections heading",
+     "change": "answer -> answers (the third answer, not the first, places L2)"
+    },
+    {
+     "function": "§11 staffing note, sentence 1",
+     "change": "each lens's model: L1 on claude-opus-5-5, L2 on claude-fable-5-2"
+    },
+    {
+     "function": "§11 staffing note, sentence 3",
+     "change": "the owner's answers put the BOSS and lens L2 on claude-fable-5-2"
+    },
+    {
+     "function": "TEMPLATE-HEADER (line 1)",
+     "change": "states what R2 changed"
+    }
+   ]
+  },
+  "BRIEF_L2.template.md": {
+   "old_sha256": "257a7f093cf3a9f4e54f6b25e040604dec281c00b38aaa538f03af534506a432",
+   "new_sha256": "6989b2a186a36394759ac630079d291549a83f292f126a2cce50d0f33e2481ea",
+   "changed": true,
+   "changes": [
+    {
+     "function": "binding-sections heading",
+     "change": "answer -> answers (the third answer, not the first, places L2)"
+    },
+    {
+     "function": "§11 staffing note, sentence 1",
+     "change": "each lens's model: L1 on claude-opus-5-5, L2 on claude-fable-5-2"
+    },
+    {
+     "function": "§11 staffing note, sentence 3",
+     "change": "the owner's answers put the BOSS and lens L2 on claude-fable-5-2"
+    },
+    {
+     "function": "TEMPLATE-HEADER (line 1)",
+     "change": "states what R2 changed"
+    }
+   ]
+  },
+  "BRIEF_PB.template.md": {
+   "old_sha256": "d56e56bc04c03d563e18be98792cc6b35180e6f93ac966edcb1162e6aad11846",
+   "new_sha256": "f2a2b00ef02d331eebc3512fbe2ef4eb8d4c7ebb5477dc1abef202c0ddd7c581",
+   "changed": true,
+   "changes": [
+    {
+     "function": "binding-sections heading",
+     "change": "answer -> answers (the third answer, not the first, places L2)"
+    },
+    {
+     "function": "§11 staffing note, sentence 1",
+     "change": "each lens's model: L1 on claude-opus-5-5, L2 on claude-fable-5-2"
+    },
+    {
+     "function": "§11 staffing note, sentence 3",
+     "change": "the owner's answers put the BOSS and lens L2 on claude-fable-5-2"
+    },
+    {
+     "function": "TEMPLATE-HEADER (line 1)",
+     "change": "states what R2 changed"
+    }
+   ]
+  },
+  "BRIEF_PBB.template.md": {
+   "old_sha256": "b8b9525fd79b11f7112ebf76774ad718efbbd4ae4e086ed86bed46b9d9144a3d",
+   "new_sha256": "c4628c8f6fe3245a7bbc147304e9bc756ff5d5e8f8f16277755efea535915e86",
+   "changed": true,
+   "changes": [
+    {
+     "function": "§11 staffing note, sentence 1",
+     "change": "each lens's model: L1 on claude-opus-5-5, L2 on claude-fable-5-2"
+    },
+    {
+     "function": "§11 staffing note, sentence 3",
+     "change": "the owner's answers put the BOSS and lens L2 on claude-fable-5-2"
+    },
+    {
+     "function": "TEMPLATE-HEADER (line 1)",
+     "change": "states what R2 changed"
+    }
+   ]
+  }
+ },
+ "unchanged_tooling_copied_for_harness": [
+  "apply_part_ruling.py",
+  "install_review_output.py",
+  "BRIEF_FIXUP.template.md",
+  "BRIEF_RC.template.md",
+  "BRIEF_BB.template.md",
+  "BRIEF_TB.template.md",
+  "make_lexical_extract.py"
+ ]
+}

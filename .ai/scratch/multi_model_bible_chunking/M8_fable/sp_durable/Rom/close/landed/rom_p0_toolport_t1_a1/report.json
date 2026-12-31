@@ -1,0 +1,4361 @@
+{
+ "attempt_id": "rom_p0_toolport_t1_a1",
+ "execution_id": "rom_p0_toolport_t1_a1#e1",
+ "model": "claude-opus-5-5",
+ "grader_role": "grader_fallback (OW-25)",
+ "book": "Rom",
+ "inputs_verified": {
+  "all_match": true,
+  "inputs": {
+   "John\\tools\\citation_sweep.py": "dec3ab33e8efeab154794dcd33ec9c2da8f59b0410a488b871969ff62b9eb81b",
+   "John\\tools\\_test_tools_john.py": "a64ba3ddced929435b68b80e0ebbd1b1376a7297fe5680f31e8f5cb93d0b2c8c",
+   "John\\tools\\john_lib.py": "56fe64e65cd6e612aac3eb6252b5587dfe0d2137a20628ee6f2fe05800c58e96",
+   "John\\tools\\TOOLKIT.md": "0c4a72bf0f0e9c1b76c3910e53c412a4f4a81be4019490c7bbc053e0f0160f49",
+   "John\\john_device_inventory.json": "e87fa3e45efe73937d7fd6774a7c27a45ae827b61d2fa2a7ca4e2957c3ecfb4e",
+   "Rom\\tools\\_adapt_tools_rom.py": "7f6aac6c297ebf5f8384e685e9001dccc034f743501ec3a917919e9cae6deef8",
+   "Rom\\tools\\_adapt_tools_rom_spec.py": "1a1514ad2f80a2a63a7a5c6d166183092b9d676d86c88c7149c53481ea8c0a21",
+   "Rom\\tools\\check_web_quotes.py": "3dfc805a5f3e820aed5a227e603880988b96698fd430795b842cb367e6bfaf99",
+   "Rom\\tools\\check_register.py": "a433c5d44c0b0be3a204dc97064dce0d0ab213373619957844a57d87ee506e81",
+   "Rom\\rom_device_inventory.json": "ef8e4df71166858fa7c27a32c0f9df62a99557932bc6adeaf6706a9cc5c4efea",
+   "..\\greek_substrate\\tools\\citation_sweep.py": "116831b64fd93ce60102af84463a2d8257ddf98a1901c2225cb3fd0f7026d8d2",
+   "..\\greek_substrate\\tools\\collate.py": "dee89271a268d3cb7aef2be8043fd48392acfa983cb970f030d472633cd009b1",
+   "Rom\\Rom_rp.txt": "4013bb8f1b08fe296c60d8d7ef19bc2d7404231bb78e72c505f321dd5f48e203",
+   "Rom\\Rom_sbl.txt": "9c179cfd84670f12f1067da89a22404816e9651997039f9bfa4f34425bc316e6",
+   "Rom\\Rom_web_clean.txt": "addf345a043ff73612494f85924ab8f74c572295f76f62aa84c923f9e20b2b50",
+   "Rom\\pmarks_Rom.json": "434cac73952f3cb572fb694626173652c7bed397080357478b5d92695345e29f",
+   "Rom\\web_greek_offset_map.json": "8fd4273cc4607d919d1257b885f705dbc39296a289d0b9292e373f8cbcab89ff",
+   "Rom\\verse_inventory.json": "d26ebe0c78bf98cccc20da0b7569e5e9d7ddb0a180e4ea7dde4ff66918bf1881",
+   "Rom\\web_greek_verse_check.json": "7d125dc25a035ab967d7781f5d755840f8ad89682e3faf8766eaf4d68653cf77",
+   "Rom\\tools\\rom_lib.py": "f7c1db160697efb370878af11c849277b7387d8fb03ac9016c1b11451f0d55d1",
+   "..\\greek_substrate\\tools\\greek_lib.py": "a0bab9868a824784af2c521ff584bb5079738ed16e5cb72b4f300614b0911dfd",
+   "campaign\\grader_models.v1.json": "cf88544383c707c6e2d87c75829740d696ede0e537403284da0ee84cc239526d",
+   "campaign\\REVIEWER_CONTINUATION_CONTRACT.v1.md": "4577a87363a9dc378bf07d0055b85eac70a3139f9cec97f7bfb22cbdb9ab9d66",
+   "..\\ERROR_PATTERN_LEDGER.v1.md": "eb79e2be185c1753ab6eed99bbc47417cb86205f1e6ec3e164eee72648c7d146"
+  },
+  "mirror_copies_ok": true
+ },
+ "spec_sha256": "9e3516ce7bc25837eb0929aff9fe2e3f4a18852c0822e4ae5312d054c3584c8c",
+ "adapter_run": {
+  "command": "python -B SP\\Rom\\tools\\_adapt_tools_rom.py --stage OUT\\stage --extra-spec OUT\\spec_t1.py (cwd SP)",
+  "stages_run": 4,
+  "residual_count": 0,
+  "tools": {
+   "citation_sweep.py": {
+    "sha256": "4d8efe39850b9c65",
+    "source": "citation_sweep.py",
+    "source_sha256": "dec3ab33e8efeab1"
+   },
+   "_test_tools_rom.py": {
+    "sha256": "ce6533ba260d848b",
+    "source": "_test_tools_john.py",
+    "source_sha256": "a64ba3ddced92943"
+   }
+  },
+  "extra_spec": {
+   "path": "C:/Users/lowel/AppData/Local/Temp/claude/s/765481833964/scratchpad/rom_p0/lane_T1/spec_t1.py",
+   "sha256": "9e3516ce7bc25837"
+  },
+  "stage_sha256_full": {
+   "citation_sweep.py": "4d8efe39850b9c6579c5a7b6526de64965f006bcb7f16391c6cc26a9a1c550e9",
+   "_test_tools_rom.py": "ce6533ba260d848b275ac369fe230133a391d408927a08976da1193d497ea16e"
+  }
+ },
+ "logic_changes": [
+  {
+   "tool": "citation_sweep.py",
+   "old_prefix": "GREEK_LAST_VERSE, LAST_VERSE, PA_ALTERNATE",
+   "what": "import WEB_EMPTY (and unicodedata) instead of PA_ALTERNATE",
+   "why": "rom_lib defines SBL_ABSENT and WEB_EMPTY and no PA_ALTERNATE (Romans has no PA)",
+   "evidence": "rom_lib.py lines 126-127; inventory consumer_keys_absent_in_rom.note"
+  },
+  {
+   "tool": "citation_sweep.py",
+   "old_prefix": "# E-23 / OW-35: cross-tradition witnesses",
+   "what": "CROSS re-pointed: Romans papyri (P10..P118 incl. P46, P61), Pauline uncials by name and GA number, Marcion/Origen/Rufinus, TR, doxology placements (after 15:33/16:23/16:24, 16:25-27, 16:26/16:27, end of the letter), 14-/15-chapter forms; the two PA placement patterns dropped",
+   "why": "E-23: every witness other than RP and SBLGNT is prose-only metadata; the PA patterns have no Romans object",
+   "evidence": "test section 2: CROSS_CASES 20 pos/neg pairs, cross vectors in refs and prose, never fires on any RP, SBLGNT or WEB verse text or any Rom.C.V ref in the three spaces"
+  },
+  {
+   "tool": "citation_sweep.py",
+   "old_prefix": "# The 12 families: every *_PAIRS key",
+   "what": "claim arms: DOUBLE_AMEN removed; 8 families armed on closed Greek formulas via a length-preserving accent fold (fold_greek/FoldRx), 3 also on transliteration; SBL-only sets exposed, never widening",
+   "why": "amen amen = 0 RP / 0 SBLGNT in Romans; claim_arm_candidates_measured_clean; English triggers are ordinary words",
+   "evidence": "test section 7: each armed trigger's RP and SBLGNT verse sets == its _PAIRS, WEB 0; DOUBLE_AMEN and peri de 0/0"
+  },
+  {
+   "tool": "citation_sweep.py",
+   "old_prefix": "ZONE_PAIRS = frozenset(SBL_ABSENT)",
+   "what": "zone set = SBL_ABSENT | WEB_EMPTY (14:24-26, 16:25); predicates and their meaning restated",
+   "why": "web_greek_offset_map.json zones (3 absent_in_sbl, 1 web_empty_marker)",
+   "evidence": "test section 1 exhaustive property over 433/433/430 verses; inside/outside pairs per kind"
+  },
+  {
+   "tool": "citation_sweep.py",
+   "old_prefix": "            # OFFSET-ZONE DISCLOSURE arm (WARN).",
+   "what": "zone_ref_warns message names the Romans zones",
+   "why": "the John message named 5:4 and the PA",
+   "evidence": "ZONE_WARN vectors"
+  },
+  {
+   "tool": "_test_tools_rom.py",
+   "old_prefix": "# 1. PROPERTY (exhaustive).",
+   "what": "section 1 re-pointed: 433/433/430 verses, 16 chapters, zones 14:24-26 + 16:25, 16:25-27 out of range, predicates inside/outside each kind, offset map 4 zones, 0 double brackets, 19 footnote keys",
+   "why": "port: re-point to Romans text and facts (brief Task 1, 'The test')",
+   "evidence": "_test_tools_rom.py run in the mirror: 423 checks, 0 failed"
+  },
+  {
+   "tool": "_test_tools_rom.py",
+   "old_prefix": "Rom.1.20 / Rom.1.19 / Rom.1.18 / Rom.1.17 / (1, 19) / (1, 18) / 1:18",
+   "what": "the predecessor's 1:18 Greek fixture block shifted to Romans 1:19 (an rp_sbl_differences verse whose sliced forms reach the same 12 tiers)",
+   "why": "port: re-point to Romans text and facts (brief Task 1, 'The test')",
+   "evidence": "_test_tools_rom.py run in the mirror: 423 checks, 0 failed"
+  },
+  {
+   "tool": "_test_tools_rom.py",
+   "old_prefix": "# L: created | 5:4 and PA fixtures",
+   "what": "doxology (RP 14:24) and differing-verse (10:17, 11:2) fixtures, sliced",
+   "why": "port: re-point to Romans text and facts (brief Task 1, 'The test')",
+   "evidence": "_test_tools_rom.py run in the mirror: 423 checks, 0 failed"
+  },
+  {
+   "tool": "_test_tools_rom.py",
+   "old_prefix": "WEB118 = ",
+   "what": "Semitic-word fixtures Abba (8:15) and Sabaoth (9:29) replace Rabbi/Cephas/Golgotha",
+   "why": "port: re-point to Romans text and facts (brief Task 1, 'The test')",
+   "evidence": "_test_tools_rom.py run in the mirror: 423 checks, 0 failed"
+  },
+  {
+   "tool": "_test_tools_rom.py",
+   "old_prefix": "# L: created | device fixtures",
+   "what": "device fixtures re-pointed from DOUBLE_AMEN to ME_GENOITO",
+   "why": "port: re-point to Romans text and facts (brief Task 1, 'The test')",
+   "evidence": "_test_tools_rom.py run in the mirror: 423 checks, 0 failed"
+  },
+  {
+   "tool": "_test_tools_rom.py",
+   "old_prefix": "    # L: created | the Septuagint (Swete",
+   "what": "cross, 14:24, 16:25/16:26, doxology-zone and Semitic vectors re-pointed or created",
+   "why": "port: re-point to Romans text and facts (brief Task 1, 'The test')",
+   "evidence": "_test_tools_rom.py run in the mirror: 423 checks, 0 failed"
+  },
+  {
+   "tool": "_test_tools_rom.py",
+   "old_prefix": "# L: created | CROSS: a positive and a negative",
+   "what": "CROSS_CASES re-pointed (20 pairs)",
+   "why": "port: re-point to Romans text and facts (brief Task 1, 'The test')",
+   "evidence": "_test_tools_rom.py run in the mirror: 423 checks, 0 failed"
+  },
+  {
+   "tool": "_test_tools_rom.py",
+   "old_prefix": "        (\"DOUBLE_AMEN\", cs.DOUBLE_AMEN",
+   "what": "regex vectors re-pointed to ME_GENOITO",
+   "why": "port: re-point to Romans text and facts (brief Task 1, 'The test')",
+   "evidence": "_test_tools_rom.py run in the mirror: 423 checks, 0 failed"
+  },
+  {
+   "tool": "_test_tools_rom.py",
+   "old_prefix": "# L: created | the rp: witness is the RP running text",
+   "what": "PA.csv check re-pointed: no other book's file or .csv named",
+   "why": "port: re-point to Romans text and facts (brief Task 1, 'The test')",
+   "evidence": "_test_tools_rom.py run in the mirror: 423 checks, 0 failed"
+  },
+  {
+   "tool": "_test_tools_rom.py",
+   "old_prefix": "# L: created | 5:4 and the PA: an sbl: binding",
+   "what": "zone-quote vectors re-pointed (14:24 at sbl/rp, 10:17 and 11:2 both witnesses); 2 double-bracket vectors disabled",
+   "why": "port: re-point to Romans text and facts (brief Task 1, 'The test')",
+   "evidence": "_test_tools_rom.py run in the mirror: 423 checks, 0 failed"
+  },
+  {
+   "tool": "_test_tools_rom.py",
+   "old_prefix": "# 7. DEVICES",
+   "what": "section 7: counts read from claim_arm_evidence, SBL-only sets asserted exactly, armed-family and trigger measurement, doxology handling",
+   "why": "port: re-point to Romans text and facts (brief Task 1, 'The test')",
+   "evidence": "_test_tools_rom.py run in the mirror: 423 checks, 0 failed"
+  },
+  {
+   "tool": "_test_tools_rom.py",
+   "old_prefix": "CAL_ROWS = [",
+   "what": "CAL/CAL-1/T4/E4 rows re-pointed from double amen to me genoito; peri-de Greek vector disabled (0 instances), double-amen negatives created",
+   "why": "port: re-point to Romans text and facts (brief Task 1, 'The test')",
+   "evidence": "_test_tools_rom.py run in the mirror: 423 checks, 0 failed"
+  },
+  {
+   "tool": "_test_tools_rom.py",
+   "old_prefix": "len(ONSETS) == 879",
+   "what": "433 onsets",
+   "why": "port: re-point to Romans text and facts (brief Task 1, 'The test')",
+   "evidence": "_test_tools_rom.py run in the mirror: 423 checks, 0 failed"
+  },
+  {
+   "tool": "_test_tools_rom.py",
+   "old_prefix": "# 10b. TOOLFIX",
+   "what": "ARM_ROWS created: each armed family, member GREEN and outside RED",
+   "why": "port: re-point to Romans text and facts (brief Task 1, 'The test')",
+   "evidence": "_test_tools_rom.py run in the mirror: 423 checks, 0 failed"
+  },
+  {
+   "tool": "_test_tools_rom.py",
+   "old_prefix": "cs_sbl_out_of_range",
+   "what": "chapter 16 instead of 21",
+   "why": "port: re-point to Romans text and facts (brief Task 1, 'The test')",
+   "evidence": "_test_tools_rom.py run in the mirror: 423 checks, 0 failed"
+  },
+  {
+   "tool": "_test_tools_rom.py",
+   "old_prefix": "ROOT_IN = _w[1][1:-1]",
+   "what": "root of the longest word (two letters would form no run)",
+   "why": "port: re-point to Romans text and facts (brief Task 1, 'The test')",
+   "evidence": "_test_tools_rom.py run in the mirror: 423 checks, 0 failed"
+  },
+  {
+   "tool": "_test_tools_rom.py",
+   "old_prefix": "FN_P = next(",
+   "what": "WEB.get: 16:25 is a footnote key with no WEB verse",
+   "why": "port: re-point to Romans text and facts (brief Task 1, 'The test')",
+   "evidence": "_test_tools_rom.py run in the mirror: 423 checks, 0 failed"
+  },
+  {
+   "tool": "_test_tools_rom.py",
+   "old_prefix": "PAPYRUS = ",
+   "what": "papyrus symbol vector re-pointed to P46",
+   "why": "port: re-point to Romans text and facts (brief Task 1, 'The test')",
+   "evidence": "_test_tools_rom.py run in the mirror: 423 checks, 0 failed"
+  }
+ ],
+ "keeps": {
+  "citation_sweep.py": [
+   {
+    "substring": "Ported from John's citation_sweep.py",
+    "why": "true lineage of this Rom file: it names the toolkit it was ported from"
+   },
+   {
+    "substring": "identity_throughout: false",
+    "why": "quotes the offset map's own key and value: Romans is NOT identity (SBLGNT lacks 14:24-26)"
+   },
+   {
+    "substring": "430), in 16 chapters",
+    "why": "a Romans fact MEASURED on verse_inventory.json and web_greek_verse_check.json (16 chapters)"
+   },
+   {
+    "substring": "KQ_WORD = re.compile(",
+    "why": "a fabrication-class arm: Hebrew-device vocabulary kept so that a positive claim is RED and a denial passes; no Romans witness carries the device (0 Hebrew letters in Rom_rp.txt and Rom_sbl.txt)"
+   },
+   {
+    "substring": "MARK_WORD = re.compile(",
+    "why": "a fabrication-class arm: Hebrew-device vocabulary kept so that a positive claim is RED and a denial passes; no Romans witness carries the device (0 Hebrew letters in Rom_rp.txt and Rom_sbl.txt)"
+   },
+   {
+    "substring": "r\"lamed|samekh|zayin)",
+    "why": "a fabrication-class arm: Hebrew-device vocabulary kept so that a positive claim is RED and a denial passes; no Romans witness carries the device (0 Hebrew letters in Rom_rp.txt and Rom_sbl.txt)"
+   },
+   {
+    "substring": "PASEQ_WORD = re.compile(",
+    "why": "a fabrication-class arm: Hebrew-device vocabulary kept so that a positive claim is RED and a denial passes; no Romans witness carries the device (0 Hebrew letters in Rom_rp.txt and Rom_sbl.txt)"
+   },
+   {
+    "substring": "(\"[DISCLOSURE-paseq]\")",
+    "why": "a fabrication-class arm: Hebrew-device vocabulary kept so that a positive claim is RED and a denial passes; no Romans witness carries the device (0 Hebrew letters in Rom_rp.txt and Rom_sbl.txt)"
+   },
+   {
+    "substring": "# The predecessor's Hebrew inventories (marks, paseq, kq",
+    "why": "a fabrication-class arm: Hebrew-device vocabulary kept so that a positive claim is RED and a denial passes; no Romans witness carries the device (0 Hebrew letters in Rom_rp.txt and Rom_sbl.txt)"
+   },
+   {
+    "substring": "marks, paseq, kq, small_letter_keys",
+    "why": "a fabrication-class arm: Hebrew-device vocabulary kept so that a positive claim is RED and a denial passes; no Romans witness carries the device (0 Hebrew letters in Rom_rp.txt and Rom_sbl.txt)"
+   },
+   {
+    "substring": "positive_claim(tail_nt, PASEQ_WORD)",
+    "why": "a fabrication-class arm: Hebrew-device vocabulary kept so that a positive claim is RED and a denial passes; no Romans witness carries the device (0 Hebrew letters in Rom_rp.txt and Rom_sbl.txt)"
+   },
+   {
+    "substring": "claims paseq but no Rom witness",
+    "why": "a fabrication-class arm: Hebrew-device vocabulary kept so that a positive claim is RED and a denial passes; no Romans witness carries the device (0 Hebrew letters in Rom_rp.txt and Rom_sbl.txt)"
+   },
+   {
+    "substring": "claims ketiv/qere but no Rom witness",
+    "why": "a fabrication-class arm: Hebrew-device vocabulary kept so that a positive claim is RED and a denial passes; no Romans witness carries the device (0 Hebrew letters in Rom_rp.txt and Rom_sbl.txt)"
+   },
+   {
+    "substring": "ruling R4(ii) of ezek_controlling_rulings_a1#e3",
+    "why": "true lineage (history of where the line came from), not a Romans fact; inert in Romans"
+   },
+   {
+    "substring": "CAL-1 of ezek_controlling_rulings_a1#e3",
+    "why": "true lineage (history of where the line came from), not a Romans fact; inert in Romans"
+   }
+  ],
+  "_test_tools_rom.py": [
+   {
+    "substring": "Ported from John's _test_tools_john.py",
+    "why": "true lineage of this Rom file: it names the test it was ported from"
+   },
+   {
+    "substring": "# sbl-face fixture",
+    "why": "a deliberate negative fixture: SBLGNT prints no 14:24-26 and the vector asserts the sbl: ref is RED"
+   },
+   {
+    "substring": "web:Rom.16.25",
+    "why": "a deliberate negative vector: 16:25 is WEB's empty footnote marker, no verse; the ref must be RED"
+   },
+   {
+    "substring": "rp:Rom.16.25",
+    "why": "a deliberate negative vector: RP prints no 16:25 (its chapter 16 ends at 16:24); the ref must be RED"
+   },
+   {
+    "substring": "sbl:Rom.16.25",
+    "why": "a deliberate negative vector: SBLGNT prints no 16:25; the ref must be RED"
+   },
+   {
+    "substring": "web:Rom.16.26",
+    "why": "a deliberate negative vector: no witness prints a 16:26; the ref must be RED"
+   },
+   {
+    "substring": "[\"Rom.16.26\"]",
+    "why": "a deliberate negative vector: a bare ref to a verse no witness prints is malformed and RED"
+   },
+   {
+    "substring": "\"Rom.16.25\" in _PM",
+    "why": "a measured fact: pmarks_Rom.json lists the empty 16:25 marker among its WEB footnote keys"
+   },
+   {
+    "substring": "identity_throughout false",
+    "why": "quotes the offset map's own key: Romans is NOT identity, and the check asserts it"
+   },
+   {
+    "substring": "# L: ported=cs_dan_",
+    "why": "true lineage (history of where the line came from), not a Romans fact; inert in Romans"
+   },
+   {
+    "substring": "# L: ported=cal_dan_",
+    "why": "true lineage (history of where the line came from), not a Romans fact; inert in Romans"
+   },
+   {
+    "substring": "# L: ported=cs_puncta_oshb_8_22_red",
+    "why": "true lineage (history of where the line came from), not a Romans fact; inert in Romans"
+   },
+   {
+    "substring": "# L: ported=cs_oshb_4_35_out_of_range",
+    "why": "true lineage (history of where the line came from), not a Romans fact; inert in Romans"
+   },
+   {
+    "substring": "# L: ported=cs_mt_qualifier_ok | the MT qualifier re-pointed",
+    "why": "true lineage (history of where the line came from), not a Romans fact; inert in Romans"
+   },
+   {
+    "substring": "# L: ported=cs_t4_01_dotted_dan_ref_still_binds",
+    "why": "true lineage (history of where the line came from), not a Romans fact; inert in Romans"
+   },
+   {
+    "substring": "# L: ported=cs_t2_04_short_gap_second_qere",
+    "why": "true lineage (history of where the line came from), not a Romans fact; inert in Romans"
+   },
+   {
+    "substring": "  # fab",
+    "why": "a fabrication-class vector (marked '# fab' in the source): the claim is RED and its denial passes; no Romans witness carries the device"
+   },
+   {
+    "substring": "negative: no Romans witness carries a paseq",
+    "why": "a fabrication-class vector (marked '# fab' in the source): the claim is RED and its denial passes; no Romans witness carries the device"
+   },
+   {
+    "substring": "OMAP[\"identity_throughout\"] is False",
+    "why": "code reading the offset map's own key: the check asserts Romans is NOT identity"
+   },
+   {
+    "substring": "not any(\"⟦\" in t or \"⟧\" in t",
+    "why": "a negative check (lineage of the predecessor's bracket handling): it asserts no Romans witness carries a double bracket and that GREEK_QUOTE leaves one out of a run"
+   },
+   {
+    "substring": "_gq = list(cs.GREEK_QUOTE.finditer(\"⟦\"",
+    "why": "a negative check (lineage of the predecessor's bracket handling): it asserts no Romans witness carries a double bracket and that GREEK_QUOTE leaves one out of a run"
+   },
+   {
+    "substring": "_gq and not any(\"⟦\" in m.group(0)",
+    "why": "a negative check (lineage of the predecessor's bracket handling): it asserts no Romans witness carries a double bracket and that GREEK_QUOTE leaves one out of a run"
+   },
+   {
+    "substring": "re.search(r\"(?i)[Jj]ohn|",
+    "why": "the check's own pattern for another book's file name; it asserts citation_sweep names none"
+   },
+   {
+    "substring": "at 8:10 and 8:11, single-witness",
+    "why": "a puncta-arm regression vector whose numbers are Romans verses (chapter 8 has 39 verses); 8:11 here is not the predecessor's passage"
+   },
+   {
+    "substring": "none is present at 8:11, single-witness",
+    "why": "a puncta-arm regression vector whose numbers are Romans verses (chapter 8 has 39 verses); 8:11 here is not the predecessor's passage"
+   }
+  ]
+ },
+ "zone_predicates": {
+  "web_pairs_in_offset_zone": "any(tuple(p) in ZONE_PAIRS for p in pairs), ZONE_PAIRS = SBL_ABSENT | WEB_EMPTY",
+  "greek_pairs_in_offset_zone": "any(tuple(p) in ZONE_PAIRS for p in pairs), same set",
+  "meaning_to_caller": "zone-disclosure arm: a web:/rp: ref starting or ending at 14:24-26 with no dual cite or qualifier -> zone_ref_warns (WARN, never RED); sbl: there is RED first (SBLGNT face arm); any 16:25 ref is out of range first",
+  "exhaustive": {
+   "web": "433 verses, 16 chapters, none moved, zoned = {14:24,14:25,14:26}",
+   "rp": "433, zoned = {14:24,14:25,14:26}",
+   "sbl": "430 (no 14:24-26), zoned = {}",
+   "16:25": "in no space; web_to_greek/greek_to_web None; sbl_prints False"
+  },
+  "inside_outside": "true at 14:24, 14:26 (absent_in_sbl) and 16:25 (web_empty_marker); false at 14:23, 15:1, 16:24, both predicates"
+ },
+ "quote_binding": {
+  "tier_rule": "byte required -> ok; sign-free run byte-true against the sbl: verse with its critical signs removed -> sigla_stripped (listed); nfc -> nfd_degraded (listed); accent_stripped, skeleton, none -> RED. Unchanged from the source.",
+  "tiers_reached": {
+   "RP 1:19 quote at rp:1:19": "byte (ok)",
+   "same at rp:1:20 (wrong verse)": "none (RED)",
+   "RP quote at sbl:1:19": "none (RED)",
+   "SBLGNT quote at rp:1:19": "none (RED)",
+   "NFD copy": "nfc (listed nfd_degraded)",
+   "accent-stripped": "accent_stripped (RED)",
+   "skeleton": "skeleton (RED)",
+   "10:17 RP words at sbl / SBLGNT words at rp": "skeleton (RED); each at its own witness byte (ok)"
+  },
+  "sblgnt_signs": "with its signs at sbl:1:19 -> byte, not listed; without them -> byte against the sign-stripped verse, listed in sbl_sigla_stripped; with signs at rp: -> RED",
+  "14_24_26": "a quote bound to sbl:Rom.14.24 cannot bind (RED, 'which SBLGNT does not print'); bound to rp:Rom.14.24 it binds to RP's doxology at byte",
+  "16_25": "every 16:25 ref is out of range (RED) before any binding; WEB has no 16:25 verse text",
+  "double_brackets": "0 in RP, SBLGNT and WEB (measured); GREEK_QUOTE still leaves brackets out of a run (lineage, inert)"
+ },
+ "hebrew_claim_arms": {
+  "arms": [
+   "MARK_WORD (petuchah/setumah/pe/samekh)",
+   "SELAH",
+   "REVERSED_NUN",
+   "LARGE_LETTER",
+   "SMALL_LETTER",
+   "PASEQ_WORD",
+   "KQ_WORD",
+   "PUNCTA",
+   "HEB_RUN in a ref"
+  ],
+  "site_sets": "all EMPTY (0 Hebrew letters in Rom_rp.txt and Rom_sbl.txt)",
+  "positive_claim": "RED (e.g. cs_petuchah_red, cs_selah, cs_kq_dual_red)",
+  "denial": "passes (cs_petuchah_denied_ok etc.)",
+  "semitic_word_in_greek_letters": "Abba (RP 8:15) and Sabaoth (RP 9:29), sliced: no arm fires, and each binds at byte in an rp: ref"
+ },
+ "device_binding": {
+  "inventory": "Rom/rom_device_inventory.json, key citation_sweep_constants, face WEB (equal to RP verse for verse; SBLGNT lacks 14:24-26), read at run time",
+  "families": "20 (every *_PAIRS key not ending _SBL_ONLY_PAIRS/_PA_PAIRS)",
+  "armed": {
+   "ME_GENOITO": "μη γενοιτο | me genoito",
+   "APOSTROPHE": "ω ανθρωπε | o anthrope",
+   "APPEAL": "παρακαλω (ουν|δε) υμασ",
+   "OU_MONON_DE": "ου μονον δε | ou monon de",
+   "PRESCRIPT": "παυλοσ δουλοσ",
+   "COMMENDATION": "συνιστημι δε υμιν",
+   "GRACE_BENEDICTION": "η χαρισ του κυριου ημων",
+   "PEACE_BENEDICTION": "ο (δε) θεοσ τησ ειρηνησ"
+  },
+  "armed_evidence": "each trigger's RP and SBLGNT verse sets equal the family's _PAIRS and WEB carries none (test section 7; work/measure.txt)",
+  "not_armed": {
+   "DIATRIBE_QUESTION, DIATRIBE_OBJECTOR, VOCATIVE, INFERENTIAL, GREETING": "RP/SBLGNT disagreement",
+   "DISCLOSURE, CITATION, THANKSGIVING (and VOCATIVE, INFERENTIAL)": "WEB trigger verses outside the pairs",
+   "NYNI_DE, TRAVEL": "pairs without a WEB trigger only (end-review question)",
+   "DOXOLOGY, DOXOLOGY_AMEN": "pair 14:26 not printed by SBLGNT"
+  },
+  "english_triggers": "none: WEB renderings and family names are ordinary English or name passages longer than the formula verse",
+  "sbl_only": "DIATRIBE_QUESTION_SBL_ONLY_PAIRS = [[9,19]] read and exposed; never widens a claim; no armed family has one (asserted)",
+  "doxology": "doxology_hits (not a *_PAIRS key) = DOXOLOGY [[14,26]], DOXOLOGY_AMEN [[14,26]]; both unarmed; an armed claim naming 14:24-26 is RED (no armed member there); an sbl: ref there is RED as a ref first",
+  "DEVICE_NO_ONSET": "empty (inventory statement): the onset arm never fires (433 onsets tested)",
+  "double_amen": "arm removed; 'amen amen'/'double amen' claims meet no arm (dev_double_amen_* vectors)",
+  "comparison_sites": {
+   "onset arm": "row span start converted web_to_greek before membership",
+   "ref arm": "covered verses in the ref's own space (offset zero: same numerals)",
+   "prose arm": "C:V numbers as written (WEB = RP numbering)"
+  }
+ },
+ "cross_tradition": {
+  "names": "see citation_sweep CROSS comment; added P10,P26,P27,P31,P40,P46,P61,P94,P99,P113,P118, Claromontanus..Lavrensis, Chester Beatty, GA 06/010/012/018/020/025/048/0172/0209/0219/0220/0221/0285, Marcion, Origen, Rufinus, TR, doxology placements, 14/15-chapter forms; dropped: after Luke 21:x and after John 7:36/7:44/21:25 PA patterns",
+  "regex_tests": "20 positive/negative CROSS_CASES pass; never fires on any of the RP/SBLGNT/WEB verse texts or any Rom.C.V ref; 'after 14:23' (the own-witness placement) does not match"
+ },
+ "fixtures": [
+  {
+   "section": "2/3/10b",
+   "ref": "Rom.1.19 (+1.18, 1.20, 1.21)",
+   "lineage": "ported",
+   "text_source": "Rom_rp.txt, Rom_sbl.txt (sliced at run time; 1:19 in rp_sbl_differences)"
+  },
+  {
+   "section": "2/3",
+   "ref": "Rom.14.24",
+   "lineage": "ported",
+   "text_source": "Rom_rp.txt"
+  },
+  {
+   "section": "3",
+   "ref": "Rom.10.17, Rom.11.2",
+   "lineage": "ported",
+   "text_source": "Rom_rp.txt, Rom_sbl.txt"
+  },
+  {
+   "section": "2/3",
+   "ref": "Rom.8.15, Rom.9.29",
+   "lineage": "ported",
+   "text_source": "Rom_rp.txt, Rom_web_clean.txt"
+  },
+  {
+   "section": "2/7",
+   "ref": "ME_GENOITO pairs (3:4, 3:6) and 3:2, 3:3, 3:7",
+   "lineage": "ported",
+   "text_source": "Rom_rp.txt"
+  },
+  {
+   "section": "7",
+   "ref": "first member verse of each armed family",
+   "lineage": "created",
+   "text_source": "Rom_rp.txt"
+  },
+  {
+   "section": "2",
+   "ref": "14:24-26 / 16:25-26 ref vectors",
+   "lineage": "created (16:25) / ported (14:24 from the predecessor's sbl-absent vectors)",
+   "text_source": "ref strings only"
+  },
+  {
+   "section": "2",
+   "ref": "cross-tradition vectors",
+   "lineage": "ported (re-pointed) and created",
+   "text_source": "ref strings only"
+  },
+  {
+   "section": "10b/10c",
+   "ref": "WEB slices for check_web_quotes; footnote verse",
+   "lineage": "ported",
+   "text_source": "Rom_web_clean.txt"
+  }
+ ],
+ "deferred_to_marks_lane": {
+  "sections": [
+   "CM_VECTORS (section 2)",
+   "PUNCTA2_CM (4)",
+   "T1_CM (5)",
+   "T2_CM (6)",
+   "R4II_CM (8)",
+   "T4_CM (9)",
+   "E4_CM (9b)",
+   "S10B_CM (10b)",
+   "S10C_CM (10c)",
+   "normalize_greek_in_json.py vectors (3, 5, 6, 10b)"
+  ],
+  "runs": "check_marks.py and normalize_greek_in_json.py (not yet ported for Romans)"
+ },
+ "rom_lib_parity": {
+  "citation_sweep.py": {
+   "used": [
+    "GREEK_LAST_VERSE",
+    "LAST_VERSE",
+    "SBL_ABSENT",
+    "SIGLA",
+    "WEB_EMPTY",
+    "collate",
+    "expand_ref_token",
+    "greek_to_web",
+    "load_pmarks",
+    "load_witnesses",
+    "sbl_prints",
+    "web_quote_found",
+    "web_to_greek"
+   ],
+   "missing": []
+  },
+  "_test_tools_rom.py": {
+   "used": [
+    "GREEK_LAST_VERSE",
+    "LAST_VERSE",
+    "SBL_ABSENT",
+    "SIGLA",
+    "WEB_EMPTY",
+    "collate",
+    "greek_to_web",
+    "load_pmarks",
+    "load_web_clean",
+    "sbl_prints",
+    "web_to_greek"
+   ],
+   "missing": []
+  }
+ },
+ "predecessor_figures": {
+  "counts": {
+   "rom_measured": 316,
+   "lineage": 40,
+   "neither": 96
+  },
+  "neither_emitted": [],
+  "entries": [
+   {
+    "tool": "citation_sweep.py",
+    "line": 2,
+    "number": "25",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 2,
+    "number": "433",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 2,
+    "number": "433",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 2,
+    "number": "430",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 2,
+    "number": "16",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 2,
+    "number": "14",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 2,
+    "number": "24",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 2,
+    "number": "14",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 2,
+    "number": "25",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 2,
+    "number": "14",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 2,
+    "number": "26",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 2,
+    "number": "14",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 2,
+    "number": "23",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 2,
+    "number": "16",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 2,
+    "number": "25",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 2,
+    "number": "16",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 2,
+    "number": "26",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 2,
+    "number": "16",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 2,
+    "number": "27",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 2,
+    "number": "14",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 2,
+    "number": "24",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 2,
+    "number": "26",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 2,
+    "number": "16",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 2,
+    "number": "25",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 2,
+    "number": "14",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 2,
+    "number": "24",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 2,
+    "number": "26",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 2,
+    "number": "14",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 2,
+    "number": "24",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 2,
+    "number": "16",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 2,
+    "number": "25",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 2,
+    "number": "14",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 2,
+    "number": "24",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 2,
+    "number": "26",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 2,
+    "number": "23",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 2,
+    "number": "35",
+    "class": "lineage",
+    "emitted": false,
+    "action": "none: names its source (ruling, vector or predecessor) in its own text"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 2,
+    "number": "15",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 2,
+    "number": "33",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 2,
+    "number": "16",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 2,
+    "number": "23",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 2,
+    "number": "16",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 2,
+    "number": "24",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 2,
+    "number": "16",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 2,
+    "number": "25",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 2,
+    "number": "27",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 2,
+    "number": "14",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 2,
+    "number": "24",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 2,
+    "number": "26",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 2,
+    "number": "14",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 2,
+    "number": "24",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 2,
+    "number": "26",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 2,
+    "number": "15",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 2,
+    "number": "29",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 2,
+    "number": "14",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 2,
+    "number": "24",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 2,
+    "number": "26",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 2,
+    "number": "19",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 2,
+    "number": "16",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 2,
+    "number": "25",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 78,
+    "number": "23",
+    "class": "lineage",
+    "emitted": false,
+    "action": "none: names its source (ruling, vector or predecessor) in its own text"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 78,
+    "number": "35",
+    "class": "lineage",
+    "emitted": false,
+    "action": "none: names its source (ruling, vector or predecessor) in its own text"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 81,
+    "number": "06",
+    "class": "neither",
+    "emitted": false,
+    "action": "none: an identifier or parameter, not a book figure (manuscript siglum or Gregory-Aland number inside a pattern, a Unicode code point, a reach constant, a section number)"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 81,
+    "number": "010",
+    "class": "neither",
+    "emitted": false,
+    "action": "none: an identifier or parameter, not a book figure (manuscript siglum or Gregory-Aland number inside a pattern, a Unicode code point, a reach constant, a section number)"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 81,
+    "number": "012",
+    "class": "neither",
+    "emitted": false,
+    "action": "none: an identifier or parameter, not a book figure (manuscript siglum or Gregory-Aland number inside a pattern, a Unicode code point, a reach constant, a section number)"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 81,
+    "number": "018",
+    "class": "neither",
+    "emitted": false,
+    "action": "none: an identifier or parameter, not a book figure (manuscript siglum or Gregory-Aland number inside a pattern, a Unicode code point, a reach constant, a section number)"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 81,
+    "number": "020",
+    "class": "neither",
+    "emitted": false,
+    "action": "none: an identifier or parameter, not a book figure (manuscript siglum or Gregory-Aland number inside a pattern, a Unicode code point, a reach constant, a section number)"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 81,
+    "number": "025",
+    "class": "neither",
+    "emitted": false,
+    "action": "none: an identifier or parameter, not a book figure (manuscript siglum or Gregory-Aland number inside a pattern, a Unicode code point, a reach constant, a section number)"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 81,
+    "number": "048",
+    "class": "neither",
+    "emitted": false,
+    "action": "none: an identifier or parameter, not a book figure (manuscript siglum or Gregory-Aland number inside a pattern, a Unicode code point, a reach constant, a section number)"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 81,
+    "number": "0172",
+    "class": "neither",
+    "emitted": false,
+    "action": "none: an identifier or parameter, not a book figure (manuscript siglum or Gregory-Aland number inside a pattern, a Unicode code point, a reach constant, a section number)"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 81,
+    "number": "0209",
+    "class": "neither",
+    "emitted": false,
+    "action": "none: an identifier or parameter, not a book figure (manuscript siglum or Gregory-Aland number inside a pattern, a Unicode code point, a reach constant, a section number)"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 81,
+    "number": "0219",
+    "class": "neither",
+    "emitted": false,
+    "action": "none: an identifier or parameter, not a book figure (manuscript siglum or Gregory-Aland number inside a pattern, a Unicode code point, a reach constant, a section number)"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 81,
+    "number": "0220",
+    "class": "neither",
+    "emitted": false,
+    "action": "none: an identifier or parameter, not a book figure (manuscript siglum or Gregory-Aland number inside a pattern, a Unicode code point, a reach constant, a section number)"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 82,
+    "number": "0221",
+    "class": "neither",
+    "emitted": false,
+    "action": "none: an identifier or parameter, not a book figure (manuscript siglum or Gregory-Aland number inside a pattern, a Unicode code point, a reach constant, a section number)"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 82,
+    "number": "0285",
+    "class": "neither",
+    "emitted": false,
+    "action": "none: an identifier or parameter, not a book figure (manuscript siglum or Gregory-Aland number inside a pattern, a Unicode code point, a reach constant, a section number)"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 82,
+    "number": "044",
+    "class": "neither",
+    "emitted": false,
+    "action": "none: an identifier or parameter, not a book figure (manuscript siglum or Gregory-Aland number inside a pattern, a Unicode code point, a reach constant, a section number)"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 85,
+    "number": "15",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 85,
+    "number": "33",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 85,
+    "number": "16",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 85,
+    "number": "23",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 85,
+    "number": "16",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 85,
+    "number": "24",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 85,
+    "number": "16",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 85,
+    "number": "25",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 85,
+    "number": "27",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 85,
+    "number": "16",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 85,
+    "number": "26",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 85,
+    "number": "16",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 85,
+    "number": "27",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 87,
+    "number": "14",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 87,
+    "number": "23",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 91,
+    "number": "10",
+    "class": "neither",
+    "emitted": false,
+    "action": "none: an identifier or parameter, not a book figure (manuscript siglum or Gregory-Aland number inside a pattern, a Unicode code point, a reach constant, a section number)"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 91,
+    "number": "22",
+    "class": "neither",
+    "emitted": false,
+    "action": "none: an identifier or parameter, not a book figure (manuscript siglum or Gregory-Aland number inside a pattern, a Unicode code point, a reach constant, a section number)"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 91,
+    "number": "26",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 91,
+    "number": "27",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 91,
+    "number": "28",
+    "class": "neither",
+    "emitted": false,
+    "action": "none: an identifier or parameter, not a book figure (manuscript siglum or Gregory-Aland number inside a pattern, a Unicode code point, a reach constant, a section number)"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 91,
+    "number": "31",
+    "class": "neither",
+    "emitted": false,
+    "action": "none: an identifier or parameter, not a book figure (manuscript siglum or Gregory-Aland number inside a pattern, a Unicode code point, a reach constant, a section number)"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 91,
+    "number": "36",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 91,
+    "number": "39",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 91,
+    "number": "40",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 91,
+    "number": "44",
+    "class": "neither",
+    "emitted": false,
+    "action": "none: an identifier or parameter, not a book figure (manuscript siglum or Gregory-Aland number inside a pattern, a Unicode code point, a reach constant, a section number)"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 91,
+    "number": "45",
+    "class": "neither",
+    "emitted": false,
+    "action": "none: an identifier or parameter, not a book figure (manuscript siglum or Gregory-Aland number inside a pattern, a Unicode code point, a reach constant, a section number)"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 91,
+    "number": "46",
+    "class": "neither",
+    "emitted": false,
+    "action": "none: an identifier or parameter, not a book figure (manuscript siglum or Gregory-Aland number inside a pattern, a Unicode code point, a reach constant, a section number)"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 91,
+    "number": "52",
+    "class": "neither",
+    "emitted": false,
+    "action": "none: an identifier or parameter, not a book figure (manuscript siglum or Gregory-Aland number inside a pattern, a Unicode code point, a reach constant, a section number)"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 91,
+    "number": "55",
+    "class": "neither",
+    "emitted": false,
+    "action": "none: an identifier or parameter, not a book figure (manuscript siglum or Gregory-Aland number inside a pattern, a Unicode code point, a reach constant, a section number)"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 91,
+    "number": "59",
+    "class": "neither",
+    "emitted": false,
+    "action": "none: an identifier or parameter, not a book figure (manuscript siglum or Gregory-Aland number inside a pattern, a Unicode code point, a reach constant, a section number)"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 91,
+    "number": "60",
+    "class": "neither",
+    "emitted": false,
+    "action": "none: an identifier or parameter, not a book figure (manuscript siglum or Gregory-Aland number inside a pattern, a Unicode code point, a reach constant, a section number)"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 91,
+    "number": "61",
+    "class": "neither",
+    "emitted": false,
+    "action": "none: an identifier or parameter, not a book figure (manuscript siglum or Gregory-Aland number inside a pattern, a Unicode code point, a reach constant, a section number)"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 91,
+    "number": "63",
+    "class": "neither",
+    "emitted": false,
+    "action": "none: an identifier or parameter, not a book figure (manuscript siglum or Gregory-Aland number inside a pattern, a Unicode code point, a reach constant, a section number)"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 91,
+    "number": "66",
+    "class": "neither",
+    "emitted": false,
+    "action": "none: an identifier or parameter, not a book figure (manuscript siglum or Gregory-Aland number inside a pattern, a Unicode code point, a reach constant, a section number)"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 91,
+    "number": "75",
+    "class": "neither",
+    "emitted": false,
+    "action": "none: an identifier or parameter, not a book figure (manuscript siglum or Gregory-Aland number inside a pattern, a Unicode code point, a reach constant, a section number)"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 91,
+    "number": "76",
+    "class": "neither",
+    "emitted": false,
+    "action": "none: an identifier or parameter, not a book figure (manuscript siglum or Gregory-Aland number inside a pattern, a Unicode code point, a reach constant, a section number)"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 91,
+    "number": "80",
+    "class": "neither",
+    "emitted": false,
+    "action": "none: an identifier or parameter, not a book figure (manuscript siglum or Gregory-Aland number inside a pattern, a Unicode code point, a reach constant, a section number)"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 92,
+    "number": "84",
+    "class": "neither",
+    "emitted": false,
+    "action": "none: an identifier or parameter, not a book figure (manuscript siglum or Gregory-Aland number inside a pattern, a Unicode code point, a reach constant, a section number)"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 92,
+    "number": "90",
+    "class": "neither",
+    "emitted": false,
+    "action": "none: an identifier or parameter, not a book figure (manuscript siglum or Gregory-Aland number inside a pattern, a Unicode code point, a reach constant, a section number)"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 92,
+    "number": "93",
+    "class": "neither",
+    "emitted": false,
+    "action": "none: an identifier or parameter, not a book figure (manuscript siglum or Gregory-Aland number inside a pattern, a Unicode code point, a reach constant, a section number)"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 92,
+    "number": "94",
+    "class": "neither",
+    "emitted": false,
+    "action": "none: an identifier or parameter, not a book figure (manuscript siglum or Gregory-Aland number inside a pattern, a Unicode code point, a reach constant, a section number)"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 92,
+    "number": "95",
+    "class": "neither",
+    "emitted": false,
+    "action": "none: an identifier or parameter, not a book figure (manuscript siglum or Gregory-Aland number inside a pattern, a Unicode code point, a reach constant, a section number)"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 92,
+    "number": "99",
+    "class": "neither",
+    "emitted": false,
+    "action": "none: an identifier or parameter, not a book figure (manuscript siglum or Gregory-Aland number inside a pattern, a Unicode code point, a reach constant, a section number)"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 92,
+    "number": "106",
+    "class": "neither",
+    "emitted": false,
+    "action": "none: an identifier or parameter, not a book figure (manuscript siglum or Gregory-Aland number inside a pattern, a Unicode code point, a reach constant, a section number)"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 92,
+    "number": "107",
+    "class": "neither",
+    "emitted": false,
+    "action": "none: an identifier or parameter, not a book figure (manuscript siglum or Gregory-Aland number inside a pattern, a Unicode code point, a reach constant, a section number)"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 92,
+    "number": "108",
+    "class": "neither",
+    "emitted": false,
+    "action": "none: an identifier or parameter, not a book figure (manuscript siglum or Gregory-Aland number inside a pattern, a Unicode code point, a reach constant, a section number)"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 92,
+    "number": "109",
+    "class": "neither",
+    "emitted": false,
+    "action": "none: an identifier or parameter, not a book figure (manuscript siglum or Gregory-Aland number inside a pattern, a Unicode code point, a reach constant, a section number)"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 92,
+    "number": "113",
+    "class": "neither",
+    "emitted": false,
+    "action": "none: an identifier or parameter, not a book figure (manuscript siglum or Gregory-Aland number inside a pattern, a Unicode code point, a reach constant, a section number)"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 92,
+    "number": "118",
+    "class": "neither",
+    "emitted": false,
+    "action": "none: an identifier or parameter, not a book figure (manuscript siglum or Gregory-Aland number inside a pattern, a Unicode code point, a reach constant, a section number)"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 92,
+    "number": "119",
+    "class": "neither",
+    "emitted": false,
+    "action": "none: an identifier or parameter, not a book figure (manuscript siglum or Gregory-Aland number inside a pattern, a Unicode code point, a reach constant, a section number)"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 92,
+    "number": "120",
+    "class": "neither",
+    "emitted": false,
+    "action": "none: an identifier or parameter, not a book figure (manuscript siglum or Gregory-Aland number inside a pattern, a Unicode code point, a reach constant, a section number)"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 92,
+    "number": "121",
+    "class": "neither",
+    "emitted": false,
+    "action": "none: an identifier or parameter, not a book figure (manuscript siglum or Gregory-Aland number inside a pattern, a Unicode code point, a reach constant, a section number)"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 92,
+    "number": "122",
+    "class": "neither",
+    "emitted": false,
+    "action": "none: an identifier or parameter, not a book figure (manuscript siglum or Gregory-Aland number inside a pattern, a Unicode code point, a reach constant, a section number)"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 97,
+    "number": "10",
+    "class": "neither",
+    "emitted": false,
+    "action": "none: an identifier or parameter, not a book figure (manuscript siglum or Gregory-Aland number inside a pattern, a Unicode code point, a reach constant, a section number)"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 97,
+    "number": "12",
+    "class": "neither",
+    "emitted": false,
+    "action": "none: an identifier or parameter, not a book figure (manuscript siglum or Gregory-Aland number inside a pattern, a Unicode code point, a reach constant, a section number)"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 97,
+    "number": "18",
+    "class": "neither",
+    "emitted": false,
+    "action": "none: an identifier or parameter, not a book figure (manuscript siglum or Gregory-Aland number inside a pattern, a Unicode code point, a reach constant, a section number)"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 97,
+    "number": "19",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 97,
+    "number": "20",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 97,
+    "number": "25",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 97,
+    "number": "29",
+    "class": "neither",
+    "emitted": false,
+    "action": "none: an identifier or parameter, not a book figure (manuscript siglum or Gregory-Aland number inside a pattern, a Unicode code point, a reach constant, a section number)"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 97,
+    "number": "32",
+    "class": "neither",
+    "emitted": false,
+    "action": "none: an identifier or parameter, not a book figure (manuscript siglum or Gregory-Aland number inside a pattern, a Unicode code point, a reach constant, a section number)"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 97,
+    "number": "38",
+    "class": "neither",
+    "emitted": false,
+    "action": "none: an identifier or parameter, not a book figure (manuscript siglum or Gregory-Aland number inside a pattern, a Unicode code point, a reach constant, a section number)"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 97,
+    "number": "44",
+    "class": "neither",
+    "emitted": false,
+    "action": "none: an identifier or parameter, not a book figure (manuscript siglum or Gregory-Aland number inside a pattern, a Unicode code point, a reach constant, a section number)"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 97,
+    "number": "48",
+    "class": "neither",
+    "emitted": false,
+    "action": "none: an identifier or parameter, not a book figure (manuscript siglum or Gregory-Aland number inside a pattern, a Unicode code point, a reach constant, a section number)"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 97,
+    "number": "70",
+    "class": "neither",
+    "emitted": false,
+    "action": "none: an identifier or parameter, not a book figure (manuscript siglum or Gregory-Aland number inside a pattern, a Unicode code point, a reach constant, a section number)"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 97,
+    "number": "83",
+    "class": "neither",
+    "emitted": false,
+    "action": "none: an identifier or parameter, not a book figure (manuscript siglum or Gregory-Aland number inside a pattern, a Unicode code point, a reach constant, a section number)"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 97,
+    "number": "86",
+    "class": "neither",
+    "emitted": false,
+    "action": "none: an identifier or parameter, not a book figure (manuscript siglum or Gregory-Aland number inside a pattern, a Unicode code point, a reach constant, a section number)"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 97,
+    "number": "91",
+    "class": "neither",
+    "emitted": false,
+    "action": "none: an identifier or parameter, not a book figure (manuscript siglum or Gregory-Aland number inside a pattern, a Unicode code point, a reach constant, a section number)"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 97,
+    "number": "109",
+    "class": "neither",
+    "emitted": false,
+    "action": "none: an identifier or parameter, not a book figure (manuscript siglum or Gregory-Aland number inside a pattern, a Unicode code point, a reach constant, a section number)"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 97,
+    "number": "141",
+    "class": "neither",
+    "emitted": false,
+    "action": "none: an identifier or parameter, not a book figure (manuscript siglum or Gregory-Aland number inside a pattern, a Unicode code point, a reach constant, a section number)"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 97,
+    "number": "162",
+    "class": "neither",
+    "emitted": false,
+    "action": "none: an identifier or parameter, not a book figure (manuscript siglum or Gregory-Aland number inside a pattern, a Unicode code point, a reach constant, a section number)"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 97,
+    "number": "172",
+    "class": "neither",
+    "emitted": false,
+    "action": "none: an identifier or parameter, not a book figure (manuscript siglum or Gregory-Aland number inside a pattern, a Unicode code point, a reach constant, a section number)"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 97,
+    "number": "209",
+    "class": "neither",
+    "emitted": false,
+    "action": "none: an identifier or parameter, not a book figure (manuscript siglum or Gregory-Aland number inside a pattern, a Unicode code point, a reach constant, a section number)"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 97,
+    "number": "210",
+    "class": "neither",
+    "emitted": false,
+    "action": "none: an identifier or parameter, not a book figure (manuscript siglum or Gregory-Aland number inside a pattern, a Unicode code point, a reach constant, a section number)"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 97,
+    "number": "219",
+    "class": "neither",
+    "emitted": false,
+    "action": "none: an identifier or parameter, not a book figure (manuscript siglum or Gregory-Aland number inside a pattern, a Unicode code point, a reach constant, a section number)"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 97,
+    "number": "220",
+    "class": "neither",
+    "emitted": false,
+    "action": "none: an identifier or parameter, not a book figure (manuscript siglum or Gregory-Aland number inside a pattern, a Unicode code point, a reach constant, a section number)"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 97,
+    "number": "221",
+    "class": "neither",
+    "emitted": false,
+    "action": "none: an identifier or parameter, not a book figure (manuscript siglum or Gregory-Aland number inside a pattern, a Unicode code point, a reach constant, a section number)"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 98,
+    "number": "233",
+    "class": "neither",
+    "emitted": false,
+    "action": "none: an identifier or parameter, not a book figure (manuscript siglum or Gregory-Aland number inside a pattern, a Unicode code point, a reach constant, a section number)"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 98,
+    "number": "250",
+    "class": "neither",
+    "emitted": false,
+    "action": "none: an identifier or parameter, not a book figure (manuscript siglum or Gregory-Aland number inside a pattern, a Unicode code point, a reach constant, a section number)"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 98,
+    "number": "260",
+    "class": "neither",
+    "emitted": false,
+    "action": "none: an identifier or parameter, not a book figure (manuscript siglum or Gregory-Aland number inside a pattern, a Unicode code point, a reach constant, a section number)"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 98,
+    "number": "285",
+    "class": "neither",
+    "emitted": false,
+    "action": "none: an identifier or parameter, not a book figure (manuscript siglum or Gregory-Aland number inside a pattern, a Unicode code point, a reach constant, a section number)"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 98,
+    "number": "290",
+    "class": "neither",
+    "emitted": false,
+    "action": "none: an identifier or parameter, not a book figure (manuscript siglum or Gregory-Aland number inside a pattern, a Unicode code point, a reach constant, a section number)"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 99,
+    "number": "13",
+    "class": "neither",
+    "emitted": false,
+    "action": "none: an identifier or parameter, not a book figure (manuscript siglum or Gregory-Aland number inside a pattern, a Unicode code point, a reach constant, a section number)"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 99,
+    "number": "13",
+    "class": "neither",
+    "emitted": false,
+    "action": "none: an identifier or parameter, not a book figure (manuscript siglum or Gregory-Aland number inside a pattern, a Unicode code point, a reach constant, a section number)"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 99,
+    "number": "13",
+    "class": "neither",
+    "emitted": false,
+    "action": "none: an identifier or parameter, not a book figure (manuscript siglum or Gregory-Aland number inside a pattern, a Unicode code point, a reach constant, a section number)"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 103,
+    "number": "345",
+    "class": "neither",
+    "emitted": false,
+    "action": "none: an identifier or parameter, not a book figure (manuscript siglum or Gregory-Aland number inside a pattern, a Unicode code point, a reach constant, a section number)"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 106,
+    "number": "16",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 106,
+    "number": "67",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 106,
+    "number": "16",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 106,
+    "number": "25",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 106,
+    "number": "27",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 107,
+    "number": "15",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 107,
+    "number": "33",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 107,
+    "number": "16",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 107,
+    "number": "23",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 107,
+    "number": "16",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 107,
+    "number": "24",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 108,
+    "number": "14",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 108,
+    "number": "15",
+    "class": "neither",
+    "emitted": false,
+    "action": "none: an identifier or parameter, not a book figure (manuscript siglum or Gregory-Aland number inside a pattern, a Unicode code point, a reach constant, a section number)"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 110,
+    "number": "456",
+    "class": "neither",
+    "emitted": false,
+    "action": "none: an identifier or parameter, not a book figure (manuscript siglum or Gregory-Aland number inside a pattern, a Unicode code point, a reach constant, a section number)"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 111,
+    "number": "56",
+    "class": "neither",
+    "emitted": false,
+    "action": "none: an identifier or parameter, not a book figure (manuscript siglum or Gregory-Aland number inside a pattern, a Unicode code point, a reach constant, a section number)"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 130,
+    "number": "05",
+    "class": "neither",
+    "emitted": false,
+    "action": "none: an identifier or parameter, not a book figure (manuscript siglum or Gregory-Aland number inside a pattern, a Unicode code point, a reach constant, a section number)"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 134,
+    "number": "04",
+    "class": "lineage",
+    "emitted": false,
+    "action": "none: names its source (ruling, vector or predecessor) in its own text"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 175,
+    "number": "25",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 176,
+    "number": "25",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 179,
+    "number": "01",
+    "class": "lineage",
+    "emitted": false,
+    "action": "none: names its source (ruling, vector or predecessor) in its own text"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 182,
+    "number": "05",
+    "class": "lineage",
+    "emitted": false,
+    "action": "none: names its source (ruling, vector or predecessor) in its own text"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 182,
+    "number": "05",
+    "class": "lineage",
+    "emitted": false,
+    "action": "none: names its source (ruling, vector or predecessor) in its own text"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 193,
+    "number": "04",
+    "class": "lineage",
+    "emitted": false,
+    "action": "none: names its source (ruling, vector or predecessor) in its own text"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 200,
+    "number": "03",
+    "class": "lineage",
+    "emitted": false,
+    "action": "none: names its source (ruling, vector or predecessor) in its own text"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 200,
+    "number": "03",
+    "class": "lineage",
+    "emitted": false,
+    "action": "none: names its source (ruling, vector or predecessor) in its own text"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 200,
+    "number": "03",
+    "class": "lineage",
+    "emitted": false,
+    "action": "none: names its source (ruling, vector or predecessor) in its own text"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 200,
+    "number": "10",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 216,
+    "number": "03",
+    "class": "lineage",
+    "emitted": false,
+    "action": "none: names its source (ruling, vector or predecessor) in its own text"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 217,
+    "number": "10",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 266,
+    "number": "60",
+    "class": "lineage",
+    "emitted": false,
+    "action": "none: names its source (ruling, vector or predecessor) in its own text"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 266,
+    "number": "008",
+    "class": "lineage",
+    "emitted": false,
+    "action": "none: names its source (ruling, vector or predecessor) in its own text"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 267,
+    "number": "41",
+    "class": "neither",
+    "emitted": false,
+    "action": "none: an identifier or parameter, not a book figure (manuscript siglum or Gregory-Aland number inside a pattern, a Unicode code point, a reach constant, a section number)"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 267,
+    "number": "21",
+    "class": "neither",
+    "emitted": false,
+    "action": "none: an identifier or parameter, not a book figure (manuscript siglum or Gregory-Aland number inside a pattern, a Unicode code point, a reach constant, a section number)"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 268,
+    "number": "41",
+    "class": "neither",
+    "emitted": false,
+    "action": "none: an identifier or parameter, not a book figure (manuscript siglum or Gregory-Aland number inside a pattern, a Unicode code point, a reach constant, a section number)"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 268,
+    "number": "21",
+    "class": "neither",
+    "emitted": false,
+    "action": "none: an identifier or parameter, not a book figure (manuscript siglum or Gregory-Aland number inside a pattern, a Unicode code point, a reach constant, a section number)"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 293,
+    "number": "01",
+    "class": "lineage",
+    "emitted": false,
+    "action": "none: names its source (ruling, vector or predecessor) in its own text"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 293,
+    "number": "02",
+    "class": "lineage",
+    "emitted": false,
+    "action": "none: names its source (ruling, vector or predecessor) in its own text"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 293,
+    "number": "60",
+    "class": "neither",
+    "emitted": false,
+    "action": "none: an identifier or parameter, not a book figure (manuscript siglum or Gregory-Aland number inside a pattern, a Unicode code point, a reach constant, a section number)"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 315,
+    "number": "01",
+    "class": "lineage",
+    "emitted": false,
+    "action": "none: names its source (ruling, vector or predecessor) in its own text"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 315,
+    "number": "02",
+    "class": "lineage",
+    "emitted": false,
+    "action": "none: names its source (ruling, vector or predecessor) in its own text"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 323,
+    "number": "14",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 323,
+    "number": "24",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 323,
+    "number": "26",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 325,
+    "number": "14",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 325,
+    "number": "26",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 343,
+    "number": "19",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 390,
+    "number": "14",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 390,
+    "number": "24",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 390,
+    "number": "26",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 400,
+    "number": "14",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 400,
+    "number": "26",
+    "class": "lineage",
+    "emitted": false,
+    "action": "none: names its source (ruling, vector or predecessor) in its own text"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 400,
+    "number": "14",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 400,
+    "number": "24",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 400,
+    "number": "26",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 421,
+    "number": "10",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 421,
+    "number": "10",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 421,
+    "number": "10",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 421,
+    "number": "10",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 421,
+    "number": "10",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 421,
+    "number": "10",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 464,
+    "number": "433",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 464,
+    "number": "16",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 464,
+    "number": "25",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 474,
+    "number": "14",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 474,
+    "number": "24",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 474,
+    "number": "26",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 474,
+    "number": "16",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 474,
+    "number": "25",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 474,
+    "number": "16",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 474,
+    "number": "25",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 482,
+    "number": "14",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 482,
+    "number": "24",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 482,
+    "number": "26",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 482,
+    "number": "16",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 482,
+    "number": "25",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 516,
+    "number": "14",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 516,
+    "number": "24",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 516,
+    "number": "26",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 548,
+    "number": "14",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 548,
+    "number": "24",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 548,
+    "number": "26",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 621,
+    "number": "14",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 621,
+    "number": "24",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 621,
+    "number": "26",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 672,
+    "number": "14",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 672,
+    "number": "24",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 672,
+    "number": "26",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 672,
+    "number": "16",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 672,
+    "number": "25",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 678,
+    "number": "14",
+    "class": "rom_measured",
+    "emitted": true,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 678,
+    "number": "24",
+    "class": "rom_measured",
+    "emitted": true,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 678,
+    "number": "26",
+    "class": "rom_measured",
+    "emitted": true,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 678,
+    "number": "16",
+    "class": "rom_measured",
+    "emitted": true,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 678,
+    "number": "25",
+    "class": "rom_measured",
+    "emitted": true,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 715,
+    "number": "05",
+    "class": "lineage",
+    "emitted": false,
+    "action": "none: names its source (ruling, vector or predecessor) in its own text"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 719,
+    "number": "01",
+    "class": "lineage",
+    "emitted": false,
+    "action": "none: names its source (ruling, vector or predecessor) in its own text"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 719,
+    "number": "02",
+    "class": "lineage",
+    "emitted": false,
+    "action": "none: names its source (ruling, vector or predecessor) in its own text"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 719,
+    "number": "01",
+    "class": "lineage",
+    "emitted": false,
+    "action": "none: names its source (ruling, vector or predecessor) in its own text"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 721,
+    "number": "03",
+    "class": "lineage",
+    "emitted": false,
+    "action": "none: names its source (ruling, vector or predecessor) in its own text"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 721,
+    "number": "03",
+    "class": "lineage",
+    "emitted": false,
+    "action": "none: names its source (ruling, vector or predecessor) in its own text"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 721,
+    "number": "03",
+    "class": "lineage",
+    "emitted": false,
+    "action": "none: names its source (ruling, vector or predecessor) in its own text"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 722,
+    "number": "04",
+    "class": "lineage",
+    "emitted": false,
+    "action": "none: names its source (ruling, vector or predecessor) in its own text"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 735,
+    "number": "05",
+    "class": "lineage",
+    "emitted": true,
+    "action": "none: names its source (ruling, vector or predecessor) in its own text"
+   },
+   {
+    "tool": "citation_sweep.py",
+    "line": 757,
+    "number": "06",
+    "class": "lineage",
+    "emitted": false,
+    "action": "none: names its source (ruling, vector or predecessor) in its own text"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 2,
+    "number": "25",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 2,
+    "number": "433",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 2,
+    "number": "433",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 2,
+    "number": "430",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 2,
+    "number": "14",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 2,
+    "number": "24",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 2,
+    "number": "26",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 2,
+    "number": "16",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 2,
+    "number": "25",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 37,
+    "number": "10",
+    "class": "lineage",
+    "emitted": false,
+    "action": "none: names its source (ruling, vector or predecessor) in its own text"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 37,
+    "number": "10",
+    "class": "lineage",
+    "emitted": false,
+    "action": "none: names its source (ruling, vector or predecessor) in its own text"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 38,
+    "number": "10",
+    "class": "lineage",
+    "emitted": false,
+    "action": "none: names its source (ruling, vector or predecessor) in its own text"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 59,
+    "number": "16",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 59,
+    "number": "25",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 71,
+    "number": "16",
+    "class": "rom_measured",
+    "emitted": true,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 71,
+    "number": "25",
+    "class": "rom_measured",
+    "emitted": true,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 76,
+    "number": "14",
+    "class": "rom_measured",
+    "emitted": true,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 76,
+    "number": "24",
+    "class": "rom_measured",
+    "emitted": true,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 76,
+    "number": "14",
+    "class": "rom_measured",
+    "emitted": true,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 76,
+    "number": "26",
+    "class": "rom_measured",
+    "emitted": true,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 76,
+    "number": "16",
+    "class": "rom_measured",
+    "emitted": true,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 76,
+    "number": "25",
+    "class": "rom_measured",
+    "emitted": true,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 77,
+    "number": "14",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 77,
+    "number": "23",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 77,
+    "number": "15",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 77,
+    "number": "16",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 77,
+    "number": "24",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 89,
+    "number": "14",
+    "class": "rom_measured",
+    "emitted": true,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 89,
+    "number": "24",
+    "class": "rom_measured",
+    "emitted": true,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 89,
+    "number": "26",
+    "class": "rom_measured",
+    "emitted": true,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 89,
+    "number": "16",
+    "class": "rom_measured",
+    "emitted": true,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 89,
+    "number": "25",
+    "class": "rom_measured",
+    "emitted": true,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 92,
+    "number": "16",
+    "class": "rom_measured",
+    "emitted": true,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 92,
+    "number": "25",
+    "class": "rom_measured",
+    "emitted": true,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 92,
+    "number": "27",
+    "class": "rom_measured",
+    "emitted": true,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 92,
+    "number": "14",
+    "class": "rom_measured",
+    "emitted": true,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 92,
+    "number": "24",
+    "class": "rom_measured",
+    "emitted": true,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 92,
+    "number": "26",
+    "class": "rom_measured",
+    "emitted": true,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 96,
+    "number": "433",
+    "class": "rom_measured",
+    "emitted": true,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 96,
+    "number": "430",
+    "class": "rom_measured",
+    "emitted": true,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 96,
+    "number": "14",
+    "class": "rom_measured",
+    "emitted": true,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 96,
+    "number": "24",
+    "class": "rom_measured",
+    "emitted": true,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 96,
+    "number": "26",
+    "class": "rom_measured",
+    "emitted": true,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 102,
+    "number": "19",
+    "class": "rom_measured",
+    "emitted": true,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 102,
+    "number": "16",
+    "class": "rom_measured",
+    "emitted": true,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 102,
+    "number": "25",
+    "class": "rom_measured",
+    "emitted": true,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 115,
+    "number": "18",
+    "class": "lineage",
+    "emitted": false,
+    "action": "none: names its source (ruling, vector or predecessor) in its own text"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 115,
+    "number": "19",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 119,
+    "number": "19",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 120,
+    "number": "19",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 121,
+    "number": "19",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 139,
+    "number": "14",
+    "class": "lineage",
+    "emitted": false,
+    "action": "none: names its source (ruling, vector or predecessor) in its own text"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 139,
+    "number": "24",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 140,
+    "number": "10",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 140,
+    "number": "17",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 140,
+    "number": "11",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 146,
+    "number": "19",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 146,
+    "number": "10",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 146,
+    "number": "17",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 146,
+    "number": "11",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 151,
+    "number": "19",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 156,
+    "number": "15",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 156,
+    "number": "15",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 156,
+    "number": "29",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 173,
+    "number": "46",
+    "class": "neither",
+    "emitted": false,
+    "action": "none: an identifier or parameter, not a book figure (manuscript siglum or Gregory-Aland number inside a pattern, a Unicode code point, a reach constant, a section number)"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 179,
+    "number": "12",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 230,
+    "number": "16",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 255,
+    "number": "35",
+    "class": "lineage",
+    "emitted": false,
+    "action": "none: names its source (ruling, vector or predecessor) in its own text"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 258,
+    "number": "03",
+    "class": "neither",
+    "emitted": false,
+    "action": "none: an identifier or parameter, not a book figure (manuscript siglum or Gregory-Aland number inside a pattern, a Unicode code point, a reach constant, a section number)"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 260,
+    "number": "1739",
+    "class": "neither",
+    "emitted": false,
+    "action": "none: an identifier or parameter, not a book figure (manuscript siglum or Gregory-Aland number inside a pattern, a Unicode code point, a reach constant, a section number)"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 273,
+    "number": "15",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 273,
+    "number": "33",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 275,
+    "number": "16",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 275,
+    "number": "25",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 275,
+    "number": "27",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 286,
+    "number": "14",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 286,
+    "number": "24",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 286,
+    "number": "14",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 286,
+    "number": "24",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 286,
+    "number": "26",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 287,
+    "number": "14",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 287,
+    "number": "24",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 289,
+    "number": "14",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 289,
+    "number": "24",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 290,
+    "number": "14",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 290,
+    "number": "24",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 291,
+    "number": "14",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 291,
+    "number": "24",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 292,
+    "number": "14",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 292,
+    "number": "26",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 298,
+    "number": "14",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 298,
+    "number": "24",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 299,
+    "number": "14",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 299,
+    "number": "24",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 300,
+    "number": "14",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 300,
+    "number": "24",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 301,
+    "number": "16",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 301,
+    "number": "25",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 301,
+    "number": "16",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 301,
+    "number": "26",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 301,
+    "number": "16",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 301,
+    "number": "27",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 309,
+    "number": "16",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 309,
+    "number": "25",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 311,
+    "number": "14",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 311,
+    "number": "23",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 316,
+    "number": "15",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 317,
+    "number": "29",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 365,
+    "number": "14",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 365,
+    "number": "23",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 365,
+    "number": "15",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 365,
+    "number": "33",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 369,
+    "number": "61",
+    "class": "neither",
+    "emitted": false,
+    "action": "none: an identifier or parameter, not a book figure (manuscript siglum or Gregory-Aland number inside a pattern, a Unicode code point, a reach constant, a section number)"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 370,
+    "number": "06",
+    "class": "neither",
+    "emitted": false,
+    "action": "none: an identifier or parameter, not a book figure (manuscript siglum or Gregory-Aland number inside a pattern, a Unicode code point, a reach constant, a section number)"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 370,
+    "number": "06",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 373,
+    "number": "15",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 373,
+    "number": "33",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 373,
+    "number": "14",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 373,
+    "number": "23",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 374,
+    "number": "16",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 374,
+    "number": "25",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 374,
+    "number": "27",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 374,
+    "number": "16",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 374,
+    "number": "26",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 389,
+    "number": "05",
+    "class": "neither",
+    "emitted": false,
+    "action": "none: an identifier or parameter, not a book figure (manuscript siglum or Gregory-Aland number inside a pattern, a Unicode code point, a reach constant, a section number)"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 431,
+    "number": "18",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 431,
+    "number": "19",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 447,
+    "number": "19",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 460,
+    "number": "14",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 460,
+    "number": "24",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 461,
+    "number": "14",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 461,
+    "number": "24",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 461,
+    "number": "10",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 461,
+    "number": "17",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 461,
+    "number": "11",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 463,
+    "number": "19",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 484,
+    "number": "14",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 484,
+    "number": "24",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 484,
+    "number": "26",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 491,
+    "number": "10",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 493,
+    "number": "13",
+    "class": "lineage",
+    "emitted": false,
+    "action": "none: names its source (ruling, vector or predecessor) in its own text"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 493,
+    "number": "10",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 494,
+    "number": "10",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 509,
+    "number": "10",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 514,
+    "number": "10",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 517,
+    "number": "10",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 520,
+    "number": "10",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 524,
+    "number": "10",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 530,
+    "number": "10",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 530,
+    "number": "11",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 541,
+    "number": "10",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 544,
+    "number": "10",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 562,
+    "number": "10",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 564,
+    "number": "10",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 573,
+    "number": "10",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 573,
+    "number": "11",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 636,
+    "number": "14",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 636,
+    "number": "24",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 636,
+    "number": "26",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 637,
+    "number": "14",
+    "class": "rom_measured",
+    "emitted": true,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 637,
+    "number": "26",
+    "class": "rom_measured",
+    "emitted": true,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 645,
+    "number": "14",
+    "class": "rom_measured",
+    "emitted": true,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 645,
+    "number": "24",
+    "class": "rom_measured",
+    "emitted": true,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 645,
+    "number": "26",
+    "class": "rom_measured",
+    "emitted": true,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 733,
+    "number": "16",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 733,
+    "number": "11",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 734,
+    "number": "16",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 734,
+    "number": "11",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 811,
+    "number": "10",
+    "class": "lineage",
+    "emitted": false,
+    "action": "none: names its source (ruling, vector or predecessor) in its own text"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 847,
+    "number": "27",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 863,
+    "number": "10",
+    "class": "lineage",
+    "emitted": false,
+    "action": "none: names its source (ruling, vector or predecessor) in its own text"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 865,
+    "number": "24",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 865,
+    "number": "26",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 865,
+    "number": "33",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 866,
+    "number": "24",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 866,
+    "number": "26",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 869,
+    "number": "11",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 869,
+    "number": "34",
+    "class": "neither",
+    "emitted": false,
+    "action": "none: an identifier or parameter, not a book figure (manuscript siglum or Gregory-Aland number inside a pattern, a Unicode code point, a reach constant, a section number)"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 869,
+    "number": "36",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 870,
+    "number": "11",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 870,
+    "number": "34",
+    "class": "neither",
+    "emitted": false,
+    "action": "none: an identifier or parameter, not a book figure (manuscript siglum or Gregory-Aland number inside a pattern, a Unicode code point, a reach constant, a section number)"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 873,
+    "number": "18",
+    "class": "neither",
+    "emitted": false,
+    "action": "none: an identifier or parameter, not a book figure (manuscript siglum or Gregory-Aland number inside a pattern, a Unicode code point, a reach constant, a section number)"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 874,
+    "number": "18",
+    "class": "neither",
+    "emitted": false,
+    "action": "none: an identifier or parameter, not a book figure (manuscript siglum or Gregory-Aland number inside a pattern, a Unicode code point, a reach constant, a section number)"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 882,
+    "number": "10",
+    "class": "lineage",
+    "emitted": false,
+    "action": "none: names its source (ruling, vector or predecessor) in its own text"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 883,
+    "number": "10",
+    "class": "lineage",
+    "emitted": false,
+    "action": "none: names its source (ruling, vector or predecessor) in its own text"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 918,
+    "number": "16",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   },
+   {
+    "tool": "_test_tools_rom.py",
+    "line": 918,
+    "number": "25",
+    "class": "rom_measured",
+    "emitted": false,
+    "action": "none: a Romans verse number or count measured on the pinned files"
+   }
+  ]
+ },
+ "files_read_by_tool": {
+  "citation_sweep.py": [
+   "Rom/rom_device_inventory.json",
+   "via rom_lib: Rom/Rom_rp.txt, Rom/Rom_sbl.txt, Rom/Rom_web_clean.txt, Rom/pmarks_Rom.json, Rom/verse_inventory.json, Rom/web_greek_verse_check.json, greek_substrate/tools/greek_lib.py",
+   "the ROWS path argument (default Rom/freeze/frozen_rows_final.jsonl, never used here)"
+  ],
+  "_test_tools_rom.py": [
+   "Rom/Rom_rp.txt, Rom/Rom_sbl.txt (directly)",
+   "Rom/web_greek_offset_map.json",
+   "Rom/rom_device_inventory.json",
+   "via rom_lib: the files above",
+   "runs citation_sweep.py, check_register.py, check_web_quotes.py from its own directory on rows it writes under TMP"
+  ]
+ },
+ "test_run": {
+  "exit": 0,
+  "checks": 423,
+  "failed": 0,
+  "per_section": "not measured: the test prints totals only; all 423 checks ok"
+ },
+ "broken_copy_run": {
+  "exit": 1,
+  "checks": 423,
+  "failed": 12,
+  "failures": [
+   "device fixtures: the outside verses exist and lie outside ME_GENOITO_PAIRS; the formula slice is byte-true to RP",
+   "citation_sweep cs_marcion: 'cross-tradition material'",
+   "citation_sweep cs_14_24_sbl_red: 'SBLGNT prints no 14:24'",
+   "citation_sweep cs_14_24_sbl_xx_red: 'SBLGNT prints no 14:24'",
+   "citation_sweep cs_14_24_sbl_range_end_red: 'SBLGNT prints no 14:24'",
+   "citation_sweep cs_14_26_sbl_range_start_red: 'SBLGNT prints no 14:26'",
+   "citation_sweep cs_14_24_reverse_sbl_red: 'SBLGNT prints no 14:24'",
+   "CROSS: \"Marcion's text\" matches, 'a marching text' does not",
+   "citation_sweep cs_accent_stripped_red: 'tier accent_stripped'",
+   "device constant ME_GENOITO_PAIRS == inventory (10)",
+   "ME_GENOITO trigger: RP 10 and SBLGNT 10 verses == ME_GENOITO_PAIRS (9); WEB 0",
+   "citation_sweep cs_tf2b_s1_06_accent_stripped_in_ref: 'does not collate against its own ref'"
+  ],
+  "breaks": [
+   "device pair dropped: (3, 6) removed from ME_GENOITO as the tool reads it",
+   "tier rule loosened one tier: accent_stripped accepted (listed like nfc) instead of RED",
+   "cross-tradition name dropped: Marcion",
+   "sbl:Rom.14.24 refusal removed (SBLGNT FACE arm disabled)"
+  ]
+ },
+ "synthetic_runs": {
+  "exit": 1,
+  "status": "RED",
+  "rows": [
+   {
+    "row": "S1_doxology_ok",
+    "expected": "green_zone_warn",
+    "problems": [],
+    "zone_warns": [
+     "S1_doxology_ok: zone ref (SBLGNT prints no 14:24-26; WEB's 16:25 is an empty footnote marker) with no dual-cite/qualifier disclosure: 'rp:Rom.14.24 Τῷ δὲ δυναμένῳ'"
+    ],
+    "met": true
+   },
+   {
+    "row": "S2_sbl_14_25_red",
+    "expected": "red",
+    "problems": [
+     "S2_sbl_14_25_red: 'sbl:Rom.14.25' - SBLGNT prints no 14:25 (rom_lib.sbl_prints)"
+    ],
+    "zone_warns": [],
+    "met": true
+   },
+   {
+    "row": "S3_web_16_25_red",
+    "expected": "red",
+    "problems": [
+     "S3_web_16_25_red: 'web:Rom.16.25' out of range for WEB numbering"
+    ],
+    "zone_warns": [],
+    "met": true
+   },
+   {
+    "row": "S4_me_genoito_outside_red",
+    "expected": "red",
+    "problems": [
+     "S4_me_genoito_outside_red: row.boundary_rationale claims a me genoito at 3:5 - not a ME_GENOITO_PAIRS verse (rom_device_inventory.json)"
+    ],
+    "zone_warns": [],
+    "met": true
+   },
+   {
+    "row": "S5_me_genoito_member_ok",
+    "expected": "green",
+    "problems": [],
+    "zone_warns": [],
+    "met": true
+   },
+   {
+    "row": "S6_cross_in_refs_red",
+    "expected": "red",
+    "problems": [
+     "S6_cross_in_refs_red: cross-tradition material in boundary_evidence_refs: 'rp:Rom.16.23 per P46'"
+    ],
+    "zone_warns": [],
+    "met": true
+   },
+   {
+    "row": "S7_cross_prose_ok",
+    "expected": "green",
+    "problems": [],
+    "zone_warns": [],
+    "met": true
+   },
+   {
+    "row": "S8_petuchah_red",
+    "expected": "red",
+    "problems": [
+     "S8_petuchah_red: 'rp:Rom.12.1-Rom.12.1 petuchah' claims petuchah but no Rom witness carries a Masoretic paragraph mark (nothing at Rom.12.1; fabrication)"
+    ],
+    "zone_warns": [],
+    "met": true
+   },
+   {
+    "row": "S9_petuchah_denied_ok",
+    "expected": "green",
+    "problems": [],
+    "zone_warns": [],
+    "met": true
+   },
+   {
+    "row": "S10_sbl_quote_signs_ok",
+    "expected": "green_any",
+    "problems": [],
+    "zone_warns": [],
+    "met": true
+   }
+  ],
+  "sigla_stripped": []
+ },
+ "adapter_findings": [],
+ "adapter_observations": [
+  "py_compile in --stage writes __pycache__ beside the staged files (inside OUT); -B does not prevent it. Harmless here."
+ ],
+ "for_fable_end_review": [
+  "Claim-arm choice: the 8 measured-clean families armed on Greek formulas only (3 transliterations); NYNI_DE and TRAVEL fail only the English-trigger criterion and stay unarmed.",
+  "The 14:24-26 zone WARN: a web:/rp: doxology ref without a dual cite is listed under zone_ref_warns; is that wanted for Romans?",
+  "CROSS scope: case-insensitive \\bTR\\b; Gospel-only names (f1/f13, Koridethi...) kept as harmless; single-letter Pauline sigla D, F, G not covered (they would fire on ordinary capitals).",
+  "fold_greek: an NFD copy of a formula meets no device trigger (no claim judged); the binding lists it as nfd_degraded.",
+  "The inventory's CITATION and DIATRIBE_QUESTION families are under blind re-measurement; section 7 follows the inventory at run time, but a family that becomes clean is not armed automatically."
+ ],
+ "e19_selfreport": "I ran no listing and no glob, and no existence check; every path was opened by its exact name.",
+ "tool_calls_used": 46,
+ "what_i_did_not_check": [
+  "per-section check counts",
+  "the adapter's --install path (not mine)",
+  "rom_lib selftest (not run, per brief)",
+  "TOOLKIT.md lines 43-104 (not read; the source docstrings carried what I needed)"
+ ],
+ "limit": "Phase 0 port only; no install, no git, no receipt; grade/class questions are Fable's at the campaign's end (OW-28).",
+ "output_sha256": "cc4caf231ee019c538b13ca1b16080764c2db91819cd95eaebf029060dcb2ebd"
+}

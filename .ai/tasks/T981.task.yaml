@@ -1,0 +1,52 @@
+id: T981
+phase: phase_4
+title: M8 desktop lane - put the finished Romans in place of the lean Romans
+mode: build
+status: complete_pending_merge
+owner: claude
+branch: claude/t981-m8-rom-full-close
+base_ref: origin/main
+summary: Romans on main is a quick first version with 66 passages. This change puts the finished version in its place. That version was closed with 84 passages, and four changes the owner approved on 2026-12-30 then made it 83. The lean version is moved aside, not deleted. No other book's passages change.
+scope:
+  allowed_paths:
+  - .ai/control/PROJECT_STATUS.md
+  - .ai/control/handoff_ledger.jsonl
+  - .ai/control/roadmap_events.jsonl
+  - .ai/handoffs/T981/handoff.md
+  - .ai/scratch/multi_model_bible_chunking/M8_fable/BIBLE_CHUNKING_METHOD.v10.md
+  - .ai/scratch/multi_model_bible_chunking/M8_fable/ORCHESTRATION_PLAYBOOK.v7.md
+  - .ai/scratch/multi_model_bible_chunking/M8_fable/atlas_candidate_feed.jsonl
+  - .ai/scratch/multi_model_bible_chunking/M8_fable/book_chunks/Rom/
+  - .ai/scratch/multi_model_bible_chunking/M8_fable/book_chunks/Rom/chunks.jsonl
+  - .ai/scratch/multi_model_bible_chunking/M8_fable/book_strategy/Rom.md
+  - .ai/scratch/multi_model_bible_chunking/M8_fable/checks/lean_quality_check.py
+  - .ai/scratch/multi_model_bible_chunking/M8_fable/frontier_escalation_queue.jsonl
+  - .ai/scratch/multi_model_bible_chunking/M8_fable/gen_method_v10.py
+  - .ai/scratch/multi_model_bible_chunking/M8_fable/low_confidence_register.jsonl
+  - .ai/scratch/multi_model_bible_chunking/M8_fable/marathon_progress.yaml
+  - .ai/scratch/multi_model_bible_chunking/M8_fable/method_change_proposals.v1.jsonl
+  - .ai/scratch/multi_model_bible_chunking/M8_fable/method_record_check.v10.json
+  - .ai/scratch/multi_model_bible_chunking/M8_fable/receipts/
+  - .ai/scratch/multi_model_bible_chunking/M8_fable/receipts/Rom_approved_changes_2026-12-31.json
+  - .ai/scratch/multi_model_bible_chunking/M8_fable/receipts/Rom_completion.json
+  - .ai/scratch/multi_model_bible_chunking/M8_fable/receipts/Rom_lean_superseded.json
+  - .ai/scratch/multi_model_bible_chunking/M8_fable/sp_durable/Rom/
+  - .ai/scratch/multi_model_bible_chunking/M8_fable/sp_durable/campaign/capture_index.v1.jsonl
+  - .ai/scratch/multi_model_bible_chunking/M8_fable/whole_bible_chunk_map.jsonl
+  - .ai/tasks/T981.task.yaml
+  - ROADMAP_STATE.yaml
+  - tests/test_m8_lean_wordless_verses.py
+  forbidden_paths:
+  - .ai/control/MASTER_CONTEXT.md
+  - data/raw/
+  - .github/
+acceptance_criteria:
+- Every lean Romans file is kept, byte for byte, under sp_durable/Rom/lean_superseded/.
+- The closed 84 rows are kept, byte for byte, in sp_durable/Rom/closed_84/, and the completion receipt names them and no other rows.
+- The 83 live rows cover every verse once; the whole-Bible map and the three registers agree with them.
+- No receipt says that the 83 rows went through the closing checks.
+- No other book's chunks or receipt change, and shared record files only gain lines at the end.
+- The changed shared checker gives every other book on main the same result as before.
+required_handoff: .ai/handoffs/T981/handoff.md
+created_at: '2026-12-31'
+updated_at: '2026-12-31'

@@ -1,0 +1,81 @@
+{
+ "schema": "rom_review_tooling_h1.diff_summary",
+ "attempt_id": "rom_review_tooling_h1_a1",
+ "files": [
+  {
+   "file": "Rom/writer_lanes/_validate_writer_part_rom.py",
+   "old_sha256": "309c9843effaf04f54b0bc6e7775bc7b256bfd2333e705791b6a8d5313af12ad (V1's landed file)",
+   "d2_exact_sha256": "ac5eb9b731f0c8ad5b544bf1ae8c65ed336fce4512eeea213a4a5f9c784f4fa0 (equals V1C1's stated sha256_after)",
+   "new_sha256": "7a2c3e8c316b5e6baa7a9640b16e7c92d81619cd795a286592418e159404af4e",
+   "changes": [
+    {
+     "function": "module constants (NEGATOR)",
+     "change": "V1C1-D2 exactly: the negator also matches a contracted not (n't, straight or curly apostrophe); find count 1"
+    },
+    {
+     "function": "module docstring",
+     "change": "H1 paragraph naming D2 and the D2-exact digest; nothing else"
+    }
+   ]
+  },
+  {
+   "file": "Rom/review/_test_review_tooling_rom.py",
+   "old_sha256": "a4612793a059c42cb92fec4cc8ff9e724376f0bef9b5422275c2b7b502f40bdd (the installed harness; V1's landed copy 32a6cb78... differs from it in 4 pin lines, two of them stale pins of build_launch.py and _launch_message_check.py)",
+   "new_sha256": "0a9adb6cb995ca60137f7d60b8f3c9698b985c8885568bf9a9e98fdfa124081c",
+   "changes": [
+    {
+     "function": "module docstring",
+     "change": "H1 paragraph: what changed and why (V1C1-D1), every arm moved or added"
+    },
+    {
+     "function": "COPYSET",
+     "change": "validator pin 94745fe0... -> 7a2c3e8c316b5e6baa7a9640b16e7c92d81619cd795a286592418e159404af4e (V1 + D2 + H1 docstring); ngram7 pin 6d2dd1e9... -> 20d65fa3... (V1); new entry Rom/writer_lanes/_test_validate_writer_part_rom.py ebd03103... (V1's test). Every other pin unchanged (build_launch.py fe2786fa..., _launch_message_check.py 6bee41d9... kept from the installed harness, not V1's stale copy)"
+    },
+    {
+     "function": "setup",
+     "change": "m.synth cache; m.inst_lex = installed_lex_builder(m)"
+    },
+    {
+     "function": "synth_part (new)",
+     "change": "builds the synthetic part from the plan's parents of the real part's span (V1 test baseline shape), declared C1 form at cal parent starts, inventory attribution.greek once in device_notes, writer_attempt_id rom_writer_<P>_a1; writes <mirror>/_synthetic/; arm asserts validator GREEN, else HARNESS STOP; digest recorded in checks"
+    },
+    {
+     "function": "apply_on_synth (new)",
+     "change": "unchanged applier with the synthetic part at the mirror's Rom/writer/<P>_rows.jsonl only while it runs; real rows restored and checked at their COPYSET pin"
+    },
+    {
+     "function": "real_row_arm, real_rows_arms (new)",
+     "change": "second mirror <mirror>/_real_rows/mirror/M8_fable: PB path (ACCEPT on real W2) and PB2 path (ACCEPT_WITH_CORRECTIONS on real W1 FIXUP rows) each REFUSED at the validator stage, RED, with V1 tags; plus an arm that nothing is accepted for W1/W2 there; its builds go to checks, not final_checks"
+    },
+    {
+     "function": "installed_lex_builder (new)",
+     "change": "point 6: fixture products at each installed LEXICAL_PINS path in the mirror, pins re-digested in a builder COPY (_fixture_installedlex_build_review_launch.py) by the count-asserted set_slots; path, kind, producer, tier, witness kept"
+    },
+    {
+     "function": "refusal_arms_early",
+     "change": "new arm: PB on the installed builder is refused by the lexical check; 'PB precondition refused on W2 with nothing installed' builds on the installed-slot copy (FIXUP, PB2, RC unchanged)"
+    },
+    {
+     "function": "chain_w1_lenses",
+     "change": "'PB refused with L1 installed and L2 not' builds on the installed-slot copy"
+    },
+    {
+     "function": "pbb_chain",
+     "change": "PBB B rulings on W6..W9 carry the synthetic parts' digests; the four apply arms run via apply_on_synth and are renamed '(synthetic part)'"
+    },
+    {
+     "function": "chain_w1_rulings",
+     "change": "FIXUP W1 fixture returns the synthetic W1 part (first row confidence high) so PB2's correction high->medium and the RC byte fix keep their inputs; two applier arms renamed '(synthetic part)'; the PB W1 FIXUP ruling still rules the real rows (the builder checks it)"
+    },
+    {
+     "function": "chain_rest",
+     "change": "PB rulings on W2..W5 carry the synthetic digests and are applied via apply_on_synth (must steps 'apply PB <P> (synthetic part)')"
+    },
+    {
+     "function": "main",
+     "change": "real_rows_arms(a, m) after chain_rest, before final_checks; result 'synthetic' list names the H1 stand-ins"
+    }
+   ]
+  }
+ ]
+}

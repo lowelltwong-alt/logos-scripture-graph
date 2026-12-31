@@ -114,7 +114,10 @@ def check_rows(book: str, rows: list[dict]) -> dict:
         if i < len(rows) - 1 and tail and tail[-1] not in ".?!" and not flagged_continuation(row):
             open_ends.append({"span": row["span"], "decision_id": row.get("decision_id"),
                               "ends_with": verses[b][-60:]})
-    coverage_ok = not errors and covered == keys
+    # WEB numbers five verses that carry no words (Luke 17:36, Acts 8:37, 15:34, 24:7, Romans 16:25). A span may take one in
+    # or leave it out; every verse that has words must still be covered exactly once, in order.
+    taken = set(covered)
+    coverage_ok = not errors and covered == [k for k in keys if verses[k] or k in taken]
     return {"book": book, "chunks": len(rows), "web_verses": len(keys), "coverage_ok": coverage_ok,
             "errors": errors, "open_ends": open_ends}
 

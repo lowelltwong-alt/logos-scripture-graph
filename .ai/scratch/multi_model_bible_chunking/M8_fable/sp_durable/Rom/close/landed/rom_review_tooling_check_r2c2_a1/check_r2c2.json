@@ -1,0 +1,260 @@
+{
+ "attempt_id": "rom_review_tooling_check_r2c2_a1",
+ "execution_id": "rom_review_tooling_check_r2c2_a1#e1",
+ "model": "claude-opus-5-5",
+ "role": "blind CHECKER by the text (lane R2C2), recorded grader_fallback (OW-25)",
+ "inputs_verified": {
+  "brief_sha256": "c9539b939e45768b4fa0197e89f3c7cd6492866f74127218e46d31c9f3797a40 MATCH",
+  "contract_sha256": "4577a87363a9dc378bf07d0055b85eac70a3139f9cec97f7bfb22cbdb9ab9d66 MATCH",
+  "pins": {
+   "Rom\\phase0_landed\\R2\\build_review_launch.py": "MATCH",
+   "Rom\\phase0_landed\\R2\\append_review_launch_row.py": "MATCH",
+   "Rom\\phase0_landed\\R2\\append_review_landing_row.py": "MATCH",
+   "Rom\\phase0_landed\\R2\\_test_review_tooling_rom.py": "MATCH",
+   "Rom\\phase0_landed\\R2\\BRIEF_L1.template.md": "MATCH",
+   "Rom\\phase0_landed\\R2\\BRIEF_L2.template.md": "MATCH",
+   "Rom\\phase0_landed\\R2\\BRIEF_PB.template.md": "MATCH",
+   "Rom\\phase0_landed\\R2\\BRIEF_PBB.template.md": "MATCH",
+   "Rom\\phase0_landed\\R2\\diff_summary.json": "MATCH",
+   "Rom\\phase0_landed\\R2\\report.json": "MATCH",
+   "Rom\\phase0_landed\\R2\\final_message.md": "MATCH",
+   "Rom\\phase0_lanes\\BRIEF_R2.md": "MATCH",
+   "Rom\\review\\build_review_launch.py": "MATCH",
+   "Rom\\review\\append_review_launch_row.py": "MATCH",
+   "Rom\\review\\append_review_landing_row.py": "MATCH",
+   "Rom\\review\\apply_part_ruling.py": "MATCH",
+   "Rom\\review\\install_review_output.py": "MATCH",
+   "Rom\\review\\_test_review_tooling_rom.py": "MATCH",
+   "Rom\\review\\BRIEF_L1.template.md": "MATCH",
+   "Rom\\review\\BRIEF_L2.template.md": "MATCH",
+   "Rom\\review\\BRIEF_PB.template.md": "MATCH",
+   "Rom\\review\\BRIEF_FIXUP.template.md": "MATCH",
+   "Rom\\review\\BRIEF_RC.template.md": "MATCH",
+   "Rom\\review\\BRIEF_BB.template.md": "MATCH",
+   "Rom\\review\\BRIEF_TB.template.md": "MATCH",
+   "Rom\\review\\BRIEF_PBB.template.md": "MATCH",
+   "Rom\\review\\make_lexical_extract.py": "MATCH",
+   "Rom\\review\\review_tooling_install_receipt.v1.json": "MATCH",
+   "Rom\\review\\review_tooling_install_r1_receipt.v1.json": "MATCH",
+   "Rom\\owner_inputs\\owner_answers_2026-12-09.md": "MATCH",
+   "Rom\\owner_inputs\\owner_answers_2026-12-09b.md": "MATCH",
+   "Rom\\owner_inputs\\owner_answers_2026-12-09c.md": "MATCH",
+   "Rom\\book_strategy_Rom.md": "MATCH",
+   "Rom\\strategy_plan_Rom.json": "MATCH",
+   "campaign\\_launch_message_check.py": "MATCH",
+   "Rom\\phase0_lanes\\build_launch.py": "MATCH",
+   "campaign\\grader_models.v1.json": "MATCH",
+   "campaign\\REVIEWER_CONTINUATION_CONTRACT.v1.md": "MATCH",
+   "..\\ERROR_PATTERN_LEDGER.v1.md": "MATCH"
+  },
+  "all_match": true,
+  "ledger": "MATCH (exact; OW-36 lines 3412-3434 read)"
+ },
+ "verdict": "not_fit",
+ "defects": [
+  {
+   "id": "D1",
+   "file": "SP\\Rom\\phase0_landed\\R2\\build_review_launch.py",
+   "severity": "blocking",
+   "what": "The R1 Fable BOSS line, left unchanged, says that every other role of the review round runs on claude-opus-5-5. R2 sets LENS_MODEL['L2'] = 'fable', so every PB, PB2, PBB and BB launch message built after install states something false about the lens whose findings that BOSS rules on. It also contradicts the section-11 note that R2 corrected in the same lanes' briefs (PB, PBB: 'L2 on claude-fable-5-2'). The design inherits this: BRIEF_R2 point 8 says nothing about the BOSS lanes changes except point 3's role text. R2 did not report it.",
+   "evidence": "landed builder lines 1122-1125: fable_sentence = (\"This lane runs on %s as the BOSS ... and its amendment of the same day (%s sha256 %s); every other role of this review round runs on \" \"claude-opus-5-5, as a recorded grader_fallback (OW-25).\"); line 178 LENS_MODEL = {\"L1\": \"opus\", \"L2\": \"fable\", ...}; line 1229 swaps fable_sentence in for every FABLE_BOSS lane (ROLE boss: PB, PB2, BB, TB, PBB). TB's message is already built, before R2, so it is unaffected.",
+   "exact_correction": {
+    "file": "SP\\Rom\\phase0_landed\\R2\\build_review_launch.py",
+    "find": "every other role of this review round runs on \"\n",
+    "replace": "lens L2 runs on claude-fable-5-2 by the owner's third answer of the same day \"\n                      \"(owner_answers_2026-12-09c.md), and every other role of this review round runs on \"\n",
+    "find_count_before": 1,
+    "sha256_before": "d617524c70450c7c28571c01b0ed0dc54f6929dfb1bee1cce3a16bb96688e3c5",
+    "sha256_after": "c189ffb9aae965fc0dfa71fd66b94121546dbb625cbeabab680bb03ea8cd0196",
+    "patched_copy": "C:\\Users\\lowel\\AppData\\Local\\Temp\\claude\\s\\765481833964\\scratchpad\\rom_p0\\lane_R2C2\\patched\\build_review_launch.py",
+    "note": "Measured on the patched copy: it parses, and the rendered line counts are (OW-25 sentence 0, BOSS mark 1, FABLE_CHECK mark 0, any-Fable opener 1), the counts the launch recorder needs for FABLE_BOSS. It still cites owner_answers_2026-12-09b.md sha256 and still ends '(OW-25).', so the harness's final_checks swap-back still applies. It names answer c without a digest, so no BOSS pin changes. Applying it needs the orchestrator to amend BRIEF_R2 point 8, and then the harness needs a re-run."
+   }
+  },
+  {
+   "id": "D2",
+   "file": "SP\\Rom\\review\\BRIEF_BB.template.md",
+   "severity": "minor",
+   "what": "The installed BB template's section-11 staffing note still says both lenses are on claude-opus-5-5 and that the owner's answer puts only the BOSS on claude-fable-5-2. It is false after R2 and is rendered into the BB brief. The file is outside R2's eight-file set, and R2 disclosed it (its finding 2). It is minor only because BB runs last, so it must land before any BB build.",
+   "evidence": "installed BRIEF_BB.template.md line 57: 'a literary-form lens (L1) and an original-language lens (L2), both on claude-opus-5-5. ... predates the owner's answer of 2026-12-09, which puts the BOSS on claude-fable-5-2;'",
+   "exact_correction": {
+    "file": "SP\\Rom\\review\\BRIEF_BB.template.md",
+    "find": "a literary-form lens (L1) and an original-language lens (L2), both on claude-opus-5-5. §11's conditional third lane is not staffed: a third claude-opus-5-5 lane would be one correlated voice, so by §11's own condition the count falls to the floor of two, and the original-language order is L2's. §11's last sentence (every role on claude-opus-5-5) predates the owner's answer of 2026-12-09, which puts the BOSS on claude-fable-5-2;",
+    "replace": "a literary-form lens (L1) on claude-opus-5-5 and an original-language lens (L2) on claude-fable-5-2. §11's conditional third lane is not staffed: a third claude-opus-5-5 lane would be one correlated voice, so by §11's own condition the count falls to the floor of two, and the original-language order is L2's. §11's last sentence (every role on claude-opus-5-5) predates the owner's answers of 2026-12-09, which put the BOSS and lens L2 on claude-fable-5-2;",
+    "find_count_before": 1,
+    "sha256_before": "7d310f2504093943d03e4f71f3c2c663c93f286a359ca1fbff9b203560fc5a92",
+    "sha256_after": "2f4a2f5749ba824c1942688fdf4f047a0c6ab07f405c43adf5f18655e57c0bb6",
+    "patched_copy": "C:\\Users\\lowel\\AppData\\Local\\Temp\\claude\\s\\765481833964\\scratchpad\\rom_p0\\lane_R2C2\\patched\\BRIEF_BB.template.md",
+    "note": "The patched note is byte-equal to R2's corrected note in BRIEF_PB.template.md (measured)."
+   }
+  },
+  {
+   "id": "D3",
+   "file": "SP\\Rom\\phase0_landed\\R2\\diff_summary.json",
+   "severity": "minor",
+   "what": "diff_summary.json does not list three new harness functions: message_swap_arm, fable_line_swap and check_line_fixture. Every other hunk of my measured installed-to-landed diff is listed. The builder's new OTHER_LENS constant is covered by the check_role_text entry.",
+   "evidence": "u2_diffs.txt: '+def message_swap_arm(m, lane, part, r, edit, name, needle):', '+def fable_line_swap(text, opener, new):', '+def check_line_fixture(lane):'; count of each name in diff_summary.json = 0",
+   "exact_correction": {
+    "file": "SP\\Rom\\phase0_landed\\R2\\diff_summary.json",
+    "find": "    {\n     \"function\": \"r2_arms_early (new)\",\n",
+    "replace": "    {\n     \"function\": \"message_swap_arm, fable_line_swap, check_line_fixture (new)\",\n     \"change\": \"helpers for the recorder refusal arms: edit one model line of a built launch message, run the launch recorder at its new digest, restore the bytes; a FABLE_CHECK-shaped fixture line\"\n    },\n    {\n     \"function\": \"r2_arms_early (new)\",\n",
+    "find_count_before": 1,
+    "sha256_before": "5ebc5ec8f947d196f051ae18c66670a702e56538f884ca3bb9eab76a92a23a3c",
+    "sha256_after": "a9a68af536bb2897f6bac82b4492e9fdda4073c96e13508fd757f8c448f0b867",
+    "patched_copy": "C:\\Users\\lowel\\AppData\\Local\\Temp\\claude\\s\\765481833964\\scratchpad\\rom_p0\\lane_R2C2\\patched\\diff_summary.json"
+   }
+  }
+ ],
+ "checked_and_held": [
+  {
+   "what": "Q1 FABLE_CHECK sentence",
+   "how": "Read lines 1113-1134 and 1225-1231. It opens 'This lane runs on claude-fable-5-2 as a blind CHECKER (lens L2), by the owner's answer of 2026-12-09', quotes ANSWER_TEXT_C = 'Fable as 2nd lens (Recommended)' (byte-equal to answer c line 12), and cites SP/ANSWERS_C with sha(ans3_b), the measured digest. It states that the BOSS lanes run on claude-fable-5-2 by the first two answers (both cited with digests) and every other role on claude-opus-5-5 as OW-25. It replaces MODEL_SENTENCE_OPUS once, count-asserted as for FABLE_BOSS. L2 is refused when the file is missing or lacks the text, dry runs included. The BOSS role texts (boss, TB, PBB) still cite only the first answer and its amendment."
+  },
+  {
+   "what": "Q2 role text per lens",
+   "how": "check_role_text: L1 (opus, other fable) gets 'the other lens on this part runs on claude-fable-5-2, blind to you, so the two are decorrelated by model and by method'. L2 gets the same naming claude-opus-5-5 and 'by the owner's answer ... (\"Fable as 2nd lens (Recommended)\")'. RC (not in OTHER_LENS) evaluates byte-identically to R0's check text, and line 1141 overrides it anyway. A template grep (opus/both lenses/two blind/fable) over all ten templates finds the false note only in BRIEF_BB (D2). The PB header's 'two blind Opus lenses' is in the stripped TEMPLATE-HEADER line."
+  },
+  {
+   "what": "Q3 diff_summary completeness",
+   "how": "s2_diff.py runs a unified diff of installed vs landed bytes for all eight files: all eight changed, LF only (0 CRLF), and the old/new digests in diff_summary equal the measured ones. Each hunk maps to a diff_summary entry except the three harness helpers (D3). Nothing listed is absent from the diff."
+  },
+  {
+   "what": "Q4 recorder tables and FABLE_CHECK acceptance",
+   "how": "By ast, the launch recorder's MINE (SCR, PARTS, BOOK_SCOPES, BATCHES, LANE_TOKENS, ATTEMPT_FMT, LENS_MODEL, FABLE_CHECK_LANES) equals the builder's literals, and so does the landing recorder's MINE without FABLE_CHECK_LANES. ROLE differs by name only: the recorder's ROLE is a description table and is not in MINE. kind = FABLE_CHECK only for model fable and a lane in FABLE_CHECK_LANES (L2). The exact count tuple (OW-25, BOSS mark, FABLE_CHECK mark of this lane, any Fable opener) is OPUS (1,0,0,0), FABLE_BOSS (0,1,0,1) or FABLE_CHECK (0,0,1,1), plus the citation of answer c for FABLE_CHECK. So the OW-25 sentence or a BOSS line on L2 is refused, and so is any Fable line on L1, FIXUP or RC."
+  },
+  {
+   "what": "Q5 harness pin of build_launch.py",
+   "how": "The COPYSET entry for 'Rom/phase0_lanes/build_launch.py' is 751b44f9d1df6f69604a3d3fa243120f982f2e0fc77cb87dbccadc8220ab19b3 in both the landed and installed harness, equal to the pinned digest. The landed harness's COPYSET entries for answers 1/b/c, the strategy, the plan and _launch_message_check.py equal my pins."
+  },
+  {
+   "what": "builder load rules",
+   "how": "'a BOSS lane is never on Opus' and 'no (model, role) line is refused' are unchanged. The new rules refuse a FABLE_CHECK lane outside FABLE_CHECK_LANES and a listed lane not on (fable, check). L2 keeps ROLE check, and BUDGET is untouched in the diff."
+  },
+  {
+   "what": "pins",
+   "how": "Lines 1087-1089: only a FABLE_CHECK lane (L2) gains the ANSWERS_C pin, READ whole. No other lane's pin list changed in the diff."
+  },
+  {
+   "what": "_launch_message_check.py",
+   "how": "A grep for OW-25/fable/'Every role' finds no model-sentence requirement, so the swap does not collide with the E-62 check."
+  },
+  {
+   "what": "strategy section 11",
+   "how": "Its last sentence is 'Every role runs on claude-opus-5-5 as a recorded grader_fallback (OW-25).', which matches the notes' quotation. The plan has 9 parts."
+  }
+ ],
+ "r2_findings_assessed": [
+  {
+   "id": "R2-F1",
+   "agree": "yes",
+   "evidence": "installed harness: count of 'an L2 message with a Fable line' = 0 and of 'an L1 message with a Fable line' = 0; 'a lens moved to Fable is refused at load' = 1"
+  },
+  {
+   "id": "R2-F2",
+   "agree": "yes",
+   "evidence": "installed BRIEF_BB.template.md line 57 (see D2)"
+  },
+  {
+   "id": "R2-F3",
+   "agree": "yes",
+   "evidence": "BRIEF_R2.md mentions 'tb_questions' 0 times (pin table included); the amendment's wording is not among my inputs (cannot_tell on that part)"
+  },
+  {
+   "id": "R2-F4",
+   "agree": "yes",
+   "evidence": "installed harness: 'b3a03246' once, while its build_launch constant is 751b44f9...; 'keeps all three lists empty' once, while the installed builder has TB_QUESTIONS with 1 entry (by ast)"
+  },
+  {
+   "id": "R2-FER1",
+   "agree": "yes",
+   "evidence": "builder lines 305-306 (CORE, rendered in L1/L2 briefs) and 851-852: 'two blind Opus reviewers per check'"
+  },
+  {
+   "id": "R2-FER2",
+   "agree": "cannot_tell",
+   "evidence": "I found no 80% stop in the eight files by grep, but I did not read the other tooling whole for it"
+  }
+ ],
+ "for_fable_end_review": [
+  "The pin descriptions of owner_answers_2026-12-09.md ('two blind Opus reviewers per check', builder lines 305-306 CORE and 851-852) are rendered into the Fable L2 brief. They describe answer 1's text truly, but they read as the round's staffing.",
+  "The R0 docstring in the landed builder (lines 74-76, 90) still says both lenses run on claude-opus-5-5, that there is no Fable check lane, and that MODEL_SENTENCE_OPUS is true for L2. This is history, not rendered, but now false of the module.",
+  "The binding-sections heading in BRIEF_BB (line 41), BRIEF_RC (46) and BRIEF_FIXUP (51) keeps the singular 'the owner's answer ... which post-dates'. R2 changed it to plural in L1/L2/PB for the reason that L2's model now follows answer c.",
+  "The OW-36 OPUS sentence 'Every role runs on claude-opus-5-5' in L1/FIXUP/RC messages has been globally false since the BOSS moved to Fable. That predates R2 and is kept by OW-36 byte-identity.",
+  "If D1 is applied, the BOSS briefs name answer c without pinning it. Pinning it would change BOSS pins, which BRIEF_R2 point 4 forbids, so it is the orchestrator's call."
+ ],
+ "e19_selfreport": "I ran no listing and no glob, and no existence check; every file was opened by its exact path. No git, no receipt, no registry; nothing written under SP; scripts and outputs only in OUT.",
+ "tool_calls_used": 21,
+ "what_i_did_not_check": [
+  "I ran none of R2's tools or harness (by the brief; the other lane runs it). D1's patched builder is not harness-run.",
+  "the orchestrator's point-9 amendment text (not among my inputs); point 9 checked only by reading set_slots/slot_values",
+  "BRIEF_TB/RC/FIXUP templates beyond the grep and their headings",
+  "apply_part_ruling.py, install_review_output.py and make_lexical_extract.py beyond the grep; they are byte-unchanged and pinned",
+  "the plan beyond its part count; the strategy beyond section 11",
+  "the grader_models carrier beyond counting its OW-25 and claude-opus-5-5 mentions"
+ ],
+ "measured_diff": {
+  "build_review_launch.py": {
+   "installed": "d145744394292a4de14eeb4f6b48f7fd88f03eb12bdaca39869399727c2c5fec",
+   "landed": "d617524c70450c7c28571c01b0ed0dc54f6929dfb1bee1cce3a16bb96688e3c5",
+   "equal": false,
+   "added": 82,
+   "removed": 8,
+   "crlf_landed": 0
+  },
+  "append_review_launch_row.py": {
+   "installed": "8eb9dbd6165f06bf587b0859fa4f1de41bda5481df28350b2ff5a1526bb37cca",
+   "landed": "4a2bb45489de13eefedafa495b7c7ba4cebed28d5f5094e56ed1510c43c485d3",
+   "equal": false,
+   "added": 30,
+   "removed": 6,
+   "crlf_landed": 0
+  },
+  "append_review_landing_row.py": {
+   "installed": "73644e687c69bc6731101dc5604073aefd9637c115e50c73c5e63aa1d25cc684",
+   "landed": "4cb2e639168c2fcb3d79f648c6e20ac27de025198bbe431b00a2a1c994b406cf",
+   "equal": false,
+   "added": 5,
+   "removed": 1,
+   "crlf_landed": 0
+  },
+  "_test_review_tooling_rom.py": {
+   "installed": "101797efda605fdeca6e9d4dc0f6d0c186d0c2898aa666ad211107f143332c3a",
+   "landed": "616bbd8b56647f96e485397d84f6f730848801b935a1988b306462c052b11583",
+   "equal": false,
+   "added": 271,
+   "removed": 27,
+   "crlf_landed": 0
+  },
+  "BRIEF_L1.template.md": {
+   "installed": "ecb3ec628fd1b081d4fe36042ad76b582dd56ce9abd1f5fb88fa3dfcde44a6fb",
+   "landed": "d0e770372c7661b21a72efe8241bd13d7f3954c370d7977d373db9034673da46",
+   "equal": false,
+   "added": 3,
+   "removed": 3,
+   "crlf_landed": 0
+  },
+  "BRIEF_L2.template.md": {
+   "installed": "257a7f093cf3a9f4e54f6b25e040604dec281c00b38aaa538f03af534506a432",
+   "landed": "6989b2a186a36394759ac630079d291549a83f292f126a2cce50d0f33e2481ea",
+   "equal": false,
+   "added": 3,
+   "removed": 3,
+   "crlf_landed": 0
+  },
+  "BRIEF_PB.template.md": {
+   "installed": "d56e56bc04c03d563e18be98792cc6b35180e6f93ac966edcb1162e6aad11846",
+   "landed": "f2a2b00ef02d331eebc3512fbe2ef4eb8d4c7ebb5477dc1abef202c0ddd7c581",
+   "equal": false,
+   "added": 3,
+   "removed": 3,
+   "crlf_landed": 0
+  },
+  "BRIEF_PBB.template.md": {
+   "installed": "b8b9525fd79b11f7112ebf76774ad718efbbd4ae4e086ed86bed46b9d9144a3d",
+   "landed": "c4628c8f6fe3245a7bbc147304e9bc756ff5d5e8f8f16277755efea535915e86",
+   "equal": false,
+   "added": 2,
+   "removed": 2,
+   "crlf_landed": 0
+  }
+ },
+ "final_message_sha256": "5fae9ffc8ff167e7c24bc350fe589672391fabde48b47b4f6efe7072a7784c13"
+}

@@ -1,0 +1,478 @@
+{
+ "attempt_id": "rom_tool_fix_confirm_tf1_a1",
+ "execution_id": "rom_tool_fix_confirm_tf1_a1#e1",
+ "model": "claude-opus-5-5",
+ "role": "blind confirm lane TF1 (OW-40), grader_fallback per OW-25",
+ "inputs_verified": {
+  "brief_sha256": "f69a1e468f78264ff98d4f8964a7203184744a0f4eeff22a1f347197df8b9433 OK",
+  "efficiency_contract_sha256": "4577a87363a9dc378bf07d0055b85eac70a3139f9cec97f7bfb22cbdb9ab9d66 OK",
+  "pins": {
+   "Rom\\tools\\sweep.py": {
+    "sha256": "80b96b5a7056e1c08e867f5766c123e60d7fe6fc44da27391371b9a94f8ead04",
+    "ok": true,
+    "cr_bytes": 0
+   },
+   "Rom\\tools\\sweep.py.pre_38ad224e0064": {
+    "sha256": "38ad224e00647aa048625c817eb1e2562342c2fb87604f912da0562f6a2ead45",
+    "ok": true,
+    "cr_bytes": 0
+   },
+   "Rom\\tools\\_test_sweep_web.py": {
+    "sha256": "e77586fee64bed1d084c83611392a3efdcdc8a462b7bc991955282ee9c4f1c67",
+    "ok": true,
+    "cr_bytes": 0
+   },
+   "Rom\\tools\\sweep_web_fix_receipt.v1.json": {
+    "sha256": "88163e0b15d85301f990487c5f8dd17ab25b9f4ff85e671cdb7d5185dab112f1",
+    "ok": true,
+    "cr_bytes": 0
+   },
+   "Rom\\tools\\check_atomic_isolation.py": {
+    "sha256": "91734bf3d976eec25b935aef08493731a3bd3b12a54f413ba38d62773634571e",
+    "ok": true,
+    "cr_bytes": 0
+   },
+   "Rom\\tools\\check_atomic_isolation.py.pre_ebbfd4148371": {
+    "sha256": "ebbfd414837150b0b0ed60a0ae512f2e465f52fafa8b4c8bbe63c453ca2508cc",
+    "ok": true,
+    "cr_bytes": 0
+   },
+   "Rom\\tools\\run_validator_suite.py": {
+    "sha256": "9c3f207fdda486a937953bbc3a5494ed3169b3327d6c01e0f6367d049ad6ad9e",
+    "ok": true,
+    "cr_bytes": 0
+   },
+   "Rom\\tools\\run_validator_suite.py.pre_57a32b1933ee": {
+    "sha256": "57a32b1933ee1285a752886ef765e97a245c1f077bef206962bf8867e6027164",
+    "ok": true,
+    "cr_bytes": 0
+   },
+   "Rom\\tools\\_test_marks_tools_rom.py": {
+    "sha256": "5c0cf932a0f84a6a4d6b70f9dc6bb01b9fcb7e4f34dbdef86e675c8d2c6fedad",
+    "ok": true,
+    "cr_bytes": 0
+   },
+   "Rom\\tools\\_test_marks_tools_rom.py.pre_12ee713187ff": {
+    "sha256": "12ee713187ffffb99b25bf5ca9abd5882aea047dafade3c7edd9ae9dce614fa6",
+    "ok": true,
+    "cr_bytes": 0
+   },
+   "Rom\\tools\\crlf_report_fix_receipt.v1.json": {
+    "sha256": "2d2118e24306fa9afc72e1e03460102776cb88e7f3243be720b9d7cc07472a79",
+    "ok": true,
+    "cr_bytes": 0
+   },
+   "Rom\\tools\\rom_lib.py": {
+    "sha256": "f7c1db160697efb370878af11c849277b7387d8fb03ac9016c1b11451f0d55d1",
+    "ok": true,
+    "cr_bytes": 0
+   },
+   "Rom\\Rom_web_clean.txt": {
+    "sha256": "addf345a043ff73612494f85924ab8f74c572295f76f62aa84c923f9e20b2b50",
+    "ok": true,
+    "cr_bytes": 0
+   },
+   "Rom\\writer\\W9_rows.jsonl": {
+    "sha256": "cdd2d496c32e1530bfeafb5a8d02b7be31ca83685020060c7022cd8686c9b4ef",
+    "ok": true,
+    "cr_bytes": 0
+   }
+  },
+  "all_pins_ok": true,
+  "ledger": "not read (OW-36 travels in the launch message; no ledger read needed)",
+  "receipt_digest_checks": {
+   "sweep.py": {
+    "before_matches_pre_image": true,
+    "after_matches_fixed": true
+   },
+   "check_atomic_isolation.py": {
+    "before_matches_pre_image": true,
+    "after_matches_fixed": true
+   },
+   "run_validator_suite.py": {
+    "before_matches_pre_image": true,
+    "after_matches_fixed": true
+   },
+   "_test_marks_tools_rom.py": {
+    "before_matches_pre_image": true,
+    "after_matches_fixed": true
+   },
+   "_test_sweep_web.py": {
+    "after_matches": true
+   }
+  },
+  "guard_after_runs_unchanged": true
+ },
+ "verdict": {
+  "fix_1_sweep": "confirmed",
+  "fix_2_line_endings": "confirmed"
+ },
+ "diffs": [
+  {
+   "file": "SP\\Rom\\tools\\sweep.py",
+   "pre_image": "SP\\Rom\\tools\\sweep.py.pre_38ad224e0064",
+   "changed_lines": [
+    47,
+    52
+   ],
+   "before": [
+    "        hits = [r for r, d in web.items() if needle in d[\"clean\"].lower()]",
+    "                web[r][\"clean\"].lower().count(needle) for r in hits)"
+   ],
+   "after": [
+    "        hits = [r for r, d in web.items() if needle in norm_english(d[\"clean\"]).lower()]",
+    "                norm_english(web[r][\"clean\"]).lower().count(needle) for r in hits)"
+   ],
+   "stated_change": "norm_english() applied to the WEB text at the hit test and the token count",
+   "only_the_stated_change": true,
+   "receipt_digests": {
+    "before_matches_pre_image": true,
+    "after_matches_fixed": true
+   }
+  },
+  {
+   "file": "SP\\Rom\\tools\\check_atomic_isolation.py",
+   "pre_image": "SP\\Rom\\tools\\check_atomic_isolation.py.pre_ebbfd4148371",
+   "changed_lines": [
+    150
+   ],
+   "before": [
+    "    out_path.write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding=\"utf-8\")"
+   ],
+   "after": [
+    "    out_path.write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding=\"utf-8\", newline=\"\\n\")"
+   ],
+   "stated_change": "newline=\"\\n\" added to the one report write_text",
+   "only_the_stated_change": true,
+   "receipt_digests": {
+    "before_matches_pre_image": true,
+    "after_matches_fixed": true
+   }
+  },
+  {
+   "file": "SP\\Rom\\tools\\run_validator_suite.py",
+   "pre_image": "SP\\Rom\\tools\\run_validator_suite.py.pre_57a32b1933ee",
+   "changed_lines": [
+    153
+   ],
+   "before": [
+    "    out_path.write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding=\"utf-8\")"
+   ],
+   "after": [
+    "    out_path.write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding=\"utf-8\", newline=\"\\n\")"
+   ],
+   "stated_change": "newline=\"\\n\" added to the one report write_text",
+   "only_the_stated_change": true,
+   "receipt_digests": {
+    "before_matches_pre_image": true,
+    "after_matches_fixed": true
+   }
+  },
+  {
+   "file": "SP\\Rom\\tools\\_test_marks_tools_rom.py",
+   "pre_image": "SP\\Rom\\tools\\_test_marks_tools_rom.py.pre_12ee713187ff",
+   "changed_lines": [
+    784
+   ],
+   "before": [
+    "        \"predecessor_figures\": figures, \"results\": RESULTS}, ensure_ascii=False, indent=1), encoding=\"utf-8\")"
+   ],
+   "after": [
+    "        \"predecessor_figures\": figures, \"results\": RESULTS}, ensure_ascii=False, indent=1), encoding=\"utf-8\", newline=\"\\n\")"
+   ],
+   "stated_change": "newline=\"\\n\" added to the one manifest write_text",
+   "only_the_stated_change": true,
+   "receipt_digests": {
+    "before_matches_pre_image": true,
+    "after_matches_fixed": true
+   }
+  }
+ ],
+ "sweep_counts": [
+  {
+   "query": "God's",
+   "mine_verses": 15,
+   "mine_tokens": 15,
+   "fixed_verses": 15,
+   "fixed_tokens": 15,
+   "pre_verses": 0,
+   "pre_tokens": 0,
+   "mine_refs_equal_fixed_refs": true
+  },
+  {
+   "query": "God’s",
+   "mine_verses": 15,
+   "mine_tokens": 15,
+   "fixed_verses": 15,
+   "fixed_tokens": 15,
+   "pre_verses": 0,
+   "pre_tokens": 0,
+   "mine_refs_equal_fixed_refs": true
+  },
+  {
+   "query": "don't",
+   "mine_verses": 34,
+   "mine_tokens": 38,
+   "fixed_verses": 34,
+   "fixed_tokens": 38,
+   "pre_verses": 0,
+   "pre_tokens": 0,
+   "mine_refs_equal_fixed_refs": true
+  },
+  {
+   "query": "Christ's",
+   "mine_verses": 0,
+   "mine_tokens": 0,
+   "fixed_verses": 0,
+   "fixed_tokens": 0,
+   "pre_verses": 0,
+   "pre_tokens": 0,
+   "mine_refs_equal_fixed_refs": true
+  },
+  {
+   "query": "Abraham’s",
+   "mine_verses": 1,
+   "mine_tokens": 1,
+   "fixed_verses": 1,
+   "fixed_tokens": 1,
+   "pre_verses": 0,
+   "pre_tokens": 0,
+   "mine_refs_equal_fixed_refs": true
+  },
+  {
+   "query": "“I",
+   "mine_verses": 9,
+   "mine_tokens": 9,
+   "fixed_verses": 9,
+   "fixed_tokens": 9,
+   "pre_verses": 0,
+   "pre_tokens": 0,
+   "mine_refs_equal_fixed_refs": true
+  },
+  {
+   "query": "\"I",
+   "mine_verses": 9,
+   "mine_tokens": 9,
+   "fixed_verses": 9,
+   "fixed_tokens": 9,
+   "pre_verses": 0,
+   "pre_tokens": 0,
+   "mine_refs_equal_fixed_refs": true
+  },
+  {
+   "query": "—",
+   "mine_verses": 6,
+   "mine_tokens": 6,
+   "fixed_verses": 6,
+   "fixed_tokens": 6,
+   "pre_verses": 4,
+   "pre_tokens": 4,
+   "mine_refs_equal_fixed_refs": true
+  },
+  {
+   "query": " - ",
+   "mine_verses": 6,
+   "mine_tokens": 6,
+   "fixed_verses": 6,
+   "fixed_tokens": 6,
+   "pre_verses": 4,
+   "pre_tokens": 4,
+   "mine_refs_equal_fixed_refs": true
+  },
+  {
+   "query": "”",
+   "mine_verses": 67,
+   "mine_tokens": 130,
+   "fixed_verses": 67,
+   "fixed_tokens": 130,
+   "pre_verses": 0,
+   "pre_tokens": 0,
+   "mine_refs_equal_fixed_refs": true
+  },
+  {
+   "query": "law",
+   "mine_verses": 52,
+   "mine_tokens": 78,
+   "fixed_verses": 52,
+   "fixed_tokens": 78,
+   "pre_verses": 52,
+   "pre_tokens": 78,
+   "mine_refs_equal_fixed_refs": true
+  },
+  {
+   "query": "faith",
+   "mine_verses": 36,
+   "mine_tokens": 43,
+   "fixed_verses": 36,
+   "fixed_tokens": 43,
+   "pre_verses": 36,
+   "pre_tokens": 43,
+   "mine_refs_equal_fixed_refs": true
+  },
+  {
+   "query": "the righteousness of God",
+   "mine_verses": 3,
+   "mine_tokens": 3,
+   "fixed_verses": 3,
+   "fixed_tokens": 3,
+   "pre_verses": 3,
+   "pre_tokens": 3,
+   "mine_refs_equal_fixed_refs": true
+  },
+  {
+   "query": "you in",
+   "mine_verses": 4,
+   "mine_tokens": 4,
+   "fixed_verses": 4,
+   "fixed_tokens": 4,
+   "pre_verses": 4,
+   "pre_tokens": 4,
+   "mine_refs_equal_fixed_refs": true
+  }
+ ],
+ "sweep_test_runs": {
+  "fixed": "exit 0, PASS (God's 15/15, God’s 15/15, don't 34/38, law 52/78, you in 4/4)",
+  "pre_image": "exit 1, FAIL (apostrophe cases got 0; plain cases equal)"
+ },
+ "false_match_now_possible": "yes, dash/hyphen and apostrophe/single-quote conflation; see for_fable_end_review[0]",
+ "cr_counts": [
+  {
+   "tool": "check_atomic_isolation.py",
+   "output": "W9_rows.jsonl.review_scope.json",
+   "fixed_cr": 0,
+   "pre_cr": 70,
+   "equal_apart_from_line_endings": true,
+   "fields_that_differ": []
+  },
+  {
+   "tool": "run_validator_suite.py",
+   "output": "W9_rows.jsonl.validator_report.json",
+   "fixed_cr": 0,
+   "pre_cr": 1570,
+   "equal_apart_from_line_endings": true,
+   "fields_that_differ": [
+    "/rows_file"
+   ]
+  },
+  {
+   "tool": "_test_marks_tools_rom.py",
+   "output": "manifest_*.json",
+   "fixed_cr": 0,
+   "pre_cr": 11248,
+   "equal_apart_from_line_endings": true,
+   "fields_that_differ": [],
+   "passed_fixed": 853,
+   "failed_fixed": 0,
+   "passed_pre": 853,
+   "failed_pre": 0
+  }
+ ],
+ "write_sites": [
+  {
+   "file": "check_atomic_isolation.py",
+   "line": 150,
+   "writes_to": "SPBOOK/review_scope.json when the rows arg resolves to SPBOOK/draft_rows_combined.jsonl, else <rows>.review_scope.json beside the rows file (here OUT\\work)",
+   "can_emit_cr": false,
+   "recorded_by_digest": true
+  },
+  {
+   "file": "run_validator_suite.py",
+   "line": 153,
+   "writes_to": "<rows>.validator_report.json beside the rows file (here OUT\\work)",
+   "can_emit_cr": false,
+   "recorded_by_digest": true
+  },
+  {
+   "file": "run_validator_suite.py",
+   "line": 63,
+   "writes_to": "none itself: subprocess runs 10 member tools in SP\\Rom\\tools on the rows path (normalize_greek_in_json.py without --write); members' own write sites not inspected (not pinned)",
+   "can_emit_cr": null,
+   "recorded_by_digest": null
+  },
+  {
+   "file": "_test_marks_tools_rom.py",
+   "line": 780,
+   "writes_to": "--manifest path (here OUT\\work\\manifest_*.json)",
+   "can_emit_cr": false,
+   "recorded_by_digest": true
+  },
+  {
+   "file": "_test_marks_tools_rom.py",
+   "line": 497,
+   "writes_to": "tempfile.TemporaryDirectory cm_vectors.jsonl (multi-line, no newline arg)",
+   "can_emit_cr": true,
+   "recorded_by_digest": false,
+   "note": "throwaway; read back by check_marks.py in the same run"
+  },
+  {
+   "file": "_test_marks_tools_rom.py",
+   "line": 525,
+   "writes_to": "temp dir <vid>.json (json.dumps without indent: single line, no newline char)",
+   "can_emit_cr": false,
+   "recorded_by_digest": false
+  },
+  {
+   "file": "_test_marks_tools_rom.py",
+   "line": 549,
+   "writes_to": "temp dir write_case.json (single-line JSON)",
+   "can_emit_cr": false,
+   "recorded_by_digest": false
+  },
+  {
+   "file": "_test_marks_tools_rom.py",
+   "line": 559,
+   "writes_to": "temp dir write_case_sbl.json (single-line JSON)",
+   "can_emit_cr": false,
+   "recorded_by_digest": false
+  },
+  {
+   "file": "_test_marks_tools_rom.py",
+   "line": 568,
+   "writes_to": "temp dir write_case_w03..w05.json (single-line JSON)",
+   "can_emit_cr": false,
+   "recorded_by_digest": false
+  },
+  {
+   "file": "_test_marks_tools_rom.py",
+   "line": 585,
+   "writes_to": "temp dir good.json (single-line JSON)",
+   "can_emit_cr": false,
+   "recorded_by_digest": false
+  },
+  {
+   "file": "_test_marks_tools_rom.py",
+   "line": 765,
+   "writes_to": "second temp dir no_duty brief (write_bytes, b'...\\n', no translation)",
+   "can_emit_cr": false,
+   "recorded_by_digest": false
+  },
+  {
+   "file": "_test_marks_tools_rom.py",
+   "line": 588,
+   "writes_to": "none by design: runs normalize_greek_in_json.py --write with SP\\Rom witness paths (Rom_rp.txt, Rom_sbl.txt, Rom_web_clean.txt) as a refusal test; refusal asserted (853/853 pass); Rom_web_clean.txt sha256 unchanged after both runs",
+   "can_emit_cr": null,
+   "recorded_by_digest": null
+  }
+ ],
+ "defects": [],
+ "for_fable_end_review": [
+  "FALSE-MATCH CLASS (measured): the fold maps U+2014 and U+2013 to ASCII '-', so a dash query also hits hyphenated compounds. sweep.py --web '—' gives 6 verses / 6 tokens; only 2 verses hold an em dash (8:17 'heirs—heirs', 9:23 'glory—'); the other 4 hold only ASCII hyphens ('four-footed', 'well-doing', 'self-seeking', 'well-pleasing'). The pre-image gave 4, all false. Same class: a straight ' query matches U+2019 apostrophes and U+2018/U+2019 quotation marks alike (8 U+2018 in the text). Inherited from norm_english; not introduced beyond its documented fold.",
+  "_test_sweep_web.py is independent of sweep.py's code and of the norm_english function, but NOT of the loader (it uses rom_lib.load_verse_maps, the same as sweep.py), its FOLD table copies norm_english's six-character mapping, it does not remove [fn] markers as norm_english does, and it has no dash or double-quote case. My counts (own parser of Rom_web_clean.txt, unicodedata-name fold) agree with it and with the fixed tool on 14 queries.",
+  "crlf_report_fix_receipt.v1.json lists a fourth file, Rom/review/_test_review_tooling_rom.py (repin), which is not pinned to this lane: not checked.",
+  "stdout of these tools (json printed) would still be CR LF if redirected to a file by a Windows shell; outside the stated fix."
+ ],
+ "e19_selfreport": "No listing, no glob, no recursive search and no existence check was run; every path was opened by its exact name from the brief (OUT subfolders created with makedirs).",
+ "tool_calls_used": 17,
+ "what_i_did_not_check": [
+  "Rom/review/_test_review_tooling_rom.py repin (not pinned)",
+  "write sites inside the 10 validator-suite member tools and normalize_greek_in_json.py (not pinned; not opened)",
+  "Rom_rp.txt / Rom_sbl.txt digests around the refusal test (not mine to open)",
+  "the ERROR_PATTERN_LEDGER OW-36 range (not read)"
+ ],
+ "units_saved": [
+  "u1_pins_diffs.json",
+  "u2_sweep_counts.json",
+  "u3_crlf.json"
+ ],
+ "next_cursor": null
+}

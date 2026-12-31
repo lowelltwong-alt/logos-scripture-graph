@@ -1,0 +1,611 @@
+{
+ "attempt_id": "rom_review_l1_w7_a1",
+ "execution_id": "rom_review_l1_w7_a1#e1",
+ "book": "Rom",
+ "lane": "L1",
+ "part": "W7",
+ "model_ordered": "claude-opus-5-5",
+ "rows_file": {
+  "path": "Rom/writer/W7_rows.jsonl",
+  "sha256": "cce5ce5150bb7699e98664b3a299e11e7f797dd1bba0107324b34f77c6c5ef22"
+ },
+ "rows_reviewed": [
+  "W7-001",
+  "W7-002",
+  "W7-003",
+  "W7-004",
+  "W7-005",
+  "W7-006",
+  "W7-007",
+  "W7-008",
+  "W7-009"
+ ],
+ "findings": [
+  {
+   "id": "L1-W7-001",
+   "row_id": "W7-004",
+   "field": "boundary_rationale",
+   "kind": "DEFECT",
+   "tier": "byte",
+   "evidence": [
+    "Rom_rp.txt Rom.12.14 holds the participle 'διώκοντας' (rp:Rom.12.14)",
+    "Rom_rp.txt Rom.12.15 holds the participles 'χαιρόντων' (rp:Rom.12.15) and 'κλαιόντων' (rp:Rom.12.15)",
+    "chk.py ending sweep over RP 12:9-12:21: nominative plural participles in every verse 12:9-12:13 and none in 12:14-12:15; substantival participle forms present in both 12:14 and 12:15",
+    "run_validator_suite.py universals member flags the claim 'carry no participle' in this row"
+   ],
+   "exact_correction": {
+    "field": "boundary_rationale",
+    "old": "12:14 and 12:15 carry no participle ending (MEASURED)",
+    "new": "12:14 and 12:15 carry no nominative plural participle ending (MEASURED)"
+   }
+  },
+  {
+   "id": "L1-W7-002",
+   "row_id": "W7-005",
+   "field": "observed_substrate_signals",
+   "kind": "DEFECT",
+   "tier": "byte",
+   "evidence": [
+    "Rom_rp.txt Rom.12.14 'διώκοντας' (rp:Rom.12.14) and Rom.12.15 'χαιρόντων' (rp:Rom.12.15) are participle forms",
+    "chk.py ending sweep: 12:14-12:15 hold no nominative plural participle, which is the contrast the row's argument uses"
+   ],
+   "exact_correction": {
+    "field": "observed_substrate_signals",
+    "old": [
+     "imperatives 12:14, 12:16 (MEASURED)",
+     "no participle endings 12:14-12:15 (MEASURED)",
+     "sbl_variant_sites 12:14, 12:15 (EXTRACTED)",
+     "rp_sbl_differences 12:14, 12:15 (EXTRACTED)"
+    ],
+    "new": [
+     "imperatives 12:14, 12:16 (MEASURED)",
+     "no nominative plural participle endings 12:14-12:15 (MEASURED)",
+     "sbl_variant_sites 12:14, 12:15 (EXTRACTED)",
+     "rp_sbl_differences 12:14, 12:15 (EXTRACTED)"
+    ]
+   }
+  },
+  {
+   "id": "L1-W7-003",
+   "row_id": "W7-006",
+   "field": "boundary_rationale",
+   "kind": "DEFECT",
+   "tier": "row",
+   "evidence": [
+    "W7-006 boundary_rationale argues only the far side of its opening edge: 'Onset: 12:17 opens' with no statement of what closes at 12:16",
+    "lens step 1 (OW-3) and the writer template's row contract require both sides of each edge; the near-side fact lives only in W7-005",
+    "Rom_rp.txt Rom.12.16 ends on 'Μὴ γίνεσθε φρόνιμοι παρ’ ἑαυτοῖς' (rp:Rom.12.16)"
+   ],
+   "exact_correction": {
+    "field": "boundary_rationale",
+    "old": "Onset: 12:17 opens",
+    "new": "Onset, near side: 12:16 ends on the finite prohibition 'Μὴ γίνεσθε φρόνιμοι παρ’ ἑαυτοῖς' (rp:Rom.12.16) (INFERRED), though participles run on into 12:17 (MEASURED). Onset, far side: 12:17 opens"
+   }
+  },
+  {
+   "id": "L1-W7-004",
+   "row_id": "W7-006",
+   "field": "strongest_rejected_alternative",
+   "kind": "DEFECT",
+   "tier": "tier",
+   "evidence": [
+    "the same row's device_notes says whether 12:20 is a second scriptural quotation or Paul's application 'is not measurable here' (UNAVAILABLE)",
+    "the field asserts that 12:20 continues the scriptural wording of 12:19 and tiers it MEASURED; only the connectives are measurable: 'Ἐὰν οὖν' (rp:Rom.12.20) and '⸂ἀλλὰ ἐὰν⸃' (sbl:Rom.12.20)"
+   ],
+   "exact_correction": {
+    "field": "strongest_rejected_alternative",
+    "old": "12:20 continues the scriptural wording of 12:19 with a connective in both witnesses (MEASURED)",
+    "new": "12:20 opens on a connective in both witnesses, RP 'Ἐὰν οὖν' (rp:Rom.12.20) and SBLGNT '⸂ἀλλὰ ἐὰν⸃' (sbl:Rom.12.20) (MEASURED), which ties it to 12:19 whether its wording is a second quotation or the argument's application (INFERRED)"
+   }
+  },
+  {
+   "id": "L1-W7-005",
+   "row_id": "W7-006",
+   "field": "boundary_rationale",
+   "kind": "CONCERN",
+   "tier": "row",
+   "evidence": [
+    "Rom_rp.txt Rom.12.20 already carries second-person singular imperatives 'ψώμιζε αὐτόν' (rp:Rom.12.20) and 'πότιζε αὐτόν' (rp:Rom.12.20)",
+    "the imperatives earlier in P27 are plural: 'Εὐλογεῖτε' (rp:Rom.12.14), 'Μὴ γίνεσθε φρόνιμοι' (rp:Rom.12.16), 'δότε τόπον' (rp:Rom.12.19); so 12:21 continues the singular of 12:20 and returns to nothing",
+    "'the writer' is flagged by the register member (launch_assignment_staged_actor) and reads as the writer lane; the argument's voice is meant"
+   ],
+   "exact_correction": {
+    "field": "boundary_rationale",
+    "old": "returns to the second-person singular imperative in the writer's own voice",
+    "new": "continues the second-person singular imperative of 12:20, in the argument's own voice on either extent of the 12:19-20 quotation"
+   }
+  },
+  {
+   "id": "L1-W7-006",
+   "row_id": "W7-007",
+   "field": "device_notes",
+   "kind": "CONCERN",
+   "tier": "tier",
+   "evidence": [
+    "book_strategy_Rom.md §7 (13:1-7 disposition) names the interpolation theory and the political-theology reception, and §8 rule 7 lists 13:1-7 among divided readings: the claim is read from the strategy, so EXTRACTED, not INFERRED",
+    "§8 rule 7 requires each divided reading to be attributed to its tradition; no reception source is staged (as W6-012 states for 11:28-32), so the row cannot attribute and should say so"
+   ],
+   "exact_correction": {
+    "field": "device_notes",
+    "old": "13:1-7 carries divided political-theological reception and an interpolation theory (INFERRED)",
+    "new": "13:1-7 carries divided political-theological reception and an interpolation theory (EXTRACTED) [book_strategy_Rom.md §7 and §8 rule 7]; no reception source is staged, so neither is attributed here to a named tradition (UNAVAILABLE)"
+   }
+  },
+  {
+   "id": "L1-W7-007",
+   "row_id": "W7-002",
+   "field": "device_notes",
+   "kind": "CONCERN",
+   "tier": "tier",
+   "evidence": [
+    "book_strategy_Rom.md §8 rule 7 lists the divided readings of Romans; 12:1 is not among them",
+    "no reception source is staged for this round (none in PINNED INPUTS), so a claim that 12:1's cultic vocabulary 'carries divided reception' has no evidence the tier INFERRED can rest on"
+   ],
+   "exact_correction": {
+    "field": "device_notes",
+    "old": "The cultic vocabulary of 12:1 (sacrifice, spiritual service) carries divided reception (INFERRED)",
+    "new": "The cultic vocabulary of 12:1 (sacrifice, spiritual service) is not among the divided readings §8 rule 7 names, and no reception source is staged to show a divided reception here (UNAVAILABLE)"
+   }
+  },
+  {
+   "id": "L1-W7-008",
+   "row_id": "W7-009",
+   "field": "boundary_rationale",
+   "kind": "CONCERN",
+   "tier": "tier",
+   "evidence": [
+    "book_strategy_Rom.md §8 rule 8: a grammatical label is INFERRED",
+    "the label 'first-person plural hortatory' on 'ἀποθώμεθα οὖν' (rp:Rom.13.12) carries only the tier EXTRACTED, which fits the slice, not the label"
+   ],
+   "exact_correction": {
+    "field": "boundary_rationale",
+    "old": "draws the first-person plural hortatory 'ἀποθώμεθα οὖν' (rp:Rom.13.12) (EXTRACTED)",
+    "new": "draws the first-person plural hortatory (INFERRED) 'ἀποθώμεθα οὖν' (rp:Rom.13.12) (EXTRACTED)"
+   }
+  },
+  {
+   "id": "L1-W7-009",
+   "row_id": "W7-005",
+   "field": "span",
+   "kind": "CONCERN",
+   "tier": "row",
+   "evidence": [
+    "book_strategy_Rom.md §6 names the maxims 12:9-21 as an over-split risk: split only at a text signal",
+    "W7-005's own rationale: 'form does not mark 12:16/12:17' (participles run 12:16-12:19: 'φρονοῦντες' (rp:Rom.12.16), 'ἀποδιδόντες' (rp:Rom.12.17), 'εἰρηνεύοντες' (rp:Rom.12.18), 'ἐκδικοῦντες' (rp:Rom.12.19))",
+    "the 12:16/12:17 seam rests on the kak- stem frame alone (chk.py: kak- at 12:17 and 12:21 within P27), a word link; the hostility theme the row's own rival cites runs from 'Εὐλογεῖτε τοὺς διώκοντας ὑμᾶς' (rp:Rom.12.14) to 12:21",
+    "the row holds confidence low and sends the seam to review"
+   ],
+   "exact_correction": null,
+   "no_correction_reason": "The remedy, if the BOSS rules the 12:16/12:17 seam too weak, merges W7-005 with W7-006 (a 12:14-12:21 row) or re-cuts P27, which changes spans of two rows; that is not a single-field replacement."
+  },
+  {
+   "id": "L1-W7-010",
+   "row_id": "W7-003",
+   "field": "boundary_rationale",
+   "kind": "CONCERN",
+   "tier": "tier",
+   "evidence": [
+    "book_strategy_Rom.md §8 rule 8: a literary label is INFERRED; 'ends the list of gifts' is a reading of 12:8, while the slice 'ὁ ἐλεῶν, ἐν ἱλαρότητι' (rp:Rom.12.8) is what is EXTRACTED",
+    "the same row's boundary_evidence_refs tags 'rp:Rom.12.8 (list of gifts ends)' INFERRED, so the two fields disagree on the tier"
+   ],
+   "exact_correction": {
+    "field": "boundary_rationale",
+    "old": "Close: 12:8 ends the list of gifts, RP 'ὁ ἐλεῶν, ἐν ἱλαρότητι' (rp:Rom.12.8) (EXTRACTED)",
+    "new": "Close: 12:8 ends the list of gifts (INFERRED), RP 'ὁ ἐλεῶν, ἐν ἱλαρότητι' (rp:Rom.12.8) (EXTRACTED)"
+   }
+  }
+ ],
+ "rows_checked": [
+  {
+   "row_id": "W7-001",
+   "checks": [
+    {
+     "step": "1 seam from both sides",
+     "result": "Near side 11:32 ends on the purpose clause 'ἵνα τοὺς πάντας ἐλεήσῃ' (rp:Rom.11.32); far side 11:33 opens asyndetically on 'Ὦ βάθος' (rp:Rom.11.33); RP pilcrow at 11:33 (pmarks rp_paragraph_starts). Close 11:36 amen, far side 12:1 APPEAL (appeal_parakalo_oun_hymas verses_rp Rom.12.1). Both edges argued from both sides; agrees with W6-012's far-side reading of 11:32/11:33."
+    },
+    {
+     "step": "2 devices",
+     "result": "rom_device_inventory.json: auto_he_doxa, eis_tous_aionas and amen list Rom.11.36 (verses_rp); ho_he_doxa is substring-only at 11:36; no CITATION family verse in 11:33-36 (strategy §2 list). Devices named by the row are present as described."
+    },
+    {
+     "step": "3 voice extent",
+     "result": "11:34-35 are unformulated scriptural questions; the row records their sources as UNAVAILABLE and draws no voice boundary inside 11:33-36; no WEB quotation mark is cited (WEB prints them at 11:34-35)."
+    },
+    {
+     "step": "4 citations and catenae",
+     "result": "No citation formula and no C4 catena in 11:33-36; the questions stay with the grounding hoti of 11:36 ('Ὅτι ἐξ αὐτοῦ' (rp:Rom.11.36))."
+    },
+    {
+     "step": "5 parents, typing, granularity, confidence",
+     "result": "Span = whole parent P25 11:33-11:36, unit_type doxology (§6 names 11:33-36); opening seam B, closing seam to P26 A, so high is not capped by C10."
+    },
+    {
+     "step": "6 disputed passages and reception",
+     "result": "No disputed passage or 14:24-26 / 16:25 token; 11:33 difference verse (spelling) disclosed with the SBLGNT slice."
+    },
+    {
+     "step": "7 quotations, tiers, unquoted runs",
+     "result": "Quotes byte-exact (chk.py); tiers in the one form; citation_sweep and ngram7 GREEN; part validator warns only on the verbatim §3 attribution clause."
+    }
+   ]
+  },
+  {
+   "row_id": "W7-002",
+   "checks": [
+    {
+     "step": "1 seam from both sides",
+     "result": "Near side 11:36 doxology and amen (DOXOLOGY_AMEN); far side 12:1 'Παρακαλῶ οὖν ὑμᾶς, ἀδελφοί' (rp:Rom.12.1), on the cal_no_onset list, closure named (C1 met). Close 12:2/12:3: near side the purpose phrase of 12:2, far side 'Λέγω γάρ' (rp:Rom.12.3) with RP pilcrow; the row weighs gar as evidence against."
+    },
+    {
+     "step": "2 devices",
+     "result": "appeal_parakalo_oun_hymas and adelphoi_any list Rom.12.1 (verses_rp); VOCATIVE family carries 12:1 (§2). No device in 12:2."
+    },
+    {
+     "step": "3 voice extent",
+     "result": "No interlocutor or quotation in 12:1-2; no voice-extent question arises."
+    },
+    {
+     "step": "4 citations and catenae",
+     "result": "No citation in 12:1-2."
+    },
+    {
+     "step": "5 parents, typing, granularity, confidence",
+     "result": "Inside P26; P26 opening graded A; rival 12:2/12:3 recorded in §5; medium_low matches §7's expectation at 12:2/12:3; two-verse paraenesis row within §6 granularity."
+    },
+    {
+     "step": "6 disputed passages and reception",
+     "result": "12:1 cultic vocabulary is given a divided-reception claim tiered INFERRED with no staged source and outside §8 rule 7's list (finding L1-W7-007)."
+    },
+    {
+     "step": "7 quotations, tiers, unquoted runs",
+     "result": "Sign verses 12:1, 12:2 listed bare, matching pmarks sbl_variant_sites; 12:2 difference disclosed with SBLGNT slices; quotes byte-exact."
+    }
+   ]
+  },
+  {
+   "row_id": "W7-003",
+   "checks": [
+    {
+     "step": "1 seam from both sides",
+     "result": "Onset near side 12:2 (purpose phrase), far side 'Λέγω γάρ' (rp:Rom.12.3) with gar weighed against; close 12:8 'ὁ ἐλεῶν, ἐν ἱλαρότητι' (rp:Rom.12.8), far side 'Ἡ ἀγάπη ἀνυπόκριτος' (rp:Rom.12.9) at the parent seam 12:8/12:9 (B)."
+    },
+    {
+     "step": "2 devices",
+     "result": "parakalo_any is substring-only at 12:8 (rom_device_inventory.json substring_reading), correctly said not to be the appeal formula; no family device opens 12:3."
+    },
+    {
+     "step": "3 voice extent",
+     "result": "No interlocutor or quotation in 12:3-8."
+    },
+    {
+     "step": "4 citations and catenae",
+     "result": "No citation in 12:3-8."
+    },
+    {
+     "step": "5 parents, typing, granularity, confidence",
+     "result": "Inside P26; 6 verses, paraenesis; rejected 12:5/12:6 split because 12:6 has no finite verb in RP (true: 'Ἔχοντες δὲ χαρίσματα' (rp:Rom.12.6) is participial); medium_low consistent with the weak gar seam."
+    },
+    {
+     "step": "6 disputed passages and reception",
+     "result": "No disputed passage named in 12:3-8."
+    },
+    {
+     "step": "7 quotations, tiers, unquoted runs",
+     "result": "Signs 12:4, 12:5 listed and match pmarks; SBLGNT slices byte-exact; the literary label 'ends the list of gifts' carries only EXTRACTED (finding L1-W7-010)."
+    }
+   ]
+  },
+  {
+   "row_id": "W7-004",
+   "checks": [
+    {
+     "step": "1 seam from both sides",
+     "result": "Onset near side 12:8 ends the gifts, far side asyndetic 'Ἡ ἀγάπη ἀνυπόκριτος' (rp:Rom.12.9); close 12:13 'τὴν φιλοξενίαν διώκοντες' (rp:Rom.12.13), far side 'Εὐλογεῖτε τοὺς διώκοντας ὑμᾶς' (rp:Rom.12.14), with the diok- catchword weighed against (chk.py stem: 12:13, 12:14)."
+    },
+    {
+     "step": "2 devices",
+     "result": "No family device in 12:9-12:13 (confirmed: no inventory formula lists 12:9-13). Participle sweep (chk.py): nominative plural participles in every verse 12:9-12:13; but 12:14 holds 'διώκοντας' (rp:Rom.12.14) and 12:15 'χαιρόντων' (rp:Rom.12.15), so the row's 'no participle ending' at 12:14-15 is false (finding L1-W7-001)."
+    },
+    {
+     "step": "3 voice extent",
+     "result": "No quotation or interlocutor in 12:9-13."
+    },
+    {
+     "step": "4 citations and catenae",
+     "result": "No citation in 12:9-13; the 12:19 citation lies in W7-006."
+    },
+    {
+     "step": "5 parents, typing, granularity, confidence",
+     "result": "Inside P27; maxim_series per §6 (12:9-21); split at 12:13/12:14 rests on a form change (participles to finite imperative), a text signal; medium_low consistent with §7's 12:9-12:21 region."
+    },
+    {
+     "step": "6 disputed passages and reception",
+     "result": "No disputed passage in 12:9-13."
+    },
+    {
+     "step": "7 quotations, tiers, unquoted runs",
+     "result": "No sign or difference verse in 12:9-13 (pmarks); 12:14 neighbour disclosed; universals flags the 'carry no participle' claim, which the bytes contradict."
+    }
+   ]
+  },
+  {
+   "row_id": "W7-005",
+   "checks": [
+    {
+     "step": "1 seam from both sides",
+     "result": "Onset: near side 12:13 participial run, far side 2pl imperative at 12:14; close: near side 'Μὴ γίνεσθε φρόνιμοι' (rp:Rom.12.16), far side 'Μηδενὶ κακὸν ἀντὶ κακοῦ' (rp:Rom.12.17) with kak- stem only at 12:17 and 12:21 within P27 (chk.py). Row itself states the form does not mark 12:16/12:17."
+    },
+    {
+     "step": "2 devices",
+     "result": "No family device in 12:14-16; the signals list's 'no participle endings 12:14-12:15' contradicts 'διώκοντας' (rp:Rom.12.14) and 'χαιρόντων' (rp:Rom.12.15) (finding L1-W7-002)."
+    },
+    {
+     "step": "3 voice extent",
+     "result": "No quotation or interlocutor in 12:14-16."
+    },
+    {
+     "step": "4 citations and catenae",
+     "result": "No citation in 12:14-16."
+    },
+    {
+     "step": "5 parents, typing, granularity, confidence",
+     "result": "3-verse maxim_series row at low inside P27; §6 names 12:9-21 as an over-split risk; the 12:16/12:17 seam rests on a lexical frame only (finding L1-W7-009)."
+    },
+    {
+     "step": "6 disputed passages and reception",
+     "result": "No disputed passage in 12:14-16."
+    },
+    {
+     "step": "7 quotations, tiers, unquoted runs",
+     "result": "Signs 12:14, 12:15 listed and match pmarks; SBLGNT slices at 12:14, 12:15 byte-exact."
+    }
+   ]
+  },
+  {
+   "row_id": "W7-006",
+   "checks": [
+    {
+     "step": "1 seam from both sides",
+     "result": "Close: near side 'ἀλλὰ νίκα ἐν τῷ ἀγαθῷ τὸ κακόν' (rp:Rom.12.21), far side 'Πᾶσα ψυχὴ ἐξουσίαις ὑπερεχούσαις ὑποτασσέσθω' (rp:Rom.13.1) at the B parent seam: both sides argued. Onset: only the far side 12:17 is argued; no near-side statement about 12:16 (finding L1-W7-003)."
+    },
+    {
+     "step": "2 devices",
+     "result": "gegraptai_gar and legei_kyrios list Rom.12.19 (verses_rp and verses_sbl); CITATION family carries 12:19 (§2); vocative at 12:19 correctly said to be outside the VOCATIVE list."
+    },
+    {
+     "step": "3 voice extent",
+     "result": "Row records the 12:19-20 quotation extent as contested and UNAVAILABLE in device_notes, but strongest_rejected_alternative asserts 12:20 'continues the scriptural wording' tiered MEASURED (finding L1-W7-004); the close says 12:21 'returns to' the 2sg imperative, whereas 'ψώμιζε' (rp:Rom.12.20) is already 2sg and no 2sg imperative stands in 12:9-12:19 (finding L1-W7-005)."
+    },
+    {
+     "step": "4 citations and catenae",
+     "result": "The 12:19 citation stays in its argument row with 12:20 (§2 ruling 2); 12:19 is not a C4 catena."
+    },
+    {
+     "step": "5 parents, typing, granularity, confidence",
+     "result": "Inside P27; 5-verse maxim_series; medium_low; no straddle of 12:21/13:1."
+    },
+    {
+     "step": "6 disputed passages and reception",
+     "result": "12:20 connective difference (§7 regions found) disclosed with the signed SBLGNT slice '⸂ἀλλὰ ἐὰν⸃' (sbl:Rom.12.20)."
+    },
+    {
+     "step": "7 quotations, tiers, unquoted runs",
+     "result": "Sign verse 12:20 listed and matches pmarks; quotes byte-exact; register flags 'the writer' (launch_assignment_staged_actor) at 12:21, which the correction in L1-W7-005 replaces."
+    }
+   ]
+  },
+  {
+   "row_id": "W7-007",
+   "checks": [
+    {
+     "step": "1 seam from both sides",
+     "result": "Onset near side 12:21 antithesis, far side asyndetic 3sg imperative at 13:1; close near side 'Ἀπόδοτε οὖν πᾶσιν τὰς ὀφειλάς' (rp:Rom.13.7), far side 'Μηδενὶ μηδὲν ὀφείλετε' (rp:Rom.13.8) with the opheil- link (chk.py stem: 13:7, 13:8) weighed against."
+    },
+    {
+     "step": "2 devices",
+     "result": "dia_touto lists Rom.13.6 (verses_rp); INFERENTIAL family carries 13:6; the non-family heads at 13:2 and 13:5 (§2 a2 note) are each tested as conclusions; no device misdescribed. The 2sg address in 13:3-4 is row-internal and bears on no seam."
+    },
+    {
+     "step": "3 voice extent",
+     "result": "No quotation or interlocutor; the 13:3 question is answered inside 13:3."
+    },
+    {
+     "step": "4 citations and catenae",
+     "result": "No citation in 13:1-7."
+    },
+    {
+     "step": "5 parents, typing, granularity, confidence",
+     "result": "Span = whole parent P28; paraenesis; closing seam 13:7/13:8 graded C, row medium = C10 ceiling, stated in the row."
+    },
+    {
+     "step": "6 disputed passages and reception",
+     "result": "Reception and interpolation theory are named and moved no seam, but tiered INFERRED with no attribution to a tradition (finding L1-W7-006)."
+    },
+    {
+     "step": "7 quotations, tiers, unquoted runs",
+     "result": "Signs 13:1, 13:3, 13:7 listed (13:2 is a difference without a sign: matches pmarks); SBLGNT slices byte-exact."
+    }
+   ]
+  },
+  {
+   "row_id": "W7-008",
+   "checks": [
+    {
+     "step": "1 seam from both sides",
+     "result": "Onset near side 13:7 render-to-all, far side 'Μηδενὶ μηδὲν ὀφείλετε' (rp:Rom.13.8), debt link and C grade weighed; close near side 'πλήρωμα οὖν νόμου ἡ ἀγάπη' (rp:Rom.13.10) answering nom-/pler- at 13:8 (chk.py stems 13:8, 13:10), far side 'Καὶ τοῦτο, εἰδότες τὸν καιρόν' (rp:Rom.13.11) weighed against."
+    },
+    {
+     "step": "2 devices",
+     "result": "13:9 citation form is on §2's non-family list (13:9), correctly REPORTED as outside the families; oun at 13:10 tested as a conclusion."
+    },
+    {
+     "step": "3 voice extent",
+     "result": "The 13:9 commandment quotations end inside 13:9; 13:10 resumes the argument; no WEB quotation mark cited."
+    },
+    {
+     "step": "4 citations and catenae",
+     "result": "The citation stays in its argument row; 13:9 is not a C4 catena."
+    },
+    {
+     "step": "5 parents, typing, granularity, confidence",
+     "result": "Inside P29; opening C seam; medium_low under the C10 ceiling; 3-verse paraenesis."
+    },
+    {
+     "step": "6 disputed passages and reception",
+     "result": "No disputed passage in 13:8-10."
+    },
+    {
+     "step": "7 quotations, tiers, unquoted runs",
+     "result": "Signs 13:8, 13:9 listed and match pmarks; SBLGNT slices byte-exact."
+    }
+   ]
+  },
+  {
+   "row_id": "W7-009",
+   "checks": [
+    {
+     "step": "1 seam from both sides",
+     "result": "Onset near side 13:10 oun conclusion, far side 'Καὶ τοῦτο, εἰδότες τὸν καιρόν' (rp:Rom.13.11) with RP pilcrow; close near side 'Ἀλλ’ ἐνδύσασθε' (rp:Rom.13.14), far side 'Τὸν δὲ ἀσθενοῦντα τῇ πίστει' (rp:Rom.14.1); agrees with W8-001's near-side reading of 13:14/14:1."
+    },
+    {
+     "step": "2 devices",
+     "result": "No family device in 13:11-14 (no inventory formula lists these verses); clothing verb at 13:12 and 13:14 confirmed in RP."
+    },
+    {
+     "step": "3 voice extent",
+     "result": "No quotation or interlocutor in 13:11-14."
+    },
+    {
+     "step": "4 citations and catenae",
+     "result": "No citation in 13:11-14."
+    },
+    {
+     "step": "5 parents, typing, granularity, confidence",
+     "result": "Inside P29; ends at the B parent seam to P30; medium_low matches §7's 13:10/13:11 expectation."
+    },
+    {
+     "step": "6 disputed passages and reception",
+     "result": "No disputed passage in 13:11-14."
+    },
+    {
+     "step": "7 quotations, tiers, unquoted runs",
+     "result": "Signs 13:11, 13:12 listed and match pmarks; difference 13:14 disclosed; the grammatical label 'hortatory' at 13:12 carries only EXTRACTED (finding L1-W7-008)."
+    }
+   ]
+  }
+ ],
+ "target_answers": [
+  {
+   "target": "9-11 (9:5 punctuation; 9:6-29; 10:5-8; 11:25-27; 11:33-36)",
+   "rows": [
+    "W7-001"
+   ],
+   "follows_disposition": true,
+   "evidence": [
+    "W7-001 spans exactly P25 11:33-11:36, unit_type doxology, ending on amen: 'Ἀμήν' (rp:Rom.11.36); amen lists Rom.11.36 in rom_device_inventory.json",
+    "the quotations at 11:34-35 carry no formula: no CITATION family verse and no §2 non-family citation form in 11:33-36; the row records their sources as UNAVAILABLE",
+    "opening seam 11:32/11:33 argued from both sides (purpose clause; asyndetic exclamation), consistent with the carried W6-012; the other sub-targets (9:5, 9:6-29, 10:5-8, 11:25-27) lie outside W7"
+   ]
+  },
+  {
+   "target": "12:1-15:13 (13:1-7; 14:1-15:13)",
+   "rows": [
+    "W7-002",
+    "W7-003",
+    "W7-004",
+    "W7-005",
+    "W7-006",
+    "W7-007",
+    "W7-008",
+    "W7-009"
+   ],
+   "follows_disposition": true,
+   "evidence": [
+    "W7-007 is exactly P28 13:1-13:7 with an asyndetic onset on a new subject: 'Πᾶσα ψυχὴ ἐξουσίαις ὑπερεχούσαις ὑποτασσέσθω' (rp:Rom.13.1); the interpolation theory and reception are metadata and move no seam (tier and attribution wording: L1-W7-006)",
+    "medium_low at 12:2/12:3 (W7-002, W7-003) and at 13:10/13:11 (W7-008, W7-009), as expected",
+    "no row crosses 11:36/12:1, 12:8/12:9, 12:21/13:1 or 13:7/13:8 (check_tiling GREEN; part validator GREEN); 14:1-15:13 lies outside W7, and the 13:14/14:1 edge agrees with the carried W8-001"
+   ]
+  }
+ ],
+ "tool_runs": [
+  {
+   "tool": "Get-FileHash (PowerShell)",
+   "args": "35 pinned inputs by exact path + brief + contract",
+   "rc": 0,
+   "result": "35/35 pins matched; brief 54e6ccaf...; contract 4577a873...; work copy of W7_rows.jsonl cce5ce51..."
+  },
+  {
+   "tool": "work/ctx.py",
+   "args": "rows | wit | marks",
+   "rc": 0,
+   "result": "printed 9 rows, RP/SBLGNT/WEB 11:32-14:1, pmarks in range (RP pilcrows 11:33 12:3 13:8 13:11; 16 difference verses)"
+  },
+  {
+   "tool": "work/chk.py",
+   "args": "",
+   "rc": 0,
+   "result": "device keys in range confirmed; 14 sign verses in range; 86 row Greek quotes found, 0 missing; participle and stem sweeps (see findings)"
+  },
+  {
+   "tool": "check_tiling.py",
+   "args": "work/W7_rows.jsonl --range Rom.11.33-Rom.13.14",
+   "rc": 0,
+   "result": "GREEN; 39/39 verses, 9 decisions, 0 problems"
+  },
+  {
+   "tool": "_validate_writer_part_rom.py",
+   "args": "work/W7_rows.jsonl --part W7 --attempt rom_writer_W7_a1",
+   "rc": 0,
+   "result": "GREEN; 0 problems; 9 warnings, one per row: C8 clause without tier word in the verbatim §3 attribution line"
+  },
+  {
+   "tool": "run_validator_suite.py",
+   "args": "work/W7_rows.jsonl",
+   "rc": 0,
+   "result": "run_validator_suite.py on work/W7_rows.jsonl: hard_status GREEN; citation_sweep GREEN, greek_normalize ok=101 fixed=0 defects=0, web_quotes GREEN, ngram7 GREEN, placeholders GREEN; universals/register/refs_mirror FLAGS (triage only); triage_flags 105 (universals 22, register 83 mostly file-name mentions, refs_mirror worklist 13, orphan 0)"
+  },
+  {
+   "tool": "work/rep.py",
+   "args": "",
+   "rc": 0,
+   "result": "summarised suite report flags"
+  },
+  {
+   "tool": "work/gen.py",
+   "args": "",
+   "rc": 0,
+   "result": "built items, cursor and deliverable; asserted every correction's old text unique; collated deliverable Greek"
+  }
+ ],
+ "greek_collation": {
+  "strings_checked": 59,
+  "all_found": true,
+  "method": "work/gen.py: every quoted Greek string followed by an (rp|sbl):Rom.C.V cite tested as an exact substring of that verse line of Rom_rp.txt / Rom_sbl.txt (via rom_lib.load_witnesses); plus 85 distinct Greek word runs tested against the two witness files: 0 not found"
+ },
+ "summary": {
+  "defects": 4,
+  "concerns": 6,
+  "by_tier": {
+   "byte": 2,
+   "row": 3,
+   "tier": 5,
+   "wording": 0
+  }
+ },
+ "unresolved_uncertainty": [
+  {
+   "what": "Whether 12:20 is a second scriptural quotation without formula or Paul's application",
+   "why_it_matters": "it fixes the voice extent of 12:19-20 and so what 12:21 closes; no source text is staged (UNAVAILABLE), and no seam in W7 moves on it"
+  },
+  {
+   "what": "Strength of the 12:16/12:17 row seam inside P27 (L1-W7-009)",
+   "why_it_matters": "§6 names 12:9-21 as an over-split risk; a BOSS ruling could merge W7-005 and W7-006"
+  },
+  {
+   "what": "The part validator's C8 warning on the verbatim §3 attribution clause in every row",
+   "why_it_matters": "the line is verbatim strategy text followed by a tier; this lane treats the warning as form, not a finding, but the convention's clause splitter and the §3 wording disagree"
+  }
+ ],
+ "e19_selfreport": "This lane ran no listing and no glob: every file was opened or hashed by its exact path named in the brief, and every tool call named one exact file.",
+ "limit": "one lens; candidate-only, non-authorizing research review"
+}

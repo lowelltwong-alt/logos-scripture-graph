@@ -1,0 +1,1 @@
+The measurement shows that you had every line. Now answer the six questions of your brief and save `C:\Users\lowel\AppData\Local\Temp\claude\s\765481833964\scratchpad\rom_close\rom_judge2_BB2\ruling.json`. Save after each question. Then stop and give in at most ten lines: the sha256, what should change, every boundary that should move, and anything you had not read whole.

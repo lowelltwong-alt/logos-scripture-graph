@@ -1,0 +1,272 @@
+{
+ "build_review_launch.py": {
+  "old_sha256": "1253e7eb6aa9530ae58808e6ea1f7edc311460286805ab498ffa5888500eada9",
+  "new_sha256": "e91d0f3617cc9695c1c3d706820d519a885c758fc39e00635764e98b074deae1",
+  "units_added": [
+   "ANSWERS_B",
+   "ANSWER_TEXT_B",
+   "BATCHES",
+   "EXTRACT",
+   "OTHER_BOOK_ENGLISH",
+   "TB_QUESTIONS",
+   "def batch_of",
+   "def extract_for",
+   "def in_flight",
+   "def l2_lexical_match",
+   "def lane_names",
+   "def nonblank",
+   "def other_book_hit",
+   "def pb_order_check",
+   "def ruled_by",
+   "def seam_context_span",
+   "def tb_questions_block"
+  ],
+  "units_changed": [
+   "<module statements>",
+   "BUDGET",
+   "DELIVERABLE",
+   "INSTALL_TO",
+   "LANE_TOKENS",
+   "LENS_MODEL",
+   "OTHER_BOOK",
+   "ROLE",
+   "TEMPLATE",
+   "VERBATIM",
+   "WORK",
+   "def forbidden",
+   "def lexical_block",
+   "def main",
+   "def questions_block",
+   "def seam_context"
+  ],
+  "units_removed": [],
+  "changes": [
+   {
+    "function": "constants",
+    "change": "BATCHES A=W1-W5, B=W6-W9; LANE_TOKENS, LENS_MODEL, ROLE, TEMPLATE, DELIVERABLE, INSTALL_TO gain TB (ruling_TB_BOOK.json) and PBB (ruling_PB_<P>.json at PB's path); EXTRACT Rom/review/extracts/lex_<scope>.jsonl; TB_QUESTIONS slot; BUDGET TB 40, PBB 45 with WORK strings; ANSWERS_B and its answer text"
+   },
+   {
+    "function": "OTHER_BOOK / other_book_hit",
+    "change": "E-65 regex compiled re.I and extended to the books Romans quotes (Samuel, Ecclesiastes and the abbreviations Gen, Exod, Lev, Deut, Isa, Jer, Hos, Mal, Prov, Ps, Pss, Kgs, Sam, Eccl); the lowercase English word 'mark' alone is exempt"
+   },
+   {
+    "function": "forbidden / lane_names",
+    "change": "names gathered from disallowed lane/scope pairs over PARTS, BOOK_SCOPES and BATCHES; TB may read every L1, PBB its batch's L1/L2 and the TB ruling; proved a superset of R0's names for the R0 lanes"
+   },
+   {
+    "function": "lexical_block",
+    "change": "every LEXICAL_PINS entry needs witness rp|sbl|both (fix a); the table shows the witness"
+   },
+   {
+    "function": "nonblank / questions_block / tb_questions_block",
+    "change": "a 0-byte or whitespace-only questions file is refused (fix c); TB_QUESTIONS slot on the form of BB_QUESTIONS"
+   },
+   {
+    "function": "l2_lexical_match",
+    "change": "PB, PB2 and PBB refuse when LEXICAL_PINS differ from the lexical pins in the brief the part's L2 was launched with (fix b)"
+   },
+   {
+    "function": "ruled_by / in_flight / batch_of / pb_order_check",
+    "change": "PB refused on a part PBB ruled or covers in flight; PBB refused on a batch with a part PB ruled or in flight"
+   },
+   {
+    "function": "extract_for",
+    "change": "builds the lexical extract with make_lexical_extract.extract and writes it write_once to Rom/review/extracts/lex_<scope>.jsonl for L2 and PBB, pinned"
+   },
+   {
+    "function": "seam_context / seam_context_span",
+    "change": "refactored; single-part output byte-identical; a batch carries its two outer edge rows"
+   },
+   {
+    "function": "main",
+    "change": "TB branch (book scope, nine L1 install gate, narrow pins) and PBB branch (--part A|B, L1+L2 of each part and TB installed, narrow pins, per-part rows/facts/targets with a target shared by two parts copied once); Fable boss sentence replaced once, count-asserted, citing both owner answer files; PB/PB2/BB also pin ANSWERS_B; docstring and WRITE SITES name the extracts"
+   }
+  ]
+ },
+ "append_review_launch_row.py": {
+  "old_sha256": "aa83b8fdc1c37d0d266ce262fecbfbcdd227c8eed6f6fcc5524bf7fd9586d690",
+  "new_sha256": "8eb9dbd6165f06bf587b0859fa4f1de41bda5481df28350b2ff5a1526bb37cca",
+  "units_added": [
+   "BATCHES",
+   "FABLE_MARK_B"
+  ],
+  "units_changed": [
+   "<module statements>",
+   "CATCHER",
+   "LANE_TOKENS",
+   "LENS_MODEL",
+   "MINE",
+   "ROLE"
+  ],
+  "units_removed": [],
+  "changes": [
+   {
+    "function": "tables (E-92)",
+    "change": "BATCHES joins MINE; LANE_TOKENS and LENS_MODEL gain TB and PBB (fable)"
+   },
+   {
+    "function": "ROLE / CATCHER",
+    "change": "entries for TB and PBB"
+   },
+   {
+    "function": "module (argument checks)",
+    "change": "--part takes W1..W9|A|B; TB, like BB, takes no part; a batch only for PBB and a part only for the others"
+   },
+   {
+    "function": "module (model line)",
+    "change": "FABLE_MARK_B: a Fable launch message must cite owner_answers_2026-12-09b.md"
+   }
+  ]
+ },
+ "append_review_landing_row.py": {
+  "old_sha256": "d3d12fae117e37d2b372ea9a1af1e511481786e6c1700b5f33e3ddfcad8420e8",
+  "new_sha256": "73644e687c69bc6731101dc5604073aefd9637c115e50c73c5e63aa1d25cc684",
+  "units_added": [
+   "BATCHES"
+  ],
+  "units_changed": [
+   "<module statements>",
+   "BUILT",
+   "LANE_TOKENS",
+   "LENS_MODEL",
+   "MINE"
+  ],
+  "units_removed": [],
+  "changes": [
+   {
+    "function": "tables (E-92)",
+    "change": "BATCHES joins MINE; LANE_TOKENS and LENS_MODEL gain TB and PBB"
+   },
+   {
+    "function": "BUILT",
+    "change": "attempt ids add rom_review_tb_book_a1, rom_review_pbb_a_a1, rom_review_pbb_b_a1"
+   }
+  ]
+ },
+ "install_review_output.py": {
+  "old_sha256": "e90a785ad6bd71f67ad9560fddf30969c4ed429e60ba6fe7bbf4a3b60011d837",
+  "new_sha256": "2e6064e1c18680c2dfd2f92fa28b5c27835f6a494bb239574a2a38cb83119dde",
+  "units_added": [
+   "def nearest_dir",
+   "def scopes"
+  ],
+  "units_changed": [
+   "<module statements>",
+   "TABLES",
+   "def main"
+  ],
+  "units_removed": [],
+  "changes": [
+   {
+    "function": "TABLES / scopes",
+    "change": "BATCHES read by ast; TB on BOOK, PBB on batches"
+   },
+   {
+    "function": "main (want)",
+    "change": "a PBB execution installs one ruling per part of its batch to Rom/review/landed/ruling_PB_<P>.json by one receipt; the completion row must name exactly those"
+   },
+   {
+    "function": "main (order)",
+    "change": "install refused when the other of PB/PBB already installed a ruling for the part"
+   },
+   {
+    "function": "nearest_dir / main (dry run)",
+    "change": "fix e: --dry-run on a destination whose folder does not exist guards the nearest existing ancestor folder (fails closed if an in-flight lane pins under it), passes and creates nothing; output lists what was guarded"
+   }
+  ]
+ },
+ "_test_review_tooling_rom.py": {
+  "old_sha256": "1702f131ee0a63637d4cb743f05816f538230ef79c8bce7b2d71a5c11dc1cfc2",
+  "new_sha256": "346991ff8b12ab8798590af34242f250dc889daa86d8cc079e28091957881a10",
+  "units_added": [
+   "BATCHES",
+   "TOOLING",
+   "def chain_w1_lenses",
+   "def chain_w1_rulings",
+   "def dir_absent",
+   "def fixture_builder",
+   "def forbidden_superset",
+   "def install_dry_run_arms",
+   "def lenses_rest",
+   "def lex_product",
+   "def pbb_chain",
+   "def r1_early_arms",
+   "def tb_chain"
+  ],
+  "units_changed": [
+   "<module statements>",
+   "COPYSET",
+   "TWELVE",
+   "def build",
+   "def chain_rest",
+   "def final_checks",
+   "def install",
+   "def main",
+   "def ruling",
+   "def setup"
+  ],
+  "units_removed": [
+   "def chain_w1"
+  ],
+  "changes": [
+   {
+    "function": "COPYSET / TOOLING",
+    "change": "adds owner_answers_2026-12-09b.md; fifteen tooling files; build_launch.py pin unchanged b3a03246..."
+   },
+   {
+    "function": "setup / lex_product / fixture_builder",
+    "change": "fixture lexical outputs are JSON lines with ref and witness; fixture pins carry a witness; the fixture builder also fills TB_QUESTIONS; blank/empty questions fixtures"
+   },
+   {
+    "function": "r1_early_arms / forbidden_superset",
+    "change": "arms for fixes a, c, d, f, TB and PBB preconditions, extract twice and its refusals, forbidden superset"
+   },
+   {
+    "function": "chain_w1_lenses / install_dry_run_arms / lenses_rest",
+    "change": "R0's W1 chain split; fix e arms before the first install; fix b arms; L2 built on the fixture builder"
+   },
+   {
+    "function": "tb_chain / pbb_chain",
+    "change": "TB build, launch, land, install; PBB A and B dry and real builds; PBB B launched, four rulings landed, installed by one receipt, applied; order refusals at build and install"
+   },
+   {
+    "function": "chain_w1_rulings / chain_rest / final_checks / main",
+    "change": "PB, PB2 on the fixture builder; recorder Fable-citation arm; PB on W2-W5 only (W6-W9 ruled by PBB B); final checks cover TB, PBB A, PBB B and verify the Fable line cites both answer files"
+   }
+  ]
+ },
+ "BRIEF_TB.template.md": {
+  "old_sha256": null,
+  "new_sha256": "6a87548694071162017e376407a528644f5006fd2418b8c4ad555a36be147b50",
+  "changes": [
+   {
+    "function": "(new file)",
+    "change": "new in R1"
+   }
+  ]
+ },
+ "BRIEF_PBB.template.md": {
+  "old_sha256": null,
+  "new_sha256": "c14158849d92b2d28d87669bac092ba1b5fb20e92f07c386b27638adeb6442eb",
+  "changes": [
+   {
+    "function": "(new file)",
+    "change": "new in R1"
+   }
+  ]
+ },
+ "make_lexical_extract.py": {
+  "old_sha256": null,
+  "new_sha256": "3e7b7f75fb41de180f25ae9bc8c94760f05b6fea9e62e9898902801b521a5074",
+  "changes": [
+   {
+    "function": "(new file)",
+    "change": "new in R1"
+   }
+  ]
+ },
+ "apply_part_ruling.py": {
+  "unchanged": true,
+  "why": "it checks the install row of a ruling by installed path and digest only; PBB rulings use PB's schema and path, and the harness applies all four PBB B rulings with it unchanged"
+ }
+}

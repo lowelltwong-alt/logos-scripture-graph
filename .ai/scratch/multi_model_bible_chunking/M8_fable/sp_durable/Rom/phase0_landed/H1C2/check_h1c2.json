@@ -1,0 +1,144 @@
+{
+ "attempt_id": "rom_review_tooling_check_h1c2_a1",
+ "execution_id": "rom_review_tooling_check_h1c2_a1#e1",
+ "model": "claude-opus-5-5",
+ "role": "blind Opus checker H1C2 (by the text), grader_fallback (OW-25), OW-36 grant (lowell_chat_2026-10-14_m8_opus_orchestration_six_book_queue)",
+ "inputs_verified": {
+  "count": 32,
+  "all_match": true,
+  "ledger": "exact digest (no prefix case)",
+  "brief_sha256": "9a1f4c3ac9838da23b66ba9d7b41ecf05d23a5dddb700ce2480d8d28c585515c (matched)",
+  "contract_sha256": "4577a87363a9dc378bf07d0055b85eac70a3139f9cec97f7bfb22cbdb9ab9d66 (matched)",
+  "per_file": {
+   "SP\\Rom\\phase0_landed\\H1\\_test_review_tooling_rom.py": "MATCH",
+   "SP\\Rom\\phase0_landed\\H1\\_validate_writer_part_rom.py": "MATCH",
+   "SP\\Rom\\phase0_landed\\H1\\_validate_writer_part_rom.D2_exact.py": "MATCH",
+   "SP\\Rom\\phase0_landed\\H1\\diff_summary.json": "MATCH",
+   "SP\\Rom\\phase0_landed\\H1\\report.json": "MATCH",
+   "SP\\Rom\\phase0_landed\\H1\\final_message.md": "MATCH",
+   "SP\\Rom\\phase0_landed\\H1\\inputs_verified.json": "MATCH",
+   "SP\\Rom\\phase0_lanes\\BRIEF_H1.md": "MATCH",
+   "SP\\Rom\\phase0_landed\\V1C1\\check_v1c1.json": "MATCH",
+   "SP\\Rom\\phase0_landed\\V1C1\\final_message.md": "MATCH",
+   "SP\\Rom\\phase0_landed\\V1C2\\check_v1c2.json": "MATCH",
+   "SP\\Rom\\phase0_landed\\V1C2\\final_message.md": "MATCH",
+   "SP\\Rom\\phase0_landed\\V1\\_validate_writer_part_rom.py": "MATCH",
+   "SP\\Rom\\phase0_landed\\V1\\ngram7.py": "MATCH",
+   "SP\\Rom\\phase0_landed\\V1\\_test_validate_writer_part_rom.py": "MATCH",
+   "SP\\Rom\\phase0_landed\\V1\\_test_review_tooling_rom.py": "MATCH",
+   "SP\\Rom\\phase0_landed\\V1\\diff_summary.json": "MATCH",
+   "SP\\Rom\\phase0_landed\\V1\\measure.json": "MATCH",
+   "SP\\Rom\\phase0_landed\\V1\\report.json": "MATCH",
+   "SP\\Rom\\phase0_landed\\V1\\final_message.md": "MATCH",
+   "SP\\Rom\\phase0_lanes\\BRIEF_V1.md": "MATCH",
+   "SP\\Rom\\review\\landed\\ruling_TB_BOOK.json": "MATCH",
+   "SP\\Rom\\writer_lanes\\_test_validate_writer_part_rom.py": "MATCH",
+   "SP\\Rom\\writer_lanes\\_validate_writer_part_rom.py": "MATCH",
+   "SP\\Rom\\tools\\ngram7.py": "MATCH",
+   "SP\\Rom\\review\\_test_review_tooling_rom.py": "MATCH",
+   "SP\\Rom\\rom_device_inventory.json": "MATCH",
+   "SP\\Rom\\book_strategy_Rom.md": "MATCH",
+   "SP\\Rom\\strategy_plan_Rom.json": "MATCH",
+   "SP\\campaign\\grader_models.v1.json": "MATCH",
+   "SP\\campaign\\REVIEWER_CONTINUATION_CONTRACT.v1.md": "MATCH",
+   "SP\\..\\ERROR_PATTERN_LEDGER.v1.md": "MATCH"
+  }
+ },
+ "verdict": "not_fit",
+ "defects": [
+  {
+   "id": "D1",
+   "file": "SP/Rom/phase0_landed/H1/_test_review_tooling_rom.py",
+   "what": "COPYSET line 168 pins Rom/phase0_lanes/build_launch.py at fe2786fa..., but the installed harness this brief pins (91d417a8...) pins it at dc976db3.... Installing H1's harness as landed would revert that pin. H1's brief asks for no such change: its point 3 says every pin other than the three tool digests is unchanged. The cause is drift: the installed harness changed after H1 ran (H1 verified a4612793 as installed).",
+   "evidence": "difflib on the installed harness against H1's harness: hunk 'replace inst 139 / h1 168' (dc976db3 -> fe2786fa). Byte counts: fe2786fa occurs 0 times in the installed file and once in H1's; dc976db3 occurs once in the installed file and 0 times in H1's. Reconstruction: the installed bytes with dc976db3... replaced by fe2786fa... hash to a4612793a059c42cb92fec4cc8ff9e724376f0bef9b5422275c2b7b502f40bdd, which is H1's stated base. So that pin line is the only difference between H1's base and the current installed harness (s_pin.py).",
+   "severity": "blocking",
+   "exact_correction": {
+    "file": "SP/Rom/phase0_landed/H1/_test_review_tooling_rom.py",
+    "find": "    ('Rom/phase0_lanes/build_launch.py', 'fe2786fa77053f42669ba88b0f857a5d9c0e2741eb1d545f783eceed55be7613'),",
+    "replace": "    ('Rom/phase0_lanes/build_launch.py', 'dc976db3013e6e9de48ea5eb24ac5be241ecad59017bf40123a302410af23377'),",
+    "find_count_before": 1,
+    "sha256_after": "d4fa24bbd7baa5836aa4bfb42549f51bf2bcba661eb83614f5edf0b307293435",
+    "measured_on": "OUT/patched/_test_review_tooling_rom.py (s_patch.py)"
+   },
+   "note": "Whether build_launch.py on disk is now at dc976db3 is INFERRED from the installed harness, not measured: the file is not pinned to this lane. If it is, the landed harness's setup() raises 'copy-set file ... is not at its pin' before any arm runs. diff_summary.json's sentence 'build_launch.py fe2786fa... kept from the installed harness' was true when H1 ran and is stale now."
+  }
+ ],
+ "checked_and_held": [
+  {
+   "what": "Every change is asked for (point 1)",
+   "how": "difflib on the installed harness (91d417a8) against H1's harness gave 18 hunks. They are: the docstring 3-30 (asked: 'each file's docstring states what H1 changed'); the pins 162/163/177 (validator 7a2c3e8c, V1's test ebd03103 as a new entry, ngram7 20d65fa3: point 3); m.synth/m.inst_lex in setup; the new block 507-698 (points 2 and 6); the installed-builder lexical arm 772-774 and PB on m.inst_lex at 777-778 (point 6); the L1-not-L2 arm on m.inst_lex at 1042 (point 6); PBB B on synthetic parts at 1145-1156, FIXUP W1 returning the synthetic W1 at 1214-1217, the renames at 1251/1255, and chain_rest on synthetic parts at 1269-1271 (point 2); real_rows_arms at 1350 (point 2, last bullet); and the result's 'synthetic' list at 1366-1371 (disclosure). The one change no point asks for is line 168 (D1)."
+  },
+  {
+   "what": "Pin counts",
+   "how": "6bee41d9 (_launch_message_check) appears once in both files; 94745fe0/6d2dd1e9 are gone from H1's file; 7a2c3e8c/20d65fa3 appear once in H1's file; ebd03103 appears twice in H1's file (the pin plus the docstring)."
+  },
+  {
+   "what": "Synthetic parts built as the brief says (point 2)",
+   "how": "synth_part 528-593. For each part the parents are taken from strategy_plan_Rom.json parts[].parents, with a HARNESS STOP unless they run from the part's start to its end. s_plan.py checked W1..W9: the first parent start equals the part start and the last parent end equals the part end. Rows at cal_no_onset parent starts use DECL_SYN, which holds the parent id, 'plan', 'seam' and 'no listed closure' (TB C1 validator_change (2)). attribution.greek is read from rom_device_inventory.json (line 542) and appended once per row (564). The validator's GREEN is asserted as an arm, with a HARNESS STOP otherwise (587-591). Each part's digest is recorded in CHECKS."
+  },
+  {
+   "what": "Write sites in the new code (point 2)",
+   "how": "578 wb(<mirror>/_synthetic/<P>_rows*.jsonl). 604 and 608 wb(<mirror>/sp_durable/Rom/writer/<P>_rows.jsonl): the swap, with the pin checked before and after. 628 setup() of the second mirror <mirror>/_real_rows/mirror/M8_fable: rmtree only of a marker-holding root through safe(), and copies through wb. 657 wj(<second mirror>/lane_out/pb2_draft.json). 690 wb(m.sp/'../lexical_substrate/...'), which resolves to <mirror>/lexical_substrate/... and has a startswith guard plus safe(). 693 wb(<mirror>/sp_durable/Rom/review/_fixture_installedlex_build_review_launch.py). 1217 land() of the synthetic W1 into the mirror's lane_out. wb() calls safe() (214-224), which refuses any path outside ROOTS (the mirror(s) and the result file). Every site is inside the mirror; the result file is the only path outside it, and it comes from --result as before."
+  },
+  {
+   "what": "Honest real-row arms (point 3)",
+   "how": "real_rows_arms 625-671 has one arm on the PB path (ACCEPT on the real W2 rows) and one on the PB2 path (ACCEPT_WITH_CORRECTIONS on the real W1 FIXUP rows). real_row_arm 614-622 passes rc only when stage == 'validator', the reason holds 'says RED' and a V1 tag is present. Otherwise it passes rc 0, and the REFUSED arm FAILs. An earlier refusal at another stage therefore cannot pass, even though the needle string itself is 'says RED'. There is also an arm that accepted/W1 and accepted/W2 are absent (dir_absent: one os.stat on an exact path)."
+  },
+  {
+   "what": "Lexical slot (point 4)",
+   "how": "installed_lex_builder 674-696 writes fixture products only at <mirror>/lexical_substrate/... through wb/safe. It re-digests the pins with dict(x, sha256=...), which keeps path, kind, producer, tier and witness, into a builder COPY written through set_slots. The installed builder copy at m.hr/build_review_launch.py is not written. The new arm 772-774 runs the default (installed) builder and needs 'lexical layer not pinned'. I found no edit to any lexical check, since the builder source is only copied."
+  },
+  {
+   "what": "D2 (point 5)",
+   "how": "s_d2.py: V1C1's find occurs once in V1's validator. My replacement hashes to ac5eb9b731f0c8ad5b544bf1ae8c65ed336fce4512eeea213a4a5f9c784f4fa0 (= V1C1's sha256_after) and is byte-equal to H1's D2_exact file. H1's validator differs from D2_exact only by a 5-line docstring insert at lines 62-66. The paragraph's claims (n't matched with a straight or curly apostrophe; \"doesn't end on a doxology\" is no longer a closure clause; the D2-exact digest) agree with the pattern r\"...|n['\\u2019]t\\b\" and with V1C1's measured RED."
+  },
+  {
+   "what": "Arm renames and purposes",
+   "how": "The 6 renamed arms keep their purpose with '(synthetic part)' appended. One rename (1251) also drops the word 'real', which is accurate. No arm is deleted, and the new arms are additive (H1 reports 126 -> 139; counts REPORTED, not re-run)."
+  },
+  {
+   "what": "Authority",
+   "how": "ledger lines 3412-3434: OW-36's label and authorization_ref match the launch message. grader_models.v1.json: fallback claude-opus-5-5 is in force (OW-25)."
+  }
+ ],
+ "h1_findings_assessed": [
+  {
+   "id": "finding_1_v1_copy_stale_pins",
+   "agree": "yes",
+   "evidence": "The V1 copy differs from the installed harness at lines 134/139/143/148. The build_launch (557ee142) and _launch_message_check (e0cfb440) pins differ from both a4612793 (reconstructed) and 91d417a8. Addendum: the installed harness has since moved build_launch.py to dc976db3, so H1's own copy now carries a stale pin (D1)."
+  },
+  {
+   "id": "finding_2_applier_fixed_base_path",
+   "agree": "cannot_tell",
+   "evidence": "apply_part_ruling.py and build_review_launch.py are not pinned to this lane. H1's code (apply_on_synth, FIXUP fixture returning sw1) is consistent with the claim."
+  },
+  {
+   "id": "finding_3_second_mirror_needed",
+   "agree": "cannot_tell",
+   "evidence": "The one-installed-ruling-per-part rule and BB's all-nine precondition are in the builder and installer, which are not pinned to this lane. The code's response (a nested second mirror whose BUILDS are removed from final_checks at 671) is coherent."
+  },
+  {
+   "id": "finding_4_lexical_arm_evidence_is_digest_mismatch",
+   "agree": "yes",
+   "evidence": "setup() calls installed_lex_builder (317) before refusal_arms_early, so fixture bytes already stand at the installed pin paths when arm 772 runs. The builder therefore sees a digest mismatch, not a missing file. The evidence string itself is REPORTED."
+  }
+ ],
+ "for_fable_end_review": [
+  "At the non-parent cal splits 9:14 and 10:1 (both in cal_no_onset), synthetic rows carry CLOSE_SYN, a typed catch-all claim that names every closure kind. It satisfies C1 by wording rather than by the text, so these GREEN parts prove the applier path only. H1 discloses this.",
+  "V1_TAGS includes '(C1)', which the pre-V1 validator also emits (1 occurrence there, 4 in V1). The real-row W2 arm's tag check alone therefore does not prove V1. The COPYSET pin of the validator does.",
+  "The new arm's name says the installed builder is refused 'while its pinned products are not in the mirror', but fixture bytes stand at those paths when it runs. The arm exercises the digest-mismatch refusal; the missing-file refusal of the installed builder is no longer exercised in the main mirror.",
+  "The synthetic split choices (9:14, 10:1, 16:20) and the unit types are typed constants copied from V1's test baseline and are not read from the plan. The validator judges every part, so this concerns the fixture's shape only.",
+  "Install order: the installed harness pin has moved twice (340ce81d at V1, then a4612793 at H1, now 91d417a8). Any H1 install should re-diff against the installed bytes at install time."
+ ],
+ "e19_selfreport": "I ran no listing and no glob. I opened every file by its exact path from the brief or under OUT, and my scripts read only named files. I ran no existence check and did not run the harness or any tool under check. I made 'OUT/patched' with makedirs (exist_ok) to hold the measured copy.",
+ "tool_calls_used": 27,
+ "what_i_did_not_check": [
+  "No run: the 139/139, 95/95 and 124/126 results are REPORTED from H1 (the running lane checks them).",
+  "build_review_launch.py, apply_part_ruling.py and install_review_output.py are not pinned to this lane, so the needles 'lexical layer not pinned', 'says RED' and 'is not installed' were not matched against their source.",
+  "The current digest of Rom/phase0_lanes/build_launch.py on disk (not pinned to me); D1's consequence is INFERRED from the installed harness.",
+  "These pinned files were read through diffs, counts and slices rather than whole: V1's harness, test, ngram7, measure, report and final_message, the pre-V1 validator, ngram7 and test, and ruling_TB_BOOK.json (C1/A/S6 validator_change and tooling_rulings read). book_strategy_Rom.md was read only at the lines matching 9:14, 10:1 and 16:20.",
+  "The harness lines between about 700 and 1140 that H1 did not change were not read.",
+  "No semantic reading of any real row (the rows are not pinned to this lane)."
+ ],
+ "final_message_sha256": "3e4e0bc411e86365cdd9fbfcaceef908c8e0b198a102cefd2758e2658b2d70c0"
+}

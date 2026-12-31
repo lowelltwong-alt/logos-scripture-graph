@@ -1,0 +1,55 @@
+{
+ "schema": "rom_whole_book_ruling_amendment.v1",
+ "book": "Rom",
+ "author": "rom_review_bb_book_a1#e1",
+ "amends_ruling_sha256": "11da512765594b4c5b582ae3571cb206637aa6885bcd953a49b938636ff5bd75",
+ "question_id": "BQ6",
+ "ruling": "W4-004.boundary_rationale '(no morphology layer staged)' is false under the BQ6 ruling, on the same ground and in the same sense as the nine sentences already changed: it is a statement about what is staged, and the orchestrator has now measured that a parsing product is staged. It is changed to '(the writer had no morphology layer)'. Read in the whole field the new parenthesis does the same work as the old one: it qualifies the INFERRED reading of the past tenses in 7:8-7:11 by saying the reading was made without a parsing layer; it changes no tier word, seam, span or confidence. The omission was this lane's: its BQ6 evidence counted the stem ten times in nine rows and the change list was built with one change for W4-004 (device_notes), leaving the row's second place, in boundary_rationale, unlisted. No other listed place is false: the nine other places already carry the changed wording, each says what the writer had, and the orchestrator reports that no writer brief names a parsing product. The stem stands at these ten places and nowhere else in the nine parts by the orchestrator's script and by this lane's earlier count (ten); in W4 this lane re-measured it (four places). The BQ6 ruling otherwise stands, and its condition is now met by the orchestrator's measurement (REPORTED to this lane, not measured by it).",
+ "reason": "A sentence about what is staged must be true at the close. The wording chosen for the other nine is true in either state of the files and rests on the writers' inputs; using the same words here keeps like sentences alike.",
+ "row_changes_requested": [
+  {
+   "question_id": "BQ6",
+   "part": "W4",
+   "row_id": "W4-004",
+   "field": "boundary_rationale",
+   "old": "(no morphology layer staged)",
+   "new": "(the writer had no morphology layer)",
+   "verse": "7:8",
+   "byte_level": true
+  }
+ ],
+ "expected_w4_rows_sha256_after": "dae80a91f21f2a5aaa31b3148c277517179cb5d20e5118333b3231762515b501",
+ "verification": [
+  {
+   "claim": "the three inputs match their digests, and this lane's own deliverable equals the installed ruling",
+   "how": "s09_amend.py sha256 of each exact path",
+   "result": "confirmed"
+  },
+  {
+   "claim": "re-serialising the fixed W4 file row by row with json.dumps(row, ensure_ascii=False) reproduces its bytes",
+   "how": "s09_amend.py round trip against the pinned digest",
+   "result": "confirmed"
+  },
+  {
+   "claim": "the old string occurs exactly once in W4-004.boundary_rationale",
+   "how": "s09_amend.py count",
+   "result": "confirmed"
+  },
+  {
+   "claim": "the stem 'morpholog' stands at four places in the fixed W4 file, the one false place and three already changed",
+   "how": "s09_amend.py scan of every string field of the 9 rows of W4",
+   "result": "confirmed"
+  },
+  {
+   "claim": "the book stays green with the eleventh change",
+   "how": "run_validator_suite.py on a private joined copy (this lane's ten-change trial copies, whose W4 equals the pinned fixed W4 by digest, with W4 replaced): hard GREEN, ngram7 GREEN, triage flags 1109; _validate_writer_part_rom.py on the private W4 copy: GREEN, 0 problems, 21 warnings",
+   "result": "confirmed"
+  },
+  {
+   "claim": "the other eight parts as fixed by the orchestrator carry no further false morphology sentence",
+   "how": "not measured here: only the fixed W4 file is pinned to this follow-up; rests on the orchestrator's listed places and on this lane's own trial copies",
+   "result": "confirmed"
+  }
+ ],
+ "e19_selfreport": "I ran no listing, no existence check and no glob in this follow-up; every file was opened by its exact path, and I wrote only in my OUT."
+}

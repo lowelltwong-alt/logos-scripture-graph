@@ -1,0 +1,105 @@
+{
+ "attempt_id": "rom_close_scholar_record_a1",
+ "execution_id": "rom_close_scholar_record_a1#e1",
+ "verdict": "delivered_with_gaps",
+ "deliverables": [
+  {
+   "name": "scholar_record/gen_scholar_record.py",
+   "sha256": "d4a19b968bb2c9f4c7c1eb73d866462e29208c19eb3435e758123e166a09145b",
+   "bytes": 57279
+  },
+  {
+   "name": "scholar_record/check_scholar_record.py",
+   "sha256": "c20c206da07ec7ccbbf5f37149bc769a6f3a14f3f4a7b135ecb3a2556cfe18a7",
+   "bytes": 27559
+  },
+  {
+   "name": "scholar_record/ROM_SCHOLAR_RECORD.v1.md",
+   "sha256": "cf8b9ee57c6508b6fd8b6adc72f0bd5d8758764bff7fb726802b1e00a1ba0ab4",
+   "bytes": 1246942
+  },
+  {
+   "name": "scholar_record/scholar_record_check.v1.json",
+   "sha256": "fa0941d88f543ef6f01338cf8a4fd7f2ef6836c2dc26a49bb2a6087fe4a81719",
+   "bytes": 14076
+  },
+  {
+   "name": "scholar_record/book_params.v1.json",
+   "sha256": "82a591dd80ef6fe2ab8b79e6bd4b1fc2aca7ac6b6d39a4cb9d0d4576f13f721d",
+   "bytes": 36980
+  },
+  {
+   "name": "build_notes.json",
+   "sha256": "e73dfc53edd7d7d95ef3438ddff1a0a941774598bc5c625efb9cf9688785488e",
+   "bytes": 21246
+  }
+ ],
+ "verification": [
+  {
+   "claim": "The brief, the continuation contract and all 32 pinned inputs match their digests",
+   "how": "sha256 by script on each exact path (work/verify_inputs.py)",
+   "result": "MEASURED: 32 of 32 match"
+  },
+  {
+   "claim": "The checker passes",
+   "how": "check_scholar_record.py on SP/Rom and OUT",
+   "result": "MEASURED: PASS, 20 of 20 sub-checks; counts are in the check record"
+  },
+  {
+   "claim": "Regeneration is byte-identical",
+   "how": "two rebuilds in memory inside the checker, compared with the file",
+   "result": "MEASURED: identical, sha256 cf8b9ee57c6508b6fd8b6adc72f0bd5d8758764bff7fb726802b1e00a1ba0ab4"
+  },
+  {
+   "claim": "Every landed packet is represented",
+   "how": "enumerated from the manifest by the checker",
+   "result": "MEASURED: 185 files named, 62 of them quoted, none missing; 2 further listed files have no bytes on disk and are named as lost"
+  },
+  {
+   "claim": "Every high-severity finding is present",
+   "how": "each DEFECT of the first readings, with evidence, proposed change and rulings, under every unit it touches; each blocking or ungraded finding of the plan, lexical and tool checks",
+   "result": "MEASURED: 55 and 35, none missing"
+  },
+  {
+   "claim": "Every disagreement between readings is surfaced",
+   "how": "recomputed by the checker from the reports",
+   "result": "MEASURED: 78 units, 4 scrutiny passages and 4 check pairs, none missing"
+  },
+  {
+   "claim": "Nothing is asserted that is not in a packet",
+   "how": "quotation trace and frame trace",
+   "result": "MEASURED: 3379 quoted lines, 0 untraced; no line off the printed templates"
+  },
+  {
+   "claim": "Every routed open question stands as open",
+   "how": "counted in the routed file and in the document",
+   "result": "MEASURED: 95 open in both, of 100 routed; 5 were settled by later rulings and are shown apart"
+  },
+  {
+   "claim": "The checker can fail",
+   "how": "seeded faults on private copies (work/mutate.py)",
+   "result": "MEASURED: 16 of 16 behaved as required, the unchanged control included. Two earlier runs gave 15 of 16: the check on whole-book seam rulings was too loose, and was tightened twice before this run"
+  },
+  {
+   "claim": "e19_selfreport",
+   "how": "note",
+   "result": "REPORTED: I ran no listing, no glob and no recursive search. Every file was opened by its exact path from the brief or from the pinned manifest. work/survey.py and the scripts read paths from the manifest only. No final-message file, transcript or .output file was opened; no git was run; nothing was written outside OUT. One exploratory script (work/look2.py) tried exact names of the second-round rulings for stretches that have none and caught the not-found error. env.sh ran mkdir -p on OUT/work/tmp and OUT/scholar_record."
+  }
+ ],
+ "unresolved_uncertainty": [
+  "Severity. The readings of the division carry no field named severity; they grade a finding DEFECT or CONCERN. The record and the checker treat DEFECT as this book's highest grade. That mapping is INFERRED from the definition in the readers' instructions, which the record quotes.",
+  "Two landed files of the second check of the reading plan (c2_independent_reading.json, strategy_check_c2.json) are in the manifest's not_matching list: no durable file holds those digests. Their findings cannot be shown. The record names both and quotes the manifest's own second-hand account (REPORTED).",
+  "Files that record the class sweeps and byte fixes ('supplements') are not in the manifest and not pinned, so section 4 gives only the audit's counts of them.",
+  "37 closing messages are named with their listed digest only; the brief forbids opening them.",
+  "Checks of programs, the handbook and the lexical layer are represented by verdict, by counts, and by the text of blocking or ungraded findings. Their minor findings are counted, and quoted only where a check had no other. Their other fields (for example checked_and_held) are not quoted.",
+  "Entry numbers are turned into passages by the numbering in force for each report. Unresolved numbers ({\"final W6-099\": 1, \"revised W1-009\": 6, \"revised W3-002\": 2, \"revised W3-005\": 2}) are printed as 'an entry outside the set'. In the revision log of the last stretch, numbers 005 and 006 changed meaning during the revision; they are read in the revised sense, so a mention meant in the draft sense would name the neighbouring passage.",
+  "The substitution table is mechanical. A sentence can read awkwardly after it, and references to programs become 'a working file' or 'an internal code', so some evidence lines tell a scholar that a script was run but not which.",
+  "Some open questions concern programs and wording, not the text. They are kept because the gate asks for every routed open question.",
+  "The frame check proves that a line is an instance of a printed template; values inserted in it are traced only where another check recomputes them.",
+  "Licence terms come from the book's own files (paragraph-mark layer, inventory, reading plan, readers' instructions). The public-domain status of the World English Bible is stated only in the readers' instructions. The distributions' licence files were not in scope and were not opened.",
+  "7 of 479 Greek runs of 12 or more characters in quoted lines are not exact substrings of a witness file (elisions, lemmas, glosses or joined slices are possible causes; none was examined one by one).",
+  "Reading B and every adjudication name the same model; all readings are one provider's family. Agreement is one voice, and the record says so.",
+  "Book-agnostic is shown only in part: the two scripts hold no book name, path, digest or count, but no second book's parameter file was run. A book whose reports use other field names would need script changes.",
+  "The default paths (script directory's parent as book root) could not be exercised, since nothing may be written under SP; --book-root was always given."
+ ]
+}

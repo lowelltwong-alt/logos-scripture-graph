@@ -1,0 +1,211 @@
+{
+ "attempt_id": "rom_review_tooling_check_h1c1_a1",
+ "execution_id": "rom_review_tooling_check_h1c1_a1#e1",
+ "model": "claude-opus-5-5",
+ "role": "blind Opus checker H1C1 (by running), grader_fallback (OW-25; grader_models.v1.json declared_fallback_model claude-opus-5-5), OW-36 grant lowell_chat_2026-10-14_m8_opus_orchestration_six_book_queue (ledger lines 3412-3434 read)",
+ "inputs_verified": {
+  "count": 87,
+  "mismatches": 0,
+  "ledger": "exact digest (no prefix case)",
+  "brief_sha256": "173c4cb2645e4154b4542c2acd6e5b338d29b3f492ae044fd5feef2010817f0e (matched)",
+  "contract_sha256": "4577a87363a9dc378bf07d0055b85eac70a3139f9cec97f7bfb22cbdb9ab9d66 (matched)",
+  "detail": "OUT/inputs_verified.json",
+  "sp_pins_after_all_runs_changed": []
+ },
+ "verdict": "not_fit",
+ "defects": [
+  {
+   "id": "D1",
+   "file": "SP/Rom/phase0_landed/H1/_test_review_tooling_rom.py",
+   "severity": "blocking",
+   "what": "The COPYSET pin for Rom/phase0_lanes/build_launch.py is fe2786fa... (H1's brief-time pin). The pinned file is now dc976db3..., and the installed harness 91d417a8... carries dc976db3 (installed->H1 diff hunk 139c168). As delivered, H1's harness stops at setup on the current inputs, and installing it would revert that pin. This is drift after H1's brief, not an H1 design error.",
+   "evidence": {
+    "as_delivered": {
+     "variant": "H1asis",
+     "patches": [],
+     "rc": 1,
+     "result": "",
+     "stderr": "HARNESS STOP: copy-set file Rom/phase0_lanes/build_launch.py is not at its pin",
+     "result_file": "OUT/var/H1asis/result.json"
+    },
+    "corrected": {
+     "variant": "H1fix",
+     "patches": [
+      {
+       "file": "_test_review_tooling_rom.py",
+       "find_count_before": 1,
+       "sha256_after": "d4fa24bbd7baa5836aa4bfb42549f51bf2bcba661eb83614f5edf0b307293435"
+      }
+     ],
+     "rc": 0,
+     "result": "{\"arms_ok\": 139, \"arms_total\": 139, \"seconds\": 457.6, \"fails\": []}",
+     "stderr": "",
+     "result_file": "OUT/var/H1fix/result.json"
+    },
+    "corrected_run": {
+     "arms_ok": 139,
+     "arms_total": 139,
+     "fails": []
+    }
+   },
+   "exact_correction": {
+    "file": "SP/Rom/phase0_landed/H1/_test_review_tooling_rom.py",
+    "find": "    ('Rom/phase0_lanes/build_launch.py', 'fe2786fa77053f42669ba88b0f857a5d9c0e2741eb1d545f783eceed55be7613'),",
+    "replace": "    ('Rom/phase0_lanes/build_launch.py', 'dc976db3013e6e9de48ea5eb24ac5be241ecad59017bf40123a302410af23377'),",
+    "find_count_before": 1,
+    "sha256_after": "d4fa24bbd7baa5836aa4bfb42549f51bf2bcba661eb83614f5edf0b307293435",
+    "measured_on": "OUT/patched/_test_review_tooling_rom.D1.py (== OUT/var/H1fix/tooling copy, run 139/139)"
+   }
+  },
+  {
+   "id": "D2",
+   "file": "SP/Rom/phase0_landed/H1/_test_review_tooling_rom.py",
+   "severity": "minor",
+   "what": "The new lexical arm is named 'refused by the lexical check while its pinned products are not in the mirror', but installed_lex_builder writes fixture products at those exact paths in setup, so the arm exercises only the digest test. With lexical_block's 'is missing' refusal removed from the builder copy, the arm still PASSES. Removing the digest test makes it FAIL. H1 disclosed the evidence wording (finding 4); the arm's name overstates what it guards.",
+   "evidence": {
+    "missing_branch_removed": {
+     "variant": "M4b_lexical_missing_branch_removed",
+     "patches": [
+      {
+       "file": "_test_review_tooling_rom.py",
+       "find_count_before": 1,
+       "sha256_after": "d4fa24bbd7baa5836aa4bfb42549f51bf2bcba661eb83614f5edf0b307293435"
+      },
+      {
+       "file": "build_review_launch.py",
+       "find_count_before": 1,
+       "sha256_after": "412d2017590e154c61a700530a7748fca62b8d1dacd972e2501294b14d44cbb7"
+      }
+     ],
+     "rc": 0,
+     "result": "{\"stop\": null, \"arms_ok\": 25, \"arms_total\": 25, \"fails\": []}",
+     "stderr": "",
+     "result_file": "OUT/var/M4b_lexical_missing_branch_removed/result.json"
+    },
+    "digest_test_removed": {
+     "variant": "M4a_lexical_digest_check_removed",
+     "patches": [
+      {
+       "file": "_test_review_tooling_rom.py",
+       "find_count_before": 1,
+       "sha256_after": "d4fa24bbd7baa5836aa4bfb42549f51bf2bcba661eb83614f5edf0b307293435"
+      },
+      {
+       "file": "build_review_launch.py",
+       "find_count_before": 1,
+       "sha256_after": "0c306e1962e796888cecf899626dcbe195841160913f1840a1c744b4482ffcf5"
+      }
+     ],
+     "rc": 0,
+     "result": "{\"stop\": null, \"arms_ok\": 24, \"arms_total\": 25, \"fails\": [\"PB on the installed builder is refused by the lexical check while its pinned products are not in the mirror (H1: the check is kept)\"]}",
+     "stderr": "",
+     "result_file": "OUT/var/M4a_lexical_digest_check_removed/result.json"
+    },
+    "h1_evidence": [
+     "REFUSED: lexical layer not pinned: ../lexical_substrate/derived/Rom/review_products/rom_lemma.v1.jsonl is at 2623b2e0560a, not its pin"
+    ]
+   },
+   "exact_correction": {
+    "file": "SP/Rom/phase0_landed/H1/_test_review_tooling_rom.py",
+    "find": "is refused by the lexical check while its pinned products are not in the mirror ",
+    "replace": "is refused by the lexical check's digest test (fixture products stand at its pinned paths, off their pins) ",
+    "find_count_before": 1,
+    "sha256_after": "a76ce504effd76bd905a2b1546fc8a489847d55b0074cc2a30b2acd3dbc14d6a",
+    "sha256_after_note": "measured after D1; D2 alone on the delivered file gives ce1ddc739979d7fef8b2f76743eb0faea4a34ff9deed0cb3ffe2d97ed83526e4",
+    "measured_on": "OUT/patched/_test_review_tooling_rom.D1_D2.py",
+    "alternative": "keep the name and add an arm on a builder copy whose products are absent (for Fable: a new arm, not a byte fix)"
+   }
+  }
+ ],
+ "checked_and_held": [
+  {
+   "what": "Step 1 harness (with D1's one-line correction) in my mirror",
+   "how": "139/139, 0 fails (OUT/var/H1fix/result.json); synthetic part digests equal H1 report.json for all 9: {\"W6\": true, \"W7\": true, \"W8\": true, \"W9\": true, \"W1_hf\": true, \"W2\": true, \"W3\": true, \"W4\": true, \"W5\": true}"
+  },
+  {
+   "what": "Step 1 V1 validator test against H1's validator 7a2c3e8c",
+   "how": "CASES 95 FAILED 0 GREEN, rc 0 (OUT/runs/vtest/stdout.txt)"
+  },
+  {
+   "what": "Step 2 D2 exact",
+   "how": "V1C1 find count 1 on V1's 309c9843; my result bytes == D2_exact; sha256 ac5eb9b731f0c8ad5b544bf1ae8c65ed336fce4512eeea213a4a5f9c784f4fa0 == V1C1 sha256_after; D2_exact->H1 difflib: one insertion of 5 lines after line 61 (docstring), 0 removed; ast.dump equal with docstrings stripped (OUT/d2/d2_check.json)"
+  },
+  {
+   "what": "Step 3 GREEN-before-use arm",
+   "how": "M1b (rat = PLAIN_SYN): 'synthetic part W2 ... GREEN' FAIL then HARNESS STOP 'synthetic part W2 is not GREEN ... (C1)' (OUT/var/M1b_synth_plain_rationale)"
+  },
+  {
+   "what": "Step 3 real-row arm, PB path",
+   "how": "M2a (validator copy prints GREEN around the W2 apply only): PB real-row arm FAIL, nothing-accepted arm FAIL"
+  },
+  {
+   "what": "Step 3 real-row arm, PB2 path",
+   "how": "M2b (same around the W1 PB2 apply): PB2 real-row arm FAIL, nothing-accepted arm FAIL"
+  },
+  {
+   "what": "Step 3 nothing-accepted arm",
+   "how": "M3 (b'{}\\n' written to the second mirror's accepted/W1_rows.jsonl before the check): that arm alone FAILs (2/3)"
+  },
+  {
+   "what": "Step 3 lexical arm, digest test",
+   "how": "M4a (builder copy: 'if False and d != x[\"sha256\"]'): the lexical arm FAILs (24/25)"
+  },
+  {
+   "what": "Step 4 restoration",
+   "how": "after the full run all W1..W9 writer rows equal their pins in the main and the second mirror: True; accepted W2..W9 == synthetic digests, W1 == PB2-corrected synthetic W1, none == real rows"
+  },
+  {
+   "what": "Step 4 write sites",
+   "how": "all 87 SP pins unchanged after 9 runs; every harness wb() goes through safe() (ROOTS = mirror + result); unlink() calls are on mirror paths; tools run with cwd = mirror sp_durable and -B / PYTHONDONTWRITEBYTECODE"
+  },
+  {
+   "what": "Step 5 no weaker arm",
+   "how": "the six renamed arms: old and new are both want PASS with needle '' (rc==0), old lines 929/1023/1026 vs new 1156/1251/1255; subject moved from real rows to GREEN-asserted synthetic parts; the real rows are now covered by REFUSED arms. 'PB precondition ...' and 'PB refused with L1 installed and L2 not' keep needles ('is not installed', 'lens_L2_W1.json is not installed'); only tool=m.inst_lex added"
+  },
+  {
+   "what": "V1's harness stale pins (H1 finding 1)",
+   "how": "{\"557ee142_in_V1_harness\": 1, \"e0cfb440_in_V1_harness\": 1}"
+  }
+ ],
+ "h1_findings_assessed": [
+  {
+   "id": "finding_1_v1_harness_stale_pins",
+   "agree": "yes",
+   "evidence": "V1 harness 32a6cb78 holds {\"557ee142_in_V1_harness\": 1, \"e0cfb440_in_V1_harness\": 1}; installed harness differs from H1's at the build_launch pin only (plus H1 hunks). The same staleness now applies to H1's own copy (D1)."
+  },
+  {
+   "id": "finding_2_swap_needed_for_applier",
+   "agree": "yes",
+   "evidence": "apply_on_synth swaps the mirror's Rom/writer/<P>_rows.jsonl only around the applier and checks the pin after; restoration measured (step 4)."
+  },
+  {
+   "id": "finding_3_second_mirror_for_real_rows",
+   "agree": "yes",
+   "evidence": "the run's real_rows_mirror check: 8 builds in <mirror>/_real_rows/mirror/M8_fable, accepted W1/W2 absent [true, true]; both real-row arms REFUSED at stage validator with (C1) and (A-1)."
+  },
+  {
+   "id": "finding_4_lexical_arm_evidence_wording",
+   "agree": "yes",
+   "evidence": "evidence reproduced ('rom_lemma.v1.jsonl is at 2623b2e0560a, not its pin'); M4b shows the consequence: the arm does not guard the 'is missing' branch (D2)."
+  }
+ ],
+ "for_fable_end_review": [
+  "M1a: with the inventory attribution line removed, all 9 synthetic parts stay GREEN (9/9). The synthetic rows carry no Greek, so A-1 is vacuous on them, and the synthetic arms never exercise the A class on the positive path (OUT/var/M1a_synth_no_attribution).",
+  "Synthetic parts are fixture text (H1's for_fable item 1). They prove the applier's GREEN path, not any real row. Re-pointing to post-FIXUP real rows remains open.",
+  "D2's alternative: a separate arm on a builder copy with the products absent would guard the 'is missing' branch, which no arm now guards.",
+  "Pin drift between a lane's brief and its check (D1) recurs: V1's copy (557ee142/e0cfb440) and now H1's copy (fe2786fa). Before installing any harness, re-diff the COPYSET against the current installed harness."
+ ],
+ "e19_selfreport": "I ran no listing and no glob. Every file was opened by its exact path from the brief or under OUT. Greps ran on named single files only. I made no existence check of my own. The harness copies I ran do what their setup does: they read their own marker file, and they call dir_absent's os.stat on two exact accepted/ paths inside their OUT mirror.",
+ "tool_calls_used": 31,
+ "what_i_did_not_check": [
+  "ruling_TB_BOOK.json was not read whole (the use line permits it; the checks here are by running)",
+  "BRIEF_V1.md's 'The change (binding)' section was not re-read",
+  "the installed harness on the installed tools (H1's record run 124/126) was not re-run; the 126 -> 139 arm count was taken as reported (static arm() call sites 83 -> 87)",
+  "the harness arms between lines 786 and 1124 beyond the changed hunks",
+  "the second blind lane's work (not seen)",
+  "any semantic reading of a row"
+ ],
+ "output_files": {
+  "final_message.md": "2f17b4b5f32e88997cf1f9600047e82acae1a9225f853f792e57064983e9acb6"
+ }
+}
