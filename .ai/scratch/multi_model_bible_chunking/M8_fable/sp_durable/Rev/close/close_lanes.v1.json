@@ -1,0 +1,332 @@
+{
+ "schema": "m8_close_lanes.v1",
+ "book": "Rev",
+ "what": "Lane table of the Revelation close kit (data, not a generator). campaign/close_kit/make_close_lanes.py and make_merged_lanes.py append to it. The first row is the BOSS record, which a script joined from the installed rulings: it has no attempt and nothing can launch it. Each launchable lane's model is in Rev/close/lane_params.v1.json (lane_models), and the close builder and recorder read it from there (OW-42, OW-44).",
+ "lanes": {
+  "BOSS_RECORD": {
+   "attempt": null,
+   "deliverable": "rev_boss_audit.v1.json",
+   "keys": [
+    "verdict",
+    "conditions",
+    "rows",
+    "overall"
+   ],
+   "verdict_key": "verdict",
+   "verdicts": [
+    "CONFIRM",
+    "RETURN"
+   ],
+   "role": "the one BOSS record of Revelation, written by the script its written_by field names from the installed Fable rulings; not a lane",
+   "catcher": "the two blind merged lanes and the close gate"
+  },
+  "D1": {
+   "attempt": "rev_close_scholar_record_a1",
+   "review_lane": "close_D1",
+   "out_dir": "rev_close_D1",
+   "brief": "BRIEF_D1",
+   "deliverable": "D1_result.json",
+   "keys": [
+    "attempt_id",
+    "execution_id",
+    "verdict",
+    "deliverables",
+    "verification",
+    "unresolved_uncertainty"
+   ],
+   "verdict_key": "verdict",
+   "verdicts": [
+    "delivered",
+    "delivered_with_gaps"
+   ],
+   "role": "Revelation close kit D1: builds the scholar record of close-gate item 20 from landed packets with a book-agnostic generator and checker. Changes no row. Writes in OUT only",
+   "catcher": "the checker's own sub-checks re-run by the orchestrator with default paths; the two blind merged-close lanes that grade the record against the primary sources"
+  },
+  "D2": {
+   "attempt": "rev_close_atlas_a1",
+   "review_lane": "close_D2",
+   "out_dir": "rev_close_D2",
+   "brief": "BRIEF_D2",
+   "deliverable": "D2_result.json",
+   "keys": [
+    "attempt_id",
+    "execution_id",
+    "verdict",
+    "deliverables",
+    "verification",
+    "unresolved_uncertainty"
+   ],
+   "verdict_key": "verdict",
+   "verdicts": [
+    "delivered",
+    "delivered_with_gaps"
+   ],
+   "role": "Revelation close kit D2: builds the atlas feed rows, dimensions and sidecar of close-gate item 22 with book-agnostic generators. Changes no row. Writes in OUT only",
+   "catcher": "the generators' --check re-run by the orchestrator with default paths; the coverage validator at the dry run; the two blind merged-close lanes"
+  },
+  "D3": {
+   "attempt": "rev_close_proposer_a1",
+   "review_lane": "close_D3",
+   "out_dir": "rev_close_D3",
+   "brief": "BRIEF_D3",
+   "deliverable": "D3_result.json",
+   "keys": [
+    "attempt_id",
+    "execution_id",
+    "verdict",
+    "deliverables",
+    "verification",
+    "unresolved_uncertainty"
+   ],
+   "verdict_key": "verdict",
+   "verdicts": [
+    "delivered",
+    "delivered_with_gaps"
+   ],
+   "role": "Revelation close kit D3: the method proposer of close-gate item 23. Reads the landed evidence itself, edits no method record. Writes in OUT only",
+   "catcher": "the adjudicator D5, who opens the cited artefacts; the orchestrator's schema check on the candidate file"
+  },
+  "D5": {
+   "attempt": "rev_close_adjudicator_a1",
+   "review_lane": "close_D5",
+   "out_dir": "rev_close_D5",
+   "brief": "BRIEF_D5",
+   "deliverable": "D5_result.json",
+   "keys": [
+    "attempt_id",
+    "execution_id",
+    "verdict",
+    "deliverables",
+    "verification",
+    "unresolved_uncertainty"
+   ],
+   "verdict_key": "verdict",
+   "verdicts": [
+    "delivered",
+    "delivered_with_gaps"
+   ],
+   "role": "Revelation close kit D5: the method adjudicator of close-gate item 23. Tests each proposal's cited evidence and rules. Edits no method record. Writes in OUT only",
+   "catcher": "the orchestrator's schema check and rate count; the campaign-end review (OW-28)"
+  },
+  "MERGED_A": {
+   "attempt": "rev_merged_close_lane_a_a1",
+   "review_lane": "close_MERGED_A",
+   "out_dir": "rev_close_MERGED_A",
+   "brief": "BRIEF_MERGED_A",
+   "deliverable": "MERGED_A_result.json",
+   "keys": [
+    "attempt_id",
+    "execution_id",
+    "verdict",
+    "deliverables",
+    "verification",
+    "unresolved_uncertainty"
+   ],
+   "verdict_key": "verdict",
+   "verdicts": [
+    "delivered",
+    "delivered_with_gaps"
+   ],
+   "role": "blind merged-verdict close grader, lane A (postcheck, final check, items 20-23, named questions), on claude-fable-5-2 as blind merged-close lane A, the Fable checker of the pair (OW-44 point 1). Changes no file of the book. Writes in OUT only",
+   "catcher": "the close tool's lane gates; the other blind lane; the campaign-end review, deferred under OW-28"
+  },
+  "MERGED_B": {
+   "attempt": "rev_merged_close_lane_b_a1",
+   "review_lane": "close_MERGED_B",
+   "out_dir": "rev_close_MERGED_B",
+   "brief": "BRIEF_MERGED_B",
+   "deliverable": "MERGED_B_result.json",
+   "keys": [
+    "attempt_id",
+    "execution_id",
+    "verdict",
+    "deliverables",
+    "verification",
+    "unresolved_uncertainty"
+   ],
+   "verdict_key": "verdict",
+   "verdicts": [
+    "delivered",
+    "delivered_with_gaps"
+   ],
+   "role": "blind merged-verdict close grader, lane B (postcheck, final check, items 20-23, named questions), on claude-opus-5-5 as blind merged-close lane B, the Opus checker of the pair (OW-44 point 1). Changes no file of the book. Writes in OUT only",
+   "catcher": "the close tool's lane gates; the other blind lane; the campaign-end review, deferred under OW-28"
+  },
+  "MERGED_A2": {
+   "attempt": "rev_merged_close_lane_a_a2",
+   "review_lane": "close_MERGED_A2",
+   "out_dir": "rev_close_MERGED_A2",
+   "brief": "BRIEF_MERGED_A2",
+   "deliverable": "MERGED_A2_result.json",
+   "keys": [
+    "attempt_id",
+    "execution_id",
+    "verdict",
+    "deliverables",
+    "verification",
+    "unresolved_uncertainty"
+   ],
+   "verdict_key": "verdict",
+   "verdicts": [
+    "delivered",
+    "delivered_with_gaps"
+   ],
+   "role": "blind merged-verdict close grader, lane A (postcheck, final check, items 20-23, named questions), on claude-fable-5-2 as blind merged-close lane A, the Fable checker of the pair (OW-44 point 1). Changes no file of the book. Writes in OUT only",
+   "catcher": "the close tool's lane gates; the other blind lane; the campaign-end review, deferred under OW-28"
+  },
+  "MERGED_B2": {
+   "attempt": "rev_merged_close_lane_b_a2",
+   "review_lane": "close_MERGED_B2",
+   "out_dir": "rev_close_MERGED_B2",
+   "brief": "BRIEF_MERGED_B2",
+   "deliverable": "MERGED_B2_result.json",
+   "keys": [
+    "attempt_id",
+    "execution_id",
+    "verdict",
+    "deliverables",
+    "verification",
+    "unresolved_uncertainty"
+   ],
+   "verdict_key": "verdict",
+   "verdicts": [
+    "delivered",
+    "delivered_with_gaps"
+   ],
+   "role": "blind merged-verdict close grader, lane B (postcheck, final check, items 20-23, named questions), on claude-opus-5-5 as blind merged-close lane B, the Opus checker of the pair (OW-44 point 1). Changes no file of the book. Writes in OUT only",
+   "catcher": "the close tool's lane gates; the other blind lane; the campaign-end review, deferred under OW-28"
+  },
+  "MERGED_A3": {
+   "attempt": "rev_merged_close_lane_a_a3",
+   "review_lane": "close_MERGED_A3",
+   "out_dir": "rev_close_MERGED_A3",
+   "brief": "BRIEF_MERGED_A3",
+   "deliverable": "MERGED_A3_result.json",
+   "keys": [
+    "attempt_id",
+    "execution_id",
+    "verdict",
+    "deliverables",
+    "verification",
+    "unresolved_uncertainty"
+   ],
+   "verdict_key": "verdict",
+   "verdicts": [
+    "delivered",
+    "delivered_with_gaps"
+   ],
+   "role": "blind merged-verdict close grader, lane A (postcheck, final check, items 20-23, named questions), on claude-fable-5-2 as blind merged-close lane A, the Fable checker of the pair (OW-44 point 1). Changes no file of the book. Writes in OUT only",
+   "catcher": "the close tool's lane gates; the other blind lane; the campaign-end review, deferred under OW-28"
+  },
+  "MERGED_B3": {
+   "attempt": "rev_merged_close_lane_b_a3",
+   "review_lane": "close_MERGED_B3",
+   "out_dir": "rev_close_MERGED_B3",
+   "brief": "BRIEF_MERGED_B3",
+   "deliverable": "MERGED_B3_result.json",
+   "keys": [
+    "attempt_id",
+    "execution_id",
+    "verdict",
+    "deliverables",
+    "verification",
+    "unresolved_uncertainty"
+   ],
+   "verdict_key": "verdict",
+   "verdicts": [
+    "delivered",
+    "delivered_with_gaps"
+   ],
+   "role": "blind merged-verdict close grader, lane B (postcheck, final check, items 20-23, named questions), on claude-opus-5-5 as blind merged-close lane B, the Opus checker of the pair (OW-44 point 1). Changes no file of the book. Writes in OUT only",
+   "catcher": "the close tool's lane gates; the other blind lane; the campaign-end review, deferred under OW-28"
+  },
+  "MERGED_A4": {
+   "attempt": "rev_merged_close_lane_a_a4",
+   "review_lane": "close_MERGED_A4",
+   "out_dir": "rev_close_MERGED_A4",
+   "brief": "BRIEF_MERGED_A4",
+   "deliverable": "MERGED_A4_result.json",
+   "keys": [
+    "attempt_id",
+    "execution_id",
+    "verdict",
+    "deliverables",
+    "verification",
+    "unresolved_uncertainty"
+   ],
+   "verdict_key": "verdict",
+   "verdicts": [
+    "delivered",
+    "delivered_with_gaps"
+   ],
+   "role": "blind merged-verdict close grader, lane A (postcheck, final check, items 20-23, named questions), on claude-fable-5-2 as blind merged-close lane A, the Fable checker of the pair (OW-44 point 1). Changes no file of the book. Writes in OUT only",
+   "catcher": "the close tool's lane gates; the other blind lane; the campaign-end review, deferred under OW-28"
+  },
+  "MERGED_B4": {
+   "attempt": "rev_merged_close_lane_b_a4",
+   "review_lane": "close_MERGED_B4",
+   "out_dir": "rev_close_MERGED_B4",
+   "brief": "BRIEF_MERGED_B4",
+   "deliverable": "MERGED_B4_result.json",
+   "keys": [
+    "attempt_id",
+    "execution_id",
+    "verdict",
+    "deliverables",
+    "verification",
+    "unresolved_uncertainty"
+   ],
+   "verdict_key": "verdict",
+   "verdicts": [
+    "delivered",
+    "delivered_with_gaps"
+   ],
+   "role": "blind merged-verdict close grader, lane B (postcheck, final check, items 20-23, named questions), on claude-opus-5-5 as blind merged-close lane B, the Opus checker of the pair (OW-44 point 1). Changes no file of the book. Writes in OUT only",
+   "catcher": "the close tool's lane gates; the other blind lane; the campaign-end review, deferred under OW-28"
+  },
+  "MERGED_A5": {
+   "attempt": "rev_merged_close_lane_a_a5",
+   "review_lane": "close_MERGED_A5",
+   "out_dir": "rev_close_MERGED_A5",
+   "brief": "BRIEF_MERGED_A5",
+   "deliverable": "MERGED_A5_result.json",
+   "keys": [
+    "attempt_id",
+    "execution_id",
+    "verdict",
+    "deliverables",
+    "verification",
+    "unresolved_uncertainty"
+   ],
+   "verdict_key": "verdict",
+   "verdicts": [
+    "delivered",
+    "delivered_with_gaps"
+   ],
+   "role": "blind merged-verdict close grader, lane A (postcheck, final check, items 20-23, named questions), on claude-fable-5-2 as blind merged-close lane A, the Fable checker of the pair (OW-44 point 1). Changes no file of the book. Writes in OUT only",
+   "catcher": "the close tool's lane gates; the other blind lane; the campaign-end review, deferred under OW-28"
+  },
+  "MERGED_B5": {
+   "attempt": "rev_merged_close_lane_b_a5",
+   "review_lane": "close_MERGED_B5",
+   "out_dir": "rev_close_MERGED_B5",
+   "brief": "BRIEF_MERGED_B5",
+   "deliverable": "MERGED_B5_result.json",
+   "keys": [
+    "attempt_id",
+    "execution_id",
+    "verdict",
+    "deliverables",
+    "verification",
+    "unresolved_uncertainty"
+   ],
+   "verdict_key": "verdict",
+   "verdicts": [
+    "delivered",
+    "delivered_with_gaps"
+   ],
+   "role": "blind merged-verdict close grader, lane B (postcheck, final check, items 20-23, named questions), on claude-opus-5-6 as blind merged-close lane B, the Opus checker of the pair (OW-44 point 1). Changes no file of the book. Writes in OUT only",
+   "catcher": "the close tool's lane gates; the other blind lane; the campaign-end review, deferred under OW-28"
+  }
+ }
+}

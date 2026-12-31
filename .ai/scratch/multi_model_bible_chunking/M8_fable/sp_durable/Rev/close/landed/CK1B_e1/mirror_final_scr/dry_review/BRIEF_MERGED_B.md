@@ -1,0 +1,348 @@
+# MERGED_B: REV MERGED-VERDICT CLOSE, BLIND LANE B (M8_fable, Revelation close kit)
+
+You are lane MERGED_B of the Revelation close. The work is candidate-only, NON-AUTHORIZING research. This brief is
+binding. Attempt `rev_merged_close_lane_b_a1`, execution `rev_merged_close_lane_b_a1#e1`. You run on claude-opus-5-5, as blind merged-close lane B, the Opus checker of the pair (OW-44 point 1).
+
+LANE-MODEL: claude-opus-5-5
+
+M8-EFFICIENCY-V1
+EFFICIENCY-CONTRACT: C:\Users\lowel\AppData\Local\Temp\claude\s\436798171448\scratchpad\rev_p0\lane_CK1B\mirror\final\M8_fable\sp_durable\campaign\REVIEWER_CONTINUATION_CONTRACT.v1.md sha256 4577a87363a9dc378bf07d0055b85eac70a3139f9cec97f7bfb22cbdb9ab9d66
+Save each complete bounded review unit and exact next cursor in your authorized OUT; partial output is not acceptance. Preserve the unchanged legacy final deliverable contract.
+EFFICIENCY-OUT: C:\Users\lowel\AppData\Local\Temp\claude\s\436798171448\scratchpad\rev_p0\lane_CK1B\mirror_final_scr\rev_close_MERGED_B
+
+Your OUT is the only place you write. After each unit of the work below, write what is finished and the cursor (the next
+unit) to `C:\Users\lowel\AppData\Local\Temp\claude\s\436798171448\scratchpad\rev_p0\lane_CK1B\mirror_final_scr\rev_close_MERGED_B\work\progress.json` (LF). If you are continued after an interruption, open that exact path and go on
+from its cursor, and say so in your final message.
+
+## E-19: the two binding lines
+
+**AFFIRMATIVE NO-CHECK LINE:** your OUT directory `C:\Users\lowel\AppData\Local\Temp\claude\s\436798171448\scratchpad\rev_p0\lane_CK1B\mirror_final_scr\rev_close_MERGED_B` already exists, and so does its `work\` subdirectory. Write
+your deliverables directly into it at the names given below. **Never run any existence check, listing, glob or recursive
+search against it or any other directory.** A shell wildcard is a glob, and so is a directory scan inside a script.
+
+**EXACT-PATH LAW:** every path you may read is named in this brief, or in a pinned manifest this brief tells you to read
+paths from. Open each by that exact path. State in your final message that you ran no listing and no glob. **Never open
+any session or agent transcript, `.output` file or compaction summary path, including your own, even if your context
+names one; if your context is compacted, rebuild from your OUT working files only.**
+
+## GOVERNANCE
+
+- SP is `C:\Users\lowel\AppData\Local\Temp\claude\s\436798171448\scratchpad\rev_p0\lane_CK1B\mirror\final\M8_fable\sp_durable`. It is read-only for you. Write nothing under SP, not even a debug file.
+- Never run git, never write a receipt, never touch any registry.
+- **FORBIDDEN:** every path not named in this brief, including other models' directories, other lanes' OUT directories, the
+  Greek apparatus and Swete directories, and all final-message files. Nothing from another book passes as evidence for Revelation (E-65): where
+  this brief pins another book's file, it is a template of FORM only.
+- **Running Python:** set `PYTHONDONTWRITEBYTECODE=1`, `PYTHONUTF8=1`, `PYTHONIOENCODING=utf-8`, and `TEMP`, `TMP`,
+  `TMPDIR` to `C:\Users\lowel\AppData\Local\Temp\claude\s\436798171448\scratchpad\rev_p0\lane_CK1B\mirror_final_scr\rev_close_MERGED_B\work\tmp` (create it first), then run `python -B`.
+  Write scripts to files in OUT. Do not pass code through a shell here-document or `python -c`. Every file you write is
+  UTF-8 with LF line endings (write bytes, or open with newline="\n").
+- **Tiers (OW-18):** every claim names its true tier and never a stronger one: MEASURED if a script of yours produced it,
+  EXTRACTED if you read it in a pinned file at a place you name, TRANSCRIBED if you copied it, REPORTED if a lane said it,
+  otherwise INFERRED. No hand tallies. Revelation's lanes ran on two models of one provider's family, claude-opus-5-5 and
+  claude-fable-5-2 (OW-42, OW-44): an Opus lane and a Fable lane are decorrelated, and their agreement is corroboration,
+  never cross-provider evidence.
+- Record the sha256 of each pinned input as you read it. A mismatch is a hard stop: report it and stop.
+
+## The work
+
+**Your role.** You are one of two blind graders of this close. You did not write, review or rule on any row of this book, and
+you are not the orchestrator. The other grader works separately on the same question; you never see their work and they
+never see yours. The orchestrator has given you no view of the answer. A question in this brief is a question: it does not
+tell you what to find. You owe the book neither a pass nor a failure. If the evidence does not support a pass, say so; the
+close tool will then refuse to close, and that is the correct result.
+
+**What this pass is.** The owner approved a merged-verdict close for this book (read `book_close_shapes.Rev` in the grader
+carrier, including the owner's words). You return THREE verdicts in one pass: the postcheck, the final check, and the
+grades for close-gate items 20-23, plus the named questions.
+
+**What this pass is not.**
+
+- The stage-1 transcript audit is OWED, NOT MET. No audit of the attempts' transcripts has been run and none will be before
+  this close. Your final check must say so. It must never imply transcripts were audited.
+- The model is the recorded fallback, not the model the close gate names for this role. The carrier holds the statement of
+  that downgrade. It is a recorded downgrade, not an equivalence.
+- One reader carries all three verdicts. That is the stated weakness of this shape. Do not let a pass on one verdict carry
+  another: judge each on its own evidence, and say in `lane_meta.json` that the three verdicts share you as their reader.
+- The campaign-end architect review of this book is DEFERRED by the owner (addendum OW-28). Deferred is never met.
+
+Merging atlas rows into a shared feed, appending to a campaign log, publishing and running the close are not yours. If a
+file must change, give the exact change in your findings.
+
+**Verdict 1: the postcheck (`postcheck.json`).** Question: is `rows_v1_final.jsonl` fit to ASSEMBLE into the book's chunks?
+
+Deterministic evidence over all 95 rows: the parity tool `--check`; `gen_sidecars.py --check`; the validator report
+(read, not run); and the close tool's dry report (see the pin table), from which you read `gates.json` by script and list
+every gate that is not met. Gates about this pair of lanes and about the owner's two choices (`--acf`, `--next-book`) are
+expected to be unmet now and are not findings; any other unmet gate is.
+
+Rows you read whole, by line. Your mandatory set is every row graded low and every row a named question names:
+W3-001, W3-002, W3-003, W4-011, W5-001, W5-002, W5-003, W5-004, W5-005, W5-006, W5-007, W5-008, W5-009, W5-010, W5-011, W5-012, W5-013, W5-014, W6-005, W8-008, W10-005, W10-009. Your EXTRA rows (computed; the other lane has different ones): W2-005, W6-006, W7-010, W8-002, W8-003, W10-010.
+
+For each row read, test against the witnesses by script extract of the row's span:
+
+- Is the boundary warrant the row's own, in the row's own terms, and does the witness show what the row says it shows?
+- Does the confidence follow from the stated grounds? Is the strongest rejected alternative a real one?
+- Does every quotation appear in the witness it is attributed to?
+- Does any field assert as measured something that is judged?
+
+Record `verdict` (`fit_to_assemble` or `not_fit`); `blocking` (row ids, empty list if none); `residual` (entries with `row_id`,
+`e_class`, `severity` `high`/`medium`/`low`, `origin`, `defective_text`, `byte_evidence`, `proposed_cure`; grade severity by what
+a reader of the row would be misled about, not by how easy the cure is; any high or medium residual blocks assembly);
+`rows_read` (each row id with one line of what you tested and found); `checks_run` (each command with its verdict as printed).
+
+**Verdict 2: the final check (`final_check.json`).** Question: is the BOOK fit to CLOSE, over the whole record you could read?
+
+Record:
+
+- `book`: `Rev`; `corpus`: `rows_v1_final.jsonl`; `corpus_sha256`: computed by you. If it is not the pinned value, stop and
+  escalate.
+- `model` and `grader_role`: `model` is the carrier's `declared_fallback_model`, ONLY if that is the model you are in fact
+  running as. If you know you are a different model, or cannot tell, write what you know and say so in `limits`; do not copy
+  the carrier's value to satisfy a gate. `grader_role` is `grader_fallback (OW-25)`.
+- `audit_coverage`: exactly what you read, and `what_i_did_not_check`.
+- `byte_verifications`: each with its claim, the tool run and the result.
+- `residual`: same form as the postcheck's.
+- `close_gate_assessment`: a list with one entry per item of `CAMPAIGN_CLOSE_GATE.v1.md` (items 1-25) and one for each addendum
+  that binds this close, each `{item, met, type, evidence, tier}`. `met` is `true` or `false`, never anything else. Where an
+  item is campaign-level or not yet due at a book close, say so in `evidence` and mark it by what is true of this book. An
+  unmet entry carries in `type` why it is unmet. Two entries are unmet by the owner's own rulings and each carries a fixed
+  type string: the campaign-end architect review deferred by OW-28, and the stage-1 transcript audit. Take the two strings
+  from the close tool's `UNMET_TYPES`, exactly. Neither may ever be recorded as met. If you find any OTHER item unmet, record
+  it with a `type` in your own words that says what is missing: the close tool will refuse, and that is correct.
+- `process_findings`: what you saw in how this close was produced that the owner should know.
+- `stage1_findings_disposition`: `[]`, because no stage-1 packet exists.
+- `transcript_coverage`: integers `attempts_total` and `attempts_with_a_transcript` from the census tool's `per_book.Rev`
+  (`attempts`, `transcript_retained`), `attempts_with_no_transcript` (their difference), `bytes_audited_by_stage1: 0`,
+  `reconcile_verdict: "NOT_RUN"`, and a `statement` in your own words that the stage-1 transcript audit is OWED, NOT MET.
+- `verdict`: `fit_to_close` or `not_fit`. A `fit_to_close` means fit on the evidence you read, with the transcript audit owed and
+  the campaign-end review deferred. Say that in `statement`, never more.
+
+**Verdict 3: close-gate items 20-23 (`items_20_23.json`).** Keys `item_20` to `item_23`. For each: `fit_to_accept` (true or false),
+`reservations`, `findings`, `checks_i_ran`. Read each item's demand in the close gate before grading it.
+
+- **Item 20, the scholar record.** Run both tools with `--check`. Read these unit ranges and nothing else of the document:
+  lines 10-10 (Revelation unit 4); lines 12-12 (Revelation unit 5); lines 14-14 (Revelation unit 6); lines 16-16 (Revelation unit 7); lines 22-22 (Revelation unit 10); lines 26-26 (Revelation unit 12). For each unit ask: is every ground stated in the unit's own terms, and could a scholar who disagrees find
+  the evidence against the row? Does the document bind the corpus it describes?
+- **Item 21, the method record.** Stand-in text for item 21.
+- **Item 22, the atlas rows.** Run `gen_atlas_rows.py --check`, and `check_atlas_rows.py` with `--out-root` set to `work\atlas` in
+  your OUT, plain and with `--selftest`. Record `feed_sha256`: the sha256 you computed of `atlas_candidate_feed_rows.jsonl`. Read
+  these ids in the feed and in the dimensions file: W1-003, W1-004, W2-001, W2-003, W2-004, plus every row of the pairs in NQ-1. Audit the README's
+  claims against the files. The question that matters: does any row carry, as measurement, something that is a judgement?
+- **Item 23, the proposals and their adjudication.** Are the proposals inside the proposer brief's scope? Test at least two
+  `evidence_from_this_book` claims, and at least two of the adjudicator's `evidence_checks`, against the files that would show
+  them false. Is each REJECT reasoned? Does the adjudicated file say exactly what the adjudication says
+  (`gen_proposals_adjudicated.py --check`)? Stand-in tail for item 23.
+
+**Named questions (`named_questions.json`).** A JSON object with one key per id below, each `{answer, evidence, tier, class}`. `tier`
+is one of MEASURED, EXTRACTED, TRANSCRIBED, REPORTED, INFERRED, ASSUMED, UNAVAILABLE: name the tier you actually hold. `class`
+is `close_blocker`, `disclosed_residual`, `debt_after_close` or `resolved`.
+
+- **NQ-1 the unruled pairs.** The atlas marks linked pairs `possible_inconsistency_unruled`. Find every such pair by script. For
+  each, read both rows in the corpus. Is there an inconsistency a reader of the rows would be misled by?
+- **NQ-2 licence wording.** What does the scholar record say about the licences or terms of the source texts? Is each such
+  statement supported by a pinned file, and at what tier?
+- **NQ-3 the adjudication.** One adjudicator ruled, on the same model family as the proposer. Does any adopted proposal depend on
+  a rejected or deferred one? Does any adopted text rest on a citation that does not hold?
+- **NQ-4 the shared files.** At `--close` the close tool appends to files shared across books (read its dry report for the list).
+  Under the close gate's item 15 and its addenda, whose act is each append?
+- **NQ-5 the completion receipt's wording.** Read the text the close tool will write into the completion receipt about what
+  happens after this close and which directive it cites. Is it accurate against the close gate's addenda?
+- **NQ-6 the dry report.** List every unmet gate of your dry report. Which, if any, is neither about this pair of lanes nor an
+  owner's choice?
+- **NQ-1 the last rung.** Compare `rows_v1_final.jsonl` with `close\reviewed_book_joined.v1.jsonl` by script, field by field, and that file with the ten accepted part files and the changes file its manifest names. What differs? Do the two manifests say exactly that?
+- **NQ-2 the BOSS record.** It was joined by a script from installed rulings. Take three of its 26 conditions, one part ruling (R-W1 to R-W10), one whole-book question (R-Q1 to R-Q10) and R-LATE, and test them on the rows yourself. Does the record claim more than a transcription and a measurement can carry?
+- **NQ-3 the repairs.** For each row in the item-25 list, does the row now say what the fix-up round or the whole-book ruling ordered, and is the new sentence true? The blind confirmation (WBF) refuted one late change on its first round: is the corrected text the one in the final rows?
+- **NQ-4 the numbering of 12:18.** SBLGNT alone numbers a 12:18; RP and the WEB set its words at the head of 13:1, and every span is on the WEB face. Does every row that touches 12:17 to 13:1 state the same witness facts as the witness files and the verse inventory?
+- **NQ-5 row references in the text.** Sample five entries of `close\row_id_crosswalk.v1.json`. Does each reference resolve to the row it means?
+- **NQ-6 the routed items.** Re-count three sources against `fable_end_review\routed_items.v1.jsonl`. Is one lost or doubled? Is the item on the seven paragraph marks with no conclusion (REV-FE-ORCH-01) still true of the rows?
+- **NQ-7 models.** The writers, lenses L1, L2O and L3 and the fix-ups ran on claude-opus-5-5; lenses L1F and L2, every ruling and the one blind confirmation ran on claude-fable-5-2; close lanes D1 and D2 on claude-opus-5-5, D3 and D5 on claude-fable-5-2; merged lane A on claude-fable-5-2 and lane B on claude-opus-5-5. Does every record you are pinned to say so: the BOSS record, the frozen landed-outputs manifest, the lanes' landed files? Name any pinned record that says one model ran every lane, and answer UNAVAILABLE where no pinned record gives a lane's model. You read no receipts file.
+- **NQ-8 the wording classes.** The class ruling (WBC) and its follow-up say how many listed statements were kept, had their side words swapped, or were rewritten. Re-count them on the final rows by script. Does any row still carry wording the ruling ordered changed?
+- **NQ-9 the decision trail.** `disputes.json` is this book's record of its disputes, and `decision_trail\index\decision_index_Rev.v1.jsonl` its decision index. Learn the shape of each by script; do not print either whole. Take three entries of the disputes record, one of them the entry with the longest record. Follow each to the lens finding, the ruling and the change it names, in the files you are pinned to. Does the record say what those files say, with the model and role of each voice, and is what was not recorded said to be UNAVAILABLE? Does the index reach every one of your mandatory rows, and does each such line lead to the ruling that decided the row? Name every row the index does not reach and every entry that says more than its sources.
+- **NQ-10 the two rows no blind lens read.** The second ruling on part 5 (`review\landed\ruling_PB2_W5.json`, under `unresolved_uncertainty`) records that W5-001 and W5-002 were written by the fix-up round after the lenses had run, so that no blind lens read them and the ruling lane was their only reviewer in that round. You and the other lane, each blind to the other, are their blind confirmation; the ruling's view of them is not yours to adopt. Read both rows whole, with the row before W5-001 and the row after W5-002. For each row, by script extract from the witness files: does the witness show each edge where the row puts it? Does every quotation stand in the witness it is attributed to? Does the stated confidence follow from the stated grounds? Does any sentence give as measured what is judged? Answer for each row `confirmed` or `not_confirmed`, with the bytes that show it, and class the answer by what a reader of the row would be misled about.
+
+**Your read order.** **Lane B reads EVIDENCE-FIRST.** Read the governance files and the evidence records first (dry report, parity, validator report, sidecars), then items 23, 22, 21, 20 in that order. Only then read your mandatory and extra rows in DESCENDING line order and test what the evidence records led you to expect against them, then the named questions. Where an evidence record disagrees with what you see in the rows, the rows are what is being closed.
+
+**`lane_meta.json`:** `{lane, attempt_id, model, grader_role, shared_reader_statement, files_opened: [{path, sha256}], tools_run, limits, e19_selfreport}`. `e19_selfreport` states, truthfully: that you ran no listing and no glob, opened only pinned paths, read no receipts file and no transcript, wrote only under your OUT, and anything you did otherwise.
+
+**`final_message.md`:** at most 40 lines: the three verdicts, every high or medium residual, every named question you class
+`close_blocker`, and your limits.
+
+**Deliverables.** Six files in OUT: `postcheck.json`, `final_check.json`, `items_20_23.json`, `named_questions.json`,
+`lane_meta.json`, `final_message.md`. Write `postcheck.json` as soon as the rows are read, and rewrite each file whenever a
+stage changes it. The result file named at the end of this brief lists all six. Its `verdict` says only whether you delivered
+them; the three verdicts of the close are in the six files.
+
+**Hard stops (escalate in your final message rather than write a verdict):** the corpus sha256 is not the pinned value; a pinned
+file's sha256 is not the table's; a tool you were told writes nothing wrote something; you cannot tell which model you are and
+the carrier's value would have to be assumed.
+## Items this book adds
+
+**J0 (models, OW-44).** The pair is lane A on claude-fable-5-2 and lane B on claude-opus-5-5, blind to each other; a Fable boss rules on
+their reconciliation. Name your own model in `final_check.json` and `lane_meta.json` exactly as your brief's LANE-MODEL line gives it. Do
+not read, ask for or infer the other lane's work.
+Three sentences of the task above do not apply to this book, because OW-42 superseded OW-25 for Revelation and OW-44 point 1 set this
+pair: under "What this pass is not", the sentence that the model is the recorded fallback; under Verdict 2, the sentence that `model` is
+the carrier's `declared_fallback_model`; and the sentence that `grader_role` is `grader_fallback (OW-25)`. In their place: `model` is the
+id on your LANE-MODEL line, ONLY if that is the model you are in fact running as. If you know you are a different model, or cannot tell,
+write what you know, say so in `limits`, and treat it as the task's last hard stop, with the LANE-MODEL value in the place of the
+carrier's. `grader_role` is `blind merged-close lane, one of a Fable and Opus pair (OW-44 point 1)`. Record no fallback and no
+downgrade for yourself: none is in force for this pair.
+
+**J1 (gate item 1), the support sample.** `close\support_sample.v1.json` names every fifth row that both first lenses (L1 and L1F) read and
+left without a defect. For each sampled row, re-derive both edges from the witness files and say whether the row's stated evidence
+supports them. Record the rows, the finding on each, and the sha256 of the corpus you read.
+
+**J2 (gate items 14 and 25), the repaired rows.** The rows are W1-003, W1-006, W2-001, W2-003, W2-005, W2-006, W2-007, W3-001, W3-002, W3-003, W4-001, W4-002, W4-003, W4-004, W4-005, W4-006, W4-007, W4-008, W4-009, W4-010, W4-011, W5-001, W5-002, W5-003, W5-004, W5-005, W5-006, W5-007, W5-008, W5-009, W5-010, W5-011, W5-012, W5-013, W5-014, W6-001, W6-002, W6-003, W6-004, W6-005, W7-001, W7-002, W7-003, W7-004, W7-005, W7-006, W7-007, W7-008, W7-009, W7-010, W7-011, W7-012, W7-013, W7-014, W7-015, W8-001, W8-002, W8-004, W8-005, W8-006, W8-007, W8-008, W8-009, W8-010, W8-011, W8-012, W9-001, W9-002, W9-003, W9-004, W9-005, W9-006, W9-007, W9-008, W10-001, W10-002, W10-003, W10-004, W10-005, W10-006, W10-007, W10-008, W10-009, W10-010: the rows the fix-up rounds of W3 and W5 rebuilt and the rows
+the late changes touched. Read each whole, with the row before it and the row after it. Say whether the repair did what its ruling
+ordered, whether the new text is true, and whether a neighbour now disagrees with it.
+
+**J3 (gate items 1, 14, 16, 18, 19 and 25).** These fall due at the close act. Say for each what the files you may read already show, and what only the
+orchestrator can supply. Do not grade an item MET on a promise.
+
+**J4 (routed items).** An item in `fable_end_review\routed_items.v1.jsonl` is a question for the campaign-end review, not a hold. Report one
+only if it states a factual byte error that still stands in the corpus.
+
+## PINNED INPUTS
+
+| input | sha256 |
+|---|---|
+| `SP\Rev\rows_v1_final.jsonl` | `567d58477692f337239eb96ab5864963f365734b03767f16fdc459b9ecf442f7` |
+| `SP\Rev\rows_v1_final.manifest.json` | `172a910fa9546dc95edc442c30307e1b4eed14edf2443df67cb752349354fbc1` |
+| `SP\Rev\rows_v1_final.jsonl.validator_report.json` | `cb0c7a1d92ccefaabc55c1bc91f820e9a03207945ddf443a21c3fb7aa98dc8ef` |
+| `SP\Rev\close\reviewed_book_joined.v1.jsonl` | `b93d26f176a271af6712a85a569f28802b42cf7de54798c03abb7193e7b8fe37` |
+| `SP\Rev\close\reviewed_book_joined.v1.manifest.json` | `8c15955f0cca9ad917ddcdad8ec8569e03c31696a4d0194d5aea6d7b9d1d4296` |
+| `SP\Rev\close\reviewed_book_changes.v1.json` | `520546b53591f12cec85aee9e46c8949280f53473930f10346cbe67732e16f6c` |
+| `SP\Rev\review\rev_boss_audit.v1.json` | `02c88cabc159176f6329dfd2125397616299a803ee98f463f3ed0f6219e8395f` |
+| `SP\Rev\close\support_sample.v1.json` | `bdf54979e44ea59a93c52a41f1c0b3ba4f18499be689bd657afd2c3ee1cced7b` |
+| `SP\Rev\close\row_id_crosswalk.v1.json` | `144957f26f249c5f749355ca46a70e1e9cd08b424768cec9b453a9ae3c1894bf` |
+| `SP\Rev\cwo\cwo_parity.rows_v1_final.json` | `b319809cca02e3428bda7f0fb5747d4b8fa9e0a8c1cff28c1325b7b999f76195` |
+| `SP\Rev\review\landed\fixup_W3_changes.json` | `87c55c81fd92933afe3e54a9158f5cc16c52ddee5135ce12a716d72f38ef8508` |
+| `SP\Rev\review\landed\fixup_W5_changes.json` | `12c6404b490f18d92589feede2006df67fc8d1afdc226a512124afa5d7a310ee` |
+| `SP\Rev\review\coverage\confirm_WBF.json` | `e1d909abb22fd3aea0e43e9c612c58a6c1b5357bf8a79b4d7ea5e53047302926` |
+| `SP\Rev\review\coverage\confirm_WBF_followup.json` | `27201e9a113aa1e41cb7f8f729a86035904f611c86538e2941862aa940d8b75f` |
+| `SP\Rev\deliverables\method_change_proposals.Rev.adjudicated.jsonl` | `ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356` |
+| `SP\Rev\close\method_proposals_shared_append.v1.json` | `ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356` |
+| `SP\Rev\rev_device_inventory.json` | `639dc5e5a78310dc93ebaa72c84d3c14d03b3fd1622118871872e4ede9a1e33f` |
+| `SP\Rev\book_strategy_Rev.md` | `7902ee4a24f0436bd200117607fee75a76da516f5a27877694ba92dc1fbc5faf` |
+| `SP\Rev\verse_inventory.json` | `fba584719e2e7bf6cad22c627a85d2f8a961074df67c24a71c6f88c6916801dc` |
+| `SP\Rev\Rev_rp.txt` | `fd99547277308430ac12d16823daae05aca70b98c7ae0bc6c26e9ee6f6894319` |
+| `SP\Rev\Rev_sbl.txt` | `f7dbfab52dd14181e7bc7ecc6344fef4f0cada35e8248510362048dd9626b473` |
+| `SP\Rev\Rev_web_clean.txt` | `da11ac95555ebf45fec90692dd4c59a652da03c78670f757eaa1c9c35577e915` |
+| `SP\Rev\pmarks_Rev.json` | `3f8a30213fe180780ddf3cbb63ac5cd8fa3862a6c0c4f4a981772682921c9a9b` |
+| `SP\Rev\fable_end_review\routed_items.v1.jsonl` | `473a4570ee653be440844bdf4790c5e6dd26893ae8f87b0200ba5108e68a3ff1` |
+| `SP\Rev\disputes.json` | `ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356` |
+| `SP\Rev\decision_trail\index\decision_index_Rev.v1.jsonl` | `ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356` |
+| `SP\Rev\close\rev_landed_outputs_manifest.frozen_for_merged_lanes.v1.json` | `a443669d6b52b202b062c5bc0543bd16d81a5c4cdc041c66ef241bb8076cacf3` |
+| `SP\Rev\scholar_record\REV_SCHOLAR_RECORD.v1.md` | `db045a0a7eed1f8d6defb94190d76de7370e2524efefe6eb087062f19afb09de` |
+| `SP\Rev\scholar_record\gen_scholar_record.py` | `7ed607ebf19ab155667088bb78bead8ff61d9eba38f8b32e3edecb78b2d94b8e` |
+| `SP\Rev\scholar_record\check_scholar_record.py` | `7ed607ebf19ab155667088bb78bead8ff61d9eba38f8b32e3edecb78b2d94b8e` |
+| `SP\Rev\scholar_record\scholar_record_check.v1.json` | `ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356` |
+| `SP\Rev\deliverables\README.md` | `1e0a89e956b5d7b8da7f10deb3b42354a31fb827110bd29dad9577d072a170ea` |
+| `SP\Rev\deliverables\atlas_candidate_feed_rows.jsonl` | `46a61970dc4ebbf570dee1411ffe16216b7855ae89957a289f41feea80ffc1bd` |
+| `SP\Rev\deliverables\gen_atlas_rows.py` | `7ed607ebf19ab155667088bb78bead8ff61d9eba38f8b32e3edecb78b2d94b8e` |
+| `SP\Rev\deliverables\gen_sidecars.py` | `7ed607ebf19ab155667088bb78bead8ff61d9eba38f8b32e3edecb78b2d94b8e` |
+| `SP\Rev\sidecar_src_rev.jsonl` | `ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356` |
+| `SP\Rev\close\landed\D3_e1\method_change_proposals.Rev.candidate.jsonl` | `da6899d17fcad2916e2e2ccdffb3c07694eadf3d8eb7617747db4fdb5749352a` |
+| `SP\Rev\close\landed\D5_e1\method_change_adjudications.Rev.v1.json` | `ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356` |
+| `SP\..\BIBLE_CHUNKING_METHOD.v11.md` | `1e0a89e956b5d7b8da7f10deb3b42354a31fb827110bd29dad9577d072a170ea` |
+| `SP\..\method_change_proposals.v1.jsonl` | `27922f4812c4fa3ff3b370b21f23da67ba6b418a938420eb76e4f6cddb3c3119` |
+| `SP\..\CAMPAIGN_CLOSE_GATE.v1.md` | `727c8744bf7a2c09f2a1afee5baac159d7f0096fb40520913db5aafc7580c5da` |
+| `SP\Rev\review\landed\ruling_PB_W1.json` | `877e7dc6d00c1d5e84a275abeef02c2619a7842897b38a24775be8b597b1212f` |
+| `SP\Rev\review\landed\ruling_PB_W2.json` | `4fff589946f71212f875b57e2cdcbefdda485dd95700fc6f3b94e7e7a4697329` |
+| `SP\Rev\review\landed\ruling_PB_W3.json` | `3678a9faac56b1c6d8a8a595395f7c0d1af93b8ba997d138cdbee1cfd35dc56c` |
+| `SP\Rev\review\landed\ruling_PB2_W3.json` | `91b68a8ca278b3406fe4952c1fd3f98bb5b128830e99e791eaa3605b4ae6a4e7` |
+| `SP\Rev\review\landed\ruling_PB_W4.json` | `a6733a8892151809d632e446a5c97606941e3c6ff2120ca220360f4c68b525d5` |
+| `SP\Rev\review\landed\ruling_PB_W5.json` | `b03519d2d8579c822b8a090bfd21493610ac769bc3307e5b277850318a70e42d` |
+| `SP\Rev\review\landed\ruling_PB2_W5.json` | `6e9950e2c387bf450fa297032f1494fd652d2529d3bec4c01108750306a2b0ba` |
+| `SP\Rev\review\landed\ruling_PB_W6.json` | `544fe1b962d9725265c233e3bb41a1150d892923ae376e6a4477134851167609` |
+| `SP\Rev\review\landed\ruling_PB_W7.json` | `11e7b725233c605b6001b683c419edb7e28b954532b1dfa24e82bf69e215ec81` |
+| `SP\Rev\review\landed\ruling_PB_W8.json` | `74005acf7a02b245db8f4907fde3a19873e3b795227ac4986240afc63b0c2528` |
+| `SP\Rev\review\landed\ruling_PB_W9.json` | `de672544b66cf07bf6b93844d6c64cf39161214e669792727da09f5772c2ba24` |
+| `SP\Rev\review\landed\ruling_PB_W10.json` | `d294658dc31444d7dbbee6c241eb8f30c72259cc5d3eb8655faa44977045c117` |
+| `SP\Rev\review\coverage\ruling_PBRW2.json` | `0cd7798fe40faae92f689b8ec3808fb362d3ee5c9f6a06be7ff44370b862389b` |
+| `SP\Rev\review\coverage\ruling_PBRW4.json` | `fc0fbe385ba08d5537784e97d93d950e9f6284b4fa62d2da144f373d6ec003c3` |
+| `SP\Rev\review\coverage\ruling_PBRW4B.json` | `176cec63e2d21ec12cf64eb3fdafa6108d68ff0b12be93427fdf3cefa3361cf5` |
+| `SP\Rev\review\coverage\ruling_WBQ1.json` | `6181bed52cacfdc44aec20858ba410be2dc278a773ece4e88e4f58fcd259b5d8` |
+| `SP\Rev\review\coverage\ruling_WBQ1_followup.json` | `8d35681fefe9b59207d366572c5ba82925cba0e7f9cf431451b9daf6e563812e` |
+| `SP\Rev\review\coverage\ruling_WBQ1_followup2.json` | `5e77ff04374e94f0be3ca0e8dd35818601c83754cb7c7fbc607f401352ca47aa` |
+| `SP\Rev\review\coverage\ruling_WBQ2.json` | `6077da4a78f88c1d6b18a6653300798e6157d9959f19f10a543995775166797c` |
+| `SP\Rev\review\coverage\ruling_WBQ2_followup.json` | `98a40b357aa836386a5b037c0f3fa80bb435e719015ffedbf6c70825d6462b88` |
+| `SP\Rev\review\coverage\ruling_WBC.json` | `471b15236c959f1526ac399e64dc14d9c2c1beb6d38c502876c9931a6b4e8fdf` |
+| `SP\Rev\review\coverage\ruling_WBC_followup.json` | `f711b481151c682cd90e5334bae65a3566d3e6f1e5bf19abdd7f0b07cc56fc64` |
+
+How you may use each input:
+
+- `SP\Rev\rows_v1_final.jsonl`: READ by line. The corpus being closed: 95 rows, row id `decision_id`. Compute its sha256 yourself.
+- `SP\Rev\rows_v1_final.manifest.json`: READ. What the final file is built from, and its change rule.
+- `SP\Rev\rows_v1_final.jsonl.validator_report.json`: READ by key. The suite's report on the corpus.
+- `SP\Rev\close\reviewed_book_joined.v1.jsonl`: READ by script. The source of the final file (NQ-1).
+- `SP\Rev\close\reviewed_book_joined.v1.manifest.json`: READ. The ten part files and the changes file of the join (NQ-1).
+- `SP\Rev\close\reviewed_book_changes.v1.json`: READ by script. Every field the whole-book rulings changed, once (NQ-1, NQ-3).
+- `SP\Rev\review\rev_boss_audit.v1.json`: READ by key. The one BOSS record (NQ-2).
+- `SP\Rev\close\support_sample.v1.json`: READ. The item-1 sample: audit each sampled row on the corpus bytes.
+- `SP\Rev\close\row_id_crosswalk.v1.json`: READ by script. Part ids, delivered ids and in-row references (NQ-5).
+- `SP\Rev\cwo\cwo_parity.rows_v1_final.json`: READ. The class-order parity record.
+- `SP\Rev\review\landed\fixup_W3_changes.json`: READ by key. The fix-up round of W3 (NQ-3).
+- `SP\Rev\review\landed\fixup_W5_changes.json`: READ by key. The fix-up round of W5 (NQ-3).
+- `SP\Rev\review\coverage\confirm_WBF.json`: READ by key. The blind confirmation of the late changes, first round (NQ-3).
+- `SP\Rev\review\coverage\confirm_WBF_followup.json`: READ by key. Its follow-up (NQ-3).
+- `SP\Rev\deliverables\method_change_proposals.Rev.adjudicated.jsonl`: READ by script. The proposals with their verdicts (item 23).
+- `SP\Rev\close\method_proposals_shared_append.v1.json`: READ. The act that appended them to the shared log (item 23).
+- `SP\Rev\rev_device_inventory.json`: READ by key. Devices, attribution lines.
+- `SP\Rev\book_strategy_Rev.md`: READ the sections your rows need. The rules the rows were written under.
+- `SP\Rev\verse_inventory.json`: READ by key. The verse inventory on the WEB face (NQ-4).
+- `SP\Rev\Rev_rp.txt`: READ by script. Primary Greek witness.
+- `SP\Rev\Rev_sbl.txt`: READ by script. Secondary Greek witness.
+- `SP\Rev\Rev_web_clean.txt`: READ by script. English witness.
+- `SP\Rev\pmarks_Rev.json`: READ by script. Paragraph marks and variant sites.
+- `SP\Rev\fable_end_review\routed_items.v1.jsonl`: READ by line. Every item sent to the end review (NQ-6).
+- `SP\Rev\disputes.json`: READ by script. The disputes record of this book (NQ-9).
+- `SP\Rev\decision_trail\index\decision_index_Rev.v1.jsonl`: READ by script. The decision index of this book (NQ-9).
+- `SP\Rev\close\rev_landed_outputs_manifest.frozen_for_merged_lanes.v1.json`: READ by script. Landed outputs, frozen for you.
+- `SP\Rev\scholar_record\REV_SCHOLAR_RECORD.v1.md`: READ ONLY the line ranges your items name. The scholar record.
+- `SP\Rev\scholar_record\gen_scholar_record.py`: RUN with `--check`. Its generator.
+- `SP\Rev\scholar_record\check_scholar_record.py`: RUN with `--check`. Its checker.
+- `SP\Rev\scholar_record\scholar_record_check.v1.json`: READ. The checker's record.
+- `SP\Rev\deliverables\README.md`: READ in full. What D2 delivered.
+- `SP\Rev\deliverables\atlas_candidate_feed_rows.jsonl`: READ by script. The item-22 feed.
+- `SP\Rev\deliverables\gen_atlas_rows.py`: RUN with `--check`. Its generator.
+- `SP\Rev\deliverables\gen_sidecars.py`: RUN with `--check`. The sidecar generator.
+- `SP\Rev\sidecar_src_rev.jsonl`: READ by script. The sidecars.
+- `SP\Rev\close\landed\D3_e1\method_change_proposals.Rev.candidate.jsonl`: READ in full. The proposals as D3 wrote them.
+- `SP\Rev\close\landed\D5_e1\method_change_adjudications.Rev.v1.json`: READ by script. The adjudication.
+- `SP\..\BIBLE_CHUNKING_METHOD.v11.md`: READ the sections your items name. The method record after this book.
+- `SP\..\method_change_proposals.v1.jsonl`: READ by script, the rows of this book only. The shared proposals log.
+- `SP\..\CAMPAIGN_CLOSE_GATE.v1.md`: READ the items you grade. The close gate.
+- `SP\Rev\review\landed\ruling_PB_W1.json`: READ when a row, proposal or claim names it. A ruling in force.
+- `SP\Rev\review\landed\ruling_PB_W2.json`: READ when a row, proposal or claim names it. A ruling in force.
+- `SP\Rev\review\landed\ruling_PB_W3.json`: READ when a row, proposal or claim names it. A ruling in force.
+- `SP\Rev\review\landed\ruling_PB2_W3.json`: READ when a row, proposal or claim names it. A ruling in force.
+- `SP\Rev\review\landed\ruling_PB_W4.json`: READ when a row, proposal or claim names it. A ruling in force.
+- `SP\Rev\review\landed\ruling_PB_W5.json`: READ when a row, proposal or claim names it. A ruling in force.
+- `SP\Rev\review\landed\ruling_PB2_W5.json`: READ when a row, proposal or claim names it. A ruling in force.
+- `SP\Rev\review\landed\ruling_PB_W6.json`: READ when a row, proposal or claim names it. A ruling in force.
+- `SP\Rev\review\landed\ruling_PB_W7.json`: READ when a row, proposal or claim names it. A ruling in force.
+- `SP\Rev\review\landed\ruling_PB_W8.json`: READ when a row, proposal or claim names it. A ruling in force.
+- `SP\Rev\review\landed\ruling_PB_W9.json`: READ when a row, proposal or claim names it. A ruling in force.
+- `SP\Rev\review\landed\ruling_PB_W10.json`: READ when a row, proposal or claim names it. A ruling in force.
+- `SP\Rev\review\coverage\ruling_PBRW2.json`: READ when a row, proposal or claim names it. A ruling in force.
+- `SP\Rev\review\coverage\ruling_PBRW4.json`: READ when a row, proposal or claim names it. A ruling in force.
+- `SP\Rev\review\coverage\ruling_PBRW4B.json`: READ when a row, proposal or claim names it. A ruling in force.
+- `SP\Rev\review\coverage\ruling_WBQ1.json`: READ when a row, proposal or claim names it. A ruling in force.
+- `SP\Rev\review\coverage\ruling_WBQ1_followup.json`: READ when a row, proposal or claim names it. A ruling in force.
+- `SP\Rev\review\coverage\ruling_WBQ1_followup2.json`: READ when a row, proposal or claim names it. A ruling in force.
+- `SP\Rev\review\coverage\ruling_WBQ2.json`: READ when a row, proposal or claim names it. A ruling in force.
+- `SP\Rev\review\coverage\ruling_WBQ2_followup.json`: READ when a row, proposal or claim names it. A ruling in force.
+- `SP\Rev\review\coverage\ruling_WBC.json`: READ when a row, proposal or claim names it. A ruling in force.
+- `SP\Rev\review\coverage\ruling_WBC_followup.json`: READ when a row, proposal or claim names it. A ruling in force.
+
+## Budget
+
+About 90 tool calls; stop and report at 140. Keep printed output small: count and summarise, never print a file whole.
+
+## YOUR FINAL MESSAGE
+
+Write the result to `C:\Users\lowel\AppData\Local\Temp\claude\s\436798171448\scratchpad\rev_p0\lane_CK1B\mirror_final_scr\rev_close_MERGED_B\MERGED_B_result.json`, then return the same JSON as your final message: one object with exactly
+these keys: `attempt_id`, `execution_id`, `verdict`, `deliverables`, `verification`, `unresolved_uncertainty`. `verdict` is one of `delivered` or `delivered_with_gaps`, unless your task names another set. `deliverables` lists every file with name, sha256 and bytes. `verification` lists each claim with
+how it was checked and the result. Name the model you ran on as `claude-opus-5-5` inside `verification`. Add `e19_selfreport`
+as a note inside `verification`. This is an accountable work summary, not chain of thought and not independent proof.

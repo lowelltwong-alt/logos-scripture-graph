@@ -1,0 +1,161 @@
+--- Rom\review\build_close_launch.py
++++ install\Rev\review\build_close_launch_rev.py
+@@ -1,14 +1,25 @@
+ #!/usr/bin/env python3
+-"""Build one Romans close-kit brief and launch message from BRIEF_CLOSE.template.md and a lane spec (TE-1, TE-4: data,
+-not a new generator).
++"""Build one Revelation close-kit brief and launch message from BRIEF_CLOSE.template.md and a lane spec (TE-1, TE-4).
+ 
+-Romans port, 2026-12-14 (TE-1). The pins are MEASURED from disk. The key list comes from Rom/close/close_lanes.v1.json. It refuses: a brief that names
+-another book (E-65) unless the spec allows it, a brief that does not name the execution exactly once, a brief or message
+-that exists and differs (E-41, E-44), a pin listed twice, a token left unfilled, and a pin guard that is not CLEAR. It
+-then runs _brief_pin_check.py and _launch_message_check.py --book Rom.
++Ported 2026-12-22 by CK1 (rev_close_kit_build_ck1_a1#e1) from Rom/review/build_close_launch.py, by reading. What differs:
++  * EACH LANE'S OWN MODEL (OW-42, OW-44). The model, the Agent-tool model word, the role text and the message's model sentence
++    come from Rev/close/lane_params.v1.json `lane_models`, never from a constant. The brief carries `LANE-MODEL: <id>` once; the
++    message's sentence must name that id exactly once ("this lane runs on <id>"); the launch-message check runs with
++    --lane-model <id>, so a brief, a message and a launch call that disagree are refused.
++  * The message text and the Revelation model sentences are read, never imported, from Rev/phase0_lanes/build_launch.py
++    (MESSAGE, OPUS_LINE, FABLE_BOSS_LINE, FABLE_CHECK_LINE, OPUS_CHECK_LINE): copied from the tool, not composed (OW-43 a).
++    Importing that module would load the whole Phase 0 harness. A Fable sentence that says "runs on Fable" takes the model
++    id by one exact replacement the parameters name, and the result is checked.
++  * The other-book check carries its own list of book names (Revelation's review builder is not imported).
++It refuses: a spec that is not a close-kit spec; a lane with no lane_models entry; a model sentence that does not name the
++lane's model exactly once; a brief that names another book (E-65) unless the spec allows it; a brief that does not name the
++execution exactly once; a pin listed twice; a token left unfilled; a brief or message that exists and differs (E-41, E-44); a
++pin guard that is not CLEAR. It then runs _brief_pin_check.py and _launch_message_check.py --book Rev --lane-model <id>.
+ A dry run writes the brief AND the message under SCR/dry_review and runs both checks on them; nothing goes to SP.
+ 
+-usage: build_close_launch.py --spec lane_spec_<LANE>.json [--dry-run] [--scr DIR]
++usage: build_close_launch_rev.py --spec lane_spec_<LANE>.json [--dry-run] [--scr DIR]
+ """
+ import argparse
++import ast
++import hashlib
+ import json
+@@ -25,19 +36,56 @@
+ SP = BK.parent
+-sys.path.insert(0, str(HERE))
+-sys.path.insert(0, str(BK / "phase0_lanes"))
+-from build_launch import MESSAGE, write_once, sha, LEDGER, M8, worker_block  # noqa: E402
+-import ast  # noqa: E402
++M8 = SP.parent
++LEDGER = M8 / "ERROR_PATTERN_LEDGER.v1.md"
++sys.path.insert(0, str(SP / "campaign"))
++from m8_execution_efficiency import worker_block  # noqa: E402  the efficiency launch contract
++SCR = Path(r"C:\Users\lowel\AppData\Local\Temp\claude\s\436798171448\scratchpad\rev_close")
++LANE_RX = re.compile(r"[Tt]his lane runs on (claude-[a-z0-9-]*[a-z0-9])")
++# Every other book of the canon, by campaign id and by English name. Words that are also common English ("Acts", "Mark",
++# "Numbers", "Judges", "Job", "Ruth") are matched only in their id form, so a sentence about a mark is not a book.
++OTHER_BOOK = re.compile(r"\b(?:Gen|Exod|Lev|Num|Deut|Josh|Judg|1Sam|2Sam|1Kgs|2Kgs|1Chr|2Chr|Ezra|Neh|Esth|Ps|Prov|Eccl|Song|Isa|Jer|Lam|"
++                        r"Ezek|Dan|Hos|Joel|Amos|Obad|Jonah|Mic|Nah|Hab|Zeph|Hag|Zech|Mal|Matt|Luke|John|Rom|1Cor|2Cor|Gal|Eph|Phil|Col|"
++                        r"1Thess|2Thess|1Tim|2Tim|Titus|Phlm|Heb|Jas|1Pet|2Pet|1John|2John|3John|Jude|Genesis|Exodus|Leviticus|"
++                        r"Deuteronomy|Joshua|Samuel|Chronicles|Nehemiah|Esther|Psalms|Proverbs|Ecclesiastes|Isaiah|Jeremiah|"
++                        r"Lamentations|Ezekiel|Daniel|Hosea|Obadiah|Micah|Nahum|Habakkuk|Zephaniah|Haggai|Zechariah|Malachi|Matthew|"
++                        r"Romans|Corinthians|Galatians|Ephesians|Philippians|Colossians|Thessalonians|Timothy|Philemon|Hebrews|James|"
++                        r"Peter)\b")
+ 
+ 
+-def constant(name):
+-    """One constant of the installed review builder, read from its source: importing it would load the whole review tooling."""
+-    for n in ast.parse((HERE / "build_review_launch.py").read_text(encoding="utf-8")).body:
+-        if isinstance(n, ast.Assign) and getattr(n.targets[0], "id", None) == name:
+-            return eval(compile(ast.Expression(n.value), name, "eval"), {"re": re})
+-    raise SystemExit("REFUSED: build_review_launch.py has no %s" % name)
++def sha(b):
++    return hashlib.sha256(b).hexdigest()
+ 
+ 
+-OTHER_BOOK, OTHER_BOOK_ENGLISH = constant("OTHER_BOOK"), constant("OTHER_BOOK_ENGLISH")  # noqa: E402
++def write_once(p, data):
++    if p.exists() and p.read_bytes() != data:
++        raise SystemExit("REFUSED: %s exists and differs" % p)
++    p.parent.mkdir(parents=True, exist_ok=True)
++    p.write_bytes(data)
+ 
+-SCR = Path(r"C:\Users\lowel\AppData\Local\Temp\claude\s\765481833964\scratchpad\rom_close")
++
++def constant(rel, name):
++    """One string constant of an installed Revelation tool, read from its source (ast), never by importing the tool."""
++    for n in ast.parse((SP / rel).read_text(encoding="utf-8")).body:
++        if isinstance(n, ast.Assign) and getattr(n.targets[0], "id", None) == name:
++            v = ast.literal_eval(n.value)
++            if isinstance(v, str):
++                return v
++    raise SystemExit("REFUSED: %s holds no string constant %s" % (rel, name))
++
++
++def model_line(entry):
++    """The message's model sentence for one lane, from lane_params, checked to name the lane's model exactly once."""
++    ml = entry.get("model_line") or {}
++    if "text" in ml:
++        line = ml["text"]
++    else:
++        line = constant(ml["from"], ml["constant"])
++        if ml.get("fill"):
++            old, new = ml["fill"]
++            if line.count(old) != 1:
++                raise SystemExit("REFUSED: %s does not hold %r exactly once" % (ml["constant"], old))
++            line = line.replace(old, new)
++    named = LANE_RX.findall(line)
++    if named != [entry["model"]]:
++        raise SystemExit("REFUSED: the model sentence names %r, the lane runs on %s" % (named, entry["model"]))
++    return line
+ 
+@@ -48,3 +96,4 @@
+     own = re.sub(r"`[^`\n]*`|\"[^\"\n]*\"", " ", own)
+-    return next((m.group(0) for m in OTHER_BOOK.finditer(own) if m.group(0) not in OTHER_BOOK_ENGLISH), None)
++    m = OTHER_BOOK.search(own)
++    return m.group(0) if m else None
+ 
+@@ -54,3 +103,3 @@
+     ap.add_argument("--spec", required=True)
+-    ap.add_argument("--dry-run", action="store_true", help="write the rendered brief to SCR/dry_review/ only")
++    ap.add_argument("--dry-run", action="store_true", help="write the rendered brief and message to SCR/dry_review/ only")
+     ap.add_argument("--scr", help="scratch root in place of SCR (proof runs only, with --dry-run)")
+@@ -64,2 +113,7 @@
+     lane, attempt = s["lane"], s["attempt"]
++    lp = json.loads((BK / "close" / "lane_params.v1.json").read_text(encoding="utf-8"))
++    entry = (lp.get("lane_models") or {}).get(lane)
++    if not entry or not entry.get("model") or not entry.get("agent_model") or not entry.get("role_text"):
++        raise SystemExit("REFUSED: %s has no model, agent_model and role_text in Rev/close/lane_params.v1.json lane_models" % lane)
++    model, line = entry["model"], model_line(entry)
+     out = scr / s["out_dir"]
+@@ -80,3 +134,3 @@
+         task = task.replace("{{%s}}" % k, v)
+-    fill = {"{{LANE}}": lane, "{{SP}}": str(SP), "{{OUT}}": str(out),
++    fill = {"{{LANE}}": lane, "{{SP}}": str(SP), "{{OUT}}": str(out), "{{MODEL}}": model, "{{MODEL_ROLE}}": entry["role_text"],
+             "{{PINS}}": "\n".join(rows + uses), "{{ATTEMPT}}": attempt, "{{EXECUTION}}": attempt + "#e1",
+@@ -88,3 +142,3 @@
+         body = body.replace(k, fill[k])
+-    left = re.findall(r"\{\{[A-Z_]+\}\}", body)
++    left = re.findall(r"\{\{[A-Z_0-9]+\}\}", body)
+     if left:
+@@ -95,2 +149,4 @@
+         raise SystemExit("REFUSED: the brief must name %s#e1 exactly once" % attempt)
++    if re.findall(r"^LANE-MODEL: (\S+)[ \t]*$", body, re.M) != [model]:
++        raise SystemExit("REFUSED: the brief must hold exactly one 'LANE-MODEL: %s' line" % model)
+     brief = HERE / ("BRIEF_%s.md" % lane)
+@@ -104,3 +160,3 @@
+     else:
+-        g = run("campaign/_inflight_pin_guard.py", "--book", "Rom", "--target", "Rom/review/" + brief.name)
++        g = run("campaign/_inflight_pin_guard.py", "--book", "Rev", "--target", "Rev/review/" + brief.name)
+         if json.loads(g.stdout).get("verdict") != "CLEAR":
+@@ -109,3 +165,6 @@
+     bsha = sha(brief.read_bytes())
+-    msg = MESSAGE.format(ledger=str(LEDGER), brief=str(brief), sha=bsha, work=s["work"], efficiency=eff, out=str(out))
++    msg = constant("Rev/phase0_lanes/build_launch.py", "MESSAGE").format(
++        ledger=str(LEDGER), brief=str(brief), sha=bsha, work=s["work"], efficiency=eff, out=str(out), model_line=line)
++    if LANE_RX.findall(msg) != [model]:
++        raise SystemExit("REFUSED: the message must name the lane's model %s exactly once" % model)
+     mfile = (brief.parent if args.dry_run else HERE) / ("launch_message_%s.txt" % lane)
+@@ -117,5 +176,6 @@
+     pc = run("campaign/_brief_pin_check.py", "--brief", str(brief))
+-    lm = run("campaign/_launch_message_check.py", "--book", "Rom", "--message", str(mfile))
+-    print(json.dumps({"dry_run": args.dry_run, "lane": lane, "attempt": attempt, "brief": brief.name, "brief_bytes": brief.stat().st_size, "brief_sha256": bsha,
+-                      "pins": len(s["pins"]), "message": str(mfile), "message_sha256": sha(mfile.read_bytes()),
++    lm = run("campaign/_launch_message_check.py", "--book", "Rev", "--message", str(mfile), "--lane-model", model)
++    print(json.dumps({"dry_run": args.dry_run, "lane": lane, "attempt": attempt, "model": model, "agent_model": entry["agent_model"],
++                      "brief": brief.name, "brief_bytes": brief.stat().st_size, "brief_sha256": bsha, "pins": len(s["pins"]),
++                      "message": str(mfile), "message_sha256": sha(mfile.read_bytes()),
+                       "brief_pin_check": json.loads(pc.stdout)["verdict"], "launch_message_check": json.loads(lm.stdout)["verdict"],

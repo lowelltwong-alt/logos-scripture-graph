@@ -1,0 +1,328 @@
+{
+ "corrections_in_order": [
+  {
+   "id": "K01",
+   "file": "Rev/review/append_close_row_rev.py",
+   "find": "\"tool_calls_used\": a.tool_uses,",
+   "replace": "\"tool_calls_used\": a.tool_uses, \"tool_uses\": a.tool_uses,",
+   "why": "CK1C1-F1 / CK1C2-F1: land_merged_lanes.py line 93 reads done[\"tool_uses\"] from the completion row"
+  },
+  {
+   "id": "K02",
+   "file": "Rev/review/append_close_row_rev.py",
+   "find": "\"subagent_tokens\": a.tokens,",
+   "replace": "\"subagent_tokens\": a.tokens, \"tokens_notification_unit\": a.tokens,",
+   "why": "CK1C1-F1 / CK1C2-F1: land_merged_lanes.py line 93 reads done[\"tokens_notification_unit\"] from the completion row"
+  },
+  {
+   "id": "K03",
+   "file": "Rev/review/append_close_row_rev.py",
+   "find": "completion of one attempt is refused. What differs from the Romans recorder:",
+   "replace": "completion of one attempt is refused. What differs from the recorder it was ported from:",
+   "why": "CK1C1-F7 / CK1C2-F7 (E-65): another book named outside a path; the source's path already stands two lines above"
+  },
+  {
+   "id": "K04",
+   "file": "Rev/review/build_close_launch_rev.py",
+   "find": "# Every other book of the canon, by campaign id and by English name. Words that are also common English (\"Acts\", \"Mark\",\n# \"Numbers\", \"Judges\", \"Job\", \"Ruth\") are matched only in their id form, so a sentence about a mark is not a book.",
+   "replace": "# Every other book of the canon, by campaign id and by English name, case-sensitive. \"Mark\", \"Acts\", \"Job\", \"Ruth\", \"Kings\" and\n# \"Psalm\" are hits with their capital, so a sentence about a mark is not a book. \"Numbers\" and \"Judges\" are matched by id only (Num, Judg).",
+   "why": "CK1C1-F2 / CK1C2-F2: the comment was false; it now says what the list does"
+  },
+  {
+   "id": "K05",
+   "file": "Rev/review/build_close_launch_rev.py",
+   "find": "r\"Peter)\\b\")",
+   "replace": "r\"Peter|Ruth|Job|Mark|Acts|Kings|Psalm)\\b\")",
+   "why": "CK1C1-F2 / CK1C2-F2 (E-65): Mark, Acts, Job and Ruth were not refused; Kings and Psalm (measured unmatched too, and in the source's list) join them"
+  },
+  {
+   "id": "K06",
+   "file": "Rev/review/BRIEF_CLOSE.template.md",
+   "find": "- **FORBIDDEN:** every path not named in this brief, including other lanes' OUT directories, the Greek apparatus and Swete\n  directories, and all final-message files.",
+   "replace": "- **FORBIDDEN:** every path not named in this brief, including other models' directories, other lanes' OUT directories, the\n  Greek apparatus and Swete directories, and all final-message files.",
+   "why": "CK1C1-F6 / CK1C2-F6: the source's ban on other models' directories was dropped with no Revelation fact behind it"
+  },
+  {
+   "id": "K07",
+   "file": "Rev/review/task_MERGED_rev_addendum.md",
+   "find": "not read, ask for or infer the other lane's work.\n",
+   "replace": "not read, ask for or infer the other lane's work.\nThree sentences of the task above do not apply to this book, because OW-42 superseded OW-25 for Revelation and OW-44 point 1 set this\npair: under \"What this pass is not\", the sentence that the model is the recorded fallback; under Verdict 2, the sentence that `model` is\nthe carrier's `declared_fallback_model`; and the sentence that `grader_role` is `grader_fallback (OW-25)`. In their place: `model` is the\nid on your LANE-MODEL line, ONLY if that is the model you are in fact running as. If you know you are a different model, or cannot tell,\nwrite what you know, say so in `limits`, and treat it as the task's last hard stop, with the LANE-MODEL value in the place of the\ncarrier's. `grader_role` is `blind merged-close lane, one of a Fable and Opus pair (OW-44 point 1)`. Record no fallback and no\ndowngrade for yourself: none is in force for this pair.\n",
+   "why": "CK1C1-F3 / CK1C2-F4: the shared task text told lane A to record an OW-25 fallback role that OW-42 superseded for this book"
+  },
+  {
+   "id": "K08",
+   "file": "Rev/close/gen_support_sample_rev.py",
+   "find": "of kind DEFECT, as the Romans lens reports do. Each report names",
+   "replace": "of kind DEFECT. Each report names",
+   "why": "CK1C1-F7 / CK1C2-F7 (E-65): another book named outside a path"
+  },
+  {
+   "id": "K09",
+   "file": "Rev/close/gen_support_sample_rev.py",
+   "find": "(the rule Romans' tool states for gate item 1). The record also\ncounts the frame under L1 alone, so the orchestrator can see what the choice of both lenses changes. The audit is the merged",
+   "replace": "(the rule of gate item 1). RULED 2026-12-22 (the coordinating session; applied by\nthe CK1B boss): the frame is the rows BOTH first lenses read. The record also counts the frame under L1 alone and lists, by id and with the\nlens findings that exclude it, each row L1 alone would keep: those rows stand outside the frame. The audit is the merged",
+   "why": "decided item (support frame) and CK1C1-F7 / CK1C2-F7 (E-65); CK1C2-F9 is closed by the decision"
+  },
+  {
+   "id": "K10",
+   "file": "Rev/close/gen_support_sample_rev.py",
+   "find": "    defect = {L: set() for L in LENSES}\n",
+   "replace": "    defect = {L: set() for L in LENSES}\n    why = {}\n",
+   "why": "decided item (support frame): keep the finding that excludes a row, so the excluded rows carry their reason"
+  },
+  {
+   "id": "K11",
+   "file": "Rev/close/gen_support_sample_rev.py",
+   "find": "            defect[L] |= {span[f[\"row_id\"]] for f in d[\"findings\"] if f.get(\"kind\") == \"DEFECT\" and f.get(\"row_id\") in span}\n",
+   "replace": "            for f in d[\"findings\"]:\n                if f.get(\"kind\") == \"DEFECT\" and f.get(\"row_id\") in span:\n                    defect[L].add(span[f[\"row_id\"]])\n                    why.setdefault(span[f[\"row_id\"]], []).append(\"%s %s\" % (L, f.get(\"id\") or f.get(\"finding_id\") or \"W%d finding\" % i))\n",
+   "why": "decided item (support frame): same DEFECT set as before, with each finding's id kept"
+  },
+  {
+   "id": "K12",
+   "file": "Rev/close/gen_support_sample_rev.py",
+   "find": "    frame_l1 = sorted(r[\"decision_id\"] for r in rows if r[\"span\"] in read[\"L1\"] and r[\"span\"] not in defect[\"L1\"])\n",
+   "replace": "    frame_l1 = sorted(r[\"decision_id\"] for r in rows if r[\"span\"] in read[\"L1\"] and r[\"span\"] not in defect[\"L1\"])\n    l1_only = [{\"row_id\": r[\"decision_id\"], \"span\": r[\"span\"],\n                \"reason\": (\"a DEFECT finding stands on this row: \" + \", \".join(sorted(why[r[\"span\"]])))\n                if r[\"span\"] in bad else \"the second first lens (L1F) did not read this span as it now stands\"}\n               for r in rows if r[\"decision_id\"] in set(frame_l1) - set(frame)]\n",
+   "why": "decided item (support frame): the rows L1 alone would keep, each by id with the measured reason it is outside the frame"
+  },
+  {
+   "id": "K13",
+   "file": "Rev/close/gen_support_sample_rev.py",
+   "find": "\"frame_size_l1_alone\": len(frame_l1), \"frame_size\": len(frame),",
+   "replace": "\"frame_size_l1_alone\": len(frame_l1), \"rows_l1_alone_would_keep_outside_the_frame\": l1_only,\n            \"frame_size\": len(frame),",
+   "why": "decided item (support frame): the excluded rows are in the record"
+  },
+  {
+   "id": "K14",
+   "file": "Rev/close/gen_merged_params_rev.py",
+   "find": "# sentences the duty finder catches that lay no duty on the close lanes; sha256 prefix -> why. Empty at the port: the orchestrator\n# fills it, sentence by sentence, from the finder's output at step 10 (--draft prints every open duty).\nNO_DUTY = {}\n",
+   "replace": "# sentences the duty finder catches that lay no duty on the close lanes; sha256 prefix -> why. Empty: the finder's one sentence is a duty.\nNO_DUTY = {}\n# sentences that DO lay a duty on the merged pair; sha256 prefix -> what carries it. RULED 2026-12-22 (the coordinating session; applied by\n# the CK1B boss). E7 is Rev/review/landed/ruling_PB2_W5.json /unresolved_uncertainty/1: no blind lens read W5-001 or W5-002.\nDUTY = {\"f498c99689fc\": \"DUTY, carried: W5-001 and W5-002 are named rows, so both merged lanes read them whole; they stand in ITEM25_ROWS (J2); \"\n                        \"and NQ-10 has each lane, blind to the other, confirm their prose on the witness bytes. The pair, one Fable and one \"\n                        \"Opus lane, is the blind confirmation that OW-19 and OW-44 point 1 set as the floor; the readers of the record are not blind\"}\nDUTY_ROWS = [\"W5-001\", \"W5-002\"]\n",
+   "why": "decided item (E7 = DUTY): the duty sentence is entered with what carries it, in the generator and not by hand at step 10"
+  },
+  {
+   "id": "K15",
+   "file": "Rev/close/gen_merged_params_rev.py",
+   "find": "    entered = [{**x, \"carried_by\": NO_DUTY[x[\"sha256\"][:12]]} for x in said if x[\"sha256\"][:12] in NO_DUTY]\n",
+   "replace": "    carried = {**NO_DUTY, **DUTY}\n    entered = [{**x, \"carried_by\": carried[x[\"sha256\"][:12]]} for x in said if x[\"sha256\"][:12] in carried]\n    if not set(DUTY_ROWS) <= set(repaired) or not set(DUTY_ROWS) <= set(named):\n        raise SystemExit(\"REFUSED: the duty rows %s are not all among the named rows and the item-25 rows\" % \", \".join(DUTY_ROWS))\n",
+   "why": "decided item (E7 = DUTY): W5-001 and W5-002 must be in ITEM25_ROWS and among the rows both lanes read whole, or the build stops"
+  },
+  {
+   "id": "K16",
+   "file": "Rev/close/gen_merged_params_rev.py",
+   "find": "    \"claude-fable-5-2 and lane B on claude-opus-5-5. Does every record of the close say so: the receipts, the close spec and parameters, the \"\n    \"lanes' own files? Name any record that still says one model ran every close lane.\",\n",
+   "replace": "    \"claude-fable-5-2 and lane B on claude-opus-5-5. Does every record you are pinned to say so: the BOSS record, the frozen landed-outputs \"\n    \"manifest, the lanes' landed files? Name any pinned record that says one model ran every lane, and answer UNAVAILABLE where no pinned \"\n    \"record gives a lane's model. You read no receipts file.\",\n",
+   "why": "boss finding B1: NQ-7 sent the merged lanes to the receipts, the close spec and the close parameters, none of which is pinned to them, and the shared task has them read no receipts file; the question now names records they hold"
+  },
+  {
+   "id": "K17",
+   "file": "Rev/close/gen_merged_params_rev.py",
+   "find": "swapped, or were rewritten. Re-count them on the final rows by script. Does any row still carry wording the ruling ordered changed?\"]\n",
+   "replace": "swapped, or were rewritten. Re-count them on the final rows by script. Does any row still carry wording the ruling ordered changed?\",\n    \"**NQ-9 the decision trail.** `disputes.json` is this book's record of its disputes, and `decision_trail\\\\index\\\\decision_index_Rev.v1.jsonl` \"\n    \"its decision index. Learn the shape of each by script; do not print either whole. Take three entries of the disputes record, one of them \"\n    \"the entry with the longest record. Follow each to the lens finding, the ruling and the change it names, in the files you are pinned to. \"\n    \"Does the record say what those files say, with the model and role of each voice, and is what was not recorded said to be UNAVAILABLE? \"\n    \"Does the index reach every one of your mandatory rows, and does each such line lead to the ruling that decided the row? Name every row \"\n    \"the index does not reach and every entry that says more than its sources.\",\n    \"**NQ-10 the two rows no blind lens read.** The second ruling on part 5 (`review\\\\landed\\\\ruling_PB2_W5.json`, under `unresolved_uncertainty`) \"\n    \"records that W5-001 and W5-002 were written by the fix-up round after the lenses had run, so that no blind lens read them and the ruling \"\n    \"lane was their only reviewer in that round. You and the other lane, each blind to the other, are their blind confirmation; the ruling's \"\n    \"view of them is not yours to adopt. Read both rows whole, with the row before W5-001 and the row after W5-002. For each row, by script \"\n    \"extract from the witness files: does the witness show each edge where the row puts it? Does every quotation stand in the witness it is \"\n    \"attributed to? Does the stated confidence follow from the stated grounds? Does any sentence give as measured what is judged? Answer for \"\n    \"each row `confirmed` or `not_confirmed`, with the bytes that show it, and class the answer by what a reader of the row would be misled about.\"]\n",
+   "why": "decided items: the NQ-9 twin (CK1C1-F9) and the named question by which the merged blind pair confirms W5-001 and W5-002 (E7)"
+  },
+  {
+   "id": "K18",
+   "file": "Rev/close/gen_merged_params_rev.py",
+   "find": "         (\"Rev/fable_end_review/routed_items.v1.jsonl\", \"READ by line\", \"every item sent to the end review (NQ-6)\", \"0\"),\n",
+   "replace": "         (\"Rev/fable_end_review/routed_items.v1.jsonl\", \"READ by line\", \"every item sent to the end review (NQ-6)\", \"0\"),\n         (\"Rev/disputes.json\", \"READ by script\", \"the disputes record of this book (NQ-9)\", \"0\"),\n         (\"Rev/decision_trail/index/decision_index_Rev.v1.jsonl\", \"READ by script\", \"the decision index of this book (NQ-9)\", \"0\"),\n",
+   "why": "decided item (NQ-9 twin, CK1C1-F9): the two files the question reads are pinned; an absent one shows as PENDING at step 0 and stops --write"
+  },
+  {
+   "id": "K19",
+   "file": "Rev/close/lane_params.v1.json",
+   "find": "\"role_text\": \"as the BOSS on the method proposals (OW-42 point 1, OW-44 point 2)\",",
+   "replace": "\"role_text\": \"as the BOSS on the method proposals (OW-42 point 1, OW-44 point 2). OW-42 superseded OW-25 for this book, so no fallback is in force for this lane: where your task has you state that you are one reader 'on the fallback model', state that you are one reader on claude-fable-5-2, of one model family with the proposer; where it asks for 'the fallback it is recorded as', write that none is in force\",",
+   "why": "CK1C2-F5: the shared D5 task tells the Fable boss it runs on the fallback model. The lane's remedy (ground.D5) reaches no brief, because task_D5.md has no GROUND token (MEASURED); role_text does reach it"
+  },
+  {
+   "id": "K21",
+   "file": "Rev/close/close_spec.v1.json",
+   "find": "\"CARRIER_REL\": \"campaign/grader_models.v3.json\"",
+   "replace": "\"CARRIER_REL\": \"campaign/grader_models.v4.json\"",
+   "why": "decided item (one close-spec edit) and CK1C1-F5 / CK1C2-F3: the carrier with the per-lane map"
+  },
+  {
+   "id": "K22",
+   "file": "Rev/close/close_spec.v1.json",
+   "find": "\"CARRIER_GEN_REL\": \"campaign/gen_grader_models_v3.py\"",
+   "replace": "\"CARRIER_GEN_REL\": \"campaign/gen_grader_models_v4.py\"",
+   "why": "decided item (one close-spec edit) and CK1C1-F5 / CK1C2-F3: the v4 carrier's generator"
+  },
+  {
+   "id": "K23",
+   "file": "close_spec_pairs.json",
+   "find": "  \"\\\"LANES\\\": [[\\\"A\\\", \\\"rev_merged_close_lane_a_a1\\\"], [\\\"B\\\", \\\"rev_merged_close_lane_b_a1\\\"]]\"\n ]\n]",
+   "replace": "  \"\\\"LANES\\\": [[\\\"A\\\", \\\"rev_merged_close_lane_a_a1\\\"], [\\\"B\\\", \\\"rev_merged_close_lane_b_a1\\\"]]\"\n ],\n [\n  \"\\\"CARRIER_REL\\\": \\\"campaign/grader_models.v3.json\\\"\",\n  \"\\\"CARRIER_REL\\\": \\\"campaign/grader_models.v4.json\\\"\"\n ],\n [\n  \"\\\"CARRIER_GEN_REL\\\": \\\"campaign/gen_grader_models_v3.py\\\"\",\n  \"\\\"CARRIER_GEN_REL\\\": \\\"campaign/gen_grader_models_v4.py\\\"\"\n ]\n]",
+   "why": "decided item (one close-spec edit): set_spec_text.py applies all four pairs in one run"
+  },
+  {
+   "id": "P01",
+   "file": "INSTALL_PLAN.md",
+   "find": "1. **[ORCH] Install the files** in `OUT\\install\\` at the same paths under SP, byte for byte (`report.json` `produced` gives each digest):\n   `Rev/close/close_lanes.v1.json`, `Rev/close/lane_params.v1.json`, `Rev/close/gen_support_sample_rev.py`, `Rev/close/gen_close_evidence_rev.py`,\n   `Rev/close/gen_merged_params_rev.py`, `Rev/review/BRIEF_CLOSE.template.md`, `Rev/review/build_close_launch_rev.py`,\n   `Rev/review/append_close_row_rev.py`, `Rev/review/task_MERGED_rev_addendum.md`. Before: none of them exists on SP (all are new);\n   pin guard CLEAR. Worked when: each re-hash equals `produced`; write an install receipt. Kept unchanged: Revelation's\n   `close/gen_reviewed_book_joined_rev.py`, `close/gen_row_id_crosswalk_rev.py` and all installed review tooling.\n",
+   "replace": "1. **[ORCH] Install the files** at their paths under SP, byte for byte, as CORRECTED by the boss ruling CK1B: its `ruling.json`\n   `expected_corrected_sha256` gives each digest and its `corrected\\` folder holds the bytes. Seven are corrected:\n   `Rev/close/lane_params.v1.json`, `Rev/close/gen_support_sample_rev.py`, `Rev/close/gen_merged_params_rev.py`,\n   `Rev/review/BRIEF_CLOSE.template.md`, `Rev/review/build_close_launch_rev.py`, `Rev/review/append_close_row_rev.py`,\n   `Rev/review/task_MERGED_rev_addendum.md`. Two are installed as CK1 wrote them (`report.json` `produced` gives their digests):\n   `Rev/close/close_lanes.v1.json`, `Rev/close/gen_close_evidence_rev.py`. Before: none of the nine exists on SP (all are new); pin\n   guard CLEAR on every one of them before the first write. Worked when: each re-hash equals its digest; write an install receipt.\n   Kept unchanged: Revelation's `close/gen_reviewed_book_joined_rev.py`, `close/gen_row_id_crosswalk_rev.py` and all installed review\n   tooling. `gen_close_evidence_rev.py` (item-1 and item-25 texts) and NQ-7 of `gen_merged_params_rev.py` hold the lanes' model ids as\n   literals: if `lane_params.v1.json` `lane_models` ever changes, re-read those three texts.\n",
+   "why": "the corrected files are what is installed (both check lanes, step 1); CK1C1-F11's literals are named where they stand"
+  },
+  {
+   "id": "P02",
+   "file": "INSTALL_PLAN.md",
+   "find": "2. **[ORCH] Confirm the method record version.** `lane_params.v1.json` names `BIBLE_CHUNKING_METHOD.v10.md` (INFERRED). If another version\n   is current, change that one value before step 5. Worked when: the named file is the newest method record.\n",
+   "replace": "2. **[ORCH] Confirm the method record version.** `lane_params.v1.json` names `BIBLE_CHUNKING_METHOD.v10.md` (INFERRED): the record the\n   D lanes read. If another version is current, change that one value before step 5 and record the file's new digest. Worked when: the\n   named file is the newest method record. Step 10's `--method-version` is NOT this number: it is the version step 9 writes.\n",
+   "why": "CK1C1-F10: the two version numbers are told apart"
+  },
+  {
+   "id": "P03",
+   "file": "INSTALL_PLAN.md",
+   "find": "3. **[ORCH decides] Revise the close spec.** `python -B campaign/close_kit/set_spec_text.py --spec Rev/close/close_spec.v1.json --expect-before\n   bbc4dff87b8a4901bd29376a831496bb19efbd9dd26836618ba7f032f576020f --pairs OUT\\close_spec_pairs.json --dry-run`, then without `--dry-run`.\n   Writes: `Rev/close/close_spec.v1.json` (facts TEXT and LANES change). Worked when: sha256 = the digest of `OUT\\install\\Rev\\close\\close_spec.v1.json`\n   (a42964288a73...). Then `python -B campaign/_make_close_params.py --book Rev --allow-pending` (writes `Rev/close/close_params.v1.json`).\n",
+   "replace": "3. **[ORCH] Revise the close spec, in ONE edit** (ruled by the coordinating session, 2026-12-22): the merged-lane text, LANES and the\n   carrier. `python -B campaign/close_kit/set_spec_text.py --spec Rev/close/close_spec.v1.json --expect-before\n   bbc4dff87b8a4901bd29376a831496bb19efbd9dd26836618ba7f032f576020f --pairs <the corrected close_spec_pairs.json> --dry-run`, then without\n   `--dry-run`. Writes: `Rev/close/close_spec.v1.json` (facts CARRIER_GEN_REL, CARRIER_REL, LANES and TEXT change). Before:\n   `campaign/grader_models.v4.json` and `campaign/gen_grader_models_v4.py` are installed. Worked when: sha256 =\n   70de628e09ab824d5c6ff8b27e3f0df8dbe788a8c90f98bbdd4bb10d544c8c53. Then `python -B campaign/_make_close_params.py --book Rev --allow-pending`\n   (writes `Rev/close/close_params.v1.json`).\n",
+   "why": "decided item (one close-spec edit); the expected digest is the corrected spec's"
+  },
+  {
+   "id": "P04",
+   "file": "INSTALL_PLAN.md",
+   "find": "4. **[ORCH] Landed manifest and its frozen copy.** `python -B campaign/_build_landed_manifest.py --book Rev --write`, then copy\n   `Rev/close/rev_landed_outputs_manifest.v1.json` byte for byte to `Rev/close/rev_landed_outputs_manifest.frozen_for_close_lanes.v1.json`.\n   Worked when: `--check` says MATCH and `not_matching` is understood (on the mirror it was 608, because the mirror held no landed files).\n",
+   "replace": "4. **[ORCH] Landed manifest and its frozen copy.** Before: the WEB-quote byte fix of the final rows has landed and been confirmed, or the\n   coordinator has ruled that the close lanes run on the rows as they stand. Every lane from here pins the bytes of\n   `Rev/rows_v1_final.jsonl`; a later change of them stales every brief, the support sample and the merged parameters.\n   `python -B campaign/_build_landed_manifest.py --book Rev --write`, then copy `Rev/close/rev_landed_outputs_manifest.v1.json` byte for\n   byte to `Rev/close/rev_landed_outputs_manifest.frozen_for_close_lanes.v1.json`. Worked when: `--check` says MATCH and `not_matching`\n   is understood (on the mirror it was 608, because the mirror held no landed files).\n",
+   "why": "a gap neither check named: the two-row byte fix of the final rows must come before the lanes that pin those rows"
+  },
+  {
+   "id": "P07",
+   "file": "INSTALL_PLAN.md",
+   "find": "7. **[ORCH] Land D1, D2, D3.** Record completion (`append_close_row_rev.py complete ... --model-actual` only if the usage block names it), then\n   install by receipt: the scholar record to `Rev/scholar_record/` (the four SCHOLAR_FILES), the feed, sidecar and generators to\n   `Rev/deliverables/` and `Rev/sidecar_src_rev.jsonl`, D3's files to `Rev/close/landed/D3_e1/`. Worked when: each generator's `--check`\n   says MATCH with default paths.\n",
+   "replace": "7. **[ORCH] Land D1, D2, D3.** Record completion (`append_close_row_rev.py complete ... --model-actual` only if the usage block names it).\n   File the lane's result file at `Rev/review/<L>_result.json`, byte for byte from the lane's OUT (the first output path of its\n   completion row), write-once, under the pin guard and with a receipt. The kit has no tool for this: `land_merged_lanes.py` names\n   `_land_lane.py`, which was among neither CK1's inputs nor the checks'. Then install by receipt with\n   `python -B campaign/close_kit/install_close_outputs.py --result Rev/review/<L>_result.json --out <lane OUT> --map NAME=TARGET ...`\n   (dry first): the scholar record to `Rev/scholar_record/` (the four SCHOLAR_FILES), the feed, sidecar and generators to\n   `Rev/deliverables/` and `Rev/sidecar_src_rev.jsonl`, D3's files to `Rev/close/landed/D3_e1/`. Land without delay: every lane's OUT\n   is under this session's scratchpad (the builder's SCR), which routine cleanup can clear. Worked when: each generator's `--check`\n   says MATCH with default paths.\n",
+   "why": "CK1C1-F4 (no step filed a lane's result file) and CK1C2-F10 (the lanes' OUT is a scratchpad)"
+  },
+  {
+   "id": "P08",
+   "file": "INSTALL_PLAN.md",
+   "find": "8. **[ORCH] D5.** Build (`--spec lane_spec_D5.json`; it pins D3's landed files, so it cannot be built before step 7), launch on\n   claude-fable-5-2, record, land to `Rev/close/landed/D5_e1/`.\n",
+   "replace": "8. **[ORCH] D5.** Build (`--spec lane_spec_D5.json`; it pins D3's landed files, so it cannot be built before step 7), launch on\n   claude-fable-5-2, record, file `Rev/review/D5_result.json` as in step 7, land to `Rev/close/landed/D5_e1/`.\n",
+   "why": "CK1C1-F4: the result file is filed for D5 too"
+  },
+  {
+   "id": "P09",
+   "file": "INSTALL_PLAN.md",
+   "find": "9. **[ORCH] Method record moves one version; the shared proposals log grows** (as in the books before). Write\n   `Rev/deliverables/method_change_proposals.Rev.adjudicated.jsonl`, `Rev/close/method_proposals_shared_append.v1.json` and\n   `Rev/close/merged_texts.v1.json` (`{\"item21\": ..., \"item23_tail\": ...}`). Run `python -B Rev/close/gen_support_sample_rev.py --write`\n   (writes `Rev/close/support_sample.v1.json`; `--check` MATCH). **[ORCH decides]** both lenses (frame 47, sample 10) or L1 alone (frame 51).\n",
+   "replace": "9. **[ORCH] Method record moves one version; the shared proposals log grows** (as in the books before). Write\n   `Rev/deliverables/method_change_proposals.Rev.adjudicated.jsonl`, `Rev/close/method_proposals_shared_append.v1.json` and\n   `Rev/close/merged_texts.v1.json` (`{\"item21\": ..., \"item23_tail\": ...}`). Run `python -B Rev/close/gen_support_sample_rev.py --write`\n   (writes `Rev/close/support_sample.v1.json`; `--check` MATCH). RULED: the frame is the rows both first lenses read. On the pinned\n   corpus that is 47 rows and a sample of 10, and the record lists the 4 rows L1 alone would keep (W4-010, W5-006, W5-007, W8-012)\n   outside the frame, each with the lens finding that excludes it. Worked when: the printout gives those numbers, or the corpus moved.\n",
+   "why": "decided item (support frame); CK1C2-F9 is closed by it"
+  },
+  {
+   "id": "P10",
+   "file": "INSTALL_PLAN.md",
+   "find": "10. **[ORCH] Merged lane inputs.** Install the additive patch `OUT\\shared_tool_patches\\campaign\\close_kit\\make_merged_lanes.py` (shared tool;\n    Romans equivalence proven, `report.json` `shared_tool_patches`). Rule on the open ruling duty (E7, f498c99689fc) and enter it in\n    `gen_merged_params_rev.py` NO_DUTY or carry it. Copy the live landed manifest to `Rev/close/rev_landed_outputs_manifest.frozen_for_merged_lanes.v1.json`.\n    `python -B Rev/close/gen_merged_params_rev.py --method-version <N> --draft`, then `--write` (writes `Rev/close/merged_params.v1.json`),\n    then `--verify` (VERIFIED: lane A claude-fable-5-2, lane B claude-opus-5-5). Then\n    `python -B campaign/close_kit/make_merged_lanes.py --params Rev/close/merged_params.v1.json --expect-before <table sha>`.\n    Worked when: the table rows MERGED_A/MERGED_B name their own models in `role`.\n",
+   "replace": "10. **[ORCH] Merged lane inputs.** The additive patch to `campaign/close_kit/make_merged_lanes.py` is the coordinator's to install; it is\n    in place when that file's sha256 is 84149a6d036e7c97f5a8a580c60a35fdc8ccd5f92cb3cd91a08495f7dbbbf7dc. The ruling duty E7\n    (f498c99689fc, `Rev/review/landed/ruling_PB2_W5.json`) is RULED a duty and is carried in `gen_merged_params_rev.py` (DUTY, DUTY_ROWS,\n    NQ-10): nothing is entered by hand. Copy the live landed manifest to\n    `Rev/close/rev_landed_outputs_manifest.frozen_for_merged_lanes.v1.json`. Run\n    `python -B Rev/close/gen_merged_params_rev.py --method-version <N> --draft`, where N is the version step 9 wrote (the pin it fills is\n    the method record AFTER this book): `pending` and `open_ruling_duties` must both be empty. A pin PENDING with `filled_at_step` 0\n    (`Rev/disputes.json` or the decision index) means a file that should be installed is not at that path: stop and report. Then\n    `--write` (writes `Rev/close/merged_params.v1.json`), then `--verify` (VERIFIED: lane A claude-fable-5-2, lane B claude-opus-5-5).\n    `unit_regex` (`^### Revelation `) is INFERRED from the form of the books before: if make_merged_lanes.py refuses for too few units,\n    check the scholar record's headings against it. Then\n    `python -B campaign/close_kit/make_merged_lanes.py --params Rev/close/merged_params.v1.json --expect-before <table sha>`.\n    Worked when: the table rows MERGED_A and MERGED_B name their own models in `role`, and `Rev/review/task_MERGED.md` ends with J0 to J4.\n",
+   "why": "decided items (patch to the coordinator; E7 a duty) and CK1C1-F10"
+  },
+  {
+   "id": "P11",
+   "file": "INSTALL_PLAN.md",
+   "find": "11. **[ORCH] Build, launch and record MERGED_A (claude-fable-5-2) and MERGED_B (claude-opus-5-5)**, blind to each other, with steps 6's commands.\n",
+   "replace": "11. **[ORCH] Build, launch and record MERGED_A (claude-fable-5-2) and MERGED_B (claude-opus-5-5)**, blind to each other, with step 6's\n    commands. After each completion row, file `Rev/review/MERGED_<L>_result.json` as in step 7. Keep both lanes' OUT folders until\n    step 12 has run.\n",
+   "why": "CK1C1-F4: land_merged_lanes.py reads both result files and both OUT folders"
+  },
+  {
+   "id": "P12",
+   "file": "INSTALL_PLAN.md",
+   "find": "12. **[ORCH] Land the pair.** `python -B campaign/close_kit/land_merged_lanes.py --params Rev/close/merged_params.v1.json` (dry first). Writes\n    `Rev/merged_close/lane_{a,b}_e1/`, `Rev/merged_close/landing_manifest.v1.json`, `Rev/rev_merged_close_attempt_receipts.jsonl`.\n",
+   "replace": "12. **[ORCH] Land the pair.** Before: `Rev/review/MERGED_A_result.json` and `Rev/review/MERGED_B_result.json` are filed; both lanes'\n    OUT folders still hold their six files (the tool takes the folder from the completion row's first output path); each completion\n    row carries `tool_uses` and `tokens_notification_unit` (the corrected recorder writes both).\n    `python -B campaign/close_kit/land_merged_lanes.py --params Rev/close/merged_params.v1.json` (dry first). Writes\n    `Rev/merged_close/lane_{a,b}_e1/`, `Rev/merged_close/landing_manifest.v1.json`, `Rev/rev_merged_close_attempt_receipts.jsonl`.\n    Worked when: the printout says `\"written\": 14, \"lanes\": [\"A\", \"B\"]`.\n",
+   "why": "CK1C1-F1 / CK1C2-F1 and CK1C1-F4: what must be true before the pair can be landed"
+  },
+  {
+   "id": "P16",
+   "file": "INSTALL_PLAN.md",
+   "find": "16. **[ORCH] Install the per-lane model change** to `campaign/_close_book.py` and `campaign/grader_models.v3.json` (prepared separately; CK1 did\n    not touch them). Meets: \"lane A: completion receipt COMPLETED on <model>\" and \"lane A: final check names the carrier's model\".\n",
+   "replace": "16. **[ORCH] The per-lane models at the close: nothing is left to install.** The closer on SP already reads the carrier's per-lane map\n    (`campaign/_close_book.py` 0c84ae72c55f..., `lane_map_of`); `campaign/grader_models.v4.json` holds `book_close_lane_models.Rev`\n    (lane A claude-fable-5-2, lane B claude-opus-5-5); step 3 points the spec at it. Worked when: the dry report gives\n    `merged_lane_models_from_carrier` as A claude-fable-5-2 and B claude-opus-5-5, and the gate \"carrier's per-lane model map for\n    Revelation names each merged lane once, on distinct models, with its ledger authority\" is met. The gates \"lane A: completion receipt\n    COMPLETED on claude-fable-5-2\" and \"lane B: completion receipt COMPLETED on claude-opus-5-5\" are then met at step 12. The close\n    kit's common pin of `campaign/grader_models.v3.json` in the D briefs (`campaign/close_kit/close_kit_lanes.v1.json`) still shows the\n    D lanes the carrier without the map. That file is shared with other books: whether the pin stands is the coordinator's.\n",
+   "why": "CK1C1-F5 / CK1C2-F3: step 16 was out of date; the closer and the v4 carrier are installed and the spec edit is step 3"
+  },
+  {
+   "id": "P17",
+   "file": "INSTALL_PLAN.md",
+   "find": "17. **[ORCH/OWNER] Close.** Resolve the WEB quote gate (BLOCKING, `report.json`). **[OWNER/coordinator]** names the next book; set\n    NEXT_BOOK_EXPECTED in the spec with set_spec_text.py. Rebuild the live landed manifest, `_make_close_params.py --book Rev` (no\n    `--allow-pending`), `_close_book.py --book Rev --dry-report <dir outside M8> --acf <lam_pattern|item22, the owner's choice> --next-book <B>`\n    until 0 unmet, then `--close` with the same arguments.\n",
+   "replace": "17. **[ORCH/OWNER] Close.** The WEB quote gate (BLOCKING, `report.json`) is resolved outside the kit, by the orchestrator's byte fix of two\n    rows and a Fable confirm lane (see step 4 for its place in the order); no kit file may weaken that gate. **[OWNER/coordinator]**\n    names the next book; set NEXT_BOOK_EXPECTED in the spec with set_spec_text.py. Rebuild the live landed manifest,\n    `_make_close_params.py --book Rev` (no `--allow-pending`), `_close_book.py --book Rev --dry-report <dir outside M8> --acf\n    <lam_pattern|item22, the owner's choice> --next-book <B>` until 0 unmet, then `--close` with the same arguments.\n",
+   "why": "the WEB-quote gate's fix is named as decided, with its place in the order"
+  }
+ ],
+ "expected_corrected_sha256": {
+  "Rev/review/append_close_row_rev.py": "0fe69f119bb26187d9368444edc15c28a936103228a47488a83743b0d7000e41",
+  "Rev/review/build_close_launch_rev.py": "0d73ca6d3fd1fea936775cbe18a5777d9ec7ddf0e479dc8220ed763242c3f110",
+  "Rev/review/BRIEF_CLOSE.template.md": "95bbd1de5b545f679a9dcbbcdfa67d442c5ed3f8eaf0b808855974a61cf27b7e",
+  "Rev/review/task_MERGED_rev_addendum.md": "dbe4b39cf06bbf08a65c30646aae71838c59a9339aa3ac55983cceba8346a4ed",
+  "Rev/close/gen_support_sample_rev.py": "d9a13613cdc5db9a8c3f75f7b33d85349c518c263418fa1f44bd2a16d1328ebb",
+  "Rev/close/gen_merged_params_rev.py": "59b343fe1872bc39e190667f470dde11feb08b0b62e9099b1de09509db382b1f",
+  "Rev/close/lane_params.v1.json": "39fceee3d26e7a9f14054c0ba250875c3aec1f689bc8fe894a4b6dfd60e00111",
+  "Rev/close/close_spec.v1.json": "70de628e09ab824d5c6ff8b27e3f0df8dbe788a8c90f98bbdd4bb10d544c8c53",
+  "close_spec_pairs.json": "7e5e9762ba904819ebb6dff98883c70c35ba8fe4b72ce9705edd0287de83b9fa",
+  "INSTALL_PLAN.md": "259b4e43cb3674cdea0e7314b1e6184f4a2d78c5ca556044b06787c30d975a94"
+ },
+ "detail": {
+  "Rev/review/append_close_row_rev.py": {
+   "before": "5f8a1aab3b64f59782951cdfc8da39928353b0fa68ea0002beec38229da652a6",
+   "after": "0fe69f119bb26187d9368444edc15c28a936103228a47488a83743b0d7000e41",
+   "bytes": 9598,
+   "cr": 0,
+   "longest_line": 175
+  },
+  "Rev/review/build_close_launch_rev.py": {
+   "before": "460a9bf8463d37562456e2d376c40be5c99ff13c15823dc987da367124aee89e",
+   "after": "0d73ca6d3fd1fea936775cbe18a5777d9ec7ddf0e479dc8220ed763242c3f110",
+   "bytes": 11217,
+   "cr": 0,
+   "longest_line": 139
+  },
+  "Rev/review/BRIEF_CLOSE.template.md": {
+   "before": "33e5900fafd58b80405218bab107788bfef0ef5dd37ed68fe18f45619bbe3528",
+   "after": "95bbd1de5b545f679a9dcbbcdfa67d442c5ed3f8eaf0b808855974a61cf27b7e",
+   "bytes": 3692,
+   "cr": 0,
+   "longest_line": 213
+  },
+  "Rev/review/task_MERGED_rev_addendum.md": {
+   "before": "03d96151efc8876a59a75ec36948a793289bf921f7b266ef8b68fbabdf3c4b35",
+   "after": "dbe4b39cf06bbf08a65c30646aae71838c59a9339aa3ac55983cceba8346a4ed",
+   "bytes": 2354,
+   "cr": 0,
+   "longest_line": 140
+  },
+  "Rev/close/gen_support_sample_rev.py": {
+   "before": "d9cddc2b2a2d765f8cc557de3d13afc6d2815883603a2e25370b1ea569a07e9e",
+   "after": "d9a13613cdc5db9a8c3f75f7b33d85349c518c263418fa1f44bd2a16d1328ebb",
+   "bytes": 5770,
+   "cr": 0,
+   "longest_line": 144
+  },
+  "Rev/close/gen_merged_params_rev.py": {
+   "before": "3c3bd7be9e05c59d6f40f4ec857113f35c742e702f47da4d506a033d711fe531",
+   "after": "59b343fe1872bc39e190667f470dde11feb08b0b62e9099b1de09509db382b1f",
+   "bytes": 19492,
+   "cr": 0,
+   "longest_line": 162
+  },
+  "Rev/close/lane_params.v1.json": {
+   "before": "9b3969d126841734244730ea61beecd087f19fd40ca1f0d12cb4ae9f1649039f",
+   "after": "39fceee3d26e7a9f14054c0ba250875c3aec1f689bc8fe894a4b6dfd60e00111",
+   "bytes": 6058,
+   "cr": 0,
+   "longest_line": 785
+  },
+  "Rev/close/close_spec.v1.json": {
+   "before": "a42964288a738fe5180cd73a726bef62e5cca74ce3442cdeabb4a70bdf472cba",
+   "after": "70de628e09ab824d5c6ff8b27e3f0df8dbe788a8c90f98bbdd4bb10d544c8c53",
+   "bytes": 11332,
+   "cr": 0,
+   "longest_line": 601
+  },
+  "close_spec_pairs.json": {
+   "before": "6062907839d39dfd4ff44b838607f5053f85d77ae57dd629be130a4fec55b96d",
+   "after": "7e5e9762ba904819ebb6dff98883c70c35ba8fe4b72ce9705edd0287de83b9fa",
+   "bytes": 841,
+   "cr": 0,
+   "longest_line": 354
+  },
+  "INSTALL_PLAN.md": {
+   "before": "408dfdd3afaf0406b1d8723fced9de93bf0bc2e3f3d601879e791e755dcb481e",
+   "after": "259b4e43cb3674cdea0e7314b1e6184f4a2d78c5ca556044b06787c30d975a94",
+   "bytes": 12081,
+   "cr": 0,
+   "longest_line": 143
+  }
+ },
+ "pairs_reproduce_corrected_spec": true,
+ "source_template_has_other_models_directories": true
+}

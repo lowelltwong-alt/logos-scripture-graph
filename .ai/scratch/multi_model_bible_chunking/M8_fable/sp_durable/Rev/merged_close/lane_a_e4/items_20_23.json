@@ -1,0 +1,98 @@
+{
+ "lane": "MERGED_A4",
+ "attempt_id": "rev_merged_close_lane_a_a4",
+ "execution_id": "rev_merged_close_lane_a_a4#e1",
+ "model": "claude-fable-5-2",
+ "corpus_sha256": "48d84041839aa4b11bfa61e03e057540505ebd15a43790ea0beb38f4ada825e7",
+ "item_20": {
+  "fit_to_accept": true,
+  "reservations": [
+   "Not read: anything of the document outside the changed lines of my six ranges, the licence section and the lines my scripts printed. The six unit ranges were read whole at a3 or before; at a4 I read in place only the lines the comparison shows changed (RD-2 f).",
+   "CARRIED, wording: the per-entry line counts the two revision logs only, so it reads 0 on entries that the adjudications corrected (1:8, 22:8-9, 22:18-20 at a3). The record now carries this itself as an open question of section 6 (line 27642). Tier or wording; to the campaign-end review.",
+   "CARRIED from a3, not re-read: late-round changes are told at book level, not per entry; each ruling's reason is printed twice in an entry; replacement of private terms leaves some awkward phrases. Tier or wording.",
+   "My comparison classes every changed line of sections 6 and 7 as following from the routed file by position and by pattern (item ids, digests); I did not read those 244 lines one by one."
+  ],
+  "findings": [
+   "RD-2 a: gen_scholar_record.py --check IDENTICAL (sha 5b5f950b..., 3233362 bytes); check_scholar_record.py --check PASS, 20/20 checks, record on disk IDENTICAL.",
+   "RD-2 b: 63 changes in the two revision logs (W3 23, placed by id_map from the change's landed row id; W5 40, placed by the change's own span), on 3 and 11 final entries. The record's 94 per-entry lines sum to 63 and no entry differs from my count; the one final entry without a line (21:9-14) stands under 'Passages on which no reader raised anything' and my count for it is 0. Section 4 says 23 changes on 3 passages and 40 on 11; section 2 says 2 revision logs, 63 recorded changes. All agree.",
+   "RD-2 c: 74 passages are printed after 'landed id' or 'landed ids'; a landed row of W3_rows.jsonl or W5_rows.jsonl held exactly that passage in 74 of 74. Where a mention stands beside an entry's own passage (60 single mentions and 2 lines of the paired form 'X and Y (landed ids X and Y)'), the id_map ties that landed row to that entry in every case. Mentions 74, right 74, wrong 0.",
+   "RD-2 d: no sentence 'No ruling on this finding stands in the reports this record reads' is left outside the record's list of its fixed wording (the record I graded at a3 had six). Each of the six findings of lens_L3_A.json and lens_L3_B.json (L3-A-001; L3-B-001 to L3-B-005) is named once in ruling_WBQ2.json, and what the record now prints for each agrees with that ruling: A-001 refused as a correction, B-001 refused as a correction, B-002 refused, B-003 accepted, B-004 and B-005 accepted in a changed form. The record gives the ruling's MEASURED as 'counted' and 'tier' as 'evidence grade', by its own table of replaced terms.",
+   "RD-2 e: old 31337 lines, new 31503. Changed lines by class: (1) per-entry count lines 16, and one more inside a new open question; (2) section 4 counts 1; (3) passages after 'landed id' 66; (4) rulings on findings 19 (six sentences removed, six replaced with the ruling's note, and the fixed-wording line); (5) lines that follow from the routed file 289 (section 6: 123; section 7: 121; per-entry lists of open questions: 45); blank lines beside added lines 76. Class 6, anything else: none.",
+   "RD-2 f: in my a3 ranges the changed lines are 8220, 8246, 8270, 8326, 8361 (landed id now Revelation 11:1-2 and, for the other entry, 10:8-11 named beside its own passage), 8377 and 21727 (lists of open questions), 8379 (count 2 to 1, which equals my count for 11:1-2), and 19843-19845 (the ruling on finding 5 of the whole-book reading). No changed line in 1:8, 22:8-9 or 22:21.",
+   "DROPPED from a3, cured on my measure: (i) the 22:18-20 contradiction ('No ruling on this finding stands' beside the printed ruling): the sentence is gone and the ruling is printed; (ii) the 11:1-2 entry's 'landed id Revelation 10:8-11': each landed id now stands beside the entry it belongs to; (iii) per-entry counts that did not agree with the logs: they agree now.",
+   "From a3, unchanged text: in each unit read the reason and rival are given in the record's own terms and a scholar who disagrees can find the evidence against the row. The document binds its corpus (the generator reproduces it byte for byte from the pinned rows). Licence passage: see NQ-2."
+  ],
+  "checks_i_ran": [
+   "gen_scholar_record.py --check: IDENTICAL, exit 0",
+   "check_scholar_record.py --check: PASS 20/20, exit 0",
+   "s13_rd2.py (b, c), s14_rd2d.py and s17_rd2df.py (d, f), s15_rd2e.py and s16_rd2e2.py (e)",
+   "lines 31208-31233 read"
+  ]
+ },
+ "item_21": {
+  "fit_to_accept": false,
+  "reservations": [
+   "CARRIED from a3 on unchanged bytes: every paragraph v11 adds is one adjudicator's text on the proposer's own model, seven of seven adopted; Rev-P07 is adopted on a measure not yet defined; the controls v11 adds are untried.",
+   "I did not read v10 and v11 again; v11's digest is the one I read at a3, so my a3 reading of the 23 hunks stands for its text."
+  ],
+  "findings": [
+   "NOT FIT at a4, on a factual ground. `python -B gen_method_v11.py --check` in place: exit 1, 'FAIL: an input is not the bytes this generator pins: sp_durable/Rev/fable_end_review/routed_items.v1.jsonl'. The generator pins ROUTED_SHA ee226dca6da1...; the routed file in force is 53ece9587047... with 298 items. v11 line 16 still says '**284** questions are carried open to the end review' ('Measured when written').",
+   "The copy of check_method_record.py on BIBLE_CHUNKING_METHOD.v11.md in work/m8copy: exit 1, 12 of 13, generated_deterministically FAIL ('no output'); with --selftest: SELFTEST: FAIL, exit 1. Its record differs from the shipped method_record_check.v11.json in FAILED, VERDICT, checks_passed and the generated_deterministically entry. That is not a difference in path fields. The shipped record (sha 6ca39878...) still says PASS 13/13 and 'MATCH', which does not reproduce on the tree as it stands.",
+   "Cause: the routed file gained 14 items after v11 was generated, and the method record, its generator's pin and its check record were not generated again with the other records that pin or count that file.",
+   "Kind (OW-40): a factual byte error, not tier or wording: a count that no longer equals the file it counts, and a retained check record whose verdict is no longer true. Severity medium: v11 is the method record handed to the next generation; a reader is told 284 open questions where 298 are carried, and is told the record reproduces when it does not. The seven adopted texts and four pointers are untouched and still stand once each in v11.",
+   "Exact cure: In gen_method_v11.py set ROUTED_SHA to the routed file's digest in force (53ece958...); regenerate v11 so that line 16 gives the count in force (298 on my count); run check_method_record.py on the new v11 so that method_record_check.v11.json is rewritten on the new bytes; update every pin of v11's digest (this lane's pin table holds 842929c8...); then one blind lane confirms: generator --check MATCH, checker 13/13, self-test PASS, and the v10-to-v11 difference unchanged except line 16 and any digest lines. If v11 is instead meant to stay as written, that needs the owner's or the boss's word and a generator that no longer refuses the routed file in force, because as the tree stands the shipped check record's MATCH does not reproduce.",
+   "CARRIED from a3: would v11 have prevented or caught earlier what this book shows? In part: P01, P02 and P05 would have; the others describe or add untried controls. What the checker cannot catch: the truth of any measured sentence or tail figure and the worth of an adopted text; it tests form, digests and determinism. This failure shows the determinism test doing its work."
+  ],
+  "checks_i_ran": [
+   "gen_method_v11.py --check in place: exit 1 (FAIL, pinned input changed); it wrote nothing",
+   "built work/m8copy (v1 to v11, the generator, the engine, the checker and the four pinned inputs under the same relative paths)",
+   "copy of check_method_record.py BIBLE_CHUNKING_METHOD.v11.md: exit 1, 12/13",
+   "the same with --selftest: SELFTEST: FAIL, exit 1",
+   "copy of gen_method_v11.py --check: the same FAIL",
+   "s09_method.py: the copy's record against the shipped one (5 values differ)"
+  ]
+ },
+ "item_22": {
+  "fit_to_accept": true,
+  "feed_sha256": "c3051840a8d27833b9aa297edb9dcdaadbc3ba94921da51b37d9f7db855f1dce",
+  "reservations": [
+   "CARRIED: README line 5 says the append to the shared feed is the owner's act; the gate's addenda give it to the orchestrator's close run.",
+   "CARRIED, re-measured for M8-Rev-057 and M8-Rev-071: M8-Rev-057's why_low_confidence is only the witnesses' attribution line, cut short, and M8-Rev-071 opens the field on that line (a3 also named M8-Rev-052, -058, -075). The field then gives no reason, or a diluted one. The checker tests form and passes them. Tier or wording; to the end review.",
+   "CARRIED: M8-Rev-028's reason opens on the apparatus being unavailable and on a script's quotation count; M8-Rev-090 states its contested speaker twice in two orders.",
+   "The README's 40 and 10 (which row field the frontier reason is drawn from) are not in the dimensions file and were not re-measured at a4; at a3 the sidecar derivation file agreed.",
+   "The header's 614 findings is the generator's own count; I did not re-derive it at a4 (613 by my per-unit sum at a3, a matter of how a split unit is counted)."
+  ],
+  "findings": [
+   "RD-4: every README number I could test against Rev_atlas_dimensions.v1.jsonl equals my count at a4: 1 header, 95 units, 772 open questions (298 routed, 303 unresolved in packets, 171 in rulings), 280 linkages; 50 feed rows in 16 fields, 45 medium_low and 5 low; contested 42 of 95 and 27 of the 50; dispositions 389, 106, 118; 53 units with a DEFECT landed; onsets 52, 42 and 1; answerable 9, 48, 38; hardness 34, 47, 14; blast radius 103, 502, 46, 121; 60 questions with a unit named only through a finding id; 17 routed items naming no unit and 90 routed items filed one_unit; 220 linked pairs treated differently (170, 18, 28, 4) and 60 alike; 149 sentences kept.",
+   "Does any row carry as measurement what is a judgement? No: hardness, blast radius and the linkage statements are labelled JUDGED_BY_RULE with not_a_measurement in the dimensions file; the feed carries no hardness; 'answerable from the witnesses' stands in the measured block as a rule's output with its rule stated and 'left_out' where nothing derives an answer.",
+   "The header pins the routed file in force (53ece958...) and the final corpus.",
+   "Feed rows M8-Rev-028, -038, -057, -071, -090 read in the feed at a4; the four unruled pairs: see NQ-1."
+  ],
+  "checks_i_ran": [
+   "gen_atlas_rows.py --check: DETERMINISTIC: MATCH (feed c3051840a8d2, dimensions b1a0759a52dd), exit 0",
+   "check_atlas_rows.py --out-root work\\atlas: two first runs exit 1 for my own setup (my scratch root lacked the input copies, then the sidecar derivation copy: 'sidecar DIFFERS'); with the four copies in place: checks 24, failed 0, tampers 16, uncaught 0, generator MATCH, sidecar MATCH, ATLAS ROWS CHECK: PASS, exit 0. It wrote only under my scratch root.",
+   "check_atlas_rows.py --selftest: SELFTEST: PASS, exit 0",
+   "sha256 of atlas_candidate_feed_rows.jsonl: c3051840a8d27833b9aa297edb9dcdaadbc3ba94921da51b37d9f7db855f1dce",
+   "s18_atlas.py, s19_atlas2.py, s20_multi.py, s21_multi2.py"
+  ]
+ },
+ "item_23": {
+  "fit_to_accept": true,
+  "reservations": [
+   "CARRIED: one adjudicator, on the proposer's model, adopted seven of seven; weak evidence of worth, and both v11 and the adjudication say so.",
+   "CARRIED from a3, not re-argued: the weakest adoptions are Rev-P06, Rev-P03 and Rev-P07, chosen because each rests on the thinnest measured yield; I judged each acceptable as text of the method record and no more.",
+   "CARRIED: 7 of the adjudicator's 82 evidence checks carry no verdict.",
+   "If v11 is generated again to cure item 21, the byte tests of this item must be run again on the new v11."
+  ],
+  "findings": [
+   "Re-measured at a4 on unchanged bytes: gen_proposals_adjudicated.py --check MATCH (ce8ac736...). For 7 of 7 the adjudicated file's adjudication block equals the record in every field they share (verdict, rating, reasons, pointer_text, admissible, defer_waits_on); adopted_text_differs_from_proposal is true and true in fact (adopted_text differs from the candidate's change in 7 of 7); the model is claude-fable-5-2 with grader_fallback null; landed_in_version v11.",
+   "v11: each adopted_text stands exactly once, under the section heading its target_section names (sections 5, 6, 9, 9, 18, 13, 9); each of the four pointer_text values (P01, P02, P04, P07) stands exactly once.",
+   "Shared log: 36 non-blank rows, no CR; the last seven equal the adjudicated file byte for byte; the rows before them hash to the append record's target_sha256_before (861a419f...) and the whole to target_sha256_after (7c7aa032...). The candidate file's digest is the one the adjudication record pins. Rates: 7 proposed, 7 adopted, 0 rejected, 0 deferred, 0 low-reward.",
+   "CARRIED from a3: scope (all seven change the method record's text only); the two evidence_from_this_book claims and the evidence checks I tested hold or are written out of the adopted texts."
+  ],
+  "checks_i_ran": [
+   "gen_proposals_adjudicated.py --check: MATCH, exit 0",
+   "s25_b.py, s26_c.py"
+  ]
+ }
+}

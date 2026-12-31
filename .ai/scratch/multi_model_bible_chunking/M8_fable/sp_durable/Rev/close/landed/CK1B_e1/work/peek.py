@@ -1,0 +1,12 @@
+import json, os, sys
+sys.stdout.reconfigure(encoding="utf-8")
+W = os.path.dirname(os.path.abspath(__file__))
+p = json.load(open(os.path.join(W, "pins_verified.json"), encoding="utf-8"))
+print(type(p).__name__, len(p), (list(p[0]) if isinstance(p, list) else list(p)[:8]))
+c = json.load(open(os.path.join(W, "corrections_resolved.json"), encoding="utf-8"))
+print(list(c), len(c["corrections_in_order"]), list(c["corrections_in_order"][0]))
+print([x["id"] for x in c["corrections_in_order"]])
+print({k: v[:12] for k, v in c["expected_corrected_sha256"].items()})
+f = json.load(open(os.path.join(W, "proof_mirror_final.json"), encoding="utf-8"))
+print(list(f)); print({k: v["rc"] for k, v in f["steps"].items() if v["rc"]})
+print(f["gen_merged_params_rev.py"].get("sha256"), f["gen_close_evidence_rev.py"] if not isinstance(f["gen_close_evidence_rev.py"], dict) else {k: str(v)[:80] for k, v in f["gen_close_evidence_rev.py"].items()})
