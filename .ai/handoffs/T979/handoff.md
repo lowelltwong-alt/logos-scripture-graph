@@ -37,6 +37,12 @@
 - `.ai/scratch/multi_model_bible_chunking/M8_fable/marathon_progress.yaml`
 - `.ai/scratch/multi_model_bible_chunking/M8_fable/model_manifest.yaml`
 - `.ai/scratch/multi_model_bible_chunking/M8_fable/receipts/Rev_completion.transcript_correction.v1.md`
+- `.ai/scratch/multi_model_bible_chunking/manifest.yaml`
+- `.ai/scratch/multi_model_bible_chunking/M8_fable/book_strategy/Rev.md`
+- `.ai/scratch/multi_model_bible_chunking/M8_fable/book_strategy/1Sam.md`
+- `scripts/validate_t464_multi_model_decision_docket.py`
+- `tests/test_research_ci_profiles.py`
+- `docs/architecture/RESEARCH_CI_AND_PROMOTION.md`
 
 ## Decisions made
 
@@ -50,6 +56,8 @@
 - Confidence in the 95 passages: high 8, medium 37, medium-low 45, low 5.
 - The shared files on the author's computer were older than main. They were not copied. Revelation's rows were added to main's own current files.
 - Verse numbers follow the World English Bible. SBLGNT counts Revelation 12:18 as a separate verse.
+- Added after the first check of this pull request failed: Revelation is the last of the 66 books, so M8 is now recorded as finished in the shared manifest, its model manifest and its progress file. The check asks a finished model for a strategy file per book. Two were missing. `book_strategy/Rev.md` is a copy of Revelation's own strategy record. `book_strategy/1Sam.md` was written on 2026-12-31, says so in its first line, and is not a plan.
+- The check had no place for a model that finishes after the comparison of 2026-07-07 was made. It now has one, for M8 only and only while that comparison file is unchanged. M8 must meet every rule of a finished model, stays out of the comparison, and is printed as a promotion blocker. The strict profile still refuses. The comparison itself is not changed.
 
 ## Validation run
 

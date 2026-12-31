@@ -136,6 +136,79 @@ def test_unfinished_snapshot_is_visible_and_strictly_blocked(research_snapshot):
     assert any("missing canonical book chunks" in message for message in docket.validate(root))
 
 
+def _finish_m8(root, scratch, monkeypatch, archived=True):
+    folder = scratch / "M8_fable"
+    manifest = yaml.safe_load((scratch / "manifest.yaml").read_text(encoding="utf-8"))
+    manifest["models"]["M8_fable"].update(status="complete", books_completed=66)
+    (scratch / "manifest.yaml").write_text(yaml.safe_dump(manifest), encoding="utf-8")
+    for name, field, value in (
+        ("model_manifest.yaml", "status", "marathon_complete"), ("marathon_progress.yaml", "marathon_status", "complete"),
+    ):
+        record = yaml.safe_load((folder / name).read_text(encoding="utf-8"))
+        record.update({field: value, "books_completed": 66})
+        (folder / name).write_text(yaml.safe_dump(record), encoding="utf-8")
+    for filename in docket.REQUIRED_MODEL_FILES - {"model_manifest.yaml", "marathon_progress.yaml"}:
+        (folder / filename).touch()
+    for book in docket.canonical_books():
+        chunks = folder / "book_chunks" / book
+        chunks.mkdir(parents=True, exist_ok=True)
+        record = {"book": book, "model_id": "M8_fable", "non_authorizing": True}
+        (chunks / "chunks.jsonl").write_text(json.dumps(record) + "\n", encoding="utf-8")
+        (folder / "book_strategy" / f"{book}.md").touch()
+    if archived:
+        digest = hashlib.sha256((scratch / "comparison/model_agreement_matrix.yaml").read_bytes()).hexdigest()
+        monkeypatch.setattr(docket, "ARCHIVED_COMPARISON_SHA256", digest)
+    return folder
+
+
+def test_finished_later_lane_stays_out_of_archived_comparison_and_blocks_promotion(research_snapshot, monkeypatch):
+    root, scratch = research_snapshot
+    _finish_m8(root, scratch, monkeypatch)
+    blockers = []
+    assert docket.validate(root, research_blockers=blockers) == []
+    assert any("M8_fable: finished after the archived comparison" in message for message in blockers)
+    assert any("models_compared must match" in err for err in docket.validate(root))
+
+
+def test_finished_later_lane_must_be_in_any_new_comparison(research_snapshot, monkeypatch):
+    root, scratch = research_snapshot
+    _finish_m8(root, scratch, monkeypatch, archived=False)
+    assert any("models_compared must match" in err for err in docket.validate(root, research_blockers=[]))
+
+
+def test_other_finished_lanes_get_no_exception(research_snapshot, monkeypatch):
+    root, scratch = research_snapshot
+    _finish_m8(root, scratch, monkeypatch)
+    monkeypatch.setattr(docket, "FINISHED_AFTER_COMPARISON", set())
+    assert any("models_compared must match" in err for err in docket.validate(root, research_blockers=[]))
+
+
+@pytest.mark.parametrize(("fault", "message"), [
+    ("strategy", "missing strategies (1)"),
+    ("chunks", "missing canonical book chunks (1)"),
+    ("aggregate", "missing "),
+    ("progress", "must agree on 66-book completion"),
+    ("authority", "non_authorizing"),
+])
+def test_finished_later_lane_must_really_be_complete(research_snapshot, monkeypatch, fault, message):
+    root, scratch = research_snapshot
+    folder = _finish_m8(root, scratch, monkeypatch)
+    book = docket.canonical_books()[5]
+    if fault == "strategy":
+        (folder / "book_strategy" / f"{book}.md").unlink()
+    elif fault == "chunks":
+        (folder / "book_chunks" / book / "chunks.jsonl").unlink()
+    elif fault == "aggregate":
+        (folder / "whole_bible_chunk_map.jsonl").unlink()
+    elif fault == "progress":
+        path = folder / "marathon_progress.yaml"
+        path.write_text(path.read_text(encoding="utf-8").replace("66", "65", 1), encoding="utf-8")
+    else:
+        record = {"book": book, "model_id": "M8_fable", "non_authorizing": False}
+        (folder / "book_chunks" / book / "chunks.jsonl").write_text(json.dumps(record) + "\n", encoding="utf-8")
+    assert any(message in err for err in docket.validate(root, research_blockers=[]))
+
+
 def test_incomplete_lane_cannot_authorize_present_comparison_rows(research_snapshot):
     root, scratch = research_snapshot
     row = {"agreement_id": "A-1", "non_authorizing": True, "promotion_authority": "reviewed_gold",
