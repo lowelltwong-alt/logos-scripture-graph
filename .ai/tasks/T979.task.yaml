@@ -41,6 +41,23 @@ acceptance_criteria:
 - Every published file has exactly the bytes named in the list.
 - No existing file or row of main changes, apart from the added records.
 - The 95 rows in the whole-Bible map equal the book's own chunks file.
+runtime_language_preflight:
+  task_id: T979
+  touched_paths:
+  - scripts/validate_t464_multi_model_decision_docket.py
+  expected_input_size_or_record_count: One small registry file and the progress and model files of the campaigns it lists, plus their chunk files, which the validator already reads.
+  expected_runtime_or_memory_pressure: No change. The edit adds a set lookup and one checksum of a small file that is already read.
+  rust_trigger_match:
+  - repeated_gate_or_ci_hot_path
+  chosen_language: python_only_below_threshold
+  expected_rust_time_saved_or_reason_not_applicable: 'Not applicable: a small change to the logic of an existing Python validator.'
+  interop_boundary: No Rust boundary is added or changed.
+  python_fallback_or_wrapper_plan: Python only.
+  validation_plan:
+  - python scripts/validate_t464_multi_model_decision_docket.py --research-ci
+  - python -m pytest -q tests/test_research_ci_profiles.py
+  - python scripts/validate_task_scope.py --task-id T979
+  maintenance_tradeoffs: The exception names M8 only and holds only while the archived comparison file has its recorded checksum. A new comparison that includes M8 must remove it.
 required_handoff: .ai/handoffs/T979/handoff.md
 created_at: '2026-12-31'
 updated_at: '2026-12-31'
