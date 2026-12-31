@@ -1,0 +1,110 @@
+{
+ "schema": "rom_disputes_build_notes.v1",
+ "attempt_id": "rom_close_disputes_a1",
+ "execution_id": "rom_close_disputes_a1#e1",
+ "counts": {
+  "full_entries": 28,
+  "full_seams": 47,
+  "greek_citations": 159,
+  "not_questioned_seams": 8,
+  "quotations": 194,
+  "short_entries": 37,
+  "thin_entries": 5,
+  "tier": "MEASURED by check_disputes.py"
+ },
+ "selection_rule_for_full_entries": [
+  "every seam the index marks SEAM_CHANGED or SPAN_QUESTIONED",
+  "every seam that opens a row of confidence low (11:22 and 12:14)",
+  "every seam of a row with a DEFECT on a seam field that the first ruling dismissed; the checker computes this from the index, and it added 15:13/15:14, which the first hand plan had missed",
+  "seams where the two lenses took opposite sides (10:4/10:5 and 12:16/12:17); found by reading, so the list is INFERRED",
+  "seams that the strategy, the plan's end-review list, the class ruling or the whole-book ruling names as disputed; the list stands in check_disputes.py as NAMED and is INFERRED"
+ ],
+ "thin_entries": [
+  {
+   "entry": 7,
+   "seams": [
+    "11:10/11:11",
+    "11:15/11:16",
+    "11:21/11:22"
+   ],
+   "missing": "the only stated reasons for the break at 11:21/11:22 are the writer's; no reviewer argued the boundary and no ruling gives a reason for it"
+  },
+  {
+   "entry": 17,
+   "seams": [
+    "1:15/1:16"
+   ],
+   "missing": "no ruling argues the boundary itself; the reasons for it are the writer's and the plan's"
+  },
+  {
+   "entry": 25,
+   "seams": [
+    "14:12/14:13"
+   ],
+   "missing": "no reviewer argued the seam and no ruling gives a reason for it; the reasons on record are the writer's and the plan's working answer"
+  },
+  {
+   "entry": 26,
+   "seams": [
+    "15:21/15:22"
+   ],
+   "missing": "no rival at this exact seam was argued by a writer or a reviewer, and no ruling gives a reason for the seam"
+  },
+  {
+   "entry": 28,
+   "seams": [
+    "13:10/13:11"
+   ],
+   "missing": "nobody but the writer argued the seam, and the ruling checks the grade without giving a reason for the break"
+  }
+ ],
+ "unavailable": [
+  {
+   "entry": 7,
+   "part": "greek",
+   "text": "Here the two parsing files also disagree about the person, third against second; no reviewer raised it, and a ruling on it is UNAVAILABLE"
+  },
+  {
+   "entry": 7,
+   "part": "ruling",
+   "text": "A ruling on the cut at 11:22 itself is UNAVAILABLE"
+  },
+  {
+   "entry": 10,
+   "part": "open",
+   "text": "The place of the hymn in the manuscripts is UNAVAILABLE"
+  },
+  {
+   "entry": 18,
+   "part": "ruling",
+   "text": "A ruling on which of the verses is the main turn is UNAVAILABLE"
+  },
+  {
+   "entry": 25,
+   "part": "ruling",
+   "text": "(This means that a statement marked more cautiously than its evidence allows is not an error.) A ruling on the break itself is UNAVAILABLE"
+  }
+ ],
+ "limits": [
+  "The plain sentences, stories, glosses and the order of the entries are this lane's own summary (INFERRED). The checker proves quotations, Greek, parse labels, digests, ids and coverage; it cannot prove that a paraphrase is fair. A human or a second reader should sample the paraphrases against the files.",
+  "This lane ran on claude-opus-5-5, the model of the writers and of the first lens, and every model in the record is from one provider (OW-19).",
+  "Romans had no separate second-level reviewer before the boss; the record says so.",
+  "Statements that no ruling gives a reason for a seam rest on the files this lane read (INFERRED).",
+  "The staged SBLGNT file prints no 14:24-26 and no 16:25-27 and prints 16:24 inside signs. Routed item ROM-FE-RCPT-LX1-01 asks whether the staging is faithful to the printed edition. Entries 2 and 10 depend on the answer.",
+  "The two parsing files disagree about the person of the verb at 11:22 (RP ἐπιμείνῃς labelled 3rd person, SBLGNT ἐπιμένῃς 2nd). No reviewer raised it. It is reported in entry 7 and is a possible error in the parsing source, not decided here.",
+  "Critical signs are stripped from SBLGNT words in the record and the same signs are stripped from the verse before the comparison. Spelling, accent and elision differences are passed over unless a reviewer raised them.",
+  "A finding on a row with two edges is counted at both seams, as in the index, so some short entries speak of the neighbouring edge.",
+  "A reversed DEFECT is tested only for a first dismissal that a second ruling turned into a correction; none was found.",
+  "The strategy was read in part (sections 5 to 8 and the passages quoted), not from its first line to its last."
+ ],
+ "process": {
+  "e19_selfreport": "Self-report (REPORTED): this lane ran no existence check, listing, glob or recursive search, in the shell or inside a script; every file was opened by a path written in the brief or created by this lane. It opened no transcript, .output file or summary path. The harness itself saved some oversized command output outside OUT; this lane did not open those copies.",
+  "slips": "Process slips, all inside OUT. The brief forbids passing code through a shell here-document or python -c. Helper scripts written before the context was compacted, and s14.py, e2.py and e3.py after it, were created with shell here-documents; every later script was created with the Write tool. One empty `python -B -c \"\"` was run by mistake and did nothing. Some of this lane's own files were edited in place with sed. Every script that did work was run as a file with python -B.",
+  "continuation": "The lane was continued after its context was compacted. It went on from work/progress.json and its own files in OUT.",
+  "labels": "The labels field is empty in every object, as ordered."
+ },
+ "rerun": [
+  "python -B disputes/render_disputes.py --book-root <Rom> --out-root <folder that holds disputes>",
+  "python -B disputes/check_disputes.py --book-root <Rom> --out-root <folder that holds disputes> --faults"
+ ]
+}

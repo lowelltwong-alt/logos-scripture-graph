@@ -1,0 +1,67 @@
+{
+ "schema": "m8_rom_proposed_review_changes.v1",
+ "written_by": "Romans orchestrator (claude-opus-5-5), 2026-12-09; v1 was written by the same orchestrator on claude-fable-5-2",
+ "status": "PROPOSED v2: v1 (26d4f7984a5f) with LX2's corrections D1, D3, D4 and D5 (its patched copy df6922379b03), LX1-D2's ambiguous_by_letter rule (rule 10; its other_letter rule is LX2-D4, already in rule 3), and a PBB variant of the tier sentence (LX1-D1: PBB's table has no tier column). Nothing applied until one blind confirm lane (LXC) has checked it.",
+ "lexical_pins": [
+  {
+   "path": "../lexical_substrate/derived/Rom/review_products/rom_lemma.v1.jsonl",
+   "sha256": "b676300538b090ae5da8efd6d3f69d8bbcc9af8dacf78ac62e4e80f36c7c5cb8",
+   "kind": "lemma",
+   "witness": "both",
+   "producer": "SP/Rev/lexical/lexical_layer.py (152665497ee2) run with --book Rom, re-keyed by verse by SP/Rom/lexical/make_review_products.py (dd4350d64ab7)",
+   "tier": "REPORTED"
+  },
+  {
+   "path": "../lexical_substrate/derived/Rom/review_products/rom_parsing.v1.jsonl",
+   "sha256": "f2319b23dd72fadc15af492c38021f7ed9ec169532072cb2a91e0980af5464a6",
+   "kind": "parsing",
+   "witness": "both",
+   "producer": "SP/Rev/lexical/lexical_layer.py (152665497ee2) run with --book Rom, re-keyed by verse by SP/Rom/lexical/make_review_products.py (dd4350d64ab7)",
+   "tier": "REPORTED"
+  },
+  {
+   "path": "../lexical_substrate/derived/Rom/review_products/rom_concordance_by_lemma.v1.jsonl",
+   "sha256": "7156546104cf16e0ca492278a87356bc29852aabc9e864594b2ae61734dad28b",
+   "kind": "concordance_by_lemma",
+   "witness": "both",
+   "producer": "SP/Rev/lexical/lexical_layer.py (152665497ee2) run with --book Rom, re-keyed by verse by SP/Rom/lexical/make_review_products.py (dd4350d64ab7)",
+   "tier": "INFERRED"
+  }
+ ],
+ "template_inserts": {
+  "BRIEF_L2.template.md": {
+   "sha256_before": "6989b2a186a36394759ac630079d291549a83f292f126a2cce50d0f33e2481ea",
+   "find": "{{LEXICAL}}\n",
+   "find_count_before": 1,
+   "replace": "{{LEXICAL}}\n\n### Rules for reading these outputs (binding)\n\nThese rules restate, without Revelation's counts, what the layer tool's own BOSS ruled the lens may rely on and must\nnot do (claude-fable-5-2, `SP\\Rev\\phase0_landed\\X1R2B\\ruling_x1r2b.json`: `lens_may_rely_on`, `lens_must_not`). The\ntier in the table above (\"producer's tier\") is one word per output, chosen when the outputs were pinned: the layer\ntool tiers each field, never a whole output, so that word is neither a ceiling nor a floor. lemma and parsing say\nREPORTED because their lemma and parse content is copied from the editions (beside MEASURED alignment and twin\nfields); the concordance says INFERRED because it groups SBLGNT words by INFERRED Strong's numbers.\n\n1. Every field carries its own `tier`, `src` and `key`. That field is the authority, never a summary sentence of a\n   manifest and never the table above. Never raise a tier.\n2. A lexicon entry (Abbott-Smith, TBESG, LSJ) is stored whole and is that lexicon's claim, tier REPORTED, never a\n   measurement. Period usage comes from the LSJ entries only. The layer writes no gloss of its own.\n3. An INFERRED link may point you to an entry; alone it carries no boundary and no meaning claim. That covers an\n   SBLGNT word's Strong's number and everything reached through it, the SBLGNT-side concordance, and a Hebrew link by\n   a form key or under a lettered key. An `other_letter` LexicalIndex or BDB entry is not the lettered word's own\n   entry.\n4. Compare a Byzantine-side lemma with an SBLGNT-side lemma by lexeme key, or after NFC; never by bytes. A lemma\n   difference after NFC is two editions' lemma conventions, not a textual difference between the witnesses.\n5. Whenever a claim rests on a token's case, gender or number, read both twins' parses first. Where they differ, cite\n   both and say they disagree; give neither as the parse. A tense or voice label that differs between the two parsing\n   schemes is not a disagreement: no harmonisation is staged. An SBLGNT case held under `assumed_elements` is tier\n   ASSUMED (the staged README lacks that case value): cite it as ASSUMED, never as REPORTED.\n6. A contested number (`contested_keys`), an `alternative_parses` field or an UNRESOLVED field is never presented as\n   the word's meaning or parse. A choice between candidates is your reading: say so, and tier it INFERRED. A word\n   with `contested_keys` is in no concordance row under those candidates, and a candidate key that no word carries in\n   `lexeme_keys` has no concordance row, so its lexicon entries are in no review output.\n7. Never decode the parse code HEB from the layer, and never borrow a \"-HEB\" line of the code table for it.\n8. A concordance total is never the word's New Testament count, and the SBLGNT per-book figure is not the row's own\n   count.\n9. An absent Hebrew link is not \"no Hebrew background\": no tagged Hebrew or Septuagint text is staged. Moulton-Milligan,\n   papyri and Old Testament usage counts are UNAVAILABLE from this layer.\n10. A Hebrew link whose `ambiguous_by_letter` is true stores every lettered TBESH row for that number: say the\n    homonym is not chosen, and choose none.\n"
+  },
+  "BRIEF_PB.template.md": {
+   "sha256_before": "f2a2b00ef02d331eebc3512fbe2ef4eb8d4c7ebb5477dc1abef202c0ddd7c581",
+   "find": "{{LEXICAL}}\n",
+   "find_count_before": 1,
+   "replace": "{{LEXICAL}}\n\n### Rules for reading these outputs (binding)\n\nThese rules restate, without Revelation's counts, what the layer tool's own BOSS ruled the lens may rely on and must\nnot do (claude-fable-5-2, `SP\\Rev\\phase0_landed\\X1R2B\\ruling_x1r2b.json`: `lens_may_rely_on`, `lens_must_not`). The\ntier in the table above (\"producer's tier\") is one word per output, chosen when the outputs were pinned: the layer\ntool tiers each field, never a whole output, so that word is neither a ceiling nor a floor. lemma and parsing say\nREPORTED because their lemma and parse content is copied from the editions (beside MEASURED alignment and twin\nfields); the concordance says INFERRED because it groups SBLGNT words by INFERRED Strong's numbers.\n\n1. Every field carries its own `tier`, `src` and `key`. That field is the authority, never a summary sentence of a\n   manifest and never the table above. Never raise a tier.\n2. A lexicon entry (Abbott-Smith, TBESG, LSJ) is stored whole and is that lexicon's claim, tier REPORTED, never a\n   measurement. Period usage comes from the LSJ entries only. The layer writes no gloss of its own.\n3. An INFERRED link may point you to an entry; alone it carries no boundary and no meaning claim. That covers an\n   SBLGNT word's Strong's number and everything reached through it, the SBLGNT-side concordance, and a Hebrew link by\n   a form key or under a lettered key. An `other_letter` LexicalIndex or BDB entry is not the lettered word's own\n   entry.\n4. Compare a Byzantine-side lemma with an SBLGNT-side lemma by lexeme key, or after NFC; never by bytes. A lemma\n   difference after NFC is two editions' lemma conventions, not a textual difference between the witnesses.\n5. Whenever a claim rests on a token's case, gender or number, read both twins' parses first. Where they differ, cite\n   both and say they disagree; give neither as the parse. A tense or voice label that differs between the two parsing\n   schemes is not a disagreement: no harmonisation is staged. An SBLGNT case held under `assumed_elements` is tier\n   ASSUMED (the staged README lacks that case value): cite it as ASSUMED, never as REPORTED.\n6. A contested number (`contested_keys`), an `alternative_parses` field or an UNRESOLVED field is never presented as\n   the word's meaning or parse. A choice between candidates is your reading: say so, and tier it INFERRED. A word\n   with `contested_keys` is in no concordance row under those candidates, and a candidate key that no word carries in\n   `lexeme_keys` has no concordance row, so its lexicon entries are in no review output.\n7. Never decode the parse code HEB from the layer, and never borrow a \"-HEB\" line of the code table for it.\n8. A concordance total is never the word's New Testament count, and the SBLGNT per-book figure is not the row's own\n   count.\n9. An absent Hebrew link is not \"no Hebrew background\": no tagged Hebrew or Septuagint text is staged. Moulton-Milligan,\n   papyri and Old Testament usage counts are UNAVAILABLE from this layer.\n10. A Hebrew link whose `ambiguous_by_letter` is true stores every lettered TBESH row for that number: say the\n    homonym is not chosen, and choose none.\n"
+  },
+  "BRIEF_PBB.template.md": {
+   "sha256_before": "c4628c8f6fe3245a7bbc147304e9bc756ff5d5e8f8f16277755efea535915e86",
+   "find": "{{LEXICAL}}\n",
+   "find_count_before": 1,
+   "replace": "{{LEXICAL}}\n\n### Rules for reading these outputs (binding)\n\nThese rules restate, without Revelation's counts, what the layer tool's own BOSS ruled the lens may rely on and must\nnot do (claude-fable-5-2, `SP\\Rev\\phase0_landed\\X1R2B\\ruling_x1r2b.json`: `lens_may_rely_on`, `lens_must_not`). The\nextract above holds whole rows of the pinned outputs, each row with its own fields; the layer tool tiers each field,\nnever a whole output or a whole row.\n\n1. Every field carries its own `tier`, `src` and `key`. That field is the authority, never a summary sentence of a\n   manifest and never the extract's wrapper fields. Never raise a tier.\n2. A lexicon entry (Abbott-Smith, TBESG, LSJ) is stored whole and is that lexicon's claim, tier REPORTED, never a\n   measurement. Period usage comes from the LSJ entries only. The layer writes no gloss of its own.\n3. An INFERRED link may point you to an entry; alone it carries no boundary and no meaning claim. That covers an\n   SBLGNT word's Strong's number and everything reached through it, the SBLGNT-side concordance, and a Hebrew link by\n   a form key or under a lettered key. An `other_letter` LexicalIndex or BDB entry is not the lettered word's own\n   entry.\n4. Compare a Byzantine-side lemma with an SBLGNT-side lemma by lexeme key, or after NFC; never by bytes. A lemma\n   difference after NFC is two editions' lemma conventions, not a textual difference between the witnesses.\n5. Whenever a claim rests on a token's case, gender or number, read both twins' parses first. Where they differ, cite\n   both and say they disagree; give neither as the parse. A tense or voice label that differs between the two parsing\n   schemes is not a disagreement: no harmonisation is staged. An SBLGNT case held under `assumed_elements` is tier\n   ASSUMED (the staged README lacks that case value): cite it as ASSUMED, never as REPORTED.\n6. A contested number (`contested_keys`), an `alternative_parses` field or an UNRESOLVED field is never presented as\n   the word's meaning or parse. A choice between candidates is your reading: say so, and tier it INFERRED. A word\n   with `contested_keys` is in no concordance row under those candidates, and a candidate key that no word carries in\n   `lexeme_keys` has no concordance row, so its lexicon entries are in no review output.\n7. Never decode the parse code HEB from the layer, and never borrow a \"-HEB\" line of the code table for it.\n8. A concordance total is never the word's New Testament count, and the SBLGNT per-book figure is not the row's own\n   count.\n9. An absent Hebrew link is not \"no Hebrew background\": no tagged Hebrew or Septuagint text is staged. Moulton-Milligan,\n   papyri and Old Testament usage counts are UNAVAILABLE from this layer.\n10. A Hebrew link whose `ambiguous_by_letter` is true stores every lettered TBESH row for that number: say the\n    homonym is not chosen, and choose none.\n"
+  }
+ },
+ "selftest_declaration": {
+  "accept_undecoded": [
+   "HEB"
+  ],
+  "measured": "selftest of the installed tool with --book Rom: FAIL without the declaration (HEB, 7 tokens, is the only undecoded code), PASS 26 of 26 with it",
+  "precedent": "decision D1 of the layer BOSS accepted HEB undecoded for Revelation by declaration"
+ },
+ "orchestrator_measured": {
+  "rom_words_rows": 14265,
+  "rom_lemmas_rows": 1078,
+  "alignment": "rp 433 verses, 7210 tokens, all aligned; sbl 430 verses, 7055 tokens, all aligned",
+  "lemma_rows_never_used_by_a_word": 3,
+  "rows_with_alternative_parses": 1,
+  "rows_with_contested_keys": 61
+ },
+ "supersedes": "Rom/lexical/proposed_review_changes.v1.json 26d4f7984a5f"
+}

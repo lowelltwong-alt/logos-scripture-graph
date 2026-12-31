@@ -1,0 +1,21 @@
+{
+ "schema": "rom_tool_fix_receipt.v1",
+ "book": "Rom",
+ "fixed_at": "2026-12-10T00:37Z",
+ "file": "sp_durable/Rom/tools/_test_ngram7_mask.py",
+ "sha256_before": "81525cf0f58cbb0de728593b4e96eb52d52b38add6116c537950280e1267bdb3",
+ "sha256_after": "cc0977714e28d56696a9b0d66998d87dcac2745e9aa2002f0c12bb444f24445d",
+ "pre_image": "sp_durable/Rom/tools/_test_ngram7_mask.py.pre_81525cf0f58c",
+ "defect": "the test created its OUT_DIR with no path check, so a relative or in-tree path would create a folder inside M8_fable (E-67)",
+ "reported_by": "a sibling book session's blind check (finding H5 of its K2 lane), relayed 2026-12-10",
+ "change": "one insert before the mkdir: refuse unless OUT_DIR is absolute and outside M8_fable",
+ "applied_by": "orchestrator, rom_p0/fix_ngram7_test_out.py apply (counted single match, pre-image, atomic replace)",
+ "pin_guard": "CLEAR over 15 books (rom_p0/guard_all_books.py)",
+ "measured_after": {
+  "relative_path": "REFUSED, nothing created",
+  "path_under_sp_durable": "REFUSED, nothing created",
+  "scratch_path": "CHECKS 8 FAILED 0"
+ },
+ "tier": "MEASURED",
+ "blind_confirm": "owed: one blind confirm lane for this orchestrator byte fix (OW-40), to be carried by the next tooling check lane"
+}

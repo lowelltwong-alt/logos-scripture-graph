@@ -1,0 +1,103 @@
+G A byzantine_rp_PRIMARY | PRIMARY Greek NT witness (OW-31) | Robinson-Pierpont Byzantine Textform, RP2018 text | staged 32 ['ROM.csv'] ['MAT.csv', 'MAR.csv', 'LUK.csv']
+G B sblgnt_SECONDARY | SECONDARY Greek NT witness, critical-text disclosure (OW-31) | SBL Greek New Testament v1.2 | staged 29 ['Rom.txt'] ['Matt.txt', 'Mark.txt', 'Luke.txt']
+G B2 sblgnt_apparatus | SBLGNT apparatus, critical-text disclosure (optional) | SBLGNT apparatus v1.2 | staged 27 ['Rom.txt'] ['Matt.txt', 'Mark.txt', 'Luke.txt']
+G C swete_lxx_REFERENCE_ONLY | REFERENCE-ONLY Greek OT witness (OW-31); never primary | Swete, The Old Testament in Greek, vol. 3 (Cambridge University Press, 1905), First1KGreek TEI | staged 5 [] ['tlg0527.tlg057.1st1K-grc1.xml', 'tlg0527.tlg056.1st1K-grc1.xml', 'tlg0527.tlg053.1st1K-grc1.xml']
+top keys ['receipt', 'version', 'owner_decision', 'generator', 'web_reference']
+L ('A_rp_parsed_nt', 'byztxt/byzantine-majority-text') 27 ['csv-unicode/strongs/with-parsing/ROM.csv'] ['csv-unicode/strongs/with-parsing/1CO.csv', 'csv-unicode/strongs/with-parsing/1JO.csv', 'csv-unicode/strongs/with-parsing/1PE.csv']
+L ('B_sblgnt_morphgnt_nt', 'morphgnt/sblgnt') 27 [] ['61-Mt-morphgnt.txt', '62-Mk-morphgnt.txt', '63-Lk-morphgnt.txt']
+L ('C_greek_lexicons', 'translatable-exegetical-tools/Abbott-Smith') 1 [] ['abbott-smith.tei.xml']
+L ('C_greek_lexicons', 'STEPBible/STEPBible-Data') 2 [] ['Lexicons/TBESG - Translators Brief lexicon of Extended Strongs for Greek - STEPBible.org CC BY.txt', 'Morphology codes/TEGMC - Translators Expansion of Greek Morphhology Codes - STEPBible.org CC BY.txt']
+L ('D_period_usage_lsj', 'STEPBible/STEPBible-Data') 2 [] ['Lexicons/TFLSJ  0-5624 - Translators Formatted full LSJ Bible lexicon - STEPBible.org CC BY.txt', 'Lexicons/TFLSJ extra - Translators Formatted full LSJ Bible lexicon - STEPBible.org CC BY.txt']
+L ('E_hebrew_lexicons', 'openscriptures/HebrewLexicon') 2 [] ['BrownDriverBriggs.xml', 'LexicalIndex.xml']
+L ('E_hebrew_lexicons', 'STEPBible/STEPBible-Data') 2 [] ['Lexicons/TBESH - Translators Brief lexicon of Extended Strongs for Hebrew - STEPBible.org CC BY.txt', 'Morphology codes/TEHMC - Translators Expansion of Hebrew Morphology Codes - STEPBible.org CC BY.txt']
+lex keys {'schema': 'm8_lexical_staging_receipt.v1', 'made_at': '2026-12-09T15:17:04Z', 'authority': "owner's per-file yes in chat, 2026-12-09 (sets A-E of Rev/owner_inputs/lexical_candidates.v1.json)", 'candidates_sha256': 'd990398b245d36f315e99409b18557c1cfd27e59ad4c210b77eeda2b00cb22e5', 'method': 'GitHub git blobs API by blob sha1 (content-addressed), raw media type; digests are of raw upstream bytes (not LF-normalised)', 'files_ok': '63', 'files_bad': '0', 'bytes_total': '63846991'}
+31 - **Not identity, but no verse moves** (`../web_greek_offset_map.json`: `identity_throughout` false, `ref_offset_zero_throughout` true). Its 4 zones, each at offset 0: 3 `absent_in_sbl` (14:24, 14:25, 14:26) and 1 `web_empty_marke
+32 - **14:24-14:26 is absent in SBLGNT, never a disagreement.** WEB and RP print it; SBLGNT does not (`../pmarks_Rom.json` `sbl_absent_verses`). A row spanning it quotes RP and discloses the SBLGNT absence; there is no `sbl:` reading
+33 - **16:25 is no verse of the book.** The WEB extract carries the line `[v] 25 [fn]` there: a verse marker carrying only a footnote. No witness prints that verse (`../pmarks_Rom.json` `web_empty_verse_markers`; the inventory's `lis
+34 - **The closing doxology.** WEB and RP print it at 14:24-14:26, after 14:23; the staged SBLGNT text prints it nowhere (its chapter 14 ends at 14:23 and its chapter 16 at 16:24). `../pmarks_Rom.json` `doxology_note` REPORTS that th
+35 - Three ref spaces, `web:`, `rp:` and `sbl:` (`rom_lib.REF`, `rom_lib.SPACES`); every ref in the Phase 0 artifacts is on the WEB face (`../pmarks_Rom.json` `numbering`).
+37 ## Witnesses
+39 - **RP, primary** (OW-31): `../Rom_rp.txt`, 433 lines, 7210 whitespace tokens. **SBLGNT, secondary**: `../Rom_sbl.txt`, 430 lines, 7055 whitespace tokens. Swete is an OT reference text and plays no part here.
+40 - **RP and SBLGNT wording differ in 166 verses** after the skeleton (`pmarks_Rom.json` `rp_sbl_differences`, over the 430 verses both print). Where they differ, disclose both and argue from neither alone.
+41 - **SBLGNT carries 282 inline critical signs over 163 verses** (U+2E00 174, U+2E01 2, U+2E02 53, U+2E03 53; kept in the bytes). The skeleton turns a sign into a space. A quotation that crosses a sign matches SBLGNT byte-exact only
+42 - **No Romans witness carries a double bracket**: U+27E6 and U+27E7 occur 0 times over `../Rom_rp.txt`, `../Rom_sbl.txt` and `../Rom_web_clean.txt`.
+43 - Hebrew-block characters in the Greek witnesses and the WEB extract: 0.
+45 ### Fabrication classes for Romans (fabrications; RED where `citation_sweep.py` says so, FLAGS where `check_marks.py` does)
+47 Every byte-level absence below (code points, words, keys and verses) was byte-swept by the generator of this file over `../Rom_rp.txt`, `../Rom_sbl.txt` and
+48 `../Rom_web_clean.txt` (LF bytes, no CR) and `../pmarks_Rom.json`; it refuses to write the file if one fails.
+50 - **The Hebrew-witness device layers have no site in Romans.** `../pmarks_Rom.json` carries no PE/SAMEKH, Ketiv/Qere,
+51   paseq, puncta, special-letter or selah key; the three extracts hold zero Hebrew code points; "selah" occurs zero
+52   times in the WEB and σελα zero times in either Greek witness. `check_marks.py` keeps those rule ids over EMPTY
+53   inventories: a positive claim of any of them is FLAGGED there, and a denial passes. `check_marks.py` reports only
+54   GREEN or FLAGS, and the suite runs it as `mark_symmetry`, a triage member, not a HARD one. `citation_sweep.py`'s
+55   Hebrew claim arms are RED on a positive claim in a ref annotation. Do not port a Hebrew-book claim shape into a
+56   Romans row.
+57 - **There is no chapter 17 and no verse 0.** A `boundary_evidence_refs` entry outside the book's chapter and verse
+58   ranges, in any of the three spaces, is RED in `citation_sweep.py` (REFS arm).
+59 - **SBLGNT has no 14:24-14:26.** An `sbl:` ref to it, or a claim that SBLGNT reads something there, is a fabrication; the
+60   absence is disclosed, never argued as a variant reading. An `sbl:` binding whose every verse is unprinted cannot
+61   bind a Greek quote.
+62 - **16:25 is a footnote marker, not a verse.** No witness prints it; a ref to 16:25-27 names no verse on any face. Quote
+63   nothing from it and cite nothing to it.
+64 - **The doxology's place elsewhere belongs to other witnesses.** The staged WEB and RP print it at 14:24-14:26 and SBLGNT
+65   prints it nowhere. A placement after another verse, as 16:25-27, at the end of the letter, or a claim about a
+66   fourteen- or fifteen-chapter form of the letter, is cross-tradition: prose only (`citation_sweep.py` CROSS arm).
+67 - **Cross-tradition material is metadata, never evidence.** Papyri, majuscules and their sigla, minuscules, versions,
+68   fathers' citations, other critical editions (the Textus Receptus among them) and the Septuagint (Swete is
+69   reference-only, OW-35) may stand in prose and never in `boundary_evidence_refs` (`citation_sweep.py` CROSS arm,
+70   E-23, which catches only the names, sigla and numbers of its closed list; any other witness in `boundary_evidence_refs` is a review-lane duty). RP and SBLGNT are the book's own witnesses.
+71 - **The Old Testament wording behind a quotation is not a Romans witness.** Where Paul quotes Scripture, the Hebrew or
+72   Septuagint form of the source is in neither staged witness and no tool here can verify it. Quote the RP (and disclose
+73   the SBLGNT reading where they differ); name the source in prose only.
+74 - **The SBLGNT apparatus is not read.** It stays local (OW-35, set B2) and no tool or brief opens it. A sign's presence
+75   at a verse is in `../pmarks_Rom.json` (`sbl_variant_sites`); WHICH manuscripts stand behind a sign is not derivable
+76   from any staged file, so a row that names them as if measured is a fabrication.
+77 - **RP carries no critical sign, no double bracket, no U+037E and no pilcrow in its text.** A claim that the RP marks a
+78   variant is false on the bytes. RP's paragraph marks were removed into `../pmarks_Rom.json`.
+80 ### Disclosure inventories (`../pmarks_Rom.json`, WEB = Greek face)
+250 - **`rom_lib.skeleton` (greek_lib's) is a comparison key, not a quotation.** It decomposes (NFD) and drops every
+251   combining mark, casefolds, folds final sigma, deletes the elision marks (U+02BC, U+2019, U+1FBD, U+1FBF and the ASCII
+252   apostrophe: they become nothing, not a space), and turns all other punctuation, symbols and separators (U+037E and
+253   the critical signs among them) into spaces. Use it to compare RP with SBLGNT; never write its output into a row.
+254 - **`greek_lib.py` is READ ONLY: never run it.** Import what you need through `rom_lib`.
+255 - **No morphology layer is staged.** A grammatical claim (case, tense, mood) is the author's reading, not a measured
+256   fact of these files; say so where it carries a boundary.
+258 ## Standing rules (campaign governance)
+260 - **No M7, comparison data, A/B lanes, or mixed-lane context, ever.** Re-derive every decision from the M8 witnesses.
+261 - **Witness order (OW-31):** RP primary, SBLGNT secondary, Swete reference-only. The SBLGNT apparatus and the Swete
+262   files stay local and are never committed (OW-35).
+263 - **Tier-4 metadata never drives a boundary** (E-23): translation punctuation, editorial headings, paragraphing.
+264 - **Corpus-wide orders execute as their OWN sweep** (E-18), never folded per-row, with the narrowed-predicate label
+265   stamped in every report.
+266 - **E-19 exact-path law**: no directory listings and no globs; open what your brief names, by exact path. Say so
+267   affirmatively in your report.
+268 - **Single review is banned (OW-19)**: two blind lanes are the floor, and a same-family third lane is one voice.
+269 - **A cure is not cured because its author says so (OW-10)**: verification results must be bound to the exact
+270   resulting artifact (`artifact_sha256_at_run` = the shipped digest) plus a distinct-checker review. Enforced by
+PM numbering "WEB = RP in every verse (433) and SBLGNT at offset zero in every verse it prints (430); SBLGNT prints no 14:24-26. WEB's 16:25 is an empty marker that no witness fills. MEASURED in web_greek_verse_check.json. Every ref is WEB."
+PM sbl_absent_note "verses WEB and RP print and SBLGNT does not. A row spanning one quotes the RP primary and discloses the SBLGNT absence; it is never compared against an empty SBL reading."
+PM doxology_note "WEB and RP print the closing doxology at 14:24-26; the staged SBLGNT text prints it nowhere and ends chapter 16 at 16:24. WEB's footnote at its empty 16:25 marker says the TR places these verses at the end of the letter as 16:25-27. The doxology's position is contested; where a row places it and how it discloses the SBLGNT absence is a Phase 0 strategy decision, not settled here."
+PM web_empty_verse_markers ["Rom.16.25"]
+PM web_empty_note "a WEB verse marker carrying only a footnote. It is not a verse in any witness; no row cites it as text, and the inventory does not count it (greek_lib.WEB_EMPTY)."
+PM tally {"rp_paragraph_starts": 34, "rp_paragraph_midverse": 1, "web_paragraph_starts": 97, "web_paragraph_midverse": 1, "sbl_variant_site_verses": 163, "rp_sbl_difference_verses": 166, "web_footnote_verses": 19, "sbl_absent_verses": 3, "web_empty_verse_markers": 1, "rp_and_web_agree_on_start": 31}
+ROW W5-002 /device_notes The manuscript readings behind the 8:26 signs are not staged (UNAVAILABLE)
+ROW W5-003 /device_notes what reading stands behind that sign was not read, because the writer was not given the SBLGNT apparatus (UNAVAILABLE)
+ROW W5-003 /device_notes the traditions that hold each reading are not named, because no reception source is staged (UNAVAILABLE)
+ROW W5-005 /device_notes The scriptural wording behind the 8:36 citation is in no witness staged for this book (UNAVAILABLE)
+ROW W5-006 /device_notes the traditions that hold each reading are not named, because no reception source is staged (UNAVAILABLE)
+ROW W5-007 /device_notes The scriptural wording behind the citations of 9:7, 9:9, 9:12 and 9:13 is in no witness staged for this book (UNAVAILABLE)
+ROW W5-007 /device_notes the traditions that hold each reading are not named, because no reception source is staged (UNAVAILABLE)
+ROW W5-008 /device_notes the traditions that hold each reading are not named, because no reception source is staged (UNAVAILABLE)
+ROW W5-008 /device_notes The scriptural wording behind 9:15 and 9:17 is not staged for this book (UNAVAILABLE)
+ROW W5-009 /device_notes the traditions that hold each reading are not named, because no reception source is staged (UNAVAILABLE)
+ROW W5-009 /device_notes The scriptural wording behind the potter image is in no witness staged for this book (UNAVAILABLE)
+ROW W5-010 /device_notes The source wording behind the Hosea and Isaiah citations is in no witness staged for this book (UNAVAILABLE)
+ROW W9-001 /strongest_rejected_alternative Rejected because 15:25 is on the cal_no_onset list and the row before has not closed there: no citation end, doxology, amen, benediction or change of addressee stands at 15:24 (from those families' verse lists) (EXTRACTED), and 15:28 returns to the Spain plan 
+ROW W9-001 /device_notes Parallels with travel narratives elsewhere are metadata only, per strategy section 7 (EXTRACTED), and none is staged for this book (UNAVAILABLE)
+ROW W9-003 /device_notes No reception source is staged, so no reading is assigned here to any tradition (UNAVAILABLE)
+ROW W9-004 /device_notes No reception source is staged, so no reading is assigned here to any tradition (UNAVAILABLE)
+ROW W9-007 /boundary_rationale 24) (GRACE_BENEDICTION and DOXOLOGY_AMEN verse lists hold 16:24) (EXTRACTED)
+ROW W9-007 /boundary_rationale Close, far side: 16:24 is the last verse that every staged witness prints (from strategy section 3 and pmarks_Rom
+ROW W9-007 /boundary_evidence_refs/3 close, the last verse every staged witness prints) (EXTRACTED)
+ROW W9-007 /observed_substrate_signals/2 DOXOLOGY_AMEN (16:24) (EXTRACTED)
+ROW W9-007 /device_notes The closing doxology is rowed at P32 on the RP and WEB placement (EXTRACTED), and its other placements in other witnesses are cross-tradition metadata that no witness staged for this book prints (UNAVAILABLE)

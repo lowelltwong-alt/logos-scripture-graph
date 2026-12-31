@@ -1,0 +1,142 @@
+{
+ "schema": "rom_review_tooling_v1.diff_summary",
+ "attempt_id": "rom_review_tooling_v1_a1",
+ "files": [
+  {
+   "file": "Rom/writer_lanes/_validate_writer_part_rom.py",
+   "old_sha256": "94745fe0fe870bfa9c06317c73b5b247ddb44561ae164981a2dcaaf6b5374583",
+   "new_sha256": "309c9843effaf04f54b0bc6e7775bc7b256bfd2333e705791b6a8d5313af12ad",
+   "changes": [
+    {
+     "function": "module docstring",
+     "change": "V1 block naming TB class ids N, C1, S6, T, R, A and what each changed; GREEK, C1 and C8 descriptions updated"
+    },
+    {
+     "function": "module constants",
+     "change": "added NEGATOR (TB list), NO_LISTED, PLAN_SEAM, SENTENCE, READING (TB reading verbs and labels), TRADITION, RULE7_TB; removed ATTR_KEYS"
+    },
+    {
+     "function": "main: start-up",
+     "change": "A: reads attribution.greek and attribution.english from the inventory (fail closed if missing) and defines unattr(); the four-key assertion is gone"
+    },
+    {
+     "function": "main: start-up",
+     "change": "R: parses section 8 rule 7 from book_strategy_Rom.md and asserts it equals RULE7_TB (fail closed); S6-F: cit = CITATION_PAIRS; rule7 verse set"
+    },
+    {
+     "function": "main: C8 tier form",
+     "change": "A (2): the two exact attribution lines are removed before the tier test and clause split; device_notes holding only them need no tier word"
+    },
+    {
+     "function": "main: C8-READING-TIER",
+     "change": "T: new WARNING, one per field, on clauses tiered only MEASURED/EXTRACTED holding a reading verb or grammatical label (all-capital hits not counted)"
+    },
+    {
+     "function": "main: R-5",
+     "change": "R (1): new problem when a prose field says a reading is attributed to / belongs to its or their tradition(s) without (UNAVAILABLE)"
+    },
+    {
+     "function": "main: C1",
+     "change": "C1 (1)-(4): negator-free closure clauses only; declared form at cal parent starts (WARNING C1-PLAN-SEAM, else problem); C1-ROW-NO-CLOSURE warning/problem inside a parent; C1-R5 false plan seam problem"
+    },
+    {
+     "function": "main: section 6 granularity",
+     "change": "S6 (1): one-verse row not doxology/benediction/thesis is now a problem tagged S6-C (was a warning); S6 (2): closing_appeal holding 16:20 a problem tagged S6-E unless a MEASURED clause names 16:20"
+    },
+    {
+     "function": "main: R-1",
+     "change": "R (2): new WARNING when the span holds a rule-7 verse and device_notes carries neither divided nor (UNAVAILABLE)"
+    },
+    {
+     "function": "main: attribution test",
+     "change": "A (1): A-1, a row carrying Greek holds attribution.greek exactly once (replaces the ATTR_KEYS four-substring test)"
+    },
+    {
+     "function": "main: after the row loop",
+     "change": "S6 (3): new WARNING S6-F on a row ending on a CITATION_PAIRS verse whose next row opens on two verses sharing >= 2 four-letter skeleton stems"
+    }
+   ]
+  },
+  {
+   "file": "Rom/tools/ngram7.py",
+   "old_sha256": "6d2dd1e9e91912f730cc06752a1ed1c3c552122130d5f45dff1efe4f10ac0a1a",
+   "new_sha256": "20d65fa373ff343f414e4e9b11059edf29811e8ddf2e901bd9dc6ba9bc776738",
+   "changes": [
+    {
+     "function": "module docstring",
+     "change": "Rom V1 paragraph citing TB class A validator_change (3): what is no longer caught and what still is"
+    },
+    {
+     "function": "attribution_lines (new)",
+     "change": "reads attribution.greek and attribution.english from the inventory at run time; fail closed if missing"
+    },
+    {
+     "function": "device_key_pattern",
+     "change": "the two exact lines are tried first in the segment-break pattern (before device keys and the TF-2 licence substrings)"
+    }
+   ]
+  },
+  {
+   "file": "Rom/writer_lanes/_test_validate_writer_part_rom.py",
+   "old_sha256": "b2833fdf5802f9acbd5bebd6f0ca5c0c6db0cbd77b122c2c887781008ad69208",
+   "new_sha256": "ebd031034e0074a8a2f3a901d4018ec149d3edc3c167937e3b7b1fe159c49b7f",
+   "changes": [
+    {
+     "function": "module docstring",
+     "change": "V1 paragraph citing TB classes; lists every changed old case with its reason"
+    },
+    {
+     "function": "constants",
+     "change": "ATTR_ALL/ATTR/ATTR_EN read from the inventory; PSTART; SPLIT_AT adds P38 at 16:20; BASE_UT; DECL_RAT (C1-R1 declared form)"
+    },
+    {
+     "function": "row",
+     "change": "default rationale at a cal_no_onset parent start is DECL_RAT (reason: TB C1 (2))"
+    },
+    {
+     "function": "baseline",
+     "change": "16:20 is its own benediction row (reason: TB S6-e)"
+    },
+    {
+     "function": "decl (new)",
+     "change": "declared-form prefix for a row opening at a cal parent start"
+    },
+    {
+     "function": "expect",
+     "change": "nwtag: a warning text that must be absent"
+    },
+    {
+     "function": "case C1_closure_named_ok",
+     "change": "split at 11:7, not 11:2 (reason: the 11:2 split leaves a one-verse 11:1 argument row, now S6-C)"
+    },
+    {
+     "function": "cases C3_balanced_quotation_ok, C5_3_28_sbl_token_ok, C5_3_28_sbl_reads_ok",
+     "change": "rationale prefixed with decl() (reason: the edited rows open at a cal parent start; C1 (2) is not what they test)"
+    },
+    {
+     "function": "V1 cases (26 new)",
+     "change": "one must-fail case per new problem check and one case per new WARNING, each beside a passing case"
+    }
+   ]
+  },
+  {
+   "file": "Rom/review/_test_review_tooling_rom.py",
+   "old_sha256": "340ce81dde92f757cc68f15e1325286a22426c291c823c27d40122c23aa289a0",
+   "new_sha256": "32a6cb784491d915ee42e90508870480f3aa3b210bb0849ad7c6ff3370e13b1d",
+   "changes": [
+    {
+     "function": "COPYSET (line 134)",
+     "change": "pin of Rom/writer_lanes/_validate_writer_part_rom.py: 94745fe0... -> 309c9843effaf04f54b0bc6e7775bc7b256bfd2333e705791b6a8d5313af12ad"
+    },
+    {
+     "function": "COPYSET (line 148)",
+     "change": "pin of Rom/tools/ngram7.py: 6d2dd1e9... -> 20d65fa373ff343f414e4e9b11059edf29811e8ddf2e901bd9dc6ba9bc776738"
+    },
+    {
+     "function": "(nothing else)",
+     "change": "docstring not touched: point 5 says the two pins and nothing else"
+    }
+   ]
+  }
+ ]
+}

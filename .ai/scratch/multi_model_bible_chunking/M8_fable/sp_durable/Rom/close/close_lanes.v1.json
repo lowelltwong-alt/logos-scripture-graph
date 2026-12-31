@@ -1,0 +1,335 @@
+{
+ "schema": "m8_close_lanes.v1",
+ "book": "Rom",
+ "what": "Lane table of the Romans close kit (data, not a generator). campaign/close_kit/make_close_lanes.py and make_merged_lanes.py append to it. The first row is the BOSS record, which a script joined from installed rulings: it has no attempt and nothing can launch it.",
+ "lanes": {
+  "BOSS_RECORD": {
+   "attempt": null,
+   "deliverable": "rom_boss_audit.v1.json",
+   "keys": [
+    "verdict",
+    "conditions",
+    "rows",
+    "overall"
+   ],
+   "verdict_key": "verdict",
+   "verdicts": [
+    "CONFIRM",
+    "RETURN"
+   ],
+   "role": "the one BOSS record, transcribed by Rom/review/gen_rom_boss_audit.py; not a lane",
+   "catcher": "the two blind merged lanes and the close gate"
+  },
+  "D1": {
+   "attempt": "rom_close_scholar_record_a1",
+   "review_lane": "close_D1",
+   "out_dir": "rom_close_D1",
+   "brief": "BRIEF_D1",
+   "deliverable": "D1_result.json",
+   "keys": [
+    "attempt_id",
+    "execution_id",
+    "verdict",
+    "deliverables",
+    "verification",
+    "unresolved_uncertainty"
+   ],
+   "verdict_key": "verdict",
+   "verdicts": [
+    "delivered",
+    "delivered_with_gaps"
+   ],
+   "role": "Romans close kit D1: builds the scholar record of close-gate item 20 from landed packets with a book-agnostic generator and checker. Changes no row. Writes in OUT only",
+   "catcher": "the checker's own sub-checks re-run by the orchestrator with default paths; the two blind merged-close lanes that grade the record against the primary sources"
+  },
+  "D2": {
+   "attempt": "rom_close_atlas_a1",
+   "review_lane": "close_D2",
+   "out_dir": "rom_close_D2",
+   "brief": "BRIEF_D2",
+   "deliverable": "D2_result.json",
+   "keys": [
+    "attempt_id",
+    "execution_id",
+    "verdict",
+    "deliverables",
+    "verification",
+    "unresolved_uncertainty"
+   ],
+   "verdict_key": "verdict",
+   "verdicts": [
+    "delivered",
+    "delivered_with_gaps"
+   ],
+   "role": "Romans close kit D2: builds the atlas feed rows, dimensions and sidecar of close-gate item 22 with book-agnostic generators. Changes no row. Writes in OUT only",
+   "catcher": "the generators' --check re-run by the orchestrator with default paths; the coverage validator at the dry run; the two blind merged-close lanes"
+  },
+  "D3": {
+   "attempt": "rom_close_proposer_a1",
+   "review_lane": "close_D3",
+   "out_dir": "rom_close_D3",
+   "brief": "BRIEF_D3",
+   "deliverable": "D3_result.json",
+   "keys": [
+    "attempt_id",
+    "execution_id",
+    "verdict",
+    "deliverables",
+    "verification",
+    "unresolved_uncertainty"
+   ],
+   "verdict_key": "verdict",
+   "verdicts": [
+    "delivered",
+    "delivered_with_gaps"
+   ],
+   "role": "Romans close kit D3: the method proposer of close-gate item 23. Reads the landed evidence itself, edits no method record. Writes in OUT only",
+   "catcher": "the adjudicator D5, who opens the cited artefacts; the orchestrator's schema check on the candidate file"
+  },
+  "DR": {
+   "attempt": "rom_close_disputes_a1",
+   "review_lane": "close_DR",
+   "out_dir": "rom_close_DR",
+   "brief": "BRIEF_DR",
+   "deliverable": "DR_result.json",
+   "keys": [
+    "attempt_id",
+    "execution_id",
+    "verdict",
+    "deliverables",
+    "verification",
+    "unresolved_uncertainty"
+   ],
+   "verdict_key": "verdict",
+   "verdicts": [
+    "delivered",
+    "delivered_with_gaps"
+   ],
+   "role": "Romans close kit DR: the record of hard decisions, hardest first, from the landed evidence (owner's decision-trail rule of 2026-12-14). Writes in OUT only",
+   "catcher": "the two blind merged lanes (NQ-9); the orchestrator's landing checks"
+  },
+  "D5": {
+   "attempt": "rom_close_adjudicator_a1",
+   "review_lane": "close_D5",
+   "out_dir": "rom_close_D5",
+   "brief": "BRIEF_D5",
+   "deliverable": "D5_result.json",
+   "keys": [
+    "attempt_id",
+    "execution_id",
+    "verdict",
+    "deliverables",
+    "verification",
+    "unresolved_uncertainty"
+   ],
+   "verdict_key": "verdict",
+   "verdicts": [
+    "delivered",
+    "delivered_with_gaps"
+   ],
+   "role": "Romans close kit D5: the method adjudicator of close-gate item 23. Tests each proposal's cited evidence and rules. Edits no method record. Writes in OUT only",
+   "catcher": "the orchestrator's schema check and rate count; the campaign-end review (OW-28)"
+  },
+  "TF5": {
+   "attempt": "rom_ot_source_fix_confirm_tf5_a1",
+   "review_lane": "close_TF5",
+   "out_dir": "rom_close_TF5",
+   "brief": "BRIEF_TF5",
+   "deliverable": "TF5_result.json",
+   "keys": [
+    "attempt_id",
+    "execution_id",
+    "verdict",
+    "deliverables",
+    "verification",
+    "unresolved_uncertainty"
+   ],
+   "verdict_key": "verdict",
+   "verdicts": [
+    "CONFIRMED",
+    "REFUTED"
+   ],
+   "role": "Romans close kit TF5: the one blind confirm (OW-40) of the orchestrator's correction of 28 statements on Old Testament sources. Writes in OUT only",
+   "catcher": "the orchestrator's landing checks; the two blind merged lanes"
+  },
+  "DRC": {
+   "attempt": "rom_close_disputes_reader_a1",
+   "review_lane": "close_DRC",
+   "out_dir": "rom_close_DRC",
+   "brief": "BRIEF_DRC",
+   "deliverable": "DRC_result.json",
+   "keys": [
+    "attempt_id",
+    "execution_id",
+    "verdict",
+    "deliverables",
+    "verification",
+    "unresolved_uncertainty"
+   ],
+   "verdict_key": "verdict",
+   "verdicts": [
+    "fit",
+    "fit_with_corrections",
+    "not_fit"
+   ],
+   "role": "Romans close kit DRC: a fresh reader checks every full entry of the disputes record and a drawn tenth of the rest (owner's decision-trail rule). Writes in OUT only",
+   "catcher": "the orchestrator's landing checks; the two blind merged lanes"
+  },
+  "TF6": {
+   "attempt": "rom_ot_source_fix_confirm_tf6_a1",
+   "review_lane": "close_TF6",
+   "out_dir": "rom_close_TF6",
+   "brief": "BRIEF_TF6",
+   "deliverable": "TF6_result.json",
+   "keys": [
+    "attempt_id",
+    "execution_id",
+    "verdict",
+    "deliverables",
+    "verification",
+    "unresolved_uncertainty"
+   ],
+   "verdict_key": "verdict",
+   "verdicts": [
+    "CONFIRMED",
+    "REFUTED"
+   ],
+   "role": "Romans close kit TF6: the one blind confirm (OW-40) of three further corrections that TF5's own search asked for. Writes in OUT only",
+   "catcher": "the orchestrator's landing checks; the two blind merged lanes"
+  },
+  "MERGED_A": {
+   "attempt": "rom_merged_close_lane_a_a1",
+   "review_lane": "close_MERGED_A",
+   "out_dir": "rom_close_MERGED_A",
+   "brief": "BRIEF_MERGED_A",
+   "deliverable": "MERGED_A_result.json",
+   "keys": [
+    "attempt_id",
+    "execution_id",
+    "verdict",
+    "deliverables",
+    "verification",
+    "unresolved_uncertainty"
+   ],
+   "verdict_key": "verdict",
+   "verdicts": [
+    "delivered",
+    "delivered_with_gaps"
+   ],
+   "role": "blind merged-verdict close grader, lane A (postcheck, final check, items 20-23, named questions), on Opus as a recorded grader_fallback (OW-25). Changes no file of the book. Writes in OUT only",
+   "catcher": "the close tool's lane gates; the other blind lane; the campaign-end review, deferred under OW-28"
+  },
+  "MERGED_B": {
+   "attempt": "rom_merged_close_lane_b_a1",
+   "review_lane": "close_MERGED_B",
+   "out_dir": "rom_close_MERGED_B",
+   "brief": "BRIEF_MERGED_B",
+   "deliverable": "MERGED_B_result.json",
+   "keys": [
+    "attempt_id",
+    "execution_id",
+    "verdict",
+    "deliverables",
+    "verification",
+    "unresolved_uncertainty"
+   ],
+   "verdict_key": "verdict",
+   "verdicts": [
+    "delivered",
+    "delivered_with_gaps"
+   ],
+   "role": "blind merged-verdict close grader, lane B (postcheck, final check, items 20-23, named questions), on Opus as a recorded grader_fallback (OW-25). Changes no file of the book. Writes in OUT only",
+   "catcher": "the close tool's lane gates; the other blind lane; the campaign-end review, deferred under OW-28"
+  },
+  "DT": {
+   "attempt": "rom_decision_trail_author_a1",
+   "review_lane": "close_DT",
+   "out_dir": "rom_close_DT",
+   "brief": "BRIEF_DT",
+   "deliverable": "DT_result.json",
+   "keys": [
+    "attempt_id",
+    "execution_id",
+    "verdict",
+    "deliverables",
+    "verification",
+    "unresolved_uncertainty"
+   ],
+   "verdict_key": "verdict",
+   "verdicts": [
+    "delivered",
+    "delivered_with_gaps"
+   ],
+   "role": "Romans decision trail DT: writes the missing plain stories and generates the record of hard decisions in the campaign's form. Writes in OUT only",
+   "catcher": "a fresh reader of every entry; check_minimum_trail.py; the orchestrator's landing checks"
+  },
+  "DTR": {
+   "attempt": "rom_decision_trail_reader_a1",
+   "review_lane": "close_DTR",
+   "out_dir": "rom_close_DTR",
+   "brief": "BRIEF_DTR",
+   "deliverable": "DTR_result.json",
+   "keys": [
+    "attempt_id",
+    "execution_id",
+    "verdict",
+    "deliverables",
+    "verification",
+    "unresolved_uncertainty"
+   ],
+   "verdict_key": "verdict",
+   "verdicts": [
+    "fit",
+    "fit_with_corrections",
+    "not_fit"
+   ],
+   "role": "Romans decision record DTR: the one fresh reader of the whole record (OW-50); grades every reason real, thin or false. Writes in OUT only",
+   "catcher": "the orchestrator's landing checks; the campaign's trail check"
+  },
+  "DTR2": {
+   "attempt": "rom_decision_trail_recheck_a1",
+   "review_lane": "close_DTR2",
+   "out_dir": "rom_close_DTR2",
+   "brief": "BRIEF_DTR2",
+   "deliverable": "DTR2_result.json",
+   "keys": [
+    "attempt_id",
+    "execution_id",
+    "verdict",
+    "deliverables",
+    "verification",
+    "unresolved_uncertainty"
+   ],
+   "verdict_key": "verdict",
+   "verdicts": [
+    "fit",
+    "fit_with_corrections",
+    "not_fit"
+   ],
+   "role": "Romans decision record DTR2: the one recheck of the corrected record (OW-50); checks every correction and grades the corrected entries. Writes in OUT only",
+   "catcher": "the orchestrator's landing checks; the campaign's trail check"
+  },
+  "DTF": {
+   "attempt": "rom_decision_trail_find_test_a1",
+   "review_lane": "close_DTF",
+   "out_dir": "rom_close_DTF",
+   "brief": "BRIEF_DTF",
+   "deliverable": "DTF_result.json",
+   "keys": [
+    "attempt_id",
+    "execution_id",
+    "verdict",
+    "deliverables",
+    "verification",
+    "unresolved_uncertainty"
+   ],
+   "verdict_key": "verdict",
+   "verdicts": [
+    "found",
+    "not_found"
+   ],
+   "role": "Romans decision record DTF: the very small reader of the find test (OW-50); has read nothing of the record and gets only the index, its README and its tool. Writes in OUT only",
+   "catcher": "the orchestrator's landing checks; the campaign's trail check"
+  }
+ }
+}

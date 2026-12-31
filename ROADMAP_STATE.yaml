@@ -2373,7 +2373,7 @@ phases:
         owner: claude
         book: Rom
         chunks: 66
-        close_receipt: .ai/scratch/multi_model_bible_chunking/M8_fable/receipts/Rom_lean_close.json
+        close_receipt: .ai/scratch/multi_model_bible_chunking/M8_fable/sp_durable/Rom/lean_superseded/receipts_Rom_lean_close.json
         required_handoff: .ai/handoffs/T735/handoff.md
         exact_next_step: start_lane_A_2Cor_under_LEAN_BOOK_PROCESS_v1
       - id: T736
@@ -2811,6 +2811,17 @@ phases:
         process_doc: .ai/scratch/multi_model_bible_chunking/M8_fable/LEAN_BOOK_PROCESS.v1.md
         required_handoff: .ai/handoffs/T977/handoff.md
         close_receipt: .ai/scratch/multi_model_bible_chunking/M8_fable/receipts/Acts_lean_close.json
+        exact_next_step: merge_this_pull_request
+      - id: T981
+        title: M8 desktop lane - put the finished Romans in place of the lean Romans
+        status: complete_pending_merge
+        lane: m8_bible_chunking_desktop
+        owner: claude
+        writer_model: claude-opus-5-5 for the closed version, claude-opus-5-6 for the seven new passages
+        supersedes_chunks_of: T735
+        required_handoff: .ai/handoffs/T981/handoff.md
+        close_receipt: .ai/scratch/multi_model_bible_chunking/M8_fable/receipts/Rom_completion.json
+        approved_changes_receipt: .ai/scratch/multi_model_bible_chunking/M8_fable/receipts/Rom_approved_changes_2026-12-31.json
         exact_next_step: merge_this_pull_request
   phase_5:
     title: Hebrew/Greek source alignment

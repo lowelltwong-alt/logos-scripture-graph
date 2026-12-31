@@ -1,0 +1,786 @@
+#!/usr/bin/env python3
+"""Build one Romans review-round lane's brief and launch message: L1, L2, PB, PB2, FIXUP, RC or BB.
+
+Ported 2026-12-09 by lane rom_review_tooling_r0_a1 (claude-opus-5-5, grader_fallback (OW-25)) from
+SP/Rev/review/build_review_launch.py (sha256 97b5bfdd29e5...). The FORM is Revelation's: blindness, Greek copied by
+script and never typed, save-as-you-go, deliverable discipline, ruling discipline, install by receipt, write_once, the
+refusals below and the must-fail harness. The design is Romans' own (R0 brief; strategy sections 10 and 11; the owner's
+answer of 2026-12-09, "Fable boss only (Recommended)", SP/Rom/owner_inputs/owner_answers_2026-12-09.md):
+  - the review unit is the writer part W1-W9 at the digest its landing row in rom_writer_attempt_receipts.jsonl records
+    (refused otherwise). All eight part joins fall on plan parent seams, so every part brief of L1, L2, PB, PB2 and
+    FIXUP carries, as read-only context copied by script, the neighbouring part's one row touching each outer edge
+    (none before W1, none after W9);
+  - L1 is the literary-form lens and L2 the original-language lens; both run blind on all nine parts on
+    claude-opus-5-5. LENS_MODEL holds the model of every lane in one constant so a later owner order can move one lens;
+    a lane moved to a model without a model line here is refused until its line is written. There is no Fable check
+    lane and no cross-book lens: strategy section 11 names no cross-book lens, and its conditional third lane (an
+    ORIGINAL_LANGUAGE_OR_VERSIONAL lane that counts only if staffed decorrelated) is not staffed, because a third
+    claude-opus-5-5 lane is one correlated voice; by section 11's own words the count falls to the floor of two, and
+    the original-language order is L2's;
+  - L2's lexical layer reads LEXICAL_PINS, which is EMPTY here; the orchestrator fills it later by a counted,
+    digest-pinned edit. While it is empty every L2 build is REFUSED ("lexical layer not pinned");
+  - PB is the per-part BOSS on claude-fable-5-2 (ACCEPT, ACCEPT_WITH_CORRECTIONS or FIXUP); FIXUP is the part's one
+    writer re-execution (OW-40); PB2 is the BOSS on the FIXUP rows, with no FIXUP verdict; RC is the ONE blind confirm
+    lane for an orchestrator byte fix made after the fix-up round, a check, so on Opus;
+  - BB (no Revelation equal) is the whole-book BOSS on claude-fable-5-2, run once before the close, on the part rows as
+    they stand after every PB/PB2 ruling (and a confirmed RC byte fix), every installed ruling, combined_checks.v1.json
+    and the orchestrator's questions file, pinned in BB_QUESTIONS (EMPTY here: BB is REFUSED until it is filled).
+The launch message is build_launch.MESSAGE, imported and formatted exactly as ../writer_lanes/build_writer_launch.py
+formats it. Its sentence MODEL_SENTENCE_OPUS is true for L1, L2, FIXUP and RC and false for PB, PB2 and BB; for those
+three the builder replaces exactly that sentence (count-asserted: one occurrence in MESSAGE and one in the formatted
+message) with a sentence naming claude-fable-5-2 as the BOSS by the owner's answer of 2026-12-09 and citing the
+answers file with its measured digest. build_launch.py is never edited; the OW-36 block stays byte-identical.
+
+Changed from Revelation: no L1F and no L3 (and no L3_EVIDENCE, BRIEF_L3); BB added; OW-42/OW-44 model lines and the
+80%-hold report dropped (Revelation's only); nine parts and the every-edge seam context replace the one 8:5/8:6 seam;
+rows are read from SP/Rom/writer/ and their digests are checked against the writer landing rows; receipts live at
+SP/Rom/rom_review_attempt_receipts.jsonl; the Phase 0 bindings (T1B, T3B, FXB) are dropped (Romans has no such pinned
+rulings; its strategy a2 already carries its check lanes' corrections); the suite members are read by ast from
+build_writer_launch.SUITE; the E-65 pattern names the campaign's other books and the Old Testament books Romans cites.
+
+It refuses: a missing pin; a pin guard that is not CLEAR on the brief it would write; an unfilled placeholder; another
+book's name outside a verbatim block (E-65); a blindness breach (another lane's deliverable, attempt id or OUT named
+where this lane may not see it); a brief or message that exists and differs (E-41, E-44, through write_once); a second
+FIXUP execution on any part (OW-40: --execution > 1, or any receipt row of that part's FIXUP attempt); a relaunch
+without exactly one landing row for the previous execution whose outcome opens with a stop reason; a rows file not at
+its writer landing digest; a neighbour row that does not touch the part's edge; an L2 build while LEXICAL_PINS is empty
+or incomplete or drifted ("lexical layer not pinned"); a BB build while BB_QUESTIONS is empty or drifted; a MESSAGE whose
+OW-25 model sentence does not occur exactly once, or whose OW-36 six-name list is damaged; and the lane preconditions
+(PB: the L1 and L2 deliverables installed by receipt; FIXUP: the PB ruling installed with verdict FIXUP on the landed
+rows' digest; PB2: that ruling and the FIXUP rows and changes installed; RC: the accepted rows, the byte-fix rows and
+the fix record present; BB: every part's final ruling installed and its accepted rows at that ruling's digest).
+
+WRITE SITES (E-67): without --dry-run, exactly two files, both create-only through build_launch.write_once:
+SP/Rom/review/BRIEF_<LANE>_<SCOPE>[_e<N>].md and SP/Rom/review/launch_message_<LANE>_<SCOPE>[_e<N>].txt, where SCOPE
+is the part (W1..W9) or, for BB, BOOK. It does NOT create the lane's OUT: the orchestrator creates OUT and OUT\\work
+before launch, because the brief tells the lane they exist. Its child processes (_inflight_pin_guard.py,
+_brief_pin_check.py, _launch_message_check.py) are read-only and run with -B. --dry-run writes nothing; --template
+(dry-run only) renders another template, for the refusal tests.
+
+usage: build_review_launch.py --lane L1|L2|PB|PB2|FIXUP|RC --part W1..W9 [--execution N] [--dry-run [--template F]]
+       build_review_launch.py --lane BB [--execution N] [--dry-run [--template F]]
+"""
+import argparse
+import ast
+import json
+import os
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+sys.dont_write_bytecode = True
+sys.stdout.reconfigure(encoding="utf-8")
+HERE = Path(__file__).resolve().parent          # SP/Rom/review once installed
+BK = HERE.parent                                # SP/Rom
+SP = BK.parent
+sys.path.insert(0, str(BK / "phase0_lanes"))
+from build_launch import MESSAGE, write_once, sha, LEDGER, COMMON, STOPS, lands, M8, worker_block  # noqa: E402
+
+# OW-43 rule c: the six names are the owner's option text; this builder never edits MESSAGE and refuses a damaged one.
+if "six books: 1 Corinthians, John, Romans, Revelation, Hebrews and Matthew." not in MESSAGE:
+    raise SystemExit("REFUSED: the OW-36 six-name list in build_launch.MESSAGE is damaged (OW-43)")
+MODEL_SENTENCE_OPUS = "Every role runs on claude-opus-5-5, as a recorded grader_fallback (OW-25)."
+if MESSAGE.count(MODEL_SENTENCE_OPUS) != 1:
+    raise SystemExit("REFUSED: build_launch.MESSAGE carries the OW-25 model sentence %d times, not once"
+                     % MESSAGE.count(MODEL_SENTENCE_OPUS))
+ANSWERS = "Rom/owner_inputs/owner_answers_2026-12-09.md"
+ANSWER_TEXT = "Fable boss only (Recommended)"
+FABLE_MODEL = "claude-fable-5-2"
+
+REC = BK / "rom_review_attempt_receipts.jsonl"
+WREC = BK / "rom_writer_attempt_receipts.jsonl"
+SCR = r"C:\Users\lowel\AppData\Local\Temp\claude\s\765481833964\scratchpad\rom_r"
+PARTS = ["W1", "W2", "W3", "W4", "W5", "W6", "W7", "W8", "W9"]   # literals: the recorders read them by ast
+BOOK_SCOPES = ["BOOK"]
+LANE_TOKENS = ["L1", "L2", "PB", "PB2", "FIXUP", "RC", "BB"]
+ATTEMPT_FMT = "rom_review_%s_%s_a1"             # (lane lower-case, part or BOOK lower-case)
+# The owner's answer of 2026-12-09: two blind Opus lanes per check, one Fable BOSS per part and on the close.
+# A later owner order moves a lens here, and only here; a (model, role) pair with no line below is refused.
+LENS_MODEL = {"L1": "opus", "L2": "opus", "PB": "fable", "PB2": "fable", "FIXUP": "opus", "RC": "opus", "BB": "fable"}
+ROLE = {"L1": "check", "L2": "check", "PB": "boss", "PB2": "boss", "FIXUP": "build", "RC": "check", "BB": "boss"}
+MODEL_LINE = {("opus", "check"): "OPUS", ("opus", "build"): "OPUS", ("fable", "boss"): "FABLE_BOSS"}
+if sorted(LENS_MODEL) != sorted(LANE_TOKENS) or sorted(ROLE) != sorted(LANE_TOKENS):
+    raise SystemExit("REFUSED: LENS_MODEL and ROLE must name every lane")
+for _l in LANE_TOKENS:
+    if ROLE[_l] == "boss" and LENS_MODEL[_l] != "fable":
+        raise SystemExit("REFUSED: %s is a BOSS lane; the owner's answer of 2026-12-09 puts it on Fable, and Opus never "
+                         "stands in for it" % _l)
+    if (LENS_MODEL[_l], ROLE[_l]) not in MODEL_LINE:
+        raise SystemExit("REFUSED: no model line for %s on %s as %s" % (_l, LENS_MODEL[_l], ROLE[_l]))
+TEMPLATE = {"L1": "BRIEF_L1.template.md", "L2": "BRIEF_L2.template.md", "PB": "BRIEF_PB.template.md",
+            "PB2": "BRIEF_PB.template.md", "FIXUP": "BRIEF_FIXUP.template.md", "RC": "BRIEF_RC.template.md",
+            "BB": "BRIEF_BB.template.md"}
+DELIVERABLE = {"L1": "lens_L1_%s.json", "L2": "lens_L2_%s.json", "PB": "ruling_PB_%s.json", "PB2": "ruling_PB2_%s.json",
+               "FIXUP": "fixup_%s_rows.jsonl", "FIXUP_CHANGES": "fixup_%s_changes.json", "RC": "confirm_RC_%s.json",
+               "BB": "ruling_BB_%s.json"}
+INSTALL_TO = {"L1": "Rom/review/landed/lens_L1_%s.json", "L2": "Rom/review/landed/lens_L2_%s.json",
+              "PB": "Rom/review/landed/ruling_PB_%s.json", "PB2": "Rom/review/landed/ruling_PB2_%s.json",
+              "FIXUP": "Rom/review/landed/%s_rows_fx1.jsonl",
+              "FIXUP_CHANGES": "Rom/review/landed/fixup_%s_changes.json",
+              "RC": "Rom/review/landed/confirm_RC_%s.json", "BB": "Rom/review/landed/ruling_BB_%s.json"}
+ROWS_LANDED = "Rom/writer/%s_rows.jsonl"        # the writer's landed part rows (digest = its landing row)
+ACCEPTED = "Rom/review/accepted/%s_rows.jsonl"
+BYTE_FIX_ROWS = "Rom/review/byte_fix/%s_rows_fixed.jsonl"
+BYTE_FIX_RECORD = "Rom/review/byte_fix/%s_fix.json"
+WRITER_BRIEF = "Rom/writer_lanes/BRIEF_%s.md"
+WRITER_ATTEMPT = "rom_writer_%s_a1"
+APPLIER = "Rom/review/apply_part_ruling.py"
+SEAM_LANES = ["L1", "L2", "PB", "PB2", "FIXUP"]
+# The lexical layer for L2 (owner's words of 2026-12-09; files staged under M8/lexical_substrate/). EMPTY in this port.
+# The orchestrator fills it by a counted, digest-pinned edit, one dict per producer output:
+#   {"path": "<SP-relative, e.g. ../lexical_substrate/...>", "sha256": "<64 hex>",
+#    "kind": "lemma" | "parsing" | "concordance_by_lemma", "producer": "<tool and its run>", "tier": "<OW-18 word>"}
+# Every kind in LEXICAL_KINDS must be present; each digest is re-measured at build time and a drift is refused.
+LEXICAL_PINS = []
+LEXICAL_KINDS = ["lemma", "parsing", "concordance_by_lemma"]
+TIERS = ["MEASURED", "EXTRACTED", "TRANSCRIBED", "REPORTED", "INFERRED", "ASSUMED", "UNAVAILABLE"]
+# BB's pin slot. EMPTY in this port. The orchestrator writes its questions file when BB is due and fills this by a
+# counted, digest-pinned edit: exactly one {"path", "sha256", "role": "questions"} and any number of
+# {"path", "sha256", "role": "cycle_state", "use": "<the sections BB may read>"}.
+BB_QUESTIONS = []
+BUDGET = {"L1": "45", "L2": "50", "PB": "40", "PB2": "30", "FIXUP": "40", "RC": "25", "BB": "50"}
+WORK = {"L1": "checking candidate reading units (chunk rows) of one part under one lens, blind to the other lanes",
+        "L2": "checking candidate reading units (chunk rows) of one part under one lens, blind to the other lanes",
+        "PB": "ruling on two blind checks of candidate reading units (chunk rows) of one part",
+        "PB2": "ruling on a revision of candidate reading units (chunk rows) of one part made under earlier orders",
+        "FIXUP": "revising candidate reading units (chunk rows) of one part under ruled orders",
+        "RC": "confirming, blind, one byte-level fix to candidate reading units (chunk rows)",
+        "BB": "ruling on book-level questions about candidate reading units (chunk rows) after the part rulings"}
+OTHER_BOOK = re.compile(r"\b(Rev|Revelation|Apocalypse|Dan|Daniel|Ezek|Ezekiel|1Cor|1 Cor|Corinthians|John|Johannine"
+                        r"|Heb|Hebrews|Matt|Matthew|Gospel|Galatians|Genesis|Exodus|Leviticus|Deuteronomy|Isaiah"
+                        r"|Jeremiah|Hosea|Joel|Habakkuk|Hab|Psalms?|Kings|Lamentations|Lam|Job|Proverbs|Malachi"
+                        r"|Ephesians|Philippians|Colossians|Thessalonians|Luke|Acts|Mark|2Cor|2 Cor)\b")
+VERBATIM = {"L1": ["PART_FACTS", "SEAM_CONTEXT", "TARGETS", "STRAT3", "STRAT5", "STRAT6", "STRAT8", "STRAT10", "STRAT11"],
+            "L2": ["PART_FACTS", "SEAM_CONTEXT", "TARGETS", "STRAT3", "STRAT5", "STRAT6", "STRAT8", "STRAT10", "STRAT11"],
+            "PB": ["PART_FACTS", "SEAM_CONTEXT", "TARGETS", "ORDERS", "STRAT5", "STRAT8", "STRAT10", "STRAT11"],
+            "FIXUP": ["PART_FACTS", "SEAM_CONTEXT", "ORDERS", "STRAT3", "STRAT5", "STRAT6", "STRAT8"],
+            "RC": ["STRAT8"],
+            "BB": ["STRAT8", "STRAT10", "STRAT11"]}
+VERBATIM["PB2"] = VERBATIM["PB"]
+WIT = "READ by script only; every byte test runs against this file"
+CORE = [
+    ("Rom/book_strategy_Rom.md", "READ the sections copied below in full and the rest where you check a fact. BINDING",
+     "the reconciled book strategy (version a2)"),
+    ("Rom/strategy_plan_Rom.json", "READ, through scripts of yours", "the machine strategy plan: parents, parts, "
+     "scrutiny targets, zone dispositions and the device-onset (cal_no_onset) list"),
+    ("Rom/tools/TOOLKIT.md", "READ the sections you need; where it and a tool's code differ, the code is the contract",
+     "the book facts, the hazards and the tools' contracts"),
+    ("Rom/Rom_rp.txt", WIT, "the primary Greek witness, Robinson-Pierpont, one verse per line `Rom.C.V<TAB>text`; it "
+     "prints the doxology at 14:24-26"),
+    ("Rom/Rom_sbl.txt", WIT, "the secondary Greek witness, SBLGNT, signs kept, no 14:24-26; it is quoted only to "
+     "disclose"),
+    ("Rom/Rom_web_clean.txt", WIT, "the WEB text; its line `[v] 25 [fn]` after 16:24 is an empty marker, not a verse"),
+    ("Rom/pmarks_Rom.json", "READ by script", "the mark evidence: RP pilcrows (one mid-verse, at 16:20), WEB paragraph "
+     "starts, SBLGNT sign sites, the RP/SBLGNT difference verses, the doxology note and the empty-marker note"),
+    ("Rom/web_greek_offset_map.json", "READ", "the WEB/Greek crosswalk: offset zero, not identity; zones 14:24-26 "
+     "(absent in SBLGNT) and 16:25 (an empty WEB marker)"),
+    ("Rom/verse_inventory.json", "READ", "the per-chapter WEB verse counts"),
+    ("Rom/web_greek_verse_check.json", "READ", "the per-chapter WEB, RP and SBLGNT verse counts"),
+    ("Rom/rom_device_inventory.json", "READ by script", "the device families, their roles and verse lists, and the two "
+     "attribution lines"),
+    ("Rom/tools/rom_lib.py", "IMPORT from your own scripts, running python -B; never run its selftest", "the Romans "
+     "library: verse order, faces, refs, witness loaders, marks, norm_english and the Greek-run pattern"),
+    ("../greek_substrate/tools/greek_lib.py", "READ in ranges; rom_lib loads it at import time; never call its load_* "
+     "functions", "the Greek substrate library: nfc, skeleton, strip_accents"),
+    (ANSWERS, "READ whole", "the owner's answers of 2026-12-09: two blind Opus reviewers per check and one Fable BOSS "
+     "on each part and on the close"),
+] + COMMON
+RUN_TOOLS = [
+    ("Rom/tools/run_validator_suite.py", "RUN only on a private copy of rows in your OUT\\work (it writes "
+     "`<copy>.validator_report.json` beside its input)", "the validator suite"),
+    ("Rom/tools/check_tiling.py", "RUN on a private copy with `--range` (it writes nothing)", "the tiling check"),
+    ("Rom/writer_lanes/_validate_writer_part_rom.py", "RUN on a private copy holding only one part's rows, with "
+     "`--part` and `--attempt rom_writer_<part>_a1` (it writes nothing)", "the writer-part validator (strategy §10 "
+     "C1-C10, schema, tiling, seams, spliced Greek)"),
+]
+SUITE_RO = "READ ONLY - NEVER RUN (the suite runs it)"
+COPY = "COPY to OUT\\work and run tools only on the copy; read single rows by script"
+REF_RANGE = re.compile(r"(?<![\w.:])(\d{1,2}):(\d{1,3})(?:-(?:(\d{1,2}):)?(\d{1,3}))?(?![\d:])")
+
+
+def suite_members():
+    """build_writer_launch.SUITE, read by ast and never run: one list of suite members for both waves."""
+    for n in ast.parse((BK / "writer_lanes" / "build_writer_launch.py").read_text(encoding="utf-8")).body:
+        if isinstance(n, ast.Assign) and isinstance(n.targets[0], ast.Name) and n.targets[0].id == "SUITE":
+            return ast.literal_eval(n.value)
+    raise SystemExit("REFUSED: build_writer_launch.py no longer defines SUITE as a literal")
+
+
+def sub(fmt, p):
+    return fmt.replace("%s", p)
+
+
+def win(rel):
+    return "SP\\" + rel.replace("/", "\\")
+
+
+def one(seq, pred, what):
+    hits = [x for x in seq if pred(x)]
+    if len(hits) != 1:
+        raise SystemExit("REFUSED: strategy %s matched %d lines, not 1" % (what, len(hits)))
+    return hits[0]
+
+
+def section_lines(strat, num):
+    lines = strat.splitlines()
+    a = one(range(len(lines)), lambda i: lines[i].startswith("## %s " % num), "%s heading" % num)
+    b = next((i for i in range(a + 1, len(lines)) if lines[i].startswith("## ")), len(lines))
+    return lines[a:b]
+
+
+def strategy_copies(strat, attr, parents_in_scope, plan):
+    """§3's two attribution lines; §5's grade paragraph, the table header and rule, the rows of the parents in scope
+    and of the parent after them (its row carries the far edge's seam evidence), and the a2 seam paragraph; §6, §8,
+    §10 and §11 whole."""
+    sec3 = section_lines(strat, "§3")
+    s3 = [one(sec3, lambda x, t=t: x == "- " + t, "§3 attribution line") for t in (attr["greek"], attr["english"])]
+    sec5 = section_lines(strat, "§5")
+    grade = one(sec5, lambda x: x.startswith("WEB opening words and the RP words"), "§5 grade paragraph")
+    head = [one(sec5, lambda x: x.startswith("| id | span |"), "§5 table header"),
+            one(sec5, lambda x: x.startswith("|---"), "§5 table rule")]
+    order = [x["id"] for x in plan["parents"]]
+    want = list(parents_in_scope)
+    if want and order.index(want[-1]) + 1 < len(order):
+        want.append(order[order.index(want[-1]) + 1])
+    rows = [one(sec5, lambda x, p=p: x.startswith("| %s |" % p), "§5 row " + p) for p in want]
+    a2 = one(sec5, lambda x: x.startswith("Seam evidence added in a2"), "§5 a2 paragraph")
+    s5 = "\n".join([grade, ""] + head + rows + ["", a2]) if want else ""
+    s6 = "\n".join(section_lines(strat, "§6")[1:]).strip("\n")
+    a8 = strat.index("\n## §8 Register and hygiene\n") + 1
+    b8 = strat.index("\n## §9 ", a8) + 1
+    s10 = "\n".join(section_lines(strat, "§10")).rstrip("\n")
+    s11 = "\n".join(section_lines(strat, "§11")).rstrip("\n")
+    return {"STRAT3": "\n".join(s3), "STRAT5": s5, "STRAT6": s6, "STRAT8": strat[a8:b8].rstrip("\n"),
+            "STRAT10": s10, "STRAT11": s11}
+
+
+def verb(name, src, text):
+    return ("<!-- VERBATIM BEGIN %s: copied by script from %s -->\n%s\n<!-- VERBATIM END %s -->"
+            % (name, src, text, name))
+
+
+def cvt(s):
+    return tuple(int(n) for n in s.split(":"))
+
+
+def names_part(text, part, s, e):
+    if re.search(r"\b%s\b" % part, text):
+        return True
+    for m in REF_RANGE.finditer(text):
+        a = (int(m.group(1)), int(m.group(2)))
+        b = (int(m.group(3)) if m.group(3) else a[0], int(m.group(4))) if m.group(4) else a
+        if a <= e and b >= s:
+            return True
+    return False
+
+
+def read_jsonl(p):
+    try:
+        b = p.read_bytes()       # opened by its exact path; no existence check (E-19)
+    except FileNotFoundError:
+        return []
+    if b"\r" in b:
+        raise SystemExit("REFUSED: CR bytes in %s" % p.name)
+    return [json.loads(x) for x in b.decode("utf-8").splitlines() if x.strip()]
+
+
+def receipts():
+    return read_jsonl(REC)
+
+
+def installed(rel, recs):
+    """The file's bytes, refused unless an install row names this exact path at this exact digest."""
+    try:
+        b = (SP / rel).read_bytes()
+    except FileNotFoundError:
+        raise SystemExit("REFUSED: %s is not installed (no file)" % rel)
+    d = sha(b)
+    if not any(r.get("record_kind") == "install" and r.get("installed_path") == "sp_durable/" + rel
+               and r.get("output_sha256") == d for r in recs):
+        raise SystemExit("REFUSED: %s has no install row at its digest %s" % (rel, d[:12]))
+    return b
+
+
+def is_installed(rel, recs):
+    try:
+        installed(rel, recs)
+        return True
+    except SystemExit:
+        return False
+
+
+def rows_of(rel):
+    try:
+        b = (SP / rel).read_bytes()
+    except FileNotFoundError:
+        raise SystemExit("REFUSED: pinned input missing: %s" % rel)
+    if b"\r" in b:
+        raise SystemExit("REFUSED: CR bytes in %s" % rel)
+    lines = [x for x in b.decode("utf-8").split("\n") if x.strip()]
+    rows = [json.loads(x) for x in lines]
+    ids = [r.get("decision_id") for r in rows]
+    if len(set(ids)) != len(ids) or not all(ids):
+        raise SystemExit("REFUSED: %s holds a missing or repeated decision_id" % rel)
+    return b, lines, rows, ids
+
+
+def landed_rows(part):
+    """The part's writer rows, refused unless exactly one landing row of its writer attempt records this digest."""
+    rel = sub(ROWS_LANDED, part)
+    b, lines, rows, ids = rows_of(rel)
+    att = WRITER_ATTEMPT % part
+    hits = [r for r in read_jsonl(WREC) if lands(r) and r.get("attempt_id") == att
+            and (r.get("outputs") or {}).get("%s_rows.jsonl" % part) == sha(b)]
+    if len(hits) != 1:
+        raise SystemExit("REFUSED: %s is at %s, which %d landing rows of %s record (need exactly 1)"
+                         % (rel, sha(b)[:12], len(hits), att))
+    return b, lines, rows, ids
+
+
+def span_ends(row):
+    m = re.fullmatch(r"Rom\.(\d+)\.(\d+)-Rom\.(\d+)\.(\d+)", str(row.get("span")))
+    if not m:
+        raise SystemExit("REFUSED: row %s has no Rom.C.V-Rom.C.V span" % row.get("decision_id"))
+    return (int(m.group(1)), int(m.group(2))), (int(m.group(3)), int(m.group(4)))
+
+
+def seam_context(part, plan, last):
+    """The neighbouring part's one row on each outer edge of the part, copied by script, as read-only context."""
+    idx = PARTS.index(part)
+    parts = {x["id"]: x for x in plan["parts"]}
+    p = parts[part]
+    s, e = cvt(p["start"]), cvt(p["end"])
+    blocks, carried = [], []
+    for other, which in ((PARTS[idx - 1] if idx > 0 else None, "last"),
+                         (PARTS[idx + 1] if idx + 1 < len(PARTS) else None, "first")):
+        if other is None:
+            continue
+        _, lines, rows, _ = landed_rows(other)
+        i = 0 if which == "first" else len(rows) - 1
+        a, b = span_ends(rows[i])
+        if which == "last":
+            want = (s[0], s[1] - 1) if s[1] > 1 else (s[0] - 1, last[s[0] - 1])
+            ok = b == want and cvt(parts[other]["end"]) == want
+            edge = "%d:%d/%d:%d" % (want + s)
+        else:
+            want = (e[0], e[1] + 1) if e[1] < last[e[0]] else (e[0] + 1, 1)
+            ok = a == want and cvt(parts[other]["start"]) == want
+            edge = "%d:%d/%d:%d" % (e + want)
+        if not ok:
+            raise SystemExit("REFUSED: %s's %s row spans %s and does not touch %s's edge %s"
+                             % (other, which, rows[i].get("span"), part, edge))
+        line = lines[i]
+        rel = sub(ROWS_LANDED, other)
+        blocks.append("The %s edge divides part %s from part %s, so this brief carries the %s row of %s that touches it "
+                      "as READ-ONLY context: line %d of `%s` (line sha256 `%s`), copied by script. Weigh it for the "
+                      "both-sides test of this part's edge at %s. Give it no finding of its own: it is reviewed in its "
+                      "own part.\n\n```json\n%s\n```" % (edge, part, other, which, other, i + 1, win(rel),
+                                                         sha(line.encode("utf-8")), edge, line))
+        carried.append({"part": other, "edge": edge, "row_id": rows[i].get("decision_id"), "line": i + 1,
+                        "line_sha256": sha(line.encode("utf-8")), "file": rel})
+    if not blocks:
+        return "No neighbour rows.", []
+    return "\n\n".join(blocks), carried
+
+
+def finding_ids(b, rel):
+    try:
+        d = json.loads(b.decode("utf-8"))
+        ids = [f["id"] for f in d["findings"]]
+    except (ValueError, KeyError, TypeError):
+        raise SystemExit("REFUSED: %s is not a lens deliverable with a findings list" % rel)
+    if len(set(ids)) != len(ids):
+        raise SystemExit("REFUSED: %s repeats a finding id" % rel)
+    return ids
+
+
+def forbidden(lane, scope, cycle_ok=False):
+    """Names this lane's brief must not carry: other lanes' attempt ids, deliverables, installed copies and OUTs."""
+    allow = {(lane, scope)}
+    if lane in ("PB", "PB2"):
+        allow |= {("L1", scope), ("L2", scope)}
+    if lane == "PB2":
+        allow |= {("PB", scope), ("FIXUP", scope), ("FIXUP_CHANGES", scope)}
+    if lane == "FIXUP":
+        allow |= {("PB", scope), ("FIXUP_CHANGES", scope)}
+    if lane == "BB":
+        allow |= {(ln, p) for ln in ("PB", "PB2", "RC") for p in PARTS}
+    names = []
+    for ln in LANE_TOKENS + ["FIXUP_CHANGES"]:
+        for q in PARTS + BOOK_SCOPES:
+            if (ln, q) in allow:
+                continue
+            names += [sub(DELIVERABLE[ln], q), INSTALL_TO[ln].replace("%s", q).rsplit("/", 1)[1]]
+            if ln != "FIXUP_CHANGES":
+                names += [ATTEMPT_FMT % (ln.lower(), q.lower()), "lane_%s_%s" % (ln, q)]
+    names += ["launch_message_", REC.name, WREC.name]
+    if not cycle_ok:
+        names += ["CYCLE_STATE"]
+    if lane not in ("RC", "BB"):
+        names += ["byte_fix", "review\\accepted", "review/accepted"]
+    return sorted(set(names))
+
+
+def lexical_block():
+    if not LEXICAL_PINS:
+        raise SystemExit("REFUSED: lexical layer not pinned: LEXICAL_PINS is empty, so no L2 brief is built")
+    kinds = set()
+    for x in LEXICAL_PINS:
+        if not isinstance(x, dict) or not {"path", "sha256", "kind", "producer", "tier"} <= set(x):
+            raise SystemExit("REFUSED: lexical layer not pinned: an entry lacks path, sha256, kind, producer or tier")
+        if x["kind"] not in LEXICAL_KINDS or x["tier"] not in TIERS:
+            raise SystemExit("REFUSED: lexical layer not pinned: kind %r or tier %r is not allowed" % (x["kind"], x["tier"]))
+        try:
+            d = sha((SP / x["path"]).resolve().read_bytes())
+        except FileNotFoundError:
+            raise SystemExit("REFUSED: lexical layer not pinned: %s is missing" % x["path"])
+        if d != x["sha256"]:
+            raise SystemExit("REFUSED: lexical layer not pinned: %s is at %s, not its pin" % (x["path"], d[:12]))
+        kinds.add(x["kind"])
+    if sorted(kinds) != sorted(LEXICAL_KINDS):
+        raise SystemExit("REFUSED: lexical layer not pinned: kinds %s lack %s"
+                         % (sorted(kinds), sorted(set(LEXICAL_KINDS) - kinds)))
+    t = ["| output | kind | producer | producer's tier |", "|---|---|---|---|"]
+    for x in LEXICAL_PINS:
+        t.append("| `%s` | %s | %s | %s |" % (win(x["path"]), x["kind"], x["producer"], x["tier"]))
+    pins = [(x["path"], "READ by script; quote its lines with their line numbers", "the lexical layer's %s output "
+             "(tier as its producer states: %s)" % (x["kind"], x["tier"])) for x in LEXICAL_PINS]
+    return "\n".join(t), pins
+
+
+def questions_block():
+    if not BB_QUESTIONS:
+        raise SystemExit("REFUSED: BB questions not pinned: BB_QUESTIONS is empty, so no BB brief is built")
+    qs = [x for x in BB_QUESTIONS if x.get("role") == "questions"]
+    if len(qs) != 1 or any(x.get("role") not in ("questions", "cycle_state") for x in BB_QUESTIONS):
+        raise SystemExit("REFUSED: BB questions not pinned: need exactly one questions entry, and only cycle_state else")
+    pins = []
+    for x in BB_QUESTIONS:
+        try:
+            d = sha((SP / x["path"]).resolve().read_bytes())
+        except (FileNotFoundError, KeyError):
+            raise SystemExit("REFUSED: BB questions not pinned: %s is missing" % x.get("path"))
+        if d != x.get("sha256"):
+            raise SystemExit("REFUSED: BB questions not pinned: %s is at %s, not its pin" % (x["path"], d[:12]))
+        if x["role"] == "questions":
+            pins.append((x["path"], "READ whole", "the orchestrator's questions file: the only questions you rule on"))
+        else:
+            if not x.get("use"):
+                raise SystemExit("REFUSED: BB questions not pinned: a cycle_state entry must name its sections")
+            pins.append((x["path"], "READ %s only" % x["use"], "the cycle state sections the questions file names"))
+    return pins, any(x["role"] == "cycle_state" for x in BB_QUESTIONS)
+
+
+def final_rows(part, recs):
+    """BB: the part's rows as they stand after its final ruling, refused unless every link is installed by receipt."""
+    pb = json.loads(installed(sub(INSTALL_TO["PB"], part), recs).decode("utf-8"))
+    rulings = [sub(INSTALL_TO["PB"], part)]
+    final = pb
+    if pb.get("verdict") == "FIXUP":
+        final = json.loads(installed(sub(INSTALL_TO["PB2"], part), recs).decode("utf-8"))
+        rulings.append(sub(INSTALL_TO["PB2"], part))
+    try:
+        acc = (SP / sub(ACCEPTED, part)).read_bytes()
+    except FileNotFoundError:
+        raise SystemExit("REFUSED: %s is not accepted (no %s)" % (part, sub(ACCEPTED, part)))
+    if final.get("expected_rows_sha256_after") != sha(acc):
+        raise SystemExit("REFUSED: %s's accepted rows are not at its final ruling's expected digest" % part)
+    rel, extra = sub(ACCEPTED, part), []
+    if is_installed(sub(INSTALL_TO["RC"], part), recs):
+        rc = json.loads((SP / sub(INSTALL_TO["RC"], part)).read_text(encoding="utf-8"))
+        extra.append(sub(INSTALL_TO["RC"], part))
+        fixed = (SP / sub(BYTE_FIX_ROWS, part)).read_bytes()
+        if rc.get("verdict") == "CONFIRMED" and (rc.get("after") or {}).get("sha256") == sha(fixed):
+            rel = sub(BYTE_FIX_ROWS, part)
+    return rel, rulings + extra
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--lane", required=True, choices=LANE_TOKENS)
+    ap.add_argument("--part", choices=PARTS)
+    ap.add_argument("--execution", type=int, default=1)
+    ap.add_argument("--dry-run", action="store_true", help="render in memory and report; writes nothing")
+    ap.add_argument("--template", help="(dry-run only) render from this template file")
+    a = ap.parse_args()
+    lane, N = a.lane, a.execution
+    if a.template and not a.dry_run:
+        raise SystemExit("REFUSED: --template is for --dry-run only")
+    if lane == "BB":
+        if a.part:
+            raise SystemExit("REFUSED: BB is the whole-book BOSS and takes no --part")
+        scope = "BOOK"
+    else:
+        if not a.part:
+            raise SystemExit("REFUSED: %s takes --part W1..W9" % lane)
+        scope = a.part
+    if N < 1:
+        raise SystemExit("REFUSED: --execution must be >= 1")
+    if lane == "FIXUP" and N > 1:
+        raise SystemExit("REFUSED: OW-40 allows one FIXUP execution per part; --execution %d is a second" % N)
+    attempt = ATTEMPT_FMT % (lane.lower(), scope.lower())
+    tag = "" if N == 1 else "_e%d" % N
+    out = Path(SCR) / ("lane_%s_%s%s" % (lane, scope, tag))
+    recs = receipts()
+    if lane == "FIXUP" and any(attempt in (r.get("attempt_id"), r.get("execution_of"),
+                                           str(r.get("execution_id") or "").split("#")[0],
+                                           str(r.get("amends_execution_id") or "").split("#")[0]) for r in recs):
+        raise SystemExit("REFUSED: %s already has a receipt row; OW-40 allows one FIXUP execution per part" % attempt)
+    plan = json.loads((BK / "strategy_plan_Rom.json").read_text(encoding="utf-8"))
+    strat = (BK / "book_strategy_Rom.md").read_text(encoding="utf-8")
+    dinv = json.loads((BK / "rom_device_inventory.json").read_text(encoding="utf-8"))
+    inv = json.loads((BK / "verse_inventory.json").read_text(encoding="utf-8"))
+    last = {int(c): n for c, n in inv["chapters"].items()}
+    parts = {x["id"]: x for x in plan["parts"]}
+    parents = {x["id"]: x for x in plan["parents"]}
+    copies = strategy_copies(strat, dinv["attribution"], parts[scope]["parents"] if scope in parts else [], plan)
+    fills, pins, extra = {}, [], {}
+    src = win("Rom/book_strategy_Rom.md")
+    for k, v in copies.items():
+        fills[k] = verb(k, src, v)
+    cycle_ok = False
+    seam_rows = []
+    if lane == "BB":
+        qpins, cycle_ok = questions_block()
+        table = ["| part | rows file (as they stand) | sha256 | rows |", "|---|---|---|---|"]
+        for p in PARTS:
+            rel, rul = final_rows(p, recs)
+            b, _, rows, _ = rows_of(rel)
+            pins.append((rel, COPY, "the rows of part %s as they stand after its final ruling" % p))
+            table.append("| %s | `%s` | `%s` | %d |" % (p, win(rel), sha(b), len(rows)))
+            for r in rul:
+                pins.append((r, "READ whole", "an installed ruling or confirm on part %s" % p))
+        pins.append(("Rom/writer/combined_checks.v1.json", "READ whole", "the whole-book tiling and suite record of "
+                     "the combined draft (ngram7 RED)"))
+        pins += qpins
+        fills["ROWS_TABLE"] = "\n".join(table)
+    else:
+        p = parts[scope]
+        s, e = cvt(p["start"]), cvt(p["end"])
+        facts = ["Part %s: WEB %s-%s, %d verses." % (scope, p["start"], p["end"], p["verses"]), "Parents (id, span on "
+                 "the WEB face, title):"]
+        for pid in p["parents"]:
+            q = parents[pid]
+            facts.append("- %s: %s-%s, %d verses. Title: %s" % (pid, q["start"], q["end"], q["verses"], q["title"]))
+        facts.append("Internal parent seams (no row straddles one): %s." % ("; ".join(p["internal_parent_seams"]) or
+                                                                           "none"))
+        fills["PART_FACTS"] = verb("PART_FACTS", win("Rom/strategy_plan_Rom.json"), "\n".join(facts))
+        fills["RANGE"] = "Rom.%d.%d-Rom.%d.%d" % (s + e)
+        sel = [t for t in plan["scrutiny_targets"] if names_part(t["target"] + " " + t["disposition"], scope, s, e)]
+        lb, _, _, _ = landed_rows(scope)
+        rows_rel = sub(ROWS_LANDED, scope)
+        if lane == "RC":
+            rows_rel = sub(ACCEPTED, scope)
+            for rel, what in ((rows_rel, "BEFORE: the accepted rows the orchestrator's byte fix started from"),
+                              (sub(BYTE_FIX_ROWS, scope), "AFTER: the rows the orchestrator's byte fix produced"),
+                              (sub(BYTE_FIX_RECORD, scope), "the orchestrator's record of the fix: each changed row, "
+                               "field, old and new value, and the byte fact it claims")):
+                pins.append((rel, COPY if rel.endswith(".jsonl") else "READ whole", what))
+            fills["AFTER_PATH"] = win(sub(BYTE_FIX_ROWS, scope))
+            fills["FIXREC_PATH"] = win(sub(BYTE_FIX_RECORD, scope))
+        elif lane == "PB2":
+            rows_rel = sub(INSTALL_TO["FIXUP"], scope)
+            installed(rows_rel, recs)
+            installed(sub(INSTALL_TO["FIXUP_CHANGES"], scope), recs)
+            pins.append((rows_rel, COPY, "THE ROWS UNDER RULING: the part's FIXUP rows, installed by receipt"))
+            pins.append((sub(ROWS_LANDED, scope), COPY, "the round-1 rows the FIXUP revised"))
+            pins.append((sub(INSTALL_TO["FIXUP_CHANGES"], scope), "READ whole", "the FIXUP author's changes record"))
+        else:
+            pins.append((rows_rel, COPY, "THE ROWS YOU REVISE: the part's landed rows" if lane == "FIXUP" else
+                         "THE ROWS UNDER REVIEW: the part's landed rows"))
+        if lane in SEAM_LANES:
+            seam_text, seam_rows = seam_context(scope, plan, last)
+            for x in seam_rows:
+                pins.append((x["file"], "READ only the one row carried below; give it no finding",
+                             "the landed rows of part %s, for the %s edge" % (x["part"], x["edge"])))
+            fills["SEAM_CONTEXT"] = verb("SEAM_CONTEXT", " and ".join(win(x["file"]) for x in seam_rows)
+                                         or "the R0 design", seam_text)
+        b, _, rows, ids = rows_of(rows_rel)
+        fills.update({"ROWS_PATH": win(rows_rel), "ROWS_SHA": sha(b), "ROWS_N": str(len(rows)),
+                      "ROW_IDS": "`, `".join(ids)})
+        if lane in ("L1", "L2", "PB", "PB2"):
+            pins.append(("Rom/writer_lanes/BRIEF_W.template.md", "READ the OUTPUT section: the row contract",
+                         "the writer template: the 23 row fields the writers filled"))
+        if lane == "L2" or (lane in ("PB", "PB2") and LEXICAL_PINS):
+            fills["LEXICAL"], lpins = lexical_block()
+            pins += lpins
+        elif lane in ("PB", "PB2"):
+            fills["LEXICAL"] = ("No lexical output is pinned for this build. A lens claim that rests on a lexical output "
+                                "you cannot re-read goes to `for_fable_end_review`.")
+        if lane in ("PB", "PB2", "FIXUP"):
+            rul = sub(INSTALL_TO["PB"], scope)
+            if lane in ("PB2", "FIXUP"):
+                rb = installed(rul, recs)
+                r = json.loads(rb.decode("utf-8"))
+                if r.get("verdict") != "FIXUP" or not r.get("fixup_orders"):
+                    raise SystemExit("REFUSED: %s's verdict is %r, not FIXUP with orders" % (rul, r.get("verdict")))
+                if (r.get("rows_file") or {}).get("sha256") != sha(lb):
+                    raise SystemExit("REFUSED: %s ruled on other rows than the landed %s rows" % (rul, scope))
+                orders = json.dumps(r["fixup_orders"], ensure_ascii=False, indent=1)
+                fills["ORDERS"] = verb("ORDERS", win(rul), "The `fixup_orders` of `%s` (sha256 `%s`), copied whole "
+                                       "by script:\n\n```json\n%s\n```" % (win(rul), sha(rb), orders))
+                pins.append((rul, "READ whole", "the round-1 BOSS ruling whose FIXUP orders bind this lane"))
+            else:
+                fills["ORDERS"] = verb("ORDERS", "the R0 design", "None: this is round 1.")
+            if lane == "FIXUP":
+                pins.append((sub(WRITER_BRIEF, scope), "READ whole: your part's writer contract, binding on every "
+                             "row you touch, except that its OUT, deliverable and attempt lines are replaced by this "
+                             "brief's", "the part's writer brief"))
+            else:
+                lines = ["| lane | model | deliverable | sha256 | findings |", "|---|---|---|---|---|"]
+                ids_txt = []
+                for ln in ("L1", "L2"):
+                    rel = sub(INSTALL_TO[ln], scope)
+                    lbb = installed(rel, recs)
+                    fids = finding_ids(lbb, rel)
+                    lines.append("| %s | %s | `%s` | `%s` | %d |" % (ln, LENS_MODEL[ln], win(rel), sha(lbb), len(fids)))
+                    ids_txt.append("- %s: %s" % (ln, ", ".join(fids) if fids else "no findings"))
+                    pins.append((rel, "READ whole", "lens %s's deliverable on this part, installed by receipt" % ln))
+                fills["LENS_INPUTS"] = "\n".join(lines + [""] + ids_txt)
+                pins.append((APPLIER, "RUN only as `--part %s --ruling <your draft> --digest-only` (it writes "
+                             "nothing and prints the corrected rows' sha256)" % scope, "the ruling applier"))
+                if lane == "PB":
+                    fills["ROUND"] = ("Round 1. The rows are the writer's landed rows. FIXUP is available: no fix-up has "
+                                      "run on this part. It is the part's only fix-up execution (OW-40), so after it "
+                                      "the part returns to you in round 2 (lane PB2), where FIXUP is not available.")
+                    fills["VERDICTS"] = "ACCEPT | ACCEPT_WITH_CORRECTIONS | FIXUP"
+                else:
+                    fills["ROUND"] = ("Round 2. The rows are the part's FIXUP rows: the writer re-execution's output "
+                                      "under your round-1 orders, quoted below. FIXUP is not available (OW-40: one "
+                                      "fix-up round, and this part has used it). A byte error you cannot correct "
+                                      "exactly goes to `for_fable_end_review`, for an orchestrator byte fix "
+                                      "confirmed by ONE blind lane (RC).")
+                    fills["VERDICTS"] = "ACCEPT | ACCEPT_WITH_CORRECTIONS"
+        tgt = ("\n\n".join("**%s** (%s; disposition copied whole from strategy_plan_Rom.json): %s"
+                           % (t["target"], t.get("section", "§7"), t["disposition"]) for t in sel)
+               or "No scrutiny target of strategy_plan_Rom.json names this part: `target_answers` is `[]`.")
+        fills["TARGETS"] = verb("TARGETS", win("Rom/strategy_plan_Rom.json"), tgt)
+        extra["targets_carried"] = [t["target"] for t in sel]
+    suite = [("Rom/tools/%s.py" % m, SUITE_RO, "a validator suite member") for m in suite_members()]
+    pins += CORE + RUN_TOOLS + suite
+    if len({r for r, _, _ in pins}) != len(pins):
+        raise SystemExit("REFUSED: a pin is listed twice")
+    rows_t, uses, missing = ["| input | sha256 |", "|---|---|"], ["", "How you may use each input:", ""], []
+    for rel, use, what in pins:
+        try:   # opened by its exact path; no existence check (E-19)
+            d = sha((SP / rel).resolve().read_bytes())
+        except FileNotFoundError:
+            missing.append(rel)
+            d = "MISSING"
+        rows_t.append("| `%s` | `%s` |" % (win(rel), d))
+        uses.append("- `%s`: %s. %s." % (win(rel), use, what[0].upper() + what[1:]))
+    if missing and not a.dry_run:
+        raise SystemExit("REFUSED: pinned inputs missing: %s" % ", ".join(missing))
+    model = LENS_MODEL[lane]
+    line_kind = MODEL_LINE[(model, ROLE[lane])]
+    ans = (BK / "owner_inputs" / "owner_answers_2026-12-09.md")
+    ans_b = ans.read_bytes()
+    if ANSWER_TEXT.encode("utf-8") not in ans_b:
+        raise SystemExit("REFUSED: %s does not carry the owner's answer %r" % (ANSWERS, ANSWER_TEXT))
+    fable_sentence = ("This lane runs on %s as the BOSS, by the owner's answer of 2026-12-09 (\"%s\"; %s sha256 %s); "
+                      "every other role of this review round runs on claude-opus-5-5, as a recorded grader_fallback "
+                      "(OW-25)." % (FABLE_MODEL, ANSWER_TEXT, ans, sha(ans_b)))
+    eff = worker_block(M8)
+    role_txt = {"check": "a blind CHECKER, a recorded grader_fallback (OW-25); the other lane on this part is also a "
+                         "claude-opus-5-5 lane, blind to you, so the two are decorrelated by method and read order, not "
+                         "by model, and a BOSS on %s (the owner's answer of 2026-12-09) rules on your findings"
+                         % FABLE_MODEL,
+                "boss": "the BOSS, by the owner's answer of 2026-12-09 (\"%s\"): you rule, and the orchestrator applies "
+                        "and byte-verifies" % ANSWER_TEXT,
+                "build": "bounded build work (a writer re-execution), a recorded grader_fallback (OW-25); a BOSS on "
+                         "%s rules on your rows in round 2" % FABLE_MODEL}[ROLE[lane]]
+    if lane == "RC":
+        role_txt = ("the ONE blind confirm lane, a recorded grader_fallback (OW-25); the orchestrator's landing check "
+                    "reads your verdict")
+    fills.update({"SP": str(SP), "M8": str(M8), "OUT": str(out), "PINS": "\n".join(rows_t + uses),
+                  "ATTEMPT": attempt, "EXECUTION": attempt + "#e1", "LANE": lane, "PART": scope,
+                  "DELIVERABLE": sub(DELIVERABLE[lane], scope), "BUDGET": BUDGET[lane],
+                  "MODEL_SENTENCE": "You run on %s as %s. The model line of your launch message governs." % (
+                      {"opus": "claude-opus-5-5", "fable": FABLE_MODEL}[model], role_txt),
+                  "EFFICIENCY": eff + "EFFICIENCY-OUT: %s\n" % out})
+    if lane == "FIXUP":
+        fills["CHANGES"] = sub(DELIVERABLE["FIXUP_CHANGES"], scope)
+    tpl = Path(a.template or (HERE / TEMPLATE[lane])).read_text(encoding="utf-8")
+    if tpl.startswith("<!-- TEMPLATE-HEADER"):   # the template's provenance line names its source; it is not brief text
+        tpl = tpl.split("\n", 1)[1]
+    verbatim = ["{{%s}}" % k for k in VERBATIM[lane]]
+    body = tpl
+    for k, v in fills.items():
+        if "{{%s}}" % k not in verbatim:
+            body = body.replace("{{%s}}" % k, v)
+    scan = body
+    for k in verbatim:
+        if scan.count(k) != 1:
+            raise SystemExit("REFUSED: the template must carry %s exactly once" % k)
+        scan = scan.replace(k, " ")
+    hit = OTHER_BOOK.search(scan)
+    if hit:
+        raise SystemExit("REFUSED: the brief names another book outside a verbatim block, %r (E-65)" % hit.group(0))
+    e1 = "execution `%s#e1`." % attempt
+    if scan.count(e1) != 1 or scan.count("#e1") != 1:
+        raise SystemExit("REFUSED: the brief must name %s#e1 exactly once" % attempt)
+    for k in verbatim:
+        body = body.replace(k, fills[k[2:-2]])
+    if "{{" in body:
+        raise SystemExit("REFUSED: an unfilled placeholder remains: %s" % sorted(set(re.findall(r"\{\{\w+\}\}", body))))
+    bad = [x for x in forbidden(lane, scope, cycle_ok)
+           if re.search(re.escape(x) + ("" if x.endswith("_") else r"(?![A-Za-z0-9])"), body, re.I)]
+    if bad:
+        raise SystemExit("REFUSED: the brief carries %s (blindness)" % bad)
+    if N > 1:
+        prev = "%s#e%d" % (attempt, N - 1)
+        land = [r for r in recs if lands(r) and prev in (r.get("execution_id"), r.get("amends_execution_id"))]
+        why = [v for k, v in STOPS.items() if len(land) == 1 and str(land[0].get("outcome") or "").startswith(k + " ")]
+        if len(why) != 1:
+            raise SystemExit("REFUSED: %s needs exactly one landing row whose outcome opens with one of: %s"
+                             % (prev, ", ".join(STOPS)))
+        body = body.replace(e1, "execution `%s#e%d`. This is a relaunch: execution #e%d was %s and landed no "
+                                "deliverable, so OUT starts empty and nothing of #e%d's is yours to use."
+                            % (attempt, N, N - 1, why[0], N - 1))
+    in_verb = sorted({m.group(0) for m in OTHER_BOOK.finditer(body)})
+    report = {"lane": lane, "scope": scope, "attempt": attempt, "execution": "%s#e%d" % (attempt, N),
+              "model": {"opus": "claude-opus-5-5", "fable": FABLE_MODEL}[model], "model_line": line_kind,
+              "pins": len(pins), "missing_pins": missing, "seam_rows_carried": seam_rows,
+              "other_book_names_inside_verbatim_blocks": in_verb}
+    report.update(extra)
+    bb = body.encode("utf-8")
+    brief = HERE / ("BRIEF_%s_%s%s.md" % (lane, scope, tag))
+    if a.dry_run:
+        report.update({"dry_run": True, "writes": "nothing", "rendered_sha256": sha(bb), "rendered_bytes": len(bb),
+                       "unfilled_placeholders": body.count("{{"), "brief_would_be": brief.name})
+        print(json.dumps(report, ensure_ascii=False, indent=1))
+        return 0
+    env = dict(os.environ, PYTHONUTF8="1", PYTHONDONTWRITEBYTECODE="1")
+    run = lambda *x: subprocess.run([sys.executable, "-B", *x], cwd=str(SP), capture_output=True, text=True,  # noqa: E731
+                                    encoding="utf-8", env=env)
+    g = run("campaign/_inflight_pin_guard.py", "--book", "Rom", "--target", "Rom/review/" + brief.name)
+    try:
+        gv = json.loads(g.stdout).get("verdict")
+    except ValueError:
+        gv = "ERROR: " + (g.stderr or g.stdout)[-200:]
+    if gv != "CLEAR":
+        raise SystemExit("REFUSED: the pin guard is not CLEAR on %s (%s)" % (brief.name, gv))
+    write_once(brief, bb)
+    bsha = sha(brief.read_bytes())
+    msg = MESSAGE.format(ledger=str(LEDGER), brief=str(brief), sha=bsha, work=WORK[lane], efficiency=eff, out=str(out))
+    if line_kind == "FABLE_BOSS":
+        if msg.count(MODEL_SENTENCE_OPUS) != 1:
+            raise SystemExit("REFUSED: the formatted message carries the OW-25 model sentence %d times, not once"
+                             % msg.count(MODEL_SENTENCE_OPUS))
+        msg = msg.replace(MODEL_SENTENCE_OPUS, fable_sentence, 1)
+    mfile = HERE / ("launch_message_%s_%s%s.txt" % (lane, scope, tag))
+    write_once(mfile, msg.encode("utf-8"))
+    pc = run("campaign/_brief_pin_check.py", "--brief", str(brief))
+    lm = run("campaign/_launch_message_check.py", "--book", "Rom", "--message", str(mfile))
+    report.update({"brief": brief.name, "brief_sha256": bsha, "message": mfile.name,
+                   "message_sha256": sha(mfile.read_bytes()), "lane_out_to_create": str(out),
+                   "brief_pin_check": json.loads(pc.stdout)["verdict"],
+                   "launch_message_check": json.loads(lm.stdout)["verdict"],
+                   "launch_message_gaps": json.loads(lm.stdout)["gaps"]})
+    print(json.dumps(report, ensure_ascii=False, indent=1))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -1,0 +1,37 @@
+{
+ "schema": "rom_class_ruling_amendment.v1",
+ "book": "Rom",
+ "lane": "TB",
+ "amends_ruling_sha256": "f204142fba4e8d6fa5291af4c15b1725e16431b7154a694c61fada679724e979",
+ "author": "rom_review_tb_book_a1#e1",
+ "model": "claude-fable-5-2",
+ "class_id": "N",
+ "rule": "N-3",
+ "disposition": "replaced",
+ "rule_text": "N-3 (replaced). The qualifiers :near, :far, :interior and :merge inside a boundary_evidence_refs tag are a closed token vocabulary defined by DEF-A4-ARGUED clause 6 v2 and verified by check_role_tokens.py; they are not prose and N-1 does not govern them. They keep the clause's sense, which is relative to the unit: on WARRANT-onset :near is the row's first verse and :far the verse before it; on WARRANT-close :near is the row's last verse and :far the verse after it; on WARRANT-rival :near is the candidate onset verse and :far the verse behind it. No row's tag is changed to fit N-1. N-1 and N-2 govern prose only. So that one row never carries the two senses side by side, the prose of a row never uses the words 'near side' or 'far side' of its own opening edge or of a rival seam, where the token's sense is the reverse of N-1: there it writes 'the verse before the seam' and 'the verse after the seam' (N-2). For a closing edge the two senses agree and either wording may stand. A row adds no sentence explaining the tags. The validator_change given under class N in the amended ruling is withdrawn: the suite's role_tokens member already verifies the tags.",
+ "reason": "The first N-3 rested on a stated premise that the tags had no definition and were free to follow N-1. The premise is false. The tags are a defined vocabulary with a face derived by code from the verse and the row's span, the suite treats a mismatch as hard RED, and the same definition serves other books. A tag is a machine-checked token whose meaning is fixed by its definition; a prose word is read by a person in the sense section 2 of the strategy gives it. They are different registers, and one rule for both was a mistake of mine, not a defect in the tool. Keeping N-3 would mean redefining clause 6 v2 and retagging every book that uses it, to remove a clash that exists only where prose and tag meet in one row, and that the prose can avoid by N-2's plain wording at no cost to any reader. The unit-relative sense is also the better one for a token: it lets the face be derived from (verse, span) with no knowledge of which row is speaking. The measured result of applying the first N-3 confirms it broke a working gate and repaired nothing.",
+ "evidence": [
+  "MEASURED (s8_amend.py): check_role_tokens.py sha256 e3096b09...2596863b matches; its docstring holds the clause's words 'the seam verse inside the unit' for :near and 'the adjacent verse across the seam' for :far; its code derives, for WARRANT-onset, near when the verse is the row's first verse and far when it is the verse before it, and for WARRANT-close, near when it is the last verse and far when it is the verse after it; a rival's candidate onset verse must be :near and the verse behind it :far (lines 4-12, 129-139, 168-170, read)",
+  "MEASURED (s8_amend.py): run_validator_suite.py sha256 9c3f207f...049ad6ad9e matches and counts role_tokens status FLAGS or ERROR as hard (line 140, read by search)",
+  "MEASURED (s8_amend.py): the installed ruling sha256 f204142f...9724e979 matches and its class N rule_text holds the first N-3",
+  "MEASURED (s7_reports.py, s8_amend.py; report digests matched): role_tokens is FLAGS with 22 flags on the swapped W2, FLAGS with 27 on the swapped W4, and GREEN with 0 on the landed W2; every flag on the swapped files is one of: qualifier :far but the verse against the span derives :near; qualifier :near but the verse against the span derives :far; the rival's candidate onset verse is :near and the verse behind it :far - this entry has :far",
+  "INFERRED from the code read above: on a closing edge the token's sense and N-1 name the same verses (near is the row's last verse, before the seam), and on an opening edge and a rival they are reversed",
+  "REPORTED by the coordinator, not measured (this lane sees no rows file): 49 tags were swapped in W2 and W4; the part validator stayed GREEN; a trial copy of W3 behaved the same; on the landed rows of all nine parts all 83 onset tags and all 35 rival tags use the tool's sense and all 84 close tags satisfy both"
+ ],
+ "w2_w4_instruction": "Reverse the N-3 swaps in W2 and W4 exactly: every qualifier the sweep changed returns to its landed value, and nothing else in those rows moves because of N-3. Prove it two ways before anything further is built on those files: each restored boundary_evidence_refs entry is byte-equal to the landed entry, and role_tokens returns to GREEN with 0 flags on both parts. Any other change made in the same pass under a different class ruling stands on its own ruling and is not reversed by this one. Discard the trial copy of W3.",
+ "orchestrator_sweep_instruction": "No tag sweep is run on any part: the sweep the first N-3 allowed is cancelled. The fix-up instruction of class N is narrowed to prose: where a row's prose uses 'near side' or 'far side' of its own opening edge or of a rival seam, replace the words with 'the verse before the seam' or 'the verse after the seam'; that is an exact correction for the part BOSS and needs no writer. The part validator gains no near/far check. The suite, with role_tokens as a hard member, is run on every part after its corrections and must be GREEN before the part is accepted; the part validator's GREEN alone is not enough, as this case showed.",
+ "for_fable_end_review": [
+  {
+   "question_id": "N",
+   "what": "Whether the campaign should rename the clause 6 v2 face qualifiers (for instance to words that cannot be read as the strategy's near side and far side) in a later version of the definition and its tool, for all books at once.",
+   "why": "The clash is between a campaign-wide token vocabulary and one book's strategy wording. This amendment removes it from the rows by prose wording; renaming the tokens is a change to a shared definition and tool that other books use, and is not a Romans class ruling."
+  },
+  {
+   "question_id": "N",
+   "what": "The briefs of the class BOSS and of the part BOSSes did not pin check_role_tokens.py or the suite, and the part validator cannot see a tag fault.",
+   "why": "A ruling on tags was made blind to their definition and its damage passed the only validator the ruling named. Whether a boss brief that may rule on a checked field must pin the tool that checks it is a method question."
+  }
+ ],
+ "tool_calls_used": 9,
+ "e19_selfreport": "I ran no listing and no glob. I opened only the files the coordinator named, each by its exact path; two content searches each named one exact file. I ran no tool of SP (the role-token tool and the suite were read, not run), ran no git, wrote no receipt and wrote only in my OUT."
+}

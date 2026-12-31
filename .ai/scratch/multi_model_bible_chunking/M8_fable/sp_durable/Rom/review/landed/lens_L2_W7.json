@@ -1,0 +1,1097 @@
+{
+ "attempt_id": "rom_review_l2_w7_a1",
+ "execution_id": "rom_review_l2_w7_a1#e1",
+ "book": "Rom",
+ "lane": "L2",
+ "part": "W7",
+ "model_ordered": "claude-fable-5-2",
+ "rows_file": {
+  "path": "Rom/writer/W7_rows.jsonl",
+  "sha256": "cce5ce5150bb7699e98664b3a299e11e7f797dd1bba0107324b34f77c6c5ef22"
+ },
+ "rows_reviewed": [
+  "W7-001",
+  "W7-002",
+  "W7-003",
+  "W7-004",
+  "W7-005",
+  "W7-006",
+  "W7-007",
+  "W7-008",
+  "W7-009"
+ ],
+ "findings": [
+  {
+   "id": "L2-W7-001",
+   "row_id": "W7-004",
+   "field": "boundary_rationale",
+   "kind": "DEFECT",
+   "tier": "byte",
+   "evidence": [
+    "Row text: '12:14 and 12:15 carry no participle ending (MEASURED)'. Rom_rp.txt prints a participle in each verse.",
+    "Rom_rp.txt Rom.12.14 word 2 (0-based): 'διώκοντας' (rp:Rom.12.14); rom_parsing.v1.jsonl line 5455 (rp:Rom.12.14:2, parse_code V-PAP-APM, tier REPORTED); its twin rom_parsing.v1.jsonl line 12594 (sbl:Rom.12.14:2, parse_code V--PAPAPM-, tier REPORTED): an accusative plural participle in both witnesses.",
+    "Rom_rp.txt Rom.12.15 words 2 and 6: 'χαιρόντων' (rp:Rom.12.15) and 'κλαιόντων' (rp:Rom.12.15); rom_parsing.v1.jsonl line 5463 (rp:Rom.12.15:2, parse_code V-PAP-GPM, tier REPORTED); rom_parsing.v1.jsonl line 5467 (rp:Rom.12.15:6, parse_code V-PAP-GPM, tier REPORTED); twins rom_parsing.v1.jsonl line 12601 (sbl:Rom.12.15:2, parse_code V--PAPGPM-, tier REPORTED) and rom_parsing.v1.jsonl line 12604 (sbl:Rom.12.15:5, parse_code V--PAPGPM-, tier REPORTED): two genitive plural participles in both witnesses.",
+    "s04_analyze.py section 5 (inputs Rom_rp.txt, Rom_sbl.txt, rom_lemma.v1.jsonl, rom_parsing.v1.jsonl): 12:14 participles = 1 (accusative plural), 12:15 participles = 2 (genitive plural), nominative plural participles in 12:14-12:15 = 0, in RP and in SBLGNT alike. The negative holds only for nominative participles, so the change of form the row argues at 12:13/12:14 survives; the sentence as written does not."
+   ],
+   "exact_correction": {
+    "field": "boundary_rationale",
+    "old": "12:14 and 12:15 carry no participle ending (MEASURED)",
+    "new": "12:14 and 12:15 carry no nominative plural participle ending (MEASURED); the participles they do carry stand in oblique cases, an accusative at 12:14 and two genitives at 12:15 (INFERRED)"
+   }
+  },
+  {
+   "id": "L2-W7-002",
+   "row_id": "W7-005",
+   "field": "observed_substrate_signals",
+   "kind": "DEFECT",
+   "tier": "byte",
+   "evidence": [
+    "List item: 'no participle endings 12:14-12:15 (MEASURED)'. The same fact as L2-W7-001, in this row's own field: Rom_rp.txt Rom.12.14 word 2 'διώκοντας' (rp:Rom.12.14), rom_parsing.v1.jsonl line 5455 (rp:Rom.12.14:2, parse_code V-PAP-APM, tier REPORTED); Rom.12.15 words 2 and 6 'χαιρόντων' (rp:Rom.12.15) and 'κλαιόντων' (rp:Rom.12.15), rom_parsing.v1.jsonl line 5463 (rp:Rom.12.15:2, parse_code V-PAP-GPM, tier REPORTED), rom_parsing.v1.jsonl line 5467 (rp:Rom.12.15:6, parse_code V-PAP-GPM, tier REPORTED).",
+    "s04_analyze.py section 5: participles 12:14 = 1 (accusative plural), 12:15 = 2 (genitive plural); nominative plural participles 12:14-12:15 = 0 in both witnesses. The correction replaces only that one list item; the other 3 items are unchanged."
+   ],
+   "exact_correction": {
+    "field": "observed_substrate_signals",
+    "old": [
+     "imperatives 12:14, 12:16 (MEASURED)",
+     "no participle endings 12:14-12:15 (MEASURED)",
+     "sbl_variant_sites 12:14, 12:15 (EXTRACTED)",
+     "rp_sbl_differences 12:14, 12:15 (EXTRACTED)"
+    ],
+    "new": [
+     "imperatives 12:14, 12:16 (MEASURED)",
+     "no nominative plural participle ending in 12:14-12:15 (MEASURED); oblique participles stand at 12:14 and 12:15 (INFERRED)",
+     "sbl_variant_sites 12:14, 12:15 (EXTRACTED)",
+     "rp_sbl_differences 12:14, 12:15 (EXTRACTED)"
+    ]
+   }
+  },
+  {
+   "id": "L2-W7-003",
+   "row_id": "W7-004",
+   "field": "boundary_rationale",
+   "kind": "CONCERN",
+   "tier": "tier",
+   "evidence": [
+    "Row text: 'Close: 12:13 ends ... , the last of the dative-headed run (MEASURED)'. The clause the row quotes there, 'τὴν φιλοξενίαν διώκοντες' (rp:Rom.12.13), is headed by an accusative article: rom_parsing.v1.jsonl line 5450 (rp:Rom.12.13:5, parse_code T-ASF, tier REPORTED); twin rom_parsing.v1.jsonl line 12589 (sbl:Rom.12.13:5, parse_code RA----ASF-, tier REPORTED).",
+    "s06_flags.py (input lex_index.json, built by s04_analyze.py from rom_parsing.v1.jsonl): clause-initial words of RP 12:10-12:13, taken after each raised dot or full stop, are T-DSF, T-DSF (12:10); T-DSF, T-DSN, T-DSM (12:11); T-DSF, T-DSF, T-DSF (12:12); T-DPF, then T-ASF (12:13). The dative-headed run ends with the first clause of 12:13; the last clause before the 12:13/12:14 seam already leaves it, while keeping the nominative participle.",
+    "The MEASURED tier therefore covers a statement the bytes and the pinned parse (tier REPORTED) do not bear for the quoted clause; the case label is a reading (section 8 rule 8)."
+   ],
+   "exact_correction": {
+    "field": "boundary_rationale",
+    "old": ", the last of the dative-headed run (MEASURED)",
+    "new": ", an accusative-headed participle clause that follows the dative-headed clauses of 12:10-12:13 (INFERRED)"
+   }
+  },
+  {
+   "id": "L2-W7-004",
+   "row_id": "W7-001",
+   "field": "boundary_rationale",
+   "kind": "CONCERN",
+   "tier": "tier",
+   "evidence": [
+    "Row text: '11:36 carries DOXOLOGY (the auto he doxa and eis tous aionas formulae) and DOXOLOGY_AMEN ... (EXTRACTED) [rom_device_inventory.json]'.",
+    "rom_device_inventory.json, read by s03_probe.py and s04_analyze.py section 3: formulae.eis_tous_aionas.family = 'doxology_control' (verses_rp holds Rom.11.36); citation_sweep_constants.family_members.DOXOLOGY = ['ho_he_doxa', 'auto_he_doxa', 'eulogetos_eis_tous_aionas']; formulae.auto_he_doxa.verses_rp = ['Rom.11.36']; DOXOLOGY_PAIRS holds [11, 36].",
+    "The DOXOLOGY family stands at 11:36 through auto_he_doxa alone, RP 'αὐτῷ ἡ δόξα' (rp:Rom.11.36); eis_tous_aionas is a control key, not a member, so the EXTRACTED tier names a membership the inventory does not record. The close of the row is unaffected."
+   ],
+   "exact_correction": {
+    "field": "boundary_rationale",
+    "old": "(the auto he doxa and eis tous aionas formulae)",
+    "new": "(the auto he doxa formula; the eis tous aionas form at the same verse is a doxology_control key, outside the family's members)"
+   }
+  },
+  {
+   "id": "L2-W7-005",
+   "row_id": "W7-009",
+   "field": "boundary_rationale",
+   "kind": "CONCERN",
+   "tier": "tier",
+   "evidence": [
+    "Row text: the clause on 13:12 that ends in the quotation 'ἀποθώμεθα οὖν' (rp:Rom.13.12) carries the person, number and mood label 'first-person plural hortatory' under the single tier word EXTRACTED. Section 8 rule 8: 'A grammatical label is INFERRED.' No other tier word and no source line stands for the label in this row.",
+    "The pinned parse supports the label at tier REPORTED, not EXTRACTED: rom_parsing.v1.jsonl line 5786 (rp:Rom.13.12:7, parse_code V-2AMS-1P, tier REPORTED); the SBLGNT word at the same place is another lexeme, '⸀ἀποβαλώμεθα' (sbl:Rom.13.12), rom_parsing.v1.jsonl line 12920 (sbl:Rom.13.12:7, parse_code V-1AMS-P--, tier REPORTED), rom_lemma.v1.jsonl line 12920 (sbl:Rom.13.12:7, lexeme_keys G0577, lemma tier REPORTED, strongs tier INFERRED), a first-person plural subjunctive as well. The label is right on both witnesses; only its tier is other than its evidence."
+   ],
+   "exact_correction": {
+    "field": "boundary_rationale",
+    "old": "draws the first-person plural hortatory 'ἀποθώμεθα οὖν' (rp:Rom.13.12) (EXTRACTED)",
+    "new": "draws the hortatory 'ἀποθώμεθα οὖν' (rp:Rom.13.12) (EXTRACTED), a first-person plural form by this row's reading (INFERRED)"
+   }
+  },
+  {
+   "id": "L2-W7-006",
+   "row_id": "W7-006",
+   "field": "boundary_rationale",
+   "kind": "CONCERN",
+   "tier": "row",
+   "evidence": [
+    "Row text opens 'Onset: 12:17 opens ...' and gives the far side only; no clause of boundary_rationale names how 12:16 closes. The writer template's row contract asks for 'the onset evidence and the close evidence, BOTH SIDES of each edge' (BRIEF_W.template.md, OUTPUT, boundary_rationale).",
+    "The near side in Greek: Rom_rp.txt Rom.12.16 ends 'Μὴ γίνεσθε φρόνιμοι παρ’ ἑαυτοῖς' (rp:Rom.12.16), a finite imperative, rom_parsing.v1.jsonl line 5482 (rp:Rom.12.16:14, parse_code V-PNM-2P, tier REPORTED), twin rom_parsing.v1.jsonl line 12619 (sbl:Rom.12.16:14, parse_code V-2PMD-P--, tier REPORTED), after three nominative plural participles at words 4, 8 and 12 (rom_parsing.v1.jsonl line 5472 (rp:Rom.12.16:4, parse_code V-PAP-NPM, tier REPORTED), rom_parsing.v1.jsonl line 5476 (rp:Rom.12.16:8, parse_code V-PAP-NPM, tier REPORTED), rom_parsing.v1.jsonl line 5480 (rp:Rom.12.16:12, parse_code V-PMP-NPM, tier REPORTED)).",
+    "The far side: Rom_rp.txt Rom.12.17 opens 'Μηδενὶ κακὸν ἀντὶ κακοῦ ἀποδιδόντες' (rp:Rom.12.17) with no connective and a nominative plural participle, rom_parsing.v1.jsonl line 5490 (rp:Rom.12.17:4, parse_code V-PAP-NPM, tier REPORTED). Asyndeton is the rule through 12:9-12:21 and the participles resume, so form does not mark 12:16/12:17; the seam rests on the lexeme of 12:17 and 12:21, rom_concordance_by_lemma.v1.jsonl line 1623 (key G2556: book_occurrences rp count 16, sbl count 15 with link_tier INFERRED; in this part rp ['12:17', '12:17', '12:21', '12:21', '13:3', '13:4', '13:4', '13:10'], sbl ['12:17', '12:17', '12:21', '12:21', '13:3', '13:4', '13:4', '13:10']). W7-005 states this at its close and holds low; W7-006 holds medium_low on the same seam without stating it."
+   ],
+   "exact_correction": {
+    "field": "boundary_rationale",
+    "old": "Onset: 12:17 opens",
+    "new": "Onset, near side: 12:16 ends on a finite second-person plural imperative after three nominative participles (INFERRED), and nominative participles resume at 12:17, so form does not mark the seam (INFERRED). Onset, far side: 12:17 opens"
+   }
+  },
+  {
+   "id": "L2-W7-007",
+   "row_id": "W7-003",
+   "field": "strongest_rejected_alternative",
+   "kind": "CONCERN",
+   "tier": "row",
+   "evidence": [
+    "Row text: '12:6 opens with a participle and de and has no finite verb of its own in RP (INFERRED) [no morphology layer staged], so it hangs on 12:5 and cannot open a unit (INFERRED)'.",
+    "The three Greek facts are true and are true of both witnesses: Rom_rp.txt Rom.12.6 opens 'Ἔχοντες δὲ χαρίσματα' (rp:Rom.12.6); rom_parsing.v1.jsonl line 5362 (rp:Rom.12.6:0, parse_code V-PAP-NPM, tier REPORTED) (twin rom_parsing.v1.jsonl line 12501 (sbl:Rom.12.6:0, parse_code V--PAPNPM-, tier REPORTED)); rom_parsing.v1.jsonl line 5363 (rp:Rom.12.6:1, parse_code CONJ, tier REPORTED); s04_analyze.py section 4 lists no finite verb in 12:6, 12:7 or 12:8 (participles only: 12:6 words 0 and 7, 12:7 word 7, 12:8 words 2, 7, 11 and 15).",
+    "None of the three excludes an onset in this part's own rows: s04_analyze.py section 5 finds no finite verb in any of 12:9-12:13, where W7-004 opens a row and a parent on 'Ἡ ἀγάπη ἀνυπόκριτος' (rp:Rom.12.9) followed by nominative participles (rom_parsing.v1.jsonl line 5411 (rp:Rom.12.9:3, parse_code V-PAP-NPM, tier REPORTED)); and the same connective opens the next parent at 14:1, 'Τὸν δὲ ἀσθενοῦντα' (rp:Rom.14.1). So 'cannot open a unit' is stronger than the Greek allows; the rival seam 12:5/12:6 is rejected on a ground that does not discriminate. The row's seam choice may stand on its other ground (the participle carrying the analogy into the gifts)."
+   ],
+   "exact_correction": null,
+   "no_correction_reason": "The remedy is a re-weighing of the rival 12:5/12:6 in the row's own prose (which ground carries the rejection, and at what confidence); that judgment is not a byte fact this lens can install."
+  }
+ ],
+ "rows_checked": [
+  {
+   "row_id": "W7-001",
+   "checks": [
+    {
+     "step": "1 Splices",
+     "result": "9 Greek strings in the row's fields, each followed by its rp: or sbl: token; 9 of 9 are exact substrings of the cited verse line of Rom_rp.txt or Rom_sbl.txt (s04_analyze.py section 1); no Greek character stands outside such a quotation; span 11:33-11:36"
+    },
+    {
+     "step": "2 Witness differences",
+     "result": "difference verses in the span (pmarks rp_sbl_differences): ['11:33']; sign verses in the span (sbl_variant_sites): none, each listed in device_notes as a bare C:V; RP quotations at a difference verse whose skeleton does not stand word-bounded in the SBLGNT verse: 2 (at ['11:33']), each with an sbl: token for that verse in the row (s04_analyze.py sections 1-2). At 11:33 the one difference is a spelling inside word 9, RP 'ἀνεξερεύνητα' (rp:Rom.11.33) against SBLGNT 'ἀνεξεραύνητα' (sbl:Rom.11.33); no seam argument rests on it and the row discloses it."
+    },
+    {
+     "step": "3 Numbering and zones",
+     "result": "span Rom.11.33-Rom.11.36 on the WEB face, 4 verses, inside P25; 5 distinct ref tokens, every one a verse of the book; the 1 sbl: tokens name verses SBLGNT prints (rom_lib.sbl_prints); nothing names 14:24-26 or 16:25"
+    },
+    {
+     "step": "4 The seam in Greek, from both sides",
+     "result": "Opening edge 11:32/11:33: near side 11:32 ends on the purpose clause 'ἵνα τοὺς πάντας ἐλεήσῃ' (rp:Rom.11.32) (finite subjunctive, rom_parsing.v1.jsonl line 5195 (rp:Rom.11.32:11, parse_code V-AAS-3S, tier REPORTED)); far side 11:33 opens on the interjection 'Ὦ βάθος' (rp:Rom.11.33) with no connective (rom_parsing.v1.jsonl line 5196 (rp:Rom.11.33:0, parse_code INJ, tier REPORTED)). Closing edge 11:36/12:1: 11:36 ends 'Ἀμήν' (rp:Rom.11.36) after the doxology clause 'αὐτῷ ἡ δόξα εἰς τοὺς αἰῶνας' (rp:Rom.11.36); 12:1 opens 'Παρακαλῶ οὖν ὑμᾶς, ἀδελφοί' (rp:Rom.12.1). The Greek bears both seams; the oun of 12:1 looks behind the doxology (see W7-002) and does not tie 12:1 into this row."
+    },
+    {
+     "step": "5 Marks",
+     "result": "pmarks_Rom.json bears every mark the row claims: RP pilcrow present at ['11:33']; RP pilcrow absent at no verse claimed; WEB paragraph start at ['11:33', '11:36']; each pilcrow claim is tiered EXTRACTED and said to inform only, each WEB start is said to drive nothing, and no sign site is argued as a reading"
+    },
+    {
+     "step": "6 The lexical layer",
+     "result": "11:33 word 0 is an interjection in both parsing schemes (rom_parsing.v1.jsonl line 5196 (rp:Rom.11.33:0, parse_code INJ, tier REPORTED); twin rom_parsing.v1.jsonl line 12336 (sbl:Rom.11.33:0, parse_code X---------, tier REPORTED)); 11:34 word 1 and 11:36 word 0 are conjunctions (rom_parsing.v1.jsonl line 5215 (rp:Rom.11.34:1, parse_code CONJ, tier REPORTED); rom_parsing.v1.jsonl line 5231 (rp:Rom.11.36:0, parse_code CONJ, tier REPORTED)), as the row's gar and hoti say; the spelling pair at 11:33 word 9 shares one lexeme key, the SBLGNT side by an INFERRED link (rom_lemma.v1.jsonl line 5205 (rp:Rom.11.33:9, lexeme_keys G0419, lemma tier REPORTED, strongs tier REPORTED); rom_lemma.v1.jsonl line 12345 (sbl:Rom.11.33:9, lexeme_keys G0419, lemma tier REPORTED, strongs tier INFERRED))."
+    },
+    {
+     "step": "7 Tiers on Greek claims",
+     "result": "11:33-11:36: the grammatical labels (exclamation, questions, grounding gar and hoti) stand at INFERRED; the pilcrow and the difference verse at 11:33 at EXTRACTED; the 11:33 slices at MEASURED 'by slicing'. One device claim at 11:36 is tiered EXTRACTED for a family membership the inventory does not record (finding L2-W7-004)."
+    }
+   ]
+  },
+  {
+   "row_id": "W7-002",
+   "checks": [
+    {
+     "step": "1 Splices",
+     "result": "11 Greek strings in the row's fields, each followed by its rp: or sbl: token; 11 of 11 are exact substrings of the cited verse line of Rom_rp.txt or Rom_sbl.txt (s04_analyze.py section 1); no Greek character stands outside such a quotation; span 12:1-12:2"
+    },
+    {
+     "step": "2 Witness differences",
+     "result": "difference verses in the span (pmarks rp_sbl_differences): ['12:2']; sign verses in the span (sbl_variant_sites): ['12:1', '12:2'], each listed in device_notes as a bare C:V; RP quotations at a difference verse whose skeleton does not stand word-bounded in the SBLGNT verse: 4 (at ['12:2']), each with an sbl: token for that verse in the row (s04_analyze.py sections 1-2). At 12:2 the row argues from the RP infinitives 'μὴ συσχηματίζεσθαι' (rp:Rom.12.2) and 'ἀλλὰ μεταμορφοῦσθαι' (rp:Rom.12.2), which SBLGNT does not print; it quotes the SBLGNT forms 'μὴ ⸀συσχηματίζεσθε' (sbl:Rom.12.2) and 'ἀλλὰ ⸀μεταμορφοῦσθε' (sbl:Rom.12.2) with their signs and states the unity of 12:1-2 on both readings. A third difference at 12:2 (the pronoun after word 11 of RP, absent in SBLGNT, a sign site) carries no argument and is not quoted. 12:1 is a sign site and not a difference verse, as the row says."
+    },
+    {
+     "step": "3 Numbering and zones",
+     "result": "span Rom.12.1-Rom.12.2 on the WEB face, 2 verses, inside P26; 6 distinct ref tokens, every one a verse of the book; the 2 sbl: tokens name verses SBLGNT prints (rom_lib.sbl_prints); nothing names 14:24-26 or 16:25"
+    },
+    {
+     "step": "4 The seam in Greek, from both sides",
+     "result": "Opening edge 11:36/12:1: near side 'Ἀμήν' (rp:Rom.11.36); far side 'Παρακαλῶ οὖν ὑμᾶς, ἀδελφοί' (rp:Rom.12.1), first-person verb, oun and a vocative. Tested first as a conclusion of the row before: the ground the appeal names, 'διὰ τῶν οἰκτιρμῶν τοῦ θεοῦ' (rp:Rom.12.1), reaches behind 11:33-36 to the mercy argument (RP has the verb of mercy at 11:32, 'ἐλεήσῃ' (rp:Rom.11.32)), so oun is a link to the argument as a whole and not a tie into the doxology row; the amen closes. The Greek bears the seam; the row names the closure and the formula and does not itself weigh the oun. Closing edge 12:2/12:3: 12:2 runs 'καὶ μὴ συσχηματίζεσθαι' (rp:Rom.12.2) and ends on the purpose phrase from 'εἰς τὸ δοκιμάζειν' (rp:Rom.12.2); 12:3 opens 'Λέγω γάρ' (rp:Rom.12.3), and gar tells against the seam, as the row says at medium_low."
+    },
+    {
+     "step": "5 Marks",
+     "result": "pmarks_Rom.json bears every mark the row claims: RP pilcrow present at ['12:3']; RP pilcrow absent at ['12:1']; WEB paragraph start at ['12:1', '12:3']; each pilcrow claim is tiered EXTRACTED and said to inform only, each WEB start is said to drive nothing, and no sign site is argued as a reading"
+    },
+    {
+     "step": "6 The lexical layer",
+     "result": "12:1 word 9 is an infinitive (rom_parsing.v1.jsonl line 5258 (rp:Rom.12.1:9, parse_code V-AAN, tier REPORTED)) and RP 12:2 words 2 and 7 are infinitives (rom_parsing.v1.jsonl line 5274 (rp:Rom.12.2:2, parse_code V-PMN, tier REPORTED); rom_parsing.v1.jsonl line 5279 (rp:Rom.12.2:7, parse_code V-PPN, tier REPORTED)), while the SBLGNT words at the same places are second-person plural imperatives (rom_parsing.v1.jsonl line 12414 (sbl:Rom.12.2:2, parse_code V-2PMD-P--, tier REPORTED); rom_parsing.v1.jsonl line 12419 (sbl:Rom.12.2:7, parse_code V-2PPD-P--, tier REPORTED)): the row's mood labels agree with the pinned parses. 12:1 word 1 is a conjunction (rom_parsing.v1.jsonl line 5250 (rp:Rom.12.1:1, parse_code CONJ, tier REPORTED)). The body lexeme the row counts at 12:1, 12:4 and 12:5: rom_concordance_by_lemma.v1.jsonl line 1531 (key G4983: book_occurrences rp count 13, sbl count 13 with link_tier INFERRED; in this part rp ['12:1', '12:4', '12:5'], sbl ['12:1', '12:4', '12:5']). The mercy noun of 12:1 stands once in the book: rom_concordance_by_lemma.v1.jsonl line 1526 (key G3628: book_occurrences rp count 1, sbl count 1 with link_tier INFERRED; in this part rp ['12:1'], sbl ['12:1'])."
+    },
+    {
+     "step": "7 Tiers on Greek claims",
+     "result": "12:1-12:2: the device claims at 12:1 are EXTRACTED from the inventory (appeal_parakalo_oun_hymas and adelphoi_any both list Rom.12.1); the SBLGNT readings at 12:2 are MEASURED 'by slicing' with the mood labels marked INFERRED in the same bracket; the dependence of the infinitives is INFERRED. No tier on a Greek claim in this row is stronger than its evidence."
+    }
+   ]
+  },
+  {
+   "row_id": "W7-003",
+   "checks": [
+    {
+     "step": "1 Splices",
+     "result": "9 Greek strings in the row's fields, each followed by its rp: or sbl: token; 9 of 9 are exact substrings of the cited verse line of Rom_rp.txt or Rom_sbl.txt (s04_analyze.py section 1); no Greek character stands outside such a quotation; span 12:3-12:8"
+    },
+    {
+     "step": "2 Witness differences",
+     "result": "difference verses in the span (pmarks rp_sbl_differences): ['12:4', '12:5']; sign verses in the span (sbl_variant_sites): ['12:4', '12:5'], each listed in device_notes as a bare C:V; RP quotations at a difference verse whose skeleton does not stand word-bounded in the SBLGNT verse: 2 (at ['12:4', '12:5']), each with an sbl: token for that verse in the row (s04_analyze.py sections 1-2). The row's interior argument at 12:4-12:5 rests on 'Καθάπερ γὰρ' (rp:Rom.12.4) and on the body and member lexemes, all printed by both witnesses; the order difference at 12:4 ('μέλη πολλὰ' (rp:Rom.12.4) against '⸂πολλὰ μέλη⸃' (sbl:Rom.12.4)) and the article at 12:5 ('ὁ δὲ' (rp:Rom.12.5) against '⸀τὸ δὲ' (sbl:Rom.12.5)) are disclosed and carry no seam."
+    },
+    {
+     "step": "3 Numbering and zones",
+     "result": "span Rom.12.3-Rom.12.8 on the WEB face, 6 verses, inside P26; 10 distinct ref tokens, every one a verse of the book; the 3 sbl: tokens name verses SBLGNT prints (rom_lib.sbl_prints); nothing names 14:24-26 or 16:25"
+    },
+    {
+     "step": "4 The seam in Greek, from both sides",
+     "result": "Opening edge 12:2/12:3: near side the purpose phrase of 12:2; far side 'Λέγω γάρ' (rp:Rom.12.3): gar tells against the seam, and the row says so. Closing edge 12:8/12:9: 12:8 ends the list on 'ὁ ἐλεῶν, ἐν ἱλαρότητι' (rp:Rom.12.8), the fourth article-and-participle item of the verse; 12:9 opens 'Ἡ ἀγάπη ἀνυπόκριτος' (rp:Rom.12.9), a nominal clause with no connective and no verb. The Greek bears the parent seam. Inside the row, 12:6 opens 'Ἔχοντες δὲ χαρίσματα' (rp:Rom.12.6) with no finite verb through 12:8 (finding L2-W7-007 on how the row uses that fact)."
+    },
+    {
+     "step": "5 Marks",
+     "result": "pmarks_Rom.json bears every mark the row claims: RP pilcrow present at ['12:3']; RP pilcrow absent at no verse claimed; WEB paragraph start at no verse claimed; each pilcrow claim is tiered EXTRACTED and said to inform only, each WEB start is said to drive nothing, and no sign site is argued as a reading"
+    },
+    {
+     "step": "6 The lexical layer",
+     "result": "12:3 word 1 and 12:4 word 1 are conjunctions (rom_parsing.v1.jsonl line 5301 (rp:Rom.12.3:1, parse_code CONJ, tier REPORTED); rom_parsing.v1.jsonl line 5332 (rp:Rom.12.4:1, parse_code CONJ, tier REPORTED)); 12:6 word 0 is a nominative plural participle in both schemes (rom_parsing.v1.jsonl line 5362 (rp:Rom.12.6:0, parse_code V-PAP-NPM, tier REPORTED); twin rom_parsing.v1.jsonl line 12501 (sbl:Rom.12.6:0, parse_code V--PAPNPM-, tier REPORTED)). Word links the row counts: member lexeme rom_concordance_by_lemma.v1.jsonl line 1564 (key G3196: book_occurrences rp count 10, sbl count 10 with link_tier INFERRED; in this part rp ['12:4', '12:4', '12:5'], sbl ['12:4', '12:4', '12:5']); grace lexeme at 12:3 and 12:6 rom_concordance_by_lemma.v1.jsonl line 1559 (key G5485: book_occurrences rp count 25, sbl count 25 with link_tier INFERRED; in this part rp ['12:3', '12:6'], sbl ['12:3', '12:6']); body lexeme rom_concordance_by_lemma.v1.jsonl line 1531 (key G4983: book_occurrences rp count 13, sbl count 13 with link_tier INFERRED; in this part rp ['12:1', '12:4', '12:5'], sbl ['12:1', '12:4', '12:5'])."
+    },
+    {
+     "step": "7 Tiers on Greek claims",
+     "result": "12:3-12:8: the stem counts are MEASURED with the sweep named ('this lane's stem sweep') and agree with the lexeme keys; the participle and no-finite-verb labels at 12:6 are INFERRED, with the note that no morphology layer was staged when the row was written; the parakalo_any substring-only hit at 12:8 is EXTRACTED and stands in the inventory (substring_only_verses holds Rom.12.8 for both witnesses)."
+    }
+   ]
+  },
+  {
+   "row_id": "W7-004",
+   "checks": [
+    {
+     "step": "1 Splices",
+     "result": "6 Greek strings in the row's fields, each followed by its rp: or sbl: token; 6 of 6 are exact substrings of the cited verse line of Rom_rp.txt or Rom_sbl.txt (s04_analyze.py section 1); no Greek character stands outside such a quotation; span 12:9-12:13"
+    },
+    {
+     "step": "2 Witness differences",
+     "result": "difference verses in the span (pmarks rp_sbl_differences): none; sign verses in the span (sbl_variant_sites): none, each listed in device_notes as a bare C:V; RP quotations at a difference verse whose skeleton does not stand word-bounded in the SBLGNT verse: 2 (at ['12:14']), each with an sbl: token for that verse in the row (s04_analyze.py sections 1-2). No verse of 12:9-12:13 is a difference verse or a sign site. The row's far-side quotation at 12:14, 'Εὐλογεῖτε τοὺς διώκοντας ὑμᾶς' (rp:Rom.12.14), ends on a pronoun SBLGNT lacks ('εὐλογεῖτε τοὺς ⸀διώκοντας' (sbl:Rom.12.14)); the row discloses that and the catchword it argues, the participle at word 2, stands in both."
+    },
+    {
+     "step": "3 Numbering and zones",
+     "result": "span Rom.12.9-Rom.12.13 on the WEB face, 5 verses, inside P27; 6 distinct ref tokens, every one a verse of the book; the 1 sbl: tokens name verses SBLGNT prints (rom_lib.sbl_prints); nothing names 14:24-26 or 16:25"
+    },
+    {
+     "step": "4 The seam in Greek, from both sides",
+     "result": "Opening edge 12:8/12:9: near side the list of gifts ends; far side 'Ἡ ἀγάπη ἀνυπόκριτος' (rp:Rom.12.9), asyndetic and verbless, then nominative participles. The Greek bears the parent seam. Closing edge 12:13/12:14: near side 'τὴν φιλοξενίαν διώκοντες' (rp:Rom.12.13), a participle clause headed by an accusative, not a dative (finding L2-W7-003); far side 'Εὐλογεῖτε τοὺς διώκοντας' (rp:Rom.12.14), a finite imperative. The change from nominative participles to finite imperatives bears the seam; the shared lexeme at 12:13 word 7 and 12:14 word 2 tells against it, as the row says. 12:14 and 12:15 do carry participles, in oblique cases (finding L2-W7-001)."
+    },
+    {
+     "step": "5 Marks",
+     "result": "pmarks_Rom.json bears every mark the row claims: RP pilcrow present at no verse claimed; RP pilcrow absent at ['12:9']; WEB paragraph start at no verse claimed; each pilcrow claim is tiered EXTRACTED and said to inform only, each WEB start is said to drive nothing, and no sign site is argued as a reading"
+    },
+    {
+     "step": "6 The lexical layer",
+     "result": "s04_analyze.py section 5: every verse of 12:9-12:13 has nominative plural participles and no finite verb, in both witnesses (for example rom_parsing.v1.jsonl line 5411 (rp:Rom.12.9:3, parse_code V-PAP-NPM, tier REPORTED); rom_parsing.v1.jsonl line 5452 (rp:Rom.12.13:7, parse_code V-PAP-NPM, tier REPORTED)); 12:10-12:13 each open on a dative article (rom_parsing.v1.jsonl line 5417 (rp:Rom.12.10:0, parse_code T-DSF, tier REPORTED); rom_parsing.v1.jsonl line 5445 (rp:Rom.12.13:0, parse_code T-DPF, tier REPORTED)). 12:14 word 0 is a second-person plural imperative (rom_parsing.v1.jsonl line 5453 (rp:Rom.12.14:0, parse_code V-PAM-2P, tier REPORTED); twin rom_parsing.v1.jsonl line 12592 (sbl:Rom.12.14:0, parse_code V-2PAD-P--, tier REPORTED)). The catchword: rom_lemma.v1.jsonl line 5452 (rp:Rom.12.13:7, lexeme_keys G1377, lemma tier REPORTED, strongs tier REPORTED); rom_lemma.v1.jsonl line 5455 (rp:Rom.12.14:2, lexeme_keys G1377, lemma tier REPORTED, strongs tier REPORTED); rom_concordance_by_lemma.v1.jsonl line 1606 (key G1377: book_occurrences rp count 5, sbl count 5 with link_tier INFERRED; in this part rp ['12:13', '12:14'], sbl ['12:13', '12:14']). The good lexeme at 12:9 and 12:21: rom_concordance_by_lemma.v1.jsonl line 1532 (key G0018: book_occurrences rp count 21, sbl count 21 with link_tier INFERRED; in this part rp ['12:2', '12:9', '12:21', '13:3', '13:3', '13:4'], sbl ['12:2', '12:9', '12:21', '13:3', '13:3', '13:4'])."
+    },
+    {
+     "step": "7 Tiers on Greek claims",
+     "result": "12:9-12:14: the ending sweep is MEASURED with its form labels marked INFERRED in the bracket; two MEASURED statements go beyond the bytes: 'no participle ending' at 12:14-12:15 (finding L2-W7-001, DEFECT) and 'the last of the dative-headed run' for the accusative-headed clause of 12:13 (finding L2-W7-003, CONCERN). In strongest_rejected_alternative one claim on the good stem of 12:9 and 12:21 carries two tier words side by side, MEASURED then INFERRED; the stem count is the measured part (recorded here, no finding)."
+    }
+   ]
+  },
+  {
+   "row_id": "W7-005",
+   "checks": [
+    {
+     "step": "1 Splices",
+     "result": "8 Greek strings in the row's fields, each followed by its rp: or sbl: token; 8 of 8 are exact substrings of the cited verse line of Rom_rp.txt or Rom_sbl.txt (s04_analyze.py section 1); no Greek character stands outside such a quotation; span 12:14-12:16"
+    },
+    {
+     "step": "2 Witness differences",
+     "result": "difference verses in the span (pmarks rp_sbl_differences): ['12:14', '12:15']; sign verses in the span (sbl_variant_sites): ['12:14', '12:15'], each listed in device_notes as a bare C:V; RP quotations at a difference verse whose skeleton does not stand word-bounded in the SBLGNT verse: 3 (at ['12:14', '12:15']), each with an sbl: token for that verse in the row (s04_analyze.py sections 1-2). The row's onset quotation 'Εὐλογεῖτε τοὺς διώκοντας ὑμᾶς' (rp:Rom.12.14) ends on the pronoun SBLGNT lacks and its 12:15 quotation 'Χαίρειν μετὰ χαιρόντων, καὶ κλαίειν' (rp:Rom.12.15) holds a kai SBLGNT lacks ('χαίρειν μετὰ ⸀χαιρόντων, κλαίειν' (sbl:Rom.12.15)); both are disclosed, and the imperative, the infinitives and the catchword it argues from stand in both witnesses."
+    },
+    {
+     "step": "3 Numbering and zones",
+     "result": "span Rom.12.14-Rom.12.16 on the WEB face, 3 verses, inside P27; 7 distinct ref tokens, every one a verse of the book; the 3 sbl: tokens name verses SBLGNT prints (rom_lib.sbl_prints); nothing names 14:24-26 or 16:25"
+    },
+    {
+     "step": "4 The seam in Greek, from both sides",
+     "result": "Opening edge 12:13/12:14: as under W7-004; the finite imperative 'Εὐλογεῖτε' (rp:Rom.12.14) bears it and the shared lexeme tells against it. Closing edge 12:16/12:17: near side 12:16 ends 'Μὴ γίνεσθε φρόνιμοι παρ’ ἑαυτοῖς' (rp:Rom.12.16), a finite imperative after three nominative participles; far side 12:17 opens 'Μηδενὶ κακὸν ἀντὶ κακοῦ ἀποδιδόντες' (rp:Rom.12.17), asyndetic, with a nominative participle again. Form does not mark this seam; it rests on the lexeme that first stands at 12:17 in this parent and returns at 12:21. The Greek is neutral to weakly against; the row says so and holds low."
+    },
+    {
+     "step": "5 Marks",
+     "result": "pmarks_Rom.json bears every mark the row claims: RP pilcrow present at no verse claimed; RP pilcrow absent at ['12:14']; WEB paragraph start at ['12:14']; each pilcrow claim is tiered EXTRACTED and said to inform only, each WEB start is said to drive nothing, and no sign site is argued as a reading"
+    },
+    {
+     "step": "6 The lexical layer",
+     "result": "12:14 words 0, 4 and 7 are second-person plural imperatives and 12:15 words 0 and 4 are infinitives in both schemes (rom_parsing.v1.jsonl line 5453 (rp:Rom.12.14:0, parse_code V-PAM-2P, tier REPORTED); rom_parsing.v1.jsonl line 5457 (rp:Rom.12.14:4, parse_code V-PAM-2P, tier REPORTED); rom_parsing.v1.jsonl line 5460 (rp:Rom.12.14:7, parse_code V-PNM-2P, tier REPORTED); rom_parsing.v1.jsonl line 5461 (rp:Rom.12.15:0, parse_code V-PAN, tier REPORTED); twin rom_parsing.v1.jsonl line 12599 (sbl:Rom.12.15:0, parse_code V--PAN----, tier REPORTED)); 12:16 word 14 is an imperative (rom_parsing.v1.jsonl line 5482 (rp:Rom.12.16:14, parse_code V-PNM-2P, tier REPORTED)) and words 4, 8 and 12 nominative participles (rom_parsing.v1.jsonl line 5472 (rp:Rom.12.16:4, parse_code V-PAP-NPM, tier REPORTED)). The evil lexeme: rom_concordance_by_lemma.v1.jsonl line 1623 (key G2556: book_occurrences rp count 16, sbl count 15 with link_tier INFERRED; in this part rp ['12:17', '12:17', '12:21', '12:21', '13:3', '13:4', '13:4', '13:10'], sbl ['12:17', '12:17', '12:21', '12:21', '13:3', '13:4', '13:4', '13:10']), with no hit in 12:9-12:16, so 'nowhere earlier in P27' holds on the lexeme keys of both witnesses; it stands at 12:17 and 12:21 and not at 12:18-12:20."
+    },
+    {
+     "step": "7 Tiers on Greek claims",
+     "result": "12:14-12:17: the mood labels ride on 'MEASURED [ending sweep, labels INFERRED]' in the rationale; the SBLGNT readings at 12:14 and 12:15 are MEASURED 'by slicing'. The signal 'no participle endings 12:14-12:15 (MEASURED)' is contradicted by the bytes of both verses (finding L2-W7-002, DEFECT)."
+    }
+   ]
+  },
+  {
+   "row_id": "W7-006",
+   "checks": [
+    {
+     "step": "1 Splices",
+     "result": "10 Greek strings in the row's fields, each followed by its rp: or sbl: token; 10 of 10 are exact substrings of the cited verse line of Rom_rp.txt or Rom_sbl.txt (s04_analyze.py section 1); no Greek character stands outside such a quotation; span 12:17-12:21"
+    },
+    {
+     "step": "2 Witness differences",
+     "result": "difference verses in the span (pmarks rp_sbl_differences): ['12:20']; sign verses in the span (sbl_variant_sites): ['12:20'], each listed in device_notes as a bare C:V; RP quotations at a difference verse whose skeleton does not stand word-bounded in the SBLGNT verse: 2 (at ['12:20']), each with an sbl: token for that verse in the row (s04_analyze.py sections 1-2). At 12:20 the row argues from the connective: RP 'Ἐὰν οὖν' (rp:Rom.12.20), SBLGNT '⸂ἀλλὰ ἐὰν⸃' (sbl:Rom.12.20) with its sign span, both quoted; 'a connective in both witnesses' holds (RP word 1 and SBLGNT word 0 are conjunctions). The far-side quotation at 13:1, a difference verse outside the span, uses only the opening clause 'Πᾶσα ψυχὴ ἐξουσίαις ὑπερεχούσαις ὑποτασσέσθω' (rp:Rom.13.1), which both witnesses print on the skeleton."
+    },
+    {
+     "step": "3 Numbering and zones",
+     "result": "span Rom.12.17-Rom.12.21 on the WEB face, 5 verses, inside P27; 6 distinct ref tokens, every one a verse of the book; the 1 sbl: tokens name verses SBLGNT prints (rom_lib.sbl_prints); nothing names 14:24-26 or 16:25"
+    },
+    {
+     "step": "4 The seam in Greek, from both sides",
+     "result": "Opening edge 12:16/12:17: the row gives the far side only (finding L2-W7-006); in Greek the near side is the finite imperative of 12:16 and the far side 'Μηδενὶ κακὸν ἀντὶ κακοῦ ἀποδιδόντες' (rp:Rom.12.17) with resumed participles, a seam the lexeme carries and form does not. Interior: 12:20 continues the citation of 12:19 with a connective in both witnesses and opens no row. Closing edge 12:21/13:1: 12:21 ends on two second-person singular imperatives, 'Μὴ νικῶ ὑπὸ τοῦ κακοῦ, ἀλλὰ νίκα ἐν τῷ ἀγαθῷ τὸ κακόν' (rp:Rom.12.21); 13:1 opens 'Πᾶσα ψυχὴ ἐξουσίαις ὑπερεχούσαις ὑποτασσέσθω' (rp:Rom.13.1), asyndetic, a third-person imperative on a new subject. The Greek bears the parent seam."
+    },
+    {
+     "step": "5 Marks",
+     "result": "pmarks_Rom.json bears every mark the row claims: RP pilcrow present at no verse claimed; RP pilcrow absent at ['12:17']; WEB paragraph start at ['12:21']; each pilcrow claim is tiered EXTRACTED and said to inform only, each WEB start is said to drive nothing, and no sign site is argued as a reading"
+    },
+    {
+     "step": "6 The lexical layer",
+     "result": "12:19 word 3 is a vocative plural in both schemes (rom_parsing.v1.jsonl line 5508 (rp:Rom.12.19:3, parse_code A-VPM, tier REPORTED); twin rom_parsing.v1.jsonl line 12645 (sbl:Rom.12.19:3, parse_code A-----VPM-, tier REPORTED)), outside the VOCATIVE family's verse list as the row says; 12:20 RP word 1 and SBLGNT word 0 are conjunctions (rom_parsing.v1.jsonl line 5523 (rp:Rom.12.20:1, parse_code CONJ, tier REPORTED); rom_parsing.v1.jsonl line 12659 (sbl:Rom.12.20:0, parse_code C---------, tier REPORTED)); 12:21 words 1 and 6 are second-person singular imperatives (rom_parsing.v1.jsonl line 5545 (rp:Rom.12.21:1, parse_code V-PPM-2S, tier REPORTED); rom_parsing.v1.jsonl line 5550 (rp:Rom.12.21:6, parse_code V-PAM-2S, tier REPORTED)); 13:1 word 4 is a third-person singular imperative in both schemes, whose voice labels differ between the schemes, which is not a disagreement (rom_parsing.v1.jsonl line 5560 (rp:Rom.13.1:4, parse_code V-PMM-3S, tier REPORTED); twin rom_parsing.v1.jsonl line 12697 (sbl:Rom.13.1:4, parse_code V-3PPD-S--, tier REPORTED)). The evil lexeme at 12:17 and 12:21: rom_concordance_by_lemma.v1.jsonl line 1623 (key G2556: book_occurrences rp count 16, sbl count 15 with link_tier INFERRED; in this part rp ['12:17', '12:17', '12:21', '12:21', '13:3', '13:4', '13:4', '13:10'], sbl ['12:17', '12:17', '12:21', '12:21', '13:3', '13:4', '13:4', '13:10']); the good lexeme at 12:9 and 12:21: rom_concordance_by_lemma.v1.jsonl line 1532 (key G0018: book_occurrences rp count 21, sbl count 21 with link_tier INFERRED; in this part rp ['12:2', '12:9', '12:21', '13:3', '13:3', '13:4'], sbl ['12:2', '12:9', '12:21', '13:3', '13:3', '13:4'])."
+    },
+    {
+     "step": "7 Tiers on Greek claims",
+     "result": "12:17-12:21: the CITATION claim at 12:19 is EXTRACTED and stands in the inventory (gegraptai_gar and legei_kyrios both list Rom.12.19; gegraptai_gar is the family member); the 12:20 readings are MEASURED 'by slicing' and what each connective does is INFERRED; the source of the quoted wording is UNAVAILABLE. No tier on a Greek claim in this row is stronger than its evidence."
+    }
+   ]
+  },
+  {
+   "row_id": "W7-007",
+   "checks": [
+    {
+     "step": "1 Splices",
+     "result": "13 Greek strings in the row's fields, each followed by its rp: or sbl: token; 13 of 13 are exact substrings of the cited verse line of Rom_rp.txt or Rom_sbl.txt (s04_analyze.py section 1); no Greek character stands outside such a quotation; span 13:1-13:7"
+    },
+    {
+     "step": "2 Witness differences",
+     "result": "difference verses in the span (pmarks rp_sbl_differences): ['13:1', '13:2', '13:3', '13:7']; sign verses in the span (sbl_variant_sites): ['13:1', '13:3', '13:7'], each listed in device_notes as a bare C:V; RP quotations at a difference verse whose skeleton does not stand word-bounded in the SBLGNT verse: 4 (at ['13:1', '13:2', '13:3', '13:7']), each with an sbl: token for that verse in the row (s04_analyze.py sections 1-2). 13:1: the onset rests on 'Πᾶσα ψυχὴ ἐξουσίαις ὑπερεχούσαις ὑποτασσέσθω' (rp:Rom.13.1), printed by both; the later difference (RP 'αἱ δὲ οὖσαι ἐξουσίαι ὑπὸ τοῦ θεοῦ' (rp:Rom.13.1), SBLGNT 'αἱ δὲ ⸀οὖσαι ⸀ὑπὸ θεοῦ' (sbl:Rom.13.1)) is disclosed. 13:2: 'Ὥστε' (rp:Rom.13.2) stands in both, and the spelling of the last word differs. 13:7: the row argues from the RP connective in 'Ἀπόδοτε οὖν πᾶσιν τὰς ὀφειλάς' (rp:Rom.13.7) and states that SBLGNT, '⸀ἀπόδοτε πᾶσι τὰς ὀφειλάς' (sbl:Rom.13.7), has none; 'marked by a connective in RP only' holds on the skeletons. 13:3: the case difference inside the sign spans is disclosed and carries no seam."
+    },
+    {
+     "step": "3 Numbering and zones",
+     "result": "span Rom.13.1-Rom.13.7 on the WEB face, 7 verses, inside P28; 12 distinct ref tokens, every one a verse of the book; the 5 sbl: tokens name verses SBLGNT prints (rom_lib.sbl_prints); nothing names 14:24-26 or 16:25"
+    },
+    {
+     "step": "4 The seam in Greek, from both sides",
+     "result": "Opening edge 12:21/13:1: near side the antithesis of 12:21; far side 'Πᾶσα ψυχὴ ἐξουσίαις ὑπερεχούσαις ὑποτασσέσθω' (rp:Rom.13.1), asyndetic, third-person imperative, new subject. The Greek bears the parent seam. Interior inferentials, each tested first as a conclusion: 'Ὥστε' (rp:Rom.13.2) at 13:2 draws the result of 13:1; 'Διὸ ἀνάγκη ὑποτάσσεσθαι' (rp:Rom.13.5) at 13:5 concludes 13:3-4; 'Διὰ τοῦτο γὰρ' (rp:Rom.13.6) at 13:6 is followed by gar and grounds 13:5 from the readers' practice, so none opens a row (13:6 is on the cal_no_onset list and 13:5 gives no closure). Closing edge 13:7/13:8: 13:7 opens 'Ἀπόδοτε οὖν' (rp:Rom.13.7) in RP, a conclusion; 13:8 opens 'Μηδενὶ μηδὲν ὀφείλετε' (rp:Rom.13.8), asyndetic; the debt noun of 13:7 and the debt verb of 13:8 are two lexemes of one stem, a link that tells against the seam, graded C; the row says so and holds medium."
+    },
+    {
+     "step": "5 Marks",
+     "result": "pmarks_Rom.json bears every mark the row claims: RP pilcrow present at ['13:8']; RP pilcrow absent at ['13:1']; WEB paragraph start at ['13:1']; each pilcrow claim is tiered EXTRACTED and said to inform only, each WEB start is said to drive nothing, and no sign site is argued as a reading"
+    },
+    {
+     "step": "6 The lexical layer",
+     "result": "13:2 word 0 and 13:5 word 0 are conjunctions (rom_parsing.v1.jsonl line 5578 (rp:Rom.13.2:0, parse_code CONJ, tier REPORTED); rom_parsing.v1.jsonl line 5651 (rp:Rom.13.5:0, parse_code CONJ, tier REPORTED)); 13:6 word 2 is a conjunction after the preposition and demonstrative (rom_parsing.v1.jsonl line 5666 (rp:Rom.13.6:2, parse_code CONJ, tier REPORTED)); 13:7 RP word 1 is a conjunction that has no SBLGNT counterpart (rom_parsing.v1.jsonl line 5679 (rp:Rom.13.7:1, parse_code CONJ, tier REPORTED)). The authority lexeme at 13:1, 13:2, 13:3: rom_concordance_by_lemma.v1.jsonl line 1650 (key G1849: book_occurrences rp count 6, sbl count 5 with link_tier INFERRED; in this part rp ['13:1', '13:1', '13:1', '13:2', '13:3'], sbl ['13:1', '13:1', '13:2', '13:3']) (RP prints it one more time than SBLGNT in the book, at 13:1). The subjection lexeme at 13:1 and 13:5: rom_concordance_by_lemma.v1.jsonl line 1653 (key G5293: book_occurrences rp count 6, sbl count 6 with link_tier INFERRED; in this part rp ['13:1', '13:5'], sbl ['13:1', '13:5']). The debt pair is two keys, not one: rom_concordance_by_lemma.v1.jsonl line 1679 (key G3782: book_occurrences rp count 1, sbl count 1 with link_tier INFERRED; in this part rp ['13:7'], sbl ['13:7']); rom_concordance_by_lemma.v1.jsonl line 1684 (key G3784: book_occurrences rp count 3, sbl count 3 with link_tier INFERRED; in this part rp ['13:8'], sbl ['13:8'])."
+    },
+    {
+     "step": "7 Tiers on Greek claims",
+     "result": "13:1-13:8: stem counts are MEASURED with the sweep named and agree with the lexeme keys ('debt stem' is a stem claim over two lexemes, correctly not called one word); the INFERENTIAL claim at 13:6 is EXTRACTED and stands in the inventory (dia_touto lists Rom.13.6); the C grade and the C10 cap are EXTRACTED from the strategy; the reading of each inferential is INFERRED. No tier on a Greek claim in this row is stronger than its evidence."
+    }
+   ]
+  },
+  {
+   "row_id": "W7-008",
+   "checks": [
+    {
+     "step": "1 Splices",
+     "result": "8 Greek strings in the row's fields, each followed by its rp: or sbl: token; 8 of 8 are exact substrings of the cited verse line of Rom_rp.txt or Rom_sbl.txt (s04_analyze.py section 1); no Greek character stands outside such a quotation; span 13:8-13:10"
+    },
+    {
+     "step": "2 Witness differences",
+     "result": "difference verses in the span (pmarks rp_sbl_differences): ['13:8', '13:9']; sign verses in the span (sbl_variant_sites): ['13:8', '13:9'], each listed in device_notes as a bare C:V; RP quotations at a difference verse whose skeleton does not stand word-bounded in the SBLGNT verse: 2 (at ['13:8', '13:9']), each with an sbl: token for that verse in the row (s04_analyze.py sections 1-2). 13:8: the onset 'Μηδενὶ μηδὲν ὀφείλετε' (rp:Rom.13.8) and the law-and-fulfilling words at the verse end stand in both witnesses; the order difference inside the sign span (RP 'τὸ ἀγαπᾷν ἀλλήλους' (rp:Rom.13.8), SBLGNT 'τὸ ⸂ἀλλήλους ἀγαπᾶν⸃' (sbl:Rom.13.8)) is disclosed. 13:9: the summary 'Ἀγαπήσεις τὸν πλησίον' (rp:Rom.13.9) stands in both; the order difference before the verb is disclosed. 13:10 is no difference verse, and the far-side opening of 13:11, 'Καὶ τοῦτο, εἰδότες' (rp:Rom.13.11), stands in both on the skeleton."
+    },
+    {
+     "step": "3 Numbering and zones",
+     "result": "span Rom.13.8-Rom.13.10 on the WEB face, 3 verses, inside P29; 7 distinct ref tokens, every one a verse of the book; the 3 sbl: tokens name verses SBLGNT prints (rom_lib.sbl_prints); nothing names 14:24-26 or 16:25"
+    },
+    {
+     "step": "4 The seam in Greek, from both sides",
+     "result": "Opening edge 13:7/13:8: as under W7-007; the asyndetic prohibition 'Μηδενὶ μηδὲν ὀφείλετε' (rp:Rom.13.8) bears it, the stem link tells against it, grade C. Closing edge 13:10/13:11: 13:10 ends 'πλήρωμα οὖν νόμου ἡ ἀγάπη' (rp:Rom.13.10), where oun concludes 13:8-10 and the law and fulfilment words answer 13:8, a closure; 13:11 opens 'Καὶ τοῦτο, εἰδότες' (rp:Rom.13.11), a conjunction and a neuter demonstrative with a participle and no finite verb before the hoti clause, which points back. The Greek closes 13:10 and ties 13:11 backward; the row records both and holds medium_low."
+    },
+    {
+     "step": "5 Marks",
+     "result": "pmarks_Rom.json bears every mark the row claims: RP pilcrow present at ['13:8', '13:11']; RP pilcrow absent at no verse claimed; WEB paragraph start at ['13:8']; WEB footnote verse ['13:9']; each pilcrow claim is tiered EXTRACTED and said to inform only, each WEB start is said to drive nothing, and no sign site is argued as a reading"
+    },
+    {
+     "step": "6 The lexical layer",
+     "result": "13:8 word 2 is a second-person plural imperative in both schemes (rom_parsing.v1.jsonl line 5705 (rp:Rom.13.8:2, parse_code V-PAM-2P, tier REPORTED); twin rom_parsing.v1.jsonl line 12839 (sbl:Rom.13.8:2, parse_code V-2PAD-P--, tier REPORTED)); 13:10 word 8 is a conjunction (rom_parsing.v1.jsonl line 5754 (rp:Rom.13.10:8, parse_code CONJ, tier REPORTED)); 13:11 word 1 is a neuter accusative demonstrative and word 2 a participle (rom_parsing.v1.jsonl line 5759 (rp:Rom.13.11:1, parse_code D-ASN, tier REPORTED); rom_parsing.v1.jsonl line 5760 (rp:Rom.13.11:2, parse_code V-RAP-NPM, tier REPORTED)). The inclusio words: law lexeme at 13:8 and 13:10 rom_concordance_by_lemma.v1.jsonl line 1683 (key G3551: book_occurrences rp count 75, sbl count 74 with link_tier INFERRED; in this part rp ['13:8', '13:10'], sbl ['13:8', '13:10']); the verb of fulfilling at 13:8 rom_concordance_by_lemma.v1.jsonl line 1685 (key G4137: book_occurrences rp count 6, sbl count 6 with link_tier INFERRED; in this part rp ['13:8'], sbl ['13:8']) and the noun at 13:10 rom_concordance_by_lemma.v1.jsonl line 1697 (key G4138: book_occurrences rp count 4, sbl count 4 with link_tier INFERRED; in this part rp ['13:10'], sbl ['13:10']), two lexemes of one stem, as the row's wording has it."
+    },
+    {
+     "step": "7 Tiers on Greek claims",
+     "result": "13:8-13:11: the citation form at 13:9 is tiered REPORTED from the strategy's sweep list (strategy section 2 lists 13:9 among the forms the families do not carry), not raised; the SBLGNT readings are MEASURED 'by slicing'; the inclusio and the backward reference of kai touto are INFERRED; the commandment sources are UNAVAILABLE. No tier on a Greek claim in this row is stronger than its evidence."
+    }
+   ]
+  },
+  {
+   "row_id": "W7-009",
+   "checks": [
+    {
+     "step": "1 Splices",
+     "result": "12 Greek strings in the row's fields, each followed by its rp: or sbl: token; 12 of 12 are exact substrings of the cited verse line of Rom_rp.txt or Rom_sbl.txt (s04_analyze.py section 1); no Greek character stands outside such a quotation; span 13:11-13:14"
+    },
+    {
+     "step": "2 Witness differences",
+     "result": "difference verses in the span (pmarks rp_sbl_differences): ['13:11', '13:12', '13:14']; sign verses in the span (sbl_variant_sites): ['13:11', '13:12'], each listed in device_notes as a bare C:V; RP quotations at a difference verse whose skeleton does not stand word-bounded in the SBLGNT verse: 4 (at ['13:11', '13:12', '13:14']), each with an sbl: token for that verse in the row (s04_analyze.py sections 1-2). 13:11: the onset 'Καὶ τοῦτο, εἰδότες' (rp:Rom.13.11) stands in both; the pronoun and order difference (RP 'ὥρα ἡμᾶς ἤδη' (rp:Rom.13.11), SBLGNT 'ὥρα ⸂ἤδη ὑμᾶς⸃' (sbl:Rom.13.11)) is disclosed. 13:12: RP 'ἀποθώμεθα οὖν' (rp:Rom.13.12) and SBLGNT '⸀ἀποβαλώμεθα οὖν' (sbl:Rom.13.12) are different verbs, both quoted; the second difference (RP 'καὶ ἐνδυσώμεθα' (rp:Rom.13.12), SBLGNT '⸂ἐνδυσώμεθα δὲ⸃' (sbl:Rom.13.12)) is disclosed in device_notes; the clothing verb the close argues from stands in both. 13:14: RP 'Ἀλλ’ ἐνδύσασθε' (rp:Rom.13.14) and SBLGNT 'ἀλλὰ ἐνδύσασθε' (sbl:Rom.13.14) differ by the elision only."
+    },
+    {
+     "step": "3 Numbering and zones",
+     "result": "span Rom.13.11-Rom.13.14 on the WEB face, 4 verses, inside P29; 10 distinct ref tokens, every one a verse of the book; the 4 sbl: tokens name verses SBLGNT prints (rom_lib.sbl_prints); nothing names 14:24-26 or 16:25"
+    },
+    {
+     "step": "4 The seam in Greek, from both sides",
+     "result": "Opening edge 13:10/13:11: as under W7-008; the closure of 13:10 bears it and 'Καὶ τοῦτο' (rp:Rom.13.11) tells against it. Closing edge 13:14/14:1: 13:14 turns from the first-person plural subjunctives of 13:12-13 to a second-person plural imperative, 'Ἀλλ’ ἐνδύσασθε' (rp:Rom.13.14), whose verb answers the clothing verb of 13:12; 14:1 opens 'Τὸν δὲ ἀσθενοῦντα' (rp:Rom.14.1), a new object with de and its own imperative. The Greek bears the parent and part seam, and the carried row W8-001 reads the same two sides."
+    },
+    {
+     "step": "5 Marks",
+     "result": "pmarks_Rom.json bears every mark the row claims: RP pilcrow present at ['13:11']; RP pilcrow absent at no verse claimed; WEB paragraph start at ['13:11']; each pilcrow claim is tiered EXTRACTED and said to inform only, each WEB start is said to drive nothing, and no sign site is argued as a reading"
+    },
+    {
+     "step": "6 The lexical layer",
+     "result": "13:12 RP word 7 and the SBLGNT word at that place are first-person plural subjunctives of two lexemes (rom_parsing.v1.jsonl line 5786 (rp:Rom.13.12:7, parse_code V-2AMS-1P, tier REPORTED), rom_lemma.v1.jsonl line 5786 (rp:Rom.13.12:7, lexeme_keys G0659, lemma tier REPORTED, strongs tier REPORTED); rom_parsing.v1.jsonl line 12920 (sbl:Rom.13.12:7, parse_code V-1AMS-P--, tier REPORTED), rom_lemma.v1.jsonl line 12920 (sbl:Rom.13.12:7, lexeme_keys G0577, lemma tier REPORTED, strongs tier INFERRED)); 13:13 word 4 is a first-person plural subjunctive (rom_parsing.v1.jsonl line 5802 (rp:Rom.13.13:4, parse_code V-AAS-1P, tier REPORTED)); 13:14 word 1 is a second-person plural imperative in both schemes (rom_parsing.v1.jsonl line 5816 (rp:Rom.13.14:1, parse_code V-AMM-2P, tier REPORTED); twin rom_parsing.v1.jsonl line 12950 (sbl:Rom.13.14:1, parse_code V-2AMD-P--, tier REPORTED)); 14:1 word 1 is a conjunction (rom_parsing.v1.jsonl line 5830 (rp:Rom.14.1:1, parse_code CONJ, tier REPORTED)). The clothing lexeme at 13:12 and 13:14, its only two places in the book: rom_concordance_by_lemma.v1.jsonl line 1712 (key G1746: book_occurrences rp count 2, sbl count 2 with link_tier INFERRED; in this part rp ['13:12', '13:14'], sbl ['13:12', '13:14']). The day lexeme at 13:12 and 13:13: rom_concordance_by_lemma.v1.jsonl line 1713 (key G2250: book_occurrences rp count 12, sbl count 11 with link_tier INFERRED; in this part rp ['13:12', '13:13'], sbl ['13:12', '13:13'])."
+    },
+    {
+     "step": "7 Tiers on Greek claims",
+     "result": "13:11-13:14: stem counts are MEASURED and agree with the lexeme keys in both witnesses; the SBLGNT readings are MEASURED 'by slicing'. One grammatical label at 13:12 ('first-person plural hortatory') stands under the tier word EXTRACTED with no source line, where section 8 rule 8 gives INFERRED (finding L2-W7-005, CONCERN)."
+    }
+   ]
+  }
+ ],
+ "target_answers": [
+  {
+   "target": "9-11 (9:5 punctuation; 9:6-29; 10:5-8; 11:25-27; 11:33-36)",
+   "rows": [
+    "W7-001"
+   ],
+   "follows_disposition": true,
+   "evidence": [
+    "Only the 11:33-36 clause of this target lies in part W7. W7-001 spans Rom.11.33-Rom.11.36, parent_collection P25, unit_type doxology, and ends on the amen: Rom_rp.txt Rom.11.36 last word 'Ἀμήν' (rp:Rom.11.36) (inventory key amen, family doxology_amen, lists Rom.11.36).",
+    "The quotations at 11:34-35 are handled as the disposition says: the row states that the two questions carry no citation formula (no CITATION family pair in 11:33-36; CITATION_PAIRS in this part holds only [12, 19]) and that their sources are not staged (UNAVAILABLE). It adjudicates nothing.",
+    "The disposition's expected medium_low sites (9:33/10:1, the 11:11-24 rows) are outside this part; W7-001 holds high, and its opening seam is graded B and its closing seam (P26's opening) A in strategy section 5."
+   ]
+  },
+  {
+   "target": "12:1-15:13 (13:1-7; 14:1-15:13)",
+   "rows": [
+    "W7-002",
+    "W7-003",
+    "W7-004",
+    "W7-005",
+    "W7-006",
+    "W7-007",
+    "W7-008",
+    "W7-009"
+   ],
+   "follows_disposition": true,
+   "evidence": [
+    "13:1-7 is one row inside its own parent: W7-007 spans Rom.13.1-Rom.13.7, parent_collection P28; its onset is the asyndetic third-person imperative on a new subject, 'Πᾶσα ψυχὴ ἐξουσίαις ὑπερεχούσαις ὑποτασσέσθω' (rp:Rom.13.1); 13:1 is a difference verse and the row discloses the SBLGNT reading; the interpolation theory and the political-theological reception are named in device_notes as metadata, reported and not adjudicated, and move no seam.",
+    "The expected medium_low at the rival seams is met: at 12:2/12:3, W7-002 and W7-003 both hold medium_low and name the gar of 'Λέγω γάρ' (rp:Rom.12.3) as evidence against; at 13:10/13:11, W7-008 and W7-009 both hold medium_low and name 'Καὶ τοῦτο' (rp:Rom.13.11) as a backward link.",
+    "No row of the part crosses a parent seam (check_tiling GREEN, 39 of 39 verses; part validator GREEN with no problem). The 14:1-15:13 clauses of the target (P30-P33, the doxology placement, 15:7, the 15:9-12 catena) lie outside part W7; at the shared edge 13:14/14:1 W7-009 and the carried row W8-001 give the same two sides.",
+    "Findings L2-W7-001 to L2-W7-007 touch statements inside these rows (two byte defects on participles at 12:14-12:15, three tier concerns, two row concerns); none shows a row departing from this disposition."
+   ]
+  }
+ ],
+ "lexical_lines_cited": [
+  {
+   "output": "../lexical_substrate/derived/Rom/review_products/rom_parsing.v1.jsonl",
+   "line": 5455,
+   "used_for": "L2-W7-001"
+  },
+  {
+   "output": "../lexical_substrate/derived/Rom/review_products/rom_parsing.v1.jsonl",
+   "line": 12594,
+   "used_for": "L2-W7-001"
+  },
+  {
+   "output": "../lexical_substrate/derived/Rom/review_products/rom_parsing.v1.jsonl",
+   "line": 5463,
+   "used_for": "L2-W7-001"
+  },
+  {
+   "output": "../lexical_substrate/derived/Rom/review_products/rom_parsing.v1.jsonl",
+   "line": 5467,
+   "used_for": "L2-W7-001"
+  },
+  {
+   "output": "../lexical_substrate/derived/Rom/review_products/rom_parsing.v1.jsonl",
+   "line": 12601,
+   "used_for": "L2-W7-001"
+  },
+  {
+   "output": "../lexical_substrate/derived/Rom/review_products/rom_parsing.v1.jsonl",
+   "line": 12604,
+   "used_for": "L2-W7-001"
+  },
+  {
+   "output": "../lexical_substrate/derived/Rom/review_products/rom_parsing.v1.jsonl",
+   "line": 5455,
+   "used_for": "L2-W7-002"
+  },
+  {
+   "output": "../lexical_substrate/derived/Rom/review_products/rom_parsing.v1.jsonl",
+   "line": 5463,
+   "used_for": "L2-W7-002"
+  },
+  {
+   "output": "../lexical_substrate/derived/Rom/review_products/rom_parsing.v1.jsonl",
+   "line": 5467,
+   "used_for": "L2-W7-002"
+  },
+  {
+   "output": "../lexical_substrate/derived/Rom/review_products/rom_parsing.v1.jsonl",
+   "line": 5450,
+   "used_for": "L2-W7-003"
+  },
+  {
+   "output": "../lexical_substrate/derived/Rom/review_products/rom_parsing.v1.jsonl",
+   "line": 12589,
+   "used_for": "L2-W7-003"
+  },
+  {
+   "output": "../lexical_substrate/derived/Rom/review_products/rom_parsing.v1.jsonl",
+   "line": 5786,
+   "used_for": "L2-W7-005"
+  },
+  {
+   "output": "../lexical_substrate/derived/Rom/review_products/rom_parsing.v1.jsonl",
+   "line": 12920,
+   "used_for": "L2-W7-005"
+  },
+  {
+   "output": "../lexical_substrate/derived/Rom/review_products/rom_lemma.v1.jsonl",
+   "line": 12920,
+   "used_for": "L2-W7-005"
+  },
+  {
+   "output": "../lexical_substrate/derived/Rom/review_products/rom_parsing.v1.jsonl",
+   "line": 5482,
+   "used_for": "L2-W7-006"
+  },
+  {
+   "output": "../lexical_substrate/derived/Rom/review_products/rom_parsing.v1.jsonl",
+   "line": 12619,
+   "used_for": "L2-W7-006"
+  },
+  {
+   "output": "../lexical_substrate/derived/Rom/review_products/rom_parsing.v1.jsonl",
+   "line": 5472,
+   "used_for": "L2-W7-006"
+  },
+  {
+   "output": "../lexical_substrate/derived/Rom/review_products/rom_parsing.v1.jsonl",
+   "line": 5476,
+   "used_for": "L2-W7-006"
+  },
+  {
+   "output": "../lexical_substrate/derived/Rom/review_products/rom_parsing.v1.jsonl",
+   "line": 5480,
+   "used_for": "L2-W7-006"
+  },
+  {
+   "output": "../lexical_substrate/derived/Rom/review_products/rom_parsing.v1.jsonl",
+   "line": 5490,
+   "used_for": "L2-W7-006"
+  },
+  {
+   "output": "../lexical_substrate/derived/Rom/review_products/rom_concordance_by_lemma.v1.jsonl",
+   "line": 1623,
+   "used_for": "L2-W7-006"
+  },
+  {
+   "output": "../lexical_substrate/derived/Rom/review_products/rom_parsing.v1.jsonl",
+   "line": 5362,
+   "used_for": "L2-W7-007"
+  },
+  {
+   "output": "../lexical_substrate/derived/Rom/review_products/rom_parsing.v1.jsonl",
+   "line": 12501,
+   "used_for": "L2-W7-007"
+  },
+  {
+   "output": "../lexical_substrate/derived/Rom/review_products/rom_parsing.v1.jsonl",
+   "line": 5363,
+   "used_for": "L2-W7-007"
+  },
+  {
+   "output": "../lexical_substrate/derived/Rom/review_products/rom_parsing.v1.jsonl",
+   "line": 5411,
+   "used_for": "L2-W7-007"
+  },
+  {
+   "output": "../lexical_substrate/derived/Rom/review_products/rom_parsing.v1.jsonl",
+   "line": 5195,
+   "used_for": "W7-001 checks"
+  },
+  {
+   "output": "../lexical_substrate/derived/Rom/review_products/rom_parsing.v1.jsonl",
+   "line": 5196,
+   "used_for": "W7-001 checks"
+  },
+  {
+   "output": "../lexical_substrate/derived/Rom/review_products/rom_parsing.v1.jsonl",
+   "line": 12336,
+   "used_for": "W7-001 checks"
+  },
+  {
+   "output": "../lexical_substrate/derived/Rom/review_products/rom_parsing.v1.jsonl",
+   "line": 5215,
+   "used_for": "W7-001 checks"
+  },
+  {
+   "output": "../lexical_substrate/derived/Rom/review_products/rom_parsing.v1.jsonl",
+   "line": 5231,
+   "used_for": "W7-001 checks"
+  },
+  {
+   "output": "../lexical_substrate/derived/Rom/review_products/rom_lemma.v1.jsonl",
+   "line": 5205,
+   "used_for": "W7-001 checks"
+  },
+  {
+   "output": "../lexical_substrate/derived/Rom/review_products/rom_lemma.v1.jsonl",
+   "line": 12345,
+   "used_for": "W7-001 checks"
+  },
+  {
+   "output": "../lexical_substrate/derived/Rom/review_products/rom_parsing.v1.jsonl",
+   "line": 5258,
+   "used_for": "W7-002 checks"
+  },
+  {
+   "output": "../lexical_substrate/derived/Rom/review_products/rom_parsing.v1.jsonl",
+   "line": 5274,
+   "used_for": "W7-002 checks"
+  },
+  {
+   "output": "../lexical_substrate/derived/Rom/review_products/rom_parsing.v1.jsonl",
+   "line": 5279,
+   "used_for": "W7-002 checks"
+  },
+  {
+   "output": "../lexical_substrate/derived/Rom/review_products/rom_parsing.v1.jsonl",
+   "line": 12414,
+   "used_for": "W7-002 checks"
+  },
+  {
+   "output": "../lexical_substrate/derived/Rom/review_products/rom_parsing.v1.jsonl",
+   "line": 12419,
+   "used_for": "W7-002 checks"
+  },
+  {
+   "output": "../lexical_substrate/derived/Rom/review_products/rom_parsing.v1.jsonl",
+   "line": 5250,
+   "used_for": "W7-002 checks"
+  },
+  {
+   "output": "../lexical_substrate/derived/Rom/review_products/rom_concordance_by_lemma.v1.jsonl",
+   "line": 1531,
+   "used_for": "W7-002 checks"
+  },
+  {
+   "output": "../lexical_substrate/derived/Rom/review_products/rom_concordance_by_lemma.v1.jsonl",
+   "line": 1526,
+   "used_for": "W7-002 checks"
+  },
+  {
+   "output": "../lexical_substrate/derived/Rom/review_products/rom_parsing.v1.jsonl",
+   "line": 5301,
+   "used_for": "W7-003 checks"
+  },
+  {
+   "output": "../lexical_substrate/derived/Rom/review_products/rom_parsing.v1.jsonl",
+   "line": 5332,
+   "used_for": "W7-003 checks"
+  },
+  {
+   "output": "../lexical_substrate/derived/Rom/review_products/rom_parsing.v1.jsonl",
+   "line": 5362,
+   "used_for": "W7-003 checks"
+  },
+  {
+   "output": "../lexical_substrate/derived/Rom/review_products/rom_parsing.v1.jsonl",
+   "line": 12501,
+   "used_for": "W7-003 checks"
+  },
+  {
+   "output": "../lexical_substrate/derived/Rom/review_products/rom_concordance_by_lemma.v1.jsonl",
+   "line": 1564,
+   "used_for": "W7-003 checks"
+  },
+  {
+   "output": "../lexical_substrate/derived/Rom/review_products/rom_concordance_by_lemma.v1.jsonl",
+   "line": 1559,
+   "used_for": "W7-003 checks"
+  },
+  {
+   "output": "../lexical_substrate/derived/Rom/review_products/rom_concordance_by_lemma.v1.jsonl",
+   "line": 1531,
+   "used_for": "W7-003 checks"
+  },
+  {
+   "output": "../lexical_substrate/derived/Rom/review_products/rom_parsing.v1.jsonl",
+   "line": 5411,
+   "used_for": "W7-004 checks"
+  },
+  {
+   "output": "../lexical_substrate/derived/Rom/review_products/rom_parsing.v1.jsonl",
+   "line": 5452,
+   "used_for": "W7-004 checks"
+  },
+  {
+   "output": "../lexical_substrate/derived/Rom/review_products/rom_parsing.v1.jsonl",
+   "line": 5417,
+   "used_for": "W7-004 checks"
+  },
+  {
+   "output": "../lexical_substrate/derived/Rom/review_products/rom_parsing.v1.jsonl",
+   "line": 5445,
+   "used_for": "W7-004 checks"
+  },
+  {
+   "output": "../lexical_substrate/derived/Rom/review_products/rom_parsing.v1.jsonl",
+   "line": 5453,
+   "used_for": "W7-004 checks"
+  },
+  {
+   "output": "../lexical_substrate/derived/Rom/review_products/rom_parsing.v1.jsonl",
+   "line": 12592,
+   "used_for": "W7-004 checks"
+  },
+  {
+   "output": "../lexical_substrate/derived/Rom/review_products/rom_lemma.v1.jsonl",
+   "line": 5452,
+   "used_for": "W7-004 checks"
+  },
+  {
+   "output": "../lexical_substrate/derived/Rom/review_products/rom_lemma.v1.jsonl",
+   "line": 5455,
+   "used_for": "W7-004 checks"
+  },
+  {
+   "output": "../lexical_substrate/derived/Rom/review_products/rom_concordance_by_lemma.v1.jsonl",
+   "line": 1606,
+   "used_for": "W7-004 checks"
+  },
+  {
+   "output": "../lexical_substrate/derived/Rom/review_products/rom_concordance_by_lemma.v1.jsonl",
+   "line": 1532,
+   "used_for": "W7-004 checks"
+  },
+  {
+   "output": "../lexical_substrate/derived/Rom/review_products/rom_parsing.v1.jsonl",
+   "line": 5453,
+   "used_for": "W7-005 checks"
+  },
+  {
+   "output": "../lexical_substrate/derived/Rom/review_products/rom_parsing.v1.jsonl",
+   "line": 5457,
+   "used_for": "W7-005 checks"
+  },
+  {
+   "output": "../lexical_substrate/derived/Rom/review_products/rom_parsing.v1.jsonl",
+   "line": 5460,
+   "used_for": "W7-005 checks"
+  },
+  {
+   "output": "../lexical_substrate/derived/Rom/review_products/rom_parsing.v1.jsonl",
+   "line": 5461,
+   "used_for": "W7-005 checks"
+  },
+  {
+   "output": "../lexical_substrate/derived/Rom/review_products/rom_parsing.v1.jsonl",
+   "line": 12599,
+   "used_for": "W7-005 checks"
+  },
+  {
+   "output": "../lexical_substrate/derived/Rom/review_products/rom_parsing.v1.jsonl",
+   "line": 5482,
+   "used_for": "W7-005 checks"
+  },
+  {
+   "output": "../lexical_substrate/derived/Rom/review_products/rom_parsing.v1.jsonl",
+   "line": 5472,
+   "used_for": "W7-005 checks"
+  },
+  {
+   "output": "../lexical_substrate/derived/Rom/review_products/rom_concordance_by_lemma.v1.jsonl",
+   "line": 1623,
+   "used_for": "W7-005 checks"
+  },
+  {
+   "output": "../lexical_substrate/derived/Rom/review_products/rom_parsing.v1.jsonl",
+   "line": 5508,
+   "used_for": "W7-006 checks"
+  },
+  {
+   "output": "../lexical_substrate/derived/Rom/review_products/rom_parsing.v1.jsonl",
+   "line": 12645,
+   "used_for": "W7-006 checks"
+  },
+  {
+   "output": "../lexical_substrate/derived/Rom/review_products/rom_parsing.v1.jsonl",
+   "line": 5523,
+   "used_for": "W7-006 checks"
+  },
+  {
+   "output": "../lexical_substrate/derived/Rom/review_products/rom_parsing.v1.jsonl",
+   "line": 12659,
+   "used_for": "W7-006 checks"
+  },
+  {
+   "output": "../lexical_substrate/derived/Rom/review_products/rom_parsing.v1.jsonl",
+   "line": 5545,
+   "used_for": "W7-006 checks"
+  },
+  {
+   "output": "../lexical_substrate/derived/Rom/review_products/rom_parsing.v1.jsonl",
+   "line": 5550,
+   "used_for": "W7-006 checks"
+  },
+  {
+   "output": "../lexical_substrate/derived/Rom/review_products/rom_parsing.v1.jsonl",
+   "line": 5560,
+   "used_for": "W7-006 checks"
+  },
+  {
+   "output": "../lexical_substrate/derived/Rom/review_products/rom_parsing.v1.jsonl",
+   "line": 12697,
+   "used_for": "W7-006 checks"
+  },
+  {
+   "output": "../lexical_substrate/derived/Rom/review_products/rom_concordance_by_lemma.v1.jsonl",
+   "line": 1623,
+   "used_for": "W7-006 checks"
+  },
+  {
+   "output": "../lexical_substrate/derived/Rom/review_products/rom_concordance_by_lemma.v1.jsonl",
+   "line": 1532,
+   "used_for": "W7-006 checks"
+  },
+  {
+   "output": "../lexical_substrate/derived/Rom/review_products/rom_parsing.v1.jsonl",
+   "line": 5578,
+   "used_for": "W7-007 checks"
+  },
+  {
+   "output": "../lexical_substrate/derived/Rom/review_products/rom_parsing.v1.jsonl",
+   "line": 5651,
+   "used_for": "W7-007 checks"
+  },
+  {
+   "output": "../lexical_substrate/derived/Rom/review_products/rom_parsing.v1.jsonl",
+   "line": 5666,
+   "used_for": "W7-007 checks"
+  },
+  {
+   "output": "../lexical_substrate/derived/Rom/review_products/rom_parsing.v1.jsonl",
+   "line": 5679,
+   "used_for": "W7-007 checks"
+  },
+  {
+   "output": "../lexical_substrate/derived/Rom/review_products/rom_concordance_by_lemma.v1.jsonl",
+   "line": 1650,
+   "used_for": "W7-007 checks"
+  },
+  {
+   "output": "../lexical_substrate/derived/Rom/review_products/rom_concordance_by_lemma.v1.jsonl",
+   "line": 1653,
+   "used_for": "W7-007 checks"
+  },
+  {
+   "output": "../lexical_substrate/derived/Rom/review_products/rom_concordance_by_lemma.v1.jsonl",
+   "line": 1679,
+   "used_for": "W7-007 checks"
+  },
+  {
+   "output": "../lexical_substrate/derived/Rom/review_products/rom_concordance_by_lemma.v1.jsonl",
+   "line": 1684,
+   "used_for": "W7-007 checks"
+  },
+  {
+   "output": "../lexical_substrate/derived/Rom/review_products/rom_parsing.v1.jsonl",
+   "line": 5705,
+   "used_for": "W7-008 checks"
+  },
+  {
+   "output": "../lexical_substrate/derived/Rom/review_products/rom_parsing.v1.jsonl",
+   "line": 12839,
+   "used_for": "W7-008 checks"
+  },
+  {
+   "output": "../lexical_substrate/derived/Rom/review_products/rom_parsing.v1.jsonl",
+   "line": 5754,
+   "used_for": "W7-008 checks"
+  },
+  {
+   "output": "../lexical_substrate/derived/Rom/review_products/rom_parsing.v1.jsonl",
+   "line": 5759,
+   "used_for": "W7-008 checks"
+  },
+  {
+   "output": "../lexical_substrate/derived/Rom/review_products/rom_parsing.v1.jsonl",
+   "line": 5760,
+   "used_for": "W7-008 checks"
+  },
+  {
+   "output": "../lexical_substrate/derived/Rom/review_products/rom_concordance_by_lemma.v1.jsonl",
+   "line": 1683,
+   "used_for": "W7-008 checks"
+  },
+  {
+   "output": "../lexical_substrate/derived/Rom/review_products/rom_concordance_by_lemma.v1.jsonl",
+   "line": 1685,
+   "used_for": "W7-008 checks"
+  },
+  {
+   "output": "../lexical_substrate/derived/Rom/review_products/rom_concordance_by_lemma.v1.jsonl",
+   "line": 1697,
+   "used_for": "W7-008 checks"
+  },
+  {
+   "output": "../lexical_substrate/derived/Rom/review_products/rom_parsing.v1.jsonl",
+   "line": 5786,
+   "used_for": "W7-009 checks"
+  },
+  {
+   "output": "../lexical_substrate/derived/Rom/review_products/rom_lemma.v1.jsonl",
+   "line": 5786,
+   "used_for": "W7-009 checks"
+  },
+  {
+   "output": "../lexical_substrate/derived/Rom/review_products/rom_parsing.v1.jsonl",
+   "line": 12920,
+   "used_for": "W7-009 checks"
+  },
+  {
+   "output": "../lexical_substrate/derived/Rom/review_products/rom_lemma.v1.jsonl",
+   "line": 12920,
+   "used_for": "W7-009 checks"
+  },
+  {
+   "output": "../lexical_substrate/derived/Rom/review_products/rom_parsing.v1.jsonl",
+   "line": 5802,
+   "used_for": "W7-009 checks"
+  },
+  {
+   "output": "../lexical_substrate/derived/Rom/review_products/rom_parsing.v1.jsonl",
+   "line": 5816,
+   "used_for": "W7-009 checks"
+  },
+  {
+   "output": "../lexical_substrate/derived/Rom/review_products/rom_parsing.v1.jsonl",
+   "line": 12950,
+   "used_for": "W7-009 checks"
+  },
+  {
+   "output": "../lexical_substrate/derived/Rom/review_products/rom_parsing.v1.jsonl",
+   "line": 5830,
+   "used_for": "W7-009 checks"
+  },
+  {
+   "output": "../lexical_substrate/derived/Rom/review_products/rom_concordance_by_lemma.v1.jsonl",
+   "line": 1712,
+   "used_for": "W7-009 checks"
+  },
+  {
+   "output": "../lexical_substrate/derived/Rom/review_products/rom_concordance_by_lemma.v1.jsonl",
+   "line": 1713,
+   "used_for": "W7-009 checks"
+  }
+ ],
+ "tool_runs": [
+  {
+   "tool": "sha256sum (Bash)",
+   "args": "BRIEF_L2_W7.md, REVIEWER_CONTINUATION_CONTRACT.v1.md",
+   "rc": 0,
+   "result": "brief fb4521f6...315c0556 and contract 4577a873...b9ab9d66, both equal to the launch message"
+  },
+  {
+   "tool": "work/s01_pins.py",
+   "args": "(none)",
+   "rc": 0,
+   "result": "40 of 40 pinned inputs match their digests, 0 CR bytes in any; rows copied to work/W7_rows.jsonl (same sha256, 9 lines); W6 line 12 and W8 line 1 match the brief's line digests; run twice (the first run's output went to the harness's overflow file, which was not opened; the second wrote work/s01_out.txt)"
+  },
+  {
+   "tool": "work/s02_dump.py",
+   "args": "struct | wit | rows",
+   "rc": 0,
+   "result": "structures of pmarks, plan, device inventory and the lexical extract (2764 lines: 1260 lemma, 1260 parsing, 244 concordance); RP and SBLGNT lines of 11:32-14:1; the 9 rows printed field by field"
+  },
+  {
+   "tool": "work/s03_probe.py",
+   "args": "(none)",
+   "rc": 0,
+   "result": "marks, device hits, cal_no_onset (12:1 and 13:6 in this part), strategy lines and tool CLIs for 11:32-14:1"
+  },
+  {
+   "tool": "work/s04_analyze.py",
+   "args": "(none)",
+   "rc": 0,
+   "result": "86 quoted Greek strings in the rows, 86 exact substrings of their cited verse, 0 Greek outside a quotation; C5 lists complete in all 9 rows; 1304 lemma and 1304 parsing rows in 11:32-14:1 read from the two outputs, 0 verses whose lexical tokens differ from the witness tokens on the skeleton, 0 twin disagreements on case, gender or number; wrote work/lex_index.json"
+  },
+  {
+   "tool": "SP/Rom/tools/check_tiling.py",
+   "args": "work/W7_rows.jsonl --range Rom.11.33-Rom.13.14",
+   "rc": 0,
+   "result": "GREEN: 39 verses expected, 39 covered, 9 decisions, 0 problems"
+  },
+  {
+   "tool": "SP/Rom/writer_lanes/_validate_writer_part_rom.py",
+   "args": "work/W7_rows.jsonl --part W7 --attempt rom_writer_W7_a1",
+   "rc": 0,
+   "result": "verdict GREEN, tiling EXACT, 0 problems, 9 warnings (one per row, C8: the attribution clause of device_notes is read as having no tier word); confidence spread high 1, medium 1, medium_low 6, low 1"
+  },
+  {
+   "tool": "SP/Rom/tools/run_validator_suite.py",
+   "args": "work/W7_rows.jsonl",
+   "rc": 0,
+   "result": "hard_status GREEN, no dead member; citation_sweep GREEN, greek_normalize_dryrun ok=101 fixed=0 defects=0, web_quotes GREEN, mark_symmetry GREEN, ngram7 GREEN, cap_sweep GREEN, role_tokens GREEN, placeholders GREEN; refs_mirror FLAGS (worklist 13), universals FLAGS (22), register FLAGS (83); 105 triage flags, questions and not verdicts; report written beside the private copy in work/"
+  },
+  {
+   "tool": "work/s05_tools.py",
+   "args": "(none)",
+   "rc": 0,
+   "result": "the wrapper that ran the three tools above on the private copy and confirmed the copy's sha256 unchanged afterwards"
+  },
+  {
+   "tool": "work/s06_flags.py",
+   "args": "(none)",
+   "rc": 0,
+   "result": "triage flag classes summarised; clause-initial parses of RP 12:10-12:13 (nine dative articles, then one accusative article at 12:13 word 5)"
+  },
+  {
+   "tool": "work/s07_build.py",
+   "args": "(none)",
+   "rc": 0,
+   "result": "wrote work/items.jsonl (9 lines), work/cursor.json and this deliverable; re-collated every Greek string in it (see greek_collation)"
+  }
+ ],
+ "greek_collation": {
+  "strings_checked": 97,
+  "all_found": true,
+  "method": "work/s07_build.py: each of the 97 Greek strings written here (66 distinct) was sliced by word index from the verse line of SP/Rom/Rom_rp.txt or SP/Rom/Rom_sbl.txt that its rp: or sbl: token cites, or copied from the row text and re-tested, and is an exact substring of that verse line; afterwards every Greek-script word run found in the finished deliverable (285) was matched back to one of those verified strings, with 0 unmatched. No Greek was typed, normalised or taken from a lexical output."
+ },
+ "summary": {
+  "defects": 2,
+  "concerns": 5,
+  "by_tier": {
+   "byte": 2,
+   "row": 2,
+   "tier": 3,
+   "wording": 0
+  }
+ },
+ "unresolved_uncertainty": [
+  {
+   "what": "The writer's ending sweep is not among this lane's inputs, so its definition of a 'participle ending' is unknown. If it counted nominative plural endings only, the statements behind L2-W7-001 and L2-W7-002 are loose wording over a true count; as written they are contradicted by the bytes of 12:14 and 12:15.",
+   "why_it_matters": "The BOSS may weigh the two DEFECTs as wording; the seam argument at 12:13/12:14 survives either way."
+  },
+  {
+   "what": "On the SBLGNT side every lexeme key is an INFERRED link, and five SBLGNT words in 11:32-14:1 carry contested_keys (sbl:Rom.11.32:11, 12.3:17, 12.8:15, 13.5:4, 13.11:2), so they are in no concordance row. No finding rests on an SBLGNT-side count alone; each stem check was also read on the witness bytes.",
+   "why_it_matters": "A concordance count cited here is RP-side MEASURED and SBLGNT-side INFERRED, and none is the word's New Testament count."
+  },
+  {
+   "what": "The suite's 105 triage flags (register 83, universals 22, refs_mirror worklist 13) and the part validator's 9 C8 warnings on the attribution clause were not adjudicated: they concern register and form, not the Greek.",
+   "why_it_matters": "A flag is a question for the literary-form lens and the BOSS; a row without a flag has not been found clean by this lens on those points."
+  },
+  {
+   "what": "Reception statements tiered INFERRED (the cultic vocabulary of 12:1; the interpolation theory and political-theological reception of 13:1-7) were checked only for neutrality and for moving no seam; whether INFERRED is the right tier for a reception report with no staged source is not a Greek question.",
+   "why_it_matters": "It is left to the other lens and the BOSS."
+  },
+  {
+   "what": "This run was stopped once by the harness on a stream stall and resumed in the same attempt from the files in work/. Steps s01 to s05 were complete before the stall and were not redone; the row records were written to work/items.jsonl in one pass by s07_build.py after all nine rows were judged, not one by one as each was judged.",
+   "why_it_matters": "Continuity: the saved units and the deliverable come from one attempt, rom_review_l2_w7_a1#e1, and nothing rests on memory of the interrupted stream."
+  }
+ ],
+ "e19_selfreport": "I ran no listing and no glob, and no existence check or recursive search: every file was opened by its exact path as written in the brief, and no session or agent transcript, .output file or compaction summary was opened.",
+ "limit": "one lens; candidate-only, non-authorizing research review"
+}

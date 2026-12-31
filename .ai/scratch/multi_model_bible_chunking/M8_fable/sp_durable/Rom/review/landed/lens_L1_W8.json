@@ -1,0 +1,859 @@
+{
+ "attempt_id": "rom_review_l1_w8_a1",
+ "execution_id": "rom_review_l1_w8_a1#e1",
+ "book": "Rom",
+ "lane": "L1",
+ "part": "W8",
+ "model_ordered": "claude-opus-5-5",
+ "rows_file": {
+  "path": "Rom/writer/W8_rows.jsonl",
+  "sha256": "adaf6773babdccc1c4b82bb4fd5df4c470adb4ce73549317e97642b5a539dfb3"
+ },
+ "rows_reviewed": [
+  "W8-001",
+  "W8-002",
+  "W8-003",
+  "W8-004",
+  "W8-005",
+  "W8-006",
+  "W8-007",
+  "W8-008",
+  "W8-009"
+ ],
+ "findings": [
+  {
+   "id": "L1-W8-001",
+   "row_id": "W8-001",
+   "field": "confidence",
+   "kind": "CONCERN",
+   "tier": "row",
+   "evidence": [
+    "W8-001 closes on the row seam 14:4/14:5 and records the rival 14:1-14:9 with no edge there (strongest_rejected_alternative)",
+    "W8-002 boundary_rationale, on the same 14:4/14:5 seam: 'The subject change at 14:5 is partial, since 14:6 takes up eating again beside days (INFERRED), which is why the row is held below medium (INFERRED)'",
+    "rp:Rom.14.6 carries \"Καὶ ὁ ἐσθίων κυρίῳ ἐσθίει\" (Rom_rp.txt), the food subject of 14:2-3 past the seam"
+   ],
+   "exact_correction": {
+    "field": "confidence",
+    "old": "medium",
+    "new": "medium_low"
+   }
+  },
+  {
+   "id": "L1-W8-002",
+   "row_id": "W8-001",
+   "field": "observed_substrate_signals",
+   "kind": "CONCERN",
+   "tier": "tier",
+   "evidence": [
+    "W8-001 observed_substrate_signals[1] reads 'second-person singular address at 14:4 (INFERRED; the APOSTROPHE family carries no verse here) (EXTRACTED)': the tier word is followed by prose inside its parentheses, outside the one annotation form of §8 rule 8 / C8",
+    "run_validator_suite.py universals flag on path [0].observed_substrate_signals[1] (W8_rows.jsonl.validator_report.json)"
+   ],
+   "exact_correction": {
+    "field": "observed_substrate_signals",
+    "old": [
+     "paraenetic imperatives at 14:1 and 14:3 (INFERRED)",
+     "second-person singular address at 14:4 (INFERRED; the APOSTROPHE family carries no verse here) (EXTRACTED)",
+     "RP/SBLGNT difference verses 14:3, 14:4 (EXTRACTED)",
+     "SBLGNT sign sites 14:3, 14:4 (EXTRACTED)",
+     "no RP pilcrow at 14:1 or 14:5 (EXTRACTED)"
+    ],
+    "new": [
+     "paraenetic imperatives at 14:1 and 14:3 (INFERRED)",
+     "second-person singular address at 14:4 (INFERRED); the APOSTROPHE family carries no verse here (EXTRACTED)",
+     "RP/SBLGNT difference verses 14:3, 14:4 (EXTRACTED)",
+     "SBLGNT sign sites 14:3, 14:4 (EXTRACTED)",
+     "no RP pilcrow at 14:1 or 14:5 (EXTRACTED)"
+    ]
+   }
+  },
+  {
+   "id": "L1-W8-003",
+   "row_id": "W8-002",
+   "field": "device_notes",
+   "kind": "CONCERN",
+   "tier": "row",
+   "evidence": [
+    "book_strategy_Rom.md §8 rule 7 lists 14:5-6 among the divided readings to 'report ... neutrally and attribute it to its tradition'",
+    "W8-002 device_notes: 'The days of 14:5-6 are a divided reading in reception (REPORTED); their referent is not staged here (UNAVAILABLE)': no tradition is named"
+   ],
+   "exact_correction": null,
+   "no_correction_reason": "Naming the traditions needs a reception source that no pinned input stages; any wording this lane supplied would be ungrounded prose. For the BOSS: whether rule 7 is met by an UNAVAILABLE statement where no reception source is staged."
+  },
+  {
+   "id": "L1-W8-004",
+   "row_id": "W8-004",
+   "field": "strongest_rejected_alternative",
+   "kind": "DEFECT",
+   "tier": "wording",
+   "evidence": [
+    "W8-004 strongest_rejected_alternative contains the run-on 'stands at 14:18 no closing family hits at 14:18 (EXTRACTED)': two clauses fused with no punctuation, the second repeating the verse"
+   ],
+   "exact_correction": {
+    "field": "strongest_rejected_alternative",
+    "old": "stands at 14:18 no closing family hits at 14:18 (EXTRACTED)",
+    "new": "stands at 14:18: no closing family hits there (EXTRACTED)"
+   }
+  },
+  {
+   "id": "L1-W8-005",
+   "row_id": "W8-004",
+   "field": "boundary_rationale",
+   "kind": "CONCERN",
+   "tier": "tier",
+   "evidence": [
+    "W8-004 boundary_rationale: 'the INFERENTIAL ara oun (EXTRACTED, in both witnesses)': prose inside the tier parentheses breaks the C8 pattern",
+    "the fact itself holds: rom_device_inventory.json formulae.ara_oun verses_rp includes Rom.14.19 and verses_sbl includes Rom.14.19 (check.py)"
+   ],
+   "exact_correction": {
+    "field": "boundary_rationale",
+    "old": "the INFERENTIAL ara oun (EXTRACTED, in both witnesses)",
+    "new": "the INFERENTIAL ara oun in both witnesses (EXTRACTED)"
+   }
+  },
+  {
+   "id": "L1-W8-006",
+   "row_id": "W8-004",
+   "field": "device_notes",
+   "kind": "CONCERN",
+   "tier": "row",
+   "evidence": [
+    "book_strategy_Rom.md §8 rule 7 lists 14:14 among the divided readings to attribute to their traditions",
+    "W8-004 device_notes: '14:14 carries a divided reading in reception (REPORTED); its readings are not staged (UNAVAILABLE)': no tradition is named"
+   ],
+   "exact_correction": null,
+   "no_correction_reason": "As at W8-002: no reception source is staged, so a tradition-naming sentence cannot be grounded in the pinned bytes; for the BOSS."
+  },
+  {
+   "id": "L1-W8-007",
+   "row_id": "W8-005",
+   "field": "boundary_rationale",
+   "kind": "DEFECT",
+   "tier": "row",
+   "evidence": [
+    "W8-005 boundary_rationale: '14:24 opens the doxology formula ... (DOXOLOGY family to_de_dynameno) (EXTRACTED)'",
+    "rom_device_inventory.json: formulae.to_de_dynameno.family='doxology', verses_rp=['Rom.14.24'], but citation_sweep_constants.family_members lists to_de_dynameno in no family (check.py output: sweep_families=[]); DOXOLOGY_PAIRS in 14:1-15:22 = ['14:26'] only (dump.py devices)",
+    "book_strategy_Rom.md §5: 'A formula measured outside every family (to_de_dynameno at 14:24 ...) counts as B'",
+    "the device-family claim is misdescribed: the formula is a measured doxology formula outside every sweep family, which is why P32's seam is graded B"
+   ],
+   "exact_correction": {
+    "field": "boundary_rationale",
+    "old": "(DOXOLOGY family to_de_dynameno) (EXTRACTED)",
+    "new": "(doxology formula to_de_dynameno, measured outside every family, strategy §5) (EXTRACTED)"
+   }
+  },
+  {
+   "id": "L1-W8-008",
+   "row_id": "W8-005",
+   "field": "boundary_evidence_refs",
+   "kind": "DEFECT",
+   "tier": "row",
+   "evidence": [
+    "W8-005 boundary_evidence_refs[5] names 'DOXOLOGY to_de_dynameno on the far side'",
+    "rom_device_inventory.json: formulae.to_de_dynameno.family='doxology', verses_rp=['Rom.14.24'], but citation_sweep_constants.family_members lists to_de_dynameno in no family (check.py output: sweep_families=[]); DOXOLOGY_PAIRS in 14:1-15:22 = ['14:26'] only (dump.py devices)",
+    "book_strategy_Rom.md §5: 'A formula measured outside every family (to_de_dynameno at 14:24 ...) counts as B'"
+   ],
+   "exact_correction": {
+    "field": "boundary_evidence_refs",
+    "old": [
+     "rp:Rom.14.19 (ara oun conclusion before the edge) (EXTRACTED)",
+     "rp:Rom.14.20 (asyndetic prohibition) (INFERRED)",
+     "rp:Rom.14.21 (maxim on meat and wine; SBLGNT sign site) (EXTRACTED)",
+     "rp:Rom.14.22 (second-person address; question in RP, relative clause in SBLGNT; RP/SBLGNT difference verse; SBLGNT sign site) (EXTRACTED)",
+     "rp:Rom.14.23 (closing maxim; SBLGNT sign site) (EXTRACTED)",
+     "rp:Rom.14.24 (WEB 14:24) (DOXOLOGY to_de_dynameno on the far side; RP pilcrow (EXTRACTED); parent seam graded B; SBLGNT prints no such verse) (EXTRACTED)"
+    ],
+    "new": [
+     "rp:Rom.14.19 (ara oun conclusion before the edge) (EXTRACTED)",
+     "rp:Rom.14.20 (asyndetic prohibition) (INFERRED)",
+     "rp:Rom.14.21 (maxim on meat and wine; SBLGNT sign site) (EXTRACTED)",
+     "rp:Rom.14.22 (second-person address; question in RP, relative clause in SBLGNT; RP/SBLGNT difference verse; SBLGNT sign site) (EXTRACTED)",
+     "rp:Rom.14.23 (closing maxim; SBLGNT sign site) (EXTRACTED)",
+     "rp:Rom.14.24 (WEB 14:24) (doxology formula to_de_dynameno, outside every family, on the far side; RP pilcrow (EXTRACTED); parent seam graded B; SBLGNT prints no such verse) (EXTRACTED)"
+    ]
+   }
+  },
+  {
+   "id": "L1-W8-009",
+   "row_id": "W8-005",
+   "field": "observed_substrate_signals",
+   "kind": "DEFECT",
+   "tier": "row",
+   "evidence": [
+    "W8-005 observed_substrate_signals[4] names 'DOXOLOGY to_de_dynameno and RP pilcrow at 14:24'",
+    "rom_device_inventory.json: formulae.to_de_dynameno.family='doxology', verses_rp=['Rom.14.24'], but citation_sweep_constants.family_members lists to_de_dynameno in no family (check.py output: sweep_families=[]); DOXOLOGY_PAIRS in 14:1-15:22 = ['14:26'] only (dump.py devices)",
+    "book_strategy_Rom.md §5: 'A formula measured outside every family (to_de_dynameno at 14:24 ...) counts as B'"
+   ],
+   "exact_correction": {
+    "field": "observed_substrate_signals",
+    "old": [
+     "asyndetic prohibition at 14:20 (INFERRED)",
+     "maxims at 14:21 and 14:23 (INFERRED)",
+     "RP/SBLGNT difference verse 14:22 (EXTRACTED)",
+     "SBLGNT sign sites 14:21, 14:22, 14:23 (EXTRACTED)",
+     "DOXOLOGY to_de_dynameno and RP pilcrow at 14:24 on the far side (EXTRACTED)"
+    ],
+    "new": [
+     "asyndetic prohibition at 14:20 (INFERRED)",
+     "maxims at 14:21 and 14:23 (INFERRED)",
+     "RP/SBLGNT difference verse 14:22 (EXTRACTED)",
+     "SBLGNT sign sites 14:21, 14:22, 14:23 (EXTRACTED)",
+     "doxology formula to_de_dynameno (outside every family) and RP pilcrow at 14:24 on the far side (EXTRACTED)"
+    ]
+   }
+  },
+  {
+   "id": "L1-W8-010",
+   "row_id": "W8-006",
+   "field": "boundary_rationale",
+   "kind": "DEFECT",
+   "tier": "row",
+   "evidence": [
+    "W8-006 boundary_rationale: 'Τῷ δὲ δυναμένῳ ὑμᾶς στηρίξαι (rp:Rom.14.24) (DOXOLOGY to_de_dynameno) (EXTRACTED)'",
+    "rom_device_inventory.json: formulae.to_de_dynameno.family='doxology', verses_rp=['Rom.14.24'], but citation_sweep_constants.family_members lists to_de_dynameno in no family (check.py output: sweep_families=[]); DOXOLOGY_PAIRS in 14:1-15:22 = ['14:26'] only (dump.py devices)",
+    "book_strategy_Rom.md §5: 'A formula measured outside every family (to_de_dynameno at 14:24 ...) counts as B'"
+   ],
+   "exact_correction": {
+    "field": "boundary_rationale",
+    "old": "(DOXOLOGY to_de_dynameno) (EXTRACTED)",
+    "new": "(doxology formula to_de_dynameno, measured outside every family, strategy §5) (EXTRACTED)"
+   }
+  },
+  {
+   "id": "L1-W8-011",
+   "row_id": "W8-006",
+   "field": "boundary_rationale",
+   "kind": "CONCERN",
+   "tier": "row",
+   "evidence": [
+    "W8-006 boundary_rationale: 'μόνῳ σοφῷ θεῷ (rp:Rom.14.26) (DOXOLOGY mono_sopho_theo) (EXTRACTED)'",
+    "rom_device_inventory.json: formulae.mono_sopho_theo.family='doxology', verses_rp=['Rom.14.26'], sweep_families=[] (check.py output); the DOXOLOGY family carries 14:26 through ho_he_doxa (sweep_families=['DOXOLOGY'])"
+   ],
+   "exact_correction": {
+    "field": "boundary_rationale",
+    "old": "(DOXOLOGY mono_sopho_theo) (EXTRACTED)",
+    "new": "(doxology formula mono_sopho_theo, outside every family) (EXTRACTED)"
+   }
+  },
+  {
+   "id": "L1-W8-012",
+   "row_id": "W8-006",
+   "field": "boundary_evidence_refs",
+   "kind": "DEFECT",
+   "tier": "row",
+   "evidence": [
+    "W8-006 boundary_evidence_refs[1] names 'DOXOLOGY to_de_dynameno' and [3] names 'DOXOLOGY mono_sopho_theo and ho_he_doxa'",
+    "rom_device_inventory.json: formulae.to_de_dynameno.family='doxology', verses_rp=['Rom.14.24'], but citation_sweep_constants.family_members lists to_de_dynameno in no family (check.py output: sweep_families=[]); DOXOLOGY_PAIRS in 14:1-15:22 = ['14:26'] only (dump.py devices)",
+    "rom_device_inventory.json: formulae.mono_sopho_theo.family='doxology', verses_rp=['Rom.14.26'], sweep_families=[] (check.py output); the DOXOLOGY family carries 14:26 through ho_he_doxa (sweep_families=['DOXOLOGY'])",
+    "book_strategy_Rom.md §5: 'A formula measured outside every family (to_de_dynameno at 14:24 ...) counts as B'"
+   ],
+   "exact_correction": {
+    "field": "boundary_evidence_refs",
+    "old": [
+     "rp:Rom.14.23 (closing maxim on the near side) (INFERRED)",
+     "rp:Rom.14.24 (WEB 14:24) (DOXOLOGY to_de_dynameno; RP pilcrow (EXTRACTED); SBLGNT prints no such verse) (EXTRACTED)",
+     "rp:Rom.14.25 (WEB 14:25) (continuation of the participle phrase; SBLGNT prints no such verse) (INFERRED)",
+     "rp:Rom.14.26 (WEB 14:26) (DOXOLOGY mono_sopho_theo and ho_he_doxa; DOXOLOGY_AMEN; WEB footnote verse; SBLGNT prints no such verse) (EXTRACTED)",
+     "rp:Rom.15.1 (strong and weak subject resumed on the far side; parent seam graded A) (INFERRED)"
+    ],
+    "new": [
+     "rp:Rom.14.23 (closing maxim on the near side) (INFERRED)",
+     "rp:Rom.14.24 (WEB 14:24) (doxology formula to_de_dynameno, outside every family; RP pilcrow (EXTRACTED); SBLGNT prints no such verse) (EXTRACTED)",
+     "rp:Rom.14.25 (WEB 14:25) (continuation of the participle phrase; SBLGNT prints no such verse) (INFERRED)",
+     "rp:Rom.14.26 (WEB 14:26) (DOXOLOGY ho_he_doxa, with the doxology formula mono_sopho_theo outside every family; DOXOLOGY_AMEN; WEB footnote verse; SBLGNT prints no such verse) (EXTRACTED)",
+     "rp:Rom.15.1 (strong and weak subject resumed on the far side; parent seam graded A) (INFERRED)"
+    ]
+   }
+  },
+  {
+   "id": "L1-W8-013",
+   "row_id": "W8-006",
+   "field": "observed_substrate_signals",
+   "kind": "DEFECT",
+   "tier": "row",
+   "evidence": [
+    "W8-006 observed_substrate_signals[0] 'DOXOLOGY to_de_dynameno at 14:24 (EXTRACTED)' and [1] 'DOXOLOGY mono_sopho_theo and ho_he_doxa at 14:26 (EXTRACTED)'",
+    "rom_device_inventory.json: formulae.to_de_dynameno.family='doxology', verses_rp=['Rom.14.24'], but citation_sweep_constants.family_members lists to_de_dynameno in no family (check.py output: sweep_families=[]); DOXOLOGY_PAIRS in 14:1-15:22 = ['14:26'] only (dump.py devices)",
+    "rom_device_inventory.json: formulae.mono_sopho_theo.family='doxology', verses_rp=['Rom.14.26'], sweep_families=[] (check.py output); the DOXOLOGY family carries 14:26 through ho_he_doxa (sweep_families=['DOXOLOGY'])",
+    "book_strategy_Rom.md §5: 'A formula measured outside every family (to_de_dynameno at 14:24 ...) counts as B'"
+   ],
+   "exact_correction": {
+    "field": "observed_substrate_signals",
+    "old": [
+     "DOXOLOGY to_de_dynameno at 14:24 (EXTRACTED)",
+     "DOXOLOGY mono_sopho_theo and ho_he_doxa at 14:26 (EXTRACTED)",
+     "DOXOLOGY_AMEN at 14:26 (EXTRACTED)",
+     "RP pilcrow at 14:24 (EXTRACTED)",
+     "WEB footnote at 14:26 (EXTRACTED)",
+     "SBLGNT absence of 14:24, 14:25, 14:26 (EXTRACTED)"
+    ],
+    "new": [
+     "doxology formula to_de_dynameno (outside every family) at 14:24 (EXTRACTED)",
+     "DOXOLOGY ho_he_doxa, with the doxology formula mono_sopho_theo outside every family, at 14:26 (EXTRACTED)",
+     "DOXOLOGY_AMEN at 14:26 (EXTRACTED)",
+     "RP pilcrow at 14:24 (EXTRACTED)",
+     "WEB footnote at 14:26 (EXTRACTED)",
+     "SBLGNT absence of 14:24, 14:25, 14:26 (EXTRACTED)"
+    ]
+   }
+  },
+  {
+   "id": "L1-W8-014",
+   "row_id": "W8-006",
+   "field": "boundary_rationale",
+   "kind": "CONCERN",
+   "tier": "tier",
+   "evidence": [
+    "W8-006 boundary_rationale: '... until its relative doxology and amen (INFERRED), so no inner edge is possible.': the consequent claim carries no tier word (C8: a tier word after each claim)"
+   ],
+   "exact_correction": {
+    "field": "boundary_rationale",
+    "old": "so no inner edge is possible.",
+    "new": "so no inner edge is possible (INFERRED)."
+   }
+  },
+  {
+   "id": "L1-W8-015",
+   "row_id": "W8-006",
+   "field": "boundary_rationale",
+   "kind": "CONCERN",
+   "tier": "wording",
+   "evidence": [
+    "W8-006 boundary_rationale: 'the row quotes RP and is absent from SBLGNT (EXTRACTED)': the subject of 'is absent' is the row, where the fact (pmarks_Rom.json sbl_absent_verses = Rom.14.24, Rom.14.25, Rom.14.26) concerns its verses"
+   ],
+   "exact_correction": {
+    "field": "boundary_rationale",
+    "old": "the row quotes RP and is absent from SBLGNT (EXTRACTED)",
+    "new": "the row quotes RP, and its three verses are absent from SBLGNT (EXTRACTED)"
+   }
+  },
+  {
+   "id": "L1-W8-016",
+   "row_id": "W8-006",
+   "field": "strongest_rejected_alternative",
+   "kind": "CONCERN",
+   "tier": "tier",
+   "evidence": [
+    "W8-006 strongest_rejected_alternative: 'the doxology formula and its amen are a closed unit of their own (EXTRACTED)': the presence of the formulae is EXTRACTED (rom_device_inventory.json to_de_dynameno 14:24, amen 14:26), but that they form a closed unit is a reading of the text (§8 rule 8: a grammatical label is INFERRED)"
+   ],
+   "exact_correction": {
+    "field": "strongest_rejected_alternative",
+    "old": "are a closed unit of their own (EXTRACTED)",
+    "new": "are a closed unit of their own (INFERRED)"
+   }
+  },
+  {
+   "id": "L1-W8-017",
+   "row_id": "W8-006",
+   "field": "device_notes",
+   "kind": "CONCERN",
+   "tier": "tier",
+   "evidence": [
+    "W8-006 device_notes tags the footnote content '(REPORTED)'; book_strategy_Rom.md §2 (doxology device item) and §3 give it as EXTRACTED from pmarks_Rom.json doxology_note, and §8 rule 8 makes a mark-layer claim EXTRACTED from pmarks_Rom.json",
+    "pmarks_Rom.json doxology_note: 'WEB's footnote at its empty 16:25 marker says the TR places these verses at the end of the letter' (dump.py marks)"
+   ],
+   "exact_correction": {
+    "field": "device_notes",
+    "old": "places these verses at the end of the letter (REPORTED)",
+    "new": "places these verses at the end of the letter (EXTRACTED)"
+   }
+  },
+  {
+   "id": "L1-W8-018",
+   "row_id": "W8-007",
+   "field": "boundary_rationale",
+   "kind": "CONCERN",
+   "tier": "tier",
+   "evidence": [
+    "W8-007 boundary_rationale: 'καθὼς γέγραπται (rp:Rom.15.3) (CITATION kathos_gegraptai, EXTRACTED)': the tier word shares its parentheses with the device label, outside the C8 pattern",
+    "the fact holds: rom_device_inventory.json kathos_gegraptai verses_rp includes Rom.15.3 (dump.py devices)"
+   ],
+   "exact_correction": {
+    "field": "boundary_rationale",
+    "old": "(CITATION kathos_gegraptai, EXTRACTED)",
+    "new": "(CITATION kathos_gegraptai) (EXTRACTED)"
+   }
+  },
+  {
+   "id": "L1-W8-019",
+   "row_id": "W8-008",
+   "field": "strongest_rejected_alternative",
+   "kind": "CONCERN",
+   "tier": "row",
+   "evidence": [
+    "W8-008 strongest_rejected_alternative rejects the 15:7/15:8 edge first 'because SBLGNT reads gar there (EXTRACTED)'; SBLGNT at 15:8 reads \"λέγω ⸀γὰρ ⸀Χριστὸν\" (Rom_sbl.txt), RP \"Λέγω δέ,\" (Rom_rp.txt)",
+    "book_strategy_Rom.md §8 rule 5 (quote SBLGNT only to disclose) and §2 (no seam rests on SBLGNT alone; witness-pair rule 1); the row's own rationale says 'the row keeps 15:7 and 15:8 together in both readings', so the RP argument suffices and the SBLGNT reading should stand as disclosure"
+   ],
+   "exact_correction": {
+    "field": "strongest_rejected_alternative",
+    "old": "rejected because SBLGNT reads gar there (EXTRACTED) and in RP the statement of 15:8 expounds the comparison clause of 15:7 (INFERRED)",
+    "new": "rejected because in RP the statement of 15:8 expounds the comparison clause of 15:7 (INFERRED); SBLGNT reads gar there (EXTRACTED), a disclosure that moves no edge (INFERRED)"
+   }
+  },
+  {
+   "id": "L1-W8-020",
+   "row_id": "W8-008",
+   "field": "unit_type",
+   "kind": "CONCERN",
+   "tier": "row",
+   "evidence": [
+    "book_strategy_Rom.md §6: scripture_catena is 'a run of citations with its introducing formula'; scriptural_exposition is 'an argument built on a cited text'",
+    "W8-008 spans 15:7-15:13: a command at 15:7, a statement at 15:8-9a, the catena 15:9b-15:12 and a wish at 15:13; its own literature_type_guess reads 'command and christological statement supported by a catena of quotations, closed by a wish-prayer'"
+   ],
+   "exact_correction": null,
+   "no_correction_reason": "The row holds more than the catena, but which of scripture_catena, scriptural_exposition or argument fits best is a typing judgment for the BOSS; this lane does not select one."
+  },
+  {
+   "id": "L1-W8-021",
+   "row_id": "W8-009",
+   "field": "boundary_rationale",
+   "kind": "CONCERN",
+   "tier": "wording",
+   "evidence": [
+    "W8-009 boundary_rationale ends: 'the onset words both witnesses print (EXTRACTED).': a fragment with no predicate; SBLGNT 15:14 prints \"Πέπεισμαι δέ, ἀδελφοί μου,\" (Rom_sbl.txt) as RP does (check.py)"
+   ],
+   "exact_correction": {
+    "field": "boundary_rationale",
+    "old": "the onset words both witnesses print (EXTRACTED)",
+    "new": "the onset rests on words both witnesses print (EXTRACTED)"
+   }
+  }
+ ],
+ "rows_checked": [
+  {
+   "row_id": "W8-001",
+   "checks": [
+    {
+     "step": "1 seam from both sides",
+     "result": "13:14/14:1 (parent seam P29/P30, B): near side 13:14 closes the clothing exhortation (the W7-009 context row reads it the same way); far side 14:1 names the one weak in faith with de, a new subject. 14:4/14:5: near side 14:4 answers its own second-person question inside the verse; far side 14:5 restarts the correlative frame of 14:2 asyndetically on days. Both sides reported for both edges."
+    },
+    {
+     "step": "2 devices",
+     "result": "No inventory family hits 14:1-14:4 (dump.py devices: none in range before 14:11). The row correctly says the APOSTROPHE family (2:1 2:3 9:20) carries no verse here; 14:4 is not on the cal_no_onset list. No unweighed family device bears on either seam."
+    },
+    {
+     "step": "3 voice extent",
+     "result": "14:4 second-person singular address is Paul's apostrophe-like turn, answered in the same verse; no interlocutor speech; no WEB quotation mark or paragraphing cited (C3 holds; WEB starts at 14:1 and 14:5 are not used as evidence)."
+    },
+    {
+     "step": "4 citations and catenae",
+     "result": "No citation formula in 14:1-14:4 (CITATION family verses in range start at 14:11); no catena; C4 not engaged."
+    },
+    {
+     "step": "5 parents, typing, granularity, confidence",
+     "result": "Inside P30 (14:1-14:12); no straddle. unit_type paraenesis is in the §6 list and fits the imperatives of 14:1 and 14:3. Four verses, within §6's 2-8. Confidence medium on a row seam that W8-002 itself calls a partial subject change (14:6 returns to eating) and holds below medium: finding L1-W8-001."
+    },
+    {
+     "step": "6 disputed passages and reception",
+     "result": "No disputed passage of §8 rule 6 in 14:1-14:4; the 14:4 master/servant referent is recorded and not decided; nothing names 16:25."
+    },
+    {
+     "step": "7 quotations, tiers, unquoted runs",
+     "result": "All Greek quotes found in their cited verses (check.py, 93 row quotes book-part-wide, 0 not found). Sign sites 14:3, 14:4 and difference verses 14:3, 14:4 match pmarks_Rom.json. 13:14 is a difference verse (check.py: True) and SBLGNT opens it with the unelided adversative (Rom_sbl.txt 13:14), as the row says. observed_substrate_signals[1] breaks the tier form: finding L1-W8-002."
+    }
+   ]
+  },
+  {
+   "row_id": "W8-002",
+   "checks": [
+    {
+     "step": "1 seam from both sides",
+     "result": "14:4/14:5 as in W8-001. 14:9/14:10: near side 14:9 ends the first-plural gar chain of 14:7-9 on the purpose clause of lordship over dead and living; far side 14:10 changes addressee to the second-person singular with two questions and resumes the judging and despising verbs of 14:3. Both sides reported."
+    },
+    {
+     "step": "2 devices",
+     "result": "No inventory family hits 14:5-14:9 (dump.py devices), as the row says (EXTRACTED). The gar chain is a non-family text signal, correctly tiered INFERRED."
+    },
+    {
+     "step": "3 voice extent",
+     "result": "First person plural 14:7-9 is Paul including the readers; no contested voice extent; no WEB marks cited."
+    },
+    {
+     "step": "4 citations and catenae",
+     "result": "No citation in 14:5-14:9; C4 not engaged."
+    },
+    {
+     "step": "5 parents, typing, granularity, confidence",
+     "result": "Inside P30; no straddle. argument fits 14:7-9. Five verses. medium_low matches the stated partial subject change at 14:5 and the 14:6/14:7 rival; §7 line 183 lists no expectation here, and the row's own reason suffices."
+    },
+    {
+     "step": "6 disputed passages and reception",
+     "result": "14:5-6 is on §8 rule 7's divided-reading list; the row reports it as divided and moves no edge, but names no tradition: finding L1-W8-003."
+    },
+    {
+     "step": "7 quotations, tiers, unquoted runs",
+     "result": "Sign sites 14:5, 14:6, 14:9 and difference verses 14:6, 14:9 match pmarks; 14:5 correctly a sign site and not a difference verse. The 14:6 SBLGNT omission of the second day clause and the 14:9 verb series are disclosed with slices found in Rom_sbl.txt and Rom_rp.txt."
+    }
+   ]
+  },
+  {
+   "row_id": "W8-003",
+   "checks": [
+    {
+     "step": "1 seam from both sides",
+     "result": "14:9/14:10 as in W8-002. 14:12/14:13 (parent seam P30/P31, B): near side 14:12 ara oun tested first as a conclusion of the citation and read as one; far side 14:13 meketi oun hortatory continuing the judging, recorded as evidence against the seam exactly as strategy §5 (a2) records it; RP pilcrow at 14:13 (pmarks rp_paragraph_starts) informs only."
+    },
+    {
+     "step": "2 devices",
+     "result": "CITATION gegraptai_gar and legei_kyrios at 14:11 and INFERENTIAL ara_oun at 14:12 (inventory verses_rp) are present and correctly described; ara_oun verses_sbl lacks 14:12 (check.py), so 'RP and not SBLGNT' is right. 14:12 is on the cal_no_onset list and the row uses it as a close, consistent with §2's 'tested as a conclusion first'."
+    },
+    {
+     "step": "3 voice extent",
+     "result": "The quotation of 14:11 runs from the oath words after the formula to the end of the verse; the argument's voice resumes at 14:12 with ara oun. Decided on text signals, not WEB quotation marks."
+    },
+    {
+     "step": "4 citations and catenae",
+     "result": "The 14:11 citation stays in the row with the 14:10 questions it answers and the 14:12 inference it serves (§2 ruling 2). No catena."
+    },
+    {
+     "step": "5 parents, typing, granularity, confidence",
+     "result": "Inside P30; ends on the parent seam. diatribe_exchange (questions to 'you' with their answer) is a §6 value and fits 14:10. Three verses. medium_low matches §7 line 183's expectation for 14:12-14:13 and the recorded 14:1-14:23 rival."
+    },
+    {
+     "step": "6 disputed passages and reception",
+     "result": "No §8 rule 6/7 item in 14:10-14:12. The judgment-seat owner difference at 14:10 (RP christou, SBLGNT theou with sign) is disclosed and moves no edge."
+    },
+    {
+     "step": "7 quotations, tiers, unquoted runs",
+     "result": "Sign sites 14:10, 14:11, 14:12 and difference verses 14:10, 14:12 match pmarks. The SBLGNT 14:12 slice (bare ara with sign) is byte-exact (check.py). Tier words in the one form."
+    }
+   ]
+  },
+  {
+   "row_id": "W8-004",
+   "checks": [
+    {
+     "step": "1 seam from both sides",
+     "result": "14:12/14:13 as in W8-003, with the against-evidence recorded. 14:19/14:20: near side 14:19 ara oun tested first as a conclusion and read as one, drawing 14:17-18 into a hortatory answering 14:13; far side 14:20 asyndetic prohibition restating the 14:14 principle. Both sides reported."
+    },
+    {
+     "step": "2 devices",
+     "result": "INFERENTIAL ara_oun at 14:19 in both witnesses (inventory verses_rp and verses_sbl include 14:19, check.py). 14:19 is on the cal_no_onset list and the row uses it as a close. The non-family oun head at 14:16 (strategy §2 a2 scope note) lies inside the row and is not weighed as an interior rival; it bears on no edge of the row, so it is noted here, not raised. The rival rejection's prose is garbled: finding L1-W8-004; a tier form defect: finding L1-W8-005."
+    },
+    {
+     "step": "3 voice extent",
+     "result": "14:14 first-person singular statement is Paul's; no interlocutor; no WEB marks cited."
+    },
+    {
+     "step": "4 citations and catenae",
+     "result": "No citation formula in 14:13-14:19; C4 not engaged."
+    },
+    {
+     "step": "5 parents, typing, granularity, confidence",
+     "result": "Inside P31 (14:13-14:23); no straddle. paraenesis fits the hortatories of 14:13 and 14:19. Seven verses, within 2-8. medium_low matches §7 line 183 (14:12-14:13) and the recorded rivals."
+    },
+    {
+     "step": "6 disputed passages and reception",
+     "result": "14:14 is on §8 rule 7's divided-reading list; reported as divided, adjudicated nowhere, but no tradition named: finding L1-W8-006. The 14:15 connective difference (RP de, SBLGNT gar) is disclosed and lies inside the row."
+    },
+    {
+     "step": "7 quotations, tiers, unquoted runs",
+     "result": "Sign sites and difference verses 14:14, 14:15, 14:18 match pmarks. SBLGNT slices at 14:14, 14:15 and 14:18 found in Rom_sbl.txt. Suite ngram7 and part validator C9 report no unquoted run."
+    }
+   ]
+  },
+  {
+   "row_id": "W8-005",
+   "checks": [
+    {
+     "step": "1 seam from both sides",
+     "result": "14:19/14:20 as in W8-004. 14:23/14:24 (parent seam P31/P32, B): near side 14:23 closes on the maxim on what is not of faith; far side 14:24 opens the doxology; RP pilcrow at 14:24 informs only. Both sides reported; P32's opening seam assessed from both sides as §7 asks."
+    },
+    {
+     "step": "2 devices",
+     "result": "The far-side device is named 'DOXOLOGY family to_de_dynameno', but to_de_dynameno is in no sweep family (citation_sweep_constants.family_members; check.py) and strategy §5 says it is measured outside every family and counts as B: findings L1-W8-007 (rationale), L1-W8-008 (refs), L1-W8-009 (signals). 14:22 is in neither DIATRIBE_QUESTION nor the §2 question sweep (3:3 3:27 3:31 4:3 4:10 10:14 10:18 10:19), as the row says."
+    },
+    {
+     "step": "3 voice extent",
+     "result": "14:22 rival voice extents (objector's claim or Paul's address) are stated and neither is decided, as §8 rule 4 requires; no WEB quotation mark used."
+    },
+    {
+     "step": "4 citations and catenae",
+     "result": "No citation formula in 14:20-14:23; C4 not engaged."
+    },
+    {
+     "step": "5 parents, typing, granularity, confidence",
+     "result": "Inside P31; ends on the parent seam 14:23/14:24 and does not take 14:24 (C6 must-fail case avoided). paraenesis fits. Four verses. medium_low consistent with the 14:19 rival and the 14:21/14:22 rival."
+    },
+    {
+     "step": "6 disputed passages and reception",
+     "result": "The row holds no doxology verse; it names 14:24 only through an rp: token and states SBLGNT prints no 14:24; no sbl: token on 14:24-26 (C6) and nothing names 16:25 (C7)."
+    },
+    {
+     "step": "7 quotations, tiers, unquoted runs",
+     "result": "Sign sites 14:21, 14:22, 14:23 and difference verse 14:22 match pmarks; 14:23 correctly a sign site and not a difference verse. The 14:22 SBLGNT relative-clause slice is found in Rom_sbl.txt."
+    }
+   ]
+  },
+  {
+   "row_id": "W8-006",
+   "checks": [
+    {
+     "step": "1 seam from both sides",
+     "result": "14:23/14:24 as in W8-005. 14:26/15:1 (parent seam P32/P33, A): near side DOXOLOGY ho_he_doxa and DOXOLOGY_AMEN at 14:26 (inventory); far side 15:1 resumes the strong-and-weak subject with opheilomen de. Both of P32's seams assessed from both sides."
+    },
+    {
+     "step": "2 devices",
+     "result": "ho_he_doxa (DOXOLOGY) and amen (DOXOLOGY_AMEN) at 14:26 are family members and correctly named; to_de_dynameno (14:24) and mono_sopho_theo (14:26) are doxology formulae outside every sweep family and are named as DOXOLOGY: findings L1-W8-010, L1-W8-011, L1-W8-012, L1-W8-013."
+    },
+    {
+     "step": "3 voice extent",
+     "result": "One sentence 14:24-26 from the dative participle to the relative doxology and amen; no voice question; no WEB marks used."
+    },
+    {
+     "step": "4 citations and catenae",
+     "result": "No citation formula in 14:24-14:26 (the prophetic writings of 14:25 are named, not quoted); C4 not engaged."
+    },
+    {
+     "step": "5 parents, typing, granularity, confidence",
+     "result": "The row is exactly P32 (14:24-14:26); unit_type doxology is §6's named value for 14:24-26. Confidence high: opening seam B (non-family formula, per §5), closing seam A; C10 caps only C seams, and §7 grades the doxology rows on device evidence; high stands on the closing families and the one-sentence form. One untagged consequent claim and a tier overstatement: findings L1-W8-014, L1-W8-016."
+    },
+    {
+     "step": "6 disputed passages and reception",
+     "result": "C6: the three disclosures of §2's doxology item are present (SBLGNT prints no such verse at this place; the WEB empty marker after 16:24 with its footnote via pmarks doxology_note; other placements as metadata in prose only). No sbl: token on 14:24-26; no token names 16:25 (the marker is described in prose, not cited). The footnote content is tiered REPORTED where §2/§3/§8 rule 8 give EXTRACTED: finding L1-W8-017. Wording of the absence sentence: finding L1-W8-015."
+    },
+    {
+     "step": "7 quotations, tiers, unquoted runs",
+     "result": "RP quotes at 14:23, 14:24, 14:26 and 15:1 found in Rom_rp.txt; pmarks lists no sign site or difference verse at 14:24-26 (SBLGNT prints none), as the row says; WEB footnote at 14:26 matches pmarks web_footnote_verses."
+    }
+   ]
+  },
+  {
+   "row_id": "W8-007",
+   "checks": [
+    {
+     "step": "1 seam from both sides",
+     "result": "14:26/15:1 as in W8-006 (no RP pilcrow at 15:1, pmarks). 15:6/15:7: near side the wish of 15:5-6 closes on glorifying God; far side 15:7 dio repeating the imperative of 14:1; dio tested first as a conclusion in the rival (the glory phrase of 15:7 taking up 15:6). Both sides reported."
+    },
+    {
+     "step": "2 devices",
+     "result": "CITATION kathos_gegraptai at 15:3 present (inventory verses_rp). The 15:5-6 wish is outside every family, correctly said (EXTRACTED; §5 calls the 15:13 wish 'not an inventory family'). dio at 15:7 is a non-family verse-head inferential per §2 a2, correctly said. Tier-form break at 15:3: finding L1-W8-018."
+    },
+    {
+     "step": "3 voice extent",
+     "result": "The 15:3 quotation runs from the plural reproaches to the end of the verse and the argument's voice resumes at 15:4 with a gar comment on what was written; decided on text signals."
+    },
+    {
+     "step": "4 citations and catenae",
+     "result": "The 15:3 citation stays with the argument it serves (Christ's example for 15:1-2); not a C4 catena."
+    },
+    {
+     "step": "5 parents, typing, granularity, confidence",
+     "result": "Inside P33 (15:1-15:13); no straddle. paraenesis fits 15:1-2. Six verses. medium_low matches §7 line 183's expectation for 15:6-15:7 and the 15:1-15:7 rival."
+    },
+    {
+     "step": "6 disputed passages and reception",
+     "result": "No §8 rule 6/7 item in 15:1-15:6; the 15:6/15:7 uncertainty is correctly reported from §7."
+    },
+    {
+     "step": "7 quotations, tiers, unquoted runs",
+     "result": "Sign sites 15:4, 15:5 and difference verses 15:3, 15:4 match pmarks (15:3 a difference verse without a sign). SBLGNT 15:3 and 15:4 slices found in Rom_sbl.txt."
+    }
+   ]
+  },
+  {
+   "row_id": "W8-008",
+   "checks": [
+    {
+     "step": "1 seam from both sides",
+     "result": "15:6/15:7 as in W8-007, with the inclusio reading of 15:7 stated. 15:13/15:14 (parent seam P33/P34, A): near side 15:13 wish closing the catena's hope word; far side 15:14 VOCATIVE adelphoi mou with a first-person statement; RP pilcrow at 15:14 informs only. Both sides reported."
+    },
+    {
+     "step": "2 devices",
+     "result": "CITATION kathos_gegraptai 15:9 and esaias_legei_krazei 15:12 present; 15:10 and 15:11 are sweep forms outside the family (§2), correctly tiered apart; INFERENTIAL dia_touto at 15:9 is inside the quotation and correctly read as the quotation's own connective; 15:9 on cal_no_onset opens nothing. VOCATIVE adelphoi_mou at 15:14: adelphoi_mou is a measured vocative formula and adelphoi_any carries the VOCATIVE family hit at 15:14 (check.py); the label is accurate for the verse."
+    },
+    {
+     "step": "3 voice extent",
+     "result": "Each quotation runs from its formula to its verse end and the argument's voice resumes at 15:13; stated without WEB marks."
+    },
+    {
+     "step": "4 citations and catenae",
+     "result": "C4: no row edge inside the 15:9-15:12 catena; the catena stays with its introducing formula verse 15:9 and with 15:10 and 15:11 (§7 target). The rival rejection leans first on the SBLGNT reading at 15:8: finding L1-W8-019."
+    },
+    {
+     "step": "5 parents, typing, granularity, confidence",
+     "result": "Inside P33; ends on the parent seam. unit_type scripture_catena for a row that also holds a command, a statement and a wish: finding L1-W8-020. Seven verses. medium_low matches §7 (15:6-15:7)."
+    },
+    {
+     "step": "6 disputed passages and reception",
+     "result": "No §8 rule 6/7 item; the 15:8 connective difference (RP de, SBLGNT gar) is disclosed."
+    },
+    {
+     "step": "7 quotations, tiers, unquoted runs",
+     "result": "Sign sites 15:7, 15:8, 15:11 and difference verses 15:7, 15:8, 15:9, 15:11 match pmarks. SBLGNT 15:9 ends the dative plural without final nu (Rom_sbl.txt 15:9), as described; 15:11 slice found."
+    }
+   ]
+  },
+  {
+   "row_id": "W8-009",
+   "checks": [
+    {
+     "step": "1 seam from both sides",
+     "result": "15:13/15:14 as in W8-008. 15:21/15:22 (parent and part seam P34/P35, B): near side the 15:21 citation ends the row; far side 15:22 dio kai with TRAVEL, and the dio kai link to 15:20-21 is recorded as evidence against, as §5 a2 records it. The W9-001 context row reads the same edge from its side with the same evidence. Both sides reported."
+    },
+    {
+     "step": "2 devices",
+     "result": "VOCATIVE at 15:14 and 15:15 (adelphoi_any verses_rp 15:14, 15:15; verses_sbl 15:14 only, check.py): 'in RP and not SBLGNT' for 15:15 is right. CITATION kathos_gegraptai 15:21 present. TRAVEL travel_elthein_pros_hymas at 15:22 present; texture, cited on the far side as §5 does. 15:15 on cal_no_onset: no row opens there, with the reason C1 asks for."
+    },
+    {
+     "step": "3 voice extent",
+     "result": "The 15:21 quotation runs from the relative clause to the verse end; the next voice (15:22) is Paul's first person; no WEB marks."
+    },
+    {
+     "step": "4 citations and catenae",
+     "result": "The 15:21 citation stays with the preaching aim of 15:20 that it grounds; not a C4 catena."
+    },
+    {
+     "step": "5 parents, typing, granularity, confidence",
+     "result": "Exactly P34; apostolic_statement is §6's named value for 15:14-21. Eight verses, at §6's upper bound. medium: opening seam A, closing seam B with recorded against-evidence; consistent. The 'plan rival ... at 15:13' is the part-plan rival (W8 ending at 15:13; strategy_plan_Rom.json open question), which the row describes loosely but not falsely. Fragment in rationale: finding L1-W8-021."
+    },
+    {
+     "step": "6 disputed passages and reception",
+     "result": "No §8 rule 6/7 item in 15:14-15:21; nothing names 16:25."
+    },
+    {
+     "step": "7 quotations, tiers, unquoted runs",
+     "result": "Sign sites 15:14-15:21 (8 verses) and difference verses 15:14-15:19 match pmarks. SBLGNT descriptions at 15:16 (name order in signs), 15:18 (verb-object order in signs) and 15:19 (Spirit without genitive of God) match Rom_sbl.txt (check.py)."
+    }
+   ]
+  }
+ ],
+ "target_answers": [
+  {
+   "target": "12:1-15:13 (13:1-7; 14:1-15:13)",
+   "rows": [
+    "W8-001",
+    "W8-002",
+    "W8-003",
+    "W8-004",
+    "W8-005",
+    "W8-006",
+    "W8-007",
+    "W8-008"
+   ],
+   "follows_disposition": true,
+   "evidence": [
+    "Rows tile 14:1-15:13 inside P30 (W8-001..003), P31 (W8-004..005), P32 (W8-006) and P33 (W8-007..008) with no straddle (check_tiling.py GREEN on Rom.14.1-Rom.15.21; part validator GREEN).",
+    "P32's two seams are each assessed from both sides: 14:23/14:24 in W8-005 and W8-006 (maxim at 14:23; doxology onset at 14:24), 14:26/15:1 in W8-006 and W8-007 (amen at 14:26; opheilomen de resuming the 14:1-23 subject at 15:1).",
+    "15:7 (dio) is taken as a row seam (W8-007 ends 15:6, W8-008 opens 15:7), with dio tested first as a conclusion in W8-007's rival; both rows are medium_low as §7's added region 15:6-15:7 expects.",
+    "The 15:9-12 catena stays whole in W8-008 with its formula verse 15:9 and with 15:10 and 15:11, which the row tiers apart as sweep forms outside the family (C4 holds).",
+    "13:1-7 and the 12:2/12:3 and 13:10/13:11 expectations fall outside part W8 and are not assessed here.",
+    "Caveat: W8-005 and W8-006 name to_de_dynameno (and W8-006 mono_sopho_theo) as DOXOLOGY family members, against §5 and the inventory (findings L1-W8-007..013); the disposition's seam placements are unaffected."
+   ]
+  },
+  {
+   "target": "15:14-33",
+   "rows": [
+    "W8-009"
+   ],
+   "follows_disposition": true,
+   "evidence": [
+    "W8-009 is exactly P34 15:14-15:21 (A), opening on the VOCATIVE with a first-person statement at 15:14 and closing on the 15:21 citation.",
+    "The 15:21/15:22 edge is assessed from both sides with the dio kai link recorded as evidence against, as §5 a2 records; the W9-001 context row reads the edge the same way.",
+    "The 15:30 appeal row candidate, the 15:33 benediction and the 15:29/15:30 expectation lie in P35 (part W9) and are not assessed here."
+   ]
+  },
+  {
+   "target": "16:1-27 (16:1-2; 16:7; 16:17-20; 16:20b; 16:24; 16:25-27 position; 14/15/16-chapter forms)",
+   "rows": [
+    "W8-006"
+   ],
+   "follows_disposition": true,
+   "evidence": [
+    "Only the 16:25-27 position item touches W8: the doxology is rowed at 14:24-26 (W8-006 = P32), and no W8 row cites or tokens 16:25 (part validator and suite GREEN; W8-006 describes the WEB marker in prose only).",
+    "W8-006 states the row is graded on its device evidence, not its textual status, as the disposition asks; its high confidence rests on the closing DOXOLOGY ho_he_doxa and DOXOLOGY_AMEN at 14:26 (inventory), while its 14:24 onset formula lies outside every family (§5), which the row misnames (L1-W8-010, L1-W8-012, L1-W8-013).",
+    "The 14-, 15- and 16-chapter forms and other placements appear only as metadata in W8-006's device_notes and move no seam.",
+    "16:1-2, 16:7, 16:17-20, 16:20b and 16:24 fall in part W9 and are not assessed here."
+   ]
+  }
+ ],
+ "tool_runs": [
+  {
+   "tool": "PowerShell Get-FileHash",
+   "args": "sha256 of the brief, the contract and all 35 pinned inputs by exact path",
+   "rc": 0,
+   "result": "brief ddab408a...8426 and contract 4577a873...9d66 match; 35 of 35 pins match; private copy work/W8_rows.jsonl hashes adaf6773...dfb3"
+  },
+  {
+   "tool": "Rom/tools/check_tiling.py",
+   "args": "work/W8_rows.jsonl --range 14:1-15:21",
+   "rc": 1,
+   "result": "RED: bad range '14:1-15:21' (argument form error; the tool wants Rom.C.V); re-run below"
+  },
+  {
+   "tool": "Rom/tools/check_tiling.py",
+   "args": "work/W8_rows.jsonl --range Rom.14.1-Rom.15.21",
+   "rc": 0,
+   "result": "GREEN: 47 of 47 verses covered by 9 decisions, problems []"
+  },
+  {
+   "tool": "Rom/writer_lanes/_validate_writer_part_rom.py",
+   "args": "work/W8_rows.jsonl --part W8 --attempt rom_writer_W8_a1",
+   "rc": 0,
+   "result": "GREEN: problems []; 9 warnings, one per row, all C8 'a clause of device_notes has no tier word' on the template-mandated Greek attribution line"
+  },
+  {
+   "tool": "Rom/tools/run_validator_suite.py",
+   "args": "work/W8_rows.jsonl",
+   "rc": 0,
+   "result": "hard_status GREEN; citation_sweep, web_quotes, refs_mirror, mark_symmetry, ngram7, cap_sweep, register, role_tokens, placeholders GREEN; greek_normalize_dryrun ok=111 fixed=0 defects=0; universals FLAGS (15 triage flags, read as questions: one became L1-W8-002, the rest are exclusivity words in tiered sentences)"
+  },
+  {
+   "tool": "work/dump.py",
+   "args": "summary | marks | devices | flags | text 13.14 15.22 | rows <ids>",
+   "rc": 0,
+   "result": "row fields, pmarks entries for 14:1-15:22, inventory family and formula hits in range, the suite's universals flags and RP lines 13:14-15:22 printed for reading"
+  },
+  {
+   "tool": "work/check.py",
+   "args": "(none)",
+   "rc": 0,
+   "result": "sign-site and difference lists match pmarks for all 9 rows; 93 row Greek quotes found in their cited verses, 0 not found; SBLGNT lines 14:12, 14:19, 15:9, 15:14-16, 15:18-19 sliced; to_de_dynameno and mono_sopho_theo in no sweep family; ara_oun verses_sbl = 14:19 only in range; no plan rival edge at 15:13 except the part-plan question"
+  },
+  {
+   "tool": "work/gen.py",
+   "args": "(none)",
+   "rc": 0,
+   "result": "builds 21 findings with every exact_correction asserted (string old occurs once; list items matched once), writes work/items.jsonl and work/cursor.json per row, collates every Greek run of the deliverable against Rom_rp.txt and Rom_sbl.txt, writes lens_L1_W8.json with LF bytes"
+  }
+ ],
+ "greek_collation": {
+  "strings_checked": 7,
+  "all_found": true,
+  "method": "gen.py: every Greek-script run in the finished deliverable (regex over Greek and SBLGNT-sign code points) tested as an exact substring of a verse line of Rom_rp.txt or Rom_sbl.txt loaded by rom_lib.load_witnesses; Greek was only copied by script from the rows (whose 93 cited quotes check.py found in their cited verses) or sliced from the witnesses",
+  "not_found": []
+ },
+ "summary": {
+  "defects": 7,
+  "concerns": 14,
+  "by_tier": {
+   "byte": 0,
+   "row": 12,
+   "tier": 6,
+   "wording": 3
+  }
+ },
+ "unresolved_uncertainty": [
+  {
+   "what": "Whether §8 rule 7 (attribute each divided reading to its tradition) is met for 14:5-6 and 14:14 by a statement that the readings are not staged (UNAVAILABLE).",
+   "why_it_matters": "No reception source is staged, so the rows cannot name traditions from the bytes; if the BOSS reads rule 7 strictly, W8-002 and W8-004 owe text no pinned input can ground (L1-W8-003, L1-W8-006)."
+  },
+  {
+   "what": "The part validator warns on every row that the Greek attribution clause carries no tier word, while the writer template mandates that line verbatim; the rows also shorten the English line of strategy §3 ('World English Bible (WEB) is the English face') and tier both lines TRANSCRIBED.",
+   "why_it_matters": "A tier word inside the mandated line would break its verbatim form; the conflict is between the template and the C8 warning, not a row defect, and no row quotes WEB. Raised for the BOSS, not as a finding."
+  },
+  {
+   "what": "Whether the to_de_dynameno misnaming should lower W8-006's confidence below high.",
+   "why_it_matters": "§5 grades P32's opening B precisely because the formula is outside every family; this lane judged high still supportable on the closing families and the one-sentence form, but the row's stated device evidence for its onset is weaker than it claims."
+  },
+  {
+   "what": "The non-family oun head at 14:16 (strategy §2 a2 scope note) inside W8-004 is not weighed as an interior rival edge.",
+   "why_it_matters": "It bears on no edge W8-004 draws and 14:16 is not on the cal_no_onset list, so this lane raised no finding; the other lens may weigh it differently."
+  },
+  {
+   "what": "This is a same-model blind lane (claude-opus-5-5, OW-25 grader_fallback).",
+   "why_it_matters": "Correlated habits with the writer are the class of error this lane is least able to see (grader_models.v1.json downgrade_statement)."
+  }
+ ],
+ "e19_selfreport": "This lane ran no listing and no glob, no existence check and no recursive search; every file was opened by the exact path the brief names (Grep calls each named one exact file path).",
+ "limit": "one lens; candidate-only, non-authorizing research review"
+}

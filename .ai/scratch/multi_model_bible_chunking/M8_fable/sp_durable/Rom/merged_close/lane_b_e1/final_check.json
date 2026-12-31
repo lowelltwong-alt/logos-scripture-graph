@@ -1,0 +1,487 @@
+{
+ "schema": "rom_merged_final_check.v1",
+ "lane": "MERGED_B",
+ "attempt_id": "rom_merged_close_lane_b_a1",
+ "execution_id": "rom_merged_close_lane_b_a1#e1",
+ "book": "Rom",
+ "corpus": "rows_v1_final.jsonl",
+ "corpus_sha256": "e575a241384aa43929b02bc1a2b6e8d8d530e679f5f046bf562cf697c45fce07",
+ "model": "claude-opus-5-5",
+ "grader_role": "grader_fallback (OW-25)",
+ "audit_coverage": {
+  "read": "31 rows whole (25 mandatory, 6 extra); 19 more rows in rationale and rival, all but W6-009 also in device notes (the rest of the support sample and the neighbours of the repaired rows); the scripts named in postcheck.json over all 86 rows; the governance files, the rulings by key, the atlas records named, six ranges of the scholar record, v9 to v10, the proposals and their adjudication, nine entries of the disputes record",
+  "what_i_did_not_check": [
+   "36 rows were not read as text",
+   "no transcript of any attempt and no receipts file",
+   "the hardness classification, the capture index, the playbook, the learning log and the spend record were not among my inputs",
+   "the parsing product itself; grammar labels were judged by reading and by endings",
+   "whether the staged SBLGNT text has the letter's ending as the printed edition has it (routed as ROM-FE-STRAT-14)",
+   "licence files of the distributions",
+   "the greater part of the scholar record and the short entries of the disputes record"
+  ]
+ },
+ "byte_verifications": [
+  {
+   "claim": "the corpus is the pinned one",
+   "tool": "common.py, sha256",
+   "result": "e575a241384aa43929b02bc1a2b6e8d8d530e679f5f046bf562cf697c45fce07"
+  },
+  {
+   "claim": "every pinned input has the digest of the table",
+   "tool": "pins.py, pins2.py",
+   "result": "58 of 58 and 32 of 32"
+  },
+  {
+   "claim": "every tagged quotation in the 86 rows stands in the witness and verse it names",
+   "tool": "quotes.py",
+   "result": "785 tested, 0 failures"
+  },
+  {
+   "claim": "the difference and sign verse lists are right",
+   "tool": "t2.py",
+   "result": "166 and 163, no difference"
+  },
+  {
+   "claim": "every family and formula claim in the signal lists agrees with the inventory",
+   "tool": "fam.py, fam2.py",
+   "result": "275 pairs; the five exceptions are worded as such in the rows"
+  },
+  {
+   "claim": "the last rung changed three fields and nothing else",
+   "tool": "field comparison of joined and final",
+   "result": "86 of 86 rows"
+  },
+  {
+   "claim": "the late corrections are in and nothing else changed",
+   "tool": "reversal by script",
+   "result": "31 changes, 28 rows, all digests reproduced"
+  },
+  {
+   "claim": "the ten repaired rows hold the ordered text",
+   "tool": "nq9.py",
+   "result": "11 of 11 changes present, 0 old strings left"
+  },
+  {
+   "claim": "three part rulings are carried into the rows",
+   "tool": "boss.py",
+   "result": "42, 12 and 23 corrections, all present"
+  },
+  {
+   "claim": "the doxology facts in six rows match the witnesses",
+   "tool": "inv.py",
+   "result": "agree"
+  },
+  {
+   "claim": "the quotations in nine entries of the disputes record stand in the files they name",
+   "tool": "q.py",
+   "result": "67 of 69; two point to a file not open to me"
+  },
+  {
+   "claim": "the shared log append is exact",
+   "tool": "i23.py",
+   "result": "nine lines equal, prefix digest unchanged"
+  }
+ ],
+ "residual": [
+  {
+   "row_id": "W3-010",
+   "field": "boundary_rationale",
+   "e_class": "E-23 (punctuation named as a boundary ground)",
+   "severity": "low",
+   "origin": "fix-up order FX-W3-03(a) of ruling_PB_W3, accepted by ruling_PB2_W3; not in routed_items.v2.jsonl",
+   "defective_text": "the full stop that ends the contrasts of 5:15-5:17",
+   "byte_evidence": "Both witnesses do end 5:17 on a full stop, so the fact is true. But strategy section 7 and section 8 rule 3, and this corpus at W3-003, W3-008 and W9-001, say that punctuation is edition evidence and decides nothing. Here it is called a text signal on which the seam stands. The second signal (the hosper/houtos pair of 5:12 returning at 5:18-5:21) and the content of 5:18 carry the seam without it, so the edge, the span and medium_low do not change; what misleads is that a reader counts two grounds where the book's own rule allows one.",
+   "proposed_cure": "Add to the campaign-end register. Exact change if taken: replace 'the seam stands on text signals that do not depend on it, the full stop that ends the contrasts of 5:15-5:17 and the return at 5:18 of the comparison pair of 5:12 (INFERRED)' with 'the seam stands on a text signal that does not depend on it, the return at 5:18 of the comparison pair of 5:12 (INFERRED); the full stop at the end of 5:17 is edition punctuation and decides nothing (EXTRACTED)'.",
+   "tier": "MEASURED (the text stands in the row); INFERRED (the grade)"
+  },
+  {
+   "row_id": "W3-009",
+   "field": "boundary_rationale",
+   "e_class": "none (counting basis)",
+   "severity": "low",
+   "origin": "writer; routed as ROM-FE-PB2-W3-02",
+   "defective_text": "a third conditional with the a fortiori phrase",
+   "byte_evidence": "By script the a fortiori phrase stands at 5:9, 5:10, 5:15 and 5:17, with the conditional at 5:10, 5:15 and 5:17: third in the chapter, second in the series 5:15-5:17 that the sentence says it closes. W3-010 says second. Both are true on their own basis; neither names it.",
+   "proposed_cure": "Say 'the second a fortiori conditional of the series' in the rationale and in the evidence entry for 5:17.",
+   "tier": "MEASURED (the text stands in the row); INFERRED (the grade)"
+  },
+  {
+   "row_id": "W8-006",
+   "field": "boundary_rationale",
+   "e_class": "none (family label)",
+   "severity": "low",
+   "origin": "writer; routed as ROM-FE-PB-W8-01",
+   "defective_text": "(DOXOLOGY mono_sopho_theo)",
+   "byte_evidence": "The inventory lists ho_he_doxa, auto_he_doxa and eulogetos_eis_tous_aionas as the members of DOXOLOGY; mono_sopho_theo is a doxology formula outside that list, like to_de_dynameno, which the same row calls outside every family. 14:26 is in the family by ho_he_doxa, so no edge depends on it.",
+   "proposed_cure": "Leave to the routed item.",
+   "tier": "MEASURED (the text stands in the row); INFERRED (the grade)"
+  },
+  {
+   "row_id": "W8-007",
+   "field": "boundary_rationale",
+   "e_class": "none (missing disclosure)",
+   "severity": "low",
+   "origin": "writer; noted by the whole-book ruling under BQ4",
+   "defective_text": "14:26 closes the doxology on Ἀμήν (rp:Rom.14.26)",
+   "byte_evidence": "True of RP as tagged. The row does not say that SBLGNT prints no 14:26; W8-005 and W8-006 do.",
+   "proposed_cure": "Leave to the end review, as BQ4 rules.",
+   "tier": "MEASURED (the text stands in the row); INFERRED (the grade)"
+  },
+  {
+   "row_id": "W4-004",
+   "field": "device_notes",
+   "e_class": "none (wrong description of a difference)",
+   "severity": "low",
+   "origin": "writer",
+   "defective_text": "where one witness prints a word the other lacks",
+   "byte_evidence": "At 7:9-7:10 both witnesses print the clause ἐγὼ δὲ ἀπέθανον; RP ends 7:9 with it and SBLGNT opens 7:10 with it. Verse by verse the sentence is true, but neither witness lacks the words; the row's own signal list says it rightly, as a verse-division difference.",
+   "proposed_cure": "Say 'the witnesses divide the verses differently' at both places.",
+   "tier": "MEASURED (the text stands in the row); INFERRED (the grade)"
+  },
+  {
+   "row_id": "W6-010",
+   "field": "boundary_rationale",
+   "e_class": "none (list limited to the span, not said)",
+   "severity": "low",
+   "origin": "writer",
+   "defective_text": "the graft stem stands in 11:23 and 11:24 (MEASURED)",
+   "byte_evidence": "By script the stem stands also at 11:17 and 11:19, before this row's weak opening seam. W6-009 discloses that the stem runs through the whole image (rival A), and this row is held at low for that reason.",
+   "proposed_cure": "Add 'within this row; it stands at 11:17 and 11:19 as well'.",
+   "tier": "MEASURED (the text stands in the row); INFERRED (the grade)"
+  },
+  {
+   "row_id": "W7-005",
+   "field": "boundary_rationale",
+   "e_class": "none (doubled tag)",
+   "severity": "low",
+   "origin": "writer or corrections",
+   "defective_text": "(rp:Rom.12.15) in RP (rp:Rom.12.15)",
+   "byte_evidence": "The reference tag stands twice.",
+   "proposed_cure": "Delete the second tag.",
+   "tier": "MEASURED (the text stands in the row); INFERRED (the grade)"
+  },
+  {
+   "row_id": "W5-004",
+   "field": "device_notes",
+   "e_class": "none (letter case)",
+   "severity": "low",
+   "origin": "writer template; routed as ROM-FE-PB-W5-01 and -06",
+   "defective_text": "At 8:34 rP prints",
+   "byte_evidence": "rP for RP stands twice in the corpus and sBLGNT once (W5-001 or W5-004, and W5-002).",
+   "proposed_cure": "Leave to the routed items.",
+   "tier": "MEASURED (the text stands in the row); INFERRED (the grade)"
+  },
+  {
+   "row_id": null,
+   "record": "fable_end_review/routed_items.v2.jsonl",
+   "e_class": "none (numbering)",
+   "severity": "low",
+   "origin": "register generator",
+   "defective_text": "ROM-FE-PB2-W3-01 to -05 name W3-001, W3-004, W3-008, W3-010, W3-011, W3-012 and W3-015 in the numbering of the fixed-up W3 file, with no numbering note",
+   "byte_evidence": "crosswalk: that W3-11 is delivered W3-009; delivered W3-011 is 6:1-6:4; no W3-015 exists",
+   "proposed_cure": "give the five items the numbering_note that three PB-W1 items carry, with the delivered ids, before the end packet is built",
+   "tier": "MEASURED"
+  },
+  {
+   "row_id": null,
+   "record": "BIBLE_CHUNKING_METHOD.v10.md",
+   "e_class": "none (silence)",
+   "severity": "low",
+   "origin": "adopted text of P07; tail of v10",
+   "defective_text": "the comparison of the two lenses names the parsing layer and not the two models; \"nine part rulings\" where twelve landed",
+   "byte_evidence": "no model name of the lenses stands in v10",
+   "proposed_cure": "one line in the next version",
+   "tier": "MEASURED"
+  },
+  {
+   "row_id": null,
+   "record": "deliverables/README.md",
+   "e_class": "none (superseded wording)",
+   "severity": "low",
+   "origin": "atlas lane",
+   "defective_text": "merging is the owner's act",
+   "byte_evidence": "OW-37 point 3 gives the append at --close to the orchestrator for the six books",
+   "proposed_cure": "cite OW-37 point 3",
+   "tier": "EXTRACTED"
+  }
+ ],
+ "close_gate_assessment": [
+  {
+   "item": "item 1 (support sample)",
+   "met": false,
+   "type": "DUE_AT_CLOSE_ACT",
+   "evidence": "What exists: this pass read the 12 sampled rows of a frame of 56 (every fifth) on corpus e575a241 and found both edges of each supported by its stated evidence, 0 defects of high or medium grade. What only the orchestrator can supply: the two lanes' digits side by side in the close evidence and the receipt. Not graded met on that promise.",
+   "tier": "MEASURED (the sample, my reading of it)"
+  },
+  {
+   "item": "item 2 (standing re-scan)",
+   "met": true,
+   "type": "met",
+   "evidence": "Campaign-level queue. For this book: normalize fixed 0 and defects 0, cap sweep green, citation sweep 0 problems, register and universals listed for triage; my own sweep of all tagged quotations found 0 failures.",
+   "tier": "MEASURED and EXTRACTED"
+  },
+  {
+   "item": "item 3 (deferred items)",
+   "met": true,
+   "type": "met",
+   "evidence": "Campaign-level list of work in other books. It names nothing of Romans and nothing of it falls due here.",
+   "tier": "EXTRACTED"
+  },
+  {
+   "item": "item 4 (OW-1 watch lanes)",
+   "met": true,
+   "type": "met",
+   "evidence": "For this book: no order of the rulings is lost in the parts I replayed (W4, W7, W8) and the BOSS record replays all nine. The validator report has no figure under the name E-23, so I ran a punctuation sweep myself: 7 places, 6 of which rule punctuation out or only report it, 1 (W3-010) that uses it as one of two grounds. Low, with an exact cure. The receipt should carry this figure. The retro part of the item concerns other books.",
+   "tier": "MEASURED"
+  },
+  {
+   "item": "item 5 (OW-2 hard gates)",
+   "met": true,
+   "type": "met",
+   "evidence": "Order parity GREEN on this corpus; Greek quotation bytes and tiers GREEN; WEB 0 flags; normalize 0 and 0; retention manifest of 184 files planned from the landed manifest; 86 of 86 rows candidate_review_complete, no hold. Appeals: no appeal file exists among my inputs and the tool does not test it. I found no appeal in the records I read. The close packet should say so in a line.",
+   "tier": "MEASURED (the arms tested); UNAVAILABLE to this lane (an enumeration of appeals)"
+  },
+  {
+   "item": "item 6 (Revelation)",
+   "met": true,
+   "type": "met",
+   "evidence": "Does not bind Romans. Its rule that headings and punctuation never drive a boundary is reported on under item 4.",
+   "tier": "EXTRACTED"
+  },
+  {
+   "item": "item 7 (retro semantic audit)",
+   "met": true,
+   "type": "met",
+   "evidence": "Concerns Isaiah, Psalms, Job, Proverbs, Ecclesiastes and Song only.",
+   "tier": "EXTRACTED"
+  },
+  {
+   "item": "item 8 (OW-3 quality control)",
+   "met": true,
+   "type": "met",
+   "evidence": "Repairs were checked by lanes other than their author (second rulings, TF4, TF5, TF6); both sides of each seam are weighed in every row read; models are given as ordered and not as verified.",
+   "tier": "EXTRACTED and MEASURED"
+  },
+  {
+   "item": "item 9 (owner repair ruling)",
+   "met": true,
+   "type": "met",
+   "evidence": "No gate of items 5, 6 and 8 was waived; no row stands unresolved at high or medium in what I read.",
+   "tier": "INFERRED"
+  },
+  {
+   "item": "item 10 (Fable final check)",
+   "met": false,
+   "type": "DEFERRED_OW28_FABLE_END_REVIEW",
+   "evidence": "The final check that OW-6 gives to Fable is recorded by this pass on the fallback model under OW-25, in the shape of OW-26 and OW-37. The Fable review itself comes at the end of the campaign (OW-28).",
+   "tier": "EXTRACTED"
+  },
+  {
+   "item": "item 11 (hard-book track)",
+   "met": false,
+   "type": "DEFERRED_OW28_FABLE_END_REVIEW",
+   "evidence": "Lens L2 and all rulings ran on claude-fable-5-2. The Fable review of the whole book is deferred. The hardness classification was not among my inputs, so I did not read how Romans is classed.",
+   "tier": "REPORTED; UNAVAILABLE (the classification)"
+  },
+  {
+   "item": "item 12 (end re-check decision)",
+   "met": true,
+   "type": "met",
+   "evidence": "It blocks the end of the campaign and not a book. Nothing falls due here.",
+   "tier": "EXTRACTED"
+  },
+  {
+   "item": "item 13 (per-attempt capture)",
+   "met": false,
+   "type": "OWED_TRANSCRIPT_AUDIT",
+   "evidence": "The census counts 84 attempts for Romans, 0 with a retained transcript and 0 observed. The runtime layer is therefore UNAVAILABLE for all of them and the audit of transcripts has not been run. The capture index is closed to a blind lane; its check verdict is the orchestrator's to state.",
+   "tier": "MEASURED (the census)"
+  },
+  {
+   "item": "item 14 (execution identity, cure binding, census)",
+   "met": false,
+   "type": "DUE_AT_CLOSE_ACT",
+   "evidence": "Shown: attempt and execution ids in the records; the repaired rows replay byte for byte to the corpus; the confirming lanes are not the authors; the census exists. Only the orchestrator can supply the cure-verification verdict bound to this corpus and its place in the close packet.",
+   "tier": "MEASURED and REPORTED"
+  },
+  {
+   "item": "item 15 (write authority)",
+   "met": true,
+   "type": "met",
+   "evidence": "Its text binds Ezekiel and Daniel. For Romans the close is the orchestrator's act under OW-37 point 3. Nothing has been written into shared close files except the nine log lines, which are recorded.",
+   "tier": "EXTRACTED"
+  },
+  {
+   "item": "item 16 (status update)",
+   "met": false,
+   "type": "DUE_AT_CLOSE_ACT",
+   "evidence": "Falls due when the book closes. The dry report gives the count it will state, 30 books closed with Romans. Time, tokens and pace are the orchestrator's to supply.",
+   "tier": "EXTRACTED"
+  },
+  {
+   "item": "item 17 (model roles)",
+   "met": false,
+   "type": "DEFERRED_OW28_FABLE_END_REVIEW",
+   "evidence": "Every writer row was read by a Fable lens and ruled by Fable. Later Opus work (scholar record, atlas, proposals and their adjudication, confirmations, this pass) has had no Fable check; that waits for the end review. The list of executions by role is not in what I read.",
+   "tier": "EXTRACTED and INFERRED"
+  },
+  {
+   "item": "item 18 (playbook)",
+   "met": false,
+   "type": "DUE_AT_CLOSE_ACT",
+   "evidence": "Nothing of it was among my inputs. Learning-log entries, the digest of the metrics file and the playbook version are the orchestrator's to supply.",
+   "tier": "UNAVAILABLE"
+  },
+  {
+   "item": "item 19 (quality over budget)",
+   "met": false,
+   "type": "DUE_AT_CLOSE_ACT",
+   "evidence": "I saw no gate narrowed for spend. The receipt preview has an empty field for measured tokens, so the spend and the one-line statement must come with the close evidence.",
+   "tier": "EXTRACTED"
+  },
+  {
+   "item": "item 20 (scholar record)",
+   "met": false,
+   "type": "DEFERRED_OW28_FABLE_END_REVIEW",
+   "evidence": "The record exists, is reproducible, passes its checker 20 of 20, binds this corpus and is staged with licence terms; I grade it fit to accept. The audit by a Fable execution is deferred, and OW-28 says that such a gate is never recorded met.",
+   "tier": "MEASURED"
+  },
+  {
+   "item": "item 21 (method record)",
+   "met": false,
+   "type": "DEFERRED_OW28_FABLE_END_REVIEW",
+   "evidence": "v10 differs from v9, names the source of each change and passes its checker 13 of 13; I grade it fit to accept. The Fable check is deferred.",
+   "tier": "MEASURED"
+  },
+  {
+   "item": "item 22 (atlas)",
+   "met": false,
+   "type": "DEFERRED_OW28_FABLE_END_REVIEW",
+   "evidence": "The rows reproduce, the checker passes 28 checks, linkages and blast classes are stated; I grade it fit to accept. The Fable check is deferred.",
+   "tier": "MEASURED"
+  },
+  {
+   "item": "item 23 (proposals)",
+   "met": true,
+   "type": "met",
+   "evidence": "One proposer, one adjudicator who was neither proposer nor orchestrator: 9 proposed, 9 adopted, 0 rejected, 0 deferred, 0 low-reward; carried into v10; the log append is exact.",
+   "tier": "MEASURED"
+  },
+  {
+   "item": "item 24 (true tiers)",
+   "met": true,
+   "type": "met",
+   "evidence": "In the rows read no judgement stands as a measurement, and the BOSS and confirmation records name their own limits. Three silences are reported as low: old row numbers in five routed items, two lens models not named in v10, writer ids as keys in the final manifest. None states a false source.",
+   "tier": "MEASURED and INFERRED"
+  },
+  {
+   "item": "item 25 (two lenses)",
+   "met": false,
+   "type": "DUE_AT_CLOSE_ACT",
+   "evidence": "Shown: two lenses on every part and class rulings on both; the repaired rows read here with their neighbours, each repair as ordered, true and in agreement with its neighbours. Only the orchestrator can set this lane beside the other and record both. Both lanes are one model family and so one voice.",
+   "tier": "MEASURED (my reading)"
+  },
+  {
+   "item": "addendum OW-28",
+   "met": false,
+   "type": "DEFERRED_OW28_FABLE_END_REVIEW",
+   "evidence": "The Fable end review is deferred. Its packet is not built yet (six unmet gates of the dry report); it must exist before --close.",
+   "tier": "MEASURED"
+  },
+  {
+   "item": "addendum OW-29",
+   "met": true,
+   "type": "met",
+   "evidence": "Nothing breached: --close has not been run, and the tool refuses while any gate is unmet; ten are unmet now. The duties after the close are not yet due and I do not record them as done.",
+   "tier": "MEASURED"
+  },
+  {
+   "item": "addendum OW-30",
+   "met": true,
+   "type": "met",
+   "evidence": "No row of the book carries a hold, so no precedent had to be applied; the feed holds exactly the 52 rows graded low or medium_low.",
+   "tier": "MEASURED"
+  },
+  {
+   "item": "addendum OW-36 and OW-37 point 3",
+   "met": true,
+   "type": "met",
+   "evidence": "Romans is one of the six books; the receipt cites the shape and the act rightly; the review stays DEFERRED and the audit OWED.",
+   "tier": "EXTRACTED"
+  },
+  {
+   "item": "addendum OW-38",
+   "met": true,
+   "type": "met",
+   "evidence": "Binds 1 Corinthians only. Its way of meeting items 1, 14 and 25 is the pattern used here; those three stay open above until the close evidence is pinned.",
+   "tier": "EXTRACTED"
+  },
+  {
+   "item": "addenda OW-20, OW-21, OW-22, OW-27",
+   "met": true,
+   "type": "met",
+   "evidence": "Concern Ezekiel and Daniel only and do not bind this close.",
+   "tier": "EXTRACTED"
+  }
+ ],
+ "book_items": {
+  "J1": {
+   "rows": [
+    "W1-001",
+    "W1-006",
+    "W2-006",
+    "W3-007",
+    "W4-002",
+    "W5-005",
+    "W5-010",
+    "W6-007",
+    "W6-012",
+    "W7-008",
+    "W8-007",
+    "W9-007"
+   ],
+   "corpus_sha256": "e575a241384aa43929b02bc1a2b6e8d8d530e679f5f046bf562cf697c45fce07",
+   "finding": "both edges of all 12 are supported by the stated evidence; row by row in postcheck.json",
+   "tier": "MEASURED (forms); INFERRED (the edges)"
+  },
+  "J2": {
+   "rows": [
+    "W1-002",
+    "W2-007",
+    "W3-009",
+    "W4-004",
+    "W4-005",
+    "W4-006",
+    "W7-001",
+    "W7-003",
+    "W7-004",
+    "W8-007"
+   ],
+   "finding": "each repair does what was ordered, the new text is true, no neighbour disagrees with it on a seam",
+   "tier": "MEASURED"
+  },
+  "J3": "items 1, 14, 16, 18, 19 and 25 above are recorded unmet as due at the close act",
+  "J4": "No routed item states a factual byte error that still stands. The letter-case slips (rP twice, sBLGNT once) and the ordinal at 5:17 still stand; they are wording."
+ },
+ "process_findings": [
+  "The brief of this pass lacked paths and used NQ numbers twice; a supplement settled it after the lane had started. Both lanes are said to have had the same page (REPORTED).",
+  "The Fable end packet is not built. Six gates of the close tool depend on it.",
+  "The validator report has no E-23 figure, though gate item 4 asks every receipt for one.",
+  "W3-010 names a full stop as a ground of its seam on the order of a part ruling, against the book's own strategy, and nobody routed it.",
+  "Five routed items use retired row numbers without a note.",
+  "The receipts file of the review lanes has changed since the landed manifest; the receipt preview says so.",
+  "Some closing texts speak in the older voice on who merges the atlas feed.",
+  "Three verdicts rest on one reader, and both lanes are one model family."
+ ],
+ "stage1_findings_disposition": [],
+ "transcript_coverage": {
+  "attempts_total": 84,
+  "attempts_with_a_transcript": 0,
+  "attempts_with_no_transcript": 84,
+  "bytes_audited_by_stage1": 0,
+  "reconcile_verdict": "NOT_RUN",
+  "statement": "The stage-1 transcript audit is OWED, NOT MET. Nobody has audited a transcript of this book's 84 attempts, none is retained, and nothing in this file should be read as if one had been."
+ },
+ "verdict": "fit_to_close",
+ "statement": "Fit to close on the evidence I read. The transcript audit is owed, the campaign-end Fable review is deferred, six items fall due at the close act itself, and the close tool must still show 0 unmet. This is the reading of a fallback model and not the Fable check that OW-6 names."
+}

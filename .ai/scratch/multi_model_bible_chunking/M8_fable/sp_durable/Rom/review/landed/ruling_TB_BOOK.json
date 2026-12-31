@@ -1,0 +1,339 @@
+{
+ "attempt_id": "rom_review_tb_book_a1",
+ "execution_id": "rom_review_tb_book_a1#e1",
+ "book": "Rom",
+ "lane": "TB",
+ "scope": "BOOK",
+ "model_ordered": "claude-fable-5-2",
+ "lens_inputs": [
+  {
+   "part": "W1",
+   "path": "Rom/review/landed/lens_L1_W1.json",
+   "sha256": "c5a81613f69f238e4d447fa229eec32af24f30808259d69c320d6923492f7151"
+  },
+  {
+   "part": "W2",
+   "path": "Rom/review/landed/lens_L1_W2.json",
+   "sha256": "f1805207f6bb5ce994c5163bb223839f5de3a856013e5e9d165e6bf762df0d8d"
+  },
+  {
+   "part": "W3",
+   "path": "Rom/review/landed/lens_L1_W3.json",
+   "sha256": "c731c28882964ead638624bbb062bc868c6296e740654d472dd8d5773e37b424"
+  },
+  {
+   "part": "W4",
+   "path": "Rom/review/landed/lens_L1_W4.json",
+   "sha256": "08aa7afc9298e9164073f03660e6bae0f6a266f5f772283f21705170f8e38c77"
+  },
+  {
+   "part": "W5",
+   "path": "Rom/review/landed/lens_L1_W5.json",
+   "sha256": "3793bfd8f055a525081f419f4b5321c5008bc40020d3f47db8eebde8772ff517"
+  },
+  {
+   "part": "W6",
+   "path": "Rom/review/landed/lens_L1_W6.json",
+   "sha256": "28c070df9d42d01b144a56000216995ba07de02e9ac4247ea9765ca93308b3a9"
+  },
+  {
+   "part": "W7",
+   "path": "Rom/review/landed/lens_L1_W7.json",
+   "sha256": "26352ea9ec19cc2ccd0d3cfd916aa51f3a79e85c552bce3ce57118c139f0b40d"
+  },
+  {
+   "part": "W8",
+   "path": "Rom/review/landed/lens_L1_W8.json",
+   "sha256": "c3bc27dbb462b28f658325bacd810257afec4c3646af4beabfd207814cc11e10"
+  },
+  {
+   "part": "W9",
+   "path": "Rom/review/landed/lens_L1_W9.json",
+   "sha256": "5035fa1ddbe3a9cc6d96ef648515fcfd32687564d6e37341ecd8c8fbed1e7cb5"
+  }
+ ],
+ "questions_file": {
+  "path": "Rom/review/questions/tb_questions.v1.md",
+  "sha256": "d8f8b18d2bb16375d641199c7c485001b9f2c051a9fdc4cc5160e73e86d9cba6"
+ },
+ "class_rulings": [
+  {
+   "class_id": "C1",
+   "question": "Does strategy section 2's closure requirement bind the plan's own A-graded parent seams? If yes, what replaces the closure there; if no, which seams are exempt and on what ground; and what must the validator test so that a negated mention can no longer pass?",
+   "ruling": "The closure list limits what a DEVICE may prove; it is not a precondition for a row to open at a plan parent start, where section 8 rule 1 already fixes a hard row boundary, and at a device-onset verse inside a parent a seam with no listed closure may stand only on warrant other than the device.",
+   "rule_text": "C1-R1 (parent start). A row whose first verse is a plan parent start opens there because section 8 rule 1 makes the parent seam a hard row boundary. It satisfies C1 by saying so: it names the parent id as the plan's seam, states plainly whether a listed closure kind (a completed me genoito answer, a citation or catena end, a doxology, amen or benediction, a change of addressee) stands in the verse before, and weighs both sides from the bytes. It never claims a listed closure that is not there. C1-R2 (what counts). A listed closure counts only when it is the last movement of the row before the seam: a me genoito inside the onset verse answers that verse's own question and closes nothing before it; an answer after which the objection is taken up again is not the closure nearest the seam. C1-R3 (inside a parent, closure present). At a device-onset verse that is not a parent start, the device may carry the onset when a listed closure stands as C1-R2 defines it. C1-R4 (inside a parent, no closure). Where none stands, the device carries nothing: the row says 'no listed closure stands before C:V', an INFERENTIAL is tested as the conclusion of the row before it first, a VOCATIVE alone opens nothing, and the seam stands only on section 6 warrant that does not depend on the device (a completed unit before it, and a change of voice, addressee or subject or a second text signal after it, each from the bytes and each tiered). Such a row is never confidence high and sets frontier_flag_considered true. With no such warrant the seam is removed. C1-R5 (false plan seam). A row never says its seam is the plan's unless its first verse is a plan parent start. C1-R6 (inside one sentence). A row never opens on a verse whose head depends grammatically on the verse before it (a relative pronoun taking its antecedent there, a clause still open), unless a section 7 disposition names that seam.",
+   "scope": "all rows",
+   "fixup_instruction": "Where a row at a parent start claims a listed closure that does not stand, replace the claim with the C1-R1 statement (field edit, no span change). Where a row opens at a device-onset verse inside a parent with no listed closure and shows no device-independent warrant under C1-R4, or opens inside one sentence under C1-R6, merge it with the row before it (or re-cut the parent) and rewrite both rationales; where it has that warrant, keep the span, add the C1-R4 statement, lower a high confidence and set the frontier flag. Delete any plan-seam claim that C1-R5 refuses.",
+   "validator_change": "C1 in _validate_writer_part_rom.py: (1) split the onset evidence into clauses (the CLAUSE split) and count a CLOSURE match only in a clause that holds no negator (no, not, none, neither, nor, without, never, lacks, absent); (2) if the row's first verse is a plan parent start, accept instead the declared form (the parent id, the words 'plan' and 'seam', and either an un-negated closure clause or the words 'no listed closure') and report it as a WARNING tagged C1-PLAN-SEAM; (3) if the first verse is on cal_no_onset, is not a parent start and has no un-negated closure clause, it is a problem unless the row carries 'no listed closure', frontier_flag_considered true and a confidence other than high, in which case it is a WARNING tagged C1-ROW-NO-CLOSURE for the part BOSS; (4) a problem when a row whose first verse is not a plan parent start says its seam is the plan's ('plan's own seam', 'plan seam', 'parent seam' named for its own opening edge).",
+   "evidence": [
+    "findings read whole: L1-W3-001, L1-W4-001, L1-W5-007, L1-W9-002, L1-W1-011, L1-W2-006 (their evidence is REPORTED; the facts below are measured)",
+    "strategy section 2, device-onset decision (self-labelled an INFERRED working rule, for Fable); section 8 rule 1; section 6 granularity; section 7 on 5:12-5:18",
+    "MEASURED (s6_build.py on strategy_plan_Rom.json parents and cal_no_onset): of the 11 verses the question lists, 8 are plan parent starts (3:21 5:12 6:1 6:15 7:1 7:7 8:31 16:17), all graded A in the section 5 table, and 3 are not parent starts (1:13 5:18 15:30): the question's premise that all 11 are parent seams is corrected",
+    "MEASURED (s6_build.py on rom_device_inventory.json formulae verses_rp): none of the 11 has a me genoito, citation, doxology, amen or benediction formula hit in the verse before it; of the 17 device-onset verses that open a parent, 14 have none (3:1 3:9 3:21 5:12 6:1 6:15 7:1 7:7 8:31 11:1 11:11 11:25 15:14 16:17); of the device-onset verses inside a parent, 20 have none (1:13 4:16 5:18 6:22 7:3 7:4 7:6 7:17 7:25 8:12 9:19 11:7 11:19 13:6 14:19 15:9 15:15 15:23 15:25 15:30)",
+    "MEASURED: 2:6 is not on cal_no_onset; RP 2:5 ends on ',' and 2:6 opens ὃς ἀποδώσει (rp:Rom.2.6); RP 5:17 ends on '.' and 5:18 opens Ἄρα οὖν (rp:Rom.5.18)",
+    "validator lines 135-137 and 420-423 (read): C1 is one regex search over the onset evidence, so a negated list of the closure words passes"
+   ]
+  },
+  {
+   "class_id": "T",
+   "question": "Where do MEASURED, EXTRACTED and INFERRED divide for (a) a count or presence/absence claim, (b) a boundary-of-quotation or closure claim, (c) a label; and should a mixed claim carry one tier word or split?",
+   "ruling": "A tier word covers only what its evidence reaches: a surface form swept by script is MEASURED, the content of a pinned list is EXTRACTED, and every extent, closure, function or label is INFERRED; a mixed claim is split, each part tiered where it ends.",
+   "rule_text": "T-a (count, presence, absence). MEASURED only for a surface form (a string, a skeleton stem, an ending) that the row's own script swept over a stated span, and only in those surface terms; EXTRACTED only for what a pinned list holds (a hit or no hit in a named inventory or mark list). A negative reaches no further than the form and span swept or the list read. A count that needs a grammatical category to decide what is counted (aorist, participle, main verb, second person) is INFERRED for the category; word the measured part by its form. An absence the lists do not record (an addressee change) is INFERRED, or MEASURED for the swept pronoun or vocative forms only. T-b (quotation boundary, closure). The formula's presence is EXTRACTED. Where the quotation ends, and that anything closes, ends, begins, resumes, answers or continues, is INFERRED (section 8 rule 4 makes extent a reading; no pinned file records an extent). T-c (label). A grammatical, literary or unit-type label is INFERRED. Saying that the inventory lists verse V under family X is EXTRACTED; the family name is the inventory's label and is not thereby the row's finding. T-mix. Split: one tier word after each claim. If a sentence is left unsplit, its tier word must be the lowest tier any part of it needs. A reading tiered MEASURED or EXTRACTED is a defect; a fact tiered below its evidence is not.",
+   "scope": "all rows",
+   "fixup_instruction": "none where the remedy is a tier word changed or a sentence split with its words kept (an exact correction the part BOSS can accept); a writer is needed only where a measured claim must be reworded to its surface form or a count redone, and then the order is: restate the claim in the terms the sweep measured, give its span, and tier the reading INFERRED.",
+   "validator_change": "C8, as a WARNING tagged C8-READING-TIER: a clause of a prose field whose only tier words are MEASURED or EXTRACTED and which holds a reading verb (closes, ends, begins, resumes, answers, continues, concludes, 'closed unit') or a grammatical label (aorist, participle, imperative, indicative, second person, first person, vocative, main verb). Advisory only: the tier of a reading is not computable.",
+   "evidence": [
+    "findings read whole: L1-W2-004, L1-W2-005, L1-W2-011, L1-W3-002, L1-W4-002, L1-W7-004, L1-W8-016, L1-W5-006, L1-W7-001, L1-W4-011",
+    "MEASURED (s6_build.py over the nine lens files): 118 findings, 32 DEFECT and 86 CONCERN; 38 carry tier 'tier'",
+    "strategy section 8 rule 8 (a negative is EXTRACTED when read from an inventory list and MEASURED only when the writer's script swept the span; a grammatical label is INFERRED) and rule 4 (voice and quotation extent)",
+    "MEASURED: RP second person plural pronoun forms in 6:1-6:14 stand at verses 11, 12, 13, 14 only, while 6:3 opens Ἢ ἀγνοεῖτε (rp:Rom.6.3), a verb the pronoun sweep does not reach; the claim 'the second person plural begins at 6:11' is therefore wider than its measurement"
+   ]
+  },
+  {
+   "class_id": "R",
+   "question": "What must a row say where section 8 rule 7 asks for a tradition and none is staged: state UNAVAILABLE, drop the claim, or keep it at some tier; and what tier, if any, may unstaged reception knowledge carry?",
+   "ruling": "The row reports that the reading is divided at the tier of the strategy text that says so, states that the traditions are UNAVAILABLE because no reception source is staged, and keeps any description beyond the strategy's own words at ASSUMED or drops it; it never says an attribution was made when none was.",
+   "rule_text": "R-1. A row holding a passage that section 8 rule 7 lists says that the strategy lists it as carrying divided reception (EXTRACTED, strategy section 8 rule 7), neutrally, and that no reading is adopted. R-2. It may describe the readings in the strategy's own terms where section 7 or section 8 gives them, tiered REPORTED with the strategy section named as the reporter. R-3. It states: the traditions that hold each reading are not named, because no reception source is staged (UNAVAILABLE). This statement is how rule 7's attribution duty is met while no source is staged. R-4. A description that goes beyond the strategy's words (a further reading, what each side holds) rests on the writer's unstaged knowledge: it is ASSUMED, never REPORTED, EXTRACTED or INFERRED, it names no tradition, person, confession or school, it gives each reading equal weight, and it may be dropped. R-5. The words 'attributed to their traditions', 'belong to their traditions' or the like, with no tradition named, claim a step that was not taken and are removed. R-6. No reception statement is a reason for a seam, against one, or for a confidence.",
+   "scope": "all rows",
+   "fixup_instruction": "none where R-3 replaces an unperformed attribution clause or a tier word changes to ASSUMED (exact corrections the part BOSS can accept); a writer is needed only where a row holding a rule-7 passage says nothing of its divided reception, and the order is: add R-1 and R-3 to device_notes, add R-2 only in the strategy's own terms, add nothing from memory above ASSUMED.",
+   "validator_change": "Two checks on device_notes: (1) a problem when a prose field says a reading is 'attributed to' or 'belongs to' its or their tradition(s) and the same field does not carry (UNAVAILABLE); (2) a WARNING when a row's span holds a verse of the rule-7 list (1:26-27, 3:22, 3:25, 3:26, 3:28, 5:12, 7:7-25, 8:28-30, 9:5, 9:6-29, 10:4, 11:25-32, 13:1-7, 14:5-6, 14:14, 16:1-2, 16:7) and device_notes carries neither the word 'divided' nor (UNAVAILABLE). The list is copied from section 8 rule 7.",
+   "evidence": [
+    "findings read whole: L1-W1-002, L1-W2-010, L1-W4-006, L1-W6-009, L1-W9-005; seen in the index only: L1-W1-006, L1-W2-013, L1-W3-009, L1-W4-007, L1-W4-010, L1-W5-011, L1-W5-012, L1-W8-003, L1-W8-006, L1-W9-006",
+    "strategy section 8 rule 7 (report each divided reading neutrally and attribute it to its tradition; never adjudicate; never let one move a seam) and rule 8 (tier every claim); writer template lines 84-87 (read by search: no version or reception source is staged; UNAVAILABLE; reception is prose metadata only)",
+    "UNAVAILABLE: no reception source is among the pinned inputs, so no tradition can be named from bytes; a staged reception source, which is the owner's act, would settle the attribution"
+   ]
+  },
+  {
+   "class_id": "A",
+   "question": "Is the mandated attribution line exempt from C8 and ngram7, or must it change; if it changes, what is the exact line for all rows; and is ngram7's kind-1 RED a tool question or a row question?",
+   "ruling": "The line is a licence statement and not a claim, so it is exempt from C8's per-clause warning and from ngram7, whose kind-1 RED is a tool question; the line itself changes once, to the inventory's attribution.greek byte for byte, because the template's line is a shortened copy of it.",
+   "rule_text": "A-1. Every row that carries Greek carries, once, at the end of device_notes, exactly this line and nothing joined to it: 'Greek witnesses: Robinson-Pierpont Byzantine Textform (Unlicense), primary; SBLGNT (CC BY 4.0), secondary; their attribution terms travel with any quotation'. A-2. The line carries no tier word and no explaining sentence: a licence statement is not a claim under section 8 rule 8. A-3. Where a row also carries the English line it is exactly: 'World English Bible (WEB); its attribution terms travel with any quotation'. A-4. The line is copied from rom_device_inventory.json attribution, which governs over the template's shortened copy.",
+   "scope": "all rows",
+   "fixup_instruction": "none for a writer: one deterministic sweep by the orchestrator over every row replaces the template's line (and any tier word or sentence appended to it) with the A-1 line, asserting one occurrence per row before and after; the sweep is byte work and is confirmed as the round's byte fixes are.",
+   "validator_change": "(1) Replace the four-key test (ATTR_KEYS) with an exact test: a row carrying Greek holds inventory attribution.greek exactly once. (2) C8: remove the exact attribution lines (greek and english, read from the inventory) from a field's text before the clause split, so they raise no 'no tier word' warning. (3) Rom/tools/ngram7.py: mask the same two exact lines before building grams; kind 1 is then not counted.",
+   "evidence": [
+    "finding read whole: L1-W5-014; the lens notes of W2, W4 and W6 (unresolved_uncertainty, read by search)",
+    "MEASURED (s6_build.py): rom_device_inventory.json attribution.greek is the template's line plus the clause '; their attribution terms travel with any quotation'; BRIEF_W.template.md holds the short line (True) and does not hold that clause anywhere (True)",
+    "strategy section 3: the attribution lines are EXTRACTED from the inventory and 'copied verbatim into every writer brief'",
+    "validator lines 144, 384-394 and 532-533 (read): the attribution test is four substrings, and C8 warns on the first clause of at least four words with no tier word, which the line's first clause always is",
+    "REPORTED by the questions file, not measured here: ngram7 RED on 24 grams and its two kinds; Rom/writer/combined_checks.v1.json and Rom/tools/ngram7.py are not pinned to this lane"
+   ]
+  },
+  {
+   "class_id": "S6",
+   "question": "Strategy-internal conflicts (a) to (f): rule each, and say which text governs.",
+   "ruling": "In each conflict the more specific strategy text governs and the general one is read in its light: (a) section 7, (b) section 2 for the device and section 6 for the seam, (c) the one-verse limit, (d) the over-split test read with section 8 rule 3, (e) section 6's span with section 7's expected row, (f) section 2 ruling 2 read with section 6's scriptural_exposition.",
+   "rule_text": "S6-a (1:25/1:26). Section 7's disposition governs: P03's rows may follow the handing-over refrains and the dia touto at 1:26, so a row may end on the doxology of 1:25. Section 2's word 'row-internal' is read as 'inside the parent': the doxology closes no parent. A seam at 1:25/1:26 is allowed, not required; a row ending there says the doxology closes a row and no parent. S6-b (7:3/7:4). Section 2 governs what a device may prove and section 6 governs whether a seam stands; this is C1-R4. A change of subject is section 6's far-side test and is not one of section 2's closures, so with no listed closure before it the device at 7:4 carries nothing and a seam there stands only on device-independent warrant from the bytes, never at confidence high. The inferential at 7:3 is tested as a conclusion and stays with what it concludes. S6-c (16:16). The one-verse limit governs: a one-verse row is for a doxology, a benediction or the thesis only. 'As at 16:16' names where the greeting changes kind; it does not license a one-verse row, and because 16:16 is the last verse of its parent the change of kind is recorded inside the greeting row. S6-d (12:16/12:17). The warning is a test, not a ban: a seam inside 12:9-12:21 needs a text signal of section 8 rule 3 measured from the bytes. An inclusio counts when both ends are measured, it opens at the row's first verse and closes at its last, and the stem stands nowhere else in the parent; the row then states both sides of its opening edge and is not confidence high. S6-e (16:20). Section 6's span for closing_appeal (16:17-19) and section 7's expected 16:20 row govern over a row's inferred reading: a row departs from a span the strategy names only on a MEASURED byte fact that the strategy's premise is false. The verse holding only sentences the inventory lists as benediction formulae meets 'the benediction alone'; the future verb of its first sentence, and the reading of that sentence as a promise, are disclosed as the rival (INFERRED). S6-f (4:3/4:4). Ruling 2 of section 2 governs and is read with section 6: a scriptural_exposition row holds the text it expounds. A seam straight after a citation is allowed only where the next verses do not expound that citation's wording; where they repeat its words (measured by shared stems), citation and exposition are one row.",
+   "scope": "all rows",
+   "fixup_instruction": "Where a row breaks S6-c, S6-e or S6-f the remedy moves a seam and needs a writer: merge the one-verse greeting row into the greeting row before it (c); cut closing_appeal at 16:19 and make 16:20 its own row with the rival disclosed (e); merge the citation's row with the row that expounds it (f). Where S6-a, S6-b or S6-d is met, no span changes: the row adds the stated disclosure, states both sides of its opening edge and lowers a high confidence; where S6-b or S6-d is not met, merge with the row before.",
+   "validator_change": "(1) Make the one-verse-row message a problem, not a warning, when unit_type is not doxology, benediction or thesis (S6-c). (2) A problem when a row typed closing_appeal holds 16:20 (S6-e), unless the row carries a MEASURED statement naming 16:20. (3) A WARNING tagged S6-F when a row's last verse is a CITATION family verse and the next row's first two verses share two or more skeleton stems of four or more letters with that verse (S6-f). S6-a, S6-b and S6-d are not computable beyond C1.",
+   "evidence": [
+    "findings read whole: L1-W1-005, L1-W9-007, L1-W9-008, L1-W7-009, L1-W7-003, L1-W9-009, L1-W3-007; (b) is raised only in W4's unresolved_uncertainty (read by search), by no finding",
+    "strategy section 2 (table rows DOXOLOGY and DOXOLOGY_AMEN; ruling 2; device-onset decision), section 6 (unit_type list and granularity), section 7 (1:18-32; 16:1-27, 'Expected: medium for the 16:20 row'; 10:5-8, 'the row holds 10:5 with its expositions'), section 8 rule 3 (inclusio among the text's own signals)",
+    "MEASURED (a): inventory formula families at 1:25 are doxology, doxology_amen, doxology_control; 1:26 is on cal_no_onset and is no parent start",
+    "MEASURED (b): 7:3 and 7:4 are on cal_no_onset, neither is a parent start, and no closing-family formula hits 7:2 or 7:3; RP second person plural pronoun forms in 7:1-7:6 stand at verse 4 only; 7:4 opens Ὥστε, ἀδελφοί μου, καὶ ὑμεῖς (rp:Rom.7.4)",
+    "MEASURED (c): the plan's P37 is 16:3-16:16 and P38 opens at 16:17; inventory families at 16:16 are greeting, none a doxology or benediction",
+    "MEASURED (d): the stem kak- in 12:9-12:21 stands at verses [17, 21] in RP and [17, 21] in SBLGNT and nowhere else in the parent; 12:17 opens Μηδενὶ κακὸν ἀντὶ κακοῦ (rp:Rom.12.17); no inventory formula hits 12:16 or 12:17",
+    "MEASURED (e): RP 16:20 holds 2 sentences; inventory families at 16:20 are benediction, benediction_control; the verb of the first sentence has one skeleton in both witnesses",
+    "MEASURED (f): in RP 4:1-4:5 the stem dikaiosyn- stands at verses [3, 5], pist- at [3, 5] and logiz-/logis- at [3, 4, 5]; 4:4 opens Τῷ δὲ ἐργαζομένῳ (rp:Rom.4.4)"
+   ]
+  },
+  {
+   "class_id": "N",
+   "question": "The rows and the strategy use 'near side' and 'far side' in opposite senses; fix one sense for all rows.",
+   "ruling": "One sense, the seam's, in reading order: the near side of a seam is the text before it and the far side is the text after it, whichever row is speaking.",
+   "rule_text": "N-1. 'Near side' of a seam means the text before it in reading order (the last verse of the row that ends there); 'far side' means the text after it (the first verse of the row that opens there). This is section 2's sense and holds for a row's opening edge and its closing edge alike. N-2. In prose a row may always write 'the verse before the seam' and 'the verse after the seam' instead, and does so wherever one field would otherwise use the words in two senses. N-3. A near/far tag inside boundary_evidence_refs follows N-1.",
+   "scope": "all rows",
+   "fixup_instruction": "none for a writer where only the words change: replace a 'near side' or 'far side' that N-1 refuses with 'the verse before the seam' or 'the verse after the seam' (an exact correction). If the evidence-ref tags use the opposite sense by their own definition, the orchestrator swaps them in one deterministic sweep over every row; that is byte work, not a writer's.",
+   "validator_change": "A problem when, in boundary_evidence_refs, an entry tagged as onset evidence on the near side cites a verse inside the row's own span, or one tagged far side cites the verse before the span (and the mirror for closing-edge tags), once the tag vocabulary is confirmed; prose use is not computable.",
+   "evidence": [
+    "findings read whole: L1-W3-010, L1-W3-011; seen in the index only: L1-W2-003",
+    "strategy section 2, device-onset decision: 'a closure on the near side and a change of subject or addressee on the far side' (seam-relative, reading order); section 6 says a row has a closure or change 'on its far side', meaning the row's own end, which is the one strategy use in the other sense",
+    "UNAVAILABLE: the definition of the near/far evidence-ref tags; a search of the validator and of the writer template for the tag word found none, so N-3 is ruled on the premise that the tags are free to follow N-1"
+   ]
+  }
+ ],
+ "tooling_rulings": [
+  {
+   "item": "Item 1",
+   "ruling": "stands",
+   "apply_to": "SP/Rom/review/build_review_launch.py (the Fable boss line of lanes TB, PBB, PB, PB2 and BB)",
+   "reason": "The sentence the builder replaces is the model sentence, which OW-36's own list of what travels in a launch message does not include; the three grant elements the question names are untouched (REPORTED by the questions file, with the shared check's MATCH; not run here). The replacement names its own authority in full: the owner's answer of 2026-12-09 and its amendment, each by path and sha256, so it does not present the Fable role as granted by OW-36, whose Limits clause grants no model authority, nor by OW-42. Moving the sentence would change a count-asserted tool and need its own checks for no gain in truth. Condition of this ruling: the line keeps both answer files and their digests, keeps the OW-25 statement for every other role, and never cites OW-36 or OW-42 as the source of the Fable role. Read: builder lines 129-138 and 1053-1059; ledger lines 3412-3434; both answer files."
+  },
+  {
+   "item": "Item 3",
+   "ruling": "change",
+   "apply_to": "SP/campaign/grader_models.v1.json through its generator campaign/gen_grader_models.py, and the close gate that reads it; Romans' and Revelation's lane completion rows",
+   "reason": "The receipt_rule's text asks for grader_fallback = {model: declared_fallback_model, statement} on every completion receipt while the fallback is in force. Written on the row of a lane that ran on claude-fable-5-2 that object would state a false model, and omitting the field hides the question. So: a Fable lane's completion row carries the field, with an explicit not-applicable value that names the model that ran and the owner answer that put it there (model_ran claude-fable-5-2, applies false, the two answer files by sha256), never the Opus object; the book's completion receipt still carries the carrier's grader_fallback object for the roles that ran on Opus and lists the roles that ran on Fable. Where the rule's text and this case conflict, truth governs what a row says and the carrier governs the gate: the gate does not pass on an omitted field or on a false one, so the carrier is amended first (a Rom entry naming the Fable boss roles, the model id and the answer files, as book_close_shapes does for Ezek; the carrier itself says a close tool never accepts an unnamed model, and claude-fable-5-2 is not named in it). This records an owner answer already given and asks the owner nothing new; the carrier is shared with Revelation, so the write is guarded for both books. Read: grader_models.v1.json whole."
+  }
+ ],
+ "notes_for_part_bosses": [
+  "Order of application: N first (it fixes the words the other rules use), then C1 and S6 (they can move a seam), then T, R and A (they change words and tier words inside rows that stand).",
+  "Premises to test on the rows, which this lane never saw: for C1, whether the row's first verse is a plan parent start and what the row actually claims as its closure; for S6, whether a row seam stands at the place named (1:25/1:26, 7:3/7:4, before 16:16, 12:16/12:17, 16:19/16:20, 4:3/4:4); for N-3, the sense the evidence-ref tags were written in; for A, whether a row carries the English line. A row outside a premise is reported as outside it, not forced under the rule.",
+  "The questions file lists 1:13, 5:18 and 15:30 among the plan's parent seams; measured, they are not parent starts. C1-R4 applies to rows opening there, not C1-R1.",
+  "A lens exact_correction that a class ruling supersedes is not applied as written: the class rule governs. A correction that already says what the class rule says may be accepted as it stands. Two kinds are superseded outright: a correction that appends a tier word or a sentence to the attribution line (A-2), and a correction that keeps reception prose at REPORTED with no reporter named (R-2, R-4).",
+  "A finding's recurrence across parts made it a class here; it does not make the finding right for a row. Each part BOSS still measures the row's bytes before applying a rule.",
+  "The sweeps ruled under A and N are the orchestrator's byte work over every row at once and are not part of any part's fix-up order.",
+  "S6-e and S6-c move in opposite directions on one-verse rows on purpose: the limit allows a one-verse benediction row and refuses a one-verse greeting row."
+ ],
+ "for_fable_end_review": [
+  {
+   "question_id": "C1",
+   "what": "Whether the section 5 grades (A at the eight the questions file names) stand at the 14 device-onset parent starts with no listed closure in the verse before (3:1 3:9 3:21 5:12 6:1 6:15 7:1 7:7 8:31 11:1 11:11 11:25 15:14 16:17), or the section 2 closure list should be widened (for instance by a completed conclusion with the verse-final 'our Lord' phrase that section 2 already measures at 5:21, 6:23 and 8:39).",
+   "why": "C1-R1 lets the rows open at these seams honestly, but it does not regrade a parent seam: the plan and the strategy's working rule still disagree, and the plan's own end-review list already carries the device-onset rule."
+  },
+  {
+   "question_id": "R",
+   "what": "Whether section 8 rule 7's duty to attribute each divided reading to its tradition is met for the book by R-3's UNAVAILABLE statement, or needs a staged reception source.",
+   "why": "The question touches the divided readings themselves; this ruling adjudicates none and names no tradition, and staging a source is the owner's act."
+  },
+  {
+   "question_id": "S6",
+   "what": "Strategy wording to repair at the next version: section 2's 'row-internal' for 1:25 against section 7; section 6's 'as at 16:16' against its own one-verse limit; section 6's 'on its far side' against section 2's sense of near and far; and whether the first sentence of 16:20 is a benediction or a promise, which S6-e leaves as a disclosed rival.",
+   "why": "The rules above make the rows consistent without changing the strategy text; the text itself is a pinned input no lane may patch, and the label at 16:20 is a reading."
+  }
+ ],
+ "verification": [
+  {
+   "claim": "all 23 pinned inputs match their digests",
+   "how": "s1_pins.py: sha256 of each file's bytes against the brief's table",
+   "result": "confirmed"
+  },
+  {
+   "claim": "the question's 11 C1 verses are all plan parent seams graded A",
+   "how": "s4_measure.py and s6_build.py on strategy_plan_Rom.json parents and the section 5 grade column: 8 are parent starts, 1:13 5:18 15:30 are not",
+   "result": "refuted"
+  },
+  {
+   "claim": "none of the 11 C1 verses has a listed closure formula in the verse before it",
+   "how": "s6_build.py on rom_device_inventory.json formulae verses_rp (families diatribe_answer, citation, doxology, doxology_amen, benediction)",
+   "result": "confirmed"
+  },
+  {
+   "claim": "the part validator's C1 passes a negated mention of the closure words",
+   "how": "read of _validate_writer_part_rom.py lines 135-137 and 420-423: one regex search, no negation test; the validator was not run",
+   "result": "confirmed"
+  },
+  {
+   "claim": "the writer template's attribution line drops a clause of the inventory's line",
+   "how": "s6_build.py: inventory attribution.greek against BRIEF_W.template.md text",
+   "result": "confirmed"
+  },
+  {
+   "claim": "38 findings carry tier 'tier'",
+   "how": "s6_build.py count over the nine lens files (the questions file says 38)",
+   "result": "confirmed"
+  },
+  {
+   "claim": "a second person plural stands in chapter 6 before 6:11",
+   "how": "s6_build.py: RP pronoun forms in 6:1-6:14 first stand at 6:11; the verb that opens 6:3 is second person plural by its ending, a label this lane holds as INFERRED",
+   "result": "confirmed"
+  },
+  {
+   "claim": "the kak- stem frames 12:17-12:21 and stands nowhere else in 12:9-12:21",
+   "how": "s6_build.py skeleton sweep of both witnesses",
+   "result": "confirmed"
+  },
+  {
+   "claim": "2:6 opens inside the sentence of 2:5",
+   "how": "s6_build.py: RP 2:5 ends on a comma and 2:6 opens on the two words quoted in C1's evidence; that the first is a relative pronoun is a label (INFERRED)",
+   "result": "confirmed"
+  },
+  {
+   "claim": "builder replaces exactly one OW-25 model sentence with a Fable line that cites both owner answer files by digest",
+   "how": "read of build_review_launch.py lines 129-138 (grep) and 1053-1059; the builder and the shared launch check were not run, and the check's MATCH is REPORTED by the questions file only",
+   "result": "confirmed"
+  }
+ ],
+ "tool_runs": [
+  {
+   "tool": "s1_pins.py",
+   "args": "",
+   "rc": 0,
+   "result": "pins matched 23 of 23; per-lens kind and tier counts printed"
+  },
+  {
+   "tool": "s2_index.py",
+   "args": "index 130; index 70; index 95 (to work/out_index.txt)",
+   "rc": 0,
+   "result": "one line per finding, 118 lines"
+  },
+  {
+   "tool": "s2_index.py",
+   "args": "show 1300 / show 1100 (13 named findings, to work/out_named.txt); show 950 (18 more findings, to work/out_more.txt)",
+   "rc": 0,
+   "result": "31 findings read whole or to the cut length"
+  },
+  {
+   "tool": "s2_index.py",
+   "args": "grep '7:3/7:4|7:4 ' 300; aux 'template|C8|ngram|attribution' 500 (to work/out_g.txt)",
+   "rc": 0,
+   "result": "no finding names 7:3/7:4; the lens notes on the attribution line found in W2, W4, W5 and W6"
+  },
+  {
+   "tool": "s3_plan.py",
+   "args": "",
+   "rc": 0,
+   "result": "shape of the plan and inventory; attribution lines; witness line counts 433 and 430"
+  },
+  {
+   "tool": "s4_measure.py",
+   "args": "",
+   "rc": 0,
+   "result": "46 cal verses, 17 open a parent; grade tally A 20, B 15, C 4; previous-verse closing-family hits per cal verse"
+  },
+  {
+   "tool": "s5_measure2.py",
+   "args": "",
+   "rc": 0,
+   "result": "stem and pronoun sweeps for 12:9-21, 4:1-8, 6:1-14, 7:1-6; verse-final marks"
+  },
+  {
+   "tool": "s6_build.py",
+   "args": "",
+   "rc": 0,
+   "result": "recomputed the measured facts, wrote work/items.jsonl, work/cursor.json and this deliverable, and ran the Greek collation recorded below"
+  }
+ ],
+ "greek_collation": {
+  "strings_checked": 24,
+  "all_found": true,
+  "method": "s6_build.py: 6 quoted slices were cut by word index from their verse line of Rom_rp.txt and each tested as an exact substring of that line; then every Greek-script run of the finished deliverable (18 runs) was tested as an exact substring of Rom_rp.txt; no SBLGNT string is quoted; missing: 0"
+ },
+ "unresolved_uncertainty": [
+  {
+   "what": "No rows file was seen, so every rule is stated on a premise about what rows do.",
+   "why_it_matters": "A part BOSS may find a row outside the premise; the rule then does not reach it."
+  },
+  {
+   "what": "The near/far evidence-ref tag vocabulary is defined in no file this lane could read.",
+   "why_it_matters": "N-3 may require a sweep of every row's tags, or none; the orchestrator must read the definition first."
+  },
+  {
+   "what": "ngram7's 24 RED grams, its two kinds and the combined checks were not seen; kind 2 (disclosure boilerplate) was not asked and is not ruled.",
+   "why_it_matters": "Masking the attribution lines clears kind 1 only; the book-wide check may stay RED on kind 2."
+  },
+  {
+   "what": "Whether the shortened template line already meets the witnesses' licence terms was not assessed; A rules only that the inventory's line governs.",
+   "why_it_matters": "Licence sufficiency at publication is the owner's question, not a class ruling."
+  },
+  {
+   "what": "S6-e reads 'the benediction alone' through the inventory's family labels; that the first sentence of 16:20 is a benediction and not a promise is a reading.",
+   "why_it_matters": "If the end review reads it as a promise, a one-verse 16:20 row fails section 6's benediction condition and the four-verse row returns."
+  },
+  {
+   "what": "The section 5 grade column was read by script for parent ids and grades only, because C1 turns on the grades; the questions file names section 5 only through 'graded A'.",
+   "why_it_matters": "Disclosed so the reading scope of this lane is exact."
+  },
+  {
+   "what": "Item 3 assumes no ledger directive must be cited for the Romans Fable answer in the carrier; only ledger lines 3412-3434 were read.",
+   "why_it_matters": "If the generator requires a directive id, the orchestrator records one from the owner's existing answers before amending the carrier."
+  },
+  {
+   "what": "The lens findings come from one blind lane on one model family; 31 of 118 were read whole or nearly, the rest in a one-line index.",
+   "why_it_matters": "A class not named in the questions file may exist among the findings read only in the index."
+  }
+ ],
+ "e19_selfreport": "I ran no listing and no glob. Every file was opened by its exact path from the brief; five content searches each named one exact pinned file (the strategy once, the validator twice, the writer template once, the builder once) and no directory.",
+ "limit": "one class-level BOSS ruling on recurring questions; candidate-only, non-authorizing research"
+}
