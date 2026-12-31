@@ -1,0 +1,1200 @@
+{
+ "identity": {
+  "attempt_id": "rev_lexical_check_x1ra1_a1",
+  "execution_id": "rev_lexical_check_x1ra1_a1#e1",
+  "model": "claude-fable-5-2 (as named by the harness to this agent; REPORTED)",
+  "role": "Fable blind delta CHECKER X1RA1 of revision lane X1R (OW-42, OW-44); the Fable boss X1RB rules"
+ },
+ "inputs_verified": {
+  "tier": "MEASURED",
+  "brief": [
+   "BRIEF_X1RA1.md",
+   "899c06298c4f55ff12d0a82241c3a2b5019bc9f7a4a48325ce24e3dfd3237b39",
+   "equal"
+  ],
+  "efficiency_contract": [
+   "REVIEWER_CONTINUATION_CONTRACT.v1.md",
+   "4577a87363a9dc378bf07d0055b85eac70a3139f9cec97f7bfb22cbdb9ab9d66",
+   "equal"
+  ],
+  "pinned_count": 19,
+  "pinned_all_equal": true,
+  "pinned": [
+   "ruling_x1b.json",
+   "lexical_layer.py",
+   "revision_record.json",
+   "report_x1r.json",
+   "final_message.md",
+   "selftest_result_strict.json",
+   "selftest_result_declared.json",
+   "rev_words.v1.jsonl",
+   "rev_lemmas.v1.jsonl",
+   "MANIFEST.v1.json",
+   "lexical_layer.py",
+   "rev_words.v1.jsonl",
+   "rev_lemmas.v1.jsonl",
+   "STAGING_RECEIPT.v1.json",
+   "STAGING_RECEIPT_F.v1.json",
+   "morphgnt_sblgnt_README.md",
+   "Rev_rp.txt",
+   "Rev_sbl.txt",
+   "ERROR_PATTERN_LEDGER.v1.md"
+  ],
+  "how": "sha256sum -c over pins.txt (pins_result.txt)",
+  "staged_files": {
+   "copied_into_mirror_after_size_and_sha256_check": 72,
+   "bad": [],
+   "by_set": {
+    "A_rp_parsed_nt": 27,
+    "B_sblgnt_morphgnt_nt": 27,
+    "C_greek_lexicons": 3,
+    "D_period_usage_lsj": 2,
+    "E_hebrew_lexicons": 4
+   },
+   "note": "63 files of receipt A-E, 2 of receipt F, both receipts, both witnesses, the candidates file, the alignment file and the tool: 72 files"
+  },
+  "authority": "ledger opened at the head of OW-36 (lines 3412-3419) and of OW-42 (lines 3974-3980) only; both headings and the owner words agree with the launch message"
+ },
+ "verdict": "INSTALL_AFTER_FIXES",
+ "verdict_reason": "R1-R16 are each made as ruled and each test holds; nothing unordered changed; the build and both selftests reproduce byte for byte. The fixes are not misses of the revision: finding X1RA1-01 (LexicalIndex entries of another letter under a lettered Hebrew key) is new and small, and X1RA1-02 and X1RA1-03 are the two open Hebrew items X1R itself raised. If the boss accepts those three with a lens caution and a manifest line instead of a code change, I see nothing else that blocks install.",
+ "mirror_run": {
+  "tier": "MEASURED",
+  "tool_sha256": "1a33365c9c294e384ea4e6eb6626cbf281738002a0813dfaff2154b59205305c",
+  "build": {
+   "rev_words.v1.jsonl": "18be8aac1fe8bb69cb71a9267acbd9c70b7de76cc86e81c7fe7843e2abc0301d",
+   "rev_lemmas.v1.jsonl": "ce328e0a0c46651690cf841365fd7b2b68d1fbc7589fd6ce0661c85f330fc86e",
+   "MANIFEST.v1.json": "39ea6a4295c17a9a5fed83e0caa833a18a12bea9f9d036caaceb057fbbb18458",
+   "equal_to_landed_revised_products": true
+  },
+  "selftest_strict": {
+   "exit": 1,
+   "result": "FAIL",
+   "failed": "the set A undecoded-code check only",
+   "result_sha256": "41e04404eee3c669c513f45708018bc2d65e3137de814d8d006ea4d1a0374cf5",
+   "equal_to_x1r_file": true
+  },
+  "selftest_declared": {
+   "exit": 0,
+   "result": "PASS",
+   "flags": "--accept-undecoded HEB --accept-undecoded N-NPM-S",
+   "result_sha256": "5c81a05ad0c63d36cca393a721f190e33f5f878e45a506e06b7f7479cbabbe4f",
+   "equal_to_x1r_file": true
+  },
+  "how": "run_audit.py runs the mirror copy under a Python audit hook that records every file open"
+ },
+ "per_change": [
+  {
+   "id": "R1",
+   "made_as_ruled": true,
+   "test_holds": true,
+   "your_figure": {
+    "abbott_smith_lemma_parts_with_suffix": 10,
+    "rev_9_5_sbl_tokens_with_G3375_as_number_or_key": 0,
+    "all_sbl_rows_with_G3375_as_number_or_key": 0,
+    "rev_9_5_rows_listing_G3375_as_unchosen_form_key_candidate": [
+     "sbl:Rev.9.5:10"
+    ],
+    "selftest_check_indexed_with_suffix": 0,
+    "G3375_row": false
+   },
+   "x1r_figure": {
+    "suffixed_lemma_parts": 10,
+    "rev_9_5_sbl_tokens_with_G3375": [],
+    "G3375_row_exists": false
+   },
+   "figures_equal": "equal on the ruling's test; X1R's 'anywhere' wording differs from my 1 row (see note)",
+   "evidence": "measA.py -> unit_02_words_R1_R5.json; st_declared/selftest_result.json",
+   "note": "X1R's test says 'anywhere'; sbl:Rev.9.5:10 lists G3375 inside form_key_candidates (the candidates the form keys left), not as its number. The ruling's test (no token carries G3375) holds. lemma_for_strong's body is unchanged from X1 (AST equal); it reads the stripped index built in Layer.__init__, so the ordered effect is present."
+  },
+  {
+   "id": "R2",
+   "made_as_ruled": true,
+   "test_holds": true,
+   "your_figure": {
+    "sbl_with_twin": 9374,
+    "sbl_without": 459,
+    "rp_with_twin": 9374,
+    "rows_whose_twin_differs_from_my_W1": 0,
+    "rows_without_MEASURED_W1_twin_field": 0,
+    "manifest_declares_W1": true
+   },
+   "x1r_figure": {
+    "sbl_with_twin": 9374,
+    "sbl_without": 459,
+    "rp_with_twin": 9374,
+    "rows_without_twin_field": 0,
+    "non_mutual": 0
+   },
+   "figures_equal": true,
+   "evidence": "measA.py (own N1 and difflib over the staged witnesses) -> unit_02_words_R1_R5.json"
+  },
+  {
+   "id": "R3",
+   "made_as_ruled": true,
+   "test_holds": true,
+   "your_figure": {
+    "contested_tokens": 62,
+    "pairs_distinct": 13,
+    "pairs": [
+     [
+      "G3708",
+      "G2400",
+      25
+     ],
+     [
+      "G1492",
+      "G6063",
+      11
+     ],
+     [
+      "G1163",
+      "G1210",
+      7
+     ],
+     [
+      "G5315",
+      "G2068",
+      6
+     ],
+     [
+      "G2046",
+      "G3004",
+      3
+     ],
+     [
+      "G3739",
+      "G3588",
+      2
+     ],
+     [
+      "G2448",
+      "G2455",
+      2
+     ],
+     [
+      "G1492",
+      "G3708",
+      1
+     ],
+     [
+      "G0715",
+      "G20140",
+      1
+     ],
+     [
+      "G3182",
+      "G3184",
+      1
+     ],
+     [
+      "G0846",
+      "G1438",
+      1
+     ],
+     [
+      "G1306",
+      "G6897",
+      1
+     ],
+     [
+      "G5035",
+      "G5036",
+      1
+     ]
+    ],
+    "manifest_pairs_equal_mine": true,
+    "Rev.1.1:13": {
+     "value": null,
+     "tier": "UNRESOLVED",
+     "why": "cross-witness disagreement",
+     "cands": [
+      [
+       "G1210",
+       "K_B_STRONG_TBESG_FORM",
+       "INFERRED"
+      ],
+      [
+       "G1163",
+       "K_A_STRONG",
+       "INFERRED"
+      ]
+     ],
+     "lexeme_keys": [],
+     "contested_keys": [
+      "G1163",
+      "G1210"
+     ]
+    },
+    "all_contested_rows_empty_lexeme_keys_and_two_INFERRED_candidates": true,
+    "sbl_rows_differing_from_my_full_rederivation": 0,
+    "rp_rows_with_more_than_one_number": 0
+   },
+   "x1r_figure": {
+    "contested_tokens": 62,
+    "pairs_distinct": 13,
+    "value": null,
+    "candidates": [
+     "G1163",
+     "G1210"
+    ]
+   },
+   "figures_equal": true,
+   "evidence": "measA.py -> unit_02_words_R1_R5.json"
+  },
+  {
+   "id": "R4",
+   "made_as_ruled": true,
+   "test_holds": true,
+   "your_figure": {
+    "sbl_strongs_REPORTED": 0,
+    "by_tier_key": {
+     "INFERRED K_B_STRONG_AS_LEMMA": 53,
+     "INFERRED K_B_STRONG_RP_TWIN": 83,
+     "INFERRED K_B_STRONG_TBESG_FORM": 9627,
+     "UNRESOLVED no unique Strong's number by": 8,
+     "UNRESOLVED cross-witness disagreement": 62
+    },
+    "INFERRED_without_key_and_two_inputs": 0,
+    "homograph_flagged": 17,
+    "homograph_by_my_own_abbott_smith_scan": 17,
+    "flag_disagreements": 0,
+    "manifest": {
+     "tier": "MEASURED",
+     "how": "SBLGNT tokens whose MorphGNT lemma (NFC) equals an Abbott-Smith lemma part that carries a '_<digits>' homograph suffix (R1, R4)",
+     "abbott_smith_lemma_parts_with_suffix": 10,
+     "tokens": 17,
+     "lemmas": 3
+    },
+    "manifest_tiers": [
+     "MEASURED",
+     "REPORTED",
+     "INFERRED",
+     "UNRESOLVED",
+     "ASSUMED"
+    ]
+   },
+   "x1r_figure": {
+    "REPORTED": 0,
+    "AS_LEMMA": 53,
+    "RP_TWIN": 83,
+    "TBESG_FORM": 9627,
+    "UNRESOLVED": 70,
+    "homograph_flagged_tokens": 17
+   },
+   "figures_equal": true,
+   "evidence": "measA.py -> unit_02_words_R1_R5.json",
+   "note": "The twin key's two inputs are MEASURED (the twin) and REPORTED (its number); R4's 'two REPORTED inputs' is about the form keys, where both are REPORTED in every row."
+  },
+  {
+   "id": "R5",
+   "made_as_ruled": true,
+   "test_holds": true,
+   "your_figure": {
+    "twin_key_tokens": 83,
+    "Rev.9.5:10": [
+     [
+      "G3376"
+     ],
+     "INFERRED",
+     "K_B_STRONG_RP_TWIN"
+    ],
+    "six_month_tokens_G3376_by_twin_key": true,
+    "unresolved_not_contested": {
+     "no twin": 8
+    },
+    "twin_key_tokens_where_form_keys_left_candidates": 6,
+    "landed_null_to_value_by_twin_key": 77,
+    "landed_value_to_other_value_by_twin_key": 6
+   },
+   "x1r_figure": {
+    "twin_key_tokens": 83,
+    "of_landed_85": 77,
+    "of_month_6": 6,
+    "unresolved_without_twin": 8
+   },
+   "figures_equal": true,
+   "evidence": "measA.py, measD.py -> unit_02, unit_05"
+  },
+  {
+   "id": "R6",
+   "made_as_ruled": true,
+   "test_holds": true,
+   "your_figure": {
+    "rows": 938,
+    "link_tiers_by_kind": {
+     "strongs | INFERRED | INFERRED": 931,
+     "sbl_lemma_unlinked | REPORTED | REPORTED": 7
+    },
+    "rows_disagreeing_with_my_recount_of_rp_sbl_contested_see_also": {},
+    "rows_with_see_also": 24,
+    "G1210": {
+     "sbl": 2,
+     "contested": 7,
+     "see_also": [
+      [
+       "G1163",
+       7
+      ]
+     ],
+     "ntA": 44,
+     "ntB": 154
+    },
+    "G1163": {
+     "rp": 8,
+     "sbl": 0,
+     "contested": 7,
+     "see_also": [
+      [
+       "G1210",
+       7
+      ]
+     ],
+     "ntA": 104,
+     "ntB": 0
+    }
+   },
+   "x1r_figure": {
+    "G1210_sbl_landed": 9,
+    "G1210_sbl_now": 2,
+    "G1210_contested": 7,
+    "name_each_other": true,
+    "link_tiers": {
+     "strongs INFERRED": 931,
+     "unlinked REPORTED": 7
+    },
+    "rows_with_see_also": 24
+   },
+   "figures_equal": true,
+   "evidence": "measC.py -> unit_04_lemmas_R6_R12_R14.json",
+   "note": "The 7 unlinked-lemma rows carry link_tier REPORTED, not INFERRED: their key is MorphGNT's own lemma and no join is made. R6 says 'carry link_tier INFERRED' without the exception; I read X1R's application as faithful to OW-18, for the boss to confirm."
+  },
+  {
+   "id": "R7",
+   "made_as_ruled": true,
+   "test_holds": true,
+   "your_figure": {
+    "verse_1_1_lines": 116,
+    "lines_with_a_number_and_no_tier_word": 0,
+    "lines_giving_to_bind_as_REPORTED": 0,
+    "token_13_shows_CONTESTED_with_both_candidates": true,
+    "lemma_G1210_lines": 57
+   },
+   "x1r_figure": {
+    "output_lines": 116,
+    "token13_contested_line": true,
+    "lines_giving_that_gloss_as_REPORTED_meaning": 0
+   },
+   "figures_equal": true,
+   "evidence": "cmd_verse_1_1.txt, cmd_verse_9_5.txt, cmd_lemma_G1210.txt; measE.py -> unit_06_R7_R15_F2.json",
+   "note": "In the lemma command the two column lines of a TBESG or LSJ entry carry no tier word themselves; the entry's header line above them does."
+  },
+  {
+   "id": "R8",
+   "made_as_ruled": true,
+   "test_holds": true,
+   "your_figure": {
+    "nt_words_with_alternate": 28,
+    "files": 15,
+    "set_A_words_read_by_my_tokenizer": 140149,
+    "tokens_my_tokenizer_could_not_place": {},
+    "alternate_with_different_number": [
+     [
+      "2TI.csv",
+      "2",
+      "6",
+      [
+       [
+        [
+         "4412"
+        ],
+        "ADV-S"
+       ],
+       [
+        [
+         "4413"
+        ],
+        "A-ASN-S"
+       ]
+      ]
+     ]
+    ],
+    "rp:Rev.3.17:7": [
+     "A-GSN-N",
+     [
+      "A-GSM-N"
+     ],
+     "REPORTED",
+     "A:REV.csv"
+    ],
+    "scope_limit": [
+     "The set A concordance counts the first parse of each entry only; alternative parses are recorded on the words rows (alternative_parses) and counted in set_A_alt"
+    ]
+   },
+   "x1r_figure": {
+    "nt_words": 28,
+    "nt_files": 15,
+    "residue": {},
+    "primary": "A-GSN-N",
+    "alternates": [
+     "A-GSM-N"
+    ],
+    "different_number": "2TI 2:6 G4412 then G4413"
+   },
+   "figures_equal": true,
+   "evidence": "measB.py -> unit_03_R8_R11.json"
+  },
+  {
+   "id": "R9",
+   "made_as_ruled": true,
+   "test_holds": true,
+   "your_figure": {
+    "sbl_decodes_differing_from_my_own_README_decode": 0,
+    "tier_src_key": {
+     "REPORTED | F:morphgnt_sblgnt_README | K_B_DECODE_README": 9833
+    },
+    "assumed": {
+     "case ASSUMED vocative": 9
+    },
+    "twin_values": {
+     "Vocative": 8,
+     "Nominative": 1
+    },
+    "characters_outside_lists": {
+     "case V": 9
+    },
+    "RI_label": "interrogative/indefinite pronoun",
+    "citation_copied_at": [
+     "/licences/1/attribution_citation_from_readme/value"
+    ],
+    "not_staged_statements_left": 0,
+    "README_in_sources_used": [
+     "morphgnt_sblgnt_README.md"
+    ],
+    "receipt_F": {
+     "file": "F_code_keys/STAGING_RECEIPT_F.v1.json",
+     "sha256": "95cd202feb685b9afc0f69193e4d9689773df4c0ef7fcc981cce73a3eb04aab1"
+    },
+    "landed_label_changes": [
+     [
+      "part_of_speech: interrogative or indefinite pronoun -> interrogative/indefinite pronoun",
+      28
+     ]
+    ]
+   },
+   "x1r_figure": {
+    "assumed_case_V": 9,
+    "twins": {
+     "Vocative": 8,
+     "Nominative": 1
+    },
+    "RI_label_equals_readme": true,
+    "not_staged_statements_left": 0
+   },
+   "figures_equal": true,
+   "evidence": "measB.py, measD.py -> unit_03, unit_05"
+  },
+  {
+   "id": "R10",
+   "made_as_ruled": true,
+   "test_holds": true,
+   "your_figure": {
+    "rows": {
+     "rp:Rev.2.5:8": [
+      "A-APN-S",
+      "INFERRED",
+      null,
+      "REPORTED",
+      "Superlative"
+     ],
+     "rp:Rev.2.19:22": [
+      "A-APN-S",
+      "INFERRED",
+      null,
+      "REPORTED",
+      "Superlative"
+     ],
+     "rp:Rev.2.19:25": [
+      "A-GPN-S",
+      "INFERRED",
+      null,
+      "REPORTED",
+      "Superlative"
+     ],
+     "rp:Rev.15.1:16": [
+      "A-APF-S",
+      "INFERRED",
+      null,
+      "REPORTED",
+      "Superlative"
+     ]
+    },
+    "tegmc_A_xxx_S_siblings": 16,
+    "distinct_deltas": [
+     [
+      [
+       "extra",
+       "Superlative"
+      ]
+     ]
+    ]
+   },
+   "x1r_figure": {
+    "four_rows": "INFERRED, summary null, base_code_summary REPORTED"
+   },
+   "figures_equal": true,
+   "evidence": "measB.py -> unit_03_R8_R11.json"
+  },
+  {
+   "id": "R11",
+   "made_as_ruled": true,
+   "test_holds": true,
+   "your_figure": {
+    "rows": 18,
+    "codes": {
+     "HEB": 16,
+     "N-NPM-S": 2
+    },
+    "all_null_with_why_and_evidence_UNAVAILABLE": true,
+    "parse_code_still_REPORTED": true,
+    "tegmc_related_lines_by_my_scan": [
+     1726,
+     1991,
+     2286,
+     2441,
+     2581,
+     8363
+    ],
+    "manifest_token_ids_equal_rows": true,
+    "strict_selftest_exit": 1,
+    "declared_selftest_exit": 0,
+    "manifest_names_declaration_and_ruling_execution_id": true
+   },
+   "x1r_figure": {
+    "rows": 18,
+    "codes": {
+     "HEB": 16,
+     "N-NPM-S": 2
+    },
+    "related_lines": [
+     1726,
+     1991,
+     2286,
+     2441,
+     2581,
+     8363
+    ],
+    "strict": "FAIL",
+    "declared": "PASS"
+   },
+   "figures_equal": true,
+   "evidence": "measB.py; st_strict, st_declared; unit_03_manifest_strings.txt"
+  },
+  {
+   "id": "R12",
+   "made_as_ruled": true,
+   "test_holds": true,
+   "your_figure": {
+    "form_matches_on_lettered_row": 21,
+    "lacking_matched_row": 0,
+    "resolved_without_tbesh_row": 20,
+    "of_which_not_flagged": 0,
+    "ambiguous_by_letter_items": 385,
+    "resolved_items_whose_stored_rows_differ_from_my_TBESH_expectation": 0,
+    "named_with_letter": 20
+   },
+   "x1r_figure": {
+    "form_matches_lettered": 21,
+    "lacking_matched_row": 0,
+    "resolved_without_tbesh_row": 20,
+    "flagged": 20,
+    "ambiguous_by_letter_items": 385
+   },
+   "figures_equal": true,
+   "evidence": "measC.py -> unit_04",
+   "note": "The test's second arm ('drop to 0 or are each flagged') holds by the flag: 20 remain, all flagged. See findings X1RA1-01 and X1RA1-02: R12 covers TBESH only, and what the 20 flags say is narrower than what TBESH states."
+  },
+  {
+   "id": "R13",
+   "made_as_ruled": true,
+   "test_holds": true,
+   "your_figure": {
+    "by_key_tier_status": {
+     "K_HEB_STRONG | REPORTED | RESOLVED": 1431,
+     "None | UNRESOLVED | UNRESOLVED": 262,
+     "K_HEB_FORM_AS_SAME_ROW | INFERRED | RESOLVED": 1117,
+     "K_HEB_FORM_TBESH | INFERRED | RESOLVED": 246
+    },
+    "resolved_without_src": 0
+   },
+   "x1r_figure": {
+    "K_HEB_STRONG REPORTED": 1431,
+    "AS_SAME_ROW INFERRED": 1117,
+    "FORM_TBESH INFERRED": 246,
+    "UNRESOLVED": 262,
+    "resolved_without_src": 0
+   },
+   "figures_equal": true,
+   "evidence": "measC.py -> unit_04"
+  },
+  {
+   "id": "R14",
+   "made_as_ruled": true,
+   "test_holds": true,
+   "your_figure": {
+    "entry_objects": 9110,
+    "by_source": {
+     "C:abbott-smith": 932,
+     "C:TBESG": 1019,
+     "D:TFLSJ-0-5624": 1009,
+     "E:TBESH": 2950,
+     "E:LexicalIndex": 1595,
+     "E:BDB": 1595,
+     "D:TFLSJ-extra": 10
+    },
+    "not_REPORTED_or_bytes_differ_from_source": {},
+    "value_objects_walked": {
+     "value objects": 140027
+    }
+   },
+   "x1r_figure": {
+    "entry_objects": 9110,
+    "with_tier": 9110
+   },
+   "figures_equal": true,
+   "evidence": "measC.py -> unit_04; selftest check 22 in st_declared",
+   "note": "X1B predicted 8318; 9110 is the measured count because R12 stores more TBESH rows. Every one carries tier REPORTED and src, and equals its source bytes at its offset by my own check."
+  },
+  {
+   "id": "R15",
+   "made_as_ruled": true,
+   "test_holds": true,
+   "your_figure": {
+    "conversion_rule_1_names_every_unicode_whitespace": true,
+    "N1_text_names_a_book": false,
+    "align_pin_in_BOOKS": [
+     "a5224a2a981988ba38302caa32d5b05f6269c0bb9ae22ad43667668cd5b9a37e"
+    ],
+    "selftest_align_check": "PASS (disk equals pin)",
+    "xml_refusals": {
+     "x1ra1_bad_latin1.xml": "REFUSED: x1ra1_bad_latin1.xml is not UTF-8",
+     "x1ra1_declared_latin1.xml": "REFUSED: x1ra1_declared_latin1.xml declares encoding 'ISO-8859-1', not UTF-8",
+     "x1ra1_utf16.xml": "REFUSED: x1ra1_utf16.xml is not UTF-8",
+     "x1ra1_doctype.xml": "REFUSED: x1ra1_doctype.xml carries a DOCTYPE or ENTITY declaration",
+     "x1ra1_ok_utf8.xml": "ACCEPTED",
+     "x1ra1_bad_latin1.txt": "ACCEPTED",
+     "digest_mismatch": "REFUSED: x1ra1_tampered.xml: disk size 50 sha256 991381572a0"
+    },
+    "n1_non_letter_characters_by_my_count": 0
+   },
+   "x1r_figure": {
+    "align_pin": "a5224a2a...",
+    "xml_refusals": 2
+   },
+   "figures_equal": true,
+   "evidence": "measB.py, measE.py; unit_03_manifest_strings.txt",
+   "note": "A non-UTF-8 file that is not .xml passes Ctx.staged and would stop at the strict decode in Ctx.text; R15 ordered the .xml refusal only."
+  },
+  {
+   "id": "R16",
+   "made_as_ruled": true,
+   "test_holds": true,
+   "your_figure": {
+    "my_build_equals_landed_products_by_sha256": true,
+    "selftest_two_builds_identical": true,
+    "no_INFERRED_gloss_statement_left": true,
+    "words_fields_differing_rows": {
+     "rp.parse_decoded": 22,
+     "sbl.strongs": 9833,
+     "sbl.parse_decoded": 9833,
+     "sbl.lexeme_keys": 145
+    },
+    "words_fields_added_rows": {
+     "rp.twin": 9897,
+     "rp.alternative_parses": 1,
+     "sbl.twin": 9833,
+     "sbl.contested_keys": 62
+    },
+    "lemmas_fields_differing_after_removing_additions": {
+     "book_occurrences": 48,
+     "sbl_lemmas": 37,
+     "hebrew": 774
+    },
+    "lemma_rows_gone": 27,
+    "lemma_rows_new": []
+   },
+   "x1r_figure": {
+    "words": {
+     "rp.parse_decoded": 22,
+     "sbl.lexeme_keys": 145,
+     "sbl.parse_decoded": 9833,
+     "sbl.strongs": 9833
+    },
+    "lemmas_after_removing_additions": {
+     "book_occurrences": 48,
+     "hebrew": 774,
+     "sbl_lemmas": 37
+    },
+    "rows_gone": 27,
+    "rows_new": 0
+   },
+   "figures_equal": true,
+   "evidence": "measD.py -> unit_05_diff_tool_F1.json; build1; st_strict; st_declared"
+  }
+ ],
+ "unordered_changes": {
+  "tier": "MEASURED",
+  "products": "none found",
+  "words": {
+   "old_rows": 19730,
+   "new_rows": 19730,
+   "new_ids_not_in_old": 0,
+   "fields_differing_rows": {
+    "rp.parse_decoded": 22,
+    "sbl.strongs": 9833,
+    "sbl.parse_decoded": 9833,
+    "sbl.lexeme_keys": 145
+   },
+   "fields_added_rows": {
+    "rp.twin": 9897,
+    "rp.alternative_parses": 1,
+    "sbl.twin": 9833,
+    "sbl.contested_keys": 62
+   },
+   "fields_removed_rows": {},
+   "sbl_strongs_value_change": {
+    "same value": 9688,
+    "value->null (cross-witness disagreement)": 62,
+    "null->value by K_B_STRONG_RP_TWIN": 77,
+    "value->other value by K_B_STRONG_RP_TWIN": 6
+   },
+   "sbl_strongs_same_value_detail": {
+    "same value: other subfields equal": 9688,
+    "tier REPORTED->INFERRED": 9680,
+    "tier UNRESOLVED->UNRESOLVED": 8
+   },
+   "sbl_parse_decoded": {
+    "value equal after casefold (assumed case folded in)": 9805,
+    "tier ASSUMED/K_B_DECODE_TABLE -> REPORTED/K_B_DECODE_README": 9833,
+    "value differs after casefold": 28
+   },
+   "sbl_decode_label_changes": [
+    [
+     "part_of_speech: interrogative or indefinite pronoun -> interrogative/indefinite pronoun",
+     28
+    ]
+   ],
+   "rp_parse_decoded_changes": {
+    "HEB: UNRESOLVED -> UNRESOLVED": 16,
+    "A-APN-S: REPORTED -> INFERRED": 2,
+    "A-GPN-S: REPORTED -> INFERRED": 1,
+    "N-NPM-S: UNRESOLVED -> UNRESOLVED": 2,
+    "A-APF-S: REPORTED -> INFERRED": 1
+   },
+   "sbl_lexeme_keys_changes": {
+    "G -> empty": 62,
+    "lemma:* -> G": 77,
+    "G -> G": 6
+   }
+  },
+  "lemmas": {
+   "old_rows": 965,
+   "new_rows": 938,
+   "gone": 27,
+   "gone_strongs_keys": [
+    "G3375"
+   ],
+   "gone_unlinked_lemma_rows": 26,
+   "new_keys": [],
+   "fields_differing_rows": {
+    "book_occurrences": 938,
+    "nt_occurrences": 938,
+    "lexicon": 932,
+    "sbl_lemmas": 37,
+    "hebrew": 774
+   },
+   "fields_differing_after_removing_additions": {
+    "book_occurrences": 48,
+    "sbl_lemmas": 37,
+    "hebrew": 774
+   },
+   "new_top_fields": {
+    "see_also": 938
+   },
+   "lexicon_differs_beyond_tier_rows": [],
+   "book_occurrences": {},
+   "nt_occurrences": {},
+   "hebrew": {
+    "entries keys only old": 4,
+    "entries keys only new": 38,
+    "named.+src": 2794,
+    "tier REPORTED->INFERRED (K_HEB_FORM_AS_SAME_ROW)": 1117,
+    "named.+ambiguous_by_letter": 385,
+    "named.+tbesh_estrongs": 385,
+    "tbesh rows: more rows now": 191,
+    "resolved_to: letter added": 41,
+    "named.+letter_not_in_tbesh": 20,
+    "named.+no_tbesh_row": 20,
+    "tier REPORTED->INFERRED (K_HEB_FORM_TBESH)": 246
+   },
+   "old_strongs_rows_without_AS": [
+    "G4823",
+    "G6063",
+    "G6897",
+    "G20140"
+   ],
+   "old_unlinked_with_AS": 4,
+   "new_unlinked_with_AS": 1
+  },
+  "tool": {
+   "functions_old": 49,
+   "functions_new": 52,
+   "added": [
+    "Layer.a_decoded",
+    "Layer.tbesh_keys",
+    "readme_b_table"
+   ],
+   "removed": [],
+   "changed": [
+    "Ctx.__init__",
+    "Ctx.staged",
+    "Layer.__init__",
+    "Layer.corroborate_b",
+    "Layer.heb_entries",
+    "Layer.heb_resolve",
+    "Layer.hebrew_named",
+    "Layer.lemma_rows",
+    "Layer.word_row",
+    "Layer.words",
+    "build",
+    "cmd_lemma",
+    "cmd_verse",
+    "coverage",
+    "decode_B",
+    "parse_A",
+    "selftest",
+    "tsv_entry",
+    "xml_entry"
+   ],
+   "unchanged": 30,
+   "consts_changed": [
+    "ATTEMPT",
+    "BOOKS",
+    "CONVERSION",
+    "ENTRY_A",
+    "KEYS",
+    "NORMALISATION"
+   ],
+   "consts_added": [
+    "ALT_A",
+    "ASSUMED_B",
+    "D1_ACCEPTED",
+    "PARENT",
+    "README_B",
+    "RECEIPT_F_NAME",
+    "RECEIPT_F_SHA256",
+    "RULING",
+    "import:Import(names=[alias(name='argparse'), alias(name='csv'), alias(name='difflib'), alias(name='hashlib'), alias(name='html'), alias(name='io'), alias(name='json'), alias(name='re'), alias(name='sys'), alias(name='unicodedata')])"
+   ],
+   "consts_removed": [
+    "MG_POS",
+    "MG_SLOTS",
+    "import:Import(names=[alias(name='argparse'), alias(name='csv'), alias(name='hashlib'), alias(name='html'), alias(name='io'), alias(name='json'), alias(name='re'), alias(name='sys'), alias(name='unicodedata')])"
+   ],
+   "declared_by_x1r_where": [
+    "ALT_A",
+    "ASSUMED_B",
+    "BOOKS",
+    "CONVERSION",
+    "Ctx.__init__",
+    "Ctx.staged",
+    "D1_ACCEPTED",
+    "ENTRY_A",
+    "KEYS",
+    "Layer.__init__",
+    "Layer.a_decoded",
+    "Layer.corroborate_b",
+    "Layer.heb_entries",
+    "Layer.heb_resolve",
+    "Layer.hebrew_named",
+    "Layer.lemma_for_strong",
+    "Layer.lemma_rows",
+    "Layer.tbesh_keys",
+    "Layer.word_row",
+    "Layer.words",
+    "NORMALISATION",
+    "build",
+    "cmd_lemma",
+    "cmd_verse",
+    "decode_B",
+    "parse_A",
+    "readme_b_table",
+    "selftest",
+    "tsv_entry",
+    "xml_entry"
+   ],
+   "changed_or_added_not_declared": [
+    "ATTEMPT",
+    "PARENT",
+    "README_B",
+    "RECEIPT_F_NAME",
+    "RECEIPT_F_SHA256",
+    "RULING",
+    "coverage",
+    "import:Import(names=[alias(name='argparse'), alias(name='csv'), alias(name='difflib'), alias(name='hashlib'), alias(name='html'), alias(name='io'), alias(name='json'), alias(name='re'), alias(name='sys'), alias(name='unicodedata')])"
+   ],
+   "declared_but_unchanged": [
+    "Layer.lemma_for_strong"
+   ]
+  },
+  "reading": "Words: the only fields that differ are rp.parse_decoded (22 rows: 4 tier changes R10, 18 gaining evidence R11, no value changed), sbl.strongs (9688 same value with only tier, from and flag added; 62 to null R3; 77 null to value and 6 value to value by the twin key R5), sbl.parse_decoded (9805 equal after casefold; 28 the RI label, now the README's words) and sbl.lexeme_keys (145 = 62 + 77 + 6). Lemmas: nt_occurrences and lexicon differ by link_tier and entry tier only; the rp side of book_occurrences is equal in all 938 rows; Hebrew named items keep every core field, 41 resolved_to values gain a letter, 1363 tiers move to INFERRED, 191 entry keys hold more TBESH rows. Tool: see finding X1RA1-05."
+ },
+ "findings": [
+  {
+   "id": "X1RA1-01",
+   "severity": "DEFECT",
+   "tier": "MEASURED",
+   "what": "Since R12 made Hebrew entry keys exact by letter, 17 lower-case lettered keys (the keys the 21 K_HEB_FORM_TBESH items resolve to) store the LexicalIndex entry of their own letter and also 19 LexicalIndex entries, with 19 BrownDriverBriggs entries, whose xref aug attribute in the staged LexicalIndex names another letter. Each sits under the lettered key with tier REPORTED and key K_HEB_STRONG. 18 lemma rows hold one. The staged file states the letter (aug on 1157 of 10221 xrefs); the tool's LexicalIndex link is by digits only, as K_HEB_STRONG declares. Under X1 the keys were bare, so the same entries were not under a wrong letter. Not a miss by X1R: R12 as written names TBESH only. The ruling's lens line that the homonym caution lasts 'until R12 lands' does not yet hold for the LexicalIndex and BDB side.",
+   "evidence": "measF.py -> unit_07_F2_lexical_index_aug.json; measE.py -> unit_06_R7_R15_F2.json (lexical_index_xref)",
+   "possible_fix_for_the_boss": "Either filter LexicalIndex xrefs by aug when the key carries a lower-case letter (an exact identifier the staged file states, no convention guessed), or keep the bytes and add a flag on those entries plus a lens caution. One more ordered change would be fix-up round 2 of 2 (OW-40)."
+  },
+  {
+   "id": "X1RA1-02",
+   "severity": "CONCERN",
+   "tier": "MEASURED",
+   "what": "F1. X1R's record says the 20 upper-case lettered numbers equal no TBESH eStrong 'or a TBESH dStrong'. The second half is wrong: all 19 distinct numbers stand as a token in TBESH's dStrong column (written as the number followed by ' ='), each in rows of exactly one eStrong: for 17 the bare number, for 2 a lower-case lettered eStrong (H1109A in the row of H1109a, H1471G in the row of H1471a). Each also equals TBESH's uStrong column in 1 to 6 rows. The product itself states nothing false: the 20 items carry no_tbesh_row and letter_not_in_tbesh. But the flag name says more than is true (the letter is not in the eStrong column; it is in TBESH), and 18 TBESH rows X1 reached are no longer reached.",
+   "evidence": "measD.py -> unit_05_diff_tool_F1.json (F1_tbesh_columns); measC.py -> unit_04 (F1_F2)"
+  },
+  {
+   "id": "X1RA1-03",
+   "severity": "CONCERN",
+   "tier": "MEASURED count; reading INFERRED",
+   "what": "F2. The 20 items stay RESOLVED, tier REPORTED, key K_HEB_STRONG, while the only entries stored for them are LexicalIndex entries matched by digits (18 hold one, 2 hold two of different aug letters, 4 entries in all). The lexicon names a uStrong; the digits-only step is the tool's. R13 orders K_HEB_STRONG REPORTED, so X1R followed the ruling; under OW-18 the link for these 20 is a derived one.",
+   "evidence": "measC.py -> unit_04 (F1_F2.entries_stored_shapes); measF.py -> unit_07"
+  },
+  {
+   "id": "X1RA1-04",
+   "severity": "NOTE",
+   "tier": "MEASURED",
+   "what": "On 48 lemma rows the set B concordance count for this book's file differs from the row's own SBLGNT count (sum of differences 166): the set B side is not guarded and not twin-linked. Row G1210 shows sbl 2 with 7 contested beside set B 87-Re 9; row G3376 shows sbl 6 beside set B 0. Manifest scope limit 7 says so and R6 did not order otherwise.",
+   "evidence": "measC.py -> unit_04 (R6)"
+  },
+  {
+   "id": "X1RA1-05",
+   "severity": "NOTE",
+   "tier": "MEASURED",
+   "what": "X1R's record against the code: Layer.lemma_for_strong is listed as changed for R1 but its body is identical to X1's by AST (the effect comes from the stripped index); the function coverage changed and is not listed (it reports counts by tier and key, which R4 and R5 need in the manifest). Constants ATTEMPT, PARENT, RULING, README_B, RECEIPT_F_NAME, RECEIPT_F_SHA256 and the difflib import are new or changed and unlisted; each serves an ordered change. No function was removed; 30 are unchanged.",
+   "evidence": "measD.py -> unit_05 (tool)"
+  },
+  {
+   "id": "X1RA1-06",
+   "severity": "NOTE",
+   "tier": "MEASURED",
+   "what": "The tool opens two files that are not in my pinned table: SP/Rev/owner_inputs/lexical_candidates.v1.json (bound by the receipt's candidates_sha256, d990398b...) and SP/Rev/lexical_alignment/rev_alignment_check.v1.json (bound by the tool's BOOKS pin, a5224a2a...). I copied both into the mirror after checking those digests; both equal the digests X1B pinned in its ruling.",
+   "evidence": "mirror.py -> unit_00_mirror.json"
+  },
+  {
+   "id": "X1RA1-07",
+   "severity": "NOTE",
+   "tier": "MEASURED",
+   "what": "4 Strong's rows have no Abbott-Smith entry (G4823, G6063, G6897, G20140); the same 4 had none in X1, so this is not a change. Unlinked-lemma rows with an Abbott-Smith entry went from 4 to 1 because 26 such rows are gone (R5).",
+   "evidence": "measC.py, measD.py -> unit_04, unit_05"
+  }
+ ],
+ "f1_f2": {
+  "F1": {
+   "ruling_as_finding": "CONCERN (X1RA1-02)",
+   "what_the_staged_files_show": {
+    "tier": "MEASURED",
+    "items": 20,
+    "distinct_numbers": 19,
+    "all_named_by": {
+     "tbesg_uStrong": 20
+    },
+    "tbesh_eStrong_upper_case_lettered": 0,
+    "tbesh_eStrong_lower_case_lettered_distinct": 1164,
+    "numbers_found_in_tbesh_dStrong_column": 19,
+    "of_which_in_rows_of_exactly_one_eStrong": 19,
+    "of_which_that_eStrong_is_the_bare_number": 17,
+    "tbesh_rows_whose_uStrong_equals_the_number": {
+     "H1109A": 1,
+     "H1144G": 6,
+     "H1410G": 2,
+     "H1463H": 1,
+     "H1471G": 1,
+     "H3063G": 4,
+     "H3064G": 2,
+     "H3091G": 3,
+     "H3130G": 3,
+     "H3485G": 1,
+     "H4031H": 1,
+     "H4317Q": 1,
+     "H4436G": 1,
+     "H4519G": 2,
+     "H4519H": 1,
+     "H4714G": 5,
+     "H5321G": 1,
+     "H7614J": 1,
+     "H8095G": 2
+    },
+    "same_letter_in_lower_case_exists_as_eStrong": 1,
+    "header_statement": "REPORTED from the staged TBESG and TBESH headers: three number sets are given, eStrong, dStrong and uStrong; dStrong letters 'start at G when there is no a or b etc in eStrongs'; uStrong links dStrong numbers that can be regarded as a single word."
+   },
+   "reading": "INFERRED by me from those facts: the upper-case letter belongs to STEPBible's dStrong and uStrong sets, not to eStrong. A case mapping is stated by no staged file and would be wrong (H1471G stands in the row of H1471a). The relation the staged file does state is TBESH's own dStrong and uStrong columns. Which column to follow (dStrong: one eStrong each; uStrong: the set TBESG's column belongs to, 1 to 6 rows) is a design choice I do not make."
+  },
+  "F2": {
+   "ruling_as_finding": "CONCERN (X1RA1-03), with the wider DEFECT X1RA1-01",
+   "what_the_staged_files_show": {
+    "tier": "MEASURED",
+    "lexical_index_xref_attributes": {
+     "bdb": 10175,
+     "strong": 9299,
+     "twot": 7303,
+     "aug": 1157
+    },
+    "entries_under_lettered_keys": {
+     "UPPER keys": 19,
+     "UPPER keys: LI entries aug=same letter": 0,
+     "UPPER keys: LI entries aug=another letter": 4,
+     "UPPER keys: LI entries without aug": 17,
+     "UPPER keys: BDB entries under an LI entry of another letter": 4,
+     "UPPER keys with >=1 other-letter LI entry": 2,
+     "lower keys": 17,
+     "lower keys: LI entries aug=same letter": 17,
+     "lower keys: LI entries aug=another letter": 19,
+     "lower keys: LI entries without aug": 0,
+     "lower keys: BDB entries under an LI entry of another letter": 19,
+     "lower keys with >=1 other-letter LI entry": 17
+    },
+    "named_items_resolved_to_a_lettered_key": {
+     "UPPER | K_HEB_STRONG | REPORTED": 20,
+     "lower | K_HEB_FORM_TBESH | INFERRED": 21
+    },
+    "lemma_rows_holding_an_entry_of_another_letter": 18
+   },
+   "reading": "X1R's sentence 'LexicalIndex has no letters' is not what the staged file shows: its xref elements carry an aug attribute with the letter on 1157 of 10221 xrefs. The upper-case letters of the 20 items are a different set and match no aug; the lower-case keys do have an aug of their own letter."
+  }
+ },
+ "romans": {
+  "tier": "MEASURED",
+  "digests_in_BOOKS": {
+   "rp": "4013bb8f1b08fe296c60d8d7ef19bc2d7404231bb78e72c505f321dd5f48e203",
+   "sbl": "9c179cfd84670f12f1067da89a22404816e9651997039f9bfa4f34425bc316e6"
+  },
+  "labelled": "REPORTED in BOOKS (witness_sha256_tier) and in the manifest book_table",
+  "equal_to_x1r_record": true,
+  "tool_lines_naming_Rom": [
+   57,
+   61
+  ],
+  "opens_in_three_audited_runs": {
+   "build": {
+    "opened_total": 96,
+    "paths_under_a_Rom_folder_or_named_Rom_witness": [],
+    "outside_mirror": {
+     "python_install": 24,
+     "OUT_workdir": 3
+    },
+    "set_A_B_substrate_files_of_Romans_opened": [
+     "lexical_substrate/A_rp_parsed_nt/ROM.csv",
+     "lexical_substrate/B_sblgnt_morphgnt_nt/66-Ro-morphgnt.txt"
+    ]
+   },
+   "strict": {
+    "opened_total": 103,
+    "paths_under_a_Rom_folder_or_named_Rom_witness": [],
+    "outside_mirror": {
+     "python_install": 24,
+     "OUT_workdir": 7
+    },
+    "set_A_B_substrate_files_of_Romans_opened": [
+     "lexical_substrate/A_rp_parsed_nt/ROM.csv",
+     "lexical_substrate/B_sblgnt_morphgnt_nt/66-Ro-morphgnt.txt"
+    ]
+   },
+   "declared": {
+    "opened_total": 103,
+    "paths_under_a_Rom_folder_or_named_Rom_witness": [],
+    "outside_mirror": {
+     "python_install": 24,
+     "OUT_workdir": 7
+    },
+    "set_A_B_substrate_files_of_Romans_opened": [
+     "lexical_substrate/A_rp_parsed_nt/ROM.csv",
+     "lexical_substrate/B_sblgnt_morphgnt_nt/66-Ro-morphgnt.txt"
+    ]
+   }
+  },
+  "reading": "No path under a Rom folder was opened; my mirror holds none and all three runs completed, so the tool needs none for --book Rev. ROM.csv and 66-Ro-morphgnt.txt are staged set A and set B files of lexical_substrate (receipt-bound), read for the New Testament concordance; they are not under SP/Rom. The Romans digests themselves were not verified by me: I never opened SP/Rom."
+ },
+ "owner_questions": [
+  "X1B's two questions stay open and untouched by the revision: which licence governs the SBLGNT word forms (the staged README says the SBLGNT EULA; the candidates file records 'staged as CC BY 4.0'), and whether Robinson's parsing key should be downloaded for HEB and N-NPM-S.",
+  "None new from this lane. The Hebrew items (X1RA1-01 to -03) are for the boss, not the owner."
+ ],
+ "not_checked": [
+  "STAGING_RECEIPT.v1.json was read by script (every file entry used), not whole. selftest_result_strict.json was not read as text: it was diffed by script against the declared result (only the undecoded-code check and the verdict differ) and my own strict run reproduces it byte for byte.",
+  "Ledger: only the heads of OW-36 and OW-42. OW-18 (1417-1467) was not opened; the tiers are taken from the brief.",
+  "The user-level workspace lifecycle files were not read: they are not among the brief's inputs, and this lane made no git, worktree or cleanup action; it only created OUT and folders inside it.",
+  "The Romans digests (never opened SP/Rom); the staged files against upstream; licences in law; E-65.",
+  "Whether each of the 13 contested pairs is a true lexical difference; wrong links where both witnesses agree or where a token has no twin (459).",
+  "The New Testament concordance totals were not recounted by me (nt_occurrences is unchanged from X1 apart from link_tier). The corroboration table of b_decode was not re-measured beyond the case V counts.",
+  "The lemma command was run for G1210 only; the verse command for 1.1 and 9.5 only.",
+  "X1R's tests_final.json and its scripts are not among my inputs and were not opened.",
+  "I read parts of the revised tool (lines 46-120, 214-281, 283-375, 378-697, 1338-1361), not all of it; build, lemma_rows, the two commands and selftest were judged by their output, not by reading."
+ ],
+ "workspace": {
+  "worktree_used": "none written; M8 worktree C:/wt/logos-t423-m8-fable read only",
+  "temporary_root": "C:\\Users\\lowel\\AppData\\Local\\Temp\\claude\\s\\436798171448\\scratchpad\\rev_p0\\lane_X1RA1",
+  "created_by": "this lane (directory assigned by the brief)",
+  "folders_created_in_OUT": [
+   "mirror",
+   "build1",
+   "st_strict",
+   "st_declared"
+  ],
+  "note": "measE.py wrote 6 small adversarial test files into OUT/mirror/lexical_substrate after all builds and selftests; the mirror is no longer a clean copy",
+  "disposition": "active (held for the boss X1RB; owner: the Revelation orchestrator)"
+ },
+ "e19_selfreport": "I ran no listing and no glob, no recursive search and no existence test. Glob and Grep were not used. Every Read named one exact file; every script and shell command opened exact paths written in the brief, in the receipts, or in the tool's own layout (the candidates file and the alignment file, finding X1RA1-06). No shell wildcard was used. Directory creation only inside OUT. Two harness files holding my own over-long command output were created by the harness; I did not open them.",
+ "authority_selfreport": "no git, no receipt, no registry or ledger write, nothing written outside OUT, no network; no file under SP/Rom opened",
+ "efficiency_records": {
+  "delta": "delta_01.json",
+  "units": {
+   "unit_00_mirror.json": "d9e7e4f3cb66c12fb39680c600a3a5890c8d124b950abc0d6745367275a48b65",
+   "unit_01_runs_audit.json": "77883908a1b0846efb7a66eee6f347605a05210fd17387d157868ee4674bbad7",
+   "unit_02_words_R1_R5.json": "8f4de4c48bd6f68fd7b56d3aa56869c01c4bf9a15a83a7d3fbf58ff57887e263",
+   "unit_03_R8_R11.json": "2be6a6eb83cd2f43f1b63781f07c716d155bffb3647cf2affb6ffba9f15d316b",
+   "unit_03_manifest_strings.txt": "99e8dbb3dc81911f0316f479d36b4943b8fe805bb4792a270cbfae036bdfe7a7",
+   "unit_04_lemmas_R6_R12_R14.json": "f515db342c67f42af8263b16ab7525c09648d335f3115ca706ee05d71667bb2a",
+   "unit_05_diff_tool_F1.json": "74004ad6b047bcff56620d3419f3a89093ab95a3bbcfdc6b0b662c1afa92435b",
+   "unit_06_R7_R15_F2.json": "b251a42ae2c683b6d5caf4f5f8efd1b98725cfb80521636f9aac1cab98d7d40b",
+   "unit_07_F2_lexical_index_aug.json": "b84ffaa94d989b2be608a514feb29c8592e134b79cc688cff80ce123157507cf"
+  },
+  "scripts": [
+   "mirror.py",
+   "run_audit.py",
+   "audit_sum.py",
+   "explore1.py",
+   "explore2.py",
+   "explore3.py",
+   "measA.py",
+   "measB.py",
+   "measC.py",
+   "measD.py",
+   "measE.py",
+   "measF.py",
+   "pick.py",
+   "gen_final.py"
+  ]
+ },
+ "final_message": {
+  "file": "final_message.md",
+  "sha256": "72af4e4ce19138f88a067cbe01240a73f7eb45ef434fb05fa013c71dd351ed01",
+  "lines": 18,
+  "written_before_this_file": true
+ },
+ "tool_calls_used": {
+  "value": 38,
+  "tier": "TRANSCRIBED",
+  "how": "my own tally, including one failed script run, one refused over-long command and the call that writes this file; budget about 50"
+ }
+}

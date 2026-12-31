@@ -1,0 +1,17 @@
+# Lane TB (rev_p0_t2_ruling_tb_a1#e1, Fable BOSS, OW-42): ruling on lane T2
+- Ruling: **ACCEPT_WITH_CORRECTIONS**. Install after 17 exact spec edits and 2 adapter edits; no fix-up round. Inputs 59/59 pins equal.
+- Items: 16 UPHELD, 9 DISMISSED, 2 routed to the end review (27 in all). Ruled on evidence: I staged the corrected spec (residual 0, 14 compile), ran 7 self-tests (PASS, a4 66/66) and replayed 219 of TA1's rows (0 regressions, 12 fixed).
+- K1/K1b/K2 check_tiling: `^Rev` -> `^(?:(?:web|rp|sbl):)?Rev` in _span_ends; truer refusal text; a --range whose end names no WEB verse is refused.
+- K3 check_refs_mirror: label `lo in SBL_ONLY` -> `c["verses"] & SBL_ONLY`, so sbl:Rev.12.17-Rev.12.18 is named on its face.
+- K4 check_refs_mirror: SBLGNT's 12:18 joins the A4 window when 12:17 or 13:1 is in it (T2's Fable question, ruled); the end of a short-form range is not re-read as a dotted member; 4 fixtures.
+- K5 check_role_tokens: `CH[c]` -> `CH.get(c, 0)` (flag, not KeyError). K6 check_atomic_isolation: single-verse and web: spans are read.
+- K7 sweep: --web folds the text with norm_english, as it folds the query. K9 check_universals: nfc added to the tier words.
+- K8a-d ngram7: bare Rev.C.V is stripped like Ps.C.V; the two prose lines and the KEEP key that said otherwise are corrected.
+- K10a-b: the two DEVICE_WORD KEEP reasons made true. K11a-b check_brief_vs_suite: 'one numbering zone' -> the two declared zones.
+- Adapter finding UPHELD: `m.group(0) in k` -> `m.group(0) in k and k in line` (plus its docstring line), applied by the orchestrator before re-staging; the corrected spec keeps residual 0 under it (my re-implementation: 0 non-local exemptions).
+- Carried forward to the spec-extension lane, gated at K1/K2 (inputs do not exist yet): role-token polarity for sbl:Rev.12.18 on SBLGNT's face; Revelation's DEVICE_WORD vocabulary from the accepted inventory; citation_sweep refusing a range end that names no verse.
+- Check lanes: both did what their briefs asked; all 13 of their findings stand. TA2 missed the dotted double read, the --range clamp and the crashes; TA1 missed DEVICE_WORD and the same-chapter short form. Neither ran the audit tool or the suite check (deferred to the orchestrator).
+- Not verified by a stage: K4's dotted part is SIMULATED (my second stage run was spent by my own mistake on an identical stage; disclosed in the JSON), so check_refs_mirror's expected sha256 is PREDICTED.
+- Corrected spec sha256 1fc1fd5b52d1ea5d9a90c4817b7aa3b8fa9d8a080f50979218d2a54e578d9c0b (copy and corrections_final.json in OUT).
+- sha256 of t2_ruling_tb.json: c261ed370163c4e74f5152e9d4fd860ce8cebe18d748e996444cdfd6d6a852e5
+- E-19: I ran no listing and no glob, and tested no path for existence; disclosures are in e19_selfreport. Tool calls: about 47.

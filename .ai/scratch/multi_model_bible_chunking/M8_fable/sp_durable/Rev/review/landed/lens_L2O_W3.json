@@ -1,0 +1,1983 @@
+{
+ "attempt_id": "rev_review_l2o_w3_a1",
+ "execution_id": "rev_review_l2o_w3_a1#e1",
+ "book": "Rev",
+ "lane": "L2O",
+ "part": "W3",
+ "model_ordered": "claude-opus-5-5",
+ "rows_file": {
+  "path": "Rev/writer_landed/W3/W3_rows.jsonl",
+  "sha256": "026d5f8865e28e02c89b8eddc38308326c2cc8df827d373447a05a98fd77ad32"
+ },
+ "rows_reviewed": [
+  "W3-001",
+  "W3-002",
+  "W3-003",
+  "W3-004"
+ ],
+ "findings": [
+  {
+   "id": "L2O-W3-001",
+   "row_id": "W3-001",
+   "field": "device_notes",
+   "kind": "DEFECT",
+   "tier": "row",
+   "evidence": [
+    "Rev_rp.txt Rev.4.1 ends: ἃ δεῖ γενέσθαι μετὰ ταῦτα (full stop after the last word), so the row's quoted end, καὶ δείξω σοι ἃ δεῖ γενέσθαι, stops two words before the verse does, while the row says the words 'end with the verse'.",
+    "Rev_sbl.txt Rev.4.1 ends: ἃ δεῖ γενέσθαι. μετὰ ταῦτα (full stop before the last two words, none after them), and Rev.4.2 opens ⸀εὐθέως ἐγενόμην. The letters are the same in both witnesses; only the punctuation differs at this point; the one difference of letters in the verse is at the participle of the door (both lines printed by s03_witness.py and read).",
+    "book_strategy_Rev.md §8 rule 6: where two endings remain possible, the row says so and names the signal for each. No field of W3-001 names the second ending. The correction changes the row's Greek quotations, so the sentence 'Quotation check' at the end of device_notes must be recounted when it is applied."
+   ],
+   "exact_correction": {
+    "field": "device_notes",
+    "old": "its words, Ἀνάβα ὧδε (rp:Rev.4.1) and καὶ δείξω σοι ἃ δεῖ γενέσθαι (rp:Rev.4.1), end with the verse, where a narrative verb in the first person follows, Καὶ εὐθέως ἐγενόμην (rp:Rev.4.2) (INFERRED).",
+    "new": "its words run from Ἀνάβα ὧδε (rp:Rev.4.1) to καὶ δείξω σοι ἃ δεῖ γενέσθαι μετὰ ταῦτα (rp:Rev.4.1) at the end of the verse in RP, where a narrative verb in the first person follows, Καὶ εὐθέως ἐγενόμην (rp:Rev.4.2) (INFERRED). A second ending is possible, because SBLGNT prints a full stop before the last two words of the verse, μετὰ ταῦτα (sbl:Rev.4.1) (EXTRACTED) from Rev_sbl.txt. Under that punctuation those two words open the report of 4:2 and the speech ends before them (INFERRED)."
+   }
+  },
+  {
+   "id": "L2O-W3-002",
+   "row_id": "W3-001",
+   "field": "boundary_rationale",
+   "kind": "DEFECT",
+   "tier": "tier",
+   "evidence": [
+    "Row bytes: 'Close, far side (4:9): Καὶ ὅταν δῶσιν (rp:Rev.4.9) opens a temporal clause whose main verbs stand in 4:10 with a new subject, πεσοῦνται οἱ εἴκοσι τέσσαρες πρεσβύτεροι (rp:Rev.4.10) (EXTRACTED) from Rev_rp.txt'. Rev_rp.txt Rev.4.9 and Rev.4.10 print the words; that they form a temporal clause with its main verbs and a new subject in the next verse is a reading of syntax, which the file does not state.",
+    "book_strategy_Rev.md §8 rule 3: a grammatical label is the writer's reading of the bytes and is INFERRED. The companion entry boundary_evidence_refs[0] of W3-002 stamps the same claim (INFERRED)."
+   ],
+   "exact_correction": {
+    "field": "boundary_rationale",
+    "old": "πεσοῦνται οἱ εἴκοσι τέσσαρες πρεσβύτεροι (rp:Rev.4.10) (EXTRACTED) from Rev_rp.txt, and SBLGNT reads",
+    "new": "πεσοῦνται οἱ εἴκοσι τέσσαρες πρεσβύτεροι (rp:Rev.4.10), a reading of the syntax (INFERRED) on words of Rev_rp.txt, and SBLGNT reads"
+   }
+  },
+  {
+   "id": "L2O-W3-003",
+   "row_id": "W3-001",
+   "field": "boundary_evidence_refs",
+   "kind": "DEFECT",
+   "tier": "tier",
+   "evidence": [
+    "Entry [4]: 'rp:Rev.4.2 [QUOTE] Καὶ εὐθέως binds the verse to the summons before it, per Rev_rp.txt (EXTRACTED).' The rationale of the same row stamps the same claim, that the adverb binds 4:2 to 4:1, (INFERRED).",
+    "Entries [7] and [9]: 'rp:Rev.4.9 [WARRANT-close:far] Καὶ ὅταν δῶσιν opens a temporal clause at the head of the verse, per Rev_rp.txt (EXTRACTED).' and 'rp:Rev.4.10 [QUOTE] πεσοῦνται οἱ εἴκοσι τέσσαρες πρεσβύτεροι gives the main verb of the clause begun at 4:9 a new subject, per Rev_rp.txt (EXTRACTED).' Both state clause structure (temporal clause, main verb, new subject), a reading and not a content of Rev_rp.txt; W3-002 stamps the temporal clause (INFERRED) in its entry [0].",
+    "book_strategy_Rev.md §8 rule 3 (a grammatical label is INFERRED)."
+   ],
+   "exact_correction": {
+    "field": "boundary_evidence_refs",
+    "old": [
+     "rp:Rev.4.1 [WARRANT-onset:near] VISION_META_TAUTA formula Μετὰ ταῦτα εἶδον at the head of the verse, with a new place, θύρα, per rev_device_inventory.json (EXTRACTED).",
+     "rp:Rev.3.22 [WARRANT-onset:far] HEARING formula Ὁ ἔχων οὖς ἀκουσάτω, per rev_device_inventory.json, read in book_strategy_Rev.md §5 as the end of the seventh proclamation (EXTRACTED).",
+     "web:Rev.1.10 [DISCLOSURE-note] named in book_strategy_Rev.md §5 against the parent onset at 4:1, as the voice that returns there (REPORTED).",
+     "rp:Rev.4.2 [DISCLOSURE-device] EN_PNEUMATI ἐγενόμην ἐν πνεύματι opens nothing by itself, as the cal_no_onset entry of strategy_plan_Rev.json states (EXTRACTED).",
+     "rp:Rev.4.2 [QUOTE] Καὶ εὐθέως binds the verse to the summons before it, per Rev_rp.txt (EXTRACTED).",
+     "sbl:Rev.4.2 [DISCLOSURE-note] SBLGNT reads ⸀εὐθέως ἐγενόμην, without the conjunction and with a sign at the adverb, per Rev_sbl.txt (EXTRACTED).",
+     "rp:Rev.4.8 [WARRANT-close:near] TRISAGION Ἅγιος, ἅγιος, ἅγιος inside the speech that λέγοντες opens, which runs to the end of the verse, per rev_device_inventory.json (EXTRACTED).",
+     "rp:Rev.4.9 [WARRANT-close:far] Καὶ ὅταν δῶσιν opens a temporal clause at the head of the verse, per Rev_rp.txt (EXTRACTED).",
+     "sbl:Rev.4.9 [DISCLOSURE-note] SBLGNT reads καὶ ὅταν ⸀δώσουσιν with a sign at the verb, per Rev_sbl.txt (EXTRACTED).",
+     "rp:Rev.4.10 [QUOTE] πεσοῦνται οἱ εἴκοσι τέσσαρες πρεσβύτεροι gives the main verb of the clause begun at 4:9 a new subject, per Rev_rp.txt (EXTRACTED).",
+     "web:Rev.4.1-Rev.4.8 [ANCHOR] the span of the row on the WEB face, per verse_inventory.json (EXTRACTED)."
+    ],
+    "new": [
+     "rp:Rev.4.1 [WARRANT-onset:near] VISION_META_TAUTA formula Μετὰ ταῦτα εἶδον at the head of the verse, with a new place, θύρα, per rev_device_inventory.json (EXTRACTED).",
+     "rp:Rev.3.22 [WARRANT-onset:far] HEARING formula Ὁ ἔχων οὖς ἀκουσάτω, per rev_device_inventory.json, read in book_strategy_Rev.md §5 as the end of the seventh proclamation (EXTRACTED).",
+     "web:Rev.1.10 [DISCLOSURE-note] named in book_strategy_Rev.md §5 against the parent onset at 4:1, as the voice that returns there (REPORTED).",
+     "rp:Rev.4.2 [DISCLOSURE-device] EN_PNEUMATI ἐγενόμην ἐν πνεύματι opens nothing by itself, as the cal_no_onset entry of strategy_plan_Rev.json states (EXTRACTED).",
+     "rp:Rev.4.2 [QUOTE] Καὶ εὐθέως binds the verse to the summons before it, read in Rev_rp.txt (INFERRED).",
+     "sbl:Rev.4.2 [DISCLOSURE-note] SBLGNT reads ⸀εὐθέως ἐγενόμην, without the conjunction and with a sign at the adverb, per Rev_sbl.txt (EXTRACTED).",
+     "rp:Rev.4.8 [WARRANT-close:near] TRISAGION Ἅγιος, ἅγιος, ἅγιος inside the speech that λέγοντες opens, which runs to the end of the verse, per rev_device_inventory.json (EXTRACTED).",
+     "rp:Rev.4.9 [WARRANT-close:far] Καὶ ὅταν δῶσιν opens a temporal clause at the head of the verse, read in Rev_rp.txt (INFERRED).",
+     "sbl:Rev.4.9 [DISCLOSURE-note] SBLGNT reads καὶ ὅταν ⸀δώσουσιν with a sign at the verb, per Rev_sbl.txt (EXTRACTED).",
+     "rp:Rev.4.10 [QUOTE] πεσοῦνται οἱ εἴκοσι τέσσαρες πρεσβύτεροι gives the main verb of the clause begun at 4:9 a new subject, read in Rev_rp.txt (INFERRED).",
+     "web:Rev.4.1-Rev.4.8 [ANCHOR] the span of the row on the WEB face, per verse_inventory.json (EXTRACTED)."
+    ]
+   }
+  },
+  {
+   "id": "L2O-W3-004",
+   "row_id": "W3-001",
+   "field": "strongest_rejected_alternative",
+   "kind": "DEFECT",
+   "tier": "tier",
+   "evidence": [
+    "Row bytes: 'Against it: the speech of 4:8 ends there on two of the signals of §8 rule 6, a narrative verb with a new subject and a response by another group, πεσοῦνται οἱ εἴκοσι τέσσαρες πρεσβύτεροι (rp:Rev.4.10) (EXTRACTED) from Rev_rp.txt.'. The file prints the words of 4:10; that the speech of 4:8 has ended, on signals of §8 rule 6, is a conclusion.",
+    "The row's own boundary_rationale stamps the same conclusion (INFERRED): 'Under §8 rule 6 these are a narrative verb with a new subject and a response by another group, so the speech of 4:8 ends with 4:8 (INFERRED)'."
+   ],
+   "exact_correction": {
+    "field": "strongest_rejected_alternative",
+    "old": "πεσοῦνται οἱ εἴκοσι τέσσαρες πρεσβύτεροι (rp:Rev.4.10) (EXTRACTED) from Rev_rp.txt. The verbs also turn",
+    "new": "πεσοῦνται οἱ εἴκοσι τέσσαρες πρεσβύτεροι (rp:Rev.4.10), read as those signals (INFERRED) on words of Rev_rp.txt. The verbs also turn"
+   }
+  },
+  {
+   "id": "L2O-W3-005",
+   "row_id": "W3-001",
+   "field": "strongest_rejected_alternative",
+   "kind": "CONCERN",
+   "tier": "row",
+   "evidence": [
+    "Rev_rp.txt Rev.4.9 opens Καὶ ὅταν δῶσιν and Rev_sbl.txt Rev.4.9 opens καὶ ὅταν ⸀δώσουσιν; the sentence runs over the comma at the verse end into πεσοῦνται οἱ εἴκοσι τέσσαρες πρεσβύτεροι in Rev.4.10, in both witnesses.",
+    "Layer (REPORTED): rp:Rev.4.10:0, rp:Rev.4.10:12 and rp:Rev.4.10:21 and their SBLGNT twins are all future indicatives; rp:Rev.4.9:2 is an aorist subjunctive and its twin sbl:Rev.4.9:2 a future indicative. Lemma row G3752, Abbott-Smith (REPORTED, K_AS_STRONG): the particle is used 'usually of things expected to occur in an indefinite future', 'whenever', and the entry lists Re 4:9 for its use with the future.",
+    "So the futures of 4:10 answer the temporal clause of 4:9. The row counts the turn from present to future against the one-row rival and does not say that the clause itself accounts for the turn. The seam keeps its other signal, the response by another group. The correction changes the row's Greek quotations, so the sentence 'Quotation check' at the end of device_notes must be recounted when it is applied."
+   ],
+   "exact_correction": {
+    "field": "strongest_rejected_alternative",
+    "old": "a reading of tense, since no morphology layer is staged (INFERRED).",
+    "new": "a reading of tense, since no morphology layer is staged (INFERRED). That future answers the temporal clause of 4:9, Καὶ ὅταν δῶσιν (rp:Rev.4.9), so the turn of tense is weak evidence for a seam (INFERRED)."
+   }
+  },
+  {
+   "id": "L2O-W3-006",
+   "row_id": "W3-001",
+   "field": "strongest_rejected_alternative",
+   "kind": "CONCERN",
+   "tier": "row",
+   "evidence": [
+    "Rev_rp.txt Rev.4.2 opens Καὶ εὐθέως ἐγενόμην; Rev_sbl.txt Rev.4.2 opens ⸀εὐθέως ἐγενόμην, without the conjunction. s07_collate.py: the row's three words are not contiguous in SBLGNT.",
+    "book_strategy_Rev.md §8 rule 2: a rival is never rejected on a word SBLGNT lacks. This field rejects the rival '4:1 as a row alone' on a phrase whose first word SBLGNT lacks; the rationale names the adverb as the ground, and both witnesses print the adverb, so the rejection stands once it is rested there."
+   ],
+   "exact_correction": {
+    "field": "strongest_rejected_alternative",
+    "old": "is rejected because Καὶ εὐθέως ἐγενόμην (rp:Rev.4.2) binds 4:2 to 4:1 (INFERRED)",
+    "new": "is rejected because the adverb εὐθέως (rp:Rev.4.2), which both witnesses print, binds 4:2 to 4:1 (INFERRED)"
+   }
+  },
+  {
+   "id": "L2O-W3-007",
+   "row_id": "W3-002",
+   "field": "boundary_rationale",
+   "kind": "DEFECT",
+   "tier": "tier",
+   "evidence": [
+    "Row bytes: 'Onset, near side (4:9): Καὶ ὅταν δῶσιν (rp:Rev.4.9) opens a temporal clause at the head of the verse, and its main verbs in 4:10 take a new subject, πεσοῦνται οἱ εἴκοσι τέσσαρες πρεσβύτεροι (rp:Rev.4.10) (EXTRACTED) from Rev_rp.txt.'. The same row stamps the same claim (INFERRED) in boundary_evidence_refs[0]: 'rp:Rev.4.9 [WARRANT-onset:near] Καὶ ὅταν δῶσιν opens a temporal clause at the head of the verse after the speech before it has ended, per Rev_rp.txt (INFERRED).'",
+    "book_strategy_Rev.md §8 rule 3: a grammatical label is a reading of the bytes and is INFERRED. Rev_rp.txt Rev.4.9-Rev.4.10 prints the words and no clause structure."
+   ],
+   "exact_correction": {
+    "field": "boundary_rationale",
+    "old": "πεσοῦνται οἱ εἴκοσι τέσσαρες πρεσβύτεροι (rp:Rev.4.10) (EXTRACTED) from Rev_rp.txt. SBLGNT reads",
+    "new": "πεσοῦνται οἱ εἴκοσι τέσσαρες πρεσβύτεροι (rp:Rev.4.10), a reading of the syntax (INFERRED) on words of Rev_rp.txt. SBLGNT reads"
+   }
+  },
+  {
+   "id": "L2O-W3-008",
+   "row_id": "W3-002",
+   "field": "boundary_rationale",
+   "kind": "DEFECT",
+   "tier": "tier",
+   "evidence": [
+    "Row bytes: 'Close, far side (5:1): the VISION formula Καὶ εἶδον (rp:Rev.5.1) stands at the head of the verse, a narrative verb in the first person, with a new object, βιβλίον γεγραμμένον (rp:Rev.5.1) (EXTRACTED) per rev_device_inventory.json and Rev_rp.txt.' A person label stands under EXTRACTED.",
+    "book_strategy_Rev.md §8 rule 3 names person among the labels that are INFERRED. W3-003 stamps the same label on the same verb at 5:1 (INFERRED): 'the narrative verb in the first person at 5:1 is an end signal under §8 rule 6 (INFERRED)'. The label itself is right: rp:Rev.5.1:1 and sbl:Rev.5.1:1 are first person singular (REPORTED)."
+   ],
+   "exact_correction": {
+    "field": "boundary_rationale",
+    "old": ", a narrative verb in the first person, with a new object, βιβλίον γεγραμμένον (rp:Rev.5.1) (EXTRACTED) per rev_device_inventory.json and Rev_rp.txt.",
+    "new": " with a new object, βιβλίον γεγραμμένον (rp:Rev.5.1) (EXTRACTED) per rev_device_inventory.json and Rev_rp.txt. Its verb is a narrative verb in the first person (INFERRED)."
+   }
+  },
+  {
+   "id": "L2O-W3-009",
+   "row_id": "W3-002",
+   "field": "boundary_rationale",
+   "kind": "CONCERN",
+   "tier": "row",
+   "evidence": [
+    "Rev_rp.txt Rev.4.9: Καὶ ὅταν δῶσιν τὰ ζῷα δόξαν; Rev_sbl.txt Rev.4.9: καὶ ὅταν ⸀δώσουσιν τὰ ζῷα δόξαν. The subject of the row's first verse is the group that speaks in 4:8; the new subject stands only in Rev.4.10: πεσοῦνται οἱ εἴκοσι τέσσαρες πρεσβύτεροι.",
+    "Layer (REPORTED): the three main verbs of 4:10 (rp:Rev.4.10:0, :12, :21 and their twins) are futures, and lemma row G3752 in Abbott-Smith (K_AS_STRONG) gives 'whenever' and lists Re 4:9. The sentence states what follows whenever the creatures give glory; the row rests its onset on 'a narrative verb with a new subject' (§8 rule 6) and does not disclose, under 'Against the onset', that these verbs are futures answering a temporal clause.",
+    "The other signal, a response by another group, stands in both witnesses, so the seam is weakened and not removed. The correction changes the row's Greek quotations, so the sentence 'Quotation check' at the end of device_notes must be recounted when it is applied."
+   ],
+   "exact_correction": {
+    "field": "boundary_rationale",
+    "old": "Also against it: ",
+    "new": "Also against it: the main verbs of 4:10 are futures that answer the temporal clause of 4:9, and the subject of that clause, τὰ ζῷα (rp:Rev.4.9), is the group that spoke in 4:8, so the signal of a narrative verb with a new subject is weaker here than at a past narrative verb (INFERRED). Further against it: "
+   }
+  },
+  {
+   "id": "L2O-W3-010",
+   "row_id": "W3-002",
+   "field": "boundary_rationale",
+   "kind": "DEFECT",
+   "tier": "row",
+   "evidence": [
+    "book_strategy_Rev.md §6, Granularity: 'A hymn is a row of its own only when its introduction verse opens it and a narrative verb closes the scene after it; otherwise it stays in the row of the scene it answers.' The row reports one of the two conditions, stamps it EXTRACTED, and leaves out the other condition and the 'otherwise'.",
+    "The condition left out is the one the Greek does not meet: the first speech-introducing form of the span is λέγοντες at Rev.4.10 in both witnesses, and the row opens at Rev.4.9. The row says so itself one sentence earlier ('4:9, its opening verse, lacks a speech-introducing legein form while 4:10 has one (MEASURED)').",
+    "The type throne_scene is right on that ground; what fails is the use of the hymn clause to support the row. The correction changes the row's Greek quotations, so the sentence 'Quotation check' at the end of device_notes must be recounted when it is applied."
+   ],
+   "exact_correction": {
+    "field": "boundary_rationale",
+    "old": "Under §6 of book_strategy_Rev.md a hymn with its introduction may stand as a row when a narrative verb closes the scene after it, as Καὶ εἶδον (rp:Rev.5.1) does (EXTRACTED).",
+    "new": "Under §6 of book_strategy_Rev.md a hymn is a row of its own only when its introduction verse opens it and a narrative verb closes the scene after it (EXTRACTED). Here Καὶ εἶδον (rp:Rev.5.1) meets the second condition, but λέγοντες (rp:Rev.4.10) stands one verse after the opening, so the clause gives this row no support as a hymn row (INFERRED)."
+   }
+  },
+  {
+   "id": "L2O-W3-011",
+   "row_id": "W3-002",
+   "field": "strongest_rejected_alternative",
+   "kind": "DEFECT",
+   "tier": "row",
+   "evidence": [
+    "The same report of §6 as in L2O-W3-010, here as a reason against the one-row rival: 'Against it: the speech of 4:8 is closed by a response by another group, πεσοῦνται οἱ εἴκοσι τέσσαρες πρεσβύτεροι (rp:Rev.4.10), and §6 of book_strategy_Rev.md lets a hymn with its introduction stand as a row when a narrative verb closes the scene after it, as Καὶ εἶδον (rp:Rev.5.1) does (EXTRACTED).' book_strategy_Rev.md §6 makes the hymn row depend on its introduction verse opening it; λέγοντες stands at Rev.4.10 and the row opens at Rev.4.9. By the rule's own 'otherwise' the clause speaks for the rival, the scene the hymn answers.",
+    "The first half of the sentence, that the speech of 4:8 is closed by a response by another group, is a conclusion under §8 rule 6 and stands under the one tier word EXTRACTED; the rationale stamps it INFERRED. The correction changes the row's Greek quotations, so the sentence 'Quotation check' at the end of device_notes must be recounted when it is applied."
+   ],
+   "exact_correction": {
+    "field": "strongest_rejected_alternative",
+    "old": "Against it: the speech of 4:8 is closed by a response by another group, πεσοῦνται οἱ εἴκοσι τέσσαρες πρεσβύτεροι (rp:Rev.4.10), and §6 of book_strategy_Rev.md lets a hymn with its introduction stand as a row when a narrative verb closes the scene after it, as Καὶ εἶδον (rp:Rev.5.1) does (EXTRACTED).",
+    "new": "Against it: the speech of 4:8 is closed by a response by another group, πεσοῦνται οἱ εἴκοσι τέσσαρες πρεσβύτεροι (rp:Rev.4.10) (INFERRED). §6 of book_strategy_Rev.md gives no support against it: a hymn is a row of its own only when its introduction verse opens it and a narrative verb closes the scene after it (EXTRACTED). The introduction λέγοντες (rp:Rev.4.10) stands at 4:10, one verse after this row opens (EXTRACTED) from Rev_rp.txt."
+   }
+  },
+  {
+   "id": "L2O-W3-012",
+   "row_id": "W3-002",
+   "field": "strongest_rejected_alternative",
+   "kind": "DEFECT",
+   "tier": "wording",
+   "evidence": [
+    "g2_rows12.py on book_strategy_Rev.md: the stem 'straddl' stands in §1 (line 7), §8 (line 276) and §9 (line 293), and nowhere in §5. The rule the row extracts is §8 rule 1: 'A row never straddles a parent seam.'",
+    "The seam 4:11/5:1 itself is in the §5 table, so only the section named for the rule is wrong."
+   ],
+   "exact_correction": {
+    "field": "strongest_rejected_alternative",
+    "old": "which a row never does under book_strategy_Rev.md §5 (EXTRACTED)",
+    "new": "which a row never does under book_strategy_Rev.md §8 rule 1 (EXTRACTED)"
+   }
+  },
+  {
+   "id": "L2O-W3-013",
+   "row_id": "W3-003",
+   "field": "device_notes",
+   "kind": "CONCERN",
+   "tier": "wording",
+   "evidence": [
+    "Row bytes: the disclosure line of rev_web_departures.v1.json for Rev.5.10 is pasted after the attribution lines with no verse, no file and no tier word: 'RP has a 3pl object pronoun and a 3pl verb where the WEB has 'us' and 'we'; SBLGNT agrees with RP in person (signs at the noun and at the verb mark other wording). Quote RP and argue from the third person.'",
+    "In this row the line is not self-explaining: Rev_rp.txt Rev.5.9 has another object pronoun in the same song, καὶ ἠγόρασας τῷ θεῷ ἡμᾶς, which rp:Rev.5.9:21 parses as first person plural (REPORTED), and Rev.5.10 has καὶ ἐποίησας αὐτοὺς. Read without its verse, the line is false of 5:9.",
+    "_validate_writer_part_rev.py (rule WRB) requires the line verbatim, so the remedy only prefixes it; its last sentence is an instruction to a writer and stays because the pinned line holds it. book_strategy_Rev.md §8 rule 3 asks a tier word for a witness reading."
+   ],
+   "exact_correction": {
+    "field": "device_notes",
+    "old": "RP has a 3pl object pronoun and a 3pl verb where the WEB has 'us' and 'we';",
+    "new": "Departure verse 5:10, the disclosure line of rev_web_departures.v1.json (EXTRACTED): RP has a 3pl object pronoun and a 3pl verb where the WEB has 'us' and 'we';"
+   }
+  },
+  {
+   "id": "L2O-W3-014",
+   "row_id": "W3-004",
+   "field": "boundary_rationale",
+   "kind": "CONCERN",
+   "tier": "tier",
+   "evidence": [
+    "Row bytes: 'The elders then act with narrative verbs, RP Καὶ οἱ πρεσβύτεροι ἔπεσον, καὶ προσεκύνησαν (rp:Rev.5.14) and SBLGNT καὶ οἱ πρεσβύτεροι ἔπεσαν καὶ προσεκύνησαν (sbl:Rev.5.14) (EXTRACTED) from Rev_rp.txt and Rev_sbl.txt.' The words are EXTRACTED; that they are narrative verbs, an end signal of §8 rule 6, is a reading. The same row stamps the same reading (INFERRED) for 5:11 and for 6:1.",
+    "The reading is sound: rp:Rev.5.14:10, rp:Rev.5.14:12 and their twins are third person plural aorist indicatives (REPORTED) in both witnesses. Only the tier word is other than its evidence (§8 rule 3)."
+   ],
+   "exact_correction": {
+    "field": "boundary_rationale",
+    "old": "καὶ οἱ πρεσβύτεροι ἔπεσαν καὶ προσεκύνησαν (sbl:Rev.5.14) (EXTRACTED) from Rev_rp.txt and Rev_sbl.txt.",
+    "new": "καὶ οἱ πρεσβύτεροι ἔπεσαν καὶ προσεκύνησαν (sbl:Rev.5.14) (EXTRACTED) from Rev_rp.txt and Rev_sbl.txt, read as narrative verbs (INFERRED)."
+   }
+  },
+  {
+   "id": "L2O-W3-015",
+   "row_id": "W3-004",
+   "field": "boundary_evidence_refs",
+   "kind": "CONCERN",
+   "tier": "tier",
+   "evidence": [
+    "Entry [7]: 'rp:Rev.5.14 [WARRANT-close:near] AMEN Καὶ τὰ τέσσαρα ζῷα λέγοντα τὸ Ἀμήν, then narrative verbs with a new subject, Καὶ οἱ πρεσβύτεροι ἔπεσον, καὶ προσεκύνησαν, per rev_device_inventory.json (EXTRACTED).' rev_device_inventory.json carries the AMEN hit at Rev.5.14 (AMEN_PAIRS) and no family for the falling of the elders, so the second half is not extracted from the file it names; 'narrative verbs with a new subject' is a reading of Rev_rp.txt Rev.5.14.",
+    "s09_lex.py on citation_sweep_constants: the only family at 5:14 is AMEN."
+   ],
+   "exact_correction": {
+    "field": "boundary_evidence_refs",
+    "old": [
+     "rp:Rev.5.11 [WARRANT-onset:near] VISION and AUDITION Καὶ εἶδον, καὶ ἤκουσα at the head of the verse, with new participants, φωνὴν ἀγγέλων πολλῶν, per rev_device_inventory.json (EXTRACTED).",
+     "sbl:Rev.5.11 [DISCLOSURE-note] SBLGNT reads Καὶ εἶδον, καὶ ⸀ἤκουσα φωνὴν, with a sign at the verb and one RP word fewer before the noun, per Rev_sbl.txt (EXTRACTED).",
+     "rp:Rev.5.10 [WARRANT-onset:far] the song ends with καὶ βασιλεύσουσιν ἐπὶ τῆς γῆς, the closing words of the verse, per Rev_rp.txt (EXTRACTED).",
+     "sbl:Rev.5.10 [DISCLOSURE-note] SBLGNT reads καὶ ⸀βασιλεύουσιν ἐπὶ τῆς γῆς, per Rev_sbl.txt (EXTRACTED).",
+     "rp:Rev.5.12 [DISCLOSURE-device] HYMN_AXIOS Ἄξιόν ἐστιν τὸ ἀρνίον τὸ ἐσφαγμένον after λέγοντες φωνῇ μεγάλῃ, per rev_device_inventory.json (EXTRACTED).",
+     "rp:Rev.5.13 [DISCLOSURE-device] DOXOLOGY ἡ δόξα καὶ τὸ κράτος and AMEN Ἀμήν in the speech that ἤκουσα λέγοντας introduces, per rev_device_inventory.json (EXTRACTED).",
+     "sbl:Rev.5.13 [DISCLOSURE-note] SBLGNT ends the verse at τῶν ⸀αἰώνων and prints no amen there, per Rev_sbl.txt (EXTRACTED).",
+     "rp:Rev.5.14 [WARRANT-close:near] AMEN Καὶ τὰ τέσσαρα ζῷα λέγοντα τὸ Ἀμήν, then narrative verbs with a new subject, Καὶ οἱ πρεσβύτεροι ἔπεσον, καὶ προσεκύνησαν, per rev_device_inventory.json (EXTRACTED).",
+     "sbl:Rev.5.14 [DISCLOSURE-note] SBLGNT reads καὶ τὰ τέσσαρα ζῷα ⸀ἔλεγον· Ἀμήν and καὶ οἱ πρεσβύτεροι ἔπεσαν καὶ προσεκύνησαν, per Rev_sbl.txt (EXTRACTED).",
+     "rp:Rev.6.1 [WARRANT-close:far] VISION with SEAL Καὶ εἶδον ὅτι ἤνοιξεν at the head of the verse, per rev_device_inventory.json (EXTRACTED).",
+     "sbl:Rev.6.1 [DISCLOSURE-note] SBLGNT reads Καὶ εἶδον ⸀ὅτε ἤνοιξεν, per Rev_sbl.txt (EXTRACTED).",
+     "web:Rev.5.11-Rev.5.14 [ANCHOR] the span of the row on the WEB face, per verse_inventory.json (EXTRACTED)."
+    ],
+    "new": [
+     "rp:Rev.5.11 [WARRANT-onset:near] VISION and AUDITION Καὶ εἶδον, καὶ ἤκουσα at the head of the verse, with new participants, φωνὴν ἀγγέλων πολλῶν, per rev_device_inventory.json (EXTRACTED).",
+     "sbl:Rev.5.11 [DISCLOSURE-note] SBLGNT reads Καὶ εἶδον, καὶ ⸀ἤκουσα φωνὴν, with a sign at the verb and one RP word fewer before the noun, per Rev_sbl.txt (EXTRACTED).",
+     "rp:Rev.5.10 [WARRANT-onset:far] the song ends with καὶ βασιλεύσουσιν ἐπὶ τῆς γῆς, the closing words of the verse, per Rev_rp.txt (EXTRACTED).",
+     "sbl:Rev.5.10 [DISCLOSURE-note] SBLGNT reads καὶ ⸀βασιλεύουσιν ἐπὶ τῆς γῆς, per Rev_sbl.txt (EXTRACTED).",
+     "rp:Rev.5.12 [DISCLOSURE-device] HYMN_AXIOS Ἄξιόν ἐστιν τὸ ἀρνίον τὸ ἐσφαγμένον after λέγοντες φωνῇ μεγάλῃ, per rev_device_inventory.json (EXTRACTED).",
+     "rp:Rev.5.13 [DISCLOSURE-device] DOXOLOGY ἡ δόξα καὶ τὸ κράτος and AMEN Ἀμήν in the speech that ἤκουσα λέγοντας introduces, per rev_device_inventory.json (EXTRACTED).",
+     "sbl:Rev.5.13 [DISCLOSURE-note] SBLGNT ends the verse at τῶν ⸀αἰώνων and prints no amen there, per Rev_sbl.txt (EXTRACTED).",
+     "rp:Rev.5.14 [WARRANT-close:near] AMEN Καὶ τὰ τέσσαρα ζῷα λέγοντα τὸ Ἀμήν, per rev_device_inventory.json (EXTRACTED), then narrative verbs with a new subject, Καὶ οἱ πρεσβύτεροι ἔπεσον, καὶ προσεκύνησαν, read in Rev_rp.txt (INFERRED).",
+     "sbl:Rev.5.14 [DISCLOSURE-note] SBLGNT reads καὶ τὰ τέσσαρα ζῷα ⸀ἔλεγον· Ἀμήν and καὶ οἱ πρεσβύτεροι ἔπεσαν καὶ προσεκύνησαν, per Rev_sbl.txt (EXTRACTED).",
+     "rp:Rev.6.1 [WARRANT-close:far] VISION with SEAL Καὶ εἶδον ὅτι ἤνοιξεν at the head of the verse, per rev_device_inventory.json (EXTRACTED).",
+     "sbl:Rev.6.1 [DISCLOSURE-note] SBLGNT reads Καὶ εἶδον ⸀ὅτε ἤνοιξεν, per Rev_sbl.txt (EXTRACTED).",
+     "web:Rev.5.11-Rev.5.14 [ANCHOR] the span of the row on the WEB face, per verse_inventory.json (EXTRACTED)."
+    ]
+   }
+  }
+ ],
+ "rows_checked": [
+  {
+   "row_id": "W3-001",
+   "checks": [
+    {
+     "step": "1 Splices",
+     "result": "41 Greek strings in four fields, each cited to its verse, are exact substrings of Rev_rp.txt or Rev_sbl.txt (s07_collate.py, 0 misses); the row reports 41. The one WEB quotation, at 4:1, is in Rev_web_clean.txt."
+    },
+    {
+     "step": "2 Witness differences (§8 rule 10; C6)",
+     "result": "Sign verses computed from Rev_sbl.txt over 4:1-4:8 are 4:2, 4:3, 4:4, 4:5, 4:7 and 4:8, the row's list; difference verses add 4:1, also listed. RP words that SBLGNT does not print as a run stand at 4:2 (Καὶ εὐθέως ἐγενόμην) and 4:9 (Καὶ ὅταν δῶσιν); SBLGNT's wording is disclosed for both, in boundary_evidence_refs [5] and [8]. The quotations at 4:4, 4:5 and 4:8 are contiguous in SBLGNT and meet no sign. The second rival is rejected on a phrase that includes a word SBLGNT lacks at 4:2 (L2O-W3-006)."
+    },
+    {
+     "step": "3 Numbering and the standing clause (§8 rules 1 and 11; C5, C10)",
+     "result": "Span Rev.4.1-Rev.4.8 lies inside P11 (4:1-4:11) on the WEB face at offset zero; tokens name 1:10, 3:22, 4:1, 4:2, 4:4, 4:5, 4:8, 4:9 and 4:10, all verses of their faces. No token stands at 12:18 and the standing clause is not touched."
+    },
+    {
+     "step": "4 The seam in Greek, from both sides",
+     "result": "Onset 3:22/4:1: the Greek bears it. 3:22 opens with the hearing formula, Ὁ ἔχων οὖς ἀκουσάτω, and 4:1 opens with no connective on Μετὰ ταῦτα εἶδον and a first-person verb, in both witnesses. Close 4:8/4:9: the Greek is divided. For it, the speech of 4:8 is complete and 4:10 has a new subject, οἱ εἴκοσι τέσσαρες πρεσβύτεροι; against it, 4:9 is joined by Καὶ, is a dependent clause, and has the subject of 4:8, τὰ ζῷα. The voice of 4:1 has two possible ends, which the row does not say (L2O-W3-001)."
+    },
+    {
+     "step": "5 Marks in both directions (§8 rule 9; C8)",
+     "result": "pmarks_Rev.json: no RP pilcrow at 4:1, at any of 4:2-4:8, or at 4:9, and no mid-verse pilcrow in the span, as the row says. The row draws nothing from the absence at 4:1, a chapter's first verse. WEB starts at 4:1, 4:2 and 4:9 are named and set aside as no evidence; SBLGNT signs are listed apart from both."
+    },
+    {
+     "step": "6 The versional face (§8 rules 10 and 13)",
+     "result": "rev_web_departures.v1.json lists no departure in 4:1-4:8. The row quotes the WEB once, at 4:1, and says it is a face and not evidence; every argument is made on RP words."
+    },
+    {
+     "step": "7 Tiers on Greek claims (§8 rule 3; C9)",
+     "result": "The syntax of 4:9-4:10 is stamped EXTRACTED in the rationale (L2O-W3-002), in entries [7] and [9] with the binding adverb of entry [4] (L2O-W3-003), and the end of the speech of 4:8 in the rejected alternative (L2O-W3-004). The tense reading of 4:8 against 4:10 is stamped INFERRED, as §8 rule 3 asks."
+    },
+    {
+     "step": "8 Layer re-check (F-03)",
+     "result": "Twelve claims re-checked. Eleven hold: the first-person verbs at 4:1 and 4:2, the adverb at 4:2, the temporal particle at 4:9, the future at 4:10 and the present at 4:8 are REPORTED in both witnesses' parses. For one, that the verb of 4:10 is a narrative verb, the layer has no such category; it reports futures (L2O-W3-005)."
+    }
+   ],
+   "layer_recheck": [
+    {
+     "claim": {
+      "field": "boundary_rationale",
+      "text": "the VISION_META_TAUTA formula Μετὰ ταῦτα εἶδον (rp:Rev.4.1) stands at the head of the verse"
+     },
+     "tokens": [
+      "rp:Rev.4.1:0",
+      "rp:Rev.4.1:1",
+      "rp:Rev.4.1:2"
+     ],
+     "layer_rows": [
+      {
+       "row": "rp:Rev.4.1:2",
+       "field": "parse_decoded",
+       "tier": "REPORTED",
+       "src": "C:TEGMC"
+      },
+      {
+       "row": "sbl:Rev.4.1:2",
+       "field": "parse_decoded",
+       "tier": "REPORTED",
+       "src": "F:morphgnt_sblgnt_README"
+      }
+     ],
+     "verdict": "HOLDS",
+     "finding_id": null
+    },
+    {
+     "claim": {
+      "field": "boundary_rationale",
+      "text": "Close, far side (4:9): Καὶ ὅταν δῶσιν (rp:Rev.4.9) opens a temporal clause whose main verbs stand in 4:10 with a new subject, πεσοῦνται οἱ εἴκοσι τέσσαρες πρεσβύτεροι (rp:Rev.4.10)"
+     },
+     "tokens": [
+      "rp:Rev.4.9:1",
+      "rp:Rev.4.9:2",
+      "rp:Rev.4.10:0",
+      "rp:Rev.4.10:4"
+     ],
+     "layer_rows": [
+      {
+       "row": "rp:Rev.4.9:1",
+       "field": "parse_decoded",
+       "tier": "REPORTED",
+       "src": "C:TEGMC"
+      },
+      {
+       "row": "sbl:Rev.4.9:1",
+       "field": "parse_decoded",
+       "tier": "REPORTED",
+       "src": "F:morphgnt_sblgnt_README"
+      },
+      {
+       "row": "rp:Rev.4.9:2",
+       "field": "parse_decoded",
+       "tier": "REPORTED",
+       "src": "C:TEGMC"
+      },
+      {
+       "row": "sbl:Rev.4.9:2",
+       "field": "parse_decoded",
+       "tier": "REPORTED",
+       "src": "F:morphgnt_sblgnt_README"
+      },
+      {
+       "row": "rp:Rev.4.10:0",
+       "field": "parse_decoded",
+       "tier": "REPORTED",
+       "src": "C:TEGMC"
+      },
+      {
+       "row": "sbl:Rev.4.10:0",
+       "field": "parse_decoded",
+       "tier": "REPORTED",
+       "src": "F:morphgnt_sblgnt_README"
+      },
+      {
+       "row": "rp:Rev.4.10:4",
+       "field": "parse_decoded",
+       "tier": "REPORTED",
+       "src": "C:TEGMC"
+      },
+      {
+       "row": "sbl:Rev.4.10:4",
+       "field": "parse_decoded",
+       "tier": "REPORTED",
+       "src": "F:morphgnt_sblgnt_README"
+      },
+      {
+       "row": "G3752",
+       "field": "lexicon.abbott_smith (K_AS_STRONG)",
+       "tier": "REPORTED",
+       "src": "C:abbott-smith"
+      }
+     ],
+     "verdict": "HOLDS",
+     "finding_id": "L2O-W3-002"
+    },
+    {
+     "claim": {
+      "field": "boundary_rationale",
+      "text": "Under §8 rule 6 these are a narrative verb with a new subject and a response by another group"
+     },
+     "tokens": [
+      "rp:Rev.4.10:0",
+      "rp:Rev.4.10:12",
+      "rp:Rev.4.10:21"
+     ],
+     "layer_rows": [
+      {
+       "row": "rp:Rev.4.10:0",
+       "field": "parse_decoded",
+       "tier": "REPORTED",
+       "src": "C:TEGMC"
+      },
+      {
+       "row": "sbl:Rev.4.10:0",
+       "field": "parse_decoded",
+       "tier": "REPORTED",
+       "src": "F:morphgnt_sblgnt_README"
+      },
+      {
+       "row": "rp:Rev.4.10:12",
+       "field": "parse_decoded",
+       "tier": "REPORTED",
+       "src": "C:TEGMC"
+      },
+      {
+       "row": "sbl:Rev.4.10:12",
+       "field": "parse_decoded",
+       "tier": "REPORTED",
+       "src": "F:morphgnt_sblgnt_README"
+      },
+      {
+       "row": "rp:Rev.4.10:21",
+       "field": "parse_decoded",
+       "tier": "REPORTED",
+       "src": "C:TEGMC"
+      },
+      {
+       "row": "sbl:Rev.4.10:21",
+       "field": "parse_decoded",
+       "tier": "REPORTED",
+       "src": "F:morphgnt_sblgnt_README"
+      }
+     ],
+     "verdict": "UNAVAILABLE",
+     "finding_id": "L2O-W3-005"
+    },
+    {
+     "claim": {
+      "field": "boundary_rationale",
+      "text": "The adverb in Καὶ εὐθέως (rp:Rev.4.2) binds 4:2 to the summons of 4:1"
+     },
+     "tokens": [
+      "rp:Rev.4.2:1"
+     ],
+     "layer_rows": [
+      {
+       "row": "rp:Rev.4.2:1",
+       "field": "parse_decoded",
+       "tier": "REPORTED",
+       "src": "C:TEGMC"
+      },
+      {
+       "row": "sbl:Rev.4.2:0",
+       "field": "parse_decoded",
+       "tier": "REPORTED",
+       "src": "F:morphgnt_sblgnt_README"
+      },
+      {
+       "row": "G2112",
+       "field": "lexicon.abbott_smith (K_AS_STRONG)",
+       "tier": "REPORTED",
+       "src": "C:abbott-smith"
+      }
+     ],
+     "verdict": "HOLDS",
+     "finding_id": null
+    },
+    {
+     "claim": {
+      "field": "boundary_evidence_refs",
+      "text": "rp:Rev.4.2 [QUOTE] Καὶ εὐθέως binds the verse to the summons before it, per Rev_rp.txt (EXTRACTED)."
+     },
+     "tokens": [
+      "rp:Rev.4.2:0",
+      "rp:Rev.4.2:1"
+     ],
+     "layer_rows": [
+      {
+       "row": "rp:Rev.4.2:0",
+       "field": "parse_decoded",
+       "tier": "REPORTED",
+       "src": "C:TEGMC"
+      },
+      {
+       "row": "rp:Rev.4.2:1",
+       "field": "parse_decoded",
+       "tier": "REPORTED",
+       "src": "C:TEGMC"
+      }
+     ],
+     "verdict": "HOLDS",
+     "finding_id": "L2O-W3-003"
+    },
+    {
+     "claim": {
+      "field": "boundary_evidence_refs",
+      "text": "sbl:Rev.4.2 [DISCLOSURE-note] SBLGNT reads ⸀εὐθέως ἐγενόμην, without the conjunction and with a sign at the adverb, per Rev_sbl.txt (EXTRACTED)."
+     },
+     "tokens": [
+      "sbl:Rev.4.2:0"
+     ],
+     "layer_rows": [
+      {
+       "row": "sbl:Rev.4.2:0",
+       "field": "parse_decoded",
+       "tier": "REPORTED",
+       "src": "F:morphgnt_sblgnt_README"
+      }
+     ],
+     "verdict": "HOLDS",
+     "finding_id": null
+    },
+    {
+     "claim": {
+      "field": "boundary_evidence_refs",
+      "text": "rp:Rev.4.9 [WARRANT-close:far] Καὶ ὅταν δῶσιν opens a temporal clause at the head of the verse, per Rev_rp.txt (EXTRACTED)."
+     },
+     "tokens": [
+      "rp:Rev.4.9:1",
+      "rp:Rev.4.9:2"
+     ],
+     "layer_rows": [
+      {
+       "row": "rp:Rev.4.9:1",
+       "field": "parse_decoded",
+       "tier": "REPORTED",
+       "src": "C:TEGMC"
+      },
+      {
+       "row": "rp:Rev.4.9:2",
+       "field": "parse_decoded",
+       "tier": "REPORTED",
+       "src": "C:TEGMC"
+      }
+     ],
+     "verdict": "HOLDS",
+     "finding_id": "L2O-W3-003"
+    },
+    {
+     "claim": {
+      "field": "boundary_evidence_refs",
+      "text": "sbl:Rev.4.9 [DISCLOSURE-note] SBLGNT reads καὶ ὅταν ⸀δώσουσιν with a sign at the verb, per Rev_sbl.txt (EXTRACTED)."
+     },
+     "tokens": [
+      "sbl:Rev.4.9:2"
+     ],
+     "layer_rows": [
+      {
+       "row": "sbl:Rev.4.9:2",
+       "field": "parse_decoded",
+       "tier": "REPORTED",
+       "src": "F:morphgnt_sblgnt_README"
+      }
+     ],
+     "verdict": "HOLDS",
+     "finding_id": null
+    },
+    {
+     "claim": {
+      "field": "boundary_evidence_refs",
+      "text": "rp:Rev.4.10 [QUOTE] πεσοῦνται οἱ εἴκοσι τέσσαρες πρεσβύτεροι gives the main verb of the clause begun at 4:9 a new subject, per Rev_rp.txt (EXTRACTED)."
+     },
+     "tokens": [
+      "rp:Rev.4.10:0",
+      "rp:Rev.4.10:4"
+     ],
+     "layer_rows": [
+      {
+       "row": "rp:Rev.4.10:0",
+       "field": "parse_decoded",
+       "tier": "REPORTED",
+       "src": "C:TEGMC"
+      },
+      {
+       "row": "rp:Rev.4.10:4",
+       "field": "parse_decoded",
+       "tier": "REPORTED",
+       "src": "C:TEGMC"
+      },
+      {
+       "row": "sbl:Rev.4.10:4",
+       "field": "parse_decoded",
+       "tier": "REPORTED",
+       "src": "F:morphgnt_sblgnt_README"
+      }
+     ],
+     "verdict": "HOLDS",
+     "finding_id": "L2O-W3-003"
+    },
+    {
+     "claim": {
+      "field": "strongest_rejected_alternative",
+      "text": "The verbs also turn from the present of 4:8, ἀνάπαυσιν οὐκ ἔχουσιν ἡμέρας καὶ νυκτός (rp:Rev.4.8), to the future of 4:10, καὶ προσκυνήσουσιν (rp:Rev.4.10)"
+     },
+     "tokens": [
+      "rp:Rev.4.8:19",
+      "rp:Rev.4.10:12"
+     ],
+     "layer_rows": [
+      {
+       "row": "rp:Rev.4.8:19",
+       "field": "parse_decoded",
+       "tier": "REPORTED",
+       "src": "C:TEGMC"
+      },
+      {
+       "row": "sbl:Rev.4.8:20",
+       "field": "parse_decoded",
+       "tier": "REPORTED",
+       "src": "F:morphgnt_sblgnt_README"
+      },
+      {
+       "row": "rp:Rev.4.10:12",
+       "field": "parse_decoded",
+       "tier": "REPORTED",
+       "src": "C:TEGMC"
+      },
+      {
+       "row": "sbl:Rev.4.10:12",
+       "field": "parse_decoded",
+       "tier": "REPORTED",
+       "src": "F:morphgnt_sblgnt_README"
+      }
+     ],
+     "verdict": "HOLDS",
+     "finding_id": "L2O-W3-005"
+    },
+    {
+     "claim": {
+      "field": "device_notes",
+      "text": "At 4:1 the witnesses differ at the participle of the door, SBLGNT prints no sign in that verse"
+     },
+     "tokens": [
+      "rp:Rev.4.1:6",
+      "sbl:Rev.4.1:6"
+     ],
+     "layer_rows": [
+      {
+       "row": "rp:Rev.4.1:6",
+       "field": "parse_decoded",
+       "tier": "REPORTED",
+       "src": "C:TEGMC"
+      },
+      {
+       "row": "sbl:Rev.4.1:6",
+       "field": "parse_decoded",
+       "tier": "REPORTED",
+       "src": "F:morphgnt_sblgnt_README"
+      }
+     ],
+     "verdict": "HOLDS",
+     "finding_id": null
+    },
+    {
+     "claim": {
+      "field": "device_notes",
+      "text": "where a narrative verb in the first person follows, Καὶ εὐθέως ἐγενόμην (rp:Rev.4.2)"
+     },
+     "tokens": [
+      "rp:Rev.4.2:2"
+     ],
+     "layer_rows": [
+      {
+       "row": "rp:Rev.4.2:2",
+       "field": "parse_decoded",
+       "tier": "REPORTED",
+       "src": "C:TEGMC"
+      },
+      {
+       "row": "sbl:Rev.4.2:1",
+       "field": "parse_decoded",
+       "tier": "REPORTED",
+       "src": "F:morphgnt_sblgnt_README"
+      }
+     ],
+     "verdict": "HOLDS",
+     "finding_id": "L2O-W3-001"
+    }
+   ]
+  },
+  {
+   "row_id": "W3-002",
+   "checks": [
+    {
+     "step": "1 Splices",
+     "result": "34 Greek strings, each cited to its verse, are exact substrings of Rev_rp.txt or Rev_sbl.txt (s07_collate.py, 0 misses); the row reports 34 and no WEB quotation, and has none."
+    },
+    {
+     "step": "2 Witness differences (§8 rule 10; C6)",
+     "result": "Sign verses and difference verses of 4:9-4:11 computed from the witnesses are 4:9 and 4:11, the row's lists. Only Καὶ ὅταν δῶσιν at 4:9 is not contiguous in SBLGNT, and καὶ ὅταν ⸀δώσουσιν is disclosed. At 4:11 SBLGNT's reading at the pronoun is disclosed with its two words fewer, which the bytes bear out; the second sign of 4:11 stands directly after the quoted ὅτι σὺ ἔκτισας and no quoted word falls on it. No rival is rejected on a word SBLGNT lacks: the particle of 4:9 is in both."
+    },
+    {
+     "step": "3 Numbering and the standing clause (§8 rules 1 and 11; C5, C10)",
+     "result": "Span Rev.4.9-Rev.4.11 ends at the parent seam 4:11/5:1 and straddles nothing; offset zero on the WEB face; no token at 12:18. The rule against straddling is cited to §5 and stands in §8 rule 1 (L2O-W3-012)."
+    },
+    {
+     "step": "4 The seam in Greek, from both sides",
+     "result": "Onset 4:8/4:9: the Greek is divided. 4:9 opens with a connective and a dependent clause, Καὶ ὅταν δῶσιν, whose subject is the speaker of 4:8; the new subject, οἱ εἴκοσι τέσσαρες πρεσβύτεροι, and the introduction λέγοντες come in 4:10, and the futures of 4:10 answer the clause (L2O-W3-009). The close of 4:8 is a finished speech, ὁ ἦν καὶ ὁ ὢν καὶ ὁ ἐρχόμενος. Close 4:11/5:1: the Greek bears it, with a speech in the second person ending on ἐκτίσθησαν and Καὶ εἶδον opening 5:1 in the first person in both witnesses; against it, τοῦ καθημένου ἐπὶ τοῦ θρόνου continues, as the row says."
+    },
+    {
+     "step": "5 Marks in both directions (§8 rule 9; C8)",
+     "result": "pmarks_Rev.json: no RP pilcrow at 4:9, 4:10, 4:11 or 5:1 and none mid-verse in the span, as the row says; nothing is concluded at 5:1, a chapter's first verse. WEB starts at 4:9 and 5:1 are named and not used. At 4:9 a WEB start stands where RP has no pilcrow, and the row does not let the one stand for the other."
+    },
+    {
+     "step": "6 The versional face (§8 rules 10 and 13)",
+     "result": "rev_web_departures.v1.json lists no departure in 4:9-4:11; the row quotes no WEB wording and argues from RP, with the second person of 4:11 read in ὅτι σὺ ἔκτισας."
+    },
+    {
+     "step": "7 Tiers on Greek claims (§8 rule 3; C9)",
+     "result": "The clause structure of 4:9-4:10 is EXTRACTED in the rationale and INFERRED in entry [0] (L2O-W3-007); the person label at 5:1 stands under EXTRACTED (L2O-W3-008). The person labels of 4:8 and 4:11 in device_notes are INFERRED, as §8 rule 3 asks."
+    },
+    {
+     "step": "8 Layer re-check (F-03)",
+     "result": "Nine claims re-checked. Eight hold on both witnesses' parses: the particle and verb of 4:9, the main verbs of 4:10, the infinitive and pronoun of 4:11, third person at 4:8 against second person at 4:11, first person at 5:1. For one, 'a narrative verb' at 4:10, the layer has no such category and reports futures (L2O-W3-009)."
+    }
+   ],
+   "layer_recheck": [
+    {
+     "claim": {
+      "field": "boundary_rationale",
+      "text": "Onset, near side (4:9): Καὶ ὅταν δῶσιν (rp:Rev.4.9) opens a temporal clause at the head of the verse, and its main verbs in 4:10 take a new subject, πεσοῦνται οἱ εἴκοσι τέσσαρες πρεσβύτεροι (rp:Rev.4.10)"
+     },
+     "tokens": [
+      "rp:Rev.4.9:1",
+      "rp:Rev.4.9:2",
+      "rp:Rev.4.10:0",
+      "rp:Rev.4.10:4"
+     ],
+     "layer_rows": [
+      {
+       "row": "rp:Rev.4.9:1",
+       "field": "parse_decoded",
+       "tier": "REPORTED",
+       "src": "C:TEGMC"
+      },
+      {
+       "row": "sbl:Rev.4.9:1",
+       "field": "parse_decoded",
+       "tier": "REPORTED",
+       "src": "F:morphgnt_sblgnt_README"
+      },
+      {
+       "row": "rp:Rev.4.9:2",
+       "field": "parse_decoded",
+       "tier": "REPORTED",
+       "src": "C:TEGMC"
+      },
+      {
+       "row": "sbl:Rev.4.9:2",
+       "field": "parse_decoded",
+       "tier": "REPORTED",
+       "src": "F:morphgnt_sblgnt_README"
+      },
+      {
+       "row": "rp:Rev.4.10:0",
+       "field": "parse_decoded",
+       "tier": "REPORTED",
+       "src": "C:TEGMC"
+      },
+      {
+       "row": "sbl:Rev.4.10:0",
+       "field": "parse_decoded",
+       "tier": "REPORTED",
+       "src": "F:morphgnt_sblgnt_README"
+      },
+      {
+       "row": "rp:Rev.4.10:4",
+       "field": "parse_decoded",
+       "tier": "REPORTED",
+       "src": "C:TEGMC"
+      },
+      {
+       "row": "sbl:Rev.4.10:4",
+       "field": "parse_decoded",
+       "tier": "REPORTED",
+       "src": "F:morphgnt_sblgnt_README"
+      }
+     ],
+     "verdict": "HOLDS",
+     "finding_id": "L2O-W3-007"
+    },
+    {
+     "claim": {
+      "field": "boundary_rationale",
+      "text": "their verb is a narrative verb with a new subject"
+     },
+     "tokens": [
+      "rp:Rev.4.10:0",
+      "rp:Rev.4.10:12",
+      "rp:Rev.4.10:21"
+     ],
+     "layer_rows": [
+      {
+       "row": "rp:Rev.4.10:0",
+       "field": "parse_decoded",
+       "tier": "REPORTED",
+       "src": "C:TEGMC"
+      },
+      {
+       "row": "sbl:Rev.4.10:0",
+       "field": "parse_decoded",
+       "tier": "REPORTED",
+       "src": "F:morphgnt_sblgnt_README"
+      },
+      {
+       "row": "rp:Rev.4.10:12",
+       "field": "parse_decoded",
+       "tier": "REPORTED",
+       "src": "C:TEGMC"
+      },
+      {
+       "row": "sbl:Rev.4.10:12",
+       "field": "parse_decoded",
+       "tier": "REPORTED",
+       "src": "F:morphgnt_sblgnt_README"
+      },
+      {
+       "row": "rp:Rev.4.10:21",
+       "field": "parse_decoded",
+       "tier": "REPORTED",
+       "src": "C:TEGMC"
+      },
+      {
+       "row": "sbl:Rev.4.10:21",
+       "field": "parse_decoded",
+       "tier": "REPORTED",
+       "src": "F:morphgnt_sblgnt_README"
+      },
+      {
+       "row": "G3752",
+       "field": "lexicon.abbott_smith (K_AS_STRONG)",
+       "tier": "REPORTED",
+       "src": "C:abbott-smith"
+      }
+     ],
+     "verdict": "UNAVAILABLE",
+     "finding_id": "L2O-W3-009"
+    },
+    {
+     "claim": {
+      "field": "boundary_rationale",
+      "text": "a narrative verb in the first person, with a new object, βιβλίον γεγραμμένον (rp:Rev.5.1)"
+     },
+     "tokens": [
+      "rp:Rev.5.1:1",
+      "rp:Rev.5.1:10"
+     ],
+     "layer_rows": [
+      {
+       "row": "rp:Rev.5.1:1",
+       "field": "parse_decoded",
+       "tier": "REPORTED",
+       "src": "C:TEGMC"
+      },
+      {
+       "row": "sbl:Rev.5.1:1",
+       "field": "parse_decoded",
+       "tier": "REPORTED",
+       "src": "F:morphgnt_sblgnt_README"
+      },
+      {
+       "row": "rp:Rev.5.1:10",
+       "field": "parse_decoded",
+       "tier": "REPORTED",
+       "src": "C:TEGMC"
+      },
+      {
+       "row": "sbl:Rev.5.1:10",
+       "field": "parse_decoded",
+       "tier": "REPORTED",
+       "src": "F:morphgnt_sblgnt_README"
+      }
+     ],
+     "verdict": "HOLDS",
+     "finding_id": "L2O-W3-008"
+    },
+    {
+     "claim": {
+      "field": "boundary_evidence_refs",
+      "text": "rp:Rev.4.9 [WARRANT-onset:near] Καὶ ὅταν δῶσιν opens a temporal clause at the head of the verse after the speech before it has ended, per Rev_rp.txt (INFERRED)."
+     },
+     "tokens": [
+      "rp:Rev.4.9:1",
+      "rp:Rev.4.9:2"
+     ],
+     "layer_rows": [
+      {
+       "row": "rp:Rev.4.9:1",
+       "field": "parse_decoded",
+       "tier": "REPORTED",
+       "src": "C:TEGMC"
+      },
+      {
+       "row": "rp:Rev.4.9:2",
+       "field": "parse_decoded",
+       "tier": "REPORTED",
+       "src": "C:TEGMC"
+      }
+     ],
+     "verdict": "HOLDS",
+     "finding_id": null
+    },
+    {
+     "claim": {
+      "field": "boundary_evidence_refs",
+      "text": "sbl:Rev.4.9 [DISCLOSURE-note] SBLGNT reads καὶ ὅταν ⸀δώσουσιν with a sign at the verb, per Rev_sbl.txt (EXTRACTED)."
+     },
+     "tokens": [
+      "sbl:Rev.4.9:2"
+     ],
+     "layer_rows": [
+      {
+       "row": "sbl:Rev.4.9:2",
+       "field": "parse_decoded",
+       "tier": "REPORTED",
+       "src": "F:morphgnt_sblgnt_README"
+      }
+     ],
+     "verdict": "HOLDS",
+     "finding_id": null
+    },
+    {
+     "claim": {
+      "field": "strongest_rejected_alternative",
+      "text": "the temporal clause Καὶ ὅταν δῶσιν (rp:Rev.4.9) has its main verbs in 4:10"
+     },
+     "tokens": [
+      "rp:Rev.4.9:1",
+      "rp:Rev.4.10:0",
+      "rp:Rev.4.10:12",
+      "rp:Rev.4.10:21"
+     ],
+     "layer_rows": [
+      {
+       "row": "rp:Rev.4.9:1",
+       "field": "parse_decoded",
+       "tier": "REPORTED",
+       "src": "C:TEGMC"
+      },
+      {
+       "row": "rp:Rev.4.10:0",
+       "field": "parse_decoded",
+       "tier": "REPORTED",
+       "src": "C:TEGMC"
+      },
+      {
+       "row": "rp:Rev.4.10:12",
+       "field": "parse_decoded",
+       "tier": "REPORTED",
+       "src": "C:TEGMC"
+      },
+      {
+       "row": "rp:Rev.4.10:21",
+       "field": "parse_decoded",
+       "tier": "REPORTED",
+       "src": "C:TEGMC"
+      }
+     ],
+     "verdict": "HOLDS",
+     "finding_id": null
+    },
+    {
+     "claim": {
+      "field": "device_notes",
+      "text": "with a sign at the pronoun and two words fewer than RP before the infinitive"
+     },
+     "tokens": [
+      "sbl:Rev.4.11:7",
+      "sbl:Rev.4.11:8",
+      "rp:Rev.4.11:10"
+     ],
+     "layer_rows": [
+      {
+       "row": "sbl:Rev.4.11:7",
+       "field": "parse_decoded",
+       "tier": "REPORTED",
+       "src": "F:morphgnt_sblgnt_README"
+      },
+      {
+       "row": "sbl:Rev.4.11:8",
+       "field": "parse_decoded",
+       "tier": "REPORTED",
+       "src": "F:morphgnt_sblgnt_README"
+      },
+      {
+       "row": "rp:Rev.4.11:10",
+       "field": "parse_decoded",
+       "tier": "REPORTED",
+       "src": "C:TEGMC"
+      }
+     ],
+     "verdict": "HOLDS",
+     "finding_id": null
+    },
+    {
+     "claim": {
+      "field": "device_notes",
+      "text": "opens 5:1 with a narrative verb in the first person"
+     },
+     "tokens": [
+      "rp:Rev.5.1:1"
+     ],
+     "layer_rows": [
+      {
+       "row": "rp:Rev.5.1:1",
+       "field": "parse_decoded",
+       "tier": "REPORTED",
+       "src": "C:TEGMC"
+      },
+      {
+       "row": "sbl:Rev.5.1:1",
+       "field": "parse_decoded",
+       "tier": "REPORTED",
+       "src": "F:morphgnt_sblgnt_README"
+      }
+     ],
+     "verdict": "HOLDS",
+     "finding_id": null
+    },
+    {
+     "claim": {
+      "field": "device_notes",
+      "text": "The creatures spoke of God in the third person at 4:8, and the elders address the seated one in the second person at 4:11, ὅτι σὺ ἔκτισας (rp:Rev.4.11)"
+     },
+     "tokens": [
+      "rp:Rev.4.8:33",
+      "rp:Rev.4.11:1",
+      "rp:Rev.4.11:20",
+      "rp:Rev.4.11:21"
+     ],
+     "layer_rows": [
+      {
+       "row": "rp:Rev.4.8:33",
+       "field": "parse_decoded",
+       "tier": "REPORTED",
+       "src": "C:TEGMC"
+      },
+      {
+       "row": "sbl:Rev.4.8:34",
+       "field": "parse_decoded",
+       "tier": "REPORTED",
+       "src": "F:morphgnt_sblgnt_README"
+      },
+      {
+       "row": "rp:Rev.4.11:1",
+       "field": "parse_decoded",
+       "tier": "REPORTED",
+       "src": "C:TEGMC"
+      },
+      {
+       "row": "sbl:Rev.4.11:1",
+       "field": "parse_decoded",
+       "tier": "REPORTED",
+       "src": "F:morphgnt_sblgnt_README"
+      },
+      {
+       "row": "rp:Rev.4.11:20",
+       "field": "parse_decoded",
+       "tier": "REPORTED",
+       "src": "C:TEGMC"
+      },
+      {
+       "row": "rp:Rev.4.11:21",
+       "field": "parse_decoded",
+       "tier": "REPORTED",
+       "src": "C:TEGMC"
+      },
+      {
+       "row": "sbl:Rev.4.11:19",
+       "field": "parse_decoded",
+       "tier": "REPORTED",
+       "src": "F:morphgnt_sblgnt_README"
+      }
+     ],
+     "verdict": "HOLDS",
+     "finding_id": null
+    }
+   ]
+  },
+  {
+   "row_id": "W3-003",
+   "checks": [
+    {
+     "step": "1 Splices",
+     "result": "72 Greek strings, each cited to its verse, are exact substrings of Rev_rp.txt or Rev_sbl.txt (s07_collate.py, 0 misses); the row reports 72. The three WEB quotations, two at 5:10 and one at 5:9, are in Rev_web_clean.txt."
+    },
+    {
+     "step": "2 Witness differences (§8 rule 10; C6)",
+     "result": "Sign verses computed over 5:1-5:10 are 5:1-5:6 and 5:8-5:10, difference verses the same without 5:4, the row's two lists; the sign at 5:4 with no difference is named as UNAVAILABLE in content. RP words that SBLGNT does not print as a run, or that fall on a sign, stand at 5:2, 5:6, 5:8, 5:9, 5:10 and 5:11, and SBLGNT's wording is disclosed at each. The turn of person in the song is a fact of RP alone, since SBLGNT has no pronoun at 5:9 (ἠγόρασας τῷ ⸀θεῷ ἐν τῷ αἵματί σου); the row discloses that and rests no rejection on it."
+    },
+    {
+     "step": "3 Numbering and the standing clause (§8 rules 1 and 11; C5, C10)",
+     "result": "Span Rev.5.1-Rev.5.10 opens at the parent seam 4:11/5:1 and lies inside P12 (5:1-5:14); offset zero on the WEB face; no token at 12:18. The series register lists no member in the span, as the row says."
+    },
+    {
+     "step": "4 The seam in Greek, from both sides",
+     "result": "Onset 4:11/5:1: the Greek bears it. 4:11 ends a speech in the second person, καὶ διὰ τὸ θέλημά σου ἦσαν καὶ ἐκτίσθησαν, and 5:1 opens Καὶ εἶδον in both witnesses. Interior 5:5/5:6: the same formula, Καὶ εἶδον, after a finished speech and with a new noun, so the Greek would bear a seam there too; the row weighs it and keeps it internal under §2 limit (a). Close 5:10/5:11: the Greek bears it, with the song ending on καὶ βασιλεύσουσιν ἐπὶ τῆς γῆς (SBLGNT καὶ ⸀βασιλεύουσιν ἐπὶ τῆς γῆς) and two first-person verbs in 5:11, Καὶ εἶδον, καὶ ἤκουσα."
+    },
+    {
+     "step": "5 Marks in both directions (§8 rule 9; C8)",
+     "result": "pmarks_Rev.json: no RP pilcrow at 5:1, at any of 5:2-5:10 or at 5:11, and none mid-verse, as the row says; nothing is concluded at 5:1, a chapter's first verse. WEB starts at 5:1, 5:6 and 5:11 are named and not used, also where the rival seam 5:5/5:6 is weighed."
+    },
+    {
+     "step": "6 The versional face (§8 rules 10 and 13)",
+     "result": "5:10 is in rev_web_departures.v1.json. The row quotes RP, καὶ ἐποίησας αὐτοὺς and καὶ βασιλεύσουσιν ἐπὶ τῆς γῆς, discloses the WEB's 'us' and 'we', and argues from the third person, as §8 rule 10 asks. At 5:9 the WEB's 'us' follows RP's ἡμᾶς and the row says so. The pasted disclosure line names no verse (L2O-W3-013)."
+    },
+    {
+     "step": "7 Tiers on Greek claims (§8 rule 3; C9)",
+     "result": "Person labels at 5:1, 5:9, 5:10 and 5:11 carry INFERRED in the sentence or in the sentence directly beside it; witness readings carry EXTRACTED with the file. The pasted line carries no tier word (L2O-W3-013)."
+    },
+    {
+     "step": "8 Layer re-check (F-03)",
+     "result": "Fifteen claims re-checked; thirteen hold. For two, that the object pronoun of 5:10 is third person, the parses of rp:Rev.5.10:2 and sbl:Rev.5.10:2 give case, number and gender and no person, so the layer is silent; the third person plural verb of the same verse is REPORTED in both. The two editions parse the Lamb and its two participles at 5:6 in different cases; no claim of the row rests on the case, and the three tokens are listed in end_review."
+    }
+   ],
+   "layer_recheck": [
+    {
+     "claim": {
+      "field": "boundary_rationale",
+      "text": "the narrative verb in the first person at 5:1"
+     },
+     "tokens": [
+      "rp:Rev.5.1:1"
+     ],
+     "layer_rows": [
+      {
+       "row": "rp:Rev.5.1:1",
+       "field": "parse_decoded",
+       "tier": "REPORTED",
+       "src": "C:TEGMC"
+      },
+      {
+       "row": "sbl:Rev.5.1:1",
+       "field": "parse_decoded",
+       "tier": "REPORTED",
+       "src": "F:morphgnt_sblgnt_README"
+      }
+     ],
+     "verdict": "HOLDS",
+     "finding_id": null
+    },
+    {
+     "claim": {
+      "field": "boundary_rationale",
+      "text": "the object turns from the first person, καὶ ἠγόρασας τῷ θεῷ ἡμᾶς (rp:Rev.5.9)"
+     },
+     "tokens": [
+      "rp:Rev.5.9:21"
+     ],
+     "layer_rows": [
+      {
+       "row": "rp:Rev.5.9:21",
+       "field": "parse_decoded",
+       "tier": "REPORTED",
+       "src": "C:TEGMC"
+      }
+     ],
+     "verdict": "HOLDS",
+     "finding_id": null
+    },
+    {
+     "claim": {
+      "field": "boundary_rationale",
+      "text": "to the third, καὶ ἐποίησας αὐτοὺς (rp:Rev.5.10)"
+     },
+     "tokens": [
+      "rp:Rev.5.10:2"
+     ],
+     "layer_rows": [
+      {
+       "row": "rp:Rev.5.10:2",
+       "field": "parse_decoded",
+       "tier": "REPORTED",
+       "src": "C:TEGMC"
+      },
+      {
+       "row": "sbl:Rev.5.10:2",
+       "field": "parse_decoded",
+       "tier": "REPORTED",
+       "src": "F:morphgnt_sblgnt_README"
+      }
+     ],
+     "verdict": "UNAVAILABLE",
+     "finding_id": null
+    },
+    {
+     "claim": {
+      "field": "boundary_rationale",
+      "text": "the second-person address goes on"
+     },
+     "tokens": [
+      "rp:Rev.5.9:18",
+      "rp:Rev.5.10:1"
+     ],
+     "layer_rows": [
+      {
+       "row": "rp:Rev.5.9:18",
+       "field": "parse_decoded",
+       "tier": "REPORTED",
+       "src": "C:TEGMC"
+      },
+      {
+       "row": "sbl:Rev.5.9:18",
+       "field": "parse_decoded",
+       "tier": "REPORTED",
+       "src": "F:morphgnt_sblgnt_README"
+      },
+      {
+       "row": "rp:Rev.5.10:1",
+       "field": "parse_decoded",
+       "tier": "REPORTED",
+       "src": "C:TEGMC"
+      },
+      {
+       "row": "sbl:Rev.5.10:1",
+       "field": "parse_decoded",
+       "tier": "REPORTED",
+       "src": "F:morphgnt_sblgnt_README"
+      }
+     ],
+     "verdict": "HOLDS",
+     "finding_id": null
+    },
+    {
+     "claim": {
+      "field": "boundary_rationale",
+      "text": "These are narrative verbs in the first person"
+     },
+     "tokens": [
+      "rp:Rev.5.11:1",
+      "rp:Rev.5.11:3"
+     ],
+     "layer_rows": [
+      {
+       "row": "rp:Rev.5.11:1",
+       "field": "parse_decoded",
+       "tier": "REPORTED",
+       "src": "C:TEGMC"
+      },
+      {
+       "row": "sbl:Rev.5.11:1",
+       "field": "parse_decoded",
+       "tier": "REPORTED",
+       "src": "F:morphgnt_sblgnt_README"
+      },
+      {
+       "row": "rp:Rev.5.11:3",
+       "field": "parse_decoded",
+       "tier": "REPORTED",
+       "src": "C:TEGMC"
+      },
+      {
+       "row": "sbl:Rev.5.11:3",
+       "field": "parse_decoded",
+       "tier": "REPORTED",
+       "src": "F:morphgnt_sblgnt_README"
+      }
+     ],
+     "verdict": "HOLDS",
+     "finding_id": null
+    },
+    {
+     "claim": {
+      "field": "boundary_evidence_refs",
+      "text": "sbl:Rev.5.6 [DISCLOSURE-note] SBLGNT reads ἀρνίον ⸀ἑστηκὸς ὡς ἐσφαγμένον with a sign at the participle, per Rev_sbl.txt (EXTRACTED)."
+     },
+     "tokens": [
+      "sbl:Rev.5.6:16"
+     ],
+     "layer_rows": [
+      {
+       "row": "rp:Rev.5.6:16",
+       "field": "parse_decoded",
+       "tier": "REPORTED",
+       "src": "C:TEGMC"
+      },
+      {
+       "row": "sbl:Rev.5.6:16",
+       "field": "parse_decoded",
+       "tier": "REPORTED",
+       "src": "F:morphgnt_sblgnt_README"
+      }
+     ],
+     "verdict": "HOLDS",
+     "finding_id": null
+    },
+    {
+     "claim": {
+      "field": "boundary_evidence_refs",
+      "text": "rp:Rev.5.9 [QUOTE] καὶ ἠγόρασας τῷ θεῷ ἡμᾶς carries a first person plural object, a person label that is INFERRED (EXTRACTED) per Rev_rp.txt."
+     },
+     "tokens": [
+      "rp:Rev.5.9:21"
+     ],
+     "layer_rows": [
+      {
+       "row": "rp:Rev.5.9:21",
+       "field": "parse_decoded",
+       "tier": "REPORTED",
+       "src": "C:TEGMC"
+      }
+     ],
+     "verdict": "HOLDS",
+     "finding_id": null
+    },
+    {
+     "claim": {
+      "field": "boundary_evidence_refs",
+      "text": "sbl:Rev.5.9 [DISCLOSURE-note] SBLGNT reads ἠγόρασας τῷ ⸀θεῷ ἐν τῷ αἵματί σου, with a sign at the noun and without the pronoun, per Rev_sbl.txt (EXTRACTED)."
+     },
+     "tokens": [
+      "sbl:Rev.5.9:20"
+     ],
+     "layer_rows": [
+      {
+       "row": "sbl:Rev.5.9:20",
+       "field": "parse_decoded",
+       "tier": "REPORTED",
+       "src": "F:morphgnt_sblgnt_README"
+      }
+     ],
+     "verdict": "HOLDS",
+     "finding_id": null
+    },
+    {
+     "claim": {
+      "field": "boundary_evidence_refs",
+      "text": "sbl:Rev.5.11 [DISCLOSURE-note] SBLGNT reads Καὶ εἶδον, καὶ ⸀ἤκουσα φωνὴν, with a sign at the verb and one RP word fewer before the noun, per Rev_sbl.txt (EXTRACTED)."
+     },
+     "tokens": [
+      "sbl:Rev.5.11:3",
+      "sbl:Rev.5.11:4",
+      "rp:Rev.5.11:4"
+     ],
+     "layer_rows": [
+      {
+       "row": "sbl:Rev.5.11:3",
+       "field": "parse_decoded",
+       "tier": "REPORTED",
+       "src": "F:morphgnt_sblgnt_README"
+      },
+      {
+       "row": "sbl:Rev.5.11:4",
+       "field": "parse_decoded",
+       "tier": "REPORTED",
+       "src": "F:morphgnt_sblgnt_README"
+      },
+      {
+       "row": "rp:Rev.5.11:4",
+       "field": "parse_decoded",
+       "tier": "REPORTED",
+       "src": "C:TEGMC"
+      }
+     ],
+     "verdict": "HOLDS",
+     "finding_id": null
+    },
+    {
+     "claim": {
+      "field": "device_notes",
+      "text": "RP has a 3pl object pronoun"
+     },
+     "tokens": [
+      "rp:Rev.5.10:2"
+     ],
+     "layer_rows": [
+      {
+       "row": "rp:Rev.5.10:2",
+       "field": "parse_decoded",
+       "tier": "REPORTED",
+       "src": "C:TEGMC"
+      },
+      {
+       "row": "sbl:Rev.5.10:2",
+       "field": "parse_decoded",
+       "tier": "REPORTED",
+       "src": "F:morphgnt_sblgnt_README"
+      }
+     ],
+     "verdict": "UNAVAILABLE",
+     "finding_id": "L2O-W3-013"
+    },
+    {
+     "claim": {
+      "field": "device_notes",
+      "text": "a 3pl verb where the WEB has 'us' and 'we'; SBLGNT agrees with RP in person"
+     },
+     "tokens": [
+      "rp:Rev.5.10:10",
+      "sbl:Rev.5.10:10"
+     ],
+     "layer_rows": [
+      {
+       "row": "rp:Rev.5.10:10",
+       "field": "parse_decoded",
+       "tier": "REPORTED",
+       "src": "C:TEGMC"
+      },
+      {
+       "row": "sbl:Rev.5.10:10",
+       "field": "parse_decoded",
+       "tier": "REPORTED",
+       "src": "F:morphgnt_sblgnt_README"
+      }
+     ],
+     "verdict": "HOLDS",
+     "finding_id": "L2O-W3-013"
+    },
+    {
+     "claim": {
+      "field": "device_notes",
+      "text": "RP speaks of the redeemed in the third person at 5:10, καὶ ἐποίησας αὐτοὺς (rp:Rev.5.10) and καὶ βασιλεύσουσιν ἐπὶ τῆς γῆς (rp:Rev.5.10)"
+     },
+     "tokens": [
+      "rp:Rev.5.10:2",
+      "rp:Rev.5.10:10"
+     ],
+     "layer_rows": [
+      {
+       "row": "rp:Rev.5.10:2",
+       "field": "parse_decoded",
+       "tier": "REPORTED",
+       "src": "C:TEGMC"
+      },
+      {
+       "row": "rp:Rev.5.10:10",
+       "field": "parse_decoded",
+       "tier": "REPORTED",
+       "src": "C:TEGMC"
+      }
+     ],
+     "verdict": "HOLDS",
+     "finding_id": null
+    },
+    {
+     "claim": {
+      "field": "device_notes",
+      "text": "At 5:9 RP has the first person plural object, καὶ ἠγόρασας τῷ θεῷ ἡμᾶς (rp:Rev.5.9)"
+     },
+     "tokens": [
+      "rp:Rev.5.9:21"
+     ],
+     "layer_rows": [
+      {
+       "row": "rp:Rev.5.9:21",
+       "field": "parse_decoded",
+       "tier": "REPORTED",
+       "src": "C:TEGMC"
+      }
+     ],
+     "verdict": "HOLDS",
+     "finding_id": null
+    },
+    {
+     "claim": {
+      "field": "device_notes",
+      "text": "its signs at the noun and at the verb"
+     },
+     "tokens": [
+      "sbl:Rev.5.10:6",
+      "sbl:Rev.5.10:10"
+     ],
+     "layer_rows": [
+      {
+       "row": "sbl:Rev.5.10:6",
+       "field": "parse_decoded",
+       "tier": "REPORTED",
+       "src": "F:morphgnt_sblgnt_README"
+      },
+      {
+       "row": "sbl:Rev.5.10:10",
+       "field": "parse_decoded",
+       "tier": "REPORTED",
+       "src": "F:morphgnt_sblgnt_README"
+      }
+     ],
+     "verdict": "HOLDS",
+     "finding_id": null
+    },
+    {
+     "claim": {
+      "field": "device_notes",
+      "text": "opens 5:6 with a narrative verb in the first person"
+     },
+     "tokens": [
+      "rp:Rev.5.6:1"
+     ],
+     "layer_rows": [
+      {
+       "row": "rp:Rev.5.6:1",
+       "field": "parse_decoded",
+       "tier": "REPORTED",
+       "src": "C:TEGMC"
+      },
+      {
+       "row": "sbl:Rev.5.6:1",
+       "field": "parse_decoded",
+       "tier": "REPORTED",
+       "src": "F:morphgnt_sblgnt_README"
+      }
+     ],
+     "verdict": "HOLDS",
+     "finding_id": null
+    }
+   ]
+  },
+  {
+   "row_id": "W3-004",
+   "checks": [
+    {
+     "step": "1 Splices",
+     "result": "38 Greek strings, each cited to its verse, are exact substrings of Rev_rp.txt or Rev_sbl.txt (s07_collate.py, 0 misses); the row reports 38. The one WEB quotation, at 5:11, is in Rev_web_clean.txt."
+    },
+    {
+     "step": "2 Witness differences (§8 rule 10; C6)",
+     "result": "Sign verses and difference verses over 5:11-5:14 are all four verses, the row's lists. RP words that meet a sign or are not a run in SBLGNT stand at 5:10, 5:11, 5:13, 5:14 and 6:1, and SBLGNT is disclosed at each. The amen of 5:13 is in RP alone (SBLGNT ends εἰς τοὺς αἰῶνας τῶν ⸀αἰώνων); the row rests its close on the amen of 5:14, which both print. The quotation Ἄξιόν ἐστιν τὸ ἀρνίον τὸ ἐσφαγμένον is a run in SBLGNT, clear of the sign of 5:12."
+    },
+    {
+     "step": "3 Numbering and the standing clause (§8 rules 1 and 11; C5, C10)",
+     "result": "Span Rev.5.11-Rev.5.14 ends at the parent seam 5:14/6:1 and straddles nothing; offset zero on the WEB face; no token at 12:18; 6:1 is named as the opening seal verse of the §5 register and no member is claimed for the span."
+    },
+    {
+     "step": "4 The seam in Greek, from both sides",
+     "result": "Onset 5:10/5:11: the Greek bears it. The song ends on καὶ βασιλεύσουσιν ἐπὶ τῆς γῆς and 5:11 opens Καὶ εἶδον, καὶ ἤκουσα in both witnesses, with a new group in ἀγγέλων πολλῶν; RP sets ὡς before the noun and SBLGNT does not. Close 5:14/6:1: the Greek bears it. The amen and two third person plural verbs end 5:14, Καὶ οἱ πρεσβύτεροι ἔπεσον, καὶ προσεκύνησαν, and 6:1 opens Καὶ εἶδον in both witnesses; RP then has ὅτι where SBLGNT has ⸀ὅτε, disclosed."
+    },
+    {
+     "step": "5 Marks in both directions (§8 rule 9; C8)",
+     "result": "pmarks_Rev.json: no RP pilcrow at 5:11, 5:12, 5:13, 5:14 or 6:1 and none mid-verse, as the row says; nothing is concluded at 6:1, a chapter's first verse. WEB starts at 5:11, 5:13, 5:14 and 6:1 are named and not used, although two of them fall inside the row."
+    },
+    {
+     "step": "6 The versional face (§8 rules 10 and 13)",
+     "result": "rev_web_departures.v1.json lists no departure in 5:11-5:14. The WEB's 'something like a voice' at 5:11 follows RP's ὡς φωνὴν; the row quotes it as a face only."
+    },
+    {
+     "step": "7 Tiers on Greek claims (§8 rule 3; C9)",
+     "result": "The narrative verbs of 5:14 stand under EXTRACTED in the rationale (L2O-W3-014) and in entry [7] (L2O-W3-015); those of 5:11 and 6:1 stand under INFERRED. The absence of the amen at 5:13 in SBLGNT is MEASURED with its script named, and s07_collate.py finds the same."
+    },
+    {
+     "step": "8 Layer re-check (F-03)",
+     "result": "Six claims re-checked; five hold on both witnesses' parses. The sixth, the first person at 6:1, has no word row to test it: 6:1 lies outside the part's extract (4:1-5:14), so it is UNAVAILABLE here and not counted against the row. RP's word for amen at 5:14 (rp:Rev.5.14:6) carries a code the layer leaves undecoded; the row makes no parse claim on it."
+    }
+   ],
+   "layer_recheck": [
+    {
+     "claim": {
+      "field": "boundary_rationale",
+      "text": "with a sign at the verb"
+     },
+     "tokens": [
+      "sbl:Rev.5.11:3"
+     ],
+     "layer_rows": [
+      {
+       "row": "sbl:Rev.5.11:3",
+       "field": "parse_decoded",
+       "tier": "REPORTED",
+       "src": "F:morphgnt_sblgnt_README"
+      }
+     ],
+     "verdict": "HOLDS",
+     "finding_id": null
+    },
+    {
+     "claim": {
+      "field": "boundary_rationale",
+      "text": "the narrative verbs in the first person at 5:11"
+     },
+     "tokens": [
+      "rp:Rev.5.11:1",
+      "rp:Rev.5.11:3"
+     ],
+     "layer_rows": [
+      {
+       "row": "rp:Rev.5.11:1",
+       "field": "parse_decoded",
+       "tier": "REPORTED",
+       "src": "C:TEGMC"
+      },
+      {
+       "row": "sbl:Rev.5.11:1",
+       "field": "parse_decoded",
+       "tier": "REPORTED",
+       "src": "F:morphgnt_sblgnt_README"
+      },
+      {
+       "row": "rp:Rev.5.11:3",
+       "field": "parse_decoded",
+       "tier": "REPORTED",
+       "src": "C:TEGMC"
+      },
+      {
+       "row": "sbl:Rev.5.11:3",
+       "field": "parse_decoded",
+       "tier": "REPORTED",
+       "src": "F:morphgnt_sblgnt_README"
+      }
+     ],
+     "verdict": "HOLDS",
+     "finding_id": null
+    },
+    {
+     "claim": {
+      "field": "boundary_rationale",
+      "text": "The elders then act with narrative verbs, RP Καὶ οἱ πρεσβύτεροι ἔπεσον, καὶ προσεκύνησαν (rp:Rev.5.14) and SBLGNT καὶ οἱ πρεσβύτεροι ἔπεσαν καὶ προσεκύνησαν (sbl:Rev.5.14)"
+     },
+     "tokens": [
+      "rp:Rev.5.14:10",
+      "rp:Rev.5.14:12",
+      "sbl:Rev.5.14:9",
+      "sbl:Rev.5.14:11"
+     ],
+     "layer_rows": [
+      {
+       "row": "rp:Rev.5.14:10",
+       "field": "parse_decoded",
+       "tier": "REPORTED",
+       "src": "C:TEGMC"
+      },
+      {
+       "row": "rp:Rev.5.14:12",
+       "field": "parse_decoded",
+       "tier": "REPORTED",
+       "src": "C:TEGMC"
+      },
+      {
+       "row": "sbl:Rev.5.14:9",
+       "field": "parse_decoded",
+       "tier": "REPORTED",
+       "src": "F:morphgnt_sblgnt_README"
+      },
+      {
+       "row": "sbl:Rev.5.14:11",
+       "field": "parse_decoded",
+       "tier": "REPORTED",
+       "src": "F:morphgnt_sblgnt_README"
+      }
+     ],
+     "verdict": "HOLDS",
+     "finding_id": "L2O-W3-014"
+    },
+    {
+     "claim": {
+      "field": "boundary_evidence_refs",
+      "text": "sbl:Rev.5.11 [DISCLOSURE-note] SBLGNT reads Καὶ εἶδον, καὶ ⸀ἤκουσα φωνὴν, with a sign at the verb and one RP word fewer before the noun, per Rev_sbl.txt (EXTRACTED)."
+     },
+     "tokens": [
+      "sbl:Rev.5.11:3",
+      "sbl:Rev.5.11:4",
+      "rp:Rev.5.11:4"
+     ],
+     "layer_rows": [
+      {
+       "row": "sbl:Rev.5.11:3",
+       "field": "parse_decoded",
+       "tier": "REPORTED",
+       "src": "F:morphgnt_sblgnt_README"
+      },
+      {
+       "row": "sbl:Rev.5.11:4",
+       "field": "parse_decoded",
+       "tier": "REPORTED",
+       "src": "F:morphgnt_sblgnt_README"
+      },
+      {
+       "row": "rp:Rev.5.11:4",
+       "field": "parse_decoded",
+       "tier": "REPORTED",
+       "src": "C:TEGMC"
+      }
+     ],
+     "verdict": "HOLDS",
+     "finding_id": null
+    },
+    {
+     "claim": {
+      "field": "boundary_evidence_refs",
+      "text": "rp:Rev.5.14 [WARRANT-close:near] AMEN Καὶ τὰ τέσσαρα ζῷα λέγοντα τὸ Ἀμήν, then narrative verbs with a new subject, Καὶ οἱ πρεσβύτεροι ἔπεσον, καὶ προσεκύνησαν, per rev_device_inventory.json (EXTRACTED)."
+     },
+     "tokens": [
+      "rp:Rev.5.14:9",
+      "rp:Rev.5.14:10",
+      "rp:Rev.5.14:12"
+     ],
+     "layer_rows": [
+      {
+       "row": "rp:Rev.5.14:9",
+       "field": "parse_decoded",
+       "tier": "REPORTED",
+       "src": "C:TEGMC"
+      },
+      {
+       "row": "rp:Rev.5.14:10",
+       "field": "parse_decoded",
+       "tier": "REPORTED",
+       "src": "C:TEGMC"
+      },
+      {
+       "row": "rp:Rev.5.14:12",
+       "field": "parse_decoded",
+       "tier": "REPORTED",
+       "src": "C:TEGMC"
+      }
+     ],
+     "verdict": "HOLDS",
+     "finding_id": "L2O-W3-015"
+    },
+    {
+     "claim": {
+      "field": "device_notes",
+      "text": "opens 6:1 with a narrative verb in the first person"
+     },
+     "tokens": [],
+     "layer_rows": [],
+     "verdict": "UNAVAILABLE",
+     "finding_id": null
+    }
+   ]
+  }
+ ],
+ "target_answers": [
+  {
+   "target": "4:1-5:14 throne and scroll as one or two",
+   "rows": [
+    "W3-001",
+    "W3-002",
+    "W3-003",
+    "W3-004"
+   ],
+   "follows_disposition": true,
+   "evidence": [
+    "The rows hold two parents and no row crosses 4:11/5:1: W3-002 ends at 4:11 under P11 and W3-003 opens at 5:1 under P12 (check_tiling.py GREEN, 25 of 25 verses). Both sides are in part W3, and both rows report the seam as graded B and leave one scene or two to Fable.",
+    "Greek for the seam, in both witnesses: Rev.4.11 ends a speech in the second person, καὶ διὰ τὸ θέλημά σου ἦσαν καὶ ἐκτίσθησαν, and Rev.5.1 opens on a first-person verb, Καὶ εἶδον.",
+    "Greek against it: the seated figure goes on from Rev.4.2, ἐπὶ τὸν θρόνον καθήμενος, to Rev.5.1, τοῦ καθημένου ἐπὶ τοῦ θρόνου; W3-002 and W3-003 both name this against the seam."
+   ]
+  },
+  {
+   "target": "hymns as unit closers at every candidate seam; the four 'in the Spirit' markers",
+   "rows": [
+    "W3-001",
+    "W3-002",
+    "W3-003",
+    "W3-004"
+   ],
+   "follows_disposition": true,
+   "evidence": [
+    "Each hymn of the part stands in the same row as its speech introduction: λέγοντες at 4:8 (W3-001), λέγοντες at 4:10 before 4:11 (W3-002), λέγοντες at 5:9 (W3-003), λέγοντες at 5:12 and λέγοντας at 5:13 (W3-004). No hymn opens a parent, and no row is typed hymn, so convention C2 tests none.",
+    "The ends are argued from §8 rule 6 signals the Greek shows: first-person verbs at 5:1 and 5:11, the amen and a new group at 5:14. At 4:8/4:9 the signal named, a narrative verb with a new subject, is a future that answers a temporal clause (L2O-W3-005, L2O-W3-009), and W3-002 reports only one of the two conditions §6 sets for a hymn row (L2O-W3-010, L2O-W3-011). These weigh on the warrant of the seam 4:8/4:9 and not on the disposition.",
+    "The marker of 4:2, ἐγενόμην ἐν πνεύματι, is the second verse of P11 and of W3-001; the row says it opens nothing by itself, and no seam rests on it. SBLGNT prints the same words."
+   ]
+  }
+ ],
+ "tool_runs": [
+  {
+   "tool": "work/s01_pins.py",
+   "args": "",
+   "rc": 0,
+   "result": "26 pins of the brief hashed, 26 matched, 0 mismatched; rows copied to work/W3_rows.jsonl"
+  },
+  {
+   "tool": "work/s03_witness.py, s04_context.py, s05_rules.py",
+   "args": "",
+   "rc": 0,
+   "result": "witness lines of 3:21-6:2, mark and departure files, strategy lines and the three ruling keys printed to work/*.txt and read"
+  },
+  {
+   "tool": "work/s06_layer.py, s08_twins.py, s09_lex.py",
+   "args": "",
+   "rc": 0,
+   "result": "extract: 1269 word rows, 179 lemma rows; 3 twin pairs differ in case (Rev.5.6, tokens 15, 16, 18), none in gender, number, person or mood"
+  },
+  {
+   "tool": "work/s07_collate.py",
+   "args": "",
+   "rc": 0,
+   "result": "185 Greek strings of the four rows checked against the verse each cites: 185 found, 0 bad (41, 34, 72, 38); 5 WEB quotations found; sign and difference lists equal pmarks_Rev.json in every row"
+  },
+  {
+   "tool": "SP/Rev/tools/run_validator_suite.py",
+   "args": "work/W3_rows.jsonl",
+   "rc": 0,
+   "result": "hard_status GREEN; 11 members, 0 dead; register FLAGS (379 triage flags, file and strategy names almost all), the rest GREEN"
+  },
+  {
+   "tool": "SP/Rev/tools/check_tiling.py",
+   "args": "work/W3_rows.jsonl --range Rev.4.1-Rev.5.14",
+   "rc": 0,
+   "result": "GREEN; 25 of 25 verses, 4 decisions, 0 problems"
+  },
+  {
+   "tool": "SP/Rev/tools/citation_sweep.py",
+   "args": "work/W3_rows.jsonl",
+   "rc": 0,
+   "result": "GREEN; 0 problems, 0 zone warnings"
+  },
+  {
+   "tool": "SP/Rev/tools/check_marks.py",
+   "args": "work/W3_rows.jsonl",
+   "rc": 0,
+   "result": "GREEN; 4 rows, 0 flags, 0 warnings"
+  },
+  {
+   "tool": "SP/Rev/writer_lanes/_validate_writer_part_rev.py",
+   "args": "work/W3_rows.jsonl --part W3",
+   "rc": 0,
+   "result": "GREEN; tiling EXACT; 0 problems; 1 warning (W3-003 has ten verses)"
+  },
+  {
+   "tool": "work/g2_rows12.py, g3_rows34.py, g4_final.py (with g1_common.py, p5_patch.py)",
+   "args": "",
+   "rc": 0,
+   "result": "row records saved to work/items.jsonl, corrections applied to a test copy, deliverable written; a first draft of the correction of L2O-W3-001 made the part validator RED (C9, a tier word parted from its sentence), was reworded and passes"
+  },
+  {
+   "tool": "inline python -B on standard input (one run)",
+   "args": "work/W3_rows.jsonl.validator_report.json",
+   "rc": 0,
+   "result": "printed the register counts; read only. The brief asks for scripts written with the file tool, so this one run departed from its form"
+  },
+  {
+   "tool": "SP/Rev/tools/run_validator_suite.py",
+   "args": "work/W3_rows_corrected_test.jsonl (all exact corrections applied, quotation counts recounted)",
+   "rc": 0,
+   "result": "hard_status GREEN; members not GREEN: {'greek_normalize_dryrun': 'ok=216 fixed=0 defects=0', 'universals': 'FLAGS', 'register': 'FLAGS'}"
+  },
+  {
+   "tool": "SP/Rev/writer_lanes/_validate_writer_part_rev.py",
+   "args": "work/W3_rows_corrected_test.jsonl --part W3",
+   "rc": 0,
+   "result": "GREEN; problems 0; warnings 1"
+  },
+  {
+   "tool": "SP/Rev/tools/citation_sweep.py",
+   "args": "work/W3_rows_corrected_test.jsonl",
+   "rc": 0,
+   "result": "GREEN; problems 0"
+  }
+ ],
+ "greek_collation": {
+  "strings_checked": 202,
+  "all_found": true,
+  "method": "work/g4_final.py: every Greek-script run of this file, outer punctuation dropped, looked for as an exact substring of one verse line of Rev_rp.txt or Rev_sbl.txt; every string written by this lane was sliced from the verse it cites by work/g1_common.py, and row text was copied from the landed rows, whose strings work/s07_collate.py bound each to its own cited verse"
+ },
+ "end_review": [
+  {
+   "rule": "parse_disagreement",
+   "row_id": "W3-003",
+   "tokens": [
+    "rp:Rev.5.6:15",
+    "sbl:Rev.5.6:15"
+   ],
+   "layer_rows": [
+    "rp:Rev.5.6:15",
+    "sbl:Rev.5.6:15"
+   ],
+   "what": "rp:Rev.5.6:15: N-ASN (REPORTED, A:REV.csv) Accusative; sbl:Rev.5.6:15: N- ----NSN- (REPORTED, B:87-Re-morphgnt.txt) nominative. The editions disagree on the case; neither is chosen, and no claim of the row rests on it."
+  },
+  {
+   "rule": "parse_disagreement",
+   "row_id": "W3-003",
+   "tokens": [
+    "rp:Rev.5.6:16",
+    "sbl:Rev.5.6:16"
+   ],
+   "layer_rows": [
+    "rp:Rev.5.6:16",
+    "sbl:Rev.5.6:16"
+   ],
+   "what": "rp:Rev.5.6:16: V-RAP-ASN (REPORTED, A:REV.csv) Accusative; sbl:Rev.5.6:16: V- -XAPNSN- (REPORTED, B:87-Re-morphgnt.txt) nominative. The editions disagree on the case; neither is chosen, and no claim of the row rests on it."
+  },
+  {
+   "rule": "parse_disagreement",
+   "row_id": "W3-003",
+   "tokens": [
+    "rp:Rev.5.6:18",
+    "sbl:Rev.5.6:18"
+   ],
+   "layer_rows": [
+    "rp:Rev.5.6:18",
+    "sbl:Rev.5.6:18"
+   ],
+   "what": "rp:Rev.5.6:18: V-RPP-ASN (REPORTED, A:REV.csv) Accusative; sbl:Rev.5.6:18: V- -XPPNSN- (REPORTED, B:87-Re-morphgnt.txt) nominative. The editions disagree on the case; neither is chosen, and no claim of the row rests on it."
+  }
+ ],
+ "summary": {
+  "defects": 9,
+  "concerns": 6,
+  "by_tier": {
+   "byte": 0,
+   "row": 6,
+   "tier": 7,
+   "wording": 2
+  }
+ },
+ "unresolved_uncertainty": [
+  {
+   "what": "Whether a future that answers a temporal clause (4:9-4:10) is a 'narrative verb' under §8 rule 6. The strategy does not define the term, and the layer has no such category.",
+   "why_it_matters": "It is one of the two signals on which the seam 4:8/4:9 rests; the other, a response by another group, stands either way."
+  },
+  {
+   "what": "Which twelve families the rows mean by 'a sweep of 12 onset families'. rev_device_inventory.json labels fourteen families onset_candidate and the plan's rule lists ten; gen_rows_w3.py is not pinned to this lane.",
+   "why_it_matters": "The result stands on any of the counts, since the only family at 4:9 is DOXOLOGY, a closing one; a reader cannot rebuild the number twelve from the row."
+  },
+  {
+   "what": "sbl:Rev.5.10:10 is coded future in the layer (MorphGNT, REPORTED), but SBLGNT's printed form, ⸀βασιλεύουσιν, lacks the sigma that RP's βασιλεύσουσιν has before its ending. The form looks present, by this lane's reading (INFERRED).",
+   "why_it_matters": "No claim of these rows rests on the tense, but a later step should not cite the layer for 'both witnesses have the future' at 5:10."
+  },
+  {
+   "what": "W3-001 says that no morphology layer is staged, as §8 rule 3 and TOOLKIT.md do. The layer has since been installed.",
+   "why_it_matters": "The row follows the binding text, so no finding is filed; the sentence is out of date once the strategy's next version names the layer."
+  },
+  {
+   "what": "The parse of 6:1 (W3-004's far side) lies outside the part's extract, and ἰδού at 4:1, 4:2 and 5:5 is coded a verb in one scheme and a particle in the other, with its number contested.",
+   "why_it_matters": "The first is UNAVAILABLE here and is testable in W4's extract; no claim of the rows rests on the second, so it is not listed in end_review."
+  }
+ ],
+ "e19_selfreport": "This lane ran no listing, no glob, no recursive search and no existence check. Every file was opened by the exact path the brief names; every write is under its own OUT.",
+ "limit": "one lens; candidate-only, non-authorizing research review"
+}

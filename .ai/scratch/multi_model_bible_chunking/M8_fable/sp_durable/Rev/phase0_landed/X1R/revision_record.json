@@ -1,0 +1,1037 @@
+{
+ "schema": "m8_x1r_revision_record.v1",
+ "attempt_id": "rev_lexical_revise_x1r_a1",
+ "execution_id": "rev_lexical_revise_x1r_a1#e1",
+ "tool": {
+  "file": "lexical_layer.py",
+  "sha256": "1a33365c9c294e384ea4e6eb6626cbf281738002a0813dfaff2154b59205305c",
+  "revised_from": "45d0d64da875631632c16315e28f72638d03ed4ff07ae2529eb8624456d8c4c8"
+ },
+ "tested_on": {
+  "products_dir": "products",
+  "tests_file": "tests_final.json",
+  "tests_sha256": "c401915ddeabd8bc46cf8b4330073c4885509e90a74e5fcf068199daf5c17fd4"
+ },
+ "changes": [
+  {
+   "id": "R1",
+   "change_made": "Abbott-Smith lemma part: a trailing '_<digits>' is stripped before every lemma index (as_lemma_nums, as_unnumbered, and the K_A_LEMMA_AS lookup in lemma_for_strong); the raw part is kept as lemma_raw and written as n_lemma_part_raw on a stored entry whose part carried one; the entry text keeps the raw n attribute; selftest check added",
+   "where": [
+    {
+     "name": "Layer.__init__",
+     "lines": "380-438"
+    },
+    {
+     "name": "xml_entry",
+     "lines": "369-373"
+    },
+    {
+     "name": "Layer.lemma_for_strong",
+     "lines": "461-472"
+    },
+    {
+     "name": "KEYS",
+     "lines": "77-95"
+    },
+    {
+     "name": "selftest",
+     "lines": "1153-1335"
+    }
+   ],
+   "test": "Abbott-Smith lemma parts with '_<digits>' (manifest, MEASURED) and sbl tokens of Rev 9:5 carrying G3375 anywhere",
+   "test_result": {
+    "evidence_tier": "MEASURED",
+    "suffixed_lemma_parts": 10,
+    "rev_9_5_sbl_tokens_with_G3375": [],
+    "G3375_row_exists": false
+   },
+   "expected_by_x1b": {
+    "suffixed_lemma_parts": 10,
+    "rev_9_5_sbl_tokens_with_G3375": 0
+   },
+   "equal_to_expected": true
+  },
+  {
+   "id": "R2",
+   "change_made": "Twin rule W1 declared in the manifest (normalisation.W1) and applied per verse with difflib.SequenceMatcher(autojunk=False) over non-empty N1 keys; every words row carries twin {value: id or null, tier MEASURED, rule W1}; manifest 'twins' counts",
+   "where": [
+    {
+     "name": "NORMALISATION",
+     "lines": "113-120"
+    },
+    {
+     "name": "Layer.words",
+     "lines": "487-540"
+    },
+    {
+     "name": "build",
+     "lines": "876-1015"
+    }
+   ],
+   "test": "W1 twins: sbl tokens with a twin / without; every row carries twin (MEASURED); twin links are mutual",
+   "test_result": {
+    "evidence_tier": "MEASURED",
+    "sbl": {
+     "tokens": 9833,
+     "with_twin": 9374,
+     "without_twin": 459
+    },
+    "rp": {
+     "tokens": 9897,
+     "with_twin": 9374,
+     "without_twin": 523
+    },
+    "rows_without_twin_field": 0,
+    "non_mutual": 0
+   },
+   "expected_by_x1b": {
+    "sbl_with_twin": 9374,
+    "sbl_without": 459
+   },
+   "equal_to_expected": true
+  },
+  {
+   "id": "R3",
+   "change_made": "Cross-witness guard G1: an sbl form-key number that differs from its W1 twin's single set A number gives strongs value null, tier UNRESOLVED, why 'cross-witness disagreement', candidates for each side (tier INFERRED); lexeme_keys empty; contested_keys holds both; the manifest lists every contested pair with its count and token ids (cross_witness_contested)",
+   "where": [
+    {
+     "name": "NORMALISATION",
+     "lines": "113-120"
+    },
+    {
+     "name": "Layer.word_row",
+     "lines": "554-626"
+    },
+    {
+     "name": "build",
+     "lines": "876-1015"
+    }
+   ],
+   "test": "sbl:Rev.1.1:13 strongs value null with candidates G1210 and G1163; contested tokens and pairs (manifest)",
+   "test_result": {
+    "evidence_tier": "MEASURED",
+    "value": null,
+    "tier": "UNRESOLVED",
+    "why": "cross-witness disagreement",
+    "candidates": [
+     "G1163",
+     "G1210"
+    ],
+    "lexeme_keys": [],
+    "contested_keys": [
+     "G1163",
+     "G1210"
+    ],
+    "contested_tokens": 62,
+    "pairs_distinct": 13,
+    "pairs": [
+     [
+      "G3708",
+      "G2400",
+      25
+     ],
+     [
+      "G1492",
+      "G6063",
+      11
+     ],
+     [
+      "G1163",
+      "G1210",
+      7
+     ],
+     [
+      "G5315",
+      "G2068",
+      6
+     ],
+     [
+      "G2046",
+      "G3004",
+      3
+     ],
+     [
+      "G2448",
+      "G2455",
+      2
+     ],
+     [
+      "G3739",
+      "G3588",
+      2
+     ],
+     [
+      "G0715",
+      "G20140",
+      1
+     ],
+     [
+      "G0846",
+      "G1438",
+      1
+     ],
+     [
+      "G1306",
+      "G6897",
+      1
+     ],
+     [
+      "G1492",
+      "G3708",
+      1
+     ],
+     [
+      "G3182",
+      "G3184",
+      1
+     ],
+     [
+      "G5035",
+      "G5036",
+      1
+     ]
+    ]
+   },
+   "expected_by_x1b": {
+    "value": null,
+    "candidates": [
+     "G1163",
+     "G1210"
+    ],
+    "contested_tokens": 62,
+    "pairs": 13
+   },
+   "equal_to_expected": true
+  },
+  {
+   "id": "R4",
+   "change_made": "Every sbl strongs filled by a form key is INFERRED, with 'from' naming the key and its two REPORTED inputs; homograph_in_abbott_smith true where the lemma has a '_<digits>' sibling in Abbott-Smith; INFERRED added to the manifest's tiers; flagged-token count in the manifest; selftest check",
+   "where": [
+    {
+     "name": "KEYS",
+     "lines": "77-95"
+    },
+    {
+     "name": "Layer.word_row",
+     "lines": "554-626"
+    },
+    {
+     "name": "build",
+     "lines": "876-1015"
+    },
+    {
+     "name": "selftest",
+     "lines": "1153-1335"
+    }
+   ],
+   "test": "sbl strongs tiers; every INFERRED one names its key and two inputs; homograph-flagged tokens (manifest)",
+   "test_result": {
+    "evidence_tier": "MEASURED",
+    "by_tier_key": {
+     "INFERRED K_B_STRONG_AS_LEMMA": 53,
+     "INFERRED K_B_STRONG_RP_TWIN": 83,
+     "INFERRED K_B_STRONG_TBESG_FORM": 9627,
+     "UNRESOLVED -": 70
+    },
+    "REPORTED": 0,
+    "inferred_without_two_inputs": 0,
+    "homograph_flagged_tokens": 17,
+    "manifest_tiers_has_INFERRED": true
+   },
+   "expected_by_x1b": {
+    "REPORTED": 0,
+    "homograph_flagged_tokens": "not predicted (X1B did not measure it)"
+   },
+   "equal_to_expected": true
+  },
+  {
+   "id": "R5",
+   "change_made": "Key K_B_STRONG_RP_TWIN (D4): where the form keys give no single number, the token takes its W1 twin's single REPORTED number at INFERRED, only if that number is among the form keys' candidates when they left any; otherwise UNRESOLVED with the reason (rp_twin_key_not_applied)",
+   "where": [
+    {
+     "name": "KEYS",
+     "lines": "77-95"
+    },
+    {
+     "name": "Layer.word_row",
+     "lines": "554-626"
+    }
+   ],
+   "test": "sbl:Rev.9.5:10 by K_B_STRONG_RP_TWIN; tokens taken by the twin key (of the landed 85 UNRESOLVED, and the 6 'month' tokens); the rest stay UNRESOLVED",
+   "test_result": {
+    "evidence_tier": "MEASURED",
+    "Rev.9.5:10": [
+     [
+      "G3376"
+     ],
+     "INFERRED",
+     "K_B_STRONG_RP_TWIN"
+    ],
+    "twin_key_tokens": 83,
+    "of_landed_85": 77,
+    "of_month_6": 6,
+    "unresolved_not_contested_now": 8,
+    "unresolved_now_without_twin": 8,
+    "unresolved_reasons": {
+     "no W1 twin": 8
+    }
+   },
+   "expected_by_x1b": {
+    "Rev.9.5:10": [
+     [
+      "G3376"
+     ],
+     "INFERRED",
+     "K_B_STRONG_RP_TWIN"
+    ],
+    "of_landed_85": 77,
+    "of_month_6": 6
+   },
+   "equal_to_expected": true
+  },
+  {
+   "id": "R6",
+   "change_made": "Lemma rows: book_occurrences.sbl and nt_occurrences.B carry link_tier (INFERRED on Strong's rows; REPORTED on the 7 unlinked-lemma rows, whose key is MorphGNT's own lemma); book_occurrences.sbl.contested {count, refs}; see_also (MEASURED from W1 twin pairs); contested keys get a row",
+   "where": [
+    {
+     "name": "Layer.lemma_rows",
+     "lines": "717-832"
+    }
+   ],
+   "test": "rows G1210 and G1163 name each other in see_also; G1210's sbl count without the 7 contested; link tiers by row kind",
+   "test_result": {
+    "evidence_tier": "MEASURED",
+    "G1210_see_also_has_G1163": true,
+    "G1163_see_also_has_G1210": true,
+    "G1210_sbl_count_landed": 9,
+    "G1210_sbl_count_now": 2,
+    "G1210_contested": 7,
+    "link_tiers_by_kind": {
+     "strongs|INFERRED|INFERRED": 931,
+     "sbl_lemma_unlinked|REPORTED|REPORTED": 7
+    },
+    "rows_with_see_also": 24
+   },
+   "expected_by_x1b": {
+    "name_each_other": true,
+    "G1210_sbl_excludes_7": true
+   },
+   "equal_to_expected": true
+  },
+  {
+   "id": "R7",
+   "change_made": "verse prints tier and key beside every number, decode and gloss; the gloss line carries the link's tier; a contested token prints CONTESTED with both candidates and no single gloss; lemma prints link tiers, contested count and see_also; Hebrew items print tier, key and src",
+   "where": [
+    {
+     "name": "cmd_verse",
+     "lines": "1069-1107"
+    },
+    {
+     "name": "cmd_lemma",
+     "lines": "1109-1149"
+    }
+   ],
+   "test": "'verse --book Rev 1.1': token 13 (sbl) shows both candidates, no single gloss, and no line gives the G1210 TBESG gloss as REPORTED",
+   "test_result": {
+    "evidence_tier": "MEASURED",
+    "token13_lines": 2,
+    "token13_contested_line": true,
+    "token13_lines_with_gloss_and_REPORTED": 0,
+    "lines_giving_that_gloss_as_REPORTED_meaning": 0,
+    "output_lines": 116
+   },
+   "expected_by_x1b": {
+    "token13_REPORTED_bind": 0
+   },
+   "equal_to_expected": true
+  },
+  {
+   "id": "R8",
+   "change_made": "Set A entries read with their further '<numbers> {code}' groups (ENTRY_A, ALT_A); words rows carry alternative_parses (REPORTED, src set A); first group primary; manifest set_A_alternates counts book and NT entries, lists alternates with a different number and the residue; scope limit added; selftest fails on any residue",
+   "where": [
+    {
+     "name": "ENTRY_A",
+     "lines": "189-189"
+    },
+    {
+     "name": "ALT_A",
+     "lines": "190-190"
+    },
+    {
+     "name": "parse_A",
+     "lines": "283-297"
+    },
+    {
+     "name": "Layer.word_row",
+     "lines": "554-626"
+    },
+    {
+     "name": "Layer.lemma_rows",
+     "lines": "717-832"
+    },
+    {
+     "name": "build",
+     "lines": "876-1015"
+    },
+    {
+     "name": "selftest",
+     "lines": "1153-1335"
+    }
+   ],
+   "test": "rp:Rev.3.17:7 primary and alternate codes; residue in set A files; NT-wide words with an alternate and files",
+   "test_result": {
+    "evidence_tier": "MEASURED",
+    "primary": "A-GSN-N",
+    "alternates": [
+     "A-GSM-N"
+    ],
+    "residue_tokens_by_file": {},
+    "nt_words": 28,
+    "nt_files": 15,
+    "different_number": [
+     {
+      "file": "2TI.csv",
+      "ref": "2TI.2.6",
+      "primary": [
+       "G4412",
+       "ADV-S"
+      ],
+      "alternate": [
+       "G4413",
+       "A-ASN-S"
+      ]
+     }
+    ],
+    "scope_limit_present": true
+   },
+   "expected_by_x1b": {
+    "primary": "A-GSN-N",
+    "alternates": [
+     "A-GSM-N"
+    ],
+    "residue_REV": 0,
+    "nt_words": 28,
+    "nt_files": 15
+   },
+   "equal_to_expected": true
+  },
+  {
+   "id": "R9",
+   "change_made": "Set B decode read by code from the staged MorphGNT README (receipt F pinned and merged into the receipt table): labels and element names copied; tier REPORTED, src the README, key K_B_DECODE_README; case V ASSUMED and kept apart in assumed_elements with the twin's decode; manifest b_decode states the eight-element reading and the MEASURED characters outside the lists; README citation copied into set B's licence record; the 'key not staged' statements removed; corroboration compares after casefold",
+   "where": [
+    {
+     "name": "readme_b_table",
+     "lines": "153-174"
+    },
+    {
+     "name": "decode_B",
+     "lines": "176-185"
+    },
+    {
+     "name": "ASSUMED_B",
+     "lines": "97-97"
+    },
+    {
+     "name": "Ctx.__init__",
+     "lines": "215-234"
+    },
+    {
+     "name": "Layer.__init__",
+     "lines": "380-438"
+    },
+    {
+     "name": "Layer.word_row",
+     "lines": "554-626"
+    },
+    {
+     "name": "Layer.corroborate_b",
+     "lines": "834-868"
+    },
+    {
+     "name": "build",
+     "lines": "876-1015"
+    },
+    {
+     "name": "selftest",
+     "lines": "1153-1335"
+    }
+   ],
+   "test": "ASSUMED decode elements (only case, 9 tokens); RI label equals the README's words; README and receipt F pinned/used; citation copied; 'not staged' statements gone",
+   "test_result": {
+    "evidence_tier": "MEASURED",
+    "assumed_elements": {
+     "case ASSUMED": 9
+    },
+    "whole_fields_ASSUMED": 0,
+    "case_V_tokens": [
+     "sbl:Rev.7.14:3",
+     "sbl:Rev.11.17:3",
+     "sbl:Rev.12.12:9",
+     "sbl:Rev.15.3:21",
+     "sbl:Rev.15.4:4",
+     "sbl:Rev.16.7:6",
+     "sbl:Rev.18.20:3",
+     "sbl:Rev.22.20:9",
+     "sbl:Rev.22.20:10"
+    ],
+    "RI_label_in_product": "interrogative/indefinite pronoun",
+    "RI_label_equals_readme": true,
+    "readme_in_sources_used": true,
+    "receipt_F_pinned": {
+     "file": "F_code_keys/STAGING_RECEIPT_F.v1.json",
+     "sha256": "95cd202feb685b9afc0f69193e4d9689773df4c0ef7fcc981cce73a3eb04aab1"
+    },
+    "citation_copied": true,
+    "not_staged_statements_left": 0,
+    "corroboration_case": {
+     "case": {
+      "Vocative": 8,
+      "Nominative": 1
+     }
+    },
+    "characters_outside_lists": {
+     "tier": "MEASURED",
+     "how": "this book's set B parse codes: characters other than '-' that the README's list for their position does not hold",
+     "by_element": {
+      "case": {
+       "V": 9
+      }
+     },
+     "part_of_speech_codes": {}
+    }
+   },
+   "expected_by_x1b": {
+    "assumed_case_V": 9,
+    "corroboration": "8 vocative, 1 nominative",
+    "RI_equals_readme": true
+   },
+   "equal_to_expected": true
+  },
+  {
+   "id": "R10",
+   "change_made": "Suffix rule K_A_DECODE_TEGMC_SUFFIX: tier INFERRED; summary null; the base code's own summary kept apart as base_code_summary (REPORTED, of_code)",
+   "where": [
+    {
+     "name": "Layer.a_decoded",
+     "lines": "542-552"
+    },
+    {
+     "name": "KEYS",
+     "lines": "77-95"
+    }
+   ],
+   "test": "the 4 suffix-rule rows: tier, summary, base_code_summary tier",
+   "test_result": {
+    "evidence_tier": "MEASURED",
+    "rp:Rev.2.5:8": [
+     "INFERRED",
+     null,
+     "REPORTED"
+    ],
+    "rp:Rev.2.19:22": [
+     "INFERRED",
+     null,
+     "REPORTED"
+    ],
+    "rp:Rev.2.19:25": [
+     "INFERRED",
+     null,
+     "REPORTED"
+    ],
+    "rp:Rev.15.1:16": [
+     "INFERRED",
+     null,
+     "REPORTED"
+    ]
+   },
+   "expected_by_x1b": {
+    "tier": "INFERRED"
+   },
+   "equal_to_expected": true
+  },
+  {
+   "id": "R11",
+   "change_made": "HEB and N-NPM-S per D1: parse_decoded null, UNRESOLVED, why 'no staged file decodes this code', evidence UNAVAILABLE; manifest A_undecoded_detail lists token ids and TEGMC lines 'related, not a decode' found by code; A_undecoded_declaration names the flags and D1 with the ruling's execution id",
+   "where": [
+    {
+     "name": "D1_ACCEPTED",
+     "lines": "39-39"
+    },
+    {
+     "name": "Layer.a_decoded",
+     "lines": "542-552"
+    },
+    {
+     "name": "build",
+     "lines": "876-1015"
+    }
+   ],
+   "test": "rows UNRESOLVED with evidence UNAVAILABLE; manifest declaration and related lines",
+   "test_result": {
+    "evidence_tier": "MEASURED",
+    "rows": 18,
+    "with_evidence_UNAVAILABLE": 18,
+    "why": [
+     "no staged file decodes this code"
+    ],
+    "codes": {
+     "HEB": 16,
+     "N-NPM-S": 2
+    },
+    "related_lines": {
+     "HEB": [
+      1726,
+      1991,
+      2286,
+      2441,
+      2581,
+      8363
+     ],
+     "N-NPM-S": []
+    },
+    "declaration": {
+     "selftest_flags": "--accept-undecoded HEB --accept-undecoded N-NPM-S",
+     "codes_accepted_by_D1": [
+      "HEB",
+      "N-NPM-S"
+     ],
+     "undecoded_codes_not_covered_by_D1": [],
+     "by": "decision D1 of ruling_x1b.json (rev_lexical_boss_x1b_a1#e1): the gap is accepted for install by declaration; the strict selftest keeps failing without it"
+    },
+    "selftest_strict": "FAIL",
+    "selftest_declared": "PASS"
+   },
+   "expected_by_x1b": {
+    "rows": 18,
+    "related_lines_HEB": [
+     1726,
+     1991,
+     2286,
+     2441,
+     2581,
+     8363
+    ]
+   },
+   "equal_to_expected": true
+  },
+  {
+   "id": "R12",
+   "change_made": "Hebrew numbers kept exact: a named or matched lettered eStrong is looked up exactly and that TBESH row stored; a bare name with only lettered TBESH rows stores all of them with ambiguous_by_letter true; a resolved item with no TBESH row is flagged no_tbesh_row (and letter_not_in_tbesh when a named letter equals no eStrong)",
+   "where": [
+    {
+     "name": "Layer.__init__",
+     "lines": "380-438"
+    },
+    {
+     "name": "Layer.hebrew_named",
+     "lines": "629-655"
+    },
+    {
+     "name": "Layer.tbesh_keys",
+     "lines": "657-664"
+    },
+    {
+     "name": "Layer.heb_resolve",
+     "lines": "666-680"
+    },
+    {
+     "name": "Layer.heb_entries",
+     "lines": "682-693"
+    },
+    {
+     "name": "Layer.lemma_rows",
+     "lines": "717-832"
+    }
+   ],
+   "test": "form matches on a lettered row lacking that row; resolved items without a TBESH row (and how many flagged); named lettered numbers kept exact; ambiguous_by_letter",
+   "test_result": {
+    "evidence_tier": "MEASURED",
+    "form_matches_lettered": 21,
+    "lacking_matched_row": 0,
+    "resolved_without_tbesh_row": 20,
+    "of_which_flagged_no_tbesh_row": 20,
+    "named_lettered": 20,
+    "named_lettered_resolved_exact": 20,
+    "named_lettered_letter_not_in_tbesh": 20,
+    "ambiguous_by_letter_items": 385
+   },
+   "expected_by_x1b": {
+    "lacking_matched_row": 0,
+    "resolved_without_tbesh_row": "0 or each flagged (landed 408)",
+    "form_matches_lettered_landed": 21,
+    "named_lettered_landed": 20
+   },
+   "equal_to_expected": true
+  },
+  {
+   "id": "R13",
+   "change_made": "K_HEB_FORM_AS_SAME_ROW and K_HEB_FORM_TBESH links are INFERRED; K_HEB_STRONG stays REPORTED; every resolved named item carries src (the entry that names it)",
+   "where": [
+    {
+     "name": "Layer.heb_resolve",
+     "lines": "666-680"
+    },
+    {
+     "name": "KEYS",
+     "lines": "77-95"
+    }
+   ],
+   "test": "Hebrew named items by key and tier; form-key items REPORTED; resolved items without src",
+   "test_result": {
+    "evidence_tier": "MEASURED",
+    "by_key_tier": {
+     "K_HEB_STRONG REPORTED": 1431,
+     "None UNRESOLVED": 262,
+     "K_HEB_FORM_AS_SAME_ROW INFERRED": 1117,
+     "K_HEB_FORM_TBESH INFERRED": 246
+    },
+    "form_key_REPORTED": 0,
+    "resolved_without_src": 0
+   },
+   "expected_by_x1b": {
+    "form_key_REPORTED": 0,
+    "resolved_without_src": 0
+   },
+   "equal_to_expected": true
+  },
+  {
+   "id": "R14",
+   "change_made": "Every stored entry object carries tier REPORTED; selftest walks both products and fails on a value-bearing object without tier, or a REPORTED one without src",
+   "where": [
+    {
+     "name": "tsv_entry",
+     "lines": "350-355"
+    },
+    {
+     "name": "xml_entry",
+     "lines": "369-373"
+    },
+    {
+     "name": "selftest",
+     "lines": "1153-1335"
+    }
+   ],
+   "test": "stored entry objects carrying a tier (and REPORTED with src)",
+   "test_result": {
+    "evidence_tier": "MEASURED",
+    "entry_objects": 9110,
+    "with_tier": 9110,
+    "REPORTED_with_src": 9110
+   },
+   "expected_by_x1b": {
+    "entry_objects": "8318 landed (R12 adds lettered TBESH rows)",
+    "with_tier": "all"
+   },
+   "equal_to_expected": true
+  },
+  {
+   "id": "R15",
+   "change_made": "Conversion rule R1 reworded (every Unicode whitespace; code unchanged); N1 description book-neutral; alignment file sha256 pinned in BOOKS (align_sha256) and checked by the selftest before use; an .xml that is not UTF-8 (strict decode, or another declared encoding) is refused; selftest counts N1 key characters that are not letters",
+   "where": [
+    {
+     "name": "CONVERSION",
+     "lines": "123-133"
+    },
+    {
+     "name": "NORMALISATION",
+     "lines": "113-120"
+    },
+    {
+     "name": "BOOKS",
+     "lines": "50-63"
+    },
+    {
+     "name": "Ctx.staged",
+     "lines": "236-252"
+    },
+    {
+     "name": "selftest",
+     "lines": "1153-1335"
+    }
+   ],
+   "test": "manifest strings (R1 rule, N1 book-neutral), BOOKS alignment pin, XML refusal of non-UTF-8 (adversarial), N1 non-letter count (selftest)",
+   "test_result": {
+    "evidence_tier": "MEASURED",
+    "R1_rule_says_unicode_whitespace": true,
+    "N1_names_rev_file": false,
+    "align_pin": "a5224a2a981988ba38302caa32d5b05f6269c0bb9ae22ad43667668cd5b9a37e",
+    "xml_refusals": {
+     "bad_latin1.xml": "REFUSED: bad_latin1.xml is not UTF-8",
+     "declared_latin1.xml": "REFUSED: declared_latin1.xml declares encoding 'ISO-8859-1', not UTF-8"
+    }
+   },
+   "expected_by_x1b": {
+    "each": "a selftest check or a manifest string"
+   },
+   "equal_to_expected": true
+  },
+  {
+   "id": "R16",
+   "change_made": "Manifest statements made false corrected (scope limit 3, tiers text, gloss statement; report statement corrected in report_x1r.json); strict and declared selftests and two builds re-run; products re-pinned in the new manifest",
+   "where": [
+    {
+     "name": "build",
+     "lines": "876-1015"
+    }
+   ],
+   "test": "two builds byte-equal; unchanged fields of every row byte-equal to the landed rows (field-level diff)",
+   "test_result": {
+    "tier": "MEASURED",
+    "builds_byte_equal": {
+     "rev_words.v1.jsonl": true,
+     "rev_lemmas.v1.jsonl": true,
+     "MANIFEST.v1.json": true
+    },
+    "products_equal_declared_selftest_build1": {
+     "rev_words.v1.jsonl": true,
+     "rev_lemmas.v1.jsonl": true,
+     "MANIFEST.v1.json": true
+    },
+    "selftest_strict": "FAIL",
+    "selftest_declared": "PASS",
+    "field_diff": {
+     "words": {
+      "landed_rows": 19730,
+      "rows_matched_by_id": 19730,
+      "rows_missing": 0,
+      "fields_differing_rows": {
+       "rp.parse_decoded": 22,
+       "sbl.lexeme_keys": 145,
+       "sbl.parse_decoded": 9833,
+       "sbl.strongs": 9833
+      },
+      "fields_added_rows": {
+       "rp.alternative_parses (new)": 1,
+       "rp.twin (new)": 9897,
+       "sbl.contested_keys (new)": 62,
+       "sbl.twin (new)": 9833
+      }
+     },
+     "lemmas": {
+      "landed_rows": 965,
+      "rows_matched_by_key": 938,
+      "rows_gone": 27,
+      "rows_gone_keys": [
+       "G3375",
+       "lemma:\u0394\u03b9\u03ac\u03b2\u03bf\u03bb\u03bf\u03c2",
+       "lemma:\u039b\u03b5\u03c5\u03af",
+       "lemma:\u03b5\u1f30\u03b4\u03c9\u03bb\u03cc\u03b8\u03c5\u03c4\u03bf\u03bd",
+       "lemma:\u03ba\u03b1\u03c4\u03ac\u03b8\u03b5\u03bc\u03b1",
+       "lemma:\u03ba\u03bf\u03bb\u03bb\u03ac\u03bf\u03bc\u03b1\u03b9",
+       "lemma:\u03bc\u03b9\u03bc\u03bd\u1fc4\u03c3\u03ba\u03bf\u03bc\u03b1\u03b9",
+       "lemma:\u03c0\u03bf\u03c1\u03c6\u03c5\u03c1\u03bf\u1fe6\u03c2",
+       "lemma:\u03c3\u03b9\u03b4\u03b7\u03c1\u03bf\u1fe6\u03c2",
+       "lemma:\u03c3\u03ba\u03bf\u03c4\u03af\u03b6\u03bf\u03bc\u03b1\u03b9",
+       "lemma:\u03c6\u03bf\u03b2\u03ad\u03bf\u03bc\u03b1\u03b9",
+       "lemma:\u03c7\u03b1\u03bb\u03ba\u03bf\u1fe6\u03c2",
+       "lemma:\u1f00\u03c0\u03bf\u03ba\u03c1\u03af\u03bd\u03bf\u03bc\u03b1\u03b9",
+       "lemma:\u1f00\u03c0\u03bf\u03c7\u03c9\u03c1\u03af\u03b6\u03bf\u03bc\u03b1\u03b9",
+       "lemma:\u1f00\u03c1\u03b3\u03c5\u03c1\u03bf\u1fe6\u03c2",
+       "lemma:\u1f01\u03bb\u03bb\u03b7\u03bb\u03bf\u03c5\u03ca\u03ac",
+       "lemma:\u1f08\u03bd\u03c4\u03b9\u03c0\u1fb6\u03c2",
+       "lemma:\u1f0c\u03bb\u03c6\u03b1",
+       "lemma:\u1f0c\u03c8\u03b9\u03bd\u03b8\u03bf\u03c2",
+       "lemma:\u1f10\u03ba\u03c0\u03bf\u03c1\u03b5\u03cd\u03bf\u03bc\u03b1\u03b9",
+       "lemma:\u1f10\u03c1\u03b7\u03bc\u03cc\u03bf\u03bc\u03b1\u03b9",
+       "lemma:\u1f14\u03bd\u03b1\u03c4\u03bf\u03c2",
+       "lemma:\u1f19\u03bb\u03bb\u03b7\u03bd\u03b9\u03ba\u03cc\u03c2",
+       "lemma:\u1f38\u03b5\u03c1\u03bf\u03c5\u03c3\u03b1\u03bb\u03ae\u03bc",
+       "lemma:\u1f40\u03c1\u03b3\u03af\u03b6\u03bf\u03bc\u03b1\u03b9",
+       "lemma:\u1f6e",
+       "lemma:\u1fe5\u03c5\u03c0\u03b1\u03c1\u03b5\u03cd\u03c9"
+      ],
+      "rows_new": [],
+      "fields_differing_rows": {
+       "book_occurrences": 938,
+       "hebrew": 774,
+       "lexicon": 932,
+       "nt_occurrences": 938,
+       "sbl_lemmas": 37
+      },
+      "fields_differing_after_removing_declared_additions": {
+       "book_occurrences": 48,
+       "hebrew": 774,
+       "sbl_lemmas": 37
+      }
+     }
+    },
+    "hebrew_items_core_fields": {
+     "items": 3056,
+     "tier_changed_REPORTED_to_INFERRED_K_HEB_FORM_AS_SAME_ROW": 1117,
+     "resolved_to_letter_added": 41,
+     "tier_changed_REPORTED_to_INFERRED_K_HEB_FORM_TBESH": 246
+    },
+    "lexical_index_parts": {
+     "lexical_index_equal": 1338
+    },
+    "rows_with_rp_book_occurrences_equal": [
+     938,
+     938
+    ]
+   },
+   "expected_by_x1b": "two builds byte-equal; unchanged fields byte-equal",
+   "equal_to_expected": true
+  }
+ ],
+ "romans_digests": {
+  "test": "Romans witness digests in BOOKS and the manifest, tier REPORTED",
+  "test_result": {
+   "witness_sha256": {
+    "rp": "4013bb8f1b08fe296c60d8d7ef19bc2d7404231bb78e72c505f321dd5f48e203",
+    "sbl": "9c179cfd84670f12f1067da89a22404816e9651997039f9bfa4f34425bc316e6"
+   },
+   "tier": "REPORTED",
+   "source": "the Romans orchestration session's own sha256sum output, relayed in BRIEF_X1R (attempt rev_lexical_revise_x1r_a1); not verified by lane X1R, which never opened SP/Rom; the tool still refuses any witness whose disk digest differs",
+   "align_sha256": null
+  },
+  "expected_by_x1b": {
+   "rp": "4013bb8f1b08fe296c60d8d7ef19bc2d7404231bb78e72c505f321dd5f48e203",
+   "sbl": "9c179cfd84670f12f1067da89a22404816e9651997039f9bfa4f34425bc316e6",
+   "tier": "REPORTED"
+  },
+  "equal_to_expected": true,
+  "tier": "REPORTED"
+ },
+ "differences_from_expected": [
+  {
+   "id": "R12",
+   "x1b": "the 408 resolved items without a TBESH row drop to 0 or are each flagged",
+   "measured": "20 remain, each flagged",
+   "why": "they are the named letter-suffixed numbers whose letter equals no TBESH eStrong (see found_not_fixed F1); the rest now store their lettered rows (ambiguous_by_letter) or exact row"
+  },
+  {
+   "id": "R14",
+   "x1b": "8318 of 8318 entry objects carry a tier",
+   "measured": "9110 of 9110",
+   "why": "R12 stores the lettered TBESH rows that were not stored before, so there are more entry objects; every one carries a tier"
+  },
+  {
+   "id": "lemma rows",
+   "x1b": "not predicted",
+   "measured": "965 landed rows, 938 now; 27 gone, 0 new",
+   "why": "G3375's only Revelation tokens were the 6 'month' tokens (R1 moves them); 26 unlinked-lemma rows lose every token to K_B_STRONG_RP_TWIN (R5); 7 remain, holding the 8 tokens with no twin"
+  }
+ ],
+ "found_not_fixed": [
+  {
+   "id": "F1",
+   "finding": "The 20 Hebrew numbers named with a letter all come from TBESG's uStrong column and carry an upper-case letter (for example 'H4714G'); none equals a TBESH eStrong (TBESH's letters are lower case) or a TBESH dStrong. Under R12 they are kept exact, so these items now store no TBESH row (flagged letter_not_in_tbesh and no_tbesh_row) and are RESOLVED through LexicalIndex by digits only; X1 had stored the bare TBESH row for 18 of them (the cut B-08 ruled a defect). 1 of the 20 has a lower-case lettered TBESH row of the same letter, 1 has lettered rows of other letters, 18 have only the bare row.",
+   "evidence": "measure_r12.py over OUT/trial (measure_r12.json, MEASURED); tests_final.json R12",
+   "tier": "MEASURED",
+   "not_fixed_because": "no staged file read by this lane states how STEPBible's upper-case uStrong letters relate to TBESH's lower-case eStrong letters; a case mapping would be an undeclared conversion and a guess. Question for the delta check and the boss."
+  },
+  {
+   "id": "F2",
+   "finding": "Hebrew items resolved only through LexicalIndex (digits only) carry tier REPORTED under K_HEB_STRONG even when the named number had a letter: LexicalIndex has no letters, so the BDB entries reached are the bare number's.",
+   "evidence": "code (heb_resolve, heb_entries); 20 items (tests_final.json R12 named_lettered_letter_not_in_tbesh)",
+   "tier": "MEASURED count; reading INFERRED",
+   "not_fixed_because": "outside R12/R13 as written (R13 keeps K_HEB_STRONG REPORTED)."
+  }
+ ],
+ "not_made": [],
+ "unchanged_fields_check": {
+  "tier": "MEASURED",
+  "how": "tests_x1r.py: every landed row matched by id (words) or key (lemmas); each top-level field compared as sorted-key JSON; then compared again after removing the keys this revision declares as additions (entry-object tier R14, link_tier and contested R6, n_lemma_part_raw R1)",
+  "words": {
+   "landed_rows": 19730,
+   "rows_matched_by_id": 19730,
+   "rows_missing": 0,
+   "fields_differing_rows": {
+    "rp.parse_decoded": 22,
+    "sbl.lexeme_keys": 145,
+    "sbl.parse_decoded": 9833,
+    "sbl.strongs": 9833
+   },
+   "fields_added_rows": {
+    "rp.alternative_parses (new)": 1,
+    "rp.twin (new)": 9897,
+    "sbl.contested_keys (new)": 62,
+    "sbl.twin (new)": 9833
+   }
+  },
+  "lemmas": {
+   "landed_rows": 965,
+   "rows_matched_by_key": 938,
+   "rows_gone": 27,
+   "rows_gone_keys": [
+    "G3375",
+    "lemma:\u0394\u03b9\u03ac\u03b2\u03bf\u03bb\u03bf\u03c2",
+    "lemma:\u039b\u03b5\u03c5\u03af",
+    "lemma:\u03b5\u1f30\u03b4\u03c9\u03bb\u03cc\u03b8\u03c5\u03c4\u03bf\u03bd",
+    "lemma:\u03ba\u03b1\u03c4\u03ac\u03b8\u03b5\u03bc\u03b1",
+    "lemma:\u03ba\u03bf\u03bb\u03bb\u03ac\u03bf\u03bc\u03b1\u03b9",
+    "lemma:\u03bc\u03b9\u03bc\u03bd\u1fc4\u03c3\u03ba\u03bf\u03bc\u03b1\u03b9",
+    "lemma:\u03c0\u03bf\u03c1\u03c6\u03c5\u03c1\u03bf\u1fe6\u03c2",
+    "lemma:\u03c3\u03b9\u03b4\u03b7\u03c1\u03bf\u1fe6\u03c2",
+    "lemma:\u03c3\u03ba\u03bf\u03c4\u03af\u03b6\u03bf\u03bc\u03b1\u03b9",
+    "lemma:\u03c6\u03bf\u03b2\u03ad\u03bf\u03bc\u03b1\u03b9",
+    "lemma:\u03c7\u03b1\u03bb\u03ba\u03bf\u1fe6\u03c2",
+    "lemma:\u1f00\u03c0\u03bf\u03ba\u03c1\u03af\u03bd\u03bf\u03bc\u03b1\u03b9",
+    "lemma:\u1f00\u03c0\u03bf\u03c7\u03c9\u03c1\u03af\u03b6\u03bf\u03bc\u03b1\u03b9",
+    "lemma:\u1f00\u03c1\u03b3\u03c5\u03c1\u03bf\u1fe6\u03c2",
+    "lemma:\u1f01\u03bb\u03bb\u03b7\u03bb\u03bf\u03c5\u03ca\u03ac",
+    "lemma:\u1f08\u03bd\u03c4\u03b9\u03c0\u1fb6\u03c2",
+    "lemma:\u1f0c\u03bb\u03c6\u03b1",
+    "lemma:\u1f0c\u03c8\u03b9\u03bd\u03b8\u03bf\u03c2",
+    "lemma:\u1f10\u03ba\u03c0\u03bf\u03c1\u03b5\u03cd\u03bf\u03bc\u03b1\u03b9",
+    "lemma:\u1f10\u03c1\u03b7\u03bc\u03cc\u03bf\u03bc\u03b1\u03b9",
+    "lemma:\u1f14\u03bd\u03b1\u03c4\u03bf\u03c2",
+    "lemma:\u1f19\u03bb\u03bb\u03b7\u03bd\u03b9\u03ba\u03cc\u03c2",
+    "lemma:\u1f38\u03b5\u03c1\u03bf\u03c5\u03c3\u03b1\u03bb\u03ae\u03bc",
+    "lemma:\u1f40\u03c1\u03b3\u03af\u03b6\u03bf\u03bc\u03b1\u03b9",
+    "lemma:\u1f6e",
+    "lemma:\u1fe5\u03c5\u03c0\u03b1\u03c1\u03b5\u03cd\u03c9"
+   ],
+   "rows_new": [],
+   "fields_differing_rows": {
+    "book_occurrences": 938,
+    "hebrew": 774,
+    "lexicon": 932,
+    "nt_occurrences": 938,
+    "sbl_lemmas": 37
+   },
+   "fields_differing_after_removing_declared_additions": {
+    "book_occurrences": 48,
+    "hebrew": 774,
+    "sbl_lemmas": 37
+   }
+  },
+  "reading": {
+   "words_untouched_fields_byte_equal_in_every_row": [
+    "id",
+    "id",
+    "ref",
+    "ref",
+    "witness",
+    "witness",
+    "index",
+    "index",
+    "token",
+    "token",
+    "aligned",
+    "aligned",
+    "edition_word",
+    "edition_word",
+    "parse_code",
+    "parse_code",
+    "lemma",
+    "lemma",
+    "strongs",
+    "lexeme_keys"
+   ],
+   "words_touched": {
+    "rp.parse_decoded": "R10 (4) + R11 (18)",
+    "sbl.strongs": "R3/R4/R5 (all)",
+    "sbl.parse_decoded": "R9 (all)",
+    "sbl.lexeme_keys": "R3 (62) + R5 (83)"
+   },
+   "lemmas_touched": {
+    "book_occurrences": "R6 additions in every row; counts move in rows touched by R3/R5 (rp side equal in every matched row)",
+    "nt_occurrences": "R6 link_tier only",
+    "lexicon": "R14 tier only",
+    "sbl_lemmas": "R3/R5 move lemmas between rows",
+    "hebrew": "R12/R13 (tier, src, letters, stored rows); core fields of named items compared in R16's test_result"
+   }
+  }
+ }
+}

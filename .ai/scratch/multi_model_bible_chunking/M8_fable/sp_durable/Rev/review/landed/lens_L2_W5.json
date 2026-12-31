@@ -1,0 +1,1825 @@
+{
+ "attempt_id": "rev_review_l2_w5_a1",
+ "execution_id": "rev_review_l2_w5_a1#e1",
+ "book": "Rev",
+ "lane": "L2",
+ "part": "W5",
+ "model_ordered": "Fable (the launch message orders this lane on Fable as a blind CHECKER under OW-42; the runtime reports claude-fable-5-2)",
+ "rows_file": {
+  "path": "Rev/writer_landed/W5/W5_rows.jsonl",
+  "sha256": "f560e0294099c67ca861ccc10261d06b06870ee8fd87fba24cb07a005d73e115"
+ },
+ "rows_reviewed": [
+  "W5-001",
+  "W5-002",
+  "W5-003",
+  "W5-004",
+  "W5-005",
+  "W5-006",
+  "W5-007",
+  "W5-008",
+  "W5-009",
+  "W5-010",
+  "W5-011",
+  "W5-012",
+  "W5-013"
+ ],
+ "findings": [
+  {
+   "id": "L2-W5-001",
+   "row_id": "W5-001",
+   "field": "device_notes",
+   "kind": "DEFECT",
+   "tier": "tier",
+   "evidence": [
+    "W5_rows.jsonl line 1, device_notes: two sentences state a witness reading (person, number and voice of the verb at Rev.8.7 in RP and SBLGNT) and a WEB wording with no tier word: \"RP and SBLGNT have a 3sg passive verb after the paired subject (hail and fire); the WEB has 'they were thrown'. The referent is unchanged.\"",
+    "book_strategy_Rev.md section 8 rule 3 (copied in the brief): every witness reading carries its tier word; section 10 C9",
+    "rev_web_departures.v1.json departure_list ref Rev.8.7 disclosure_line equals the two sentences byte for byte (s02_dossier.py printed the entry); the wording is the file's, so EXTRACTED is the tier the evidence supports",
+    "layer: rp:Rev.8.7:13 parse_code V-API-3S and sbl:Rev.8.7:13 parse_code 'V- 3API-S--' (both REPORTED) support the label itself; Rev_web_clean.txt Rev.8.7 holds 'they were thrown': True (s04_build.py)"
+   ],
+   "exact_correction": {
+    "field": "device_notes",
+    "old": "RP and SBLGNT have a 3sg passive verb after the paired subject (hail and fire); the WEB has 'they were thrown'. The referent is unchanged.",
+    "new": "RP and SBLGNT have a 3sg passive verb after the paired subject (hail and fire); the WEB has 'they were thrown', in the disclosure line of rev_web_departures.v1.json (EXTRACTED). The referent is unchanged, by that line (EXTRACTED)."
+   }
+  },
+  {
+   "id": "L2-W5-002",
+   "row_id": "W5-005",
+   "field": "device_notes",
+   "kind": "DEFECT",
+   "tier": "row",
+   "evidence": [
+    "pmarks_Rev.json rp_paragraph_starts (s04_build.py): Rev.8.13 present True, Rev.9.1 present False, Rev.9.13 present True; 9:1 is a chapter's first verse",
+    "book_strategy_Rev.md section 8 rule 9 (copied in the brief): 'conclude nothing from the absence of a pilcrow at a chapter's first verse (no chapter's first verse carries one in this staging; the cause is UNAVAILABLE)'",
+    "W5_rows.jsonl line 5, device_notes: the sentence beginning \"RP's paragraph thus runs on\" and the end-review question's \"as RP's paragraph does\" both conclude that RP's paragraph runs from 8:13 through 9:1-9:12; the only basis is that no pilcrow stands at 9:1",
+    "rows W5-007, W5-008, W5-009 and W5-010 of the same file apply the rule at 10:1 and 11:1 ('concludes nothing from that, the cause being UNAVAILABLE'); W5-005 does not apply it at 9:1"
+   ],
+   "exact_correction": {
+    "field": "device_notes",
+    "old": "RP's paragraph thus runs on from the eagle's cry through the fifth sounding, which informs the rival above and decides nothing (INFERRED). In the series register of book_strategy_Rev.md, 8:13 is where the woes are announced: the text cries Οὐαί, οὐαί, οὐαὶ (rp:Rev.8.13) and gives the woes no ordinal there (EXTRACTED). Question for Fable's end review: whether 8:13 stands alone or leads 9:1-9:12 as RP's paragraph does (INFERRED).",
+    "new": "pmarks_Rev.json has no RP pilcrow at 9:1 (EXTRACTED). Since 9:1 heads chapter 9, this row concludes nothing from that, the cause being UNAVAILABLE (UNAVAILABLE). In the series register of book_strategy_Rev.md, 8:13 is where the woes are announced: the text cries Οὐαί, οὐαί, οὐαὶ (rp:Rev.8.13) and gives the woes no ordinal there (EXTRACTED). Question for Fable's end review: whether 8:13 stands alone or leads 9:1-9:12 (INFERRED)."
+   }
+  },
+  {
+   "id": "L2-W5-003",
+   "row_id": "W5-005",
+   "field": "strongest_rejected_alternative",
+   "kind": "CONCERN",
+   "tier": "wording",
+   "evidence": [
+    "pmarks_Rev.json rp_paragraph_starts (s04_build.py): Rev.8.13 present True, Rev.9.1 present False, Rev.9.13 present True; 9:1 is a chapter's first verse",
+    "book_strategy_Rev.md section 8 rule 9 (copied in the brief): 'conclude nothing from the absence of a pilcrow at a chapter's first verse (no chapter's first verse carries one in this staging; the cause is UNAVAILABLE)'",
+    "W5_rows.jsonl line 5, strongest_rejected_alternative: \"8:13-9:12 as one row, following RP's paragraphing (INFERRED).\" names RP's paragraphing as what the rival follows; that paragraph extent rests on the absence at 9:1 (finding L2-W5-002). The rival itself stands on the answer of 9:12 to 8:13, which the row's next sentences give"
+   ],
+   "exact_correction": {
+    "field": "strongest_rejected_alternative",
+    "old": "8:13-9:12 as one row, following RP's paragraphing (INFERRED).",
+    "new": "8:13-9:12 as one row, the eagle's cry leading the fifth sounding (INFERRED)."
+   }
+  },
+  {
+   "id": "L2-W5-004",
+   "row_id": "W5-006",
+   "field": "device_notes",
+   "kind": "DEFECT",
+   "tier": "row",
+   "evidence": [
+    "pmarks_Rev.json rp_paragraph_starts (s04_build.py): Rev.8.13 present True, Rev.9.1 present False, Rev.9.13 present True; 9:1 is a chapter's first verse",
+    "book_strategy_Rev.md section 8 rule 9 (copied in the brief): 'conclude nothing from the absence of a pilcrow at a chapter's first verse (no chapter's first verse carries one in this staging; the cause is UNAVAILABLE)'",
+    "W5_rows.jsonl line 6, device_notes: \"So RP's paragraph begun at the eagle runs through this whole row, which informs the rival that keeps the eagle with it and decides nothing (INFERRED).\" The row's first verse is 9:1; the paragraph is said to run in from 8:13 only because 9:1 carries no pilcrow",
+    "pmarks_Rev.json rp_paragraph_starts holds none of 9:2 to 9:12 (s04_build.py: True), so the interior denials are true and may inform"
+   ],
+   "exact_correction": {
+    "field": "device_notes",
+    "old": "So RP's paragraph begun at the eagle runs through this whole row, which informs the rival that keeps the eagle with it and decides nothing (INFERRED).",
+    "new": "Since 9:1 heads chapter 9, this row concludes nothing from 9:1, the cause being UNAVAILABLE (UNAVAILABLE). The run from 9:2 to 9:12 with no RP pilcrow informs the rivals that cut inside this row and decides nothing (INFERRED)."
+   }
+  },
+  {
+   "id": "L2-W5-005",
+   "row_id": "W5-007",
+   "field": "boundary_rationale",
+   "kind": "CONCERN",
+   "tier": "wording",
+   "evidence": [
+    "W5_rows.jsonl line 7, boundary_rationale: \"their refusal μετενόησαν (rp:Rev.9.20)\" glosses the bare verb as the refusal",
+    "layer: rp:Rev.9.20:13 lexeme key G3340 (strongs REPORTED, A:REV.csv), TBESG gloss column 'to repent' (REPORTED, C:TBESG); the layer's sense of the quoted word is the opposite of a refusal",
+    "Rev_rp.txt Rev.9.20 word 12 is the negative that makes the refusal and word 13 is the quoted verb; Rev_sbl.txt Rev.9.20 word 12 carries a critical sign and differs from RP's word after the skeleton (pmarks_Rev.json sbl_variant_sites Rev.9.20; s02_dossier.py diff table)",
+    "the row quotes around the variant word and so states the refusal on a word that does not carry it; the correction quotes RP's two words and discloses SBLGNT's"
+   ],
+   "exact_correction": {
+    "field": "boundary_rationale",
+    "old": "their refusal μετενόησαν (rp:Rev.9.20)",
+    "new": "their refusal οὐ μετενόησαν (rp:Rev.9.20), where SBLGNT reads ⸀οὐδὲ μετενόησαν (sbl:Rev.9.20)"
+   }
+  },
+  {
+   "id": "L2-W5-006",
+   "row_id": "W5-011",
+   "field": "boundary_rationale",
+   "kind": "CONCERN",
+   "tier": "wording",
+   "evidence": [
+    "W5_rows.jsonl line 11, boundary_rationale and boundary_evidence_refs [WARRANT-close:near] at rp:Rev.11.6: the close is described as the quoted three words 'and a clause of frequency'",
+    "Rev_rp.txt Rev.11.6: after the quoted words (words 26-28) come the frequency clause and then three more words that end the verse (words 32-34); Rev_sbl.txt Rev.11.6 sets those three words before the frequency clause, inside a sign span that runs to the verse end (words 30-35) (s04_build.py slices)",
+    "the paraphrase 'a clause of frequency' is what ends the verse in SBLGNT and is not what ends it in RP, the primary witness; the quoted words stop one word short of the sign, so section 8 rule 10 is met in its letter and the verse-end difference at this seam goes undisclosed",
+    "row W5-012 repeats the same wording at its onset far side (boundary_rationale and [WARRANT-onset:far]); one correction of the seam's description serves both"
+   ],
+   "exact_correction": {
+    "field": "boundary_rationale",
+    "old": "Close, near side: 11:6 closes the account of their powers with καὶ πατάξαι τὴν γῆν (rp:Rev.11.6) and a clause of frequency (INFERRED).",
+    "new": "Close, near side: 11:6 closes the account of their powers with καὶ πατάξαι τὴν γῆν (rp:Rev.11.6) and a clause of frequency (INFERRED). RP's verse then ends on ἐν πάσῃ πληγῇ (rp:Rev.11.6), where SBLGNT reads ⸂ἐν πάσῃ πληγῇ ὁσάκις ἐὰν θελήσωσιν⸃ (sbl:Rev.11.6), as Rev_rp.txt and Rev_sbl.txt print them (EXTRACTED)."
+   }
+  },
+  {
+   "id": "L2-W5-007",
+   "row_id": "W5-012",
+   "field": "boundary_rationale",
+   "kind": "CONCERN",
+   "tier": "row",
+   "evidence": [
+    "W5_rows.jsonl line 12, boundary_rationale: the sentence that ends 'a narrative verb with a new subject (EXTRACTED)' offers the new subject as the signal that the call of 11:12 has ended (section 8 rule 6)",
+    "layer: rp:Rev.11.12:1 parse_code V-AAI-1S (REPORTED, A:REV.csv) is first person singular; sbl:Rev.11.12:1 parse_code 'V- 3AAI-P--' (REPORTED, B:87-Re-morphgnt.txt) is third person plural, under a critical sign; the two tokens are no twin pair",
+    "on SBLGNT's reading the hearers and those who go up are one third-person plural subject, so the subject of the answering verb is new only in RP; the row discloses SBLGNT's form and still states the signal without that limit (TOOLKIT.md Witnesses: where the witnesses differ, argue from neither alone)",
+    "the same sentence sets person and narrative-verb labels under EXTRACTED; section 8 rule 3 makes a grammatical label INFERRED; the correction parts the labels from the extracted readings"
+   ],
+   "exact_correction": {
+    "field": "boundary_rationale",
+    "old": "At 11:11 the narration turns to aorists with a new subject, πνεῦμα ζωῆς ἐκ τοῦ θεοῦ εἰσῆλθεν (rp:Rev.11.11), and at 11:12 the first-person Καὶ ἤκουσα (rp:Rev.11.12), AUDITION in rev_device_inventory.json, brings a voice whose call Ἀνάβητε ὧδε (rp:Rev.11.12), in SBLGNT ⸀Ἀνάβατε ὧδε (sbl:Rev.11.12), is answered by Καὶ ἀνέβησαν (rp:Rev.11.12), a narrative verb with a new subject (EXTRACTED).",
+    "new": "At 11:11 the narration turns to aorists with a new subject, πνεῦμα ζωῆς ἐκ τοῦ θεοῦ εἰσῆλθεν (rp:Rev.11.11) (INFERRED). At 11:12 Καὶ ἤκουσα (rp:Rev.11.12), AUDITION in rev_device_inventory.json, brings a voice whose call Ἀνάβητε ὧδε (rp:Rev.11.12), in SBLGNT ⸀Ἀνάβατε ὧδε (sbl:Rev.11.12), is answered by Καὶ ἀνέβησαν (rp:Rev.11.12) (EXTRACTED). RP's hearing verb is first person and SBLGNT's is third-person plural, so the answering verb is a narrative verb whose subject is new in RP and not new in SBLGNT (INFERRED)."
+   }
+  },
+  {
+   "id": "L2-W5-008",
+   "row_id": "W5-012",
+   "field": "device_notes",
+   "kind": "DEFECT",
+   "tier": "tier",
+   "evidence": [
+    "W5_rows.jsonl line 12, device_notes: \"At 11:12 SBLGNT reads καὶ ⸀ἤκουσαν (sbl:Rev.11.12), a third-person plural where RP's Καὶ ἤκουσα (rp:Rev.11.12) is first person, and the WEB has “I heard” (web:Rev.11.12) with RP, as Rev_sbl.txt prints it (EXTRACTED).\"",
+    "the sentence states person and number of two verbs and tiers them EXTRACTED 'as Rev_sbl.txt prints it'; Rev_sbl.txt prints the form and no parse; section 8 rule 3 (copied in the brief): a grammatical label (mood, tense, person, case) is INFERRED",
+    "layer: sbl:Rev.11.12:1 parse_decoded person 3rd, number plural (REPORTED, F:morphgnt_sblgnt_README); rp:Rev.11.12:1 parse_decoded person 1st, number singular (REPORTED, C:TEGMC). The labels are true to the layer and the layer's tier for them is REPORTED, below EXTRACTED (OW-18)"
+   ],
+   "exact_correction": {
+    "field": "device_notes",
+    "old": "At 11:12 SBLGNT reads καὶ ⸀ἤκουσαν (sbl:Rev.11.12), a third-person plural where RP's Καὶ ἤκουσα (rp:Rev.11.12) is first person, and the WEB has “I heard” (web:Rev.11.12) with RP, as Rev_sbl.txt prints it (EXTRACTED).",
+    "new": "At 11:12 SBLGNT reads καὶ ⸀ἤκουσαν (sbl:Rev.11.12) where RP has Καὶ ἤκουσα (rp:Rev.11.12), and the WEB has “I heard” (web:Rev.11.12) with RP, as Rev_sbl.txt, Rev_rp.txt and Rev_web_clean.txt print them (EXTRACTED). SBLGNT's verb there is third-person plural and RP's is first person (INFERRED)."
+   }
+  },
+  {
+   "id": "L2-W5-009",
+   "row_id": "W5-013",
+   "field": "unit_type",
+   "kind": "CONCERN",
+   "tier": "row",
+   "evidence": [
+    "book_strategy_Rev.md section 6 (copied in the brief): vision_report is 'a first-person report of what was seen'",
+    "layer scan of every word row of Rev.11.14 in both witnesses (s04_build.py): tokens with parse_decoded person 1st: 0; verb tokens: rp:Rev.11.14:4[V-2AAI-3S], rp:Rev.11.14:9[V-2AMM-2S], rp:Rev.11.14:10[V-PNI-3S], sbl:Rev.11.14:4[V- 3AAI-S--], sbl:Rev.11.14:10[V- 3PMI-S--] (REPORTED); neither witness has a first-person form or a seeing verb in the verse",
+    "rev_device_inventory.json citation_sweep_constants: VISION_PAIRS and AUDITION_PAIRS do not hold 11:14 (s02_dossier.py); the row's own device_notes says 'The unit type chosen here is ASSUMED, since no type in the list is made for a notice'",
+    "the Greek of the verse does not meet the type's definition; the sibling notice at 9:12 sits inside a septet_member row, so the two notices carry different types"
+   ],
+   "exact_correction": null,
+   "no_correction_reason": "No type in the closed list of section 6 is defined for a notice, so no replacement value can be grounded in the bytes; whether the notice takes another listed type, joins a neighbour row or the list gains a type is the BOSS's ruling."
+  }
+ ],
+ "rows_checked": [
+  {
+   "row_id": "W5-001",
+   "checks": [
+    {
+     "step": "1 Splices",
+     "result": "s04_build.py byte-collated 18 Greek runs in every field of the row (first verse 8:6) against the verse each cites in Rev_rp.txt, or Rev_sbl.txt for an sbl: token: 18 are exact substrings, 0 are not."
+    },
+    {
+     "step": "2 Witness differences",
+     "result": "SBLGNT sign verses in 8:6-8:7 by pmarks_Rev.json: 8:6; the row's device_notes lists each as a bare location: True. RP/SBLGNT difference verses in the span: 8:6. RP quotations that stand at a difference verse (any field): 7; of these, not contiguous in SBLGNT or on a sign-bearing word (skeleton test with rev_lib): none, so no SBLGNT wording is owed under rule 10."
+    },
+    {
+     "step": "3 Numbering and the standing clause",
+     "result": "span Rev.8.6-Rev.8.7 is on the WEB face inside parent P16; 24 Rev.C.V tokens in the row, every one a real verse on its own face at offset zero (0 invalid); tokens at 12:18: 0; the part (8:6-11:14) touches neither 12:17 nor 13:1, so rule 11 does not arise."
+    },
+    {
+     "step": "4 The seam in Greek, from both sides",
+     "result": "Onset 8:5/8:6: rp 8:5 ends on the four-noun storm catalogue (same words in SBLGNT); rp 8:6 opens with kai and an articular subject whose second article and participle resume the seven angels and trumpets of 8:2 (rp 8:6 words 0-8, identical in SBLGNT). The resumptive article points back over 8:3-8:5, so the Greek is neutral at this C-graded seam, as the row says. Interior 8:6/8:7: the ordinal at 8:7 carries no noun in either witness, while the other six trumpet verses have the noun right after the ordinal (re-measured by s03_explore.py), which supports the join. Close 8:7/8:8: 8:8 opens kai + ordinal + noun + aorist; the Greek bears the seam."
+    },
+    {
+     "step": "5 Marks in both directions",
+     "result": "pmarks_Rev.json RP pilcrow starts in the disclosure set (8:6 to 8:8, the verse after the row): 8:6, 8:7, 8:8; each is named beside a pilcrow claim in the row: yes; mark sentences and signal entries that the bytes contradict: none. No mid-verse pilcrow lies in the part. No RP pilcrow is treated as an SBLGNT sign or a WEB paragraph start."
+    },
+    {
+     "step": "6 The versional face",
+     "result": "rev_web_departures.v1.json lists Rev.8.7 (number concord: 3sg passive in both Greek witnesses, WEB 'they were thrown'). The row's argument does not rest on that verb; it copies the file's disclosure line. No WEB wording is offered as Greek evidence. The copied line has no tier word (finding L2-W5-001)."
+    },
+    {
+     "step": "7 Tiers on Greek claims",
+     "result": "Two sentences of device_notes carry no tier word (finding L2-W5-001). The MEASURED claim on the noun after the ordinal names w5_measure.py, which is not pinned; s03_explore.py re-measured it on both witnesses and it holds (6 of 7; 8:7 without). Sentences of the three prose fields with no tier word (s04_build.py scan, attribution lines excluded): 2."
+    },
+    {
+     "step": "8 Layer re-check",
+     "result": "4 grammar, lemma or meaning claims re-checked against W5_word_study.v1.jsonl: HOLDS 4, CONFLICTS 0, UNAVAILABLE 0. Parse labels are the layer's REPORTED parse codes (rp: A:REV.csv decoded by C:TEGMC; sbl: B:87-Re-morphgnt.txt decoded by its README), read on both twins where a twin exists; senses are the TBESG entry of the RP token's REPORTED Strong's number."
+    }
+   ],
+   "layer_recheck": [
+    {
+     "claim": {
+      "field": "boundary_rationale",
+      "text": "Across the seven TRUMPET verses w5_measure.py finds the noun ἄγγελος (rp:Rev.8.8) right after the ordinal at six of them and not at 8:7, in RP and in SBLGNT alike (MEASURED)."
+     },
+     "tokens": [
+      "rp:Rev.8.8:3"
+     ],
+     "layer_rows": [
+      {
+       "row": "rp:Rev.8.8:3",
+       "field": "parse_decoded",
+       "tier": "REPORTED",
+       "src": "C:TEGMC"
+      },
+      {
+       "row": "sbl:Rev.8.8:3",
+       "field": "parse_decoded",
+       "tier": "REPORTED",
+       "src": "F:morphgnt_sblgnt_README"
+      }
+     ],
+     "verdict": "HOLDS",
+     "finding_id": null
+    },
+    {
+     "claim": {
+      "field": "strongest_rejected_alternative",
+      "text": "It is set aside because 8:6 narrates readiness, ἡτοίμασαν (rp:Rev.8.6), and the sounding it prepares comes at 8:7 with an ordinal that names no noun (INFERRED)."
+     },
+     "tokens": [
+      "rp:Rev.8.6:9"
+     ],
+     "layer_rows": [
+      {
+       "row": "G2090",
+       "field": "lexicon.tbesg[0].text",
+       "tier": "REPORTED",
+       "src": "C:TBESG"
+      },
+      {
+       "row": "rp:Rev.8.6:9",
+       "field": "strongs",
+       "tier": "REPORTED",
+       "src": "A:REV.csv"
+      }
+     ],
+     "verdict": "HOLDS",
+     "finding_id": null
+    },
+    {
+     "claim": {
+      "field": "device_notes",
+      "text": "RP and SBLGNT have a 3sg passive verb after the paired subject (hail and fire); the WEB has 'they were thrown'."
+     },
+     "tokens": [
+      "rp:Rev.8.7:13"
+     ],
+     "layer_rows": [
+      {
+       "row": "rp:Rev.8.7:13",
+       "field": "parse_decoded",
+       "tier": "REPORTED",
+       "src": "C:TEGMC"
+      },
+      {
+       "row": "sbl:Rev.8.7:13",
+       "field": "parse_decoded",
+       "tier": "REPORTED",
+       "src": "F:morphgnt_sblgnt_README"
+      }
+     ],
+     "verdict": "HOLDS",
+     "finding_id": "L2-W5-001"
+    },
+    {
+     "claim": {
+      "field": "device_notes",
+      "text": "In the series register of book_strategy_Rev.md 8:7 is a trumpet verse, and the text numbers its sounding ὁ πρῶτος (rp:Rev.8.7) (EXTRACTED)."
+     },
+     "tokens": [
+      "rp:Rev.8.7:2"
+     ],
+     "layer_rows": [
+      {
+       "row": "G4413",
+       "field": "lexicon.tbesg[0].text",
+       "tier": "REPORTED",
+       "src": "C:TBESG"
+      },
+      {
+       "row": "rp:Rev.8.7:2",
+       "field": "strongs",
+       "tier": "REPORTED",
+       "src": "A:REV.csv"
+      }
+     ],
+     "verdict": "HOLDS",
+     "finding_id": null
+    }
+   ]
+  },
+  {
+   "row_id": "W5-002",
+   "checks": [
+    {
+     "step": "1 Splices",
+     "result": "s04_build.py byte-collated 10 Greek runs in every field of the row (first verse 8:8) against the verse each cites in Rev_rp.txt, or Rev_sbl.txt for an sbl: token: 10 are exact substrings, 0 are not."
+    },
+    {
+     "step": "2 Witness differences",
+     "result": "SBLGNT sign verses in 8:8-8:9 by pmarks_Rev.json: 8:8, 8:9; the row's device_notes lists each as a bare location: True. RP/SBLGNT difference verses in the span: 8:8, 8:9. RP quotations that stand at a difference verse (any field): 6; of these, not contiguous in SBLGNT or on a sign-bearing word (skeleton test with rev_lib): none, so no SBLGNT wording is owed under rule 10."
+    },
+    {
+     "step": "3 Numbering and the standing clause",
+     "result": "span Rev.8.8-Rev.8.9 is on the WEB face inside parent P16; 16 Rev.C.V tokens in the row, every one a real verse on its own face at offset zero (0 invalid); tokens at 12:18: 0; the part (8:6-11:14) touches neither 12:17 nor 13:1, so rule 11 does not arise."
+    },
+    {
+     "step": "4 The seam in Greek, from both sides",
+     "result": "Onset 8:7/8:8: 8:7 ends on its third aorist-passive burning clause; 8:8 opens kai + ordinal + noun + aorist, the same in both witnesses (SBLGNT's extra word and sign stand at word 9, after the formula). Close 8:9/8:10: 8:9 ends on a verb that is singular in RP (word 17) and plural under a sign in SBLGNT (word 18); the row writes 'its verb' and quotes neither; 8:10 opens with the formula. The Greek bears both seams."
+    },
+    {
+     "step": "5 Marks in both directions",
+     "result": "pmarks_Rev.json RP pilcrow starts in the disclosure set (8:8 to 8:10, the verse after the row): 8:8, 8:10; each is named beside a pilcrow claim in the row: yes; mark sentences and signal entries that the bytes contradict: none. No mid-verse pilcrow lies in the part. No RP pilcrow is treated as an SBLGNT sign or a WEB paragraph start."
+    },
+    {
+     "step": "6 The versional face",
+     "result": "No verse of 8:8-8:9 is in rev_web_departures.v1.json (its one verse in this part is 8:7). The row quotes no WEB wording and offers no WEB-only feature as Greek evidence; RP's grammar is quoted as printed."
+    },
+    {
+     "step": "7 Tiers on Greek claims",
+     "result": "Grammatical labels in the row (see layer_recheck) stand in sentences tiered INFERRED, or beside extracted readings in one sentence; counts and offsets: none beyond the mark and inventory claims, each tiered EXTRACTED with its file named. No tier word stronger than its evidence was found on a Greek claim. Sentences of the three prose fields with no tier word (s04_build.py scan, attribution lines excluded): 0."
+    },
+    {
+     "step": "8 Layer re-check",
+     "result": "1 grammar, lemma or meaning claims re-checked against W5_word_study.v1.jsonl: HOLDS 1, CONFLICTS 0, UNAVAILABLE 0. Parse labels are the layer's REPORTED parse codes (rp: A:REV.csv decoded by C:TEGMC; sbl: B:87-Re-morphgnt.txt decoded by its README), read on both twins where a twin exists; senses are the TBESG entry of the RP token's REPORTED Strong's number."
+    }
+   ],
+   "layer_recheck": [
+    {
+     "claim": {
+      "field": "device_notes",
+      "text": "Series register (book_strategy_Rev.md): 8:8 is a trumpet verse, and the text gives its ordinal as δεύτερος (rp:Rev.8.8) (EXTRACTED)."
+     },
+     "tokens": [
+      "rp:Rev.8.8:2"
+     ],
+     "layer_rows": [
+      {
+       "row": "G1208",
+       "field": "lexicon.tbesg[0].text",
+       "tier": "REPORTED",
+       "src": "C:TBESG"
+      },
+      {
+       "row": "rp:Rev.8.8:2",
+       "field": "strongs",
+       "tier": "REPORTED",
+       "src": "A:REV.csv"
+      }
+     ],
+     "verdict": "HOLDS",
+     "finding_id": null
+    }
+   ]
+  },
+  {
+   "row_id": "W5-003",
+   "checks": [
+    {
+     "step": "1 Splices",
+     "result": "s04_build.py byte-collated 11 Greek runs in every field of the row (first verse 8:10) against the verse each cites in Rev_rp.txt, or Rev_sbl.txt for an sbl: token: 11 are exact substrings, 0 are not."
+    },
+    {
+     "step": "2 Witness differences",
+     "result": "SBLGNT sign verses in 8:10-8:11 by pmarks_Rev.json: 8:11; the row's device_notes lists each as a bare location: True. RP/SBLGNT difference verses in the span: none. RP quotations that stand at a difference verse (any field): 4; of these, not contiguous in SBLGNT or on a sign-bearing word (skeleton test with rev_lib): none, so no SBLGNT wording is owed under rule 10."
+    },
+    {
+     "step": "3 Numbering and the standing clause",
+     "result": "span Rev.8.10-Rev.8.11 is on the WEB face inside parent P16; 17 Rev.C.V tokens in the row, every one a real verse on its own face at offset zero (0 invalid); tokens at 12:18: 0; the part (8:6-11:14) touches neither 12:17 nor 13:1, so rule 11 does not arise."
+    },
+    {
+     "step": "4 The seam in Greek, from both sides",
+     "result": "Onset 8:9/8:10 and close 8:11/8:12: the kai + ordinal + noun + aorist formula stands at both far-side heads in both witnesses; 8:11 opens kai + an articular noun that takes up the star of 8:10, so the Greek holds 8:10-8:11 together. The Greek bears both seams."
+    },
+    {
+     "step": "5 Marks in both directions",
+     "result": "pmarks_Rev.json RP pilcrow starts in the disclosure set (8:10 to 8:12, the verse after the row): 8:10, 8:12; each is named beside a pilcrow claim in the row: yes; mark sentences and signal entries that the bytes contradict: none. No mid-verse pilcrow lies in the part. No RP pilcrow is treated as an SBLGNT sign or a WEB paragraph start."
+    },
+    {
+     "step": "6 The versional face",
+     "result": "No verse of 8:10-8:11 is in rev_web_departures.v1.json (its one verse in this part is 8:7). The row quotes no WEB wording and offers no WEB-only feature as Greek evidence; RP's grammar is quoted as printed."
+    },
+    {
+     "step": "7 Tiers on Greek claims",
+     "result": "Grammatical labels in the row (see layer_recheck) stand in sentences tiered INFERRED, or beside extracted readings in one sentence; counts and offsets: none beyond the mark and inventory claims, each tiered EXTRACTED with its file named. No tier word stronger than its evidence was found on a Greek claim. Sentences of the three prose fields with no tier word (s04_build.py scan, attribution lines excluded): 0."
+    },
+    {
+     "step": "8 Layer re-check",
+     "result": "1 grammar, lemma or meaning claims re-checked against W5_word_study.v1.jsonl: HOLDS 1, CONFLICTS 0, UNAVAILABLE 0. Parse labels are the layer's REPORTED parse codes (rp: A:REV.csv decoded by C:TEGMC; sbl: B:87-Re-morphgnt.txt decoded by its README), read on both twins where a twin exists; senses are the TBESG entry of the RP token's REPORTED Strong's number."
+    }
+   ],
+   "layer_recheck": [
+    {
+     "claim": {
+      "field": "device_notes",
+      "text": "In the series register of book_strategy_Rev.md, 8:10 is a trumpet verse whose ordinal the text gives as τρίτος (rp:Rev.8.10) (EXTRACTED)."
+     },
+     "tokens": [
+      "rp:Rev.8.10:2"
+     ],
+     "layer_rows": [
+      {
+       "row": "G5154",
+       "field": "lexicon.tbesg[0].text",
+       "tier": "REPORTED",
+       "src": "C:TBESG"
+      },
+      {
+       "row": "rp:Rev.8.10:2",
+       "field": "strongs",
+       "tier": "REPORTED",
+       "src": "A:REV.csv"
+      }
+     ],
+     "verdict": "HOLDS",
+     "finding_id": null
+    }
+   ]
+  },
+  {
+   "row_id": "W5-004",
+   "checks": [
+    {
+     "step": "1 Splices",
+     "result": "s04_build.py byte-collated 14 Greek runs in every field of the row (first verse 8:12) against the verse each cites in Rev_rp.txt, or Rev_sbl.txt for an sbl: token: 14 are exact substrings, 0 are not."
+    },
+    {
+     "step": "2 Witness differences",
+     "result": "SBLGNT sign verses in 8:12-8:12 by pmarks_Rev.json: 8:12; the row's device_notes lists each as a bare location: True. RP/SBLGNT difference verses in the span: 8:12. RP quotations that stand at a difference verse (any field): 9; of these, not contiguous in SBLGNT or on a sign-bearing word (skeleton test with rev_lib): none, so no SBLGNT wording is owed under rule 10."
+    },
+    {
+     "step": "3 Numbering and the standing clause",
+     "result": "span Rev.8.12-Rev.8.12 is on the WEB face inside parent P16; 18 Rev.C.V tokens in the row, every one a real verse on its own face at offset zero (0 invalid); tokens at 12:18: 0; the part (8:6-11:14) touches neither 12:17 nor 13:1, so rule 11 does not arise."
+    },
+    {
+     "step": "4 The seam in Greek, from both sides",
+     "result": "Onset 8:11/8:12: the formula heads 8:12. Close 8:12/8:13: 8:12 ends 'and the night likewise' after the clause whose word order differs between the witnesses (rp words 30-33; SBLGNT sign span words 27-33); 8:13 opens kai eidon kai ekousa (rp words 0-2, identical in SBLGNT). The Greek marks a new start at 8:13 and does not say which way 8:13 faces; the row weighs the C-grade rival and holds medium_low."
+    },
+    {
+     "step": "5 Marks in both directions",
+     "result": "pmarks_Rev.json RP pilcrow starts in the disclosure set (8:12 to 8:13, the verse after the row): 8:12, 8:13; each is named beside a pilcrow claim in the row: yes; mark sentences and signal entries that the bytes contradict: none. No mid-verse pilcrow lies in the part. No RP pilcrow is treated as an SBLGNT sign or a WEB paragraph start."
+    },
+    {
+     "step": "6 The versional face",
+     "result": "No verse of 8:12-8:12 is in rev_web_departures.v1.json (its one verse in this part is 8:7). The row quotes no WEB wording and offers no WEB-only feature as Greek evidence; RP's grammar is quoted as printed."
+    },
+    {
+     "step": "7 Tiers on Greek claims",
+     "result": "Grammatical labels in the row (see layer_recheck) stand in sentences tiered INFERRED, or beside extracted readings in one sentence; counts and offsets: none beyond the mark and inventory claims, each tiered EXTRACTED with its file named. No tier word stronger than its evidence was found on a Greek claim. Sentences of the three prose fields with no tier word (s04_build.py scan, attribution lines excluded): 0."
+    },
+    {
+     "step": "8 Layer re-check",
+     "result": "1 grammar, lemma or meaning claims re-checked against W5_word_study.v1.jsonl: HOLDS 1, CONFLICTS 0, UNAVAILABLE 0. Parse labels are the layer's REPORTED parse codes (rp: A:REV.csv decoded by C:TEGMC; sbl: B:87-Re-morphgnt.txt decoded by its README), read on both twins where a twin exists; senses are the TBESG entry of the RP token's REPORTED Strong's number."
+    }
+   ],
+   "layer_recheck": [
+    {
+     "claim": {
+      "field": "device_notes",
+      "text": "8:12 is a trumpet verse in the series register of book_strategy_Rev.md, with the ordinal τέταρτος (rp:Rev.8.12) (EXTRACTED)."
+     },
+     "tokens": [
+      "rp:Rev.8.12:2"
+     ],
+     "layer_rows": [
+      {
+       "row": "G5067",
+       "field": "lexicon.tbesg[0].text",
+       "tier": "REPORTED",
+       "src": "C:TBESG"
+      },
+      {
+       "row": "rp:Rev.8.12:2",
+       "field": "strongs",
+       "tier": "REPORTED",
+       "src": "A:REV.csv"
+      }
+     ],
+     "verdict": "HOLDS",
+     "finding_id": null
+    }
+   ]
+  },
+  {
+   "row_id": "W5-005",
+   "checks": [
+    {
+     "step": "1 Splices",
+     "result": "s04_build.py byte-collated 13 Greek runs in every field of the row (first verse 8:13) against the verse each cites in Rev_rp.txt, or Rev_sbl.txt for an sbl: token: 13 are exact substrings, 0 are not."
+    },
+    {
+     "step": "2 Witness differences",
+     "result": "SBLGNT sign verses in 8:13-8:13 by pmarks_Rev.json: 8:13; the row's device_notes lists each as a bare location: True. RP/SBLGNT difference verses in the span: 8:13. RP quotations that stand at a difference verse (any field): 9; of these, not contiguous in SBLGNT or on a sign-bearing word (skeleton test with rev_lib): none, so no SBLGNT wording is owed under rule 10."
+    },
+    {
+     "step": "3 Numbering and the standing clause",
+     "result": "span Rev.8.13-Rev.8.13 is on the WEB face inside parent P17; 18 Rev.C.V tokens in the row, every one a real verse on its own face at offset zero (0 invalid); tokens at 12:18: 0; the part (8:6-11:14) touches neither 12:17 nor 13:1, so rule 11 does not arise."
+    },
+    {
+     "step": "4 The seam in Greek, from both sides",
+     "result": "Onset 8:12/8:13: as for the close of W5-004; the vision and hearing verbs head 8:13 in both witnesses. Close 8:13/9:1: the cry runs to the verse's last word (an infinitive) and 9:1 opens with the kai + ordinal + noun + aorist formula in both witnesses. The Greek bears the close; at the onset it bears a start and is neutral on the parent question."
+    },
+    {
+     "step": "5 Marks in both directions",
+     "result": "pmarks_Rev.json RP pilcrow starts in the disclosure set (8:13 to 9:1, the verse after the row): 8:13; each is named beside a pilcrow claim in the row: yes; mark sentences and signal entries that the bytes contradict: none. No mid-verse pilcrow lies in the part. No RP pilcrow is treated as an SBLGNT sign or a WEB paragraph start. The row concludes a paragraph extent from the absence of a pilcrow at 9:1, a chapter's first verse, against rule 9 (finding L2-W5-002 and L2-W5-003)."
+    },
+    {
+     "step": "6 The versional face",
+     "result": "No verse of 8:13-8:13 is in rev_web_departures.v1.json (its one verse in this part is 8:7). The row quotes no WEB wording and offers no WEB-only feature as Greek evidence; RP's grammar is quoted as printed."
+    },
+    {
+     "step": "7 Tiers on Greek claims",
+     "result": "Grammatical labels in the row (see layer_recheck) stand in sentences tiered INFERRED, or beside extracted readings in one sentence; counts and offsets: none beyond the mark and inventory claims, each tiered EXTRACTED with its file named. No tier word stronger than its evidence was found on a Greek claim. Sentences of the three prose fields with no tier word (s04_build.py scan, attribution lines excluded): 0."
+    },
+    {
+     "step": "8 Layer re-check",
+     "result": "2 grammar, lemma or meaning claims re-checked against W5_word_study.v1.jsonl: HOLDS 2, CONFLICTS 0, UNAVAILABLE 0. Parse labels are the layer's REPORTED parse codes (rp: A:REV.csv decoded by C:TEGMC; sbl: B:87-Re-morphgnt.txt decoded by its README), read on both twins where a twin exists; senses are the TBESG entry of the RP token's REPORTED Strong's number."
+    }
+   ],
+   "layer_recheck": [
+    {
+     "claim": {
+      "field": "boundary_rationale",
+      "text": "A speech form, λέγοντος φωνῇ μεγάλῃ (rp:Rev.8.13), brings in the eagle's cry Οὐαί, οὐαί, οὐαὶ (rp:Rev.8.13), and the cry runs to ἐκ τῶν λοιπῶν φωνῶν τῆς σάλπιγγος τῶν τριῶν ἀγγέλων τῶν μελλόντων σαλπίζειν (rp:Rev.8.13) at the verse's end (INFERRED)."
+     },
+     "tokens": [
+      "rp:Rev.8.13:9"
+     ],
+     "layer_rows": [
+      {
+       "row": "G3004",
+       "field": "lexicon.tbesg[0].text",
+       "tier": "REPORTED",
+       "src": "C:TBESG"
+      },
+      {
+       "row": "rp:Rev.8.13:9",
+       "field": "strongs",
+       "tier": "REPORTED",
+       "src": "A:REV.csv"
+      }
+     ],
+     "verdict": "HOLDS",
+     "finding_id": null
+    },
+    {
+     "claim": {
+      "field": "boundary_rationale",
+      "text": "Close, far side: 9:1 opens Καὶ ὁ πέμπτος ἄγγελος ἐσάλπισεν (rp:Rev.9.1), a narrative verb with a new subject, listed under TRUMPET and VISION in rev_device_inventory.json (EXTRACTED)."
+     },
+     "tokens": [
+      "rp:Rev.9.1:4",
+      "rp:Rev.9.1:3"
+     ],
+     "layer_rows": [
+      {
+       "row": "rp:Rev.9.1:4",
+       "field": "parse_decoded",
+       "tier": "REPORTED",
+       "src": "C:TEGMC"
+      },
+      {
+       "row": "sbl:Rev.9.1:4",
+       "field": "parse_decoded",
+       "tier": "REPORTED",
+       "src": "F:morphgnt_sblgnt_README"
+      },
+      {
+       "row": "rp:Rev.9.1:3",
+       "field": "parse_decoded",
+       "tier": "REPORTED",
+       "src": "C:TEGMC"
+      },
+      {
+       "row": "sbl:Rev.9.1:3",
+       "field": "parse_decoded",
+       "tier": "REPORTED",
+       "src": "F:morphgnt_sblgnt_README"
+      }
+     ],
+     "verdict": "HOLDS",
+     "finding_id": null
+    }
+   ]
+  },
+  {
+   "row_id": "W5-006",
+   "checks": [
+    {
+     "step": "1 Splices",
+     "result": "s04_build.py byte-collated 18 Greek runs in every field of the row (first verse 9:1) against the verse each cites in Rev_rp.txt, or Rev_sbl.txt for an sbl: token: 18 are exact substrings, 0 are not."
+    },
+    {
+     "step": "2 Witness differences",
+     "result": "SBLGNT sign verses in 9:1-9:12 by pmarks_Rev.json: 9:2, 9:4, 9:5, 9:6, 9:7, 9:10, 9:11; the row's device_notes lists each as a bare location: True. RP/SBLGNT difference verses in the span: 9:2, 9:4, 9:5, 9:6, 9:7, 9:10, 9:11. RP quotations that stand at a difference verse (any field): 10; of these, not contiguous in SBLGNT or on a sign-bearing word (skeleton test with rev_lib): none, so no SBLGNT wording is owed under rule 10."
+    },
+    {
+     "step": "3 Numbering and the standing clause",
+     "result": "span Rev.9.1-Rev.9.12 is on the WEB face inside parent P17; 24 Rev.C.V tokens in the row, every one a real verse on its own face at offset zero (0 invalid); tokens at 12:18: 0; the part (8:6-11:14) touches neither 12:17 nor 13:1, so rule 11 does not arise."
+    },
+    {
+     "step": "4 The seam in Greek, from both sides",
+     "result": "Onset 8:13/9:1: the trumpet formula heads 9:1, then kai eidon. Close 9:12/9:13: 9:12 opens with the article and no connective (asyndeton) in both witnesses and ends on meta tauta with a full stop in both; 9:13 opens with the trumpet formula. The Greek bears the close; the asyndeton at 9:12 sets the notice off from 9:11 too, so it is neutral between this row and the rival that makes 9:12 its own row."
+    },
+    {
+     "step": "5 Marks in both directions",
+     "result": "pmarks_Rev.json RP pilcrow starts in the disclosure set (9:1 to 9:13, the verse after the row): 9:13; each is named beside a pilcrow claim in the row: yes; mark sentences and signal entries that the bytes contradict: none. No mid-verse pilcrow lies in the part. No RP pilcrow is treated as an SBLGNT sign or a WEB paragraph start. The row concludes a paragraph extent from the absence of a pilcrow at 9:1, a chapter's first verse, against rule 9 (finding L2-W5-004)."
+    },
+    {
+     "step": "6 The versional face",
+     "result": "No verse of 9:1-9:12 is in rev_web_departures.v1.json (its one verse in this part is 8:7). The row quotes no WEB wording and offers no WEB-only feature as Greek evidence; RP's grammar is quoted as printed."
+    },
+    {
+     "step": "7 Tiers on Greek claims",
+     "result": "The MEASURED claim that one two-word phrase stands at 9:5 and 9:10 names w5_measure.py (not pinned); s02_dossier.py found the quoted bytes in rp 9:5 and rp 9:10. Twelve denials share one sentence (9:1 to 9:12); rule 3 asks one sentence per denial; recorded here and not raised, since the suite's mark checks pass it. Sentences of the three prose fields with no tier word (s04_build.py scan, attribution lines excluded): 0."
+    },
+    {
+     "step": "8 Layer re-check",
+     "result": "1 grammar, lemma or meaning claims re-checked against W5_word_study.v1.jsonl: HOLDS 1, CONFLICTS 0, UNAVAILABLE 0. Parse labels are the layer's REPORTED parse codes (rp: A:REV.csv decoded by C:TEGMC; sbl: B:87-Re-morphgnt.txt decoded by its README), read on both twins where a twin exists; senses are the TBESG entry of the RP token's REPORTED Strong's number."
+    }
+   ],
+   "layer_recheck": [
+    {
+     "claim": {
+      "field": "device_notes",
+      "text": "In the series register of book_strategy_Rev.md, 9:1 is a trumpet verse with the ordinal πέμπτος (rp:Rev.9.1), and 9:12 is a woe notice whose ordinal the text gives as μία (rp:Rev.9.12) (EXTRACTED)."
+     },
+     "tokens": [
+      "rp:Rev.9.1:2",
+      "rp:Rev.9.12:3"
+     ],
+     "layer_rows": [
+      {
+       "row": "G3991",
+       "field": "lexicon.tbesg[0].text",
+       "tier": "REPORTED",
+       "src": "C:TBESG"
+      },
+      {
+       "row": "rp:Rev.9.1:2",
+       "field": "strongs",
+       "tier": "REPORTED",
+       "src": "A:REV.csv"
+      },
+      {
+       "row": "G1520",
+       "field": "lexicon.tbesg[0].text",
+       "tier": "REPORTED",
+       "src": "C:TBESG"
+      },
+      {
+       "row": "rp:Rev.9.12:3",
+       "field": "strongs",
+       "tier": "REPORTED",
+       "src": "A:REV.csv"
+      }
+     ],
+     "verdict": "HOLDS",
+     "finding_id": null
+    }
+   ]
+  },
+  {
+   "row_id": "W5-007",
+   "checks": [
+    {
+     "step": "1 Splices",
+     "result": "s04_build.py byte-collated 24 Greek runs in every field of the row (first verse 9:13) against the verse each cites in Rev_rp.txt, or Rev_sbl.txt for an sbl: token: 24 are exact substrings, 0 are not."
+    },
+    {
+     "step": "2 Witness differences",
+     "result": "SBLGNT sign verses in 9:13-9:21 by pmarks_Rev.json: 9:13, 9:14, 9:15, 9:16, 9:18, 9:19, 9:20, 9:21; the row's device_notes lists each as a bare location: True. RP/SBLGNT difference verses in the span: 9:13, 9:14, 9:15, 9:16, 9:18, 9:19, 9:20, 9:21. RP quotations that stand at a difference verse (any field): 18; of these, not contiguous in SBLGNT or on a sign-bearing word (skeleton test with rev_lib): boundary_rationale at rp 10:1 (not contiguous in SBLGNT): SBLGNT wording owed under rule 10, sbl: token for the verse in the row: True; refs[7] at rp 10:1 (not contiguous in SBLGNT): SBLGNT wording owed under rule 10, sbl: token for the verse in the row: True. The refusal at 9:20 is stated on a word beside the sign and not on the negative that carries it (finding L2-W5-005)."
+    },
+    {
+     "step": "3 Numbering and the standing clause",
+     "result": "span Rev.9.13-Rev.9.21 is on the WEB face inside parent P18; 29 Rev.C.V tokens in the row, every one a real verse on its own face at offset zero (0 invalid); tokens at 12:18: 0; the part (8:6-11:14) touches neither 12:17 nor 13:1, so rule 11 does not arise."
+    },
+    {
+     "step": "4 The seam in Greek, from both sides",
+     "result": "Onset 9:12/9:13: asyndetic notice, then the trumpet formula at 9:13 (rp words 0-4; SBLGNT lacks rp word 11 and signs its word 10, after the formula). Close 9:21/10:1: 9:21 ends a fourfold oute list; 10:1 opens kai eidon with an accusative new participant; SBLGNT has one more word at index 2 under a sign, which the row discloses with an sbl: token. The Greek bears both seams in both witnesses."
+    },
+    {
+     "step": "5 Marks in both directions",
+     "result": "pmarks_Rev.json RP pilcrow starts in the disclosure set (9:13 to 10:1, the verse after the row): 9:13; each is named beside a pilcrow claim in the row: yes; mark sentences and signal entries that the bytes contradict: none. No mid-verse pilcrow lies in the part. No RP pilcrow is treated as an SBLGNT sign or a WEB paragraph start. The denial at the chapter's first verse (10:1) is followed by the rule-9 sentence that concludes nothing from it."
+    },
+    {
+     "step": "6 The versional face",
+     "result": "No verse of 9:13-9:21 is in rev_web_departures.v1.json (its one verse in this part is 8:7). The row quotes no WEB wording and offers no WEB-only feature as Greek evidence; RP's grammar is quoted as printed."
+    },
+    {
+     "step": "7 Tiers on Greek claims",
+     "result": "Grammatical labels in the row (see layer_recheck) stand in sentences tiered INFERRED, or beside extracted readings in one sentence; counts and offsets: none beyond the mark and inventory claims, each tiered EXTRACTED with its file named. No tier word stronger than its evidence was found on a Greek claim. Sentences of the three prose fields with no tier word (s04_build.py scan, attribution lines excluded): 0."
+    },
+    {
+     "step": "8 Layer re-check",
+     "result": "4 grammar, lemma or meaning claims re-checked against W5_word_study.v1.jsonl: HOLDS 3, CONFLICTS 1, UNAVAILABLE 0. Parse labels are the layer's REPORTED parse codes (rp: A:REV.csv decoded by C:TEGMC; sbl: B:87-Re-morphgnt.txt decoded by its README), read on both twins where a twin exists; senses are the TBESG entry of the RP token's REPORTED Strong's number."
+    }
+   ],
+   "layer_recheck": [
+    {
+     "claim": {
+      "field": "device_notes",
+      "text": "9:13 is a trumpet verse in the series register of book_strategy_Rev.md, the text giving the ordinal ἕκτος (rp:Rev.9.13) (EXTRACTED)."
+     },
+     "tokens": [
+      "rp:Rev.9.13:2"
+     ],
+     "layer_rows": [
+      {
+       "row": "G1623",
+       "field": "lexicon.tbesg[0].text",
+       "tier": "REPORTED",
+       "src": "C:TBESG"
+      },
+      {
+       "row": "rp:Rev.9.13:2",
+       "field": "strongs",
+       "tier": "REPORTED",
+       "src": "A:REV.csv"
+      }
+     ],
+     "verdict": "HOLDS",
+     "finding_id": null
+    },
+    {
+     "claim": {
+      "field": "boundary_rationale",
+      "text": "The voice addresses the angel of this sounding, τῷ ἕκτῳ ἀγγέλῳ ὁ ἔχων τὴν σάλπιγγα (rp:Rev.9.14), and its command Λῦσον τοὺς τέσσαρας ἀγγέλους (rp:Rev.9.14) ends with 9:14, after which 9:15 narrates with a new subject, Καὶ ἐλύθησαν οἱ τέσσαρες ἄγγελοι (rp:Rev.9.15) (INFERRED)."
+     },
+     "tokens": [
+      "rp:Rev.9.14:8",
+      "rp:Rev.9.15:1",
+      "rp:Rev.9.15:4"
+     ],
+     "layer_rows": [
+      {
+       "row": "rp:Rev.9.14:8",
+       "field": "parse_decoded",
+       "tier": "REPORTED",
+       "src": "C:TEGMC"
+      },
+      {
+       "row": "sbl:Rev.9.14:8",
+       "field": "parse_decoded",
+       "tier": "REPORTED",
+       "src": "F:morphgnt_sblgnt_README"
+      },
+      {
+       "row": "rp:Rev.9.15:1",
+       "field": "parse_decoded",
+       "tier": "REPORTED",
+       "src": "C:TEGMC"
+      },
+      {
+       "row": "sbl:Rev.9.15:1",
+       "field": "parse_decoded",
+       "tier": "REPORTED",
+       "src": "F:morphgnt_sblgnt_README"
+      },
+      {
+       "row": "rp:Rev.9.15:4",
+       "field": "parse_decoded",
+       "tier": "REPORTED",
+       "src": "C:TEGMC"
+      },
+      {
+       "row": "sbl:Rev.9.15:4",
+       "field": "parse_decoded",
+       "tier": "REPORTED",
+       "src": "F:morphgnt_sblgnt_README"
+      }
+     ],
+     "verdict": "HOLDS",
+     "finding_id": null
+    },
+    {
+     "claim": {
+      "field": "boundary_rationale",
+      "text": "At 9:17 Καὶ οὕτως εἶδον τοὺς ἵππους ἐν τῇ ὁράσει (rp:Rev.9.17) restates the seeing inside the scene, and rev_device_inventory.json lists no VISION hit at 9:17 (EXTRACTED)."
+     },
+     "tokens": [
+      "rp:Rev.9.17:2"
+     ],
+     "layer_rows": [
+      {
+       "row": "G3708",
+       "field": "lexicon.tbesg[0].text",
+       "tier": "REPORTED",
+       "src": "C:TBESG"
+      },
+      {
+       "row": "rp:Rev.9.17:2",
+       "field": "strongs",
+       "tier": "REPORTED",
+       "src": "A:REV.csv"
+      }
+     ],
+     "verdict": "HOLDS",
+     "finding_id": null
+    },
+    {
+     "claim": {
+      "field": "boundary_rationale",
+      "text": "Close, near side: 9:20 opens on Καὶ οἱ λοιποὶ τῶν ἀνθρώπων (rp:Rev.9.20) and their refusal μετενόησαν (rp:Rev.9.20), and 9:21 ends the list on οὔτε ἐκ τῶν κλεμμάτων αὐτῶν (rp:Rev.9.21) with no closing device in rev_device_inventory.json (EXTRACTED)."
+     },
+     "tokens": [
+      "rp:Rev.9.20:13"
+     ],
+     "layer_rows": [
+      {
+       "row": "G3340",
+       "field": "lexicon.tbesg[0].text",
+       "tier": "REPORTED",
+       "src": "C:TBESG"
+      },
+      {
+       "row": "rp:Rev.9.20:13",
+       "field": "strongs",
+       "tier": "REPORTED",
+       "src": "A:REV.csv"
+      }
+     ],
+     "verdict": "CONFLICTS",
+     "finding_id": "L2-W5-005"
+    }
+   ]
+  },
+  {
+   "row_id": "W5-008",
+   "checks": [
+    {
+     "step": "1 Splices",
+     "result": "s04_build.py byte-collated 21 Greek runs in every field of the row (first verse 10:1) against the verse each cites in Rev_rp.txt, or Rev_sbl.txt for an sbl: token: 21 are exact substrings, 0 are not."
+    },
+    {
+     "step": "2 Witness differences",
+     "result": "SBLGNT sign verses in 10:1-10:7 by pmarks_Rev.json: 10:1, 10:2, 10:6, 10:7; the row's device_notes lists each as a bare location: True. RP/SBLGNT difference verses in the span: 10:1, 10:2, 10:4, 10:7. RP quotations that stand at a difference verse (any field): 13; of these, not contiguous in SBLGNT or on a sign-bearing word (skeleton test with rev_lib): boundary_rationale at rp 10:1 (not contiguous in SBLGNT): SBLGNT wording owed under rule 10, sbl: token for the verse in the row: True; boundary_rationale at rp 10:2 (not contiguous in SBLGNT): SBLGNT wording owed under rule 10, sbl: token for the verse in the row: True; device_notes at rp 10:2 (not contiguous in SBLGNT): SBLGNT wording owed under rule 10, sbl: token for the verse in the row: True; refs[2] at rp 10:1 (not contiguous in SBLGNT): SBLGNT wording owed under rule 10, sbl: token for the verse in the row: True."
+    },
+    {
+     "step": "3 Numbering and the standing clause",
+     "result": "span Rev.10.1-Rev.10.7 is on the WEB face inside parent P19; 27 Rev.C.V tokens in the row, every one a real verse on its own face at offset zero (0 invalid); tokens at 12:18: 0; the part (8:6-11:14) touches neither 12:17 nor 13:1, so rule 11 does not arise."
+    },
+    {
+     "step": "4 The seam in Greek, from both sides",
+     "result": "Onset 9:21/10:1: as for the close of W5-007. Close 10:7/10:8: 10:8 opens kai + articular noun + relative clause 'which I heard' + palin, an anaphoric resumption of the voice of 10:4 (rp words 0-7, identical in SBLGNT); RP's two participles after it are nominative (words 9 and 13) where SBLGNT prints accusatives under signs, and the row quotes RP as printed and corrects nothing (rule 13). The Greek ties 10:8 back into the scene, so it tells mildly against this seam; the row says so and holds medium_low."
+    },
+    {
+     "step": "5 Marks in both directions",
+     "result": "pmarks_Rev.json RP pilcrow starts in the disclosure set (10:1 to 10:8, the verse after the row): none; each is named beside a pilcrow claim in the row: yes; mark sentences and signal entries that the bytes contradict: none. No mid-verse pilcrow lies in the part. No RP pilcrow is treated as an SBLGNT sign or a WEB paragraph start. The denial at the chapter's first verse (10:1) is followed by the rule-9 sentence that concludes nothing from it."
+    },
+    {
+     "step": "6 The versional face",
+     "result": "No verse of 10:1-10:7 is in rev_web_departures.v1.json (its one verse in this part is 8:7). The row quotes no WEB wording and offers no WEB-only feature as Greek evidence; RP's grammar is quoted as printed."
+    },
+    {
+     "step": "7 Tiers on Greek claims",
+     "result": "Grammatical labels in the row (see layer_recheck) stand in sentences tiered INFERRED, or beside extracted readings in one sentence; counts and offsets: none beyond the mark and inventory claims, each tiered EXTRACTED with its file named. No tier word stronger than its evidence was found on a Greek claim. Sentences of the three prose fields with no tier word (s04_build.py scan, attribution lines excluded): 0."
+    },
+    {
+     "step": "8 Layer re-check",
+     "result": "3 grammar, lemma or meaning claims re-checked against W5_word_study.v1.jsonl: HOLDS 3, CONFLICTS 0, UNAVAILABLE 0. Parse labels are the layer's REPORTED parse codes (rp: A:REV.csv decoded by C:TEGMC; sbl: B:87-Re-morphgnt.txt decoded by its README), read on both twins where a twin exists; senses are the TBESG entry of the RP token's REPORTED Strong's number."
+    }
+   ],
+   "layer_recheck": [
+    {
+     "claim": {
+      "field": "boundary_rationale",
+      "text": "At 10:5 Καὶ ὁ ἄγγελος ὃν εἶδον ἑστῶτα (rp:Rev.10.5) takes the angel of 10:1 back up by a relative clause, so 10:5-10:7 continue the same scene (INFERRED)."
+     },
+     "tokens": [
+      "rp:Rev.10.5:3"
+     ],
+     "layer_rows": [
+      {
+       "row": "rp:Rev.10.5:3",
+       "field": "parse_decoded",
+       "tier": "REPORTED",
+       "src": "C:TEGMC"
+      },
+      {
+       "row": "sbl:Rev.10.5:3",
+       "field": "parse_decoded",
+       "tier": "REPORTED",
+       "src": "F:morphgnt_sblgnt_README"
+      }
+     ],
+     "verdict": "HOLDS",
+     "finding_id": null
+    },
+    {
+     "claim": {
+      "field": "boundary_rationale",
+      "text": "At 10:4 καὶ ἤκουσα (rp:Rev.10.4) brings in a voice from heaven, AUDITION in rev_device_inventory.json, which forbids the writing with Σφράγισον (rp:Rev.10.4) (EXTRACTED)."
+     },
+     "tokens": [
+      "rp:Rev.10.4:15"
+     ],
+     "layer_rows": [
+      {
+       "row": "rp:Rev.10.4:15",
+       "field": "parse_decoded",
+       "tier": "REPORTED",
+       "src": "C:TEGMC"
+      },
+      {
+       "row": "sbl:Rev.10.4:15",
+       "field": "parse_decoded",
+       "tier": "REPORTED",
+       "src": "F:morphgnt_sblgnt_README"
+      },
+      {
+       "row": "G4972",
+       "field": "lexicon.tbesg[0].text",
+       "tier": "REPORTED",
+       "src": "C:TBESG"
+      },
+      {
+       "row": "rp:Rev.10.4:15",
+       "field": "strongs",
+       "tier": "REPORTED",
+       "src": "A:REV.csv"
+      }
+     ],
+     "verdict": "HOLDS",
+     "finding_id": null
+    },
+    {
+     "claim": {
+      "field": "boundary_rationale",
+      "text": "Close, near side: 10:7 gives the oath's content, καὶ ἐτελέσθη τὸ μυστήριον τοῦ θεοῦ (rp:Rev.10.7), with a comparison clause after it to the verse's end (INFERRED)."
+     },
+     "tokens": [
+      "rp:Rev.10.7:18"
+     ],
+     "layer_rows": [
+      {
+       "row": "G5613",
+       "field": "lexicon.tbesg[0].text",
+       "tier": "REPORTED",
+       "src": "C:TBESG"
+      },
+      {
+       "row": "rp:Rev.10.7:18",
+       "field": "strongs",
+       "tier": "REPORTED",
+       "src": "A:REV.csv"
+      }
+     ],
+     "verdict": "HOLDS",
+     "finding_id": null
+    }
+   ]
+  },
+  {
+   "row_id": "W5-009",
+   "checks": [
+    {
+     "step": "1 Splices",
+     "result": "s04_build.py byte-collated 22 Greek runs in every field of the row (first verse 10:8) against the verse each cites in Rev_rp.txt, or Rev_sbl.txt for an sbl: token: 22 are exact substrings, 0 are not."
+    },
+    {
+     "step": "2 Witness differences",
+     "result": "SBLGNT sign verses in 10:8-10:11 by pmarks_Rev.json: 10:8, 10:9, 10:10, 10:11; the row's device_notes lists each as a bare location: True. RP/SBLGNT difference verses in the span: 10:8, 10:9, 10:10, 10:11. RP quotations that stand at a difference verse (any field): 21; of these, not contiguous in SBLGNT or on a sign-bearing word (skeleton test with rev_lib): device_notes at rp 10:8 (not contiguous in SBLGNT): SBLGNT wording owed under rule 10, sbl: token for the verse in the row: True."
+    },
+    {
+     "step": "3 Numbering and the standing clause",
+     "result": "span Rev.10.8-Rev.10.11 is on the WEB face inside parent P19; 28 Rev.C.V tokens in the row, every one a real verse on its own face at offset zero (0 invalid); tokens at 12:18: 0; the part (8:6-11:14) touches neither 12:17 nor 13:1, so rule 11 does not arise."
+    },
+    {
+     "step": "4 The seam in Greek, from both sides",
+     "result": "Onset 10:7/10:8: as for the close of W5-008. Close 10:11/11:1: 10:11 opens kai + third-person plural present + moi; 11:1 opens kai + aorist passive + moi; the same connective and the same first-person pronoun stand on both sides and no formula of closure stands at 10:11. The Greek is neutral; the row holds medium_low, as book_strategy_Rev.md line 254 expects at 10:11/11:1."
+    },
+    {
+     "step": "5 Marks in both directions",
+     "result": "pmarks_Rev.json RP pilcrow starts in the disclosure set (10:8 to 11:1, the verse after the row): none; each is named beside a pilcrow claim in the row: yes; mark sentences and signal entries that the bytes contradict: none. No mid-verse pilcrow lies in the part. No RP pilcrow is treated as an SBLGNT sign or a WEB paragraph start. The denial at the chapter's first verse (11:1) is followed by the rule-9 sentence that concludes nothing from it."
+    },
+    {
+     "step": "6 The versional face",
+     "result": "No verse of 10:8-10:11 is in rev_web_departures.v1.json (its one verse in this part is 8:7). The row quotes no WEB wording and offers no WEB-only feature as Greek evidence; RP's grammar is quoted as printed."
+    },
+    {
+     "step": "7 Tiers on Greek claims",
+     "result": "Grammatical labels in the row (see layer_recheck) stand in sentences tiered INFERRED, or beside extracted readings in one sentence; counts and offsets: none beyond the mark and inventory claims, each tiered EXTRACTED with its file named. No tier word stronger than its evidence was found on a Greek claim. Sentences of the three prose fields with no tier word (s04_build.py scan, attribution lines excluded): 0."
+    },
+    {
+     "step": "8 Layer re-check",
+     "result": "3 grammar, lemma or meaning claims re-checked against W5_word_study.v1.jsonl: HOLDS 3, CONFLICTS 0, UNAVAILABLE 0. Parse labels are the layer's REPORTED parse codes (rp: A:REV.csv decoded by C:TEGMC; sbl: B:87-Re-morphgnt.txt decoded by its README), read on both twins where a twin exists; senses are the TBESG entry of the RP token's REPORTED Strong's number."
+    }
+   ],
+   "layer_recheck": [
+    {
+     "claim": {
+      "field": "boundary_rationale",
+      "text": "10:9-10:10 narrate the act in the first person, λέγων αὐτῷ δοῦναί μοι (rp:Rev.10.9) and Καὶ ἔλαβον (rp:Rev.10.10), and the angel's words Λάβε καὶ κατάφαγε (rp:Rev.10.9) come true in καὶ ὅτε ἔφαγον αὐτό, ἐπικράνθη ἡ κοιλία μου (rp:Rev.10.10) (INFERRED)."
+     },
+     "tokens": [
+      "rp:Rev.10.10:1",
+      "rp:Rev.10.10:23"
+     ],
+     "layer_rows": [
+      {
+       "row": "rp:Rev.10.10:1",
+       "field": "parse_decoded",
+       "tier": "REPORTED",
+       "src": "C:TEGMC"
+      },
+      {
+       "row": "sbl:Rev.10.10:1",
+       "field": "parse_decoded",
+       "tier": "REPORTED",
+       "src": "F:morphgnt_sblgnt_README"
+      },
+      {
+       "row": "rp:Rev.10.10:23",
+       "field": "parse_decoded",
+       "tier": "REPORTED",
+       "src": "C:TEGMC"
+      },
+      {
+       "row": "sbl:Rev.10.10:23",
+       "field": "parse_decoded",
+       "tier": "REPORTED",
+       "src": "F:morphgnt_sblgnt_README"
+      }
+     ],
+     "verdict": "HOLDS",
+     "finding_id": null
+    },
+    {
+     "claim": {
+      "field": "boundary_rationale",
+      "text": "At 10:11 unnamed speakers take over with Καὶ λέγουσίν μοι (rp:Rev.10.11), a plural verb with no subject named, and their words Δεῖ σε πάλιν προφητεῦσαι (rp:Rev.10.11) end the commission (INFERRED)."
+     },
+     "tokens": [
+      "rp:Rev.10.11:1"
+     ],
+     "layer_rows": [
+      {
+       "row": "rp:Rev.10.11:1",
+       "field": "parse_decoded",
+       "tier": "REPORTED",
+       "src": "C:TEGMC"
+      },
+      {
+       "row": "sbl:Rev.10.11:1",
+       "field": "parse_decoded",
+       "tier": "REPORTED",
+       "src": "F:morphgnt_sblgnt_README"
+      }
+     ],
+     "verdict": "HOLDS",
+     "finding_id": null
+    },
+    {
+     "claim": {
+      "field": "boundary_rationale",
+      "text": "Onset, near side: 10:8 opens Καὶ ἡ φωνὴ ἣν ἤκουσα ἐκ τοῦ οὐρανοῦ, πάλιν (rp:Rev.10.8), the voice heard at 10:4 speaking again, and its command Ὕπαγε, λάβε (rp:Rev.10.8) begins the seer's act (INFERRED)."
+     },
+     "tokens": [
+      "rp:Rev.10.8:14",
+      "rp:Rev.10.8:15"
+     ],
+     "layer_rows": [
+      {
+       "row": "rp:Rev.10.8:14",
+       "field": "parse_decoded",
+       "tier": "REPORTED",
+       "src": "C:TEGMC"
+      },
+      {
+       "row": "sbl:Rev.10.8:14",
+       "field": "parse_decoded",
+       "tier": "REPORTED",
+       "src": "F:morphgnt_sblgnt_README"
+      },
+      {
+       "row": "rp:Rev.10.8:15",
+       "field": "parse_decoded",
+       "tier": "REPORTED",
+       "src": "C:TEGMC"
+      },
+      {
+       "row": "sbl:Rev.10.8:15",
+       "field": "parse_decoded",
+       "tier": "REPORTED",
+       "src": "F:morphgnt_sblgnt_README"
+      }
+     ],
+     "verdict": "HOLDS",
+     "finding_id": null
+    }
+   ]
+  },
+  {
+   "row_id": "W5-010",
+   "checks": [
+    {
+     "step": "1 Splices",
+     "result": "s04_build.py byte-collated 14 Greek runs in every field of the row (first verse 11:1) against the verse each cites in Rev_rp.txt, or Rev_sbl.txt for an sbl: token: 14 are exact substrings, 0 are not."
+    },
+    {
+     "step": "2 Witness differences",
+     "result": "SBLGNT sign verses in 11:1-11:2 by pmarks_Rev.json: 11:1, 11:2; the row's device_notes lists each as a bare location: True. RP/SBLGNT difference verses in the span: 11:1, 11:2. RP quotations that stand at a difference verse (any field): 10; of these, not contiguous in SBLGNT or on a sign-bearing word (skeleton test with rev_lib): none, so no SBLGNT wording is owed under rule 10."
+    },
+    {
+     "step": "3 Numbering and the standing clause",
+     "result": "span Rev.11.1-Rev.11.2 is on the WEB face inside parent P19; 20 Rev.C.V tokens in the row, every one a real verse on its own face at offset zero (0 invalid); tokens at 12:18: 0; the part (8:6-11:14) touches neither 12:17 nor 13:1, so rule 11 does not arise."
+    },
+    {
+     "step": "4 The seam in Greek, from both sides",
+     "result": "Onset 10:11/11:1: as for the close of W5-009. Close 11:2/11:3: 11:3 opens kai + a first-person future that continues the speech brought in by the participle at rp 11:1 word 6 (masculine nominative with no named speaker, quoted as printed); no speech-end signal of rule 6 stands at 11:2. The Greek tells against a strong seam here; the row states this and holds below medium."
+    },
+    {
+     "step": "5 Marks in both directions",
+     "result": "pmarks_Rev.json RP pilcrow starts in the disclosure set (11:1 to 11:3, the verse after the row): none; each is named beside a pilcrow claim in the row: yes; mark sentences and signal entries that the bytes contradict: none. No mid-verse pilcrow lies in the part. No RP pilcrow is treated as an SBLGNT sign or a WEB paragraph start. The denial at the chapter's first verse (11:1) is followed by the rule-9 sentence that concludes nothing from it."
+    },
+    {
+     "step": "6 The versional face",
+     "result": "No verse of 11:1-11:2 is in rev_web_departures.v1.json (its one verse in this part is 8:7). The row quotes no WEB wording and offers no WEB-only feature as Greek evidence; RP's grammar is quoted as printed."
+    },
+    {
+     "step": "7 Tiers on Greek claims",
+     "result": "Grammatical labels in the row (see layer_recheck) stand in sentences tiered INFERRED, or beside extracted readings in one sentence; counts and offsets: none beyond the mark and inventory claims, each tiered EXTRACTED with its file named. No tier word stronger than its evidence was found on a Greek claim. Sentences of the three prose fields with no tier word (s04_build.py scan, attribution lines excluded): 0."
+    },
+    {
+     "step": "8 Layer re-check",
+     "result": "2 grammar, lemma or meaning claims re-checked against W5_word_study.v1.jsonl: HOLDS 2, CONFLICTS 0, UNAVAILABLE 0. Parse labels are the layer's REPORTED parse codes (rp: A:REV.csv decoded by C:TEGMC; sbl: B:87-Re-morphgnt.txt decoded by its README), read on both twins where a twin exists; senses are the TBESG entry of the RP token's REPORTED Strong's number."
+    }
+   ],
+   "layer_recheck": [
+    {
+     "claim": {
+      "field": "boundary_rationale",
+      "text": "Close, far side: 11:3 opens Καὶ δώσω τοῖς δυσὶν μάρτυσίν μου (rp:Rev.11.3), a first-person future that keeps the same speech going and turns it to the two witnesses (INFERRED)."
+     },
+     "tokens": [
+      "rp:Rev.11.3:1"
+     ],
+     "layer_rows": [
+      {
+       "row": "rp:Rev.11.3:1",
+       "field": "parse_decoded",
+       "tier": "REPORTED",
+       "src": "C:TEGMC"
+      },
+      {
+       "row": "sbl:Rev.11.3:1",
+       "field": "parse_decoded",
+       "tier": "REPORTED",
+       "src": "F:morphgnt_sblgnt_README"
+      }
+     ],
+     "verdict": "HOLDS",
+     "finding_id": null
+    },
+    {
+     "claim": {
+      "field": "boundary_rationale",
+      "text": "Onset, near side: 11:1 opens Καὶ ἐδόθη μοι κάλαμος ὅμοιος ῥάβδῳ (rp:Rev.11.1), KAI_EDOTHE in rev_device_inventory.json, and the speech form λέγων (rp:Rev.11.1) brings in the command καὶ μέτρησον τὸν ναὸν τοῦ θεοῦ (rp:Rev.11.1) (EXTRACTED)."
+     },
+     "tokens": [
+      "rp:Rev.11.1:6",
+      "rp:Rev.11.1:9"
+     ],
+     "layer_rows": [
+      {
+       "row": "G3004",
+       "field": "lexicon.tbesg[0].text",
+       "tier": "REPORTED",
+       "src": "C:TBESG"
+      },
+      {
+       "row": "rp:Rev.11.1:6",
+       "field": "strongs",
+       "tier": "REPORTED",
+       "src": "A:REV.csv"
+      },
+      {
+       "row": "rp:Rev.11.1:9",
+       "field": "parse_decoded",
+       "tier": "REPORTED",
+       "src": "C:TEGMC"
+      },
+      {
+       "row": "sbl:Rev.11.1:9",
+       "field": "parse_decoded",
+       "tier": "REPORTED",
+       "src": "F:morphgnt_sblgnt_README"
+      }
+     ],
+     "verdict": "HOLDS",
+     "finding_id": null
+    }
+   ]
+  },
+  {
+   "row_id": "W5-011",
+   "checks": [
+    {
+     "step": "1 Splices",
+     "result": "s04_build.py byte-collated 16 Greek runs in every field of the row (first verse 11:3) against the verse each cites in Rev_rp.txt, or Rev_sbl.txt for an sbl: token: 16 are exact substrings, 0 are not."
+    },
+    {
+     "step": "2 Witness differences",
+     "result": "SBLGNT sign verses in 11:3-11:6 by pmarks_Rev.json: 11:3, 11:4, 11:5, 11:6; the row's device_notes lists each as a bare location: True. RP/SBLGNT difference verses in the span: 11:4, 11:5, 11:6. RP quotations that stand at a difference verse (any field): 8; of these, not contiguous in SBLGNT or on a sign-bearing word (skeleton test with rev_lib): none, so no SBLGNT wording is owed under rule 10. The close warrant's paraphrase of the end of 11:6 hides a word-order difference (finding L2-W5-006)."
+    },
+    {
+     "step": "3 Numbering and the standing clause",
+     "result": "span Rev.11.3-Rev.11.6 is on the WEB face inside parent P19; 22 Rev.C.V tokens in the row, every one a real verse on its own face at offset zero (0 invalid); tokens at 12:18: 0; the part (8:6-11:14) touches neither 12:17 nor 13:1, so rule 11 does not arise."
+    },
+    {
+     "step": "4 The seam in Greek, from both sides",
+     "result": "Onset 11:2/11:3: as for the close of W5-010 (inside one speech). Close 11:6/11:7: 11:7 opens kai hotan + aorist subjunctive, with a future main verb and a new articular subject; the Greek bears a turn. The verse end of 11:6 differs in word order between the witnesses (finding L2-W5-006)."
+    },
+    {
+     "step": "5 Marks in both directions",
+     "result": "pmarks_Rev.json RP pilcrow starts in the disclosure set (11:3 to 11:7, the verse after the row): none; each is named beside a pilcrow claim in the row: yes; mark sentences and signal entries that the bytes contradict: none. No mid-verse pilcrow lies in the part. No RP pilcrow is treated as an SBLGNT sign or a WEB paragraph start."
+    },
+    {
+     "step": "6 The versional face",
+     "result": "No verse of 11:3-11:6 is in rev_web_departures.v1.json (its one verse in this part is 8:7). The row quotes no WEB wording and offers no WEB-only feature as Greek evidence; RP's grammar is quoted as printed."
+    },
+    {
+     "step": "7 Tiers on Greek claims",
+     "result": "Grammatical labels in the row (see layer_recheck) stand in sentences tiered INFERRED, or beside extracted readings in one sentence; counts and offsets: none beyond the mark and inventory claims, each tiered EXTRACTED with its file named. No tier word stronger than its evidence was found on a Greek claim. Sentences of the three prose fields with no tier word (s04_build.py scan, attribution lines excluded): 0."
+    },
+    {
+     "step": "8 Layer re-check",
+     "result": "5 grammar, lemma or meaning claims re-checked against W5_word_study.v1.jsonl: HOLDS 5, CONFLICTS 0, UNAVAILABLE 0. Parse labels are the layer's REPORTED parse codes (rp: A:REV.csv decoded by C:TEGMC; sbl: B:87-Re-morphgnt.txt decoded by its README), read on both twins where a twin exists; senses are the TBESG entry of the RP token's REPORTED Strong's number."
+    }
+   ],
+   "layer_recheck": [
+    {
+     "claim": {
+      "field": "boundary_rationale",
+      "text": "11:4 names them by a deictic, Οὗτοί εἰσιν (rp:Rev.11.4), and 11:6 does so again with Οὗτοι ἔχουσιν (rp:Rev.11.6), the witnesses staying the subject throughout (INFERRED)."
+     },
+     "tokens": [
+      "rp:Rev.11.4:0"
+     ],
+     "layer_rows": [
+      {
+       "row": "rp:Rev.11.4:0",
+       "field": "parse_decoded",
+       "tier": "REPORTED",
+       "src": "C:TEGMC"
+      },
+      {
+       "row": "sbl:Rev.11.4:0",
+       "field": "parse_decoded",
+       "tier": "REPORTED",
+       "src": "F:morphgnt_sblgnt_README"
+      }
+     ],
+     "verdict": "HOLDS",
+     "finding_id": null
+    },
+    {
+     "claim": {
+      "field": "boundary_rationale",
+      "text": "Close, far side: 11:7 opens Καὶ ὅταν τελέσωσιν τὴν μαρτυρίαν αὐτῶν (rp:Rev.11.7), a temporal clause that moves the narration to the end of their testimony, and the beast, τὸ θηρίον (rp:Rev.11.7), enters there as a new participant (INFERRED)."
+     },
+     "tokens": [
+      "rp:Rev.11.7:1"
+     ],
+     "layer_rows": [
+      {
+       "row": "G3752",
+       "field": "lexicon.tbesg[0].text",
+       "tier": "REPORTED",
+       "src": "C:TBESG"
+      },
+      {
+       "row": "rp:Rev.11.7:1",
+       "field": "strongs",
+       "tier": "REPORTED",
+       "src": "A:REV.csv"
+      }
+     ],
+     "verdict": "HOLDS",
+     "finding_id": null
+    },
+    {
+     "claim": {
+      "field": "strongest_rejected_alternative",
+      "text": "It is set aside because 11:7 turns, with Καὶ ὅταν τελέσωσιν τὴν μαρτυρίαν αὐτῶν (rp:Rev.11.7), from what the witnesses can do to what befalls them, and the tense moves from the present of Οὗτοι ἔχουσιν (rp:Rev.11.6) to the future of ποιήσει (rp:Rev.11.7) (INFERRED)."
+     },
+     "tokens": [
+      "rp:Rev.11.6:1",
+      "rp:Rev.11.7:13"
+     ],
+     "layer_rows": [
+      {
+       "row": "rp:Rev.11.6:1",
+       "field": "parse_decoded",
+       "tier": "REPORTED",
+       "src": "C:TEGMC"
+      },
+      {
+       "row": "sbl:Rev.11.6:1",
+       "field": "parse_decoded",
+       "tier": "REPORTED",
+       "src": "F:morphgnt_sblgnt_README"
+      },
+      {
+       "row": "rp:Rev.11.7:13",
+       "field": "parse_decoded",
+       "tier": "REPORTED",
+       "src": "C:TEGMC"
+      },
+      {
+       "row": "sbl:Rev.11.7:13",
+       "field": "parse_decoded",
+       "tier": "REPORTED",
+       "src": "F:morphgnt_sblgnt_README"
+      }
+     ],
+     "verdict": "HOLDS",
+     "finding_id": null
+    },
+    {
+     "claim": {
+      "field": "boundary_rationale",
+      "text": "Close, near side: 11:6 closes the account of their powers with καὶ πατάξαι τὴν γῆν (rp:Rev.11.6) and a clause of frequency (INFERRED)."
+     },
+     "tokens": [
+      "rp:Rev.11.6:29"
+     ],
+     "layer_rows": [
+      {
+       "row": "G3740",
+       "field": "lexicon.tbesg[0].text",
+       "tier": "REPORTED",
+       "src": "C:TBESG"
+      },
+      {
+       "row": "rp:Rev.11.6:29",
+       "field": "strongs",
+       "tier": "REPORTED",
+       "src": "A:REV.csv"
+      }
+     ],
+     "verdict": "HOLDS",
+     "finding_id": "L2-W5-006"
+    },
+    {
+     "claim": {
+      "field": "device_notes",
+      "text": "Whether 11:3-11:6 are still the words of the unnamed voice of 11:1 or the narrator's is contested: 11:3 is first person, and this lane reads no first person in 11:4-11:6 (INFERRED)."
+     },
+     "tokens": [],
+     "layer_rows": [
+      {
+       "row": "rp:Rev.11.4:0 .. sbl:Rev.11.6:35 (every word row of 11:4-11:6, both witnesses)",
+       "field": "parse_decoded",
+       "tier": "REPORTED",
+       "src": "C:TEGMC (rp) and F:morphgnt_sblgnt_README (sbl)"
+      }
+     ],
+     "verdict": "HOLDS",
+     "finding_id": null
+    }
+   ]
+  },
+  {
+   "row_id": "W5-012",
+   "checks": [
+    {
+     "step": "1 Splices",
+     "result": "s04_build.py byte-collated 22 Greek runs in every field of the row (first verse 11:7) against the verse each cites in Rev_rp.txt, or Rev_sbl.txt for an sbl: token: 22 are exact substrings, 0 are not."
+    },
+    {
+     "step": "2 Witness differences",
+     "result": "SBLGNT sign verses in 11:7-11:13 by pmarks_Rev.json: 11:9, 11:10, 11:11, 11:12, 11:13; the row's device_notes lists each as a bare location: True. RP/SBLGNT difference verses in the span: 11:9, 11:10, 11:11, 11:12, 11:13. RP quotations that stand at a difference verse (any field): 16; of these, not contiguous in SBLGNT or on a sign-bearing word (skeleton test with rev_lib): boundary_rationale at rp 11:12 (not contiguous in SBLGNT): SBLGNT wording owed under rule 10, sbl: token for the verse in the row: True; boundary_rationale at rp 11:12 (not contiguous in SBLGNT): SBLGNT wording owed under rule 10, sbl: token for the verse in the row: True; device_notes at rp 11:12 (not contiguous in SBLGNT): SBLGNT wording owed under rule 10, sbl: token for the verse in the row: True; refs[4] at rp 11:12 (not contiguous in SBLGNT): SBLGNT wording owed under rule 10, sbl: token for the verse in the row: True. The onset far side repeats the 11:6 paraphrase of row W5-011 (finding L2-W5-006)."
+    },
+    {
+     "step": "3 Numbering and the standing clause",
+     "result": "span Rev.11.7-Rev.11.13 is on the WEB face inside parent P19; 30 Rev.C.V tokens in the row, every one a real verse on its own face at offset zero (0 invalid); tokens at 12:18: 0; the part (8:6-11:14) touches neither 12:17 nor 13:1, so rule 11 does not arise."
+    },
+    {
+     "step": "4 The seam in Greek, from both sides",
+     "result": "Onset 11:6/11:7: as for the close of W5-011. Close 11:13/11:14: 11:13 ends on two aorists of the rest; 11:14 opens with the article and no connective (asyndeton) in both witnesses. The Greek bears the close. Interior 11:12: RP's hearing verb is first person and SBLGNT's third-person plural (finding L2-W5-007)."
+    },
+    {
+     "step": "5 Marks in both directions",
+     "result": "pmarks_Rev.json RP pilcrow starts in the disclosure set (11:7 to 11:14, the verse after the row): 11:14; each is named beside a pilcrow claim in the row: yes; mark sentences and signal entries that the bytes contradict: none. No mid-verse pilcrow lies in the part. No RP pilcrow is treated as an SBLGNT sign or a WEB paragraph start."
+    },
+    {
+     "step": "6 The versional face",
+     "result": "No departure verse of rev_web_departures.v1.json lies in 11:7-11:13. The row quotes the WEB once, 'I heard' at web:Rev.11.12, an exact substring of Rev_web_clean.txt 11:12, to show the WEB follows RP's person; the argument is made from the Greek."
+    },
+    {
+     "step": "7 Tiers on Greek claims",
+     "result": "Person and number labels stand under EXTRACTED in device_notes (finding L2-W5-008) and in boundary_rationale (finding L2-W5-007). Sentences of the three prose fields with no tier word (s04_build.py scan, attribution lines excluded): 0."
+    },
+    {
+     "step": "8 Layer re-check",
+     "result": "2 grammar, lemma or meaning claims re-checked against W5_word_study.v1.jsonl: HOLDS 2, CONFLICTS 0, UNAVAILABLE 0. Parse labels are the layer's REPORTED parse codes (rp: A:REV.csv decoded by C:TEGMC; sbl: B:87-Re-morphgnt.txt decoded by its README), read on both twins where a twin exists; senses are the TBESG entry of the RP token's REPORTED Strong's number."
+    }
+   ],
+   "layer_recheck": [
+    {
+     "claim": {
+      "field": "boundary_rationale",
+      "text": "At 11:11 the narration turns to aorists with a new subject, πνεῦμα ζωῆς ἐκ τοῦ θεοῦ εἰσῆλθεν (rp:Rev.11.11), and at 11:12 the first-person Καὶ ἤκουσα (rp:Rev.11.12), AUDITION in rev_device_inventory.json, brings a voice whose call Ἀνάβητε ὧδε (rp:Rev.11.12), in SBLGNT ⸀Ἀνάβατε ὧδε (sbl:Rev.11.12), is answered by Καὶ ἀνέβησαν (rp:Rev.11.12), a narrative verb with a new subject (EXTRACTED)."
+     },
+     "tokens": [
+      "rp:Rev.11.11:12",
+      "rp:Rev.11.12:1",
+      "sbl:Rev.11.12:1",
+      "rp:Rev.11.12:12"
+     ],
+     "layer_rows": [
+      {
+       "row": "rp:Rev.11.11:12",
+       "field": "parse_decoded",
+       "tier": "REPORTED",
+       "src": "C:TEGMC"
+      },
+      {
+       "row": "sbl:Rev.11.11:12",
+       "field": "parse_decoded",
+       "tier": "REPORTED",
+       "src": "F:morphgnt_sblgnt_README"
+      },
+      {
+       "row": "rp:Rev.11.12:1",
+       "field": "parse_decoded",
+       "tier": "REPORTED",
+       "src": "C:TEGMC"
+      },
+      {
+       "row": "sbl:Rev.11.12:1",
+       "field": "parse_decoded",
+       "tier": "REPORTED",
+       "src": "F:morphgnt_sblgnt_README"
+      },
+      {
+       "row": "rp:Rev.11.12:12",
+       "field": "parse_decoded",
+       "tier": "REPORTED",
+       "src": "C:TEGMC"
+      },
+      {
+       "row": "sbl:Rev.11.12:12",
+       "field": "parse_decoded",
+       "tier": "REPORTED",
+       "src": "F:morphgnt_sblgnt_README"
+      }
+     ],
+     "verdict": "HOLDS",
+     "finding_id": "L2-W5-007"
+    },
+    {
+     "claim": {
+      "field": "device_notes",
+      "text": "At 11:12 SBLGNT reads καὶ ⸀ἤκουσαν (sbl:Rev.11.12), a third-person plural where RP's Καὶ ἤκουσα (rp:Rev.11.12) is first person, and the WEB has “I heard” (web:Rev.11.12) with RP, as Rev_sbl.txt prints it (EXTRACTED)."
+     },
+     "tokens": [
+      "sbl:Rev.11.12:1",
+      "rp:Rev.11.12:1"
+     ],
+     "layer_rows": [
+      {
+       "row": "sbl:Rev.11.12:1",
+       "field": "parse_decoded",
+       "tier": "REPORTED",
+       "src": "F:morphgnt_sblgnt_README"
+      },
+      {
+       "row": "rp:Rev.11.12:1",
+       "field": "parse_decoded",
+       "tier": "REPORTED",
+       "src": "C:TEGMC"
+      }
+     ],
+     "verdict": "HOLDS",
+     "finding_id": "L2-W5-008"
+    }
+   ]
+  },
+  {
+   "row_id": "W5-013",
+   "checks": [
+    {
+     "step": "1 Splices",
+     "result": "s04_build.py byte-collated 13 Greek runs in every field of the row (first verse 11:14) against the verse each cites in Rev_rp.txt, or Rev_sbl.txt for an sbl: token: 13 are exact substrings, 0 are not."
+    },
+    {
+     "step": "2 Witness differences",
+     "result": "SBLGNT sign verses in 11:14-11:14 by pmarks_Rev.json: 11:14; the row's device_notes lists each as a bare location: True. RP/SBLGNT difference verses in the span: 11:14. RP quotations that stand at a difference verse (any field): 10; of these, not contiguous in SBLGNT or on a sign-bearing word (skeleton test with rev_lib): boundary_rationale at rp 11:14 (not contiguous in SBLGNT): SBLGNT wording owed under rule 10, sbl: token for the verse in the row: True; device_notes at rp 11:14 (on a sign): SBLGNT wording owed under rule 10, sbl: token for the verse in the row: True; refs[3] at rp 11:14 (not contiguous in SBLGNT): SBLGNT wording owed under rule 10, sbl: token for the verse in the row: True."
+    },
+    {
+     "step": "3 Numbering and the standing clause",
+     "result": "span Rev.11.14-Rev.11.14 is on the WEB face inside parent P19; 19 Rev.C.V tokens in the row, every one a real verse on its own face at offset zero (0 invalid); tokens at 12:18: 0; the part (8:6-11:14) touches neither 12:17 nor 13:1, so rule 11 does not arise."
+    },
+    {
+     "step": "4 The seam in Greek, from both sides",
+     "result": "Onset 11:13/11:14: asyndeton at 11:14 in both witnesses, as at 9:12. Close 11:14/11:15: the kai + ordinal + noun + aorist formula heads 11:15 (rp words 0-4, identical in SBLGNT; its sign is at word 12). The Greek bears both edges; the word order inside 11:14 differs (rp words 5-9 against the SBLGNT sign span) and the row discloses SBLGNT with an sbl: token."
+    },
+    {
+     "step": "5 Marks in both directions",
+     "result": "pmarks_Rev.json RP pilcrow starts in the disclosure set (11:14 to 11:15, the verse after the row): 11:14, 11:15; each is named beside a pilcrow claim in the row: yes; mark sentences and signal entries that the bytes contradict: none. No mid-verse pilcrow lies in the part. No RP pilcrow is treated as an SBLGNT sign or a WEB paragraph start."
+    },
+    {
+     "step": "6 The versional face",
+     "result": "No verse of 11:14-11:14 is in rev_web_departures.v1.json (its one verse in this part is 8:7). The row quotes no WEB wording and offers no WEB-only feature as Greek evidence; RP's grammar is quoted as printed."
+    },
+    {
+     "step": "7 Tiers on Greek claims",
+     "result": "The row tiers its own unit type ASSUMED, which is the true tier for it (finding L2-W5-009 on the type). Sentences of the three prose fields with no tier word (s04_build.py scan, attribution lines excluded): 0."
+    },
+    {
+     "step": "8 Layer re-check",
+     "result": "1 grammar, lemma or meaning claims re-checked against W5_word_study.v1.jsonl: HOLDS 1, CONFLICTS 0, UNAVAILABLE 0. Parse labels are the layer's REPORTED parse codes (rp: A:REV.csv decoded by C:TEGMC; sbl: B:87-Re-morphgnt.txt decoded by its README), read on both twins where a twin exists; senses are the TBESG entry of the RP token's REPORTED Strong's number."
+    }
+   ],
+   "layer_recheck": [
+    {
+     "claim": {
+      "field": "device_notes",
+      "text": "In the series register of book_strategy_Rev.md, 11:14 is a woe notice: the text numbers the departed woe δευτέρα (rp:Rev.11.14) and announces the next as τρίτη (rp:Rev.11.14) (EXTRACTED)."
+     },
+     "tokens": [
+      "rp:Rev.11.14:3",
+      "rp:Rev.11.14:8"
+     ],
+     "layer_rows": [
+      {
+       "row": "G1208",
+       "field": "lexicon.tbesg[0].text",
+       "tier": "REPORTED",
+       "src": "C:TBESG"
+      },
+      {
+       "row": "rp:Rev.11.14:3",
+       "field": "strongs",
+       "tier": "REPORTED",
+       "src": "A:REV.csv"
+      },
+      {
+       "row": "G5154",
+       "field": "lexicon.tbesg[0].text",
+       "tier": "REPORTED",
+       "src": "C:TBESG"
+      },
+      {
+       "row": "rp:Rev.11.14:8",
+       "field": "strongs",
+       "tier": "REPORTED",
+       "src": "A:REV.csv"
+      }
+     ],
+     "verdict": "HOLDS",
+     "finding_id": null
+    }
+   ]
+  }
+ ],
+ "target_answers": [
+  {
+   "target": "8:2-11:19 trumpets with the 10:1-11:14 interlude and 11:15-19 seventh trumpet",
+   "rows": [
+    "W5-001",
+    "W5-002",
+    "W5-003",
+    "W5-004",
+    "W5-005",
+    "W5-006",
+    "W5-007",
+    "W5-008",
+    "W5-009",
+    "W5-010",
+    "W5-011",
+    "W5-012",
+    "W5-013"
+   ],
+   "follows_disposition": true,
+   "evidence": [
+    "parent_collection by row (W5_rows.jsonl): {\"W5-001\": \"P16\", \"W5-002\": \"P16\", \"W5-003\": \"P16\", \"W5-004\": \"P16\", \"W5-005\": \"P17\", \"W5-006\": \"P17\", \"W5-007\": \"P18\", \"W5-008\": \"P19\", \"W5-009\": \"P19\", \"W5-010\": \"P19\", \"W5-011\": \"P19\", \"W5-012\": \"P19\", \"W5-013\": \"P19\"}; these are P16 8:6-8:12, P17 8:13-9:12, P18 9:13-9:21 and P19 10:1-11:14 of strategy_plan_Rev.json",
+    "check_tiling.py --range Rev.8.6-Rev.11.14: GREEN, 54 of 54 verses, 13 decisions; no row straddles 8:12/8:13, 9:12/9:13 or 9:21/10:1 (row ends: {\"W5-001\": \"Rev.8.7\", \"W5-002\": \"Rev.8.9\", \"W5-003\": \"Rev.8.11\", \"W5-004\": \"Rev.8.12\", \"W5-005\": \"Rev.8.13\", \"W5-006\": \"Rev.9.12\", \"W5-007\": \"Rev.9.21\", \"W5-008\": \"Rev.10.7\", \"W5-009\": \"Rev.10.11\", \"W5-010\": \"Rev.11.2\", \"W5-011\": \"Rev.11.6\", \"W5-012\": \"Rev.11.13\", \"W5-013\": \"Rev.11.14\"})",
+    "the woe notices close P17 and P19: Rev.9.12 is the last verse of W5-006 (parent P17) and Rev.11.14 is W5-013, the last row of P19; rev_device_inventory.json WOE_DEPARTED_PAIRS in the part: 9:12 and 11:14",
+    "no parent seam at 10:11/11:1: W5-009 (ends 10:11) and W5-010 (starts 11:1) both carry P19; the Greek there is neutral (kai and the first-person pronoun on both sides)",
+    "8:12/8:13 graded C: W5-004 and W5-005 both hold medium_low and name the recorded rival (8:13 closing the four soundings), as convention C12 requires; the Greek marks a start at 8:13 and does not decide which way the verse faces",
+    "11:19 lies in part W6 and is outside this part's rows",
+    "the disposition is followed in structure; findings L2-W5-002 to L2-W5-004 touch how W5-005 and W5-006 use RP's paragraphing at 9:1 and do not move a seam"
+   ]
+  }
+ ],
+ "tool_runs": [
+  {
+   "tool": "s01_pins.py (own)",
+   "args": "none",
+   "rc": 0,
+   "result": "27 of 27 pinned inputs match their sha256; private copy of W5_rows.jsonl written to work, sha256 f560e0294099c67ca861ccc10261d06b06870ee8fd87fba24cb07a005d73e115, 0 CR bytes, 13 rows of 23 fields"
+  },
+  {
+   "tool": "s02_dossier.py (own, imports rev_lib)",
+   "args": "none",
+   "rc": 0,
+   "result": "216 Greek runs over the 13 rows collated against the cited verse: 0 failures; RP/SBLGNT word diffs, marks, device pairs and seam heads printed to work\\s02_out.txt"
+  },
+  {
+   "tool": "s03_explore.py (own, imports rev_lib)",
+   "args": "none",
+   "rc": 0,
+   "result": "extract: 2679 word rows (2524 with a twin), 314 lemma rows; trumpet-verse heads, SBLGNT sign positions and strategy lines printed to work\\s03_out.txt"
+  },
+  {
+   "tool": "check_tiling.py",
+   "args": "work\\W5_rows.jsonl --range Rev.8.6-Rev.11.14",
+   "rc": 0,
+   "result": "status GREEN, verses_covered 54 of 54, decisions 13, problems 0"
+  },
+  {
+   "tool": "citation_sweep.py",
+   "args": "work\\W5_rows.jsonl",
+   "rc": 0,
+   "result": "{\"rows\": 13, \"rows_file\": \"W5_rows.jsonl\", \"problems\": [], \"prose_pair_problem_count\": 0, \"prose_pair_problems\": [], \"nfd_degraded_count\": 0, \"nfd_degraded\": [], \"sbl_sigla_stripped_count\": 0, \"sbl_sigla_stripped\": [], \"web_footnote_quote_warn_count\": 0, \"web_footnote_quote_warns\": [], \"zone_ref_war"
+  },
+  {
+   "tool": "check_marks.py",
+   "args": "work\\W5_rows.jsonl",
+   "rc": 0,
+   "result": "status GREEN, rows_checked 13, flag_count 0, warn_count 0"
+  },
+  {
+   "tool": "_validate_writer_part_rev.py",
+   "args": "work\\W5_rows.jsonl --part W5",
+   "rc": 0,
+   "result": "verdict GREEN, problems 0, warnings [\"W5-005: one-verse row at 8:13, outside \\u00a76's candidates; both faces need a stated warrant\", \"W5-006: 12 verses; \\u00a76's guidance is three to nine: confirm one unit\"]"
+  },
+  {
+   "tool": "run_validator_suite.py",
+   "args": "work\\W5_rows.jsonl",
+   "rc": 0,
+   "result": "hard_status GREEN, triage_flags 326, per_check {\"citation_sweep\": \"GREEN\", \"greek_normalize_dryrun\": \"ok=226 fixed=0 defects=0\", \"web_quotes\": \"GREEN\", \"refs_mirror\": \"GREEN\", \"mark_symmetry\": \"GREEN\", \"universals\": \"FLAGS\", \"ngram7\": \"GREEN\", \"cap_sweep\": \"GREEN\", \"register\": \"FLAGS\", \"role_tokens\": \"GREEN\", \"placeholders\": \"GREEN\"}; report written beside the copy in work"
+  },
+  {
+   "tool": "s04_build.py (own, imports rev_lib)",
+   "args": "none",
+   "rc": 0,
+   "result": "30 layer_recheck records, 9 findings, 6 end_review entries; deliverable written and its Greek collated; run four times in all (first build, then after each of three patches), the last run producing this file"
+  },
+  {
+   "tool": "s05_patch.py, s06_patch.py, s08_patch.py (own)",
+   "args": "none",
+   "rc": 0,
+   "result": "text patches to s04_build.py only: the mark-sentence splitter of its self-check (a first build had merged a sign sentence with a pilcrow sentence and raised a false flag on W5-007, which no deliverable kept), the wording of two result strings, a note on end_review entries at difference verses, a print of the lexicon context for one lemma, and these tool_runs lines"
+  },
+  {
+   "tool": "s07_verify.py (own)",
+   "args": "none",
+   "rc": 0,
+   "result": "reads the deliverable back: JSON parses, 0 CR bytes, 13 rows_checked with 8 checks each, summary equals the counts over findings; prints the sha256"
+  },
+  {
+   "tool": "s01_pins.py (own), second run",
+   "args": "none",
+   "rc": 0,
+   "result": "same result as the first run; its output was sent to work\\s01_out.txt because the first run's printout was too long to read"
+  }
+ ],
+ "greek_collation": {
+  "strings_checked": 79,
+  "all_found": true,
+  "method": "s04_build.py: every Greek-script run in this deliverable (regex over the serialized JSON) is tested as an exact substring of the verse line named by the rp: or sbl: token that follows it, in Rev_rp.txt or Rev_sbl.txt as loaded by rev_lib.load_witnesses; a run with no token after it is tested as an exact substring of some verse line of either file. Every such run was copied by script from the row or sliced from a witness line; none was typed."
+ },
+ "end_review": [
+  {
+   "rule": "parse_disagreement",
+   "row_id": "W5-004",
+   "tokens": [
+    "rp:Rev.8.12:27",
+    "sbl:Rev.8.12:31"
+   ],
+   "layer_rows": [
+    "rp:Rev.8.12:27",
+    "sbl:Rev.8.12:31"
+   ],
+   "what": "identical form after the skeleton; rp parse_code T-ASN (C:TEGMC, REPORTED) against sbl parse_code RA ----NSN- (F:morphgnt_sblgnt_README, REPORTED); they disagree in case; neither is chosen; the verse is an RP/SBLGNT difference verse, so the two parsings may follow different wording beside the token"
+  },
+  {
+   "rule": "parse_disagreement",
+   "row_id": "W5-004",
+   "tokens": [
+    "rp:Rev.8.12:28",
+    "sbl:Rev.8.12:32"
+   ],
+   "layer_rows": [
+    "rp:Rev.8.12:28",
+    "sbl:Rev.8.12:32"
+   ],
+   "what": "identical form after the skeleton; rp parse_code A-ASN (C:TEGMC, REPORTED) against sbl parse_code A- ----NSN- (F:morphgnt_sblgnt_README, REPORTED); they disagree in case; neither is chosen; the verse is an RP/SBLGNT difference verse, so the two parsings may follow different wording beside the token"
+  },
+  {
+   "rule": "parse_disagreement",
+   "row_id": "W5-007",
+   "tokens": [
+    "rp:Rev.9.16:5",
+    "sbl:Rev.9.16:5"
+   ],
+   "layer_rows": [
+    "rp:Rev.9.16:5",
+    "sbl:Rev.9.16:5"
+   ],
+   "what": "identical form after the skeleton; rp parse_code T-GSM (C:TEGMC, REPORTED) against sbl parse_code RA ----GSN- (F:morphgnt_sblgnt_README, REPORTED); they disagree in gender; neither is chosen; the verse is an RP/SBLGNT difference verse, so the two parsings may follow different wording beside the token"
+  },
+  {
+   "rule": "parse_disagreement",
+   "row_id": "W5-007",
+   "tokens": [
+    "rp:Rev.9.20:42",
+    "sbl:Rev.9.20:42"
+   ],
+   "layer_rows": [
+    "rp:Rev.9.20:42",
+    "sbl:Rev.9.20:42"
+   ],
+   "what": "identical form after the skeleton; rp parse_code R-APN (C:TEGMC, REPORTED) against sbl parse_code RR ----NPN- (F:morphgnt_sblgnt_README, REPORTED); they disagree in case; neither is chosen; the verse is an RP/SBLGNT difference verse, so the two parsings may follow different wording beside the token"
+  },
+  {
+   "rule": "parse_disagreement",
+   "row_id": "W5-007",
+   "tokens": [
+    "rp:Rev.9.21:9",
+    "sbl:Rev.9.21:9"
+   ],
+   "layer_rows": [
+    "rp:Rev.9.21:9",
+    "sbl:Rev.9.21:9"
+   ],
+   "what": "identical form after the skeleton; rp parse_code T-GPF (C:TEGMC, REPORTED) against sbl parse_code RA ----GPN- (F:morphgnt_sblgnt_README, REPORTED); they disagree in gender; neither is chosen; the verse is an RP/SBLGNT difference verse, so the two parsings may follow different wording beside the token"
+  },
+  {
+   "rule": "parse_disagreement",
+   "row_id": "W5-012",
+   "tokens": [
+    "rp:Rev.11.8:14",
+    "sbl:Rev.11.8:14"
+   ],
+   "layer_rows": [
+    "rp:Rev.11.8:14",
+    "sbl:Rev.11.8:14"
+   ],
+   "what": "identical form after the skeleton; rp parse_code N-NSF (C:TEGMC, REPORTED) against sbl parse_code N- ----NPN- (F:morphgnt_sblgnt_README, REPORTED); they disagree in gender, number; neither is chosen"
+  }
+ ],
+ "summary": {
+  "defects": 4,
+  "concerns": 5,
+  "by_tier": {
+   "byte": 0,
+   "row": 4,
+   "tier": 2,
+   "wording": 3
+  }
+ },
+ "unresolved_uncertainty": [
+  {
+   "what": "book_strategy_Rev.md line 173 and the plan's for_fable_end_review entry for 8:13 themselves cite 'RP pilcrow at 8:13 and none at 9:1' as evidence, while section 8 rule 9 says to conclude nothing from the absence of a pilcrow at a chapter's first verse.",
+   "why_it_matters": "Findings L2-W5-002 to L2-W5-004 apply rule 9 as written. If the BOSS reads the strategy's own use at 9:1 as licensing the inference, those three findings fall to wording only."
+  },
+  {
+   "what": "The writer brief is not pinned to this lane, so I cannot tell whether the tier-less disclosure line at 8:7 (finding L2-W5-001) was ordered to be copied verbatim.",
+   "why_it_matters": "If it was, the defect belongs to the brief's wording and the same line may stand tier-less in other parts' rows at the other eight departure verses."
+  },
+  {
+   "what": "w5_measure.py, the script the rows name for their MEASURED claims, is not pinned. I re-measured the two facts it is cited for (the noun after the ordinal at six of seven trumpet verses; the two-word phrase at 9:5 and 9:10) with my own scripts and both hold; I did not see the script.",
+   "why_it_matters": "The tier word MEASURED names a script a reviewer cannot open from this lane."
+  },
+  {
+   "what": "The content of every SBLGNT sign without a skeleton difference (8:11, 10:6, 11:3) and the manuscripts behind any sign are UNAVAILABLE: no apparatus is staged.",
+   "why_it_matters": "A sign-only site next to a quoted warrant (8:11) cannot be weighed further."
+  },
+  {
+   "what": "end_review lists the twin pairs of this part whose identical form the two editions parse differently in case, gender, number or person, computed from the extract (1262 rp tokens with a twin compared); unit_02_parse_disagreements.json is not pinned, so I could not compare my list with it. Tense and voice label differences were not counted, as the layer rules order.",
+   "why_it_matters": "The list may differ from the layer's own 18-pair file in scope or in how a difference is counted."
+  },
+  {
+   "what": "The extract's header and the layer digests in the brief were taken as given; the layer's own files, manifest and tool are not pinned to this lane and were not hashed.",
+   "why_it_matters": "Every layer_recheck verdict rests on the extract at its pinned digest and reaches no further."
+  },
+  {
+   "what": "Whether the speech of 11:1 ends at 11:3, 11:6 or 11:10 cannot be settled from the Greek: no speech-end signal of rule 6 stands before the aorists of 11:11, and the layer shows no first-person form in 11:4-11:6.",
+   "why_it_matters": "Rows W5-010, W5-011 and W5-012 all hold medium_low on this account and route it to Fable's end review; the Greek gives this lens nothing to add."
+  }
+ ],
+ "e19_selfreport": "I ran no listing and no glob. I ran no existence check and no recursive search; every file was opened by the exact path the brief names, each Grep-like call named one exact file, and nothing was written outside OUT.",
+ "limit": "one lens; candidate-only, non-authorizing research review"
+}

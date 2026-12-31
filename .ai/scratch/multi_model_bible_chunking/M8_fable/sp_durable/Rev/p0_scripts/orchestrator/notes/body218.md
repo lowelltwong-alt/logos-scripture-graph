@@ -1,0 +1,5 @@
+This section covers receipts lines 1-138 (Phase 0) and review receipts lines 1-146.
+READ in the call before this one: L2O W9 landed with its check note (lens_L2O_W9.json installed; landing rc 0). The change to pilot_check.py (scratch) passed its four runs: the unchanged lens rc 0 with 0 problems (22 rows now accepted as naming the part's own extract); a planted wrong tier rc 1; a planted wrong source rc 1; a planted other part's extract rc 1. The gate for L2O W10 passed (message sha256 212c...), and its message differs from L2O W9's only in the brief line and the OUT line.
+L2O W10 launched at about 17:39Z (Opus, agent ae05b58bfbec642fd); the recorder and the model check ran in this step.
+IN FLIGHT: PB W7 and L2 W9 (Fable, both since 17:04Z), L2O W10 (Opus). WAITING for a lane slot: PB W8 (brief built; send rev_p0/boss_note.txt and say both Greek lenses agree on W8-006 and neither settles 18:16/17), L2 W10 (Fable), then PB W9 and PB W10.
+Next body number: 219. Method: the section of 15:54:21Z.

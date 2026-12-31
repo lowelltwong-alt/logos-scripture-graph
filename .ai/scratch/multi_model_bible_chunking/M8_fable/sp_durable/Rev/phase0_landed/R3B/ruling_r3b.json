@@ -1,0 +1,644 @@
+{
+ "identity": {
+  "attempt_id": "rev_review_tooling_boss_r3b_a1",
+  "execution_id": "rev_review_tooling_boss_r3b_a1#e1",
+  "model": "claude-fable-5-2 (the model id this session reports; the launch message orders Fable as BOSS under OW-42)",
+  "role": "Fable BOSS on two blind checks (R3A1 Fable, R3A2 Opus) of lane R3's Greek-lens change and on its install (OW-42, OW-44)"
+ },
+ "inputs_verified": {
+  "tier": "MEASURED, once at start (s01_pins.py parses the table out of the brief)",
+  "brief": [
+   "BRIEF_R3B.md",
+   "f97b0e2a293668c8fb6662f7ead23eb410fd34372aaa5d7908db7e4be7e77336",
+   "equal"
+  ],
+  "efficiency_contract": [
+   "REVIEWER_CONTINUATION_CONTRACT.v1.md",
+   "4577a87363a9dc378bf07d0055b85eac70a3139f9cec97f7bfb22cbdb9ab9d66",
+   "equal"
+  ],
+  "pinned": 74,
+  "mismatches": 0,
+  "cr_bytes_total": 0,
+  "file": "delta_01_pins.json",
+  "staged_lexical_files": "none opened; the layer's products were read only through the ten pinned extracts",
+  "unpinned_reads": [
+   "by R3's harness run from OUT/h/review: Rev/phase0_lanes/build_launch.py and campaign/_launch_message_check.py, by exact path, digests recorded (copied_unpinned_sha256)",
+   "two files of my own tool output that the shell tool persisted, each by the exact path the tool printed",
+   "the ledger ranges offered in the launch message were not opened"
+  ],
+  "reverified_on_resume": {
+   "tier": "MEASURED on 2026-12-14 (s06_resume.py)",
+   "pinned": 74,
+   "mismatches": 0,
+   "cr_bytes_total": 0,
+   "my_copies_checked": 55,
+   "my_copies_changed": 0,
+   "file": "resume_reverify.json"
+  }
+ },
+ "checker_verdicts": {
+  "R3A1": {
+   "model": "Fable",
+   "verdict": "INSTALL_AFTER_FIXES",
+   "c1_to_c6_built_as_specified": true,
+   "harness": "33/33, 682 runs, 97 refusing",
+   "findings": {
+    "F1": "DEFECT",
+    "F2": "CONCERN",
+    "F3": "CONCERN",
+    "F4": "NOTE",
+    "F5": "NOTE",
+    "F6": "NOTE",
+    "F7": "NOTE",
+    "F8": "NOTE"
+   }
+  },
+  "R3A2": {
+   "model": "Opus",
+   "verdict": "INSTALL_AFTER_FIXES",
+   "c1_to_c6_built_as_specified": true,
+   "harness": "33/33, 682 runs, 97 refusing",
+   "findings": {
+    "F1": "CONCERN",
+    "F2": "NOTE",
+    "F3": "NOTE",
+    "F4": "NOTE",
+    "F5": "NOTE",
+    "F6": "NOTE",
+    "F7": "NOTE"
+   }
+  },
+  "agreement": "both find C1..C6 built as specified with figures equal to lane R3's on every item, both ran the harness GREEN, both name the same seven changed arms, and both say INSTALL_AFTER_FIXES",
+  "disagreements": [
+   "the scope and severity of the hard-stop conflict: every template (R3A1) or PB only (R3A2); ruled for R3A1 on my measure",
+   "the parse-disagreement list: CONCERN with counts 5,901, 13 and 17 (R3A1) or NOTE, the extract suffices (R3A2); ruled for R3A2 on my measure (18, three in Rev 5:6)",
+   "the LAYER RULES intro: raised by R3A1 only; upheld",
+   "unordered changes: eight items (R3A1) or none (R3A2); reconciled, see rulings"
+  ]
+ },
+ "rulings": [
+  {
+   "finding": "R3A1 F1 (DEFECT) and R3A2 F1 (CONCERN), R3 unresolved 1: the C4 hard-stop paragraph against the briefs' own RUN orders",
+   "upheld": true,
+   "why": "Upheld at R3A1's scope and severity. It is a defect of the text BRIEF_R3 ordered, not of lane R3's build, and it must be gone before any lane is launched on these templates. The paragraph tells every lane to copy any tool into its work folder and run the copy; every brief also orders pinned tools RUN at their SP paths. R3A2's scope (PB and PB2 only, the applier) is too narrow: the same conflict is in every lens, FIXUP, RC and L3 brief. Fixed by byte fix 1: one sentence inside the paragraph, in all six templates and in the harness constant HS_TEMPLATE. R3A1's first proposal is adopted in substance; I put the sentence inside the paragraph rather than after it, so arm A30's exact-paragraph test also holds the exception (no new arm is needed). R3A2's PB-only sentence is not adopted.",
+   "measured": {
+    "EXTRACTED": [
+     "all six templates carry the GOVERNANCE bullet 'The tools you may RUN are exactly those the PINNED INPUTS mark RUN' once (6/6)",
+     "the builder adds RUN_TOOLS (six tools at SP paths) to every lane's pins on both branches (builder lines 620 and 622), and the applier to PB and PB2 (line 599)",
+     "_validate_writer_part_rev.py line 148 finds SP/Rev from its own location; run_validator_suite.py line 60 and rev_lib.py line 78 find their sibling files from their own folder; apply_part_ruling.py line 39 likewise"
+    ],
+    "MEASURED": {
+     "lone byte copy of _validate_writer_part_rev.py in OUT/f1/work on a private copy of W1's rows": {
+      "rc": 1,
+      "last": "ERROR: C:\\Users\\lowel\\AppData\\Local\\Temp\\claude\\s\\436798171448\\scratchpad\\rev_p0\\lane_R3B\\f1 holds no strategy_plan_Rev.json\r",
+      "first_error_line": ""
+     },
+     "lone byte copy of run_validator_suite.py, same input (cause of rc 1 not isolated)": {
+      "rc": 1,
+      "last": "}\r",
+      "first_error_line": ""
+     },
+     "fixed templates carry the new paragraph exactly once, right after the AFFIRMATIVE NO-CHECK LINE": "6/6",
+     "a template with the old paragraph is refused by the new constant (hs_ok false)": "6/6",
+     "GOVERNANCE heading once and after the paragraph": "6/6"
+    },
+    "REPORTED": "the applier copy fails with FileNotFoundError (R3A1, measured there; R0B item 10 says the same); not re-run by me",
+    "sentence_added": "The one exception is a tool that the PINNED INPUTS mark RUN: run it by its exact pinned path, never a copy of it, and only as GOVERNANCE below orders, with every output path inside `{{OUT}}`."
+   }
+  },
+  {
+   "finding": "R3A1 F2 (CONCERN) and R3A2 F3 (NOTE), R3 unresolved 4: the 18 parse-disagreement pairs sit in a file no lens pins",
+   "upheld": true,
+   "why": "Upheld as a NOTE (R3A2's severity), not as a CONCERN. The file is not pinned, but the list can be rebuilt from the part's extract exactly: comparing the two twins' decoded case, gender and number, labels case-folded, over every twin pair gives the ruling's own figures. R3A1's 13 and 17 came from adding a same-token condition, and its 5,901 from comparing the labels as stored (the two decoders capitalise differently); I reproduced all three. What remains is small: rule 1 says 'identical form' and the must_not item says 'twin', and in one part one pair's two tokens differ in form, so a lane may list one pair fewer there. The boss carries both lenses' end_review entries, so the union reaches the end review. No byte change: a pin is a builder and harness change, not a text fix. The orchestrator gets the expected counts below for the first launch, and pins the file (or carries the pairs by word-row id) at the next builder change.",
+   "measured": {
+    "tier": "MEASURED over the ten installed extracts (s03_measure_fix.py)",
+    "twin_pairs": 9374,
+    "pairs_with_case_gender_or_number_differing": 18,
+    "of_them_in_Rev_5_6": 3,
+    "by_field": {
+     "gender": 10,
+     "case": 8,
+     "number": 1
+    },
+    "per_part": {
+     "W1": 0,
+     "W2": 1,
+     "W3": 3,
+     "W4": 1,
+     "W5": 6,
+     "W6": 3,
+     "W7": 1,
+     "W8": 0,
+     "W9": 0,
+     "W10": 3
+    },
+    "by_verse": {
+     "Rev.3.4": 1,
+     "Rev.5.6": 3,
+     "Rev.6.1": 1,
+     "Rev.8.12": 2,
+     "Rev.9.16": 1,
+     "Rev.9.20": 1,
+     "Rev.9.21": 1,
+     "Rev.11.8": 1,
+     "Rev.13.2": 2,
+     "Rev.13.11": 1,
+     "Rev.15.3": 1,
+     "Rev.21.15": 1,
+     "Rev.22.19": 2
+    },
+    "with_tokens_equal_as_stored": 13,
+    "with_tokens_equal_after_punctuation_is_removed": 17,
+    "labels_compared_as_stored_on_equal_tokens": 5901,
+    "pairs_whose_two_tokens_differ_in_form": {
+     "W4": [
+      [
+       "rp:Rev.6.1:20",
+       "sbl:Rev.6.1:20",
+       [
+        "case"
+       ]
+      ]
+     ]
+    },
+    "pairs_with_a_feature_on_one_side_only": 187,
+    "not_compared": "unit_02_parse_disagreements.json is not pinned to me; my 18 are not matched with it id by id",
+    "ids": "boss_measures.json, f2_twin_parse.d_all_ids"
+   }
+  },
+  {
+   "finding": "R3A1 F3 (CONCERN): the LAYER RULES intro says both rules carry the owner's answer",
+   "upheld": true,
+   "why": "Upheld (OW-18). BRIEF_R3 C3 ties the owner's answer to the parse rule only; the Abbott-Smith rule is given there with no owner's answer. The intro is lane R3's own sentence, not mandated text, and it would stand in 40 briefs a round. R3A2 did not raise it: it compared the bullets and the two rules, which are byte-equal. Fixed by byte fix 2 in BRIEF_L2, BRIEF_PB and the harness constant LR_HEAD. The two rules themselves and the owner's quoted answer are untouched.",
+   "measured": {
+    "EXTRACTED": "the sentence occurs once in each of the two templates and once in the harness (the replacement required exactly one occurrence, 3/3)",
+    "MEASURED": "after the fix the harness's LR_HEAD occurs exactly once in BRIEF_L2 and BRIEF_PB (2/2)"
+   }
+  },
+  {
+   "finding": "R3A1 F4 and R3A2 F2 (NOTE), R3 unresolved 3: the owner's two answers are REPORTED by briefs only",
+   "upheld": true,
+   "why": "Upheld; no byte change. The answers are the owner's and are not re-ruled here. The orchestrator writes both answers, verbatim with their questions and times, into a ledger entry and pins it in later briefs. OW-47 rule 1 still orders a usage read before every Fable launch and a warning before the window nears its end; the builder's ow44_hold text is a reminder and does not replace that rule.",
+   "measured": {
+    "occurrences_in_the_pinned_OW-47_entry": {
+     "Lens rule + end review (Recommended)": 0,
+     "No cap; warn me near 100% (Recommended)": 0
+    }
+   }
+  },
+  {
+   "finding": "R3A1 F5 and R3A2 F4 (NOTE): limits of arms A21, A25, A29, A30, A32",
+   "upheld": true,
+   "why": "Upheld; no change now. Each gap is covered on these bytes by the checkers' own measures (R3A1 classified every differing line of 113 render pairs; R3A2 diffed every lane and part with both builders), and A30's exactness by my measure above. At the next harness change: A32 sizes the ten pinned extracts, A29 compares the whole section, A25 compares the pin rows.",
+   "measured": "not re-measured beyond finding 1"
+  },
+  {
+   "finding": "R3A1 F6 and R3A2 F6 (NOTE): budgets unchanged while step 8 adds work",
+   "upheld": true,
+   "why": "Upheld; no change. BUDGET is a builder constant that arm A21 holds, and no measurement supports another figure. The first L2 and L2O pair is that measurement (see first_l2_l2o_launch_must_show).",
+   "measured": "none"
+  },
+  {
+   "finding": "R3A1 F7 and R3A2 F7 (NOTE): the pre-install baseline; parts already past round 1; the swap text",
+   "upheld": true,
+   "why": "Upheld. The baseline copy is step 2 of the procedure. Whether any part already has a lens or a round-1 ruling made on the old templates is UNAVAILABLE to me; step 9 makes it a precondition and owner question 1 covers a part already ruled. The recorder's 'on Opus' text for L2O is wrong only if a boss swaps L1 and L2; no change now.",
+   "measured": "none (round state is not pinned to me)"
+  },
+  {
+   "finding": "R3A1 F8 (NOTE): L1F pins the extract but has no LAYER RULES; strategy section 8 rule 3 still says no morphology layer is staged",
+   "upheld": true,
+   "why": "Upheld as notes outside C1..C6. C3 ordered the rules for L2 and PB only; the per-part boss has them and rules on every L1F finding. The strategy sentence predates the layer; step 7 (installed by R2B2) already gives a copied label its layer row's tier, and step 8 calls only a HIGHER tier than the layer supports a finding, so the writers' INFERRED labels are not put in the wrong. Carried to the next change (LAYER RULES for L1F) and to fable_end_review (a dated note on the strategy sentence).",
+   "measured": {
+    "EXTRACTED": "book_strategy_Rev.md names morphology on lines [278, 359]"
+   }
+  },
+  {
+   "finding": "R3A2 F5 (NOTE), R3 unresolved 2: BRIEF_R3 line 33 lost a backslash-b; build_launch.py's digest changed since R2B2",
+   "upheld": true,
+   "why": "Upheld; no change to R3's files. The harness copies Rev/phase0_lanes/build_launch.py correctly and records its digest without pinning it, by design. The orchestrator records the digest at install and confirms the change since R2B2's run (52eee27c...) is a known campaign change.",
+   "measured": {
+    "copied_unpinned_sha256_in_my_run": {
+     "Rev/phase0_lanes/build_launch.py": "01dca7a8e3c02694558a2235ccef3923d489fe377d196f0368090607408f65c8",
+     "campaign/_launch_message_check.py": "6bee41d9235bdcbfa392be5fb135bc33832cdc5e88480ec30b0695b02b997bd8"
+    }
+   }
+  },
+  {
+   "finding": "R3A1 unordered_changes (eight items) against R3A2's empty list",
+   "upheld": true,
+   "why": "Both are right on their own measure. R3A2 classified rendered bytes, all of which fall under C1..C5b. R3A1 listed lane R3's own wording inside those classes: the builder docstring, the LAYER RULES intro and sub-headings, step 8's guards, the shapes of end_review and layer_rulings, the recorder texts, l2o_installed() and four new result keys. I read the builder, recorder and L1, L2 and PB template diffs whole: they support C1..C6 and change nothing else. The one faulty sentence among them is fixed (finding 3).",
+   "measured": {
+    "MEASURED": "L1, FIXUP, RC and L3 templates equal the installed ones plus exactly the paragraph (4/4), before and after the fix",
+    "diff_sizes": "delta_01_pins.json, copies"
+   }
+  },
+  {
+   "finding": "R3 unresolved 5, 6, 7: the placement reading; MB as 10^6 bytes; the harness's run time",
+   "upheld": true,
+   "why": "Accepted. Both checks confirm the AFFIRMATIVE NO-CHECK LINE is the first paragraph naming the OUT placeholder in all six templates. The exact byte counts stand beside the MB figure. My run took 42.4 minutes.",
+   "measured": {
+    "harness_minutes": 42.4
+   }
+  },
+  {
+   "finding": "BOSS B1 (mine, NOTE): PB is rendered from lenses installed by receipt; nothing tests that they carry layer_recheck",
+   "upheld": true,
+   "why": "The builder diff adds L2O to PB's lens list through installed(); it reads no lens content. So a lens_L2 that landed from a pre-install brief (no step 8) would be accepted. INFERRED from the diff, not run. Step 9b of the procedure closes it by a script check before PB is rendered; a builder test may follow at the next change.",
+   "measured": "EXTRACTED from the builder diff (lines 585 to 595 of R3's builder)"
+  }
+ ],
+ "install": {
+  "ruling": "INSTALL_WITH_BYTE_FIXES",
+  "what": "lane R3's fourteen files, with two boss byte fixes (ten exact replacements in seven files: the six templates and the harness) and with harness_result.json taken from my run of the fixed harness; the builder, the two recorders and the three tools byte-identical to the installed ones go in as R3 landed them",
+  "reasons": [
+   "74/74 pinned inputs equal on disk, 0 CR bytes",
+   "both blind checks find C1..C6 built as specified, with figures equal to lane R3's and to each other's; three harness runs GREEN on R3's bytes (R3, R3A1, R3A2; REPORTED to me)",
+   "the one defect is in text BRIEF_R3 ordered, and it is cured by one sentence; the one faulty attribution is lane R3's own sentence, cured by one sentence",
+   "my harness run on the fixed bytes, from OUT/h/review against byte copies of the fourteen installed files: rc 0, all_ok true, 33/33 arms, 682 subprocess runs, 97 refusing, 42.4 minutes",
+   "each of the ten old strings occurred exactly once in its file; the fixed files hold no CR byte and not the lifted figure"
+  ],
+  "ow40": "no revision lane is used; a boss byte fix is not a fix-up round, so both rounds of this change remain",
+  "harness_on_fixed_bytes": {
+   "rc": "rc=0",
+   "minutes": 42.4,
+   "all_ok": true,
+   "arms": 33,
+   "arms_ok": 33,
+   "arms_fixtures_ok": 33,
+   "arms_not_ok": [],
+   "subprocess_runs": 682,
+   "refusing_runs": 97,
+   "copied_unpinned_sha256": {
+    "Rev/phase0_lanes/build_launch.py": "01dca7a8e3c02694558a2235ccef3923d489fe377d196f0368090607408f65c8",
+    "campaign/_launch_message_check.py": "6bee41d9235bdcbfa392be5fb135bc33832cdc5e88480ec30b0695b02b997bd8"
+   },
+   "result_sha256": "1d576473f758f9482030506f36d301e91e03afeb9209e57fa4afd1c2d5033383",
+   "result_bytes": 35520,
+   "result_cr_bytes": 0,
+   "result_holds_lifted_figure": false,
+   "arms_whose_description_differs_from_r3_record": [],
+   "r3_record": {
+    "all_ok": true,
+    "arms": 33,
+    "subprocess_runs": 682,
+    "refusing_runs": 97
+   }
+  }
+ },
+ "byte_fixes": {
+  "fix_1_F1": {
+   "what": "append one sentence to the third sentence of the hard-stop paragraph, in the six templates and in the harness constant HS_TEMPLATE (in the harness source the two backslashes of the path are doubled)",
+   "sentence": "The one exception is a tool that the PINNED INPUTS mark RUN: run it by its exact pinned path, never a copy of it, and only as GOVERNANCE below orders, with every output path inside `{{OUT}}`."
+  },
+  "fix_2_F3": {
+   "what": "replace the last sentence of the LAYER RULES intro, in BRIEF_L2, BRIEF_PB and the harness constant LR_HEAD"
+  },
+  "replacements_in_order": [
+   {
+    "n": 1,
+    "file": "BRIEF_L1.template.md",
+    "finding": "F1",
+    "old_text": "Never run any harness, test or tool from its installed folder: copy it into `{{OUT}}\\work\\` and run the copy.",
+    "new_text": "Never run any harness, test or tool from its installed folder: copy it into `{{OUT}}\\work\\` and run the copy. The one exception is a tool that the PINNED INPUTS mark RUN: run it by its exact pinned path, never a copy of it, and only as GOVERNANCE below orders, with every output path inside `{{OUT}}`.",
+    "old_text_occurrences_before": 1
+   },
+   {
+    "n": 2,
+    "file": "BRIEF_L2.template.md",
+    "finding": "F1",
+    "old_text": "Never run any harness, test or tool from its installed folder: copy it into `{{OUT}}\\work\\` and run the copy.",
+    "new_text": "Never run any harness, test or tool from its installed folder: copy it into `{{OUT}}\\work\\` and run the copy. The one exception is a tool that the PINNED INPUTS mark RUN: run it by its exact pinned path, never a copy of it, and only as GOVERNANCE below orders, with every output path inside `{{OUT}}`.",
+    "old_text_occurrences_before": 1
+   },
+   {
+    "n": 3,
+    "file": "BRIEF_PB.template.md",
+    "finding": "F1",
+    "old_text": "Never run any harness, test or tool from its installed folder: copy it into `{{OUT}}\\work\\` and run the copy.",
+    "new_text": "Never run any harness, test or tool from its installed folder: copy it into `{{OUT}}\\work\\` and run the copy. The one exception is a tool that the PINNED INPUTS mark RUN: run it by its exact pinned path, never a copy of it, and only as GOVERNANCE below orders, with every output path inside `{{OUT}}`.",
+    "old_text_occurrences_before": 1
+   },
+   {
+    "n": 4,
+    "file": "BRIEF_FIXUP.template.md",
+    "finding": "F1",
+    "old_text": "Never run any harness, test or tool from its installed folder: copy it into `{{OUT}}\\work\\` and run the copy.",
+    "new_text": "Never run any harness, test or tool from its installed folder: copy it into `{{OUT}}\\work\\` and run the copy. The one exception is a tool that the PINNED INPUTS mark RUN: run it by its exact pinned path, never a copy of it, and only as GOVERNANCE below orders, with every output path inside `{{OUT}}`.",
+    "old_text_occurrences_before": 1
+   },
+   {
+    "n": 5,
+    "file": "BRIEF_RC.template.md",
+    "finding": "F1",
+    "old_text": "Never run any harness, test or tool from its installed folder: copy it into `{{OUT}}\\work\\` and run the copy.",
+    "new_text": "Never run any harness, test or tool from its installed folder: copy it into `{{OUT}}\\work\\` and run the copy. The one exception is a tool that the PINNED INPUTS mark RUN: run it by its exact pinned path, never a copy of it, and only as GOVERNANCE below orders, with every output path inside `{{OUT}}`.",
+    "old_text_occurrences_before": 1
+   },
+   {
+    "n": 6,
+    "file": "BRIEF_L3.template.md",
+    "finding": "F1",
+    "old_text": "Never run any harness, test or tool from its installed folder: copy it into `{{OUT}}\\work\\` and run the copy.",
+    "new_text": "Never run any harness, test or tool from its installed folder: copy it into `{{OUT}}\\work\\` and run the copy. The one exception is a tool that the PINNED INPUTS mark RUN: run it by its exact pinned path, never a copy of it, and only as GOVERNANCE below orders, with every output path inside `{{OUT}}`.",
+    "old_text_occurrences_before": 1
+   },
+   {
+    "n": 7,
+    "file": "BRIEF_L2.template.md",
+    "finding": "F3",
+    "old_text": "The two rules after them carry the owner's answer.",
+    "new_text": "Two rules follow them; the first carries the owner's answer.",
+    "old_text_occurrences_before": 1
+   },
+   {
+    "n": 8,
+    "file": "BRIEF_PB.template.md",
+    "finding": "F3",
+    "old_text": "The two rules after them carry the owner's answer.",
+    "new_text": "Two rules follow them; the first carries the owner's answer.",
+    "old_text_occurrences_before": 1
+   },
+   {
+    "n": 9,
+    "file": "_test_review_tooling_rev.py",
+    "finding": "F1",
+    "old_text": "Never run any harness, test or tool from its installed folder: copy it into `{{OUT}}\\\\work\\\\` and run the copy.",
+    "new_text": "Never run any harness, test or tool from its installed folder: copy it into `{{OUT}}\\\\work\\\\` and run the copy. The one exception is a tool that the PINNED INPUTS mark RUN: run it by its exact pinned path, never a copy of it, and only as GOVERNANCE below orders, with every output path inside `{{OUT}}`.",
+    "old_text_occurrences_before": 1
+   },
+   {
+    "n": 10,
+    "file": "_test_review_tooling_rev.py",
+    "finding": "F3",
+    "old_text": "The two rules after them carry the owner's answer.",
+    "new_text": "Two rules follow them; the first carries the owner's answer.",
+    "old_text_occurrences_before": 1
+   }
+  ],
+  "expected_sha256_after": {
+   "BRIEF_FIXUP.template.md": "70bc4199227290c66ceba1a94ee05312276cf0a2fdb4f3fb246f76893a9db4ec",
+   "BRIEF_L1.template.md": "38ede92b45f72e3481ded7e06189a0e7b884d06d265a4da822b20a2f48bfaf6a",
+   "BRIEF_L2.template.md": "56549f0a3d73e7f3d570b5cff016c9f8f9903d3e67275c2cf5fee041ca206971",
+   "BRIEF_L3.template.md": "85631316472fc0f148f4e6f6402a185fde71522ac0b87e3c8b670a10ebbbcf47",
+   "BRIEF_PB.template.md": "3ad1f33625c4b9399d66521b770436ff8152be2d8199ec596b4268aaa878f101",
+   "BRIEF_RC.template.md": "208968cbef5019713fc629e0c2db517818a7c424752e3e64ede8bccc7df998e1",
+   "_test_review_tooling_rev.py": "bf0cad0040a47373dbf597d2f2b357ee8dec023c9c19f26109ca663a5bba3ad9"
+  },
+  "measured_in": "OUT/fixed/review (LF bytes, 0 CR), s03_measure_fix.py; the same bytes ran in OUT/h/review"
+ },
+ "revision_changes": [],
+ "procedure_for_the_orchestrator": {
+  "steps_in_order": [
+   "0. SP is the campaign's sp_durable. Every command sets PYTHONUTF8=1 and runs python -I -X utf8 -B with absolute paths. Receipts, ledger rows and git are the orchestrator's.",
+   "1. Preconditions, all MEASURED before any write: R3's fourteen files under SP/Rev/phase0_landed/R3/review at BRIEF_R3B's pins (r3_sha256 in digests_table); the fourteen installed files in SP/Rev/review at BRIEF_R3B's pins (installed_sha256); the ten extracts, the layer's four files, the plan and the strategy at BRIEF_R3B's pins; no lane in flight pins any of the eleven installed files about to change (the campaign's in-flight pin guard); the review round's state read from the receipts (step 9).",
+   "2. Baseline: before overwriting, keep one durable byte copy of the fourteen installed files, each at its installed_sha256 (the harness's BASELINE_SHA), in a folder the install record names. Every later harness run names it with --baseline. They are superseded records; do not delete them.",
+   "3. Build the install set in a scratch folder outside any folder named sp_durable: byte-copy R3's fourteen landed files; apply the ten replacements of byte_fixes in the order given (each old_text must occur exactly once in its file at that moment; write UTF-8, LF, no BOM); take harness_result.json as a byte copy of this lane's OUT/h/review/harness_result.json. Measure each of the fourteen at expected_installed_digests and 0 CR bytes (count CR with a script; _eol_digest_audit.py --check before a digest is recorded). This lane's OUT/fixed/review holds the thirteen other files at the same digests, for a cross-check only.",
+   "4. Shared files: take the sha256 of SP/Rev/phase0_lanes/build_launch.py and SP/campaign/_launch_message_check.py. If both equal shared_files_in_my_run, go on. If either differs, step 5 is required.",
+   "5. Harness (required if step 4 found a difference; otherwise the orchestrator's choice): from the scratch folder, SCRATCH/review/_test_review_tooling_rev.py --baseline <the step 2 folder>. Require rc 0, all_ok true, 33 arms, every fail fixture refused and every pass fixture passed. Then that run's harness_result.json is the one installed, and its digest is recorded in place of the one in expected_installed_digests. The run writes only SCRATCH/mirror, SCRATCH/work and SCRATCH/review/harness_result.json; mine took 42.4 minutes.",
+   "6. Install: byte-copy the fourteen files into SP/Rev/review (three are byte-identical to what is there). Measure each installed file at expected_installed_digests and 0 CR bytes.",
+   "7. Guard proof, in place: SP/Rev/review/_test_review_tooling_rev.py --guard-only must print a REFUSED verdict naming sp_durable and exit 3; it writes nothing. Never run the harness in place with any other argument.",
+   "8. Extracts: nothing is re-made. make_part_extract.py is byte-identical, and the layer and the plan are unchanged, so the ten installed extracts stay at BRIEF_R3B's pins. The builder rebuilds each in memory at every render and refuses on any difference.",
+   "9. Round state, before any render. (a) Every brief of any lane rendered before this install and not yet launched is rendered again: all six templates changed. (b) A part whose lens_L2 landed from a pre-install brief has no layer_recheck: L2 runs again on that part, as a new execution on the new template, before PB is rendered. The builder does not test for it, so before every PB render a script of the orchestrator's checks that each rows_checked entry of lens_L2 and of lens_L2O carries a layer_recheck list. (c) A part whose round-1 ruling already landed: stop for owner question 1 before PB2.",
+   "10. Builder proof, by dry run on the first part WN: --lane L2 and --lane L2O both render; the reports show fable with FABLE_CHECK_LINE and the no-cap ow44_hold text for L2, opus with OPUS_CHECK_LINE and a null ow44_hold for L2O, the same pin count, no missing pin, and the same word_study_extract digest (the installed extract's pin). --lane PB on a part without lens_L2O must be REFUSED naming F-02.",
+   "11. Record: the install record names C1..C6, checks R3A1 and R3A2, this ruling, the two byte fixes with their ten replacements, the fourteen digests, the baseline folder, the two shared-file digests, where harness_result.json came from, and the ledger entry that carries the owner's two answers (finding 4)."
+  ],
+  "expected_installed_digests": {
+   "build_review_launch.py": "31979a1f9b3ac77af1d28fbb5b200500c5edac12ab290d6d1d24cd3e382461c1",
+   "make_part_extract.py": "71c5100fb41a81674d06584fd02d0efe3c0b9d167f1ebad886cd874196755e70",
+   "apply_part_ruling.py": "57105b4f03ced1e69e75042683416d29d075ab4ef249a2cd9533e75f0b8b40d6",
+   "install_review_output.py": "1e282d713730947e4aff156915512189e26e18b3b0d93b5bd5c057ab889fe55a",
+   "append_review_launch_row.py": "29278add430a830eb792a5b109df84c8690c78e0ebb6bd9f58055b01d6a38c56",
+   "append_review_landing_row.py": "ba07b8a2ff3957396568cc7bc14bf8dd74c28ee12dd7f47e75a9d69637ece535",
+   "_test_review_tooling_rev.py": "bf0cad0040a47373dbf597d2f2b357ee8dec023c9c19f26109ca663a5bba3ad9",
+   "harness_result.json": "1d576473f758f9482030506f36d301e91e03afeb9209e57fa4afd1c2d5033383",
+   "BRIEF_L1.template.md": "38ede92b45f72e3481ded7e06189a0e7b884d06d265a4da822b20a2f48bfaf6a",
+   "BRIEF_L2.template.md": "56549f0a3d73e7f3d570b5cff016c9f8f9903d3e67275c2cf5fee041ca206971",
+   "BRIEF_PB.template.md": "3ad1f33625c4b9399d66521b770436ff8152be2d8199ec596b4268aaa878f101",
+   "BRIEF_FIXUP.template.md": "70bc4199227290c66ceba1a94ee05312276cf0a2fdb4f3fb246f76893a9db4ec",
+   "BRIEF_RC.template.md": "208968cbef5019713fc629e0c2db517818a7c424752e3e64ede8bccc7df998e1",
+   "BRIEF_L3.template.md": "85631316472fc0f148f4e6f6402a185fde71522ac0b87e3c8b670a10ebbbcf47"
+  },
+  "digests_table": {
+   "build_review_launch.py": {
+    "r3_sha256": "31979a1f9b3ac77af1d28fbb5b200500c5edac12ab290d6d1d24cd3e382461c1",
+    "fixed_sha256": "31979a1f9b3ac77af1d28fbb5b200500c5edac12ab290d6d1d24cd3e382461c1",
+    "installed_sha256": "be537baa04c883e435ce9b01d1033a0e4c41a6facdfa1a7bfaa8d3a2a0e281d6",
+    "byte_fixed": false,
+    "bytes": 48222
+   },
+   "make_part_extract.py": {
+    "r3_sha256": "71c5100fb41a81674d06584fd02d0efe3c0b9d167f1ebad886cd874196755e70",
+    "fixed_sha256": "71c5100fb41a81674d06584fd02d0efe3c0b9d167f1ebad886cd874196755e70",
+    "installed_sha256": "71c5100fb41a81674d06584fd02d0efe3c0b9d167f1ebad886cd874196755e70",
+    "byte_fixed": false,
+    "bytes": 13364
+   },
+   "apply_part_ruling.py": {
+    "r3_sha256": "57105b4f03ced1e69e75042683416d29d075ab4ef249a2cd9533e75f0b8b40d6",
+    "fixed_sha256": "57105b4f03ced1e69e75042683416d29d075ab4ef249a2cd9533e75f0b8b40d6",
+    "installed_sha256": "57105b4f03ced1e69e75042683416d29d075ab4ef249a2cd9533e75f0b8b40d6",
+    "byte_fixed": false,
+    "bytes": 10958
+   },
+   "install_review_output.py": {
+    "r3_sha256": "1e282d713730947e4aff156915512189e26e18b3b0d93b5bd5c057ab889fe55a",
+    "fixed_sha256": "1e282d713730947e4aff156915512189e26e18b3b0d93b5bd5c057ab889fe55a",
+    "installed_sha256": "1e282d713730947e4aff156915512189e26e18b3b0d93b5bd5c057ab889fe55a",
+    "byte_fixed": false,
+    "bytes": 7207
+   },
+   "append_review_launch_row.py": {
+    "r3_sha256": "29278add430a830eb792a5b109df84c8690c78e0ebb6bd9f58055b01d6a38c56",
+    "fixed_sha256": "29278add430a830eb792a5b109df84c8690c78e0ebb6bd9f58055b01d6a38c56",
+    "installed_sha256": "da89c118934ec4e81ac23e8b7f51b749bcfdce0b4412ef6a87d3e95b530a2610",
+    "byte_fixed": false,
+    "bytes": 12240
+   },
+   "append_review_landing_row.py": {
+    "r3_sha256": "ba07b8a2ff3957396568cc7bc14bf8dd74c28ee12dd7f47e75a9d69637ece535",
+    "fixed_sha256": "ba07b8a2ff3957396568cc7bc14bf8dd74c28ee12dd7f47e75a9d69637ece535",
+    "installed_sha256": "768dccb609b60f1f51094a0fc615e43b976755a25e4adc421c1d0a099771ff2b",
+    "byte_fixed": false,
+    "bytes": 5929
+   },
+   "_test_review_tooling_rev.py": {
+    "r3_sha256": "5ba4284e691aad0852d3719f55c798b528f14a315ed115040d599d90d423202f",
+    "fixed_sha256": "bf0cad0040a47373dbf597d2f2b357ee8dec023c9c19f26109ca663a5bba3ad9",
+    "installed_sha256": "0bb8bb8346153c1c04d5684e88efedbb03494161014e303afd3496896eae3ba8",
+    "byte_fixed": true,
+    "bytes": 113667
+   },
+   "harness_result.json": {
+    "r3_sha256": "3940544e6ce63a3202429039bc04f1d1425fdbf2ea181a2737c86d5429e1f18e",
+    "fixed_sha256": "3940544e6ce63a3202429039bc04f1d1425fdbf2ea181a2737c86d5429e1f18e",
+    "installed_sha256": "d02db01bbbbf4d3ac8383c5ddb624a524aca46833d03405ea9e19e9804ca19f1",
+    "byte_fixed": false,
+    "bytes": 35515
+   },
+   "BRIEF_L1.template.md": {
+    "r3_sha256": "c62234359a11553e8bb2c549fec4fc1fedf1bd8cf19a4d92c0cdbe0390ce6dcb",
+    "fixed_sha256": "38ede92b45f72e3481ded7e06189a0e7b884d06d265a4da822b20a2f48bfaf6a",
+    "installed_sha256": "fdf6b6b0fa1b01e02dba3e8d83f34d87bae2ab7fda8d4c177d92897349f35dae",
+    "byte_fixed": true,
+    "bytes": 14366
+   },
+   "BRIEF_L2.template.md": {
+    "r3_sha256": "dd24f81d0b11cbcc730d0223ed73d12a933aa7c06a074ed00adb1676fac2c436",
+    "fixed_sha256": "56549f0a3d73e7f3d570b5cff016c9f8f9903d3e67275c2cf5fee041ca206971",
+    "installed_sha256": "32c597ca6a5eb1273a6f4880fa873d7d050c1707e9e3884224567fabaf32ca4f",
+    "byte_fixed": true,
+    "bytes": 21602
+   },
+   "BRIEF_PB.template.md": {
+    "r3_sha256": "265c7b7b34886f0f1b2ba05e4734f18b08f02be3872b832eadc66135cd617e00",
+    "fixed_sha256": "3ad1f33625c4b9399d66521b770436ff8152be2d8199ec596b4268aaa878f101",
+    "installed_sha256": "df40402217c909d098c6147f6093697d2af20040ddb1b982eefdf684ca9fc5d5",
+    "byte_fixed": true,
+    "bytes": 19135
+   },
+   "BRIEF_FIXUP.template.md": {
+    "r3_sha256": "7e0708a2118b3ac549d28a69a30304191574efd134731ecd15cbf44341cc1b62",
+    "fixed_sha256": "70bc4199227290c66ceba1a94ee05312276cf0a2fdb4f3fb246f76893a9db4ec",
+    "installed_sha256": "582d0af4d67bab68f887dd58a0d81ab2af8200235e2652d7510f7e1d5d063bad",
+    "byte_fixed": true,
+    "bytes": 9962
+   },
+   "BRIEF_RC.template.md": {
+    "r3_sha256": "2d7299fd5b3028bd07ccfcbbbeb88777e6368b1414b4ba4c238af6937f509ce2",
+    "fixed_sha256": "208968cbef5019713fc629e0c2db517818a7c424752e3e64ede8bccc7df998e1",
+    "installed_sha256": "ca095c099ececa6252e065743b6ab14d268b1fffe0c27445d754997a827a1878",
+    "byte_fixed": true,
+    "bytes": 9461
+   },
+   "BRIEF_L3.template.md": {
+    "r3_sha256": "6e65d4292ce8ea005dbc5cf370cf455f62db5e8ac01620448646a687873d2db6",
+    "fixed_sha256": "85631316472fc0f148f4e6f6402a185fde71522ac0b87e3c8b670a10ebbbcf47",
+    "installed_sha256": "2c3bcc8b0d4192a14c4f04ea38111f95964fed1f3652ab2d7e6dcf0d99a0cc79",
+    "byte_fixed": true,
+    "bytes": 13101
+   }
+  },
+  "harness_result_json": {
+   "path": "OUT/h/review/harness_result.json",
+   "sha256": "1d576473f758f9482030506f36d301e91e03afeb9209e57fa4afd1c2d5033383",
+   "bytes": 35520,
+   "note": "it names this lane's mirror paths, as R3's named R3's; R3's landed result (3940544e...) describes the unfixed bytes and is not installed"
+  },
+  "shared_files_in_my_run": {
+   "Rev/phase0_lanes/build_launch.py": "01dca7a8e3c02694558a2235ccef3923d489fe377d196f0368090607408f65c8",
+   "campaign/_launch_message_check.py": "6bee41d9235bdcbfa392be5fb135bc33832cdc5e88480ec30b0695b02b997bd8"
+  },
+  "first_l2_l2o_launch_must_show": {
+   "what": "a pilot: one part, L2 (Fable) and L2O (Opus), launched blind in the same wave; the other nine parts wait for it",
+   "a_briefs": "both written briefs: brief pin check MATCH and launch message check MATCH with no gap; the hard-stop paragraph with its exception sentence exactly once; step 8 and the LAYER RULES once, with the corrected intro; the L2 brief names L2O on 0 lines and the L2O brief names L2 (token-bounded) on 0 lines; the two briefs differ in lane-identity lines only",
+   "b_launch": "the launch rows name the models the builder states; get_usage was read before the Fable launch (OW-47 rule 1)",
+   "c_deliverables": "in each landed lens every rows_checked entry has a layer_recheck list and a step-8 check; every record's claim text is found verbatim in its row and field, its tokens are ids of word rows in the part's extract, its layer_rows carry the tier and src those rows give, and its verdict is HOLDS, CONFLICTS or UNAVAILABLE; every CONFLICTS record and every tier finding names a finding id present in findings; end_review is present",
+   "d_end_review_parse_entries": {
+    "rule": "only twin pairs whose decoded case, gender or number differ; never tense or voice, never a difference of capitalisation between the two decoders' labels",
+    "expected_pairs_per_part": {
+     "W1": 0,
+     "W2": 1,
+     "W3": 3,
+     "W4": 1,
+     "W5": 6,
+     "W6": 3,
+     "W7": 1,
+     "W8": 0,
+     "W9": 0,
+     "W10": 3
+    },
+    "one_fewer_is_also_right_where_the_two_tokens_differ_in_form": {
+     "W4": 1
+    },
+    "if_a_lane_lists_many_more": "it compared labels as stored; its list is not trusted and PB is told so"
+   },
+   "e_tools": "tool_runs show each RUN-marked tool run at its pinned SP path (no copy of a tool), on private copies under the lane's work folder; the final message reports nothing written outside OUT; the pinned tools' digests are unchanged after the lane",
+   "f_budget": "each lane's reported tool calls against its 45; if either lane stopped short of the re-check, or returned records for some rows only, the other nine parts wait and the budget is raised through a tested builder change",
+   "g_then_PB": "the part's PB brief lists L1, (L1F), L2, L2O; its ruling's layer_rulings has one entry for every CONFLICTS record of both Greek lenses and for every point where they disagree, and its end_review carries both lenses' entries",
+   "proceed": "when a to f hold the round proceeds; if one fails, stop and report it before any other part is launched"
+  },
+  "after_install": [
+   "every lane's brief gains the hard-stop paragraph; L1, L3, FIXUP and RC briefs differ from before by that paragraph only",
+   "PB and PB2 refuse a part until lens_L2O has landed",
+   "any change to these fourteen files is a new tooling change: build lane, one Fable and one Opus blind check, a Fable boss; the harness runs only from a scratch copy with the step 2 baseline"
+  ],
+  "carried_to_the_next_builder_change": [
+   "pin unit_02_parse_disagreements.json to L2, L2O, PB and PB2, or carry the part's pairs by word-row id",
+   "LAYER RULES for L1F when it pins the extract",
+   "a builder test that a lens PB pins carries layer_recheck",
+   "arms A25, A29 and A32 as in finding 5; the recorder's 'on Opus' text"
+  ]
+ },
+ "owner_questions": [
+  {
+   "n": 1,
+   "condition": "only if a part's round-1 ruling (PB) already landed on the old tooling; whether one exists is UNAVAILABLE to me",
+   "question": "For such a part, does round 1 run again with the new L2 and L2O lenses, or does it go to PB2, where L2O's findings can become corrections or end-review items but no FIXUP order?",
+   "recommended": "run round 1 again for that part: F-02 and F-03 are why this change exists, and PB2 cannot order a FIXUP (it touches OW-40's cap, so it is the owner's word)"
+  }
+ ],
+ "not_checked": [
+  "R3's harness diff (70 KB) was not read whole; I read the constants and functions my fixes touch, and the arm comparison rests on the two checks, which agree (armdiff and AST)",
+  "the harness on R3's unfixed bytes was not run again by me (three GREEN runs are REPORTED); mine ran on the fixed bytes",
+  "C1, C2, C3, C5 and C5b figures were not re-measured outside the harness arms; the two checks agree on every one",
+  "the applier's failure as a copy (R3A1's measure); whether check_tiling.py, citation_sweep.py, check_marks.py and sweep.py run as copies (not pinned to me); the exception sentence claims nothing about it",
+  "unit_02_parse_disagreements.json (not pinned): my 18 pairs are not matched with it id by id",
+  "the review round's state, lanes in flight, renders against the real SP, and a real lane doing step 8",
+  "ruling_x1r2b.json beyond its three named keys (counts and the routes); ruling_r0b.json beyond the items naming the applier's digest-only run",
+  "the two fix sentences are my wording and no second lane has read them; the harness holds their bytes, not their sense",
+  "the workspace lifecycle files were not read: this lane ran no git and made no worktree, and OUT was assigned by the brief",
+  "pins were verified at the start and again on resume (2026-12-14), not in between; the harness ran on 2026-12-10, between the two",
+  "the two unpinned shared files may have changed since my harness run recorded their digests on 2026-12-10; step 4 of the procedure tests it"
+ ],
+ "workspace": {
+  "temporary_root": "C:/Users/lowel/AppData/Local/Temp/claude/s/436798171448/scratchpad/rev_p0/lane_R3B",
+  "owner": "Revelation orchestrator (directory assigned by BRIEF_R3B)",
+  "retained_paths": "all of OUT; fixed/review and h/review/harness_result.json are needed until the install is recorded; h/mirror, h/work and f1 are large or spent and may be cleared after it",
+  "dirty_untracked": "n/a: OUT is not a git worktree",
+  "disposition": "active (held for the orchestrator)"
+ },
+ "evidence_files_in_OUT": [
+  "delta_01_pins.json",
+  "delta_02_measures.json",
+  "delta_03_ruling.json",
+  "boss_measures.json",
+  "baseline/",
+  "r3/",
+  "diffs/",
+  "fixed/review/",
+  "h/review/harness_result.json",
+  "h/harness_stdout.txt",
+  "h/harness_times.txt",
+  "scripts: s01_pins.py, s02_explore.py, s03_measure_fix.py, s05_ruling.py",
+  "resume_reverify.json",
+  "s06_resume.py"
+ ],
+ "e19_selfreport": "I ran no listing and no glob, no recursive search and no existence test. Every Read and every script opened one exact file path. Disclosures: two shell calls changed into a folder of my own inside OUT and printed files there by exact name (relative to that folder, not absolute); two Reads opened my own persisted command output by the exact path the tool printed; R3's harness, run from OUT/h/review as a background job that set its own folder, removes and rebuilds its own OUT/h/mirror and reads pinned SP files and the two unpinned shared files by exact path; byte copies of two pinned tools were run once each inside OUT/f1/work, on a private copy of W1's rows (rc 1 each; the suite's use line says it writes its report beside its input, which is that folder; I did not look). Directories were made only inside OUT. No git, receipt, registry or ledger; nothing written outside OUT; nothing under SP/Rom opened; no network. While the harness ran I waited with shell loops that grepped my own harness_times.txt by exact path (one open-ended loop, which the tool moved to the background and which never reported back, then eight bounded ones), read one background task's output file by the exact path the tool printed, and loaded the Monitor tool's schema without using it. On resume one script re-hashed the 74 pinned inputs and my own copies, each by exact path.",
+ "final_message": {
+  "file": "final_message.md",
+  "sha256": "23cb3ff72395be8171345b8566e6d4a3ad0774a94059a58b89a890b83bb68454",
+  "lines": 20
+ },
+ "tool_calls_used": {
+  "value": 45,
+  "tier": "TRANSCRIBED",
+  "how": "my own tally including the call that runs this generator; budget about 40; the overrun is eleven calls spent waiting on the 42.4-minute harness run and three on the resume check"
+ },
+ "limit": "accountable work summary; not chain of thought and not independent proof",
+ "interruption": {
+  "what": "the lane stopped on the weekly Fable usage limit while its harness run was in flight; the coordinator's message resumed it on 2026-12-14, same attempt and execution; no finished unit was restarted",
+  "done_before": [
+   "U01 every pinned digest verified (delta_01_pins.json)",
+   "U02 both checks, BRIEF_R3, the OW-47 entry, R2B2's ruling and R3's change record, report and final message read whole",
+   "U03 my measures and the byte fixes (boss_measures.json, delta_02_measures.json)",
+   "U04 the harness on the fixed bytes was launched at 2026-12-10T00:27:57Z; it finished at 2026-12-10T01:10:20Z with rc=0 while the lane was stopped",
+   "the generator of this file was written, not run"
+  ],
+  "done_after": [
+   "every pinned input re-hashed and my own byte copies re-checked (resume_reverify.json): 74 pinned, 0 mismatches, 55 of my copies checked, 0 changed",
+   "U04 the harness result read and compared with R3's record",
+   "U05 final_message.md, then this ruling (delta_03_ruling.json)"
+  ]
+ }
+}

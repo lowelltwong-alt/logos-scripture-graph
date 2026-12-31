@@ -1,0 +1,37 @@
+[
+ {
+  "id": "C1",
+  "file": "SP\\Rev\\phase0_landed\\T3\\spec_t3.py",
+  "find": "span=\"%s-%s\" % (key(*TRIBES[0]), key(*TRIBES[0])))\\n# WEB mid-verse paragraphs at no WEB start",
+  "replace": "span=\"%s-%s\" % (key(*TRIBES[0]), key(*TRIBES[0])))\\ncmv(\"typed absence\", RC + \" (re-pointed: the span-scoped SBL absence, from the zone span of the test this one is ported from to 7:5-8)\", \"No SBL sign stands in this span.\", {\"false_mark_absence_claim\": any(key(*p) in SBL for p in TRIBES)}, span=SP7)\\ncmv(\"symmetry\", C + \" (T3B ruling on T3A1 D1: the span field of a row discloses nothing by itself)\", \"A pilcrow opens the next unit.\", {\"mark_symmetry_gap\": True}, span=\"%s-%s\" % (key(*rp_int), key(rp_int[0], rp_int[1] + 2)))\\ncmv(\"symmetry\", C + \" (T3B ruling on T3A1 D1: the control, the onset start named in prose)\", \"RP pilcrow at %s opens the unit.\" % cv(rp_int), {\"mark_symmetry_gap\": False, \"paragraph_mark_claim\": False}, span=\"%s-%s\" % (key(*rp_int), key(rp_int[0], rp_int[1] + 2)))\\n# WEB mid-verse paragraphs at no WEB start",
+  "find_count_in_landed": 1
+ },
+ {
+  "id": "C2",
+  "file": "SP\\Rev\\phase0_landed\\T3\\spec_t3.py",
+  "find": "in Revelation it stands in one SBLGNT verse, 15:4, which the T3 test lists). Runs are letters, so it never sits inside one.",
+  "replace": "in Revelation it stands in one SBLGNT verse, 15:4, which the T3 test lists). A run may span it (GREEK_RUN takes Greek punctuation), so a copy that carries the ASCII semicolon there is not the bytes of the witness: a defect, never fixed.",
+  "find_count_in_landed": 1
+ },
+ {
+  "id": "C3a",
+  "file": "SP\\Rev\\phase0_landed\\T3\\spec_t3.py",
+  "find": "('uses neither SBL_ABSENT nor WEB_EMPTY',\n         \"the test's own guard: it asserts that rev_lib's empty SBL_ABSENT and WEB_EMPTY stay empty and that no staged tool uses them (brief Task 2)\"",
+  "replace": "('uses neither SBL_ABSENT nor WEB_EMPTY',\n         \"the test's own guard: it asserts that no staged tool uses rev_lib's SBL_ABSENT or WEB_EMPTY (brief Task 2); the test does not itself read them\"",
+  "find_count_in_landed": 1
+ },
+ {
+  "id": "C3b",
+  "file": "SP\\Rev\\phase0_landed\\T3\\spec_t3.py",
+  "find": "('not used & {\"SBL_ABSENT\", \"WEB_EMPTY\"}',\n         \"the test's own guard: it asserts that rev_lib's empty SBL_ABSENT and WEB_EMPTY stay empty and that no staged tool uses them (brief Task 2)\"",
+  "replace": "('not used & {\"SBL_ABSENT\", \"WEB_EMPTY\"}',\n         \"the test's own guard: it asserts that no staged tool uses rev_lib's SBL_ABSENT or WEB_EMPTY (brief Task 2); the test does not itself read them\"",
+  "find_count_in_landed": 1
+ },
+ {
+  "id": "C5",
+  "file": "SP\\Rev\\phase0_landed\\T3\\spec_t3.py",
+  "find": "                want_dir.setdefault(k_, td_)\\n            rp_claims = [mm for t, mm in claims if t == \"RP\"]\\n            for ref, (types, direction) in want_dir.items():\\n                _, c, v = ref.split(\".\")\\n                near = re.compile(rf\"{re.escape(ref)}|\\\\b{c}[:.]{v}\\\\b\")\\n                disclosed = any(n_.start() - 160 <= r_.start() and r_.end() <= n_.end() + 160\\n                                for n_ in near.finditer(text) for r_ in rp_claims)",
+  "replace": "                want_dir.setdefault(k_, td_)\\n            rp_claims = [mm for t, mm in claims if t == \"RP\"]\\n            # Rev T3B (BOSS ruling on T3A1 D1; a logic change): the span field and the refs tail of a row name its seam verses on\\n            # every row, so a verse number standing there discloses nothing. Only a number in the prose, outside the span string, counts\\n            t3b_span = row.get(\"span\") if isinstance(row.get(\"span\"), str) else \"\"\\n            t3b_own = [(i_.start(), i_.end()) for i_ in re.finditer(re.escape(t3b_span), text)] if t3b_span else []\\n            t3b_own.append((len(prose_of(row)), len(text)))\\n            for ref, (types, direction) in want_dir.items():\\n                _, c, v = ref.split(\".\")\\n                near = re.compile(rf\"{re.escape(ref)}|\\\\b{c}[:.]{v}\\\\b\")\\n                disclosed = any(n_.start() - 160 <= r_.start() and r_.end() <= n_.end() + 160\\n                                for n_ in near.finditer(text) for r_ in rp_claims\\n                                if not any(a_ <= n_.start() and n_.end() <= b_ for a_, b_ in t3b_own))",
+  "find_count_in_landed": 1
+ }
+]

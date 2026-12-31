@@ -1,0 +1,430 @@
+{
+ "book": "Rev",
+ "corpus": "rows_v1_final.jsonl",
+ "corpus_sha256": "48d84041839aa4b11bfa61e03e057540505ebd15a43790ea0beb38f4ada825e7",
+ "model": "claude-opus-5-5",
+ "grader_role": "blind merged-close lane, one of a Fable and Opus pair (OW-44 point 1)",
+ "audit_coverage": {
+  "read": [
+   "the brief and the continuation contract (sha verified)",
+   "70 pinned inputs hashed before and after; governance, evidence, dry report, validator report, carrier, boss record, manifests by key",
+   "items 23, 22, 21, 20 by tool runs and bounded reads",
+   "30 rows by eye, all 95 by script",
+   "named questions by script (work\\s16-s24)",
+   "a3: brief and contract re-verified; 82 pinned inputs hashed three times",
+   "a3: new dry report and receipt preview by key; README in full and every number audited by script",
+   "a3: 22 RC-4 rows read whole; six scholar-record unit ranges, section 8 and lines 24546-24548 read line by line",
+   "a3: _close_book.py lines 392-402 and 444-524; close_params constants; close gate lines 448-463 and 608-636"
+  ],
+  "what_i_did_not_check": [
+   "neighbour rows of the 22 were read only at their seam sentences",
+   "the scholar record outside the ranges above (targeted greps only)",
+   "lens and writer files not pinned to me: the lens side of NQ-1 and NQ-9 is UNAVAILABLE",
+   "the README's 40/10 frontier-source split (its source is not pinned)",
+   "EXTRACTED claims in rows that cite unpinned files (rev_web_departures, strategy_plan_Rev, rev_lib.py): UNAVAILABLE",
+   "the Fable post-flight audit of the scholar record (lane A's matter)"
+  ]
+ },
+ "byte_verifications": [
+  {
+   "claim": "corpus sha256 equals the pinned value",
+   "tool": "s24_build.py assertion",
+   "result": "pass"
+  },
+  {
+   "claim": "every Greek quotation stands in the cited verse of the cited witness (1864 runs)",
+   "tool": "s13_quotes.py",
+   "result": "pass"
+  },
+  {
+   "claim": "final rows = joined rows except review_status and two null hold keys in all 95",
+   "tool": "s16_nq.py, s24_build.py",
+   "result": "pass"
+  },
+  {
+   "claim": "joined = 10 parts + 157 changes; only chunk_index differs in 88 rows, as its manifest says",
+   "tool": "s16_nq.py",
+   "result": "pass"
+  },
+  {
+   "claim": "all 157 change values are in the final rows",
+   "tool": "s16_nq.py",
+   "result": "pass"
+  },
+  {
+   "claim": "WBF-refuted C33 is corrected: in W6-005 no 13:2/13:4 quotation stands between the two sentences",
+   "tool": "s24_build.py",
+   "result": "pass"
+  },
+  {
+   "claim": "routed items 284, no doubles; three recounts equal",
+   "tool": "s16_nq.py, s17_more.py",
+   "result": "pass"
+  },
+  {
+   "claim": "feed rows M8-Rev-042/052/070/085/088 match the corpus in span and confidence",
+   "tool": "s24_build.py",
+   "result": "pass"
+  },
+  {
+   "claim": "re-measured counts behind MEASURED tags in the rows I read",
+   "tool": "s18_verify.py, s19_verify2.py",
+   "result": "pass"
+  },
+  {
+   "claim": "Rev-P05 says 17 script names",
+   "tool": "s21_fix.py",
+   "result": "fail: 16 (disclosed in v11 tail)"
+  },
+  {
+   "claim": "README numbers after the repin",
+   "tool": "s06-s08 over dims, feed, sidecar",
+   "result": "every number matches (758/284/101/492/48/14 and the rest); 4 unruled pairs equal the atlas"
+  },
+  {
+   "claim": "22 RC-4 rows' quotations and mark claims",
+   "tool": "s12_j2.py, s14_verify.py",
+   "result": "276 checks, 0 flags; all pilcrow/sign/footnote claims match pmarks and the SBLGNT file"
+  },
+  {
+   "claim": "scholar record per-entry revision counts",
+   "tool": "s19-s21",
+   "result": "15 entries disagree with the fix-up logs; sum 57 against the record's own 63; 35 landed-id labels name the wrong passage"
+  },
+  {
+   "claim": "licence strings in section 8",
+   "tool": "s17_licence.py",
+   "result": "RP/SBLGNT strings found in pmarks; WEB line in inventory/strategy/rows; 'public domain' 0 in 7 files"
+  },
+  {
+   "claim": "attempt census",
+   "tool": "census tool without --write",
+   "result": "Rev attempts 168, transcript_retained 0, written False"
+  }
+ ],
+ "residual": [
+  {
+   "row_id": "56 rows (Rev-P05 class)",
+   "e_class": "tier: MEASURED names a writer script not in evidence",
+   "severity": "low",
+   "origin": "writer waves W2-W10; routed as REV-FE-ORCH-17 (v11 provenance tail)",
+   "defective_text": "e.g. '... as gen_w4_rows.py confirms on the skeleton (MEASURED)' (W4-007); 16 script names stand beside MEASURED, 15 of them not among the landed outputs",
+   "byte_evidence": "s21_fix.py over every string field: 16 distinct names (my first count of 17 was an escape artifact, corrected). I re-measured the counts my rows rest on: katekae 3x in 8:7 RP and SBL; angelos after the ordinal at 8:8, 8:10, 8:12, 9:1, 9:13, 11:15 and not at 8:7; menas pente at 9:5, 9:10; erchomai tachy at 3:11, 22:7, 22:12, 22:20; martyr- in 21:9-22:21 at 22:16, 22:18, 22:20; mia hora at 18:10, 18:17, 18:19; ekrinen at 18:20, 19:2; eis ten eremon at 12:6, 12:14. Every one holds (MEASURED, s18_verify.py, s19_verify2.py).",
+   "proposed_cure": "None at this close (OW-40: tier questions after the second fix-up round go to the end review). Re-tier to REPORTED or deliver the scripts at the campaign-end review."
+  },
+  {
+   "row_id": "W1-006",
+   "e_class": "stale statement",
+   "severity": "low",
+   "origin": "writer W1; routed as REV-FE-ORCH-16",
+   "defective_text": "'No morphology layer is staged' (row for 1:12-1:16)",
+   "byte_evidence": "case-insensitive search over the corpus: one row; v11 tail lines 1034-1038 say the same and keep the row",
+   "proposed_cure": "None at close; the end review decides."
+  },
+  {
+   "row_id": "W5-008",
+   "e_class": "edge wording",
+   "severity": "low",
+   "origin": "writer W5 (fix-up round)",
+   "defective_text": "'9:12 closes on the notice Ἡ οὐαὶ ἡ μία ἀπῆλθεν (rp:Rev.9.12)'",
+   "byte_evidence": "Rev_rp.txt 9:12 begins with those words and ends '... ἔτι δύο οὐαὶ μετὰ ταῦτα'. Read as 'the fifth trumpet's unit closes on the notice of 9:12' the sentence is true; read as the verse's last words it is not (MEASURED edge test s19_verify2.py; reading INFERRED)",
+   "proposed_cure": "Optional wording at the end review: '9:12, the notice Ἡ οὐαὶ ἡ μία ἀπῆλθεν ..., closes the fifth trumpet'."
+  },
+  {
+   "row_id": "W10-002",
+   "e_class": "edge wording (truncated end quotation)",
+   "severity": "low",
+   "origin": "writer W10",
+   "defective_text": "'21:21 ends with the street, ἡ πλατεῖα τῆς πόλεως χρυσίον καθαρόν (rp:Rev.21.21)'",
+   "byte_evidence": "Rev_rp.txt 21:21 ends '... χρυσίον καθαρόν ὡς ὕελος διαυγής'; the quoted words stand in the verse but are not its end (MEASURED, s19_verify2.py)",
+   "proposed_cure": "Optional: add the closing simile or say 'ends with the clause of the street'."
+  },
+  {
+   "row_id": "none (completion receipt preview Rev_completion.preview.json, pinned)",
+   "e_class": "receipt text contradicts the models of this pair (provenance claim)",
+   "severity": "medium",
+   "origin": "close tool receipt template fed by grader carrier v4 (OW-25 text)",
+   "defective_text": "ow26_merged_verdict_close.weakness_statement: '... both run on the one fallback model family (OW-25) ...'; grader_fallback.statement: 'Author and grader now share one set of weights. ... Model-family decorrelation is therefore unavailable for the rest of the campaign ...'",
+   "byte_evidence": "The same preview's merged_lane_models reads A claude-fable-5-2, B claude-opus-5-5 (directive 'OW-42 as amended by OW-44'); its full_mesh_disclosure puts L1F, L2, the rulings and the blind confirmation on claude-fable-5-2 and the writers, L1, L2O, L3 and fix-ups on claude-opus-5-5; the dry report's merged_lane_models_from_carrier agrees; my brief's J0: 'Record no fallback and no downgrade for yourself: none is in force for this pair.' Two families ran this book, so the two sentences are false of Revelation (EXTRACTED).",
+   "proposed_cure": "Before --close: make the receipt's weakness_statement name the two lanes' models as merged_lane_models does, and either drop grader_fallback for this book or scope its statement to what the carrier still covers; re-run the dry run and have one blind check read the new preview."
+  },
+  {
+   "row_id": "none (item 20 scholar record SP\\Rev\\scholar_record\\REV_SCHOLAR_RECORD.v1.md)",
+   "e_class": "per-entry revision-log counts and landed-id labels contradict the fix-up change logs",
+   "severity": "medium",
+   "origin": "scholar record generator; check_scholar_record.py (17/17 PASS) does not test it",
+   "defective_text": "'Recorded changes to this entry in the revision logs: 0.' under Revelation 11:14 (line 23120); '(11:14–11:14, landed id Revelation 11:7–13)' (lines 22997, 23019, 23047)",
+   "byte_evidence": "fixup_W5_changes.json: change row_id W5-013 carries span Rev.11.14-Rev.11.14 and its id_map maps landed W5-013 to new W5-014, span Rev.11.14; the unit's own text says its rationale was 'remedied in the revision entries'. By script over the record and both fix-up files (s19-s21): every per-entry count equals the changes keyed by the landed id that the final rows now give to that entry, so 13 W5 entries (8:6 to 11:14) and 2 W3 entries (5:1-10 shows 1, 5:11-14 shows 9) disagree with the logs' own span and id map; the counts sum to 57 while line 158 says 63, the 6 changes of landed W3-004 (now 5:11-14) being counted nowhere; all 35 'landed id' parentheticals name the passage that now carries the id, not the landed row (MEASURED).",
+   "proposed_cure": "In the generator, attribute each revision-log change through the fix-up id_map (or the change's own span) and label a landed id by the landed row's span; regenerate, run both tools with --check, and one blind confirmation of the changed lines. No row, boundary or finding text changes."
+  },
+  {
+   "row_id": "none (item 20 scholar record section 8, lines 31042-31067)",
+   "e_class": "licence term of the English text not stated (the record discloses it)",
+   "severity": "low",
+   "origin": "book files carry no WEB licence term",
+   "defective_text": "Section 8 states RP and SBLGNT terms but, for the English text, only that the book's files name WEB and say its attribution travels; it says the public-domain description 'should be confirmed ... before this record is published'.",
+   "byte_evidence": "s17: 'public domain' occurs 0 times in pmarks, the formula inventory, the strategy, the verse inventory, the WEB file, the rows and their manifest; the WEB line in the inventory, strategy and rows reads 'World English Bible (WEB); its attribution terms travel with any quotation' (MEASURED).",
+   "proposed_cure": "State WEB's licence term from a pinned source before publication (publication is the owner's act)."
+  }
+ ],
+ "close_gate_assessment": [
+  {
+   "item": "item 1",
+   "met": false,
+   "type": "DUE_AT_CLOSE_ACT",
+   "evidence": "Close evidence for this item is the close act's own (dry report: close evidence pinned, missing 1, 14, 16, 18, 19, 25). support_sample.v1.json names 10 of 47; I re-derived both edges of all 10 (J1). The dry gate 'close evidence pinned' lists item 1 missing: only the orchestrator can pin it.",
+   "tier": "MEASURED (J1); EXTRACTED (dry report)"
+  },
+  {
+   "item": "item 2",
+   "met": true,
+   "type": "MET",
+   "evidence": "validator report hard_status GREEN (citation_sweep, web_quotes 23/0, mark_symmetry, ngram7, cap_sweep, role_tokens, placeholders); soft FLAGS refs_mirror, universals 143, register",
+   "tier": "REPORTED (shipped report; I did not re-run the suite)"
+  },
+  {
+   "item": "item 3",
+   "met": true,
+   "type": "MET",
+   "evidence": "campaign-level list; nothing in the files I read is a deferred item owed by this book at its close",
+   "tier": "INFERRED"
+  },
+  {
+   "item": "item 4",
+   "met": true,
+   "type": "MET",
+   "evidence": "OW-1 obligations: retro duties are campaign-level; this book's rows carry tiers and disclosures (scholar checker PASS 17/17)",
+   "tier": "INFERRED"
+  },
+  {
+   "item": "item 5",
+   "met": true,
+   "type": "MET",
+   "evidence": "79 dry gates evaluated; item 5 appeals are not read by the close tool (not_evaluated_by_this_tool); no appeal file is pinned to me",
+   "tier": "EXTRACTED; appeals UNAVAILABLE"
+  },
+  {
+   "item": "item 6",
+   "met": true,
+   "type": "MET",
+   "evidence": "Revelation requirements: Byzantine primary and SBLGNT secondary witnesses staged (pmarks sources, OW-31); 12:18 numbering handled on the WEB face (NQ-4)",
+   "tier": "EXTRACTED"
+  },
+  {
+   "item": "item 7",
+   "met": true,
+   "type": "MET",
+   "evidence": "retro semantic audit: whole-book rulings WBC/WBQ and blind confirmation WBF on file; 157 late changes all in the final rows",
+   "tier": "MEASURED (changes) / REPORTED (rulings)"
+  },
+  {
+   "item": "item 8",
+   "met": true,
+   "type": "MET",
+   "evidence": "OW-3 quality follow-up: fix-up rounds W3 and W5, two rulings on W5, confirmations; repaired rows checked (J2)",
+   "tier": "MEASURED / REPORTED"
+  },
+  {
+   "item": "item 9",
+   "met": true,
+   "type": "MET",
+   "evidence": "repair-advance ruling: repairs landed before close; nothing open in the rows I read",
+   "tier": "INFERRED"
+  },
+  {
+   "item": "item 10",
+   "met": true,
+   "type": "MET",
+   "evidence": "Fable boss: rev_boss_audit.v1.json, 26 conditions MET, 95 CONFIRM, rulings by claude-fable-5-2",
+   "tier": "REPORTED (transcribed rulings) / MEASURED (conditions re-tested in part, NQ-2)"
+  },
+  {
+   "item": "item 11",
+   "met": true,
+   "type": "MET",
+   "evidence": "hard-book track: OW-42 Fable boss for Revelation",
+   "tier": "REPORTED"
+  },
+  {
+   "item": "item 12",
+   "met": true,
+   "type": "MET",
+   "evidence": "campaign-level decision; blocks the campaign, not this book (the deferred review itself is entered under the OW-28 addendum)",
+   "tier": "EXTRACTED (gate text)"
+  },
+  {
+   "item": "item 13",
+   "met": false,
+   "type": "OWED_TRANSCRIPT_AUDIT",
+   "evidence": "Stage-1 transcript audit: 168 attempts, 0 transcripts retained, 0 bytes audited, reconcile NOT_RUN; owed, not met (census without --write).",
+   "tier": "MEASURED"
+  },
+  {
+   "item": "item 14",
+   "met": false,
+   "type": "DUE_AT_CLOSE_ACT",
+   "evidence": "Close evidence for this item is the close act's own (dry report: close evidence pinned, missing 1, 14, 16, 18, 19, 25). census: 165 attempts; cure binding of the 157 late changes measured (old-value sha 157/157 against the parts, new value 157/157 in the final rows); the item-14 close evidence itself is missing in the dry gate",
+   "tier": "MEASURED / EXTRACTED"
+  },
+  {
+   "item": "item 15",
+   "met": true,
+   "type": "MET",
+   "evidence": "OW-11 scope expired at Daniel's close; this close runs under OW-36/OW-37 point 3; this lane wrote only in its OUT directory",
+   "tier": "EXTRACTED (gate text); MEASURED (pins unchanged)"
+  },
+  {
+   "item": "item 16",
+   "met": false,
+   "type": "DUE_AT_CLOSE_ACT",
+   "evidence": "Close evidence for this item is the close act's own (dry report: close evidence pinned, missing 1, 14, 16, 18, 19, 25). only the orchestrator can supply it (not_evaluated_by_this_tool lists item 16)",
+   "tier": "EXTRACTED"
+  },
+  {
+   "item": "item 17",
+   "met": true,
+   "type": "MET",
+   "evidence": "model roles: frozen manifest names D1/D2 claude-opus-5-5 and D3/D5 claude-fable-5-2; rulings claude-fable-5-2; carrier names lane A Fable, lane B Opus. Carrier weakness text still cites OW-25 (process finding)",
+   "tier": "EXTRACTED"
+  },
+  {
+   "item": "item 18",
+   "met": false,
+   "type": "DUE_AT_CLOSE_ACT",
+   "evidence": "Close evidence for this item is the close act's own (dry report: close evidence pinned, missing 1, 14, 16, 18, 19, 25). only the orchestrator can supply them",
+   "tier": "EXTRACTED"
+  },
+  {
+   "item": "item 19",
+   "met": false,
+   "type": "DUE_AT_CLOSE_ACT",
+   "evidence": "Close evidence for this item is the close act's own (dry report: close evidence pinned, missing 1, 14, 16, 18, 19, 25). only the orchestrator can supply it",
+   "tier": "EXTRACTED"
+  },
+  {
+   "item": "item 20",
+   "met": false,
+   "type": "NOT MET: scholar record revision counts and landed-id labels contradict the change logs (medium)",
+   "evidence": "Generator and checker reproduce (IDENTICAL; PASS 17/17) and the six units read show grounds in their own terms with dissent findable, but the per-entry revision-log counts and landed-id labels contradict the fix-up change logs (medium residual). WEB licence term unstated (low, disclosed by the record).",
+   "tier": "MEASURED"
+  },
+  {
+   "item": "item 21",
+   "met": true,
+   "type": "MET",
+   "evidence": "method record v11: gen --check MATCH, checker PASS 13/13",
+   "tier": "MEASURED"
+  },
+  {
+   "item": "item 22",
+   "met": true,
+   "type": "MET",
+   "evidence": "README regenerated after the repin; every number re-measured against dims, feed and sidecar matches; gen_atlas_rows MATCH; check_atlas_rows PASS 24 checks, 16 tampers caught; feed sha c0121e81.",
+   "tier": "MEASURED"
+  },
+  {
+   "item": "item 23",
+   "met": true,
+   "type": "MET",
+   "evidence": "7 proposals adjudicated ADOPT; each adopted text once in v11 at its section; shared log append before/after sha match",
+   "tier": "MEASURED"
+  },
+  {
+   "item": "item 24",
+   "met": true,
+   "type": "MET",
+   "evidence": "tiers present; validator GREEN; Rev-P05 class (MEASURED beside undelivered scripts, 56 rows) is a disclosed tier debt routed to the end review",
+   "tier": "MEASURED"
+  },
+  {
+   "item": "item 25",
+   "met": false,
+   "type": "DUE_AT_CLOSE_ACT",
+   "evidence": "Close evidence for this item is the close act's own (dry report: close evidence pinned, missing 1, 14, 16, 18, 19, 25). this lane and lane A are the two blind lanes; the dry gates 'landing manifest present' and 'two distinct blind lanes, both landed and both read' are unmet until both land",
+   "tier": "EXTRACTED"
+  },
+  {
+   "item": "addendum OW-20",
+   "met": true,
+   "type": "MET",
+   "evidence": "Ezekiel/Daniel scope; nothing binds Revelation",
+   "tier": "EXTRACTED"
+  },
+  {
+   "item": "addendum OW-21",
+   "met": true,
+   "type": "MET",
+   "evidence": "Ezekiel ceiling; not this book",
+   "tier": "EXTRACTED"
+  },
+  {
+   "item": "addendum OW-22",
+   "met": true,
+   "type": "MET",
+   "evidence": "Ezekiel ceiling; not this book",
+   "tier": "EXTRACTED"
+  },
+  {
+   "item": "addendum OW-27",
+   "met": true,
+   "type": "MET",
+   "evidence": "Ezekiel ceiling; not this book",
+   "tier": "EXTRACTED"
+  },
+  {
+   "item": "addendum OW-28",
+   "met": false,
+   "type": "DEFERRED_OW28_FABLE_END_REVIEW",
+   "evidence": "Campaign-end Fable review deferred, never met: packet f515cb88..., 50 rows, 284 routed items (dry report deferred_never_met; receipt preview fable_end_review).",
+   "tier": "EXTRACTED"
+  },
+  {
+   "item": "addendum OW-29",
+   "met": true,
+   "type": "MET (rule of form: run condition, not graded per RC-2)",
+   "evidence": "OW-29 sets the run condition of --close (a 0-unmet dry run) and the after-close steps (status report, carriers, compact, continue). The run condition is the tool's own and the new dry report shows 11 unmet now; the after-close steps fall after the close act and are not gradable before it.",
+   "tier": "EXTRACTED"
+  },
+  {
+   "item": "addendum OW-30",
+   "met": true,
+   "type": "MET",
+   "evidence": "The new dry report meets the Fable end packet gates and the landing manifest gate; the receipt preview records holds: none.",
+   "tier": "EXTRACTED"
+  },
+  {
+   "item": "addendum OW-36, OW-37 point 3, OW-38",
+   "met": true,
+   "type": "MET (shape present; --acf and --next-book are the owner's choices, described not graded per RC-2)",
+   "evidence": "Merged pair present: A claude-fable-5-2, B claude-opus-5-5 (carrier, dry report). acf_options item22 meets_rule true; --next-book was None in the dry run and is supplied at the close act (OW-37 point 3).",
+   "tier": "EXTRACTED"
+  }
+ ],
+ "process_findings": [
+  "The grader carrier v4 (schema field still reads m8_grader_models.v3) has a weakness_statement saying both lanes run on the one fallback model family (OW-25) and asks for an OW-25 grader_fallback statement; for Revelation OW-42/OW-44 set lane A Fable, lane B Opus. The dry report takes grader_model_from_carrier = claude-opus-5-5. Unless the close tool is told otherwise, the completion receipt may record an OW-25 fallback that is not in force (NQ-5).",
+  "The brief's Verdict 2 still says grader_role is grader_fallback (OW-25); its J0 paragraph and my launch message supersede that for this book. I recorded the J0 role.",
+  "Rev-P05's figure 17 counts an escaped line break as a script name; the true count is 16 (v11 tail says so). My own first count repeated the same error because I matched names on JSON-serialised text; corrected by matching raw strings (s21_fix.py).",
+  "The crosswalk's source sha b93d26f1... is not the joined file's 063cd23d...; its 95 entries still resolve to the final rows (span, place, writer id 95/95). Which file b93d26f1 names is UNAVAILABLE to me.",
+  "Two rows (W5-001, W5-002) were reviewed in their round only by the ruling lane; this pair is their first blind reading (NQ-10: both confirmed by me).",
+  "The routed items file (284) has no doubled id; three sources recount equal (24, 12, 11).",
+  "Dropped from e1, with reasons: (a) 'the Fix A repin did not regenerate the README prose': the README is regenerated and every number re-measured true; (b) 'the named questions reuse NQ-1..NQ-6': RC-3 gave sixteen keys and I use them.",
+  "Blindness exposure: the pinned dry report and receipt preview show lane A's form-level gate outcomes (typed-unmet counts, NQ count, unmet entry paths). I used none of it; it is disclosed, not read for substance.",
+  "The census now counts 168 Revelation attempts against e1's 165 (later attempts, including this re-issue's pair).",
+  "The receipt template carries the campaign-wide OW-25 fallback text into a book where the carrier itself names a Fable lane and an Opus lane (medium residual).",
+  "The receipt's fable_end_review names reviewer claude-fable-5-1 while this book's Fable work ran on claude-fable-5-2; the end-review model is a future fact, so the id may not hold.",
+  "The README says merging the feed is the owner's act; the receipt grounds the close act, with --acf item22, on OW-37 point 3. Consistent, but the README does not say so.",
+  "check_scholar_record.py passes a record whose per-entry revision counts and landed-id labels are wrong: the checker tests packet coverage, not change attribution (INFERRED root cause: the generator keys landed ids through the final ids).",
+  "My e1 NQ-2 said the WEB is public domain, quoted from the formula inventory. It is not there (0 occurrences in 7 pinned book files); e1 read a phrase count in the record, not the passage. Corrected in NQ-2 after the RC-3 line reading."
+ ],
+ "stage1_findings_disposition": [],
+ "transcript_coverage": {
+  "attempts_total": 168,
+  "attempts_with_a_transcript": 0,
+  "attempts_with_no_transcript": 168,
+  "bytes_audited_by_stage1": 0,
+  "reconcile_verdict": "NOT_RUN",
+  "statement": "OWED, NOT MET: no Revelation attempt retains a transcript (census, no --write: 168 attempts, 0 retained); the stage-1 audit audited 0 bytes and no reconcile ran."
+ },
+ "verdict": "not_fit",
+ "statement": "On my evidence the rows are fit to assemble and the README is now true. The book is not fit to close while two medium residuals stand: the receipt preview says both lanes ran on one fallback family, which its own model list contradicts, and the scholar record misattributes revision-log changes on 15 entries and mislabels 35 landed ids. The transcript audit is OWED, NOT MET; the campaign-end review is DEFERRED; items 1, 14, 16, 18, 19 and 25 are due at the close act."
+}

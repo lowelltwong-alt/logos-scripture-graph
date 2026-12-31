@@ -1,0 +1,22 @@
+# Lane X1A1 (rev_lexical_check_x1a1_a1#e1, Fable blind checker): check of the original-language layer, final message
+
+- Verdict: FIT_WITH_FIXES. The machinery is sound and reproduces exactly; three defects must be fixed before install.
+- Inputs: brief, contract and all 22 pinned inputs equal disk; all 63 staged files equal the receipt (MEASURED). OW-36, OW-42 and OW-18 read at the named lines.
+- Tool run from a mirror, as installed: strict selftest FAIL on the one parse-code check, declared PASS, and one build. Words, lemmas and manifest equal the landed sha256; both selftest results equal the pinned ones.
+- Re-measured with my own parsers, all equal to the report: 9897 and 9833 tokens, 404 and 405 verses, every token aligned, 382 and 301 parse codes, 9689 + 59 linked and 85 unlinked SBLGNT tokens, 8318 lexicon entries byte-equal and complete, Hebrew 2794 resolved and 262 unresolved, concordance totals for all 965 rows in both sets.
+- DEFECT X1A1-01: 6 SBLGNT 'month' tokens (Rev 9:5 ... 22:2) are linked to G3375 'certainly'. Abbott-Smith's homograph suffix '_2' is not stripped, so the key sees one number where there are two.
+- DEFECT X1A1-02: 7 SBLGNT tokens that RP numbers G1163 'be necessary' (Rev 1:1, 4:1, 22:6 among them) are linked to G1210 and shown with gloss 'to bind' as REPORTED.
+- DEFECT X1A1-03 (tier, OW-18): the Strong's number of 9748 SBLGNT tokens is labelled REPORTED but is INFERRED by form equality. Against RP at the same token: 9229 of 9297 equal, 68 differ in 14 pairs.
+- CONCERN X1A1-04: the suffix rule for the three adjectival codes is sound (16 of 16 siblings agree) but its 4 tokens should be INFERRED, not REPORTED.
+- CONCERN X1A1-05: the staged SBLGNT README supports every set B decode except case V (9 tokens). The table can become REPORTED from the README; V stays ASSUMED; wording should be the README's.
+- NOTE X1A1-06: no staged file (63 + 2) decodes HEB or N-NPM-S. UNRESOLVED is right.
+- CONCERN X1A1-07: a second parse code at Rev 3:17 is dropped silently (56 such tokens in 15 set A files).
+- CONCERN X1A1-08: Hebrew links drop TBESH's letter suffix; 408 resolved items (122 numbers) store no TBESH row.
+- CONCERN X1A1-09: 8318 lexicon entry objects carry no tier field.
+- CONCERN X1A1-10: the 33 unlinked lemmas are honestly unresolved; 30 have one RP number at the same token.
+- CONCERN X1A1-11: set A and set B totals differ in 437 of 932 rows; rows do not point to each other.
+- NOTES X1A1-12 to -15: safety tests pass (three small gaps); no logic names a book outside the table; licences equal the candidates file; no Greek or Hebrew typed.
+- Owner questions: stage Robinson's parsing key for HEB and N-NPM-S; which licence governs the SBLGNT text (README says EULA, candidates says CC BY 4.0).
+- Not checked: listed in check_x1a1.json (TOOLKIT.md and rev_lib.py were read in part only).
+- E-19: I ran no listing and no glob, no recursive search and no existence test. Every call named one exact file.
+- No git, no receipt, no registry or ledger write, nothing written outside OUT, no network. Tool calls: 33 (own tally).

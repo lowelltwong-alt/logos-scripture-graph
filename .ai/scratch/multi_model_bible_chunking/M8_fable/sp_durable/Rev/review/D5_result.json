@@ -1,0 +1,100 @@
+{
+ "attempt_id": "rev_close_adjudicator_a1",
+ "execution_id": "rev_close_adjudicator_a1#e1",
+ "verdict": "delivered",
+ "deliverables": [
+  {
+   "name": "method_change_adjudications.Rev.v1.json",
+   "sha256": "6b951665d7c86936c1c8babba3e2b15b98132b74dd7da7fafca25ab54f25ebdb",
+   "bytes": 85383
+  },
+  {
+   "name": "adjudicator_notes.json",
+   "sha256": "9defe3c73325dbfbd70af8896a7a6140c2ce10414a6ce2272da2beb254a16cfd",
+   "bytes": 26885
+  },
+  {
+   "name": "work/evidence_checks.json",
+   "sha256": "5de4d2c549efaa79eedeeeec88bf470452b0f078181aa6cb360962c1e8f1ab5d",
+   "bytes": 43758
+  },
+  {
+   "name": "work/pin_check.json",
+   "sha256": "67250dbede10130e95f8c54999a432196459856e9f5d3e332869a732537a5ff7",
+   "bytes": 11470
+  },
+  {
+   "name": "work/ev.py",
+   "sha256": "a1be2ef5d7e516508da9fec88e2f16ead6c33b07f98ff088e49e98ef32227deb",
+   "bytes": 15511
+  },
+  {
+   "name": "work/q.py",
+   "sha256": "53f91d5c2a238bbc30fc06afec47f3b803e483f5a4a6680e55358ee5e04adc8e",
+   "bytes": 3892
+  },
+  {
+   "name": "work/t.py",
+   "sha256": "4dffc384ed2a9053e9365f66102e5039b0be5fd13249c85004795076af5b9c2e",
+   "bytes": 3940
+  },
+  {
+   "name": "work/gen.py",
+   "sha256": "6fa16a2badde9ea5d00e1d7315d7996945c9ddbc8dde029ccfe002153645b38b",
+   "bytes": 61953
+  }
+ ],
+ "verification": [
+  {
+   "claim": "model",
+   "how": "the launch message and the brief's LANE-MODEL line",
+   "result": "claude-fable-5-2; no fallback is in force for this lane"
+  },
+  {
+   "claim": "the brief and all 36 pinned inputs match their digests",
+   "how": "sha256sum on the brief and the contract; work/t.py hash over the brief's pin table (work/pin_check.json)",
+   "result": "brief c2d873c9... matches; 36 of 36 match; MEASURED"
+  },
+  {
+   "claim": "proposals_sha256",
+   "how": "hashed by work/gen.py",
+   "result": "f268fde38e235c517a66b5cf236f659b292b0d68c2498dd478bdf6f02a1575a4"
+  },
+  {
+   "claim": "every proposal ruled, in id order",
+   "how": "work/gen.py builds one entry per proposal",
+   "result": "7 proposed, 7 adopted, 0 rejected, 0 deferred, 0 low reward; ratings 1 NECESSARY (Rev-P01), 6 USEFUL; no rating differs from the proposer's; all 7 adopted texts differ from the proposal and each difference is stated"
+  },
+  {
+   "claim": "evidence tested on at least two cited artefacts per proposal",
+   "how": "work/ev.py opened 69 manifest-named or pinned files, each sha256 equal to the manifest's or the pin, and looked for 62 quoted passages at the cited place; recounts by the same script; three follow-up checks by work/q.py and work/t.py",
+   "result": "58 of 62 passages found at the claimed place; 4 cite a record this lane may not open. Evidence checks recorded: 82 in all, 73 hold, 2 do not hold, 7 undecided or unavailable. Every count I repeated matched the proposer's; three statements in the proposals' texts did not match the cited words (Rev-P03 one, Rev-P04 two) and are corrected in the adopted texts"
+  },
+  {
+   "claim": "each change tested against the method record",
+   "how": "target sections of BIBLE_CHUNKING_METHOD.v10.md read with the file-reading tool (lines listed in adjudicator_notes.json)",
+   "result": "none of the seven is already there in substance; no contradiction found in the sections read; sections 10, 11, 15, 17 and 19 were not read"
+  },
+  {
+   "claim": "files written are UTF-8 with LF, in OUT only",
+   "how": "every write opens with newline='\\n' or goes through printf; all paths are under OUT",
+   "result": "as stated; no git, no receipt, no registry, nothing under SP"
+  },
+  {
+   "note": "e19_selfreport",
+   "text": "No listing, no glob and no existence check was run, and no tool was given a directory. Every file was opened by an exact path from the brief or from the pinned manifest. One mkdir -p created OUT\\work\\tmp as the brief orders. Two long command outputs were saved by the harness outside OUT before I shortened them; I did not open those files and re-ran the commands into OUT\\work instead."
+  },
+  {
+   "note": "continuation",
+   "text": "Not a continued run. work/progress.json was written after the evidence unit and again at the end."
+  }
+ ],
+ "unresolved_uncertainty": [
+  "Four citations (Rev-P01 two, Rev-P07 two) are to sp_durable/Rev/review/rev_boss_audit.v1.json, which is neither in the manifest nor pinned to this lane. Unchecked. The adopted texts were reworded so that none rests on it; the orchestrator may want to pin it and confirm the figure 157 fields against the confirming lane's 155.",
+  "Rev-P07 is adopted although neither the proposer nor this lane held the record that says how a ruling role's reading is measured. The adopted text says so. If the measure cannot be taken durably at landing, the first sentence of the rule cannot be kept and the proposal should come back.",
+  "Under Rev-P05 as adopted, where no script that produced a count is kept the close record calls the row's sentence REPORTED. Revelation's own final rows name 17 scripts and 16 are not among the landed outputs. Whether that sentence is applied to this book's close record is the orchestrator's and the owner's matter, not ruled here.",
+  "One final row still says 'No morphology layer is staged' while a lens reports the layer installed. Method v10 section 18 has the close test such sentences. This is a note for the close, not a method ruling, and I did not test whether the close has done it.",
+  "Rev-P06 puts the one-sided parse question to the owner on the strength of one lens calling it 'the owner's parse-disagreement rule'; I did not hold that rule.",
+  "Seven of seven adopted by a reader on the proposer's own model. The pattern counts inside the adopted texts are the proposer's and are marked so. A decorrelated second reader has not looked."
+ ]
+}

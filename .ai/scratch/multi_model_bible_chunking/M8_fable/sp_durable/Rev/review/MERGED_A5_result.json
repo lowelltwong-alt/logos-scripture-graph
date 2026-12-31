@@ -1,0 +1,104 @@
+{
+ "attempt_id": "rev_merged_close_lane_a_a5",
+ "execution_id": "rev_merged_close_lane_a_a5#e1",
+ "verdict": "delivered",
+ "deliverables": [
+  {
+   "name": "postcheck.json",
+   "sha256": "7a545bda47b35bb713c6aa164926737899f84fc3ed297e9c0108547196ac6fa9",
+   "bytes": 66722
+  },
+  {
+   "name": "final_check.json",
+   "sha256": "d9f254f32e1abc5e866e4ad8156ca34ce397b464a0ea9c1226b2ac683dc7045b",
+   "bytes": 34699
+  },
+  {
+   "name": "items_20_23.json",
+   "sha256": "a569c98e0876a2c296a706f25b9bb7a54d10c204ebf6e358db575f1b9c9ac2c0",
+   "bytes": 16835
+  },
+  {
+   "name": "named_questions.json",
+   "sha256": "aab356c2750d11e8d3bb949909a4ecdf8b12906e3ed39c690aa6a11c76cd2313",
+   "bytes": 27958
+  },
+  {
+   "name": "lane_meta.json",
+   "sha256": "5d5624580f801622c37b8c74f15f7be7be9e10ca9057e6f86ae48175a00dfa02",
+   "bytes": 68625
+  },
+  {
+   "name": "final_message.md",
+   "sha256": "47ee3db8db90f3ea7e4783d4a5df72e417a2f2afc90bf084896cec2a47bbe860",
+   "bytes": 3724
+  }
+ ],
+ "verification": [
+  {
+   "claim": "model",
+   "how": "the runtime's own statement to me and the brief's LANE-MODEL line",
+   "result": "claude-fable-5-2; no other measure"
+  },
+  {
+   "claim": "the brief and the efficiency contract are the pinned bytes",
+   "how": "sha256sum",
+   "result": "f5ea386d... and 4577a873..., both MATCH"
+  },
+  {
+   "claim": "pinned inputs of item 21, the corpus, the gate and my six a4 files are the pinned bytes",
+   "how": "s1_hash.py before and after the work",
+   "result": "26 hashed, 0 mismatch, both times"
+  },
+  {
+   "claim": "gen_method_v11.py --check reproduces v11 and writes nothing",
+   "how": "run in place from the M8 folder; three digests before, after and at the end",
+   "result": "exit 0, MATCH; digests equal"
+  },
+  {
+   "claim": "the checker passes on v11 and its self-test passes",
+   "how": "copy in OUT/work/m8copy, plain and --selftest",
+   "result": "PASS 13/13 exit 0; SELFTEST: PASS exit 0"
+  },
+  {
+   "claim": "the copy's check record equals the shipped one",
+   "how": "s3_copy.py cmp",
+   "result": "byte-equal, sha256 6ca3987832c1..., 0 values differ"
+  },
+  {
+   "claim": "v11's 284 is the kept list's count; the list in force holds 298",
+   "how": "s4_routed.py",
+   "result": "284 and 284 unique ids; 298; 284 of 284 kept items equal in the list in force"
+  },
+  {
+   "claim": "the five JSON files differ from my a4 files only at the listed paths",
+   "how": "gen_a5.py: a4 bytes round-trip through the same serialiser; a path-by-path diff with an allow-list that stops the script on any other path",
+   "result": "40 changed paths, all allowed; named_questions differs in the three ids only"
+  },
+  {
+   "claim": "close_gate_assessment keeps the close tool's form",
+   "how": "gen_a5.py assertion",
+   "result": "unmet entries: [[13, \"OWED_TRANSCRIPT_AUDIT\"], [14, \"DUE_AT_CLOSE_ACT\"], [16, \"DUE_AT_CLOSE_ACT\"], [18, \"DUE_AT_CLOSE_ACT\"], [19, \"DUE_AT_CLOSE_ACT\"], [25, \"DUE_AT_CLOSE_ACT\"], [\"addendum OW-28: the campaign-end architect review\", \"DEFERRED_OW28_FABLE_END_REVIEW\"], [\"addendum OW-36, OW-37 point 3, OW-38: the stage-1 transcript audit\", \"OWED_TRANSCRIPT_AUDIT\"]]"
+  },
+  {
+   "claim": "three verdicts",
+   "how": "the six files",
+   "result": "postcheck fit_to_assemble (a4, copied); final check fit_to_close (a4: not_fit); item 20 fit, item 21 fit (a4: not fit), item 22 fit, item 23 fit"
+  },
+  {
+   "note": "e19_selfreport",
+   "text": "At a5 I ran no listing and no glob, and no recursive search; the one Grep and every Read named one exact file. I opened only paths pinned in the brief or named by it: the brief, the efficiency contract, 26 pinned inputs, and method_record_check.v11.json (named by the brief for the comparison, with no digest in the pin table; read by script). Of the pinned inputs, v1 to v9, method_version_engine.py and check_method_record.py were copied and hashed, not read; v10 and v11 were compared by script and the difference read; gen_method_v11.py was read at lines 22-40 and 150-165 and searched by script for its routed-list lines; the close gate at lines 465-486 and by one Grep for the heading of item 21. I read no receipts file and no transcript, and did not open the runtime's diverted tool-result files. I wrote only under my OUT. I ran no git, wrote no receipt and touched no registry. What I did otherwise: (1) my scripts read the brief to parse its pin table; (2) `mkdir -p` and os.makedirs(exist_ok=True) made work/tmp and the folders of work/m8copy, which tolerates a folder that is already there and lists nothing; (3) I did not read progress.json at the start, because I was not told I was continued and opening it to see whether it existed would have been an existence check; I wrote it; (4) I did not read the user-level workspace lifecycle files or the ledger lines offered for the authority; (5) s2_a4view.py and s5_refs.py walked my own six a4 files whole to find what follows from item 21."
+  }
+ ],
+ "unresolved_uncertainty": [
+  "named_questions NQ-6: the last sentence of its answer ('my own run found its check failing (item 21)') is my a4 sentence and is out of date at a5. NQ-6 is not item 21, so I copied it unchanged, as step 4 orders.",
+  "Fields copied unchanged that describe the a4 run and not this one: lane_meta model_statement, continued_after_interruption, continuation_statement, files_opened, tools_run (entries 6 and 7 give the a4 failures), pins_rehashed_after_all_work, limits, changed_since_a3 (entries 0, 1 and 13 give the a4 change to not_fit) and e19_selfreport; final_check audit_coverage, what_i_did_not_check, limits, process_findings entry 1 and byte_verifications other than entry 5; postcheck checks_run and limits. The a5 run is described only in lane_meta's a5_ keys.",
+  "items_20_23 item_23 reservations entry 3 ('If v11 is generated again to cure item 21, the byte tests of this item must be run again') is copied unchanged. v11 was not generated again and its digest is the one item 23 was tested on, so the condition did not arise.",
+  "final_check j4_routed_items still calls the method record's count 'stale' and 'a finding of this lane'; it is now the low residual 5. Copied unchanged.",
+  "My fit_to_close rests, for everything but item 21, on my a4 grading of the file versions I read then. My brief says that disputes.json, its index, _close_book.py, the close parameters, the end-review packet and the error ledger were renewed after a4 and orders me not to check them again. I did not hash or read their new versions. The lane views of the dry report that my a4 answers rest on were not hashed at a5 either.",
+  "The cure is not the one I proposed at a4. The authority for keeping v11 and freezing its input is REPORTED to me (a generator comment naming DF-5 of rev_merged_close_boss_mb2_a1, and my brief); I hold no ruling.",
+  "v11 line 16 says 284 questions are carried open; 298 are carried in the list in force. Low, tier or wording, for the campaign-end review; not a reason for not_fit under RD-7.",
+  "method_record_check.v11.json has no digest in my pin table; 6ca3987832c1... is my measure only.",
+  "I cannot list a directory, so 'a tool wrote nothing' rests on three files hashing the same before and after, on the 26 pins hashing the same, and on the tools' own statements."
+ ]
+}

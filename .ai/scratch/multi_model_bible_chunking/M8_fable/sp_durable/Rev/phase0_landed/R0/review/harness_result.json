@@ -1,0 +1,149 @@
+{
+ "harness": "lane R0 review tooling",
+ "mirror": "C:\\Users\\lowel\\AppData\\Local\\Temp\\claude\\s\\436798171448\\scratchpad\\rev_p0\\lane_R0\\mirror\\M8_fable\\sp_durable",
+ "arms": [
+  {
+   "id": "A1_render_all",
+   "what": "every lane renders for every part with 0 unfilled placeholders and 0 missing pins (L1, L1F, L2, PB, FIXUP, RC on W1-W10; L3 on ALL, A, B; PB2 on W1-W10 in A11)",
+   "fixture_fail": "BRIEF_L1 template plus a {{NOPE}} placeholder (OUT/work/fixtures/placeholder_template.md)",
+   "fixture_pass": "the six shipped templates, 63 renders",
+   "fail_fixture_refused": true,
+   "pass_fixture_passed": true,
+   "ok": true,
+   "detail": "failures=[]; PB W7 lens_inputs=['L1', 'L1F', 'L2']"
+  },
+  {
+   "id": "A2_seam_rows",
+   "what": "the W4 and W5 briefs carry the other part's row on the 8:5/8:6 seam (and W3 carries none)",
+   "fixture_fail": "W5 rows whose first row opens at 8:7 instead of 8:6",
+   "fixture_pass": "synthetic W4/W5 rows tiling 6:1-8:5 and 8:6-11:14 by parent; the written BRIEF_L2_W4.md holds W5's first line verbatim",
+   "fail_fixture_refused": true,
+   "pass_fixture_passed": true,
+   "ok": true,
+   "detail": "REFUSED: no W5 row opens at 8:6: its first row spans Rev.8.7-Rev.8.12\n"
+  },
+  {
+   "id": "A3_ow36_list",
+   "what": "a damaged OW-36 six-name list in a rendered message is refused by the mirror launch check",
+   "fixture_fail": "launch_message_L1_W1.txt with the 2026-12-09 near-miss list (OUT/work/fixtures/damaged_launch_message_L1_W1.txt)",
+   "fixture_pass": "launch_message_L1_W1.txt as the builder rendered it",
+   "fail_fixture_refused": true,
+   "pass_fixture_passed": true,
+   "ok": true,
+   "detail": "builder: pin=MATCH msg=MATCH; damaged gaps=['OW-36 six-book list, verbatim']"
+  },
+  {
+   "id": "A4_e65",
+   "what": "a brief naming another book outside a verbatim block is refused; names inside verbatim blocks pass",
+   "fixture_fail": "BRIEF_L1 template plus one prose line naming Daniel",
+   "fixture_pass": "BRIEF_L1 on W4, whose §11 and target blocks name other books",
+   "fail_fixture_refused": true,
+   "pass_fixture_passed": true,
+   "ok": true,
+   "detail": "inside=['Daniel', 'Ezekiel']"
+  },
+  {
+   "id": "A5_blindness",
+   "what": "a lens brief that names another lane's deliverable is refused",
+   "fixture_fail": "BRIEF_L1 template naming lens_L2_W4.json, rendered for L1 W4",
+   "fixture_pass": "BRIEF_L1 on W4 as shipped",
+   "fail_fixture_refused": true,
+   "pass_fixture_passed": true,
+   "ok": true,
+   "detail": "REFUSED: the brief carries ['lens_L2_W4.json'] (blindness)\n"
+  },
+  {
+   "id": "A6_lens_model",
+   "what": "LENS_MODEL never puts Opus in a Fable role (PB, PB2, L1F, RC) and keeps one Fable and one Opus lens",
+   "fixture_fail": "a builder copy with LENS_MODEL PB set to opus",
+   "fixture_pass": "the shipped builder",
+   "fail_fixture_refused": true,
+   "pass_fixture_passed": true,
+   "ok": true,
+   "detail": "REFUSED: PB is a Fable lane (OW-42, OW-44); Opus never stands in for it\n"
+  },
+  {
+   "id": "A7_second_fixup",
+   "what": "a second FIXUP execution on a part is refused (a receipt row exists, or --execution > 1)",
+   "fixture_fail": "FIXUP W3 after its launch row; FIXUP W4 --execution 2",
+   "fixture_pass": "FIXUP W3 before any FIXUP receipt row (built, message MATCH, launch row appended)",
+   "fail_fixture_refused": true,
+   "pass_fixture_passed": true,
+   "ok": true,
+   "detail": "\"receipts\": [\"ed5912d84dcf3a8aa08ddf344fd7f53c3d5b653c9d71eb5bdb63d40cba79d297\", \"b3db3b30c10e95037cbd0e9eaa031f409647c73880774ab54bb2946eabfb4ee0\"]}\n"
+  },
+  {
+   "id": "A8_launch_recorder",
+   "what": "the launch recorder refuses a stale --expect-before and a recorder whose attempt ids differ from the builder's (E-92)",
+   "fixture_fail": "L1 W1 with the pre-FIXUP receipts digest; a recorder copy with ATTEMPT_FMT ..._a2",
+   "fixture_pass": "L1 W1 with the current digest and the shipped recorder",
+   "fail_fixture_refused": true,
+   "pass_fixture_passed": true,
+   "ok": true,
+   "detail": "REFUSED: this recorder's ATTEMPT_FMT differ from build_review_launch.py's (E-92)\n"
+  },
+  {
+   "id": "A9_landing_recorder",
+   "what": "the landing recorder refuses an attempt id the builder does not build, a stale --expect-before and a recorder whose tables differ from the builder's (E-92)",
+   "fixture_fail": "attempt rev_review_l9_w3_a1; the pre-launch receipts digest; a recorder copy whose PARTS lacks W10",
+   "fixture_pass": "the FIXUP W3 and L1 W1 completion rows at the current digest",
+   "fail_fixture_refused": true,
+   "pass_fixture_passed": true,
+   "ok": true,
+   "detail": "REFUSED: attempt_id 'rev_review_l9_w3_a1' is not one build_review_launch.py builds (E-92)\n | REFUSED: this recorder's PARTS differ from build_review_launch.py's (E-92)\n"
+  },
+  {
+   "id": "A10_install_and_relaunch",
+   "what": "install by receipt refuses an output not at its completion row's digest; a relaunch needs exactly one landing row for #e(N-1) opening with a stop reason",
+   "fixture_fail": "install of rev_review_l2_w9_a1#e1 whose output digest is wrong; L2 W9 --execution 2 before any e1 receipt",
+   "fixture_pass": "install of the FIXUP W3 outputs (to writer_landed/W3/W3_rows_fx1.jsonl and landed/); L2 W9 --execution 2 after a FAILED_BY_API_SESSION_LIMIT landing row",
+   "fail_fixture_refused": true,
+   "pass_fixture_passed": true,
+   "ok": true,
+   "detail": "REFUSED: lens_L2_W9.json is not at the completion row's digest\n | bf03c09b20d19c5631\", \"3dabbf1cc6e1ce07d181dbd6e7206af7303847096deb3386339c00944d432e98\"]}\n"
+  },
+  {
+   "id": "A11_pb2_after_fixup",
+   "what": "PB2 renders on every part with FIXUP outputs installed; FIXUP on a part whose FIXUP outputs are installed is refused",
+   "fixture_fail": "FIXUP W5 after its outputs' install rows",
+   "fixture_pass": "PB2 on W1-W10 (W3 installed by install_review_output.py, the rest by fixture rows)",
+   "fail_fixture_refused": true,
+   "pass_fixture_passed": true,
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "id": "A12_applier_match",
+   "what": "the applier refuses a correction whose old matches 0 or 2 times",
+   "fixture_fail": "old 'NO-SUCH-TEXT' (0 matches); old 'TWICE-TOKEN' (2 matches)",
+   "fixture_pass": "old 'ONCE-TOKEN' (1 match), installed ruling",
+   "fail_fixture_refused": true,
+   "pass_fixture_passed": true,
+   "ok": true,
+   "detail": "ok-run={\"verdict\": \"REFUSED\", \"stage\": \"validator\", \"reason\": \"the writer validator says ERROR on the result; nothing accepted\", \"validator_problems\": [\"line 97, in _load_greek_lib\\n    spec.loader.exec_modu"
+  },
+  {
+   "id": "A13_applier_digest",
+   "what": "the applier refuses a wrong expected digest; --digest-only reproduces the harness's own computation",
+   "fixture_fail": "expected_rows_sha256_after = 64 zeros",
+   "fixture_pass": "expected = the harness's independent digest",
+   "fail_fixture_refused": true,
+   "pass_fixture_passed": true,
+   "ok": true,
+   "detail": "the pass fixture stops at the validator stage in the mirror (rc of a direct validator run 1: ImportError: synthetic stand-in); pending file removed=True"
+  },
+  {
+   "id": "A14_applier_verdicts",
+   "what": "FIXUP is refused; ACCEPT is a byte-exact copy; the accepted target is create-only",
+   "fixture_fail": "the PB W3 ruling (verdict FIXUP); an accepted/W6_rows.jsonl holding other bytes",
+   "fixture_pass": "the PB2 W6 ACCEPT ruling with no accepted file present",
+   "fail_fixture_refused": true,
+   "pass_fixture_passed": true,
+   "ok": true,
+   "detail": "accept-run={\"verdict\": \"REFUSED\", \"stage\": \"validator\", \"reason\": \"the writer validator says ERROR on the result; nothing accepted\", \"validator_problems\": [\"line 97, in _l"
+  }
+ ],
+ "all_ok": true,
+ "subprocess_runs": 113,
+ "refusing_runs": 24
+}

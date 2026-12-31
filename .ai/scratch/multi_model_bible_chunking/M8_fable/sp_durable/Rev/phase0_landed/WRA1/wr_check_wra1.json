@@ -1,0 +1,783 @@
+{
+ "attempt_id": "rev_p0_web_rp_person_wra1_a1",
+ "execution_id": "rev_p0_web_rp_person_wra1_a1#e1",
+ "lane": "WRA1 (blind Fable CHECKER, OW-42)",
+ "verdict": "not_fit",
+ "verdict_basis": "One DEFECT stands (D1: Rev.20.13, a number departure of the landed 6:14 kind that the sweep did not raise). All 19 pinned digests matched; the re-run is byte-identical; 12 of 13 classes agree and the 13th is a judgement, not a defect.",
+ "rerun": {
+  "command": "PYTHONUTF8=1 python -B SP\\Rev\\phase0_landed\\WR\\_build_web_rp_person_rev.py --root SP\\Rev --out OUT\\rerun\\rev_web_rp_person.json",
+  "sha256": "9339aa12c52b188b7aba4c5c338bb3bbd2188353d9dcc2da642ccd518f4dcfa1",
+  "matches_landed": true,
+  "selftest": {
+   "command": "... --root SP\\Rev --selftest --selftest-out OUT\\rerun\\selftest.json",
+   "result": "GREEN 32/32",
+   "selftest_out_sha256": "513b43a9c238ff83da6c39c0c5a6e2822c560d858174229f285f1f9c1a6f6cad",
+   "identical_to_landed_selftest_result": true,
+   "case_review": [
+    "Cases 1-3 (5:10 raised with SBLGNT agreeing with RP; 22:16 not raised; standing clause raised, SBLGNT against RP, WEB with RP) test what they claim; I confirmed each from my own slices.",
+    "Cases 4-26, 28-29: each shows one witness token reaching the named ambiguity rule and adding nothing to the definite (MIN) count. They test the hold mechanism, on one token each; several fixtures are non-verbs, which is what an ending rule must hold.",
+    "Case 27 (GR-AMB-THI-IMPV) is vacuous: no witness token reaches the rule, and it is counted as a pass. 31 cases carry a test; WR's final message says so.",
+    "Case 18 holds an augmented first singular aorist of hearing as ambiguous with a participle ending. That hold is why 11:12 is absent from WR's RP/SBLGNT list.",
+    "No case covers a verse where WEB has a plural pronoun elsewhere and a singular for a Greek plural (the D1 pattern)."
+   ]
+  },
+  "builder_runs_used": 2
+ },
+ "my_rules": {
+  "written_before_reading": "wra1_signal.py and wra1_rules2.py were written before I read the builder's rules, the landed classes or evidence. The builder's stdout at the re-run printed the 13 raised references and trigger ids before my rules ran; I had seen those.",
+  "english": "Lower-cased WEB words after rev_lib.norm_english. 1sg i/me/my/mine/myself; 1pl we/us/our/ours/ourselves; 2 you/your/yours (number HELD: English 'you' never decides singular or plural); yourself 2sg, yourselves 2pl; 3sg he/him/his/she/her/hers/it/its and the -self forms; 3pl they/them/their/theirs/themselves.",
+  "greek_pronouns": "On rev_lib's skeleton, lower-cased, final sigma folded: first, second and third person personal pronouns, the reflexives, and first-person possessive forms. The feminine form that is also a demonstrative is counted but never raises alone. Plural reflexives count as 3pl only.",
+  "greek_verbs": "Endings on the skeleton. FIRM: 1sg -mai/-omen/-amen, -mi, the verbs 'I am' and 'I know', and -o when the stem has no nominal sibling in either witness and no article or preposition precedes; 1pl -men/-metha; 2pl -sthe and long -te; 3pl -ousi(n), -osi(n), -ontai, -ontai (long), -onto, -esan, -asi(n), -kan. AMBIGUOUS (held, never raises): past forms in -sa/-xa/-psa/-ka/-on/-en/-a, 2sg endings shared with nominals and imperatives, 3pl -san/-an/-on/-en on an augmented word.",
+  "raise_rules": {
+   "A1": "WEB shows a person (1sg, 1pl, 2) and RP has no pronoun and no verb ending of it: FIRM if not even an ambiguous ending, HELD otherwise",
+   "A2": "RP has a 1sg, 1pl or 2nd-person pronoun and WEB has none of that person",
+   "B": "WEB has a 3pl pronoun and RP has no plural pronoun, 3pl verb or plural article or demonstrative",
+   "D1": "RP has a 3pl pronoun, WEB no 3pl pronoun and no plural demonstrative or relative",
+   "D2": "RP has a 3sg pronoun, WEB none",
+   "E/E2/F": "count swap: plural pronouns and singular oblique pronouns differ between WEB and RP in opposite directions",
+   "C": "oblique pronoun counts differ for 1sg or 1pl, or WEB has more second-person possessives than RP has genitives",
+   "G": "WEB 'they' with no RP 3pl verb and no nominative plural marker",
+   "R": "refinement of the 1sg hold: an augmented sigmatic or kappa aorist is firm 1sg; an augmented form in -on/-en/-a is compatible; anything else stays held"
+  },
+  "known_gaps_in_my_rules": [
+   "my 1sg list lacked the accusative plural possessive (cost: false positives at 2:20 and 13:14)",
+   "no 2sg aorist ending and no long 3pl middle imperfect ending (cost: false positives)",
+   "verse-level presence and counts, no word alignment: my rules did not raise 21:7, a real departure WR's rule caught",
+   "speaker changes and noun number are outside my measure"
+  ]
+ },
+ "my_raised": {
+  "count": 22,
+  "refs": [
+   "Rev.2.9",
+   "Rev.2.13",
+   "Rev.2.20",
+   "Rev.3.8",
+   "Rev.3.18",
+   "Rev.5.10",
+   "Rev.6.9",
+   "Rev.6.10",
+   "Rev.6.14",
+   "Rev.8.7",
+   "Rev.9.9",
+   "Rev.9.11",
+   "Rev.12.8",
+   "Rev.13.14",
+   "Rev.16.4",
+   "Rev.16.10",
+   "Rev.16.21",
+   "Rev.17.16",
+   "Rev.17.18",
+   "Rev.18.18",
+   "Rev.20.13",
+   "Rev.21.5"
+  ],
+  "also_landed": [
+   "Rev.5.10",
+   "Rev.6.14",
+   "Rev.8.7",
+   "Rev.12.8",
+   "Rev.13.14",
+   "Rev.16.4"
+  ],
+  "landed_not_raised_by_mine": [
+   "Rev.2.24",
+   "Rev.2.27",
+   "Rev.7.2",
+   "Rev.17.6",
+   "Rev.17.9",
+   "Rev.21.7",
+   "Rev.21.26"
+  ],
+  "mine_not_landed": [
+   {
+    "ref": "Rev.2.9",
+    "tags": [
+     "C:2-poss 2/1"
+    ],
+    "disposition": "my false positive: WEB repeats the second-person possessive over a list RP governs with one pronoun"
+   },
+   {
+    "ref": "Rev.2.13",
+    "tags": [
+     "C:1sg-oblique 4/3"
+    ],
+    "disposition": "observation, not a person change: WEB has a first-person possessive at the last title that RP lacks and SBLGNT prints"
+   },
+   {
+    "ref": "Rev.2.20",
+    "tags": [
+     "C:1sg-oblique 1/0"
+    ],
+    "disposition": "my false positive: my first-person list lacked the accusative plural possessive form RP has here"
+   },
+   {
+    "ref": "Rev.3.8",
+    "tags": [
+     "D2:gr3sg-no-web3sg"
+    ],
+    "disposition": "my false positive: resumptive pronoun after a relative"
+   },
+   {
+    "ref": "Rev.3.18",
+    "tags": [
+     "C:2-poss 3/2"
+    ],
+    "disposition": "my false positive: WEB reflexive renders a middle verb"
+   },
+   {
+    "ref": "Rev.6.9",
+    "tags": [
+     "G:they-no-plural-subject(amb3pl)"
+    ],
+    "disposition": "my false positive: ambiguous 3pl ending held"
+   },
+   {
+    "ref": "Rev.6.10",
+    "tags": [
+     "G:they-no-plural-subject(amb3pl)"
+    ],
+    "disposition": "my false positive: 3pl aorist ending outside my firm list"
+   },
+   {
+    "ref": "Rev.9.9",
+    "tags": [
+     "G:they-no-plural-subject(amb3pl)"
+    ],
+    "disposition": "my false positive: ambiguous 3pl ending"
+   },
+   {
+    "ref": "Rev.9.11",
+    "tags": [
+     "G:they-no-plural-subject"
+    ],
+    "disposition": "my false positive: RP plural participle, SBLGNT 3pl verb; WEB plural"
+   },
+   {
+    "ref": "Rev.16.10",
+    "tags": [
+     "G:they-no-plural-subject(amb3pl)"
+    ],
+    "disposition": "my false positive: 3pl ending outside my firm list"
+   },
+   {
+    "ref": "Rev.16.21",
+    "tags": [
+     "D2:gr3sg-no-web3sg"
+    ],
+    "disposition": "my false positive: RP's singular pronoun is rendered by a WEB demonstrative"
+   },
+   {
+    "ref": "Rev.17.16",
+    "tags": [
+     "A1:2"
+    ],
+    "disposition": "my false positive: my rules have no 2sg aorist ending; the 2sg verb of seeing is in RP and SBLGNT"
+   },
+   {
+    "ref": "Rev.17.18",
+    "tags": [
+     "A1:2"
+    ],
+    "disposition": "my false positive: same 2sg verb of seeing"
+   },
+   {
+    "ref": "Rev.18.18",
+    "tags": [
+     "G:they-no-plural-subject(amb3pl)"
+    ],
+    "disposition": "my false positive: ambiguous 3pl ending"
+   },
+   {
+    "ref": "Rev.20.13",
+    "tags": [
+     "F:3-number-swap pl-1 sg+1"
+    ],
+    "disposition": "MISS: number departure of the same kind as landed 6:14"
+   },
+   {
+    "ref": "Rev.21.5",
+    "tags": [
+     "C:1sg-oblique 0/1"
+    ],
+    "disposition": "observation, not a person change: RP's first-person dative after the verb of saying is absent from WEB and from SBLGNT"
+   }
+  ],
+  "held_only_stage1": 71,
+  "held_note": "71 verses held at stage one (59 on the 1sg hold, 12 on second person, 1 on 3pl); after refinement R, 22 are firm, 33 compatible, 4 held. I read the 4 and the 12 second-person holds by their tokens: each has a first singular present verb, a relative before the verb of seeing, or a 2sg verb or imperative in RP. No departure."
+ },
+ "candidates": [
+  {
+   "ref": "Rev.2.24",
+   "landed_class": "false_positive",
+   "my_class": "false_positive",
+   "agree": true,
+   "my_reading": "WEB repeats its first-person clause of saying; RP and SBLGNT have it once. Person and number agree.",
+   "evidence": [
+    {
+     "witness": "web",
+     "ref": "Rev.2.24",
+     "slice": "But to you I say, to the ... things of Satan'-to you I say, I am not putting ... other burden on you.",
+     "how": "signal words with 3 words of context, by code"
+    },
+    {
+     "witness": "rp",
+     "ref": "Rev.2.24",
+     "slice": "Ὑμῖν δὲ λέγω, τοῖς λοιποῖς τοῖς ... Θυατείροις, ὅσοι οὐκ ἔχουσιν τὴν διδαχὴν ταύτην, οἵτινες οὐκ ἔγνωσαν τὰ βαθέα τοῦ Σατανᾶ, ὡς λέγουσιν, οὐ βάλλω ἐφ’ ὑμᾶς ἄλλο βάρος.",
+     "how": "signal words with 3 words of context, by code"
+    },
+    {
+     "witness": "sbl",
+     "ref": "Rev.2.24",
+     "slice": "ὑμῖν δὲ λέγω τοῖς λοιποῖς τοῖς ... Θυατείροις, ὅσοι οὐκ ἔχουσιν τὴν διδαχὴν ταύτην, οἵτινες οὐκ ἔγνωσαν τὰ βαθέα τοῦ Σατανᾶ, ὡς λέγουσιν, οὐ βάλλω ἐφʼ ὑμᾶς ἄλλο βάρος·",
+     "how": "signal words with 3 words of context, by code"
+    }
+   ]
+  },
+  {
+   "ref": "Rev.2.27",
+   "landed_class": "translation_choice",
+   "my_class": "translation_choice",
+   "agree": true,
+   "my_reading": "Both Greek witnesses have a neuter plural subject with a singular passive verb; WEB makes the ruler the agent and adds a plural object pronoun. The first-person clause WEB and RP print here stands in SBLGNT 2:28 (verse division).",
+   "evidence": [
+    {
+     "witness": "web",
+     "ref": "Rev.2.27",
+     "slice": "He will rule them with a rod of iron, shattering them like clay pots, as I also have received of my Father;",
+     "how": "words [None:None] of 22, by code"
+    },
+    {
+     "witness": "rp",
+     "ref": "Rev.2.27",
+     "slice": "καὶ ποιμανεῖ αὐτοὺς ἐν ῥάβδῳ σιδηρᾷ· ὡς τὰ σκεύη τὰ κεραμικά, συντριβήσεται· ὡς κἀγὼ εἴληφα παρὰ τοῦ πατρός μου·",
+     "how": "words [None:None] of 19, by code"
+    },
+    {
+     "witness": "sbl",
+     "ref": "Rev.2.27",
+     "slice": "καὶ ποιμανεῖ αὐτοὺς ἐν ῥάβδῳ σιδηρᾷ ὡς τὰ σκεύη τὰ κεραμικὰ ⸀συντρίβεται,",
+     "how": "words [None:None] of 12, by code"
+    },
+    {
+     "witness": "sbl",
+     "ref": "Rev.2.28",
+     "slice": "ὡς κἀγὼ εἴληφα παρὰ τοῦ πατρός μου,",
+     "how": "words [0:7] of 14, by code"
+    }
+   ]
+  },
+  {
+   "ref": "Rev.5.10",
+   "landed_class": "translation_choice",
+   "my_class": "translation_choice",
+   "agree": true,
+   "my_reading": "WEB first person plural object and subject; RP and SBLGNT third person plural pronoun and verb ending. By the two-witness definition only; a third Greek text is not staged.",
+   "evidence": [
+    {
+     "witness": "web",
+     "ref": "Rev.5.10",
+     "slice": "and made us kings and priests to our God; and we will reign on the earth.\"",
+     "how": "words [None:None] of 16, by code"
+    },
+    {
+     "witness": "rp",
+     "ref": "Rev.5.10",
+     "slice": "καὶ ἐποίησας αὐτοὺς τῷ θεῷ ἡμῶν βασιλεῖς καὶ ἱερεῖς, καὶ βασιλεύσουσιν ἐπὶ τῆς γῆς.",
+     "how": "words [None:None] of 14, by code"
+    },
+    {
+     "witness": "sbl",
+     "ref": "Rev.5.10",
+     "slice": "καὶ ἐποίησας αὐτοὺς τῷ θεῷ ἡμῶν ⸀βασιλείαν καὶ ἱερεῖς, καὶ ⸀βασιλεύουσιν ἐπὶ τῆς γῆς.",
+     "how": "words [None:None] of 14, by code"
+    }
+   ]
+  },
+  {
+   "ref": "Rev.6.14",
+   "landed_class": "translation_choice",
+   "my_class": "translation_choice",
+   "agree": true,
+   "my_reading": "RP and SBLGNT plural possessive pronoun and plural verb; WEB singular possessive and singular verb.",
+   "evidence": [
+    {
+     "witness": "web",
+     "ref": "Rev.6.14",
+     "slice": "up. Every mountain and island was moved out of its place.",
+     "how": "words [11:22] of 22, by code"
+    },
+    {
+     "witness": "rp",
+     "ref": "Rev.6.14",
+     "slice": "πᾶν ὄρος καὶ νῆσος ἐκ τῶν τόπων αὐτῶν ἐκινήθησαν.",
+     "how": "words [-9:None] of 17, by code"
+    },
+    {
+     "witness": "sbl",
+     "ref": "Rev.6.14",
+     "slice": "πᾶν ὄρος καὶ νῆσος ἐκ τῶν τόπων αὐτῶν ἐκινήθησαν.",
+     "how": "words [-9:None] of 17, by code"
+    }
+   ]
+  },
+  {
+   "ref": "Rev.7.2",
+   "landed_class": "false_positive",
+   "my_class": "false_positive",
+   "agree": true,
+   "my_reading": "The Greek plural pronoun is resumptive after the relative; WEB keeps the plural referent.",
+   "evidence": [
+    {
+     "witness": "web",
+     "ref": "Rev.7.2",
+     "slice": "I saw another angel ... the living God. He cried with a ... angels to whom it was given to",
+     "how": "signal words with 3 words of context, by code"
+    },
+    {
+     "witness": "rp",
+     "ref": "Rev.7.2",
+     "slice": "Καὶ εἶδον ἄλλον ἄγγελον ἀναβαίνοντα ἀπὸ ἀνατολῆς ἡλίου, ἔχοντα σφραγῖδα θεοῦ ζῶντος· καὶ ἔκραξεν φωνῇ μεγάλῃ τοῖς ... ἀγγέλοις, οἷς ἐδόθη αὐτοῖς ἀδικῆσαι τὴν γῆν καὶ",
+     "how": "signal words with 3 words of context, by code"
+    },
+    {
+     "witness": "sbl",
+     "ref": "Rev.7.2",
+     "slice": "καὶ εἶδον ἄλλον ἄγγελον ἀναβαίνοντα ἀπὸ ἀνατολῆς ἡλίου, ἔχοντα σφραγῖδα θεοῦ ζῶντος, καὶ ἔκραξεν φωνῇ μεγάλῃ τοῖς ... ἀγγέλοις οἷς ἐδόθη αὐτοῖς ἀδικῆσαι τὴν γῆν καὶ",
+     "how": "signal words with 3 words of context, by code"
+    }
+   ]
+  },
+  {
+   "ref": "Rev.8.7",
+   "landed_class": "translation_choice",
+   "my_class": "translation_choice",
+   "agree": true,
+   "my_reading": "Both Greek witnesses have a singular passive verb after a compound subject; WEB has a plural subject pronoun and verb.",
+   "evidence": [
+    {
+     "witness": "web",
+     "ref": "Rev.8.7",
+     "slice": "there followed hail and fire, mixed with blood, and they were thrown to the earth. One",
+     "how": "words [4:20] of 43, by code"
+    },
+    {
+     "witness": "rp",
+     "ref": "Rev.8.7",
+     "slice": "καὶ ἐγένετο χάλαζα καὶ πῦρ μεμιγμένα ἐν αἵματι, καὶ ἐβλήθη εἰς τὴν γῆν·",
+     "how": "words [4:17] of 34, by code"
+    },
+    {
+     "witness": "sbl",
+     "ref": "Rev.8.7",
+     "slice": "καὶ ἐγένετο χάλαζα καὶ πῦρ μεμιγμένα ἐν αἵματι, καὶ ἐβλήθη εἰς τὴν γῆν·",
+     "how": "words [4:17] of 34, by code"
+    }
+   ]
+  },
+  {
+   "ref": "Rev.12.8",
+   "landed_class": "follows_other_greek",
+   "my_class": "follows_other_greek",
+   "agree": true,
+   "my_reading": "RP singular pronoun, SBLGNT plural pronoun, WEB plural: the pronoun follows SBLGNT. The verb is singular in both Greek witnesses and plural in WEB.",
+   "evidence": [
+    {
+     "witness": "web",
+     "ref": "Rev.12.8",
+     "slice": "They didn't prevail. No place was found for them any more in heaven.",
+     "how": "words [None:None] of 13, by code"
+    },
+    {
+     "witness": "rp",
+     "ref": "Rev.12.8",
+     "slice": "καὶ οὐκ ἴσχυσεν, οὐδὲ τόπος εὑρέθη αὐτῷ ἔτι ἐν τῷ οὐρανῷ.",
+     "how": "words [None:None] of 11, by code"
+    },
+    {
+     "witness": "sbl",
+     "ref": "Rev.12.8",
+     "slice": "καὶ οὐκ ⸀ἴσχυσεν, οὐδὲ τόπος εὑρέθη ⸀αὐτῶν ἔτι ἐν τῷ οὐρανῷ.",
+     "how": "words [None:None] of 11, by code"
+    }
+   ]
+  },
+  {
+   "ref": "Rev.13.14",
+   "landed_class": "false_positive",
+   "my_class": "false_positive",
+   "agree": true,
+   "my_reading": "WEB first-person possessive matches RP's possessive form (SBLGNT lacks it); WEB's plural subject renders an infinitive's implied plural subject.",
+   "evidence": [
+    {
+     "witness": "web",
+     "ref": "Rev.13.14",
+     "slice": "He deceives my own people who dwell on",
+     "how": "words [0:8] of 48, by code"
+    },
+    {
+     "witness": "rp",
+     "ref": "Rev.13.14",
+     "slice": "Καὶ πλανᾷ τοὺς ἐμοὺς τοὺς κατοικοῦντας",
+     "how": "words [0:6] of 38, by code"
+    },
+    {
+     "witness": "sbl",
+     "ref": "Rev.13.14",
+     "slice": "καὶ πλανᾷ ⸀τοὺς κατοικοῦντας ἐπὶ τῆς",
+     "how": "words [0:6] of 35, by code"
+    }
+   ]
+  },
+  {
+   "ref": "Rev.16.4",
+   "landed_class": "translation_choice",
+   "my_class": "translation_choice",
+   "agree": true,
+   "my_reading": "Both Greek witnesses have a singular verb of becoming; WEB a plural subject pronoun and verb.",
+   "evidence": [
+    {
+     "witness": "web",
+     "ref": "Rev.16.4",
+     "slice": "The third poured out his bowl into the rivers and springs of water, and they became blood.",
+     "how": "words [None:None] of 17, by code"
+    },
+    {
+     "witness": "rp",
+     "ref": "Rev.16.4",
+     "slice": "Καὶ ὁ τρίτος ἐξέχεεν τὴν φιάλην αὐτοῦ εἰς τοὺς ποταμοὺς καὶ εἰς τὰς πηγὰς τῶν ὑδάτων· καὶ ἐγένετο αἷμα.",
+     "how": "words [None:None] of 19, by code"
+    },
+    {
+     "witness": "sbl",
+     "ref": "Rev.16.4",
+     "slice": "Καὶ ὁ τρίτος ἐξέχεεν τὴν φιάλην αὐτοῦ εἰς τοὺς ποταμοὺς ⸀καὶ τὰς πηγὰς τῶν ὑδάτων· καὶ ἐγένετο αἷμα.",
+     "how": "words [None:None] of 18, by code"
+    }
+   ]
+  },
+  {
+   "ref": "Rev.17.6",
+   "landed_class": "false_positive",
+   "my_class": "false_positive",
+   "agree": true,
+   "my_reading": "WEB renders a participle with a finite first-person clause; person and number agree.",
+   "evidence": [
+    {
+     "witness": "web",
+     "ref": "Rev.17.6",
+     "slice": "I saw the woman ... of Jesus. When I saw her, I wondered with great",
+     "how": "signal words with 3 words of context, by code"
+    },
+    {
+     "witness": "rp",
+     "ref": "Rev.17.6",
+     "slice": "Καὶ εἶδον τὴν γυναῖκα μεθύουσαν ἐκ τοῦ αἵματος τῶν ἁγίων, ἐκ τοῦ αἵματος τῶν μαρτύρων Ἰησοῦ. Καὶ ἐθαύμασα, ἰδὼν αὐτήν, θαῦμα μέγα.",
+     "how": "words [None:None] of 22, by code"
+    },
+    {
+     "witness": "sbl",
+     "ref": "Rev.17.6",
+     "slice": "καὶ εἶδον τὴν γυναῖκα μεθύουσαν ... αἵματος τῶν μαρτύρων Ἰησοῦ. Καὶ ἐθαύμασα ἰδὼν αὐτὴν θαῦμα μέγα·",
+     "how": "signal words with 3 words of context, by code"
+    }
+   ]
+  },
+  {
+   "ref": "Rev.17.9",
+   "landed_class": "false_positive",
+   "my_class": "false_positive",
+   "agree": true,
+   "my_reading": "The Greek plural pronoun is resumptive after the relative adverb; WEB's relative clause keeps the plural referent.",
+   "evidence": [
+    {
+     "witness": "web",
+     "ref": "Rev.17.9",
+     "slice": "Here is the mind that has wisdom. The seven heads are seven mountains on which the woman sits.",
+     "how": "words [None:None] of 18, by code"
+    },
+    {
+     "witness": "rp",
+     "ref": "Rev.17.9",
+     "slice": "Ὧδε ὁ νοῦς ὁ ἔχων σοφίαν. Αἱ ἑπτὰ κεφαλαὶ ἑπτὰ ὄρη εἰσίν, ὅπου ἡ γυνὴ κάθηται ἐπ’ αὐτῶν.",
+     "how": "words [None:None] of 18, by code"
+    },
+    {
+     "witness": "sbl",
+     "ref": "Rev.17.9",
+     "slice": "Ὧδε ὁ νοῦς ὁ ἔχων σοφίαν. αἱ ἑπτὰ κεφαλαὶ ἑπτὰ ὄρη εἰσίν, ὅπου ἡ γυνὴ κάθηται ἐπʼ αὐτῶν. καὶ βασιλεῖς ⸂ἑπτά εἰσιν⸃·",
+     "how": "words [None:None] of 22, by code"
+    }
+   ]
+  },
+  {
+   "ref": "Rev.21.7",
+   "landed_class": "translation_choice",
+   "my_class": "translation_choice",
+   "agree": true,
+   "my_reading": "Both Greek witnesses have a third singular future verb with the victor as subject; WEB a first singular subject with a third singular object. A real person departure; a third Greek text is not staged.",
+   "evidence": [
+    {
+     "witness": "web",
+     "ref": "Rev.21.7",
+     "slice": "He who overcomes, I will give him these things. I will be his God, and he will be my son.",
+     "how": "words [None:None] of 20, by code"
+    },
+    {
+     "witness": "rp",
+     "ref": "Rev.21.7",
+     "slice": "Ὁ νικῶν κληρονομήσει ταῦτα, καὶ ἔσομαι αὐτῷ θεός, καὶ αὐτὸς ἔσται μοι υἱός.",
+     "how": "words [None:None] of 13, by code"
+    },
+    {
+     "witness": "sbl",
+     "ref": "Rev.21.7",
+     "slice": "ὁ νικῶν κληρονομήσει ταῦτα, καὶ ἔσομαι αὐτῷ θεὸς καὶ αὐτὸς ἔσται μοι υἱός.",
+     "how": "words [None:None] of 13, by code"
+    }
+   ]
+  },
+  {
+   "ref": "Rev.21.26",
+   "landed_class": "false_positive",
+   "my_class": "translation_choice",
+   "agree": false,
+   "my_reading": "WEB ends with a plural purpose clause that neither Greek witness prints. I classed it a departure of rendering before reading WR; WR's false_positive (a wording plus, person and number of the shared clause agree) is consistent with its 2:24 class. Not settled by the witnesses: a judgement for the BOSS.",
+   "evidence": [
+    {
+     "witness": "web",
+     "ref": "Rev.21.26",
+     "slice": "and they shall bring the glory and the honor of the nations into it so that they may enter.",
+     "how": "words [None:None] of 19, by code"
+    },
+    {
+     "witness": "rp",
+     "ref": "Rev.21.26",
+     "slice": "καὶ οἴσουσιν τὴν δόξαν καὶ τὴν τιμὴν τῶν ἐθνῶν εἰς αὐτήν·",
+     "how": "words [None:None] of 11, by code"
+    },
+    {
+     "witness": "sbl",
+     "ref": "Rev.21.26",
+     "slice": "καὶ οἴσουσιν τὴν δόξαν καὶ τὴν τιμὴν τῶν ἐθνῶν εἰς αὐτήν.",
+     "how": "words [None:None] of 11, by code"
+    }
+   ]
+  }
+ ],
+ "misses": [
+  {
+   "ref": "Rev.20.13",
+   "evidence": [
+    {
+     "witness": "web",
+     "ref": "Rev.20.13",
+     "slice": "who were in them. They were judged, each one according to his works.",
+     "how": "words [-13:None] of 30, by code"
+    },
+    {
+     "witness": "rp",
+     "ref": "Rev.20.13",
+     "slice": "καὶ ἐκρίθησαν ἕκαστος κατὰ τὰ ἔργα αὐτῶν.",
+     "how": "words [-7:None] of 28, by code"
+    },
+    {
+     "witness": "sbl",
+     "ref": "Rev.20.13",
+     "slice": "καὶ ἐκρίθησαν ἕκαστος κατὰ τὰ ἔργα αὐτῶν.",
+     "how": "words [-7:None] of 28, by code"
+    }
+   ],
+   "reading": "RP and SBLGNT end the verse with a plural possessive pronoun after the distributive; WEB has a singular possessive. Both Greek witnesses agree, so the class is translation_choice, as WR classed the same pattern at 6:14. WEB 20:13 carries an [fn] marker; its text is not staged.",
+   "rule_that_should_have_caught_it": "T3b. As the builder states it (line 226), T3b fires only when the Greek shows a definite 3pl pronoun and WEB shows no 3pl pronoun at all. WEB 20:13 has two other 3pl pronouns, so presence masks the singular. WR's own per-verse record shows web 3sg 1, 3pl 2 against rp 3pl [3,4].",
+   "my_rule": "F (count swap). Over the whole book F raises exactly three verses: 6:14, 12:8 and 20:13."
+  }
+ ],
+ "standing_clause_and_11_12": {
+  "standing_clause": {
+   "agree_with_WR": true,
+   "evidence": [
+    {
+     "witness": "web",
+     "ref": "Rev.13.1",
+     "slice": "Then I stood on the sand of the sea.",
+     "how": "words [0:9] of 37, by code"
+    },
+    {
+     "witness": "rp",
+     "ref": "Rev.13.1",
+     "slice": "Καὶ ἐστάθην ἐπὶ τὴν ἄμμον τῆς θαλάσσης·",
+     "how": "words [0:7] of 34, by code"
+    },
+    {
+     "witness": "sbl",
+     "ref": "Rev.12.18",
+     "slice": "καὶ ⸀ἐστάθη ἐπὶ τὴν ἄμμον τῆς θαλάσσης.",
+     "how": "words [0:7] of 7, by code"
+    },
+    {
+     "witness": "sbl",
+     "ref": "Rev.13.1",
+     "slice": "Καὶ εἶδον ἐκ",
+     "how": "words [0:3] of 27, by code"
+    }
+   ],
+   "reading": "RP's head has a first singular passive aorist; SBLGNT 12:18 the same verb in the third singular, with a sign on it; WEB's first sentence is first person and follows RP. One word differs on the skeleton. WR's zone case is correct."
+  },
+  "11.12": {
+   "evidence": [
+    {
+     "witness": "web",
+     "ref": "Rev.11.12",
+     "slice": "I heard a loud voice from heaven saying",
+     "how": "words [0:8] of 26, by code"
+    },
+    {
+     "witness": "rp",
+     "ref": "Rev.11.12",
+     "slice": "Καὶ ἤκουσα φωνὴν μεγάλην ἐκ τοῦ οὐρανοῦ, λέγουσαν αὐτοῖς,",
+     "how": "words [0:9] of 25, by code"
+    },
+    {
+     "witness": "sbl",
+     "ref": "Rev.11.12",
+     "slice": "καὶ ⸀ἤκουσαν ⸂φωνῆς μεγάλης⸃ ἐκ τοῦ οὐρανοῦ ⸀λεγούσης αὐτοῖς·",
+     "how": "words [0:9] of 25, by code"
+    }
+   ],
+   "reading": "RP has a first singular verb of hearing, SBLGNT the third plural (a sign stands on it); WEB is first person and follows RP. Not a WEB departure from RP, so correctly not a candidate. It is a real RP/SBLGNT person difference, and it is absent from WR's rp_sbl_person_differences (32 verses), as WR reports: WR holds both endings as ambiguous and lists definite signals only.",
+   "my_measure": "My RP/SBLGNT comparison lists 11:12. Comparing per-class counts, 10 further verses differ in my signals and are not in WR's list: 3:9, 8:9, 9:11, 14:4, 15:6, 17:9, 17:10, 18:4, 18:14, 19:3. I read two: 3:9 (SBLGNT adds an emphatic 1sg pronoun; no person change) and 18:4 (RP 2sg imperative, SBLGNT 2pl; a second-person NUMBER difference WEB cannot show). The other eight are unread; most are 3pl verb-ending counts, which WR's list excludes by rule."
+  }
+ },
+ "report_claims": [
+  {
+   "claim": "inputs_verified all_match",
+   "checked_by": "sha256 of the 19 inputs pinned to me, which include WR's 14",
+   "agree": true
+  },
+  {
+   "claim": "builder_sha256 18ff9ad0...",
+   "checked_by": "sha256sum",
+   "agree": true
+  },
+  {
+   "claim": "output_sha256_json 9339aa12...",
+   "checked_by": "sha256sum of the landed file and of my re-run on --root SP\\Rev",
+   "agree": true
+  },
+  {
+   "claim": "selftest GREEN 32/32",
+   "checked_by": "my run; selftest.json byte-identical to the landed _selftest_result.json",
+   "agree": true,
+   "note": "one case is vacuous (27)"
+  },
+  {
+   "claim": "rerun_identical",
+   "checked_by": "my run reproduces the same sha256 on the real inputs",
+   "agree": true
+  },
+  {
+   "claim": "counts: 404 verses, 13 candidates, by_class 6/1/6, by_trigger, sbl_agrees_with rp 12 partial 1, held_verses 133",
+   "checked_by": "re-derived from the landed JSON by script; report counts equal the JSON's",
+   "agree": true,
+   "note": "133 is verses with any held entry; 131 of them are not raised"
+  },
+  {
+   "claim": "recall sample: 49 not-raised verses, 2 per chapter plus the stretches, 12 stretches, no departure",
+   "checked_by": "script: 49 distinct, none raised, every chapter has at least 2, every stretch has a sampled verse; my rules raise 3 of the 49 (2:13, 3:8, 3:18), read by slices",
+   "agree": true,
+   "note": "No departure in the sample. 2:13 was sampled and its extra WEB possessive (with SBLGNT, against RP) is not among WR's recorded observations, though the like case 3:3 is. The sample did not include 20:13."
+  },
+  {
+   "claim": "standing clause raised; SBLGNT against RP; WEB follows RP",
+   "checked_by": "my slices",
+   "agree": true
+  },
+  {
+   "claim": "11:12 missing from rp_sbl_person_differences because both endings are ambiguous",
+   "checked_by": "landed per-verse record and my slices",
+   "agree": true
+  },
+  {
+   "claim": "5:10 translation_choice by the two-witness definition",
+   "checked_by": "my slices",
+   "agree": true
+  },
+  {
+   "claim": "12:8 mixed; 21:7 a person departure both Greek witnesses oppose; 2:27, 6:14, 8:7, 16:4 agreement-driven",
+   "checked_by": "my slices",
+   "agree": true,
+   "note": "20:13 belongs with 6:14 in that group"
+  },
+  {
+   "claim": "2:27 note: WEB follows RP's verse division",
+   "checked_by": "slices of RP 2:27, SBLGNT 2:27 and 2:28",
+   "agree": true
+  },
+  {
+   "claim": "model, tool_calls_used 38, e19_selfreport",
+   "checked_by": "not reachable by measurement",
+   "agree": null
+  },
+  {
+   "claim": "output_sha256 = digest of final_message.md",
+   "checked_by": "sha256sum of the pinned file",
+   "agree": true
+  }
+ ],
+ "defects": [
+  {
+   "id": "D1",
+   "finding": "Rev.20.13 is a WEB number departure from RP (and SBLGNT) that the sweep did not raise. It is the pattern WR raised and classed translation_choice at 6:14.",
+   "evidence": [
+    {
+     "witness": "web",
+     "ref": "Rev.20.13",
+     "slice": "who were in them. They were judged, each one according to his works.",
+     "how": "words [-13:None] of 30, by code"
+    },
+    {
+     "witness": "rp",
+     "ref": "Rev.20.13",
+     "slice": "καὶ ἐκρίθησαν ἕκαστος κατὰ τὰ ἔργα αὐτῶν.",
+     "how": "words [-7:None] of 28, by code"
+    },
+    {
+     "witness": "sbl",
+     "ref": "Rev.20.13",
+     "slice": "καὶ ἐκρίθησαν ἕκαστος κατὰ τὰ ἔργα αὐτῶν.",
+     "how": "words [-7:None] of 28, by code"
+    }
+   ],
+   "judgement": {
+    "why_no_exact_correction": "The candidate list is built by rule and the classes are keyed by reference in the builder; adding a verse needs a rule change, a class entry and a re-run, which is the build lane's work.",
+    "options": [
+     "(a) Widen T3b with a count test (Greek 3pl pronouns exceed WEB 3pl pronouns other than 'they' while WEB singular possessives or objects exceed Greek 3sg pronouns), re-run, and class 20:13 translation_choice. My rule F of this shape raises 6:14, 12:8 and 20:13 and nothing else.",
+     "(b) Leave the builder, and carry 20:13 into the writer-brief list by hand as a known number departure, with the presence-only limit of T3b stated.",
+     "(c) If the BOSS exempts agreement-driven number renderings from disclosure, as WR suggests for 2:27, 6:14, 8:7 and 16:4, 20:13 falls in the same group and only the list's completeness is at stake."
+    ]
+   }
+  }
+ ],
+ "for_fable_end_review": [
+  "21:26: I class it translation_choice, WR false_positive. Either way the writer list should carry it as a WEB wording plus against both Greek witnesses.",
+  "2:13 and 21:5: a first-person pronoun present or absent where WEB sides with SBLGNT against RP (2:13 WEB has a possessive RP lacks; 21:5 WEB lacks RP's dative). No person changes, so by WR's treatment of 3:3 they are observations, not candidates. A writer quoting RP at either place meets a WEB wording difference.",
+  "2:27/2:28: RP and WEB end 2:27 with the first-person clause that SBLGNT prints at the head of 2:28. The offset map declares two zones and this is not one of them; WR noted it in the 2:27 class note.",
+  "18:4: RP has a 2sg imperative where SBLGNT has the 2pl; English cannot show it. 11:12 and 18:4 are both absent from WR's RP/SBLGNT list.",
+  "WR's Greek verb endings are almost all held (the self-test shows even augmented aorists held), so the sweep's raises rest on pronouns. A departure carried by a verb ending alone would sit among the 133 held verses; WR read only those its recall sample drew.",
+  "5:10, 21:7 and 21:26 look like renderings of a Greek text other than the two staged; that source is UNAVAILABLE here."
+ ],
+ "what_i_could_not_verify": [
+  "footnote texts (not staged)",
+  "speaker changes",
+  "noun number",
+  "the 133 held verses one by one (I read my own 16 residual holds, not WR's)",
+  "eight of the ten RP/SBLGNT count differences outside WR's list",
+  "the builder's logic clause by clause (the other lane's method); I read only its stdout, its T3 rule lines by search and its outputs",
+  "which model produced lane WR's work"
+ ],
+ "e19_selfreport": "I ran no directory listing, no glob, no recursive search and no existence test, on SP, on OUT or anywhere else. Every path was opened by the exact path in the brief or one I wrote. Directories in OUT were created with mkdir -p only. Two tool results were saved by the harness to its own tool-results files, which I read by the exact paths it gave.",
+ "tool_calls_used": 25,
+ "limit": "Tier INFERRED throughout: surface forms only, no morphology staged. My rules are verse-level presence and count rules without word alignment; they are a second measure, not a complete one. I did not run git, write a receipt or touch a registry; I wrote only in OUT.",
+ "agree_count": 12
+}

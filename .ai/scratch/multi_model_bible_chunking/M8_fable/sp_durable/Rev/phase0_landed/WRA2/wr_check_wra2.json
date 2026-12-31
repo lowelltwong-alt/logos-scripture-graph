@@ -1,0 +1,1348 @@
+{
+ "lane": "WRA2",
+ "attempt_id": "rev_p0_web_rp_person_wra2_a1",
+ "execution_id": "rev_p0_web_rp_person_wra2_a1#e1",
+ "model": "claude-opus-5-5",
+ "role": "blind Opus CHECKER of lane WR (OW-42; OW-19); method: reading",
+ "verdict": "not_fit",
+ "verdict_basis": "3 DEFECTs stand: D1 (a number departure, 13:8, not raised), D2 (self-test cases that cannot fail), D3 (rules that guess; MEASURED: no candidate changes). All 13 landed classes agree with my reading.",
+ "inputs_verified": "20/20 pinned digests match the brief table",
+ "clauses": [
+  {
+   "clause": "T1 rules as data: English pronoun classes incl. ambiguous 'you'",
+   "met": true,
+   "builder_lines": "51-75",
+   "note": "EN_PRONOUNS + EN_RULES; 'you' counts in category '2' only (EN-AMB-YOU)."
+  },
+  {
+   "clause": "T1 Greek pronoun forms compared on rev_lib's skeleton (E-66)",
+   "met": true,
+   "builder_lines": "77-98, 343-352, 488-499",
+   "note": "skeleton-form tables; gr_tokens and zone_case use R.skeleton; signs and elision are stripped by skeleton."
+  },
+  {
+   "clause": "T1 verb-ending rules with the ambiguous endings named; a rule that cannot decide says so, never guesses",
+   "met": false,
+   "builder_lines": "8-9, 100-199, 337-340",
+   "note": "Ambiguities are named (GR_AMBIG_NOTES), but definite readings land on non-verbs and GR-AMB-W's set is incomplete: D3."
+  },
+  {
+   "clause": "T2 builder reads the three witnesses through rev_lib by exact path; --root names the Rev dir",
+   "met": true,
+   "builder_lines": "39-45, 522-528, 762-765",
+   "note": "rev_lib imported by exact path from --root; it binds to its own location."
+  },
+  {
+   "clause": "T2 writes OUT/rev_web_rp_person.json",
+   "met": true,
+   "builder_lines": "32, 796-797",
+   "note": "default out beside the builder; LF (newline='\\n')."
+  },
+  {
+   "clause": "T2 records the person/number signals of each witness for every verse",
+   "met": true,
+   "builder_lines": "598-605",
+   "note": "'verses' (404): non-zero categories per witness."
+  },
+  {
+   "clause": "T2 raises a candidate where the WEB's signals differ from RP's",
+   "met": true,
+   "builder_lines": "386-399, 432-445",
+   "note": "Met as specified, with stated one-way tests (excess or zero) and limits (LIMIT lines 660-667). 13:8 lies outside the specified surface (D1)."
+  },
+  {
+   "clause": "T2 records for each candidate whether SBLGNT agrees with RP or the WEB",
+   "met": true,
+   "builder_lines": "440-444, 589",
+   "note": "rp / web / partial."
+  },
+  {
+   "clause": "T2 12:18 and 13:1 as their own cases; standing clause RP 13:1 vs SBLGNT 12:18; what the WEB follows",
+   "met": true,
+   "builder_lines": "426-429, 485-519, 642",
+   "note": "zone_case; my reading agrees: the WEB's 'I stood' follows RP's 1sg (the raw WEB 13:1 carries one [fn] marker)."
+  },
+  {
+   "clause": "T3 self-test fixtures sliced by code, never retyped",
+   "met": true,
+   "builder_lines": "690-759",
+   "note": "fixtures are refs and code lookups on the built records; no retyped text."
+  },
+  {
+   "clause": "T3 5:10 raised; one all-agree verse not raised; standing clause raised with SBLGNT against RP",
+   "met": true,
+   "builder_lines": "697-712",
+   "note": "can fail on a wrong result."
+  },
+  {
+   "clause": "T3 one fixture per ambiguity rule, each able to fail on a wrong result",
+   "met": false,
+   "builder_lines": "713-757",
+   "note": "D2: one hard-coded pass, one tautological filter case, set-blind ambiguity fixtures."
+  },
+  {
+   "clause": "T4 every candidate read and classified with evidence slices by code",
+   "met": true,
+   "builder_lines": "239-282, 452-482",
+   "note": "13/13 classes agree with my reading."
+  },
+  {
+   "clause": "T5 recall sample >= 40 not-raised verses by a stated rule over every chapter and speech-heavy stretch",
+   "met": true,
+   "builder_lines": "531-568, 631-641",
+   "note": "49 verses; no miss reported there (13:8 was not in its sample)."
+  },
+  {
+   "clause": "Output JSON fields (book, produced_by, method, tier, candidates, counts, recall_sample, zone_cases, limit)",
+   "met": true,
+   "builder_lines": "608-657",
+   "note": "all present."
+  },
+  {
+   "clause": "report.json fields",
+   "met": true,
+   "builder_lines": "n/a (report.json)",
+   "note": "all brief fields present; output_sha256 equals the pinned final_message.md digest."
+  },
+  {
+   "clause": "final_message.md <= 20 lines with the required items",
+   "met": true,
+   "builder_lines": "n/a (final_message.md)",
+   "note": "12 lines."
+  },
+  {
+   "clause": "Determinism / LF (E-73)",
+   "met": true,
+   "builder_lines": "670-671, 778, 797",
+   "note": "no clock or environment; sorted keys where sets/counters are emitted; orchestrator re-run byte-identical; 0 CR bytes in all 5 landed files (counted)."
+  }
+ ],
+ "clauses_met": 16,
+ "clauses_not_met": 2,
+ "held_sample": {
+  "rule": "from undecidable.EN-AMB-YOU_2nd_number (69 verses, 18 chapters), the first and the last listed verse of every chapter (one where the chapter lists one); each read by code slices (WEB and RP whole, SBLGNT as its skeleton difference from RP)",
+  "n": 31,
+  "chapters": 18,
+  "verses": [
+   "Rev.1.4",
+   "Rev.1.20",
+   "Rev.2.2",
+   "Rev.2.25",
+   "Rev.3.1",
+   "Rev.3.18",
+   "Rev.4.1",
+   "Rev.4.11",
+   "Rev.5.9",
+   "Rev.6.10",
+   "Rev.7.14",
+   "Rev.10.9",
+   "Rev.10.11",
+   "Rev.11.17",
+   "Rev.11.18",
+   "Rev.12.12",
+   "Rev.14.15",
+   "Rev.14.18",
+   "Rev.15.3",
+   "Rev.15.4",
+   "Rev.16.5",
+   "Rev.16.7",
+   "Rev.17.1",
+   "Rev.17.18",
+   "Rev.18.4",
+   "Rev.18.23",
+   "Rev.19.5",
+   "Rev.19.18",
+   "Rev.21.9",
+   "Rev.22.9",
+   "Rev.22.16"
+  ],
+  "departure": null,
+  "result": "no person or number departure from RP found in the 31 verses",
+  "observations_not_departures": {
+   "Rev.3.18": "the WEB's 'to anoint' is an infinitive, as in SBLGNT, where RP has a 2sg purpose clause; the 2sg of 'your eyes' is unchanged",
+   "Rev.11.18": "the WEB's 'their reward' adds a 3pl possessive to RP's article (English idiom)",
+   "Rev.18.4": "RP's imperative is 2sg, SBLGNT's 2pl; an English imperative cannot show the number (undecidable, as WR holds)"
+  }
+ },
+ "rp_sbl_differences_read": {
+  "count": 33,
+  "listed_by_wr": 32,
+  "plus": [
+   "Rev.11.12"
+  ],
+  "method": "each verse sliced by code: WEB and RP whole, SBLGNT as its skeleton difference from RP (difflib on rev_lib skeleton tokens), read by me",
+  "departures": [
+   "Rev.13.8"
+  ],
+  "wording_departures_following_sblgnt_with_person_marked_words": [
+   "Rev.2.13",
+   "Rev.3.3",
+   "Rev.4.8",
+   "Rev.21.5"
+  ],
+  "per_verse": {
+   "Rev.2.2": "no departure (the WEB's one 'your' spans 'toil and perseverance'; RP has the 2sg pronoun on each noun, SBLGNT lacks the second)",
+   "Rev.2.7": "no departure ('my God' renders RP's 1sg pronoun, which SBLGNT lacks)",
+   "Rev.2.13": "no change of person or number; WORDING follows SBLGNT: the WEB's 'my faithful one' carries a 1sg possessive that RP lacks and SBLGNT has (sign-marked). Held verse: its 1sg hold rests on RP word 19 (2sg aorist middle) read as possibly 1sg",
+   "Rev.2.20": "no departure ('your woman' renders RP's 2sg pronoun, which SBLGNT lacks)",
+   "Rev.2.27": "no departure (verse division: the WEB follows RP; SBLGNT moves the 1sg clause to 2:28)",
+   "Rev.2.28": "no departure (as 2:27)",
+   "Rev.3.3": "no change of person or number; WORDING follows SBLGNT: the WEB lacks RP's first 2sg 'upon you' (WR's own recall observation)",
+   "Rev.3.7": "no change of person or number; WORDING follows SBLGNT ('who shuts and no one opens'); RP's 3sg object pronoun is not rendered",
+   "Rev.4.5": "no departure ('his throne' renders RP's 3sg pronoun, which SBLGNT lacks)",
+   "Rev.4.8": "no change of person or number; the WEB's 'of them' matches SBLGNT's 3pl pronoun, which RP lacks",
+   "Rev.5.9": "no departure ('bought us' renders RP's 1pl pronoun, which SBLGNT lacks)",
+   "Rev.6.8": "no departure ('given to him' renders RP's 3sg against SBLGNT's 3pl; the WEB lacks SBLGNT's opening 1sg verb, as RP does)",
+   "Rev.6.17": "no departure ('his wrath' renders RP's 3sg against SBLGNT's 3pl)",
+   "Rev.7.9": "no departure",
+   "Rev.7.14": "no departure ('I told him' is 1sg in both; 'made them white' supplies an English object, matching SBLGNT's added pronoun)",
+   "Rev.8.6": "no departure (3pl reflexive in both)",
+   "Rev.9.4": "no departure ('their foreheads' renders RP's 3pl pronoun, which SBLGNT lacks)",
+   "Rev.9.10": "no departure ('they have power' follows RP)",
+   "Rev.11.19": "no change of person or number ('the Lord's covenant' follows RP); WORDING follows SBLGNT in 'an earthquake', which RP lacks",
+   "Rev.12.8": "a landed candidate (follows_other_greek); confirmed",
+   "Rev.13.8": "DEPARTURE IN NUMBER, follows SBLGNT: RP's relative pronoun is plural; SBLGNT's relative and its resumptive pronoun are singular; the WEB reads singular 'everyone whose name has'. Not raised (see misses, D1)",
+   "Rev.13.14": "a landed candidate; the WEB's 'my own people' follows RP's 1sg possessive",
+   "Rev.14.7": "no departure ('Fear the Lord', 'Worship him' follow RP)",
+   "Rev.15.4": "no departure ('fear you' renders RP's 2sg pronoun, which SBLGNT lacks)",
+   "Rev.17.16": "no departure",
+   "Rev.18.6": "no departure ('repay her double' renders RP's 3sg pronoun)",
+   "Rev.19.6": "no departure ('our God' renders RP's 1pl pronoun, which SBLGNT lacks)",
+   "Rev.20.8": "no departure",
+   "Rev.21.5": "no change of person or number; WORDING follows SBLGNT: the WEB lacks RP's 1sg 'to me'",
+   "Rev.21.6": "no departure ('I am' renders RP's 1sg perfect; SBLGNT's 3pl form is not followed)",
+   "Rev.21.24": "no departure (the WEB follows RP's wording)",
+   "Rev.22.14": "no departure ('his commandments' follows RP's 3sg; SBLGNT's 3pl variant not followed)",
+   "Rev.11.12": "no departure: 'I heard' renders RP's 1sg verb; SBLGNT has the 3pl verb (both endings are ambiguous to WR's rules, hence absent from WR's list)"
+  },
+  "evidence": {
+   "Rev.2.13": [
+    {
+     "witness": "web",
+     "ref": "web:Rev.2.13",
+     "words": [
+      12,
+      33
+     ],
+     "slice": "You hold firmly to my name, and didn't deny my faith in the days of Antipas my witness, my faithful one,"
+    },
+    {
+     "witness": "rp",
+     "ref": "rp:Rev.2.13",
+     "words": [
+      12,
+      34
+     ],
+     "slice": "καὶ κρατεῖς τὸ ὄνομά μου, καὶ οὐκ ἠρνήσω τὴν πίστιν μου ἐν ταῖς ἡμέραις ἐν αἷς Ἀντίπας ὁ μάρτυς μου, ὁ πιστός,"
+    },
+    {
+     "witness": "sbl",
+     "ref": "sbl:Rev.2.13",
+     "words": [
+      8,
+      30
+     ],
+     "slice": "καὶ κρατεῖς τὸ ὄνομά μου, καὶ οὐκ ἠρνήσω τὴν πίστιν μου ⸀καὶ ἐν ταῖς ⸀ἡμέραις Ἀντιπᾶς, ὁ μάρτυς μου, ὁ πιστός ⸀μου,"
+    }
+   ],
+   "Rev.3.3": [
+    {
+     "witness": "web",
+     "ref": "web:Rev.3.3",
+     "words": [
+      17,
+      34
+     ],
+     "slice": "I will come as a thief, and you won't know what hour I will come upon you."
+    },
+    {
+     "witness": "rp",
+     "ref": "rp:Rev.3.3",
+     "words": [
+      14,
+      28
+     ],
+     "slice": "ἥξω ἐπί σε ὡς κλέπτης, καὶ οὐ μὴ γνῷς ποίαν ὥραν ἥξω ἐπί σε."
+    },
+    {
+     "witness": "sbl",
+     "ref": "sbl:Rev.3.3",
+     "words": [
+      14,
+      26
+     ],
+     "slice": "⸀ἥξω ὡς κλέπτης, καὶ οὐ μὴ ⸀γνῷς ποίαν ὥραν ἥξω ἐπὶ σέ·"
+    }
+   ],
+   "Rev.4.8": [
+    {
+     "witness": "web",
+     "ref": "web:Rev.4.8",
+     "words": [
+      0,
+      11
+     ],
+     "slice": "The four living creatures, each one of them having six wings,"
+    },
+    {
+     "witness": "rp",
+     "ref": "rp:Rev.4.8",
+     "words": [
+      0,
+      11
+     ],
+     "slice": "Καὶ τὰ τέσσαρα ζῷα, ἓν καθ’ ἓν ἔχον ἀνὰ πτέρυγας ἓξ"
+    },
+    {
+     "witness": "sbl",
+     "ref": "sbl:Rev.4.8",
+     "words": [
+      0,
+      12
+     ],
+     "slice": "καὶ τὰ τέσσαρα ζῷα, ἓν ⸂καθʼ ἓν⸃ ⸀αὐτῶν ⸀ἔχων ἀνὰ πτέρυγας ἕξ,"
+    }
+   ],
+   "Rev.21.5": [
+    {
+     "witness": "web",
+     "ref": "web:Rev.21.5",
+     "words": [
+      14,
+      17
+     ],
+     "slice": "He said, \"Write,"
+    },
+    {
+     "witness": "rp",
+     "ref": "rp:Rev.21.5",
+     "words": [
+      11,
+      15
+     ],
+     "slice": "Καὶ λέγει μοι, Γράψον·"
+    },
+    {
+     "witness": "sbl",
+     "ref": "sbl:Rev.21.5",
+     "words": [
+      11,
+      14
+     ],
+     "slice": "καὶ ⸀λέγει· Γράψον,"
+    }
+   ],
+   "Rev.11.12": [
+    {
+     "witness": "web",
+     "ref": "web:Rev.11.12",
+     "words": [
+      0,
+      2
+     ],
+     "slice": "I heard"
+    },
+    {
+     "witness": "rp",
+     "ref": "rp:Rev.11.12",
+     "words": [
+      0,
+      4
+     ],
+     "slice": "Καὶ ἤκουσα φωνὴν μεγάλην"
+    },
+    {
+     "witness": "sbl",
+     "ref": "sbl:Rev.11.12",
+     "words": [
+      0,
+      4
+     ],
+     "slice": "καὶ ⸀ἤκουσαν ⸂φωνῆς μεγάλης⸃"
+    }
+   ]
+  }
+ },
+ "zone_case_read": {
+  "evidence": [
+   {
+    "witness": "web",
+    "ref": "web:Rev.13.1",
+    "words": [
+     0,
+     9
+    ],
+    "slice": "Then I stood on the sand of the sea."
+   },
+   {
+    "witness": "rp",
+    "ref": "rp:Rev.13.1",
+    "words": [
+     0,
+     7
+    ],
+    "slice": "Καὶ ἐστάθην ἐπὶ τὴν ἄμμον τῆς θαλάσσης·"
+   },
+   {
+    "witness": "sbl",
+    "ref": "sbl:Rev.12.18",
+    "words": [
+     0,
+     7
+    ],
+    "slice": "καὶ ⸀ἐστάθη ἐπὶ τὴν ἄμμον τῆς θαλάσσης."
+   }
+  ],
+  "my_reading": "the WEB's first sentence is 1sg as RP's head clause; SBLGNT's 12:18 is 3sg (sign-marked): the WEB follows RP. Agree."
+ },
+ "candidates": [
+  {
+   "ref": "Rev.2.24",
+   "landed_class": "false_positive",
+   "my_class": "false_positive",
+   "agree": true,
+   "note": "Agree. The WEB repeats its opening 'to you I say' after the long parenthesis; RP and SBLGNT have one 1sg verb of saying and one 1sg main verb, both rendered 1sg. No person/number change.",
+   "evidence": [
+    {
+     "witness": "web",
+     "ref": "web:Rev.2.24",
+     "words": [
+      0,
+      5
+     ],
+     "slice": "But to you I say,"
+    },
+    {
+     "witness": "rp",
+     "ref": "rp:Rev.2.24",
+     "words": [
+      0,
+      3
+     ],
+     "slice": "Ὑμῖν δὲ λέγω,"
+    },
+    {
+     "witness": "sbl",
+     "ref": "sbl:Rev.2.24",
+     "words": [
+      0,
+      3
+     ],
+     "slice": "ὑμῖν δὲ λέγω"
+    },
+    {
+     "witness": "web",
+     "ref": "web:Rev.2.24",
+     "words": [
+      28,
+      41
+     ],
+     "slice": "Satan'-to you I say, I am not putting any other burden on you."
+    },
+    {
+     "witness": "rp",
+     "ref": "rp:Rev.2.24",
+     "words": [
+      23,
+      29
+     ],
+     "slice": "οὐ βάλλω ἐφ’ ὑμᾶς ἄλλο βάρος."
+    },
+    {
+     "witness": "sbl",
+     "ref": "sbl:Rev.2.24",
+     "words": [
+      23,
+      29
+     ],
+     "slice": "οὐ βάλλω ἐφʼ ὑμᾶς ἄλλο βάρος·"
+    }
+   ]
+  },
+  {
+   "ref": "Rev.2.27",
+   "landed_class": "translation_choice",
+   "my_class": "translation_choice",
+   "agree": true,
+   "note": "Agree with a note: both Greek witnesses have a 3sg passive verb whose subject is the neuter-plural vessels; the WEB renders an active participle with a 3pl object 'them' that resumes the nations (the first 'them'), so the WEB's plural stands where the Greek verb is singular. WR's note says the referent's number is unchanged: the referent moves from the vessels to the nations, both plural. The 1sg clause follows RP's verse division.",
+   "evidence": [
+    {
+     "witness": "web",
+     "ref": "web:Rev.2.27",
+     "words": [
+      0,
+      14
+     ],
+     "slice": "He will rule them with a rod of iron, shattering them like clay pots,"
+    },
+    {
+     "witness": "rp",
+     "ref": "rp:Rev.2.27",
+     "words": [
+      0,
+      12
+     ],
+     "slice": "καὶ ποιμανεῖ αὐτοὺς ἐν ῥάβδῳ σιδηρᾷ· ὡς τὰ σκεύη τὰ κεραμικά, συντριβήσεται·"
+    },
+    {
+     "witness": "sbl",
+     "ref": "sbl:Rev.2.27",
+     "words": [
+      0,
+      12
+     ],
+     "slice": "καὶ ποιμανεῖ αὐτοὺς ἐν ῥάβδῳ σιδηρᾷ ὡς τὰ σκεύη τὰ κεραμικὰ ⸀συντρίβεται,"
+    },
+    {
+     "witness": "web",
+     "ref": "web:Rev.2.27",
+     "words": [
+      14,
+      22
+     ],
+     "slice": "as I also have received of my Father;"
+    },
+    {
+     "witness": "rp",
+     "ref": "rp:Rev.2.27",
+     "words": [
+      12,
+      19
+     ],
+     "slice": "ὡς κἀγὼ εἴληφα παρὰ τοῦ πατρός μου·"
+    }
+   ]
+  },
+  {
+   "ref": "Rev.5.10",
+   "landed_class": "translation_choice",
+   "my_class": "translation_choice",
+   "agree": true,
+   "note": "Agree. RP and SBLGNT both show the 3pl object pronoun and a 3pl verb (RP future, SBLGNT present); the WEB has 'us' and 'we'. The shared 1pl possessive agrees. No [fn] marker stands in the raw WEB 5:10 (counted by code: 0). Whether the WEB renders a third Greek text is UNAVAILABLE.",
+   "evidence": [
+    {
+     "witness": "web",
+     "ref": "web:Rev.5.10",
+     "words": [
+      0,
+      16
+     ],
+     "slice": "and made us kings and priests to our God; and we will reign on the earth.\""
+    },
+    {
+     "witness": "rp",
+     "ref": "rp:Rev.5.10",
+     "words": [
+      0,
+      14
+     ],
+     "slice": "καὶ ἐποίησας αὐτοὺς τῷ θεῷ ἡμῶν βασιλεῖς καὶ ἱερεῖς, καὶ βασιλεύσουσιν ἐπὶ τῆς γῆς."
+    },
+    {
+     "witness": "sbl",
+     "ref": "sbl:Rev.5.10",
+     "words": [
+      0,
+      14
+     ],
+     "slice": "καὶ ἐποίησας αὐτοὺς τῷ θεῷ ἡμῶν ⸀βασιλείαν καὶ ἱερεῖς, καὶ ⸀βασιλεύουσιν ἐπὶ τῆς γῆς."
+    }
+   ]
+  },
+  {
+   "ref": "Rev.6.14",
+   "landed_class": "translation_choice",
+   "my_class": "translation_choice",
+   "agree": true,
+   "note": "Agree. Both Greek witnesses: 3pl possessive and 3pl verb after 'every mountain and island'; the WEB has a singular verb and 'its place' (singular).",
+   "evidence": [
+    {
+     "witness": "web",
+     "ref": "web:Rev.6.14",
+     "words": [
+      12,
+      22
+     ],
+     "slice": "Every mountain and island was moved out of its place."
+    },
+    {
+     "witness": "rp",
+     "ref": "rp:Rev.6.14",
+     "words": [
+      7,
+      17
+     ],
+     "slice": "καὶ πᾶν ὄρος καὶ νῆσος ἐκ τῶν τόπων αὐτῶν ἐκινήθησαν."
+    },
+    {
+     "witness": "sbl",
+     "ref": "sbl:Rev.6.14",
+     "words": [
+      7,
+      17
+     ],
+     "slice": "καὶ πᾶν ὄρος καὶ νῆσος ἐκ τῶν τόπων αὐτῶν ἐκινήθησαν."
+    }
+   ]
+  },
+  {
+   "ref": "Rev.7.2",
+   "landed_class": "false_positive",
+   "my_class": "false_positive",
+   "agree": true,
+   "note": "Agree. The Greek 3pl pronoun resumes the relative pronoun (pleonastic); the WEB's 'to whom' absorbs it.",
+   "evidence": [
+    {
+     "witness": "web",
+     "ref": "web:Rev.7.2",
+     "words": [
+      21,
+      32
+     ],
+     "slice": "to the four angels to whom it was given to harm"
+    },
+    {
+     "witness": "rp",
+     "ref": "rp:Rev.7.2",
+     "words": [
+      16,
+      25
+     ],
+     "slice": "τοῖς τέσσαρσιν ἀγγέλοις, οἷς ἐδόθη αὐτοῖς ἀδικῆσαι τὴν γῆν"
+    },
+    {
+     "witness": "sbl",
+     "ref": "sbl:Rev.7.2",
+     "words": [
+      16,
+      25
+     ],
+     "slice": "τοῖς τέσσαρσιν ἀγγέλοις οἷς ἐδόθη αὐτοῖς ἀδικῆσαι τὴν γῆν"
+    }
+   ]
+  },
+  {
+   "ref": "Rev.8.7",
+   "landed_class": "translation_choice",
+   "my_class": "translation_choice",
+   "agree": true,
+   "note": "Agree. Both Greek witnesses have a 3sg passive verb after the compound subject 'hail and fire'; the WEB has 'they were thrown'.",
+   "evidence": [
+    {
+     "witness": "web",
+     "ref": "web:Rev.8.7",
+     "words": [
+      5,
+      19
+     ],
+     "slice": "followed hail and fire, mixed with blood, and they were thrown to the earth."
+    },
+    {
+     "witness": "rp",
+     "ref": "rp:Rev.8.7",
+     "words": [
+      5,
+      17
+     ],
+     "slice": "ἐγένετο χάλαζα καὶ πῦρ μεμιγμένα ἐν αἵματι, καὶ ἐβλήθη εἰς τὴν γῆν·"
+    },
+    {
+     "witness": "sbl",
+     "ref": "sbl:Rev.8.7",
+     "words": [
+      5,
+      17
+     ],
+     "slice": "ἐγένετο χάλαζα καὶ πῦρ μεμιγμένα ἐν αἵματι, καὶ ἐβλήθη εἰς τὴν γῆν·"
+    }
+   ]
+  },
+  {
+   "ref": "Rev.12.8",
+   "landed_class": "follows_other_greek",
+   "my_class": "follows_other_greek",
+   "agree": true,
+   "note": "Agree, mixed: the WEB's 'them' renders SBLGNT's 3pl pronoun (sign-marked) against RP's 3sg; the WEB's 'They didn't prevail' is plural where both Greek witnesses have the 3sg verb (SBLGNT's is sign-marked; content UNAVAILABLE).",
+   "evidence": [
+    {
+     "witness": "web",
+     "ref": "web:Rev.12.8",
+     "words": [
+      0,
+      13
+     ],
+     "slice": "They didn't prevail. No place was found for them any more in heaven."
+    },
+    {
+     "witness": "rp",
+     "ref": "rp:Rev.12.8",
+     "words": [
+      0,
+      11
+     ],
+     "slice": "καὶ οὐκ ἴσχυσεν, οὐδὲ τόπος εὑρέθη αὐτῷ ἔτι ἐν τῷ οὐρανῷ."
+    },
+    {
+     "witness": "sbl",
+     "ref": "sbl:Rev.12.8",
+     "words": [
+      0,
+      11
+     ],
+     "slice": "καὶ οὐκ ⸀ἴσχυσεν, οὐδὲ τόπος εὑρέθη ⸀αὐτῶν ἔτι ἐν τῷ οὐρανῷ."
+    }
+   ]
+  },
+  {
+   "ref": "Rev.13.14",
+   "landed_class": "false_positive",
+   "my_class": "false_positive",
+   "agree": true,
+   "note": "Agree. The WEB's 'they' supplies the subject of a Greek infinitive (the dwellers, plural). The WEB's 'my own people' renders RP's 1sg possessive, which SBLGNT lacks.",
+   "evidence": [
+    {
+     "witness": "web",
+     "ref": "web:Rev.13.14",
+     "words": [
+      0,
+      10
+     ],
+     "slice": "He deceives my own people who dwell on the earth"
+    },
+    {
+     "witness": "rp",
+     "ref": "rp:Rev.13.14",
+     "words": [
+      0,
+      9
+     ],
+     "slice": "Καὶ πλανᾷ τοὺς ἐμοὺς τοὺς κατοικοῦντας ἐπὶ τῆς γῆς"
+    },
+    {
+     "witness": "sbl",
+     "ref": "sbl:Rev.13.14",
+     "words": [
+      0,
+      7
+     ],
+     "slice": "καὶ πλανᾷ ⸀τοὺς κατοικοῦντας ἐπὶ τῆς γῆς"
+    },
+    {
+     "witness": "web",
+     "ref": "web:Rev.13.14",
+     "words": [
+      24,
+      38
+     ],
+     "slice": "saying to those who dwell on the earth that they should make an image"
+    },
+    {
+     "witness": "rp",
+     "ref": "rp:Rev.13.14",
+     "words": [
+      19,
+      27
+     ],
+     "slice": "λέγων τοῖς κατοικοῦσιν ἐπὶ τῆς γῆς ποιῆσαι εἰκόνα"
+    },
+    {
+     "witness": "sbl",
+     "ref": "sbl:Rev.13.14",
+     "words": [
+      17,
+      25
+     ],
+     "slice": "λέγων τοῖς κατοικοῦσιν ἐπὶ τῆς γῆς ποιῆσαι εἰκόνα"
+    }
+   ]
+  },
+  {
+   "ref": "Rev.16.4",
+   "landed_class": "translation_choice",
+   "my_class": "translation_choice",
+   "agree": true,
+   "note": "Agree. Both Greek witnesses: a 3sg verb of becoming after 'the rivers and the springs'; the WEB has 'they became'.",
+   "evidence": [
+    {
+     "witness": "web",
+     "ref": "web:Rev.16.4",
+     "words": [
+      6,
+      17
+     ],
+     "slice": "into the rivers and springs of water, and they became blood."
+    },
+    {
+     "witness": "rp",
+     "ref": "rp:Rev.16.4",
+     "words": [
+      7,
+      19
+     ],
+     "slice": "εἰς τοὺς ποταμοὺς καὶ εἰς τὰς πηγὰς τῶν ὑδάτων· καὶ ἐγένετο αἷμα."
+    },
+    {
+     "witness": "sbl",
+     "ref": "sbl:Rev.16.4",
+     "words": [
+      7,
+      18
+     ],
+     "slice": "εἰς τοὺς ποταμοὺς ⸀καὶ τὰς πηγὰς τῶν ὑδάτων· καὶ ἐγένετο αἷμα."
+    }
+   ]
+  },
+  {
+   "ref": "Rev.17.6",
+   "landed_class": "false_positive",
+   "my_class": "false_positive",
+   "agree": true,
+   "note": "Agree. The WEB renders the Greek participle with a finite clause 'When I saw her'; the participle's subject is the 1sg of the main verbs.",
+   "evidence": [
+    {
+     "witness": "web",
+     "ref": "web:Rev.17.6",
+     "words": [
+      20,
+      29
+     ],
+     "slice": "When I saw her, I wondered with great amazement."
+    },
+    {
+     "witness": "rp",
+     "ref": "rp:Rev.17.6",
+     "words": [
+      16,
+      22
+     ],
+     "slice": "Καὶ ἐθαύμασα, ἰδὼν αὐτήν, θαῦμα μέγα."
+    },
+    {
+     "witness": "sbl",
+     "ref": "sbl:Rev.17.6",
+     "words": [
+      17,
+      23
+     ],
+     "slice": "Καὶ ἐθαύμασα ἰδὼν αὐτὴν θαῦμα μέγα·"
+    },
+    {
+     "witness": "web",
+     "ref": "web:Rev.17.6",
+     "words": [
+      0,
+      2
+     ],
+     "slice": "I saw"
+    },
+    {
+     "witness": "rp",
+     "ref": "rp:Rev.17.6",
+     "words": [
+      0,
+      2
+     ],
+     "slice": "Καὶ εἶδον"
+    }
+   ]
+  },
+  {
+   "ref": "Rev.17.9",
+   "landed_class": "false_positive",
+   "my_class": "false_positive",
+   "agree": true,
+   "note": "Agree. The Greek 3pl pronoun after the relative adverb is absorbed by the WEB's 'on which'.",
+   "evidence": [
+    {
+     "witness": "web",
+     "ref": "web:Rev.17.9",
+     "words": [
+      7,
+      18
+     ],
+     "slice": "The seven heads are seven mountains on which the woman sits."
+    },
+    {
+     "witness": "rp",
+     "ref": "rp:Rev.17.9",
+     "words": [
+      6,
+      18
+     ],
+     "slice": "Αἱ ἑπτὰ κεφαλαὶ ἑπτὰ ὄρη εἰσίν, ὅπου ἡ γυνὴ κάθηται ἐπ’ αὐτῶν."
+    },
+    {
+     "witness": "sbl",
+     "ref": "sbl:Rev.17.9",
+     "words": [
+      6,
+      18
+     ],
+     "slice": "αἱ ἑπτὰ κεφαλαὶ ἑπτὰ ὄρη εἰσίν, ὅπου ἡ γυνὴ κάθηται ἐπʼ αὐτῶν."
+    }
+   ]
+  },
+  {
+   "ref": "Rev.21.7",
+   "landed_class": "translation_choice",
+   "my_class": "translation_choice",
+   "agree": true,
+   "note": "Agree. Both Greek witnesses: a 3sg future verb of inheriting with the victor as subject; the WEB: 'I will give him'. A person departure of rendering; third-text source UNAVAILABLE.",
+   "evidence": [
+    {
+     "witness": "web",
+     "ref": "web:Rev.21.7",
+     "words": [
+      0,
+      20
+     ],
+     "slice": "He who overcomes, I will give him these things. I will be his God, and he will be my son."
+    },
+    {
+     "witness": "rp",
+     "ref": "rp:Rev.21.7",
+     "words": [
+      0,
+      13
+     ],
+     "slice": "Ὁ νικῶν κληρονομήσει ταῦτα, καὶ ἔσομαι αὐτῷ θεός, καὶ αὐτὸς ἔσται μοι υἱός."
+    },
+    {
+     "witness": "sbl",
+     "ref": "sbl:Rev.21.7",
+     "words": [
+      0,
+      13
+     ],
+     "slice": "ὁ νικῶν κληρονομήσει ταῦτα, καὶ ἔσομαι αὐτῷ θεὸς καὶ αὐτὸς ἔσται μοι υἱός."
+    }
+   ]
+  },
+  {
+   "ref": "Rev.21.26",
+   "landed_class": "false_positive",
+   "my_class": "false_positive",
+   "agree": true,
+   "note": "Agree. The WEB adds a purpose clause with no counterpart in either Greek witness; the shared clause agrees (3pl).",
+   "evidence": [
+    {
+     "witness": "web",
+     "ref": "web:Rev.21.26",
+     "words": [
+      0,
+      19
+     ],
+     "slice": "and they shall bring the glory and the honor of the nations into it so that they may enter."
+    },
+    {
+     "witness": "rp",
+     "ref": "rp:Rev.21.26",
+     "words": [
+      0,
+      11
+     ],
+     "slice": "καὶ οἴσουσιν τὴν δόξαν καὶ τὴν τιμὴν τῶν ἐθνῶν εἰς αὐτήν·"
+    },
+    {
+     "witness": "sbl",
+     "ref": "sbl:Rev.21.26",
+     "words": [
+      0,
+      11
+     ],
+     "slice": "καὶ οἴσουσιν τὴν δόξαν καὶ τὴν τιμὴν τῶν ἐθνῶν εἰς αὐτήν."
+    }
+   ]
+  }
+ ],
+ "candidates_agree": 13,
+ "misses": [
+  {
+   "ref": "Rev.13.8",
+   "evidence": [
+    {
+     "witness": "web",
+     "ref": "web:Rev.13.8",
+     "words": [
+      0,
+      16
+     ],
+     "slice": "All who dwell on the earth will worship him, everyone whose name has not been written"
+    },
+    {
+     "witness": "rp",
+     "ref": "rp:Rev.13.8",
+     "words": [
+      0,
+      14
+     ],
+     "slice": "Καὶ προσκυνήσουσιν αὐτῷ πάντες οἱ κατοικοῦντες ἐπὶ τῆς γῆς, ὧν οὐ γέγραπται τὸ ὄνομα"
+    },
+    {
+     "witness": "sbl",
+     "ref": "sbl:Rev.13.8",
+     "words": [
+      0,
+      15
+     ],
+     "slice": "καὶ προσκυνήσουσιν ⸀αὐτὸν πάντες οἱ κατοικοῦντες ἐπὶ τῆς γῆς, ⸀οὗ οὐ γέγραπται τὸ ὄνομα ⸀αὐτοῦ"
+    }
+   ],
+   "finding": "The WEB's 'everyone whose name has not been written' is singular; RP's relative pronoun (word 9) is genitive plural; SBLGNT's relative (word 9) and its resumptive 3sg pronoun (word 14) are singular and sign-marked. The WEB departs from RP in number and agrees with SBLGNT: class follows_other_greek (INFERRED). No [fn] marker stands in the raw WEB 13:8 (counted by code: 0).",
+   "rule_that_should_have_caught_it": "none of WR's rules reads relative pronouns or English 'everyone' (EN_PRONOUNS, GR_PRONOUNS); WR's own computed rp_sbl_person_differences lists 13:8 (SBLGNT's definite 3sg pronoun) but WR did not read that list."
+  }
+ ],
+ "report_claims": [
+  {
+   "claim": "attempt_id, execution_id, model, grader_role, book",
+   "checked_by": "read against BRIEF_WR",
+   "agree": true
+  },
+  {
+   "claim": "inputs_verified: 14/14 match",
+   "checked_by": "my own digest check of all 20 pins (a superset of WR's 14)",
+   "agree": true
+  },
+  {
+   "claim": "builder_sha256 18ff9ad0...",
+   "checked_by": "pinned digest, checked",
+   "agree": true
+  },
+  {
+   "claim": "output_sha256_json 9339aa12...",
+   "checked_by": "pinned digest, checked",
+   "agree": true
+  },
+  {
+   "claim": "selftest GREEN 32/32 (cases identical to _selftest_result.json)",
+   "checked_by": "file compared by code (identical); builder read",
+   "agree": false,
+   "note": "the figure is what the code prints, but one of the 32 is a hard-coded pass and two kinds of case cannot fail on a wrong result (D2)"
+  },
+  {
+   "claim": "rerun_identical: true",
+   "checked_by": "code read (no clock/environment); orchestrator's MEASURED re-run (brief) byte-identical",
+   "agree": true
+  },
+  {
+   "claim": "counts: 404 verses, 13 candidates, by_class 6/1/6, by_trigger, sbl_agrees_with partial 1 / rp 12, held 133",
+   "checked_by": "recounted from the landed JSON by script",
+   "agree": true
+  },
+  {
+   "claim": "for_fable_end_review[0] 5:10 translation_choice by the two-witness definition; third text UNAVAILABLE",
+   "checked_by": "slices of all three witnesses; raw WEB [fn] count 0",
+   "agree": true
+  },
+  {
+   "claim": "for_fable_end_review[1] 12:8 mixes classes",
+   "checked_by": "slices",
+   "agree": true
+  },
+  {
+   "claim": "for_fable_end_review[2] 21:7 person departure both Greek witnesses oppose",
+   "checked_by": "slices",
+   "agree": true
+  },
+  {
+   "claim": "for_fable_end_review[3] 2:27, 6:14, 8:7, 16:4 agreement-driven number renderings",
+   "checked_by": "slices (2:27: the referent moves from the vessels to the nations)",
+   "agree": true
+  },
+  {
+   "claim": "for_fable_end_review[4] 21:26 wording departure, false_positive",
+   "checked_by": "slices",
+   "agree": true
+  },
+  {
+   "claim": "for_fable_end_review[5] recall observations 3:3 (absent pronoun, as SBLGNT) and 13:10 (voice)",
+   "checked_by": "slices of 3:3 and 13:10",
+   "agree": true,
+   "evidence": [
+    {
+     "witness": "web",
+     "ref": "web:Rev.13.10",
+     "words": [
+      12,
+      25
+     ],
+     "slice": "If anyone is to be killed with the sword, he must be killed."
+    },
+    {
+     "witness": "rp",
+     "ref": "rp:Rev.13.10",
+     "words": [
+      5,
+      15
+     ],
+     "slice": "εἴ τις ἐν μαχαίρᾳ ἀποκτενεῖ, δεῖ αὐτὸν ἐν μαχαίρᾳ ἀποκτανθῆναι."
+    },
+    {
+     "witness": "sbl",
+     "ref": "sbl:Rev.13.10",
+     "words": [
+      7,
+      16
+     ],
+     "slice": "εἴ τις ἐν μαχαίρῃ ⸀ἀποκτανθῆναι αὐτὸν ἐν μαχαίρῃ ἀποκτανθῆναι."
+    }
+   ]
+  },
+  {
+   "claim": "for_fable_end_review[6] 133 held verses; the rules alone cannot decide them",
+   "checked_by": "count recounted; but 2:13's hold rests on a 2sg token read as possibly 1sg (D3)",
+   "agree": true
+  },
+  {
+   "claim": "for_fable_end_review[7] rp_sbl_person_differences: 32 verses, definite signals only, unread; 11:12 missing",
+   "checked_by": "count; 11:12 slices: the WEB follows RP",
+   "agree": true
+  },
+  {
+   "claim": "e19_selfreport",
+   "checked_by": "not reachable by reading",
+   "agree": null
+  },
+  {
+   "claim": "tool_calls_used 38",
+   "checked_by": "not reachable by reading",
+   "agree": null
+  },
+  {
+   "claim": "what_i_did_not_check (5 items)",
+   "checked_by": "consistent with the files",
+   "agree": true
+  },
+  {
+   "claim": "limit (surface forms; MAX-only ambiguity; one-way 3rd-person tests)",
+   "checked_by": "builder lines 355-399 read",
+   "agree": true
+  },
+  {
+   "claim": "output_sha256 2b0a637d... = final_message.md",
+   "checked_by": "pinned digest, checked",
+   "agree": true
+  }
+ ],
+ "defects": [
+  {
+   "id": "D1",
+   "finding": "Departure not raised: Rev 13:8 (number; the WEB follows SBLGNT against RP). See misses.",
+   "evidence": [
+    {
+     "witness": "web",
+     "ref": "web:Rev.13.8",
+     "words": [
+      0,
+      16
+     ],
+     "slice": "All who dwell on the earth will worship him, everyone whose name has not been written"
+    },
+    {
+     "witness": "rp",
+     "ref": "rp:Rev.13.8",
+     "words": [
+      0,
+      14
+     ],
+     "slice": "Καὶ προσκυνήσουσιν αὐτῷ πάντες οἱ κατοικοῦντες ἐπὶ τῆς γῆς, ὧν οὐ γέγραπται τὸ ὄνομα"
+    },
+    {
+     "witness": "sbl",
+     "ref": "sbl:Rev.13.8",
+     "words": [
+      0,
+      15
+     ],
+     "slice": "καὶ προσκυνήσουσιν ⸀αὐτὸν πάντες οἱ κατοικοῦντες ἐπὶ τῆς γῆς, ⸀οὗ οὐ γέγραπται τὸ ὄνομα ⸀αὐτοῦ"
+    }
+   ],
+   "judgement": {
+    "options": [
+     "(a) add 13:8 to rev_web_rp_person.json as a reading-found candidate, class follows_other_greek, with a note that no surface rule raises it (relative pronoun number), and carry it in the writer-brief list;",
+     "(b) keep the sweep's candidate list as is, but carry 13:8 in the writer-brief disclosure list from this check, and extend LIMIT to say relative pronouns and English 'everyone/each' are not read;",
+     "(c) rule it not a person/number departure (English 'whose' is number-neutral and 'everyone' an appositive resumption), and record it as a wording observation."
+    ]
+   }
+  },
+  {
+   "id": "D2",
+   "finding": "Self-test cases that cannot fail on a wrong result (the brief counts these as DEFECTs). (i) GR-AMB-THI-IMPV is a hard-coded pass (ok=True when no token reaches the rule) and is counted in GREEN 32/32. (ii) The GR-FILTER-ART-PREP case asserts only that the filtered token reads X, which the filter itself sets (lines 348-349); it can fail only when no token is filtered. (iii) Each ambiguity fixture asserts that the rule is declared with more than one reading (the rule-id equality is tautological: the token was selected by that rule id); none asserts an expected reading set, so a wrong set passes: GR-AMB-W passes on a dative noun while its set lacks the 2sg reading RP 2:13 word 19 needs (D3).",
+   "evidence": [
+    {
+     "witness": "builder _build_web_rp_person_rev.py",
+     "lines": [
+      726,
+      737
+     ],
+     "slice": "                break\n        if not hit:\n            case(\"ambiguity fixture \" + rid, True, \"no token in either Greek witness reaches this rule (recorded, \"\n                 \"not failed)\")\n            continue\n        face, k, t = hit\n        ok = len(t[\"r\"]) > 1 and gr_reading(t[\"s\"])[1] == rid\n        counts = gr_counts([t])\n        ok = ok and all(counts[\"min\"][c] == 0 for c in CATS)\n        case(\"ambiguity fixture \" + rid, ok, {\"face\": {\"rt\": \"rp\", \"st\": \"sbl\"}[face], \"ref\": R.ref(*k),\n                                             \"word_index\": t[\"i\"], \"word\": t[\"w\"], \"readings\": sorted(t[\"r\"]),\n                                             \"min_counts_zero\": all(counts[\"min\"][c] == 0 for c in CATS)})"
+    },
+    {
+     "witness": "builder _build_web_rp_person_rev.py",
+     "lines": [
+      754,
+      757
+     ],
+     "slice": "    # GR-FILTER-ART-PREP: the first token the filter turned nominal\n    hit = next(((k, t) for k in order for t in recs[k][\"rt\"] if t[\"rule\"].endswith(\"+GR-FILTER-ART-PREP\")), None)\n    case(\"ambiguity fixture GR-FILTER-ART-PREP\", hit is not None and hit[1][\"r\"] == frozenset([X]),\n         {\"ref\": R.ref(*hit[0]), \"word_index\": hit[1][\"i\"], \"word\": hit[1][\"w\"], \"rule\": hit[1][\"rule\"]} if hit else None)"
+    },
+    {
+     "witness": "builder _build_web_rp_person_rev.py",
+     "lines": [
+      346,
+      350
+     ],
+     "slice": "        for s in R.skeleton(w).split():\n            r, rule = gr_reading(s)\n            if X in r and len(r) > 1 and prev in BLOCKERS:\n                r, rule = frozenset([X]), rule + \"+GR-FILTER-ART-PREP\"\n            out.append({\"i\": i, \"w\": w, \"s\": s, \"r\": r, \"rule\": rule})"
+    }
+   ],
+   "judgement": {
+    "options": [
+     "(a) report the self-test as 31 cases run + 1 not reachable (GR-AMB-THI-IMPV), and either drop the unreachable rule or keep it with an explicit not-run status that the GREEN count excludes;",
+     "(b) give each ambiguity fixture an expected reading set taken from a token sliced by code whose reading is known by reading (e.g. RP 2:13 word 19 for GR-AMB-W), so a wrong set fails;",
+     "(c) give the filter fixture an independent check (a token after an article that the ending alone would read as possibly finite), and a negative case (a token after a non-blocker keeps its readings)."
+    ]
+   }
+  },
+  {
+   "id": "D3",
+   "finding": "Rules that guess, against BRIEF_WR task 1 ('A rule that cannot decide says so; it never guesses') and the builder's own docstring ('Nothing is guessed', lines 8-9). Definite finite-verb readings are given to non-verbs: the noun 'thunders' (GR-V-NTAI-3pl, definite 3pl; 14 tokens across RP and SBLGNT), the adverb 'under' (GR-V-TW-3sg-impv, 8 tokens), the datives 'death' (4) and 'most precious' (2) (GR-V-TW-3sg-impv), and the noun 'chests' after an article (GR-V-THH-3sg; the art/prep filter does not apply to definite endings). GR-AMB-W's reading set {1sg, X} omits the 2sg aorist middle (RP 2:13 word 19; also 3:8) and misreads the 3sg imperative in -sthō (RP 22:17 word 16) as possibly 1sg. MEASURED impact (probe2.py on WR's landed counts): no candidate changes. No 'thunders' token decides a T3a test; 3sg verb readings feed no trigger (lines 386-399); the only GR-AMB-W hold not carried by a genuine 1sg verb is 2:13, which stays held under a corrected set because 1sg remains a surface reading. Impact is on the recorded 'verses' signals (RP/SBLGNT 3sg and 3pl [min, max]) and on the rule statements.",
+   "evidence": [
+    {
+     "witness": "rp",
+     "ref": "rp:Rev.4.5",
+     "words": [
+      8,
+      10
+     ],
+     "slice": "καὶ βρονταί."
+    },
+    {
+     "witness": "rp",
+     "ref": "rp:Rev.5.3",
+     "words": [
+      11,
+      13
+     ],
+     "slice": "οὔτε ὑποκάτω"
+    },
+    {
+     "witness": "rp",
+     "ref": "rp:Rev.2.23",
+     "words": [
+      5,
+      7
+     ],
+     "slice": "ἐν θανάτῳ·"
+    },
+    {
+     "witness": "rp",
+     "ref": "rp:Rev.21.11",
+     "words": [
+      9,
+      11
+     ],
+     "slice": "λίθῳ τιμιωτάτῳ,"
+    },
+    {
+     "witness": "rp",
+     "ref": "rp:Rev.15.6",
+     "words": [
+      22,
+      24
+     ],
+     "slice": "τὰ στήθη"
+    },
+    {
+     "witness": "rp",
+     "ref": "rp:Rev.2.13",
+     "words": [
+      18,
+      20
+     ],
+     "slice": "οὐκ ἠρνήσω"
+    },
+    {
+     "witness": "rp",
+     "ref": "rp:Rev.22.17",
+     "words": [
+      15,
+      17
+     ],
+     "slice": "διψῶν ἐρχέσθω·"
+    },
+    {
+     "witness": "builder _build_web_rp_person_rev.py",
+     "lines": [
+      8,
+      9
+     ],
+     "slice": "    named.  A rule that cannot decide returns every reading it allows; an ambiguous token counts toward a category's\n    MAX only, never its MIN.  Nothing is guessed."
+    },
+    {
+     "witness": "builder _build_web_rp_person_rev.py",
+     "lines": [
+      127,
+      127
+     ],
+     "slice": "    (\"ατω\", {\"3sg\"}, \"GR-V-TW-3sg-impv\"), (\"ετω\", {\"3sg\"}, \"GR-V-TW-3sg-impv\"), (\"ητω\", {\"3sg\"}, \"GR-V-TW-3sg-impv\"),"
+    },
+    {
+     "witness": "builder _build_web_rp_person_rev.py",
+     "lines": [
+      134,
+      134
+     ],
+     "slice": "    (\"νται\", {\"3pl\"}, \"GR-V-NTAI-3pl\"), (\"ντο\", {\"3pl\"}, \"GR-V-NTO-3pl\"),"
+    },
+    {
+     "witness": "builder _build_web_rp_person_rev.py",
+     "lines": [
+      141,
+      141
+     ],
+     "slice": "    (\"θη\", {\"3sg\"}, \"GR-V-THH-3sg\"),"
+    },
+    {
+     "witness": "builder _build_web_rp_person_rev.py",
+     "lines": [
+      164,
+      164
+     ],
+     "slice": "    (\"ω\", {\"1sg\", X}, \"GR-AMB-W\"),"
+    }
+   ],
+   "judgement": {
+    "options": [
+     "(a) make the affected endings ambiguous with the non-verb reading X (new rule ids with GR_AMBIG_NOTES entries, so the self-test covers them), and add the 2sg reading to GR-AMB-W and a 3sg imperative rule for -sthō ahead of it; re-run and confirm the candidate list is unchanged;",
+     "(b) add the misread non-verbs to GR_STOP (word-specific) and fix GR-AMB-W's set; re-run;",
+     "(c) accept as is with a LIMIT sentence naming the misreads, since no candidate changes (MEASURED)."
+    ]
+   }
+  }
+ ],
+ "for_fable_end_review": [
+  "Wording departures from RP that follow SBLGNT and carry or drop a person-marked word: 2:13 (adds 1sg 'my'), 3:3 (drops 2sg 'upon you'), 4:8 (adds 3pl 'of them'), 21:5 (drops 1sg 'to me'). I applied WR's own 3:3 standard (an added or absent pronoun is not a change of person or number); rule 10 also names 'speaker', so the BOSS may want them in writer-brief disclosure lists. Other wording following SBLGNT seen: 3:7, 11:19, 13:10, 3:18.",
+  "2:13 would be raised by T1 (1sg) under correct morphology: its hold rests only on RP word 19, a 2sg aorist middle read as possibly 1sg.",
+  "Agreement-driven number renderings (2:27, 6:14, 8:7, 16:4 and the verb half of 12:8): WR's classes have no sub-class; a writer brief may treat them apart from 5:10, 12:8 (pronoun), 21:7 and 13:8.",
+  "Verse-division differences between RP and SBLGNT outside the two declared zones (out of this sweep's scope): SBLGNT's 2:28 opens with the 1sg clause RP prints at the end of 2:27 (the WEB follows RP); SBLGNT's 17:9 ends with a clause RP's 17:9 lacks (slice below). web_greek_offset_map.json declares only 12:18 and 13:1.",
+  {
+   "witness": "sbl",
+   "ref": "sbl:Rev.17.9",
+   "words": [
+    18,
+    22
+   ],
+   "slice": "καὶ βασιλεῖς ⸂ἑπτά εἰσιν⸃·"
+  },
+  "5:10 (outside the pronoun/verb surface): the WEB's 'kings' follows RP's plural noun against SBLGNT's sign-marked singular."
+ ],
+ "what_i_could_not_verify": [
+  "footnote texts (not staged); whether the WEB renders a third Greek text at 5:10, 12:8, 21:7, 13:8",
+  "held verses beyond my 31-verse sample and the verses read in steps 2-3 (the other lane re-measures)",
+  "RP/SBLGNT person differences hidden behind ambiguous endings other than 11:12",
+  "WR's e19_selfreport and tool_calls_used",
+  "I ran the builder 0 times (budget 2): I relied on the orchestrator's MEASURED re-run (sha256 prefix 9339aa12c52b) and self-test 32/32, the landed files, and my own scripts on the mirror"
+ ],
+ "e19_selfreport": "No directory listing, glob, recursive directory search or existence test was run, on SP, on OUT or anywhere else. Every file was opened by the exact path in the brief or one this lane wrote. Two content searches (Grep) ran on single named files (the rev_lib.py and greek_lib.py mirror copies in OUT) to find function definitions; one harness-persisted copy of my own command output was read at the exact path the harness named; file sizes were read only of files this lane had just written. No git, no receipt, no registry write; writes only in OUT.",
+ "tool_calls_used": 36,
+ "limit": "Reading-based check by one Opus lane; surface forms; every class INFERRED. No morphology is staged. I read 13 candidates, 33 RP/SBLGNT-difference verses, 31 held verses and 3 extra verses (13:10, 15:6, 22:17); the rest of the book was not surveyed (the other lane re-measures). Quotations are sliced by code."
+}

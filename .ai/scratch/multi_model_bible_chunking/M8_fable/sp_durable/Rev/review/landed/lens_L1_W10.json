@@ -1,0 +1,791 @@
+{
+ "attempt_id": "rev_review_l1_w10_a1",
+ "execution_id": "rev_review_l1_w10_a1#e1",
+ "book": "Rev",
+ "lane": "L1",
+ "part": "W10",
+ "model_ordered": "claude-opus-5-5",
+ "rows_file": {
+  "path": "Rev/writer_landed/W10/W10_rows.jsonl",
+  "sha256": "a0fb94f416379eb48cf863f73552ec54e6cb1d94fa4bd65ab0bedef72f95e573"
+ },
+ "rows_reviewed": [
+  "W10-001",
+  "W10-002",
+  "W10-003",
+  "W10-004",
+  "W10-005",
+  "W10-006",
+  "W10-007",
+  "W10-008",
+  "W10-009",
+  "W10-010"
+ ],
+ "findings": [
+  {
+   "id": "L1-W10-001",
+   "row_id": "W10-002",
+   "field": "observed_substrate_signals",
+   "kind": "DEFECT",
+   "tier": "byte",
+   "evidence": [
+    "s3_check.py (work/s3_check.py) on work/W10_rows.jsonl with rev_device_inventory.json: formula keys at Rev.21.22 in both witnesses are kyrios_ho_theos_ho_pantokrator (family hymn), pantokrator_any (hymn_control) and eidon_any (vision_control); citation_sweep_constants PANTOKRATOR_TITLE_PAIRS holds [21, 22] and family_role gives PANTOKRATOR_TITLE: evidence (MEASURED).",
+    "Rev_rp.txt Rev.21.22: 'ὁ παντοκράτωρ' (Robinson-Pierpont, Unlicense); row W10-003 itself names PANTOKRATOR_TITLE at 21:22, so the two rows disagree on the same verse.",
+    "No formula key stands at Rev.21.15 (s3_check.py), so the 21:15 half of the signal is right."
+   ],
+   "exact_correction": {
+    "field": "observed_substrate_signals",
+    "old": [
+     "reed and purpose clause at 21:15",
+     "no device family at 21:15 or 21:22",
+     "SBLGNT signs at 21:16, 21:18, 21:19"
+    ],
+    "new": [
+     "reed and purpose clause at 21:15",
+     "no device family at 21:15",
+     "PANTOKRATOR_TITLE, an evidence family, at 21:22 (the verse after the row)",
+     "SBLGNT signs at 21:16, 21:18, 21:19"
+    ]
+   }
+  },
+  {
+   "id": "L1-W10-002",
+   "row_id": "W10-003",
+   "field": "boundary_rationale",
+   "kind": "DEFECT",
+   "tier": "row",
+   "evidence": [
+    "book_strategy_Rev.md §8 rule 9 (binding): conclude nothing from the absence of a pilcrow at a chapter's first verse; §4: that absence counts neither for nor against a seam. Rev.22.1 is chapter 22's first verse and pmarks_Rev.json rp_paragraph_starts holds no Rev.22.1 (EXTRACTED).",
+    "The same rationale names PANTOKRATOR_TITLE at Rev.21.22, the onset edge, as an evidence family, so 'neither edge carries a device family' contradicts the row's own sentence; s3_check.py finds no onset_candidate or closing_candidate family key at 21:21, 21:22, 21:27 or 22:1 (MEASURED)."
+   ],
+   "exact_correction": {
+    "field": "boundary_rationale",
+    "old": "Its confidence is lowered because neither edge carries a device family or a mark (INFERRED).",
+    "new": "Its confidence is lowered because neither edge carries an onset or closing family (INFERRED). 21:22 carries no RP pilcrow (EXTRACTED). No pilcrow stands at 22:1, a chapter's first verse, and under book_strategy_Rev.md §8 rule 9 that absence counts neither way (EXTRACTED)."
+   }
+  },
+  {
+   "id": "L1-W10-003",
+   "row_id": "W10-003",
+   "field": "boundary_rationale",
+   "kind": "CONCERN",
+   "tier": "byte",
+   "evidence": [
+    "Rev_rp.txt Rev.21.10 prints 'καὶ ἔδειξέν μοι' with a lower-case first word; the capitalised slice the row quotes from Rev.22.1 stands byte-exact in 1 RP verse (Rev.22.1) and in 2 (21:10, 22:1) only after case folding (s3_check.py: byte 1 verse, skeleton 2 verses; MEASURED).",
+    "boundary_evidence_refs entry 4 repeats the count ('in 2 RP verses'); strategy §6 states the pair at 21:10 and 22:1 in the lower-case form (EXTRACTED)."
+   ],
+   "exact_correction": {
+    "field": "boundary_rationale",
+    "old": "which stands in 2 RP verses, 21:10 and 22:1",
+    "new": "which stands, case aside, in 2 RP verses, 21:10 and 22:1"
+   }
+  },
+  {
+   "id": "L1-W10-004",
+   "row_id": "W10-004",
+   "field": "boundary_rationale",
+   "kind": "DEFECT",
+   "tier": "row",
+   "evidence": [
+    "book_strategy_Rev.md §8 rule 9: conclude nothing from the absence of a pilcrow at a chapter's first verse (EXTRACTED); Rev.22.1 is chapter 22's first verse and the row's confidence sentence counts 'no ... mark' at its onset against it.",
+    "The confidence stays supported without it: the close is the C-graded parent seam 22:5/22:6 (book_strategy_Rev.md §5, P37 row, EXTRACTED)."
+   ],
+   "exact_correction": {
+    "field": "boundary_rationale",
+    "old": "the onset rests on an act of the guide with no device or mark",
+    "new": "the onset rests on an act of the guide with no device, and no pilcrow stands at 22:1, a chapter's first verse, which under book_strategy_Rev.md §8 rule 9 counts neither way"
+   }
+  },
+  {
+   "id": "L1-W10-005",
+   "row_id": "W10-004",
+   "field": "boundary_rationale",
+   "kind": "DEFECT",
+   "tier": "byte",
+   "evidence": [
+    "Rev_rp.txt prints other forms of the same verb of showing inside this part: Rev.21.9 'δείξω', Rev.22.6 'δεῖξαι', Rev.22.8 'δεικνύοντός' (Robinson-Pierpont, Unlicense); s3_check.py finds the stem in RP 1:1, 4:1, 17:1, 21:9, 22:6 and 22:8 and the aorist form only at 21:10 and 22:1 (MEASURED).",
+    "The row's own strongest_rejected_alternative calls the 22:8 form 'the showing participle', so the sentence 'a verb that RP prints only at 21:10 and 22:1' is false as written and true only of the form."
+   ],
+   "exact_correction": {
+    "field": "boundary_rationale",
+    "old": "a verb that RP prints only at 21:10 and 22:1",
+    "new": "a verb form that RP prints, case aside, only at 21:10 and 22:1"
+   }
+  },
+  {
+   "id": "L1-W10-006",
+   "row_id": "W10-005",
+   "field": "boundary_evidence_refs",
+   "kind": "DEFECT",
+   "tier": "tier",
+   "evidence": [
+    "rev_device_inventory.json citation_sweep_constants family_role: BEATITUDE onset_candidate (s3_check.py, MEASURED); book_strategy_Rev.md §2 device table: BEATITUDE 'opens no parent ... the other five are interior' (EXTRACTED).",
+    "That the beatitude at Rev.22.7 closes the coming saying is the row's reading of 'Μακάριος ὁ τηρῶν' (Rev_rp.txt, Robinson-Pierpont, Unlicense), not a fact any pinned file states, so EXTRACTED is stronger than its evidence (§8 rule 3).",
+    "Entry 4 of boundary_evidence_refs; the rationale's matching sentence keeps EXTRACTED only for the listing, which is right."
+   ],
+   "exact_correction": {
+    "field": "boundary_evidence_refs",
+    "old": [
+     "rp:Rev.22.5 [WARRANT-onset:far] the duration phrase εἰς τοὺς αἰῶνας τῶν αἰώνων ends the city account weakly (Rev_rp.txt) (INFERRED)",
+     "rp:Rev.22.6 [WARRANT-onset:near] speech formula Καὶ λέγει μοι, then TRUE_WORDS Οὗτοι οἱ λόγοι πιστοὶ καὶ ἀληθινοί (Rev_rp.txt) (EXTRACTED)",
+     "sbl:Rev.22.6 [DISCLOSURE-note] SBLGNT Καὶ ⸀εἶπέν μοι (Rev_sbl.txt) (EXTRACTED)",
+     "rp:Rev.22.7 [DISCLOSURE-device] COMING_SOON Καὶ ἰδού, ἔρχομαι ταχύ with no speech introduction (Rev_rp.txt) (EXTRACTED)",
+     "rp:Rev.22.7 [WARRANT-close:near] BEATITUDE Μακάριος ὁ τηρῶν closes the coming saying (Rev_rp.txt) (EXTRACTED)",
+     "rp:Rev.22.8 [WARRANT-close:far] KAGO_IOANNES self-naming Κἀγὼ Ἰωάννης at the head of the verse (Rev_rp.txt) (EXTRACTED)"
+    ],
+    "new": [
+     "rp:Rev.22.5 [WARRANT-onset:far] the duration phrase εἰς τοὺς αἰῶνας τῶν αἰώνων ends the city account weakly (Rev_rp.txt) (INFERRED)",
+     "rp:Rev.22.6 [WARRANT-onset:near] speech formula Καὶ λέγει μοι, then TRUE_WORDS Οὗτοι οἱ λόγοι πιστοὶ καὶ ἀληθινοί (Rev_rp.txt) (EXTRACTED)",
+     "sbl:Rev.22.6 [DISCLOSURE-note] SBLGNT Καὶ ⸀εἶπέν μοι (Rev_sbl.txt) (EXTRACTED)",
+     "rp:Rev.22.7 [DISCLOSURE-device] COMING_SOON Καὶ ἰδού, ἔρχομαι ταχύ with no speech introduction (Rev_rp.txt) (EXTRACTED)",
+     "rp:Rev.22.7 [WARRANT-close:near] BEATITUDE Μακάριος ὁ τηρῶν, a family that rev_device_inventory.json labels onset_candidate (EXTRACTED), read here as closing the coming saying (Rev_rp.txt) (INFERRED)",
+     "rp:Rev.22.8 [WARRANT-close:far] KAGO_IOANNES self-naming Κἀγὼ Ἰωάννης at the head of the verse (Rev_rp.txt) (EXTRACTED)"
+    ]
+   }
+  },
+  {
+   "id": "L1-W10-007",
+   "row_id": "W10-006",
+   "field": "boundary_evidence_refs",
+   "kind": "DEFECT",
+   "tier": "tier",
+   "evidence": [
+    "rev_device_inventory.json citation_sweep_constants family_role: BEATITUDE onset_candidate (s3_check.py, MEASURED); book_strategy_Rev.md §2 device table: BEATITUDE 'opens no parent ... the other five are interior' (EXTRACTED).",
+    "That the beatitude at Rev.22.7 closes the coming saying is the row's reading of 'Μακάριος ὁ τηρῶν' (Rev_rp.txt, Robinson-Pierpont, Unlicense), not a fact any pinned file states, so EXTRACTED is stronger than its evidence (§8 rule 3).",
+    "Entry 0 of boundary_evidence_refs."
+   ],
+   "exact_correction": {
+    "field": "boundary_evidence_refs",
+    "old": [
+     "rp:Rev.22.7 [WARRANT-onset:far] BEATITUDE Μακάριος ὁ τηρῶν closes the coming saying (Rev_rp.txt) (EXTRACTED)",
+     "rp:Rev.22.8 [WARRANT-onset:near] KAGO_IOANNES formula Κἀγὼ Ἰωάννης at the head of the verse, a cal_no_onset verse in strategy_plan_Rev.json (EXTRACTED)",
+     "sbl:Rev.22.8 [DISCLOSURE-note] SBLGNT prints ἔπεσα προσκυνῆσαι, the other form of the verb of falling (Rev_sbl.txt) (EXTRACTED)",
+     "rp:Rev.22.9 [WARRANT-close:near] the refusal ends with the imperative τῷ θεῷ προσκύνησον (Rev_rp.txt) (INFERRED)",
+     "rp:Rev.22.10 [WARRANT-close:far] the same speech formula Καὶ λέγει μοι with a new command (Rev_rp.txt) (EXTRACTED)"
+    ],
+    "new": [
+     "rp:Rev.22.7 [WARRANT-onset:far] BEATITUDE Μακάριος ὁ τηρῶν, a family that rev_device_inventory.json labels onset_candidate (EXTRACTED), read here as closing the coming saying (Rev_rp.txt) (INFERRED)",
+     "rp:Rev.22.8 [WARRANT-onset:near] KAGO_IOANNES formula Κἀγὼ Ἰωάννης at the head of the verse, a cal_no_onset verse in strategy_plan_Rev.json (EXTRACTED)",
+     "sbl:Rev.22.8 [DISCLOSURE-note] SBLGNT prints ἔπεσα προσκυνῆσαι, the other form of the verb of falling (Rev_sbl.txt) (EXTRACTED)",
+     "rp:Rev.22.9 [WARRANT-close:near] the refusal ends with the imperative τῷ θεῷ προσκύνησον (Rev_rp.txt) (INFERRED)",
+     "rp:Rev.22.10 [WARRANT-close:far] the same speech formula Καὶ λέγει μοι with a new command (Rev_rp.txt) (EXTRACTED)"
+    ]
+   }
+  },
+  {
+   "id": "L1-W10-008",
+   "row_id": "W10-005",
+   "field": "strongest_rejected_alternative",
+   "kind": "CONCERN",
+   "tier": "row",
+   "evidence": [
+    "strategy_plan_Rev.json cal_no_onset.rule: a formula of the onset families 'may open a ROW when it stands at the head of its verse and the row before it has closed ... the device alone never decides' (EXTRACTED).",
+    "The rival is the whole transition parent P37 (22:6-22:9, strategy_plan_Rev.json parents); the rejection sentence rests on list membership only, while the near side (the beatitude ending 22:7) and the RP pilcrow at 22:8 (pmarks_Rev.json) stand in the row's own rationale."
+   ],
+   "exact_correction": {
+    "field": "strongest_rejected_alternative",
+    "old": "names as an onset verse (EXTRACTED).",
+    "new": "names as an onset verse (EXTRACTED), with the beatitude of 22:7 on the near side and an RP pilcrow and first-person narration at 22:8, since under that list's rule the device alone never decides (INFERRED)."
+   }
+  },
+  {
+   "id": "L1-W10-009",
+   "row_id": "W10-006",
+   "field": "strongest_rejected_alternative",
+   "kind": "CONCERN",
+   "tier": "row",
+   "evidence": [
+    "strategy_plan_Rev.json cal_no_onset.rule: a formula of the onset families 'may open a ROW when it stands at the head of its verse and the row before it has closed ... the device alone never decides' (EXTRACTED).",
+    "The rival is the whole transition parent P37 (22:6-22:9, strategy_plan_Rev.json parents); the rejection sentence rests on list membership only, while the near side (the beatitude ending 22:7) and the RP pilcrow at 22:8 (pmarks_Rev.json) stand in the row's own rationale."
+   ],
+   "exact_correction": {
+    "field": "strongest_rejected_alternative",
+    "old": "because the self-naming of 22:8 is a cal_no_onset verse in strategy_plan_Rev.json (EXTRACTED).",
+    "new": "because the self-naming of 22:8 is a cal_no_onset verse in strategy_plan_Rev.json (EXTRACTED), with the beatitude of 22:7 on the near side and an RP pilcrow and first-person narration at 22:8, since under that list's rule the device alone never decides (INFERRED)."
+   }
+  },
+  {
+   "id": "L1-W10-010",
+   "row_id": "W10-006",
+   "field": "confidence",
+   "kind": "CONCERN",
+   "tier": "row",
+   "evidence": [
+    "book_strategy_Rev.md §7 stress list: '22:5/22:6 and 22:9/22:10 (P37). §1, paired cities. Expected low for any row that takes 22:6-22:9 with either neighbour's argument' (EXTRACTED).",
+    "W10-006 lies in P37 and argues its close with the paired-cities refusal (22:9 sharing 13 skeleton words with 19:10, reproduced by s3_check.py, MEASURED), the P36-side rival's argument, and its close is the C-graded seam 22:9/22:10 (§5 P38 row, EXTRACTED); the row is medium_low, one step above the stated expectation, and gives no reason for the difference."
+   ],
+   "exact_correction": {
+    "field": "confidence",
+    "old": "medium_low",
+    "new": "low"
+   }
+  },
+  {
+   "id": "L1-W10-011",
+   "row_id": "W10-007",
+   "field": "device_notes",
+   "kind": "CONCERN",
+   "tier": "row",
+   "evidence": [
+    "Rev_rp.txt Rev.22.7 'Καὶ ἰδού, ἔρχομαι ταχύ' and Rev.22.12 'Ἰδού, ἔρχομαι ταχύ' (Robinson-Pierpont, Unlicense): the same refrain, each after an unnamed speech formula (Rev.22.6 and Rev.22.10 both open 'Καὶ λέγει μοι') and each with no new formula; s3_check.py finds the formula in 21:9-22:21 at 22:6, 22:9 and 22:10 only (MEASURED).",
+    "W10-005 device_notes write 22:7 'contested (Jesus or the angel)' while citing the answer at Rev.22.20 'ἔρχου, κύριε Ἰησοῦ'; W10-007 names Jesus at 22:12 on that same answer. One signal, two speaker records (§8 rule 7, C3)."
+   ],
+   "exact_correction": null,
+   "no_correction_reason": "The remedy is to make W10-005 (22:7) and W10-007 (22:12) agree; which way is a speaker ruling on one signal for the BOSS, and any new wording would be authored, not sliced."
+  },
+  {
+   "id": "L1-W10-012",
+   "row_id": "W10-007",
+   "field": "device_notes",
+   "kind": "CONCERN",
+   "tier": "row",
+   "evidence": [
+    "Rev_rp.txt Rev.22.13 'Ἐγὼ τὸ Ἄλφα καὶ τὸ Ὦ' (Robinson-Pierpont, Unlicense), a first-person title the row itself says is spoken at 21:6 by the speaker introduced at 21:5; the row records that rival and leaves the speaker of 22:13 'not decided'.",
+    "book_strategy_Rev.md §8 rule 7: in 22:6-22:21 every row names its speaker from the closed list or 'contested (with the two candidates)' (EXTRACTED); God is on the closed list."
+   ],
+   "exact_correction": {
+    "field": "device_notes",
+    "old": "so a reader may hear God in 22:13, and that rival reading is recorded, not decided (INFERRED)",
+    "new": "so a reader may hear God in 22:13, and the speaker of 22:13 is written contested (Jesus or God) (INFERRED)"
+   }
+  },
+  {
+   "id": "L1-W10-013",
+   "row_id": "W10-008",
+   "field": "boundary_rationale",
+   "kind": "CONCERN",
+   "tier": "byte",
+   "evidence": [
+    "s3_check.py (work/s3_check.py) on work/W10_rows.jsonl with rev_device_inventory.json: formula key rom_ego_eimi (family rom_control) hits Rev.22.16 in both witnesses; rom_control has no entry in citation_sweep_constants family_role (MEASURED).",
+    "Rev_rp.txt Rev.22.16 'Ἐγώ εἰμι' (Robinson-Pierpont, Unlicense), the second first-person self-predication of the verse; it bears on the speaker signal the row already names and on no seam by itself (INFERRED)."
+   ],
+   "exact_correction": {
+    "field": "boundary_rationale",
+    "old": "rev_device_inventory.json lists no family at 22:16 (EXTRACTED).",
+    "new": "rev_device_inventory.json lists at 22:16 only the control key rom_ego_eimi, of the family rom_control, which has no entry in its family_role table (EXTRACTED)."
+   }
+  },
+  {
+   "id": "L1-W10-014",
+   "row_id": "W10-009",
+   "field": "strongest_rejected_alternative",
+   "kind": "CONCERN",
+   "tier": "row",
+   "evidence": [
+    "Rev_rp.txt Rev.22.20 'Λέγει ὁ μαρτυρῶν ταῦτα' and Rev.22.18 'Μαρτυρῶ ἐγὼ' (Robinson-Pierpont, Unlicense): the participle repeats the verb; the row's rationale says it 'takes up the verb of 22:18' (INFERRED).",
+    "device_notes write 22:18-22:19 'contested (Jesus or John)' and 22:20 'Jesus'; if the participle named the one who testifies in 22:18, the 22:18 speaker would follow, so the rejection sentence asserts an identification the speaker record withholds (§8 rule 7)."
+   ],
+   "exact_correction": {
+    "field": "strongest_rejected_alternative",
+    "old": "the participle of 22:20 names the one who testifies in 22:18",
+    "new": "the participle of 22:20 takes up the verb of 22:18"
+   }
+  },
+  {
+   "id": "L1-W10-015",
+   "row_id": "W10-009",
+   "field": "boundary_rationale",
+   "kind": "CONCERN",
+   "tier": "wording",
+   "evidence": [
+    "book_strategy_Rev.md §8 rule 9: disclose the first-verse, interior and next-verse RP pilcrows and 'say what you conclude from each separately' (EXTRACTED).",
+    "Read in work/rows_dump.txt (from the row copy): W10-009 discloses RP pilcrows at 22:18, 22:20 and 22:21 with no conclusion for any; the same holds at 22:6 (W10-004), 22:6 and 22:8 (W10-005), 22:8 and 22:10 (W10-006), 22:10 and 22:16 (W10-007), 22:16 and 22:18 (W10-008) and 22:21 (W10-010): 13 sites in 7 rows. W10-001 (21:9) and W10-008 (22:17) state one. check_marks.py is GREEN because it tests disclosure, not conclusion."
+   ],
+   "exact_correction": null,
+   "no_correction_reason": "13 sites in 7 rows need authored sentences of conclusion; one sweep under strategy §10 (method record section 5, item 5) is the remedy, and no slice of the bytes supplies the wording."
+  }
+ ],
+ "rows_checked": [
+  {
+   "row_id": "W10-001",
+   "checks": [
+    {
+     "step": "1 seam from both sides",
+     "result": "Onset 21:8/21:9: near side, 21:8 ends the speech begun at 21:5 with no formula after it; far side, 21:9 opens with the bowl angel and deuro_deixo_soi (DEURO_DEIXO, onset_candidate), 21:9 is in cal_no_onset verses_web, RP pilcrow at 21:9 (pmarks_Rev.json), P36 graded B in strategy §5. Close 21:14/21:15: 21:14 ends the wall, gates and foundations; 21:15 gives the guide a new act (the reed) with no formula key (s3_check.py) and no RP pilcrow. Both sides argued; the row says the close is the weaker side."
+    },
+    {
+     "step": "2 devices",
+     "result": "DEURO_DEIXO at 21:9 and EN_PNEUMATI at 21:10 confirmed in rev_device_inventory.json in both witnesses (deuro_deixo_soi, en_pneumati); no formula key at 21:11-21:15; the 12-word skeleton run 21:9~17:1 reproduced by s3_check.py and matches strategy §1."
+    },
+    {
+     "step": "3 hymns, speech extent and speakers",
+     "result": "No hymn in 21:9-21:14 and no row typed hymn; the invitation at 21:9 is speech inside a vision report; 21:9-21:14 is outside the §8 rule 7 speaker spans."
+    },
+    {
+     "step": "4 series, transitions and proclamations",
+     "result": "No septet member, sign, woe or proclamation; the twelves of 21:12-21:14 are counts and the row names no series member."
+    },
+    {
+     "step": "5 parents, typing and confidence",
+     "result": "First row of P36, opening at the parent's first verse 21:9 and straddling no seam; vision_report is in §6; medium on a B-graded onset with the close argued from the change of act alone; not above its evidence."
+    },
+    {
+     "step": "6 narrated order, reception and allusions",
+     "result": "s3_check.py lexicon: no event-order word, school or referent name in this row; no other book named (C11); figures named by the text's words (the guide, the seer, the city)."
+    },
+    {
+     "step": "7 quotations and tiers",
+     "result": "Every Greek run collates byte-exact to its cited verse (s3_check.py, 0 unbound of 163 over the part); the RP bride/wife order at 21:9 is not contiguous in SBLGNT and carries the sbl:Rev.21.9 disclosure; sign verses 21:9, 21:10, 21:12, 21:13, 21:14 listed as pmarks_Rev.json has them; both attribution lines present; no WEB quotation."
+    }
+   ]
+  },
+  {
+   "row_id": "W10-002",
+   "checks": [
+    {
+     "step": "1 seam from both sides",
+     "result": "Onset 21:14/21:15 as W10-001's close (new act of the guide, reed and purpose clause; no formula key and no RP pilcrow at 21:15). Close 21:21/21:22: 21:21 ends with the clause on the street (its quoted words are followed in RP by a simile, so the quotation is not the verse's last words, though the clause is the last); 21:22 opens the negated first-person seeing; no RP pilcrow at 21:22."
+    },
+    {
+     "step": "2 devices",
+     "result": "No formula key at 21:15-21:21 (s3_check.py); at 21:22 the inventory lists PANTOKRATOR_TITLE keys and eidon_any, so the signal 'no device family at 21:15 or 21:22' is wrong for 21:22 (L1-W10-001)."
+    },
+    {
+     "step": "3 hymns, speech extent and speakers",
+     "result": "No hymn and no speech turn in 21:15-21:21; outside the speaker spans."
+    },
+    {
+     "step": "4 series, transitions and proclamations",
+     "result": "The ordinals of the twelve foundation stones at 21:19-21:20 are counted stones; the row says they name no member of the §5 register (rule 12 met)."
+    },
+    {
+     "step": "5 parents, typing and confidence",
+     "result": "Inside P36, no parent seam at either edge; vision_report; medium_low with both edges resting on acts of the guide and the change of subject; 7 verses with the 21:17/21:18 split argued as the rival."
+    },
+    {
+     "step": "6 narrated order, reception and allusions",
+     "result": "s3_check.py lexicon: no hit in this row; no allusion named."
+    },
+    {
+     "step": "7 quotations and tiers",
+     "result": "Greek runs collate; RP quotations at difference verses 21:16, 21:17 and 21:21 are contiguous in SBLGNT and cross no sign (s3_check.py C6: no case for this row); sign verses 21:16, 21:18, 21:19 listed; attribution lines present."
+    }
+   ]
+  },
+  {
+   "row_id": "W10-003",
+   "checks": [
+    {
+     "step": "1 seam from both sides",
+     "result": "Onset 21:21/21:22: the street clause ends the materials; 21:22 opens the negated first-person seeing and turns to what the city lacks; no RP pilcrow at 21:22. Close 21:27/22:1: 21:27 ends on who may enter; 22:1 opens the guide's second showing, which strategy §6 names as a turn of P36 (EXTRACTED, line on under-split risk). 22:1 is a chapter's first verse."
+    },
+    {
+     "step": "2 devices",
+     "result": "PANTOKRATOR_TITLE at 21:22 confirmed (role evidence); the eidon_any control hit at 21:22 is not named but the row weighs the verb itself; the confidence sentence says neither edge carries a device family though the row names PANTOKRATOR_TITLE at 21:22 (L1-W10-002)."
+    },
+    {
+     "step": "3 hymns, speech extent and speakers",
+     "result": "No hymn; outside the speaker spans."
+    },
+    {
+     "step": "4 series, transitions and proclamations",
+     "result": "No series member or proclamation."
+    },
+    {
+     "step": "5 parents, typing and confidence",
+     "result": "Inside P36; vision_report; medium_low, but the stated reason counts the absence of a pilcrow at 22:1, a chapter's first verse, which §8 rule 9 bars (L1-W10-002)."
+    },
+    {
+     "step": "6 narrated order, reception and allusions",
+     "result": "s3_check.py lexicon: no hit; the nations and kings of 21:24 are named by the text's words."
+    },
+    {
+     "step": "7 quotations and tiers",
+     "result": "Greek runs collate; the 22:5 RP quotation not contiguous in SBLGNT carries the sbl:Rev.22.5 disclosure; the 3-word 22:5~21:25 run reproduced (MEASURED); the 2-verse count of the showing verb holds only case-folded (L1-W10-003)."
+    }
+   ]
+  },
+  {
+   "row_id": "W10-004",
+   "checks": [
+    {
+     "step": "1 seam from both sides",
+     "result": "Onset 21:27/22:1 (who may enter; second showing). Close 22:5/22:6, the C-graded parent seam: near, the DOXOLOGY member phrase at the end of 22:5 read as a duration phrase as strategy §2 reads it; far, the speech formula and TRUE_WORDS at 22:6 with an RP pilcrow; the P36-side rival (city account to 22:9) named and held open."
+    },
+    {
+     "step": "2 devices",
+     "result": "eis_tous_aionas_ton_aionon (DOXOLOGY) at 22:5 confirmed in both witnesses; no formula key at 22:1-22:4; the 13-word 22:9~19:10 and 9-word 22:6~1:1 runs reproduced by s3_check.py."
+    },
+    {
+     "step": "3 hymns, speech extent and speakers",
+     "result": "No hymn: the 22:5 phrase stands in a prediction, not an acclamation; outside the speaker spans."
+    },
+    {
+     "step": "4 series, transitions and proclamations",
+     "result": "The twelve fruits of 22:2 are a count; no series member."
+    },
+    {
+     "step": "5 parents, typing and confidence",
+     "result": "Last row of P36, ending at the parent seam; vision_report; medium_low with the rival named on a C seam (C12 met); the reason leans in part on no mark at 22:1, a chapter's first verse (L1-W10-004)."
+    },
+    {
+     "step": "6 narrated order, reception and allusions",
+     "result": "'runs to its refusal at 19:10' describes where the text narrates, not event order; no school or referent; no other book."
+    },
+    {
+     "step": "7 quotations and tiers",
+     "result": "Greek runs collate; the 22:6 formula is quoted with SBLGNT's wording disclosed; 'a verb that RP prints only at 21:10 and 22:1' is false for the verb and true only for the form (L1-W10-005)."
+    }
+   ]
+  },
+  {
+   "row_id": "W10-005",
+   "checks": [
+    {
+     "step": "1 seam from both sides",
+     "result": "Onset 22:5/22:6 (C seam: duration phrase near; speech formula, TRUE_WORDS and RP pilcrow far). Close 22:7/22:8: near, the beatitude ends 22:7; far, KAGO_IOANNES heads 22:8 (cal_no_onset), RP pilcrow at 22:8, and speech gives way to first-person narration."
+    },
+    {
+     "step": "2 devices",
+     "result": "TRUE_WORDS (closing_candidate) at 22:6 stands after the speech formula, the case C1 excepts; KAI_IDOU, COMING_SOON and BEATITUDE at 22:7 confirmed; BEATITUDE's role in the inventory is onset_candidate, yet the ref entry tags 'closes the coming saying' EXTRACTED (L1-W10-006)."
+    },
+    {
+     "step": "3 hymns, speech extent and speakers",
+     "result": "Speakers contested (the angel or Jesus) at 22:6 and contested (Jesus or the angel) at 22:7, each with a quoted Greek signal; the 22:7 refrain is kept inside the 22:6 speech under §8 rule 6; WEB quotation marks are not used."
+    },
+    {
+     "step": "4 series, transitions and proclamations",
+     "result": "No series member; the refrain count 3:11, 22:7, 22:12, 22:20 reproduced by s3_check.py; P37 is the transition parent of §5 and the row discloses its two-way rival."
+    },
+    {
+     "step": "5 parents, typing and confidence",
+     "result": "First row of P37; epilogue_exchange; low, as the target and §7 expect for 22:6-22:7; the one-row P37 rival is rejected on the cal_no_onset list alone (L1-W10-007)."
+    },
+    {
+     "step": "6 narrated order, reception and allusions",
+     "result": "Lexicon hits 'after' and 'before' are positions in the text (after the speech formula; the nearest named speaker before it), not event order; no school or referent."
+    },
+    {
+     "step": "7 quotations and tiers",
+     "result": "Greek runs collate; the 22:6 formula carries SBLGNT's wording; sign verse 22:6 listed; attribution lines present."
+    }
+   ]
+  },
+  {
+   "row_id": "W10-006",
+   "checks": [
+    {
+     "step": "1 seam from both sides",
+     "result": "Onset 22:7/22:8 (beatitude near; KAGO_IOANNES, first-person narration and RP pilcrow far). Close 22:9/22:10, the C seam: the refusal ends in the imperative; 22:10 opens with the same unnamed speech formula and an RP pilcrow; the no-seam rival of §5 is named."
+    },
+    {
+     "step": "2 devices",
+     "result": "KAGO_IOANNES at 22:8 confirmed (onset_candidate); the far-side ref again calls the 22:7 beatitude a closer and tags it EXTRACTED (L1-W10-008); the 13-word 22:9~19:10 run reproduced."
+    },
+    {
+     "step": "3 hymns, speech extent and speakers",
+     "result": "John on the self-naming at 22:8 and the angel on the speech formula at 22:9 with the angel named in 22:8: closed list, signals quoted (C3 met)."
+    },
+    {
+     "step": "4 series, transitions and proclamations",
+     "result": "No series member; second and last row of the transition parent P37."
+    },
+    {
+     "step": "5 parents, typing and confidence",
+     "result": "epilogue_exchange; medium_low, while §7 expects low for any row in 22:6-22:9 argued with a neighbour's argument and this row argues its close with the paired-cities refusal (L1-W10-010); the one-row P37 rival is rejected on the list alone (L1-W10-009)."
+    },
+    {
+     "step": "6 narrated order, reception and allusions",
+     "result": "'before whom he fell' is spatial; no other lexicon hit; no school or referent."
+    },
+    {
+     "step": "7 quotations and tiers",
+     "result": "Greek runs collate; 22:8 is a difference verse with no sign and the RP verb of falling is disclosed with SBLGNT's form; no sign at 22:8 or 22:9, as pmarks_Rev.json has it; attribution lines present."
+    }
+   ]
+  },
+  {
+   "row_id": "W10-007",
+   "checks": [
+    {
+     "step": "1 seam from both sides",
+     "result": "Onset 22:9/22:10, the C seam: refusal imperative near; speech formula and the sealing command far, RP pilcrow at 22:10, no formula key at 22:10 (s3_check.py). Close 22:15/22:16: the list of those outside ends 22:15; 22:16 opens with a first-person self-naming, a plural addressee and an RP pilcrow."
+    },
+    {
+     "step": "2 devices",
+     "result": "idou_any and COMING_SOON at 22:12, ALPHA_OMEGA at 22:13 and BEATITUDE at 22:14 confirmed and weighed; the four occurrences of the adverb closing each clause of 22:11 reproduced."
+    },
+    {
+     "step": "3 hymns, speech extent and speakers",
+     "result": "contested (the angel or Jesus) at 22:10-22:11; Jesus at 22:12 on the refrain that W10-005 holds contested at 22:7 (L1-W10-011); the 22:13 rival is recorded but the speaker is not written contested (L1-W10-012); contested (Jesus or John) at 22:14."
+    },
+    {
+     "step": "4 series, transitions and proclamations",
+     "result": "No series member or proclamation."
+    },
+    {
+     "step": "5 parents, typing and confidence",
+     "result": "First row of P38; epilogue_exchange; medium_low, not above medium on a C seam (C12 met), though this row does not name the no-seam rival; 6 verses with the 22:12 split argued."
+    },
+    {
+     "step": "6 narrated order, reception and allusions",
+     "result": "'after the seated one speaks' describes the narration of 21:5-21:6; the 22:14 reception note is attributed to strategy §4 as REPORTED and moves no seam."
+    },
+    {
+     "step": "7 quotations and tiers",
+     "result": "Greek runs collate; both readings of 22:14 quoted (C6 met); the 22:12 RP quotation is contiguous in SBLGNT; sign verses 22:11-22:14 listed; attribution lines present."
+    }
+   ]
+  },
+  {
+   "row_id": "W10-008",
+   "checks": [
+    {
+     "step": "1 seam from both sides",
+     "result": "Onset 22:15/22:16: the list ends; self-naming, plural addressee and RP pilcrow at 22:16. Close 22:17/22:18: a speech verb with a named new subject and the invitation end 22:17 (§8 rule 6 response); 22:18 opens first-person testimony with an RP pilcrow."
+    },
+    {
+     "step": "2 devices",
+     "result": "SEAL_ERCHOU (role evidence) at 22:17 listed; the inventory's rom_ego_eimi (rom_control) hit at 22:16 contradicts 'lists no family at 22:16' (L1-W10-013)."
+    },
+    {
+     "step": "3 hymns, speech extent and speakers",
+     "result": "Jesus on the self-naming; the Spirit and the bride on the speech verb with its subject; contested (the Spirit and the bride or Jesus) for the bidding of the hearer and the thirsty: closed list, signals quoted."
+    },
+    {
+     "step": "4 series, transitions and proclamations",
+     "result": "The SEAL_ERCHOU hit at 22:17 is no seal member and the row names no ordinal."
+    },
+    {
+     "step": "5 parents, typing and confidence",
+     "result": "Inside P38; epilogue_exchange; medium_low; the 22:16/22:17 rival argued; the interior RP pilcrow at 22:17 disclosed with its conclusion."
+    },
+    {
+     "step": "6 narrated order, reception and allusions",
+     "result": "'the speech before it' and 'after it' are text positions; no school or referent."
+    },
+    {
+     "step": "7 quotations and tiers",
+     "result": "Greek runs collate; 22:16-22:17 carry no SBLGNT sign and no difference in pmarks_Rev.json, as the row says; attribution lines present."
+    }
+   ]
+  },
+  {
+   "row_id": "W10-009",
+   "checks": [
+    {
+     "step": "1 seam from both sides",
+     "result": "Onset 22:17/22:18: the invitation closes the response; first-person testimony and RP pilcrow at 22:18. Close 22:20/22:21: the amen and the answering response end the speech (§8 rule 6); GRACE_BENEDICTION heads 22:21 with an RP pilcrow."
+    },
+    {
+     "step": "2 devices",
+     "result": "COMING_SOON, AMEN and SEAL_ERCHOU at 22:20 confirmed; the testimony stem at 22:16, 22:18 and 22:20 reproduced by s3_check.py."
+    },
+    {
+     "step": "3 hymns, speech extent and speakers",
+     "result": "contested (Jesus or John) for 22:18-22:19; Jesus at 22:20 on the formula, the refrain and the vocative; contested (the hearers' response or John) for the amen and response: closed list; the rejected-alternative sentence identifies the 22:18 testifier while the speaker record leaves him contested (L1-W10-014)."
+    },
+    {
+     "step": "4 series, transitions and proclamations",
+     "result": "No series member."
+    },
+    {
+     "step": "5 parents, typing and confidence",
+     "result": "Inside P38; epilogue_exchange; low, as the target and §7 expect for 22:18-22:19; the 22:19/22:20 and 22:20-22:21 rivals argued."
+    },
+    {
+     "step": "6 narrated order, reception and allusions",
+     "result": "The canon note is attributed to strategy §4 as REPORTED and moves no seam; no event-order word or school."
+    },
+    {
+     "step": "7 quotations and tiers",
+     "result": "Greek runs collate; the 22:20 RP response is not contiguous in SBLGNT and carries the sbl:Rev.22.20 disclosure; sign verses 22:18-22:20 listed; RP pilcrows at 22:18, 22:20 and 22:21 disclosed with no conclusion stated for any (L1-W10-015)."
+    }
+   ]
+  },
+  {
+   "row_id": "W10-010",
+   "checks": [
+    {
+     "step": "1 seam from both sides",
+     "result": "Onset 22:20/22:21: the amen and response close 22:20; GRACE_BENEDICTION heads 22:21 with an RP pilcrow. Close: the book's last verse, LAST_VERSE, GREEK_LAST_VERSE and SBL_LAST_VERSE all give 21 for chapter 22 (s3_check.py via rev_lib)."
+    },
+    {
+     "step": "2 devices",
+     "result": "GRACE_BENEDICTION (closing_candidate) at 22:21 confirmed; the AMEN key hits 22:21 in RP and not in SBLGNT, as the row says; EPISTOLARY_FRAME_PAIRS holds 1:4 only, as the row says."
+    },
+    {
+     "step": "3 hymns, speech extent and speakers",
+     "result": "Speaker John, INFERRED from the letter frame of 1:4 with the grace formula quoted; the signal is a frame formula rather than a speech formula or self-naming, which the row states; accepted as INFERRED."
+    },
+    {
+     "step": "4 series, transitions and proclamations",
+     "result": "No series member."
+    },
+    {
+     "step": "5 parents, typing and confidence",
+     "result": "Last row of P38; epistolary_frame, which §6 assigns to the grace at 22:21; a one-verse row that §6 lists as a candidate, tested as a close under C1; medium, with the 22:20-22:21 rival argued."
+    },
+    {
+     "step": "6 narrated order, reception and allusions",
+     "result": "'after an amen' is a text position; no school, referent or other book."
+    },
+    {
+     "step": "7 quotations and tiers",
+     "result": "Greek runs collate; SBLGNT's 22:21 wording disclosed with its signs; sign verse 22:21 listed; attribution lines present."
+    }
+   ]
+  }
+ ],
+ "target_answers": [
+  {
+   "target": "21:1-22:5 new creation and city; 22:6-21 epilogue speaker frames",
+   "rows": [
+    "W10-001",
+    "W10-002",
+    "W10-003",
+    "W10-004",
+    "W10-005",
+    "W10-006",
+    "W10-007",
+    "W10-008",
+    "W10-009",
+    "W10-010"
+   ],
+   "follows_disposition": false,
+   "evidence": [
+    "P36 is tiled by W10-001 to W10-004, P37 by W10-005 and W10-006, P38 by W10-007 to W10-010; no row straddles 22:5/22:6 or 22:9/22:10 (check_tiling.py GREEN 40/40; _validate_writer_part_rev.py GREEN, tiling EXACT).",
+    "Every row in 22:6-22:21 names speakers from the closed list with a quoted Greek signal, except that W10-007 leaves the speaker of 22:13 'not decided' rather than contested (L1-W10-012) and names Jesus at 22:12 on the refrain W10-005 holds contested at 22:7 (L1-W10-011).",
+    "Low is expected for 22:6-22:7 and 22:18-22:19: W10-005 and W10-009 are low; W10-006, inside P37 and argued with the paired-cities refusal, is medium_low against the §7 expectation (L1-W10-010)."
+   ]
+  },
+  {
+   "target": "hymns as unit closers at every candidate seam; the four 'in the Spirit' markers",
+   "rows": [
+    "W10-001"
+   ],
+   "follows_disposition": true,
+   "evidence": [
+    "No hymn of the ten in strategy §7 falls in 21:9-22:21 (the verses after each are 4:9, 5:1, 5:11, 5:14, 7:13, 11:19, 12:13, 15:5, 16:8, 19:9) and no W10 row is typed hymn (partval unit_types_used: epilogue_exchange, epistolary_frame, vision_report).",
+    "EN_PNEUMATI hits RP and SBLGNT at 21:10 only in this part (s3_check.py); 21:10 is the second verse of W10-001 and of P36, and the row uses it as corroboration of the 21:9 onset, opening nothing (refs entry WARRANT-onset:interior)."
+   ]
+  },
+  {
+   "target": "Majority-text vs NA28 readings disclosed at every affected row",
+   "rows": [
+    "W10-001",
+    "W10-003",
+    "W10-004",
+    "W10-005",
+    "W10-006",
+    "W10-007",
+    "W10-009",
+    "W10-010"
+   ],
+   "follows_disposition": true,
+   "evidence": [
+    "22:14, the one §3 reading in this part, is disclosed in W10-007 with both the RP and the signed SBLGNT wording and an sbl:Rev.22.14 token; the row argues the seam from neither wording.",
+    "Every SBLGNT sign verse inside each span is listed as pmarks_Rev.json sbl_variant_sites has it (checked row by row against the sign list for 21:9-22:21).",
+    "All 19 RP quotations at difference verses that are not contiguous in SBLGNT stand in rows that carry an sbl: token for that verse (s3_check.py C6); no row names the Nestle-Aland text, NU, the Textus Receptus, papyri or uncials (s5_build.py assertion)."
+   ]
+  }
+ ],
+ "tool_runs": [
+  {
+   "tool": "PowerShell Get-FileHash",
+   "args": "BRIEF_L1_W10.md, REVIEWER_CONTINUATION_CONTRACT.v1.md and the 25 pinned inputs by exact path",
+   "rc": 0,
+   "result": "brief digest matches the launch message; contract matches; 25 of 25 pins match; work copy W10_rows.jsonl hashes a0fb94f4...f95e573"
+  },
+  {
+   "tool": "work/s1_struct.py",
+   "args": "none",
+   "rc": 0,
+   "result": "10 rows, 23 fields each; structure of the pinned JSON inputs and the three ruling keys"
+  },
+  {
+   "tool": "work/s2_dump.py",
+   "args": "none",
+   "rc": 0,
+   "result": "rows_dump.txt (240 lines) and ctx.txt (66 lines): plan parents and part, cal_no_onset, marks, sign and difference verses, departures, ruling keys"
+  },
+  {
+   "tool": "work/s3_check.py",
+   "args": "none (imports rev_lib.py)",
+   "rc": 0,
+   "result": "163 Greek runs, 0 unbound; 19 RP quotes at difference verses not contiguous in SBLGNT, all with an sbl: token; 25 of 26 edge checks OK (21:21 quote is the last clause, not the last words); device keys at 21:8-22:21 listed; 6 writer MEASURED figures reproduced (12, 13, 9, 3, 2 case-folded, 4 refrain verses) plus the testimony stem and the 4 adverbs of 22:11; lexicon: no school, referent or book name, decimals only in the CC BY 4.0 attribution line"
+  },
+  {
+   "tool": "SP/Rev/tools/run_validator_suite.py",
+   "args": "work/W10_rows.jsonl",
+   "rc": 0,
+   "result": "hard_status GREEN, dead_members none; greek_normalize_dryrun ok=175 fixed=0 defects=0; citation_sweep, web_quotes, mark_symmetry, ngram7, cap_sweep, role_tokens, placeholders GREEN; triage FLAGS: refs_mirror 15 in-span worklist citations, universals 19, register 366 (governance_tooling 200, staged_file_stem 145, strategy_citation 21)"
+  },
+  {
+   "tool": "SP/Rev/tools/check_tiling.py",
+   "args": "work/W10_rows.jsonl --range Rev.21.9-Rev.22.21",
+   "rc": 0,
+   "result": "GREEN, 40 of 40 verses, 10 decisions, 0 problems"
+  },
+  {
+   "tool": "SP/Rev/tools/citation_sweep.py",
+   "args": "work/W10_rows.jsonl",
+   "rc": 0,
+   "result": "GREEN, 0 problems, 0 prose pair problems, 0 nfd_degraded, 0 sbl_sigla_stripped, 0 zone_ref_warns"
+  },
+  {
+   "tool": "SP/Rev/tools/check_marks.py",
+   "args": "work/W10_rows.jsonl",
+   "rc": 0,
+   "result": "GREEN, 10 rows checked, 10 citing marks, 0 flags, 0 warns"
+  },
+  {
+   "tool": "SP/Rev/writer_lanes/_validate_writer_part_rev.py",
+   "args": "work/W10_rows.jsonl --part W10",
+   "rc": 0,
+   "result": "GREEN, tiling EXACT 40/40, confidence high 0 / medium 2 / medium_low 6 / low 2, 0 problems, 0 warnings"
+  },
+  {
+   "tool": "work/s4_summ.py",
+   "args": "none",
+   "rc": 0,
+   "result": "grouped the suite's triage flags into work/s4_out.txt"
+  },
+  {
+   "tool": "work/s5_build.py",
+   "args": "none",
+   "rc": 0,
+   "result": "built this file, work/items.jsonl and work/cursor.json; asserted each exact_correction old value against the row copy and collated every Greek run of this file"
+  }
+ ],
+ "greek_collation": {
+  "strings_checked": 39,
+  "all_found": true,
+  "method": "s5_build.py: every Greek-script run in the finished deliverable (findings, corrections, checks) tested as an exact byte substring of Rev_rp.txt or Rev_sbl.txt lines loaded by rev_lib.load_witnesses(); 39 of 39 also found in a verse named in the same string; evidence slices taken by word index and asserted before writing",
+  "not_found": []
+ },
+ "summary": {
+  "defects": 6,
+  "concerns": 9,
+  "by_tier": {
+   "byte": 4,
+   "row": 8,
+   "tier": 2,
+   "wording": 1
+  }
+ },
+ "unresolved_uncertainty": [
+  {
+   "what": "The writer's measuring script w10_measure.py is not pinned to this lane.",
+   "why_it_matters": "Its MEASURED figures were re-measured here with s3_check.py and all reproduce, but the script itself was not read or run; a downstream reader cannot rerun it from the rows."
+  },
+  {
+   "what": "Which way the refrain at 22:7 and 22:12 is assigned (L1-W10-011).",
+   "why_it_matters": "Two rows record one signal two ways; the choice is a speaker ruling and changes W10-005 or W10-007, not a seam."
+  },
+  {
+   "what": "The suite's 400 triage items (refs_mirror 15, universals 19, register 366) were grouped, not read one by one.",
+   "why_it_matters": "A flag is a question; most register hits are the file names §8 rule 3 requires beside tier words, but an individual flag may still hide a register problem."
+  },
+  {
+   "what": "T3B forbids a decimal number in a row, while §3's mandated attribution line carries CC BY 4.0 in every row.",
+   "why_it_matters": "The binding strategy wins and the hit is the attribution line itself, so it is cleared here; the orchestrator's dotted-digit gate will see it in every row."
+  },
+  {
+   "what": "Whether 22:6 faces the city account or the epilogue, and whether 22:9/22:10 is a seam at all.",
+   "why_it_matters": "Both are C-graded rivals the strategy leaves for Fable; this lens tested only that each row holds them open and is graded at or below medium."
+  }
+ ],
+ "e19_selfreport": "I ran no listing, no glob, no recursive search and no existence check; every Read, Grep and tool call named one exact file path given in the brief or written by me under OUT\\work, and I opened no transcript, .output file or compaction summary.",
+ "limit": "one lens; candidate-only, non-authorizing research review"
+}

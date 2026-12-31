@@ -1,0 +1,72 @@
+[
+ {
+  "id": "K1",
+  "find": "    MAX only, never its MIN.  Nothing is guessed.",
+  "replace": "    MAX only, never its MIN.  Endings are read without a lexicon, so a definite ending can land on a non-verb\n    (KNOWN_MISREADS, recorded under the lane WRB ruling): every reading is a surface reading, not morphology."
+ },
+ {
+  "id": "K2",
+  "find": "RECALL_FINDINGS = {}  # ref -> note, for any departure found in the recall sample (a miss)",
+  "replace": "# Departures no rule raises: found by the check lanes' reading, ruled in by the Fable BOSS lane WRB\n# (rev_p0_web_rp_person_wrb_a1#e1).  spans are [start, end) word indexes (web, rp, sbl) sliced by code at run time.\nREADING_FOUND = {\n    \"Rev.13.8\": {\"class\": \"follows_other_greek\", \"sbl_agrees_with\": \"web\", \"found_by\": \"WRA2\",\n                 \"spans\": ((9, 16), (3, 14), (3, 15)),\n                 \"note\": \"Found by check lane WRA2's reading of the RP/SBLGNT difference verses; no rule here reads \"\n                         \"relative pronouns. RP's relative pronoun after the dwellers is genitive plural; SBLGNT has a \"\n                         \"singular relative and, after the noun, a 3sg pronoun (a sign stands at each). The WEB renders \"\n                         \"a singular (its distributive word and relative), as SBLGNT's wording has it: a number \"\n                         \"departure from RP that follows the other Greek witness.\"},\n    \"Rev.20.13\": {\"class\": \"translation_choice\", \"sbl_agrees_with\": \"rp\", \"found_by\": \"WRA1\",\n                  \"spans\": ((21, 30), (21, 28), (21, 28)),\n                  \"note\": \"Found by check lane WRA1's count rule and reading; T3b does not raise it (T3b tests presence \"\n                          \"and the WEB shows other 3pl pronouns). Both Greek witnesses close the verse with a 3pl verb, \"\n                          \"a distributive singular subject word and a 3pl possessive pronoun; the WEB renders the \"\n                          \"possessive as 3sg after its distributive. A number departure of rendering; agreement-driven, \"\n                          \"referent unchanged. A [fn] marker stands in the WEB verse; its text is not staged.\"},\n}\n# Definite or incomplete readings that land wrongly (found by check lane WRA2; ruled by lane WRB).  (rp ref, word\n# index, the rule the token carries, what the token is).  No test result depends on any of them (MEASURED by WRA2 and\n# by WRB); the self-test checks that each still carries the stated rule, so this record cannot go stale silently.\nKNOWN_MISREADS = (\n    (\"Rev.4.5\", 9, \"GR-V-NTAI-3pl\", \"a nominative plural noun read as a definite 3pl verb (7 RP tokens of this noun)\"),\n    (\"Rev.5.3\", 12, \"GR-V-TW-3sg-impv\", \"an adverb read as a definite 3sg imperative\"),\n    (\"Rev.2.23\", 6, \"GR-V-TW-3sg-impv\", \"a dative noun after a preposition read as a definite 3sg imperative\"),\n    (\"Rev.21.11\", 10, \"GR-V-TW-3sg-impv\", \"a dative adjective read as a definite 3sg imperative\"),\n    (\"Rev.15.6\", 23, \"GR-V-THH-3sg\", \"a neuter plural noun after an article read as a definite 3sg verb (the \"\n                                     \"article filter covers ambiguous endings only)\"),\n    (\"Rev.2.13\", 19, \"GR-AMB-W\", \"a 2sg aorist middle read as 1sg-or-non-verb: the 2sg reading is missing from the \"\n                                 \"rule's set, so the verse is HELD on 1sg where a full set would raise T1 (read: the \"\n                                 \"WEB's extra 1sg possessive follows SBLGNT's wording; see RECALL_OBSERVATIONS)\"),\n    (\"Rev.22.17\", 16, \"GR-AMB-W\", \"a 3sg imperative read as 1sg-or-non-verb\"),\n)\n\n\ndef read_slices(R, wit, k, spans):\n    web = [m.group(0) for m in EN_WORD.finditer(R.norm_english(wit[\"web\"][k]))]\n    out = {}\n    for face, words, (a, b) in ((\"web\", web, spans[0]), (\"rp\", wit[\"rp\"][k].split(), spans[1]),\n                                (\"sbl\", sbl_face(wit, k)[0].split(), spans[2])):\n        out[face] = {\"words\": [a, b], \"of\": len(words), \"slice\": \" \".join(words[a:b])}\n    return out\n\n\nRECALL_FINDINGS = {}  # ref -> note, for any departure found in the recall sample (a miss)"
+ },
+ {
+  "id": "K3",
+  "find": "RECALL_OBSERVATIONS = {  # read in the sample; NOT person/number departures, recorded so a checker can weigh them",
+  "replace": "RECALL_OBSERVATIONS = {  # read in the sample; NOT person/number departures, recorded so a checker can weigh them\n    \"Rev.2.13\": \"The WEB shows a 1sg possessive at the martyr's second title that RP lacks and SBLGNT prints (a sign \"\n                \"stands there): an added pronoun following SBLGNT's wording, not a changed person or number (the \"\n                \"3:3 standard). Recorded under the lane WRB ruling; both check lanes read it.\","
+ },
+ {
+  "id": "K4",
+  "find": "        if not r[\"trig\"]:\n            continue\n        ref = R.ref(*k)\n        cls = CLASSIFICATION.get(ref)",
+  "replace": "        ref = R.ref(*k)\n        rf = READING_FOUND.get(ref)\n        if not r[\"trig\"] and not rf:\n            continue\n        cls = CLASSIFICATION.get(ref) or ((rf[\"class\"], rf[\"note\"]) if rf else None)"
+ },
+ {
+  "id": "K5",
+  "find": "            \"triggers\": r[\"trig\"],\n            \"signals\"",
+  "replace": "            \"triggers\": r[\"trig\"] or [\"READ:\" + rf[\"found_by\"]],\n            \"signals\""
+ },
+ {
+  "id": "K6",
+  "find": "            \"sbl_agrees_with\": r[\"sbl_agrees_with\"],\n            \"triggers_web_vs_sbl\": r[\"trig_web_vs_sbl\"],",
+  "replace": "            \"sbl_agrees_with\": r[\"sbl_agrees_with\"] if r[\"trig\"] else rf[\"sbl_agrees_with\"],\n            \"triggers_web_vs_sbl\": r[\"trig_web_vs_sbl\"] if r[\"trig\"] else [],\n            \"found_by\": \"rules\" if r[\"trig\"] else rf[\"found_by\"],\n            \"read_slices\": None if r[\"trig\"] else read_slices(R, wit, k, rf[\"spans\"]),"
+ },
+ {
+  "id": "K7",
+  "find": "                   \"held_verses\": sum(1 for v in verses if v[\"held\"])},",
+  "replace": "                   \"held_verses\": sum(1 for v in verses if v[\"held\"]),\n                   \"rule_raised\": sum(1 for c in cands if c[\"found_by\"] == \"rules\"),\n                   \"reading_found\": sum(1 for c in cands if c[\"found_by\"] != \"rules\")},"
+ },
+ {
+  "id": "K8",
+  "find": "        \"verses\": verses,\n        \"limit\": LIMIT,",
+  "replace": "        \"known_misreads\": [{\"ref\": \"rp:\" + ref, \"word_index\": i, \"word\": wit[\"rp\"][kk].split()[i],\n                            \"rule\": next(t[\"rule\"] for t in recs[kk][\"rt\"] if t[\"i\"] == i), \"what\": what}\n                           for ref, i, _rid, what in KNOWN_MISREADS\n                           for kk in [tuple(map(int, ref.split(\".\")[1:]))]],\n        \"verses\": verses,\n        \"limit\": LIMIT,"
+ },
+ {
+  "id": "K9",
+  "find": "         \"Greek text is UNAVAILABLE.\")",
+  "replace": "         \"Greek text is UNAVAILABLE. T3b and T3c test presence, not counts, so a number change beside other \"\n         \"pronouns of the same number is not raised (20:13); relative pronouns and English each/everyone are not \"\n         \"read (13:8): a candidate whose found_by is not 'rules' was found by a check lane's reading and ruled in by \"\n         \"lane WRB. Noun number is not read. Definite endings are read without a lexicon and land on some non-verbs \"\n         \"(known_misreads). The self-test's ambiguity fixtures test that an ambiguous token never counts toward MIN, \"\n         \"not that a rule's reading set is complete. rp_sbl_person_differences lists definite signals only, so a \"\n         \"difference behind an ambiguous ending (11:12, 18:4) is absent from it.\")"
+ },
+ {
+  "id": "K10",
+  "find": "            case(\"ambiguity fixture \" + rid, True, \"no token in either Greek witness reaches this rule (recorded, \"\n                 \"not failed)\")\n            continue",
+  "replace": "            results.append({\"case\": \"ambiguity fixture \" + rid, \"ok\": None,\n                            \"detail\": \"NOT RUN: no token in either Greek witness reaches this rule; not counted \"\n                                      \"as a pass\"})\n            continue"
+ },
+ {
+  "id": "K11",
+  "find": "    ok = all(c[\"ok\"] for c in results)\n    return ok, results",
+  "replace": "    # pinned fixtures (lane WRB ruling): locations known by reading, so a wrong reading fails\n    t = next(t for t in recs[(5, 10)][\"rt\"] if t[\"i\"] == 4)\n    case(\"pinned filter fixture: rp 5:10 word 4 (a dative after an article) is filtered to X; unfiltered it is ambiguous\",\n         t[\"r\"] == frozenset([X]) and t[\"rule\"].endswith(\"+GR-FILTER-ART-PREP\") and \"1sg\" in gr_reading(t[\"s\"])[0],\n         {\"word\": t[\"w\"], \"rule\": t[\"rule\"]})\n    t = next(t for t in recs[(2, 24)][\"rt\"] if t[\"i\"] == 2)\n    case(\"pinned filter control: rp 2:24 word 2 (a 1sg verb after a particle) keeps its ambiguous reading\",\n         \"1sg\" in t[\"r\"] and len(t[\"r\"]) > 1 and not t[\"rule\"].endswith(\"+GR-FILTER-ART-PREP\"),\n         {\"word\": t[\"w\"], \"rule\": t[\"rule\"]})\n    for ref, i, rid, _what in KNOWN_MISREADS:\n        kk = tuple(map(int, ref.split(\".\")[1:]))\n        t = next(t for t in recs[kk][\"rt\"] if t[\"i\"] == i)\n        case(\"known misread recorded truly: rp %s word %d carries %s\" % (ref, i, rid), t[\"rule\"] == rid,\n             {\"word\": t[\"w\"], \"rule\": t[\"rule\"]})\n    for ref, rf in sorted(READING_FOUND.items()):\n        kk = tuple(map(int, ref.split(\".\")[1:]))\n        case(\"reading-found %s is not rule-raised (a stated rule limit) and carries a departure class\" % ref,\n             not recs[kk][\"trig\"] and rf[\"class\"] in (\"follows_other_greek\", \"translation_choice\"),\n             {\"triggers\": recs[kk][\"trig\"], \"class\": rf[\"class\"]})\n    ok = all(c[\"ok\"] for c in results if c[\"ok\"] is not None)\n    return ok, results"
+ },
+ {
+  "id": "K12",
+  "find": "            print(\"PASS\" if c[\"ok\"] else \"FAIL\", c[\"case\"])",
+  "replace": "            print(\"NOT-RUN\" if c[\"ok\"] is None else (\"PASS\" if c[\"ok\"] else \"FAIL\"), c[\"case\"])"
+ },
+ {
+  "id": "K13",
+  "find": "        print(\"SELFTEST\", \"GREEN\" if ok else \"RED\", \"%d/%d\" % (sum(c[\"ok\"] for c in res), len(res)))",
+  "replace": "        ran = [c for c in res if c[\"ok\"] is not None]\n        print(\"SELFTEST\", \"GREEN\" if ok else \"RED\", \"%d/%d\" % (sum(c[\"ok\"] for c in ran), len(ran)),\n              \"not run: %d\" % (len(res) - len(ran)))"
+ },
+ {
+  "id": "K14",
+  "find": "                        \"builder\": \"_build_web_rp_person_rev.py\", \"rev_lib\": str(libpath.name),",
+  "replace": "                        \"builder\": \"_build_web_rp_person_rev.py\", \"rev_lib\": str(libpath.name),\n                        \"corrected_under\": \"lane WRB ruling rev_p0_web_rp_person_wrb_a1#e1 (Fable BOSS, OW-42): \"\n                                           \"corrections K1-K14\","
+ }
+]

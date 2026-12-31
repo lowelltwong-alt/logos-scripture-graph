@@ -1,0 +1,253 @@
+{
+ "schema": "m8_lexical_layer_selftest.v1",
+ "book": "Rev",
+ "tool_sha256": "1a33365c9c294e384ea4e6eb6626cbf281738002a0813dfaff2154b59205305c",
+ "result": "FAIL",
+ "checks": [
+  {
+   "check": "receipt self-digest and every staged file's size and raw sha256 equal the receipt",
+   "result": "PASS",
+   "detail": {
+    "files": 65,
+    "bad": []
+   }
+  },
+  {
+   "check": "candidates file sha256 equals the receipt's candidates_sha256",
+   "result": "PASS",
+   "detail": "d990398b245d36f315e99409b18557c1cfd27e59ad4c210b77eeda2b00cb22e5"
+  },
+  {
+   "check": "rp witness sha256 equals the pinned value",
+   "result": "PASS",
+   "detail": {
+    "file": "Rev_rp.txt",
+    "size": 117187,
+    "sha256_raw": "fd99547277308430ac12d16823daae05aca70b98c7ae0bc6c26e9ee6f6894319"
+   }
+  },
+  {
+   "check": "sbl witness sha256 equals the pinned value",
+   "result": "PASS",
+   "detail": {
+    "file": "Rev_sbl.txt",
+    "size": 117814,
+    "sha256_raw": "f7dbfab52dd14181e7bc7ecc6344fef4f0cada35e8248510362048dd9626b473"
+   }
+  },
+  {
+   "check": "this tool's source holds no Greek or Hebrew code point",
+   "result": "PASS",
+   "detail": 0
+  },
+  {
+   "check": "two builds give identical bytes",
+   "result": "PASS",
+   "detail": {
+    "rev_words.v1.jsonl": true,
+    "rev_lemmas.v1.jsonl": true,
+    "MANIFEST.v1.json": true
+   }
+  },
+  {
+   "check": "every product line is LF, UTF-8, and each jsonl line is one JSON value (splitlines agrees)",
+   "result": "PASS",
+   "detail": {
+    "rev_words.v1.jsonl": true,
+    "rev_lemmas.v1.jsonl": true,
+    "MANIFEST.v1.json": true
+   }
+  },
+  {
+   "check": "products match their MANIFEST sha256",
+   "result": "PASS",
+   "detail": {
+    "rev_words.v1.jsonl": "18be8aac1fe8bb69cb71a9267acbd9c70b7de76cc86e81c7fe7843e2abc0301d",
+    "rev_lemmas.v1.jsonl": "ce328e0a0c46651690cf841365fd7b2b68d1fbc7589fd6ce0661c85f330fc86e"
+   }
+  },
+  {
+   "check": "rp: every staged token has exactly one row and each row's token equals the staged token at its index",
+   "result": "PASS",
+   "detail": {
+    "staged_tokens": 9897,
+    "rows": 9897,
+    "duplicates": 0,
+    "token_mismatch": 0
+   }
+  },
+  {
+   "check": "sbl: every staged token has exactly one row and each row's token equals the staged token at its index",
+   "result": "PASS",
+   "detail": {
+    "staged_tokens": 9833,
+    "rows": 9833,
+    "duplicates": 0,
+    "token_mismatch": 0
+   }
+  },
+  {
+   "check": "rp: every token with a Greek letter aligned (V1 under N1)",
+   "result": "PASS",
+   "detail": {
+    "verses_equal": 404,
+    "verses_differ": 0,
+    "tokens_aligned": 9897,
+    "tokens_total": 9897,
+    "tokens_without_greek_letter": 0
+   }
+  },
+  {
+   "check": "sbl: every token with a Greek letter aligned (V1 under N1)",
+   "result": "PASS",
+   "detail": {
+    "verses_equal": 405,
+    "verses_differ": 0,
+    "tokens_aligned": 9833,
+    "tokens_total": 9833,
+    "tokens_without_greek_letter": 0
+   }
+  },
+  {
+   "check": "the orchestrator's alignment file sha256 equals its BOOKS pin (align_sha256)",
+   "result": "PASS",
+   "detail": {
+    "disk": "a5224a2a981988ba38302caa32d5b05f6269c0bb9ae22ad43667668cd5b9a37e",
+    "pinned": "a5224a2a981988ba38302caa32d5b05f6269c0bb9ae22ad43667668cd5b9a37e"
+   }
+  },
+  {
+   "check": "re-measured alignment compared with the orchestrator's pinned measurement (difference = finding)",
+   "result": "PASS",
+   "detail": {
+    "pinned_file_sha256": "a5224a2a981988ba38302caa32d5b05f6269c0bb9ae22ad43667668cd5b9a37e",
+    "fields_compared": 21,
+    "differences": {}
+   }
+  },
+  {
+   "check": "N1 keys of every staged token hold only letters (Unicode category L*); fails above 0",
+   "result": "PASS",
+   "detail": {
+    "rp": 0,
+    "sbl": 0
+   }
+  },
+  {
+   "check": "every set A parse code that occurs is decoded (TEGMC, or the declared suffix rule); a code is excused only when the caller names it with --accept-undecoded, and the verdict lists it",
+   "result": "FAIL",
+   "detail": {
+    "distinct": 383,
+    "by_suffix_rule": [
+     "A-APF-S",
+     "A-APN-S",
+     "A-GPN-S"
+    ],
+    "undecoded": [
+     "HEB",
+     "N-NPM-S"
+    ],
+    "accepted_by_declaration": [],
+    "unaccepted": [
+     "HEB",
+     "N-NPM-S"
+    ]
+   }
+  },
+  {
+   "check": "every set B parse code that occurs is decoded from the staged README's lists (K_B_DECODE_README; case V by the declared ASSUMED rule)",
+   "result": "PASS",
+   "detail": {
+    "distinct": 301,
+    "missing": []
+   }
+  },
+  {
+   "check": "no indexed Abbott-Smith lemma ends in '_<digits>' (R1); the raw lemma parts that carry one are counted",
+   "result": "PASS",
+   "detail": {
+    "indexed_with_suffix": 0,
+    "raw_lemma_parts_with_suffix": 10
+   }
+  },
+  {
+   "check": "no SBLGNT strongs field carries tier REPORTED (R4); homograph-flagged tokens are counted in the manifest",
+   "result": "PASS",
+   "detail": {
+    "sbl_strongs_REPORTED": 0,
+    "homograph_flagged_tokens": 17
+   }
+  },
+  {
+   "check": "no set A file leaves a non-space residue after its entries and alternative parses are read (R8)",
+   "result": "PASS",
+   "detail": {
+    "residue_tokens_by_file": {},
+    "entries_with_alternative_parse_nt": 28,
+    "files": 15,
+    "book_entries_with_alternative_parse": 1
+   }
+  },
+  {
+   "check": "set B: ASSUMED decode elements occur only for values the README does not list (case V), and every REPORTED decode label occurs in the README (R9)",
+   "result": "PASS",
+   "detail": {
+    "assumed_elements": 9,
+    "assumed_outside_declared": 0,
+    "labels_not_in_readme": 0,
+    "characters_outside_lists": {
+     "case": {
+      "V": 9
+     }
+    }
+   }
+  },
+  {
+   "check": "every value-bearing object in both products carries a tier, and every REPORTED one a src (R14)",
+   "result": "PASS",
+   "detail": {
+    "objects": 151931,
+    "without_tier": 0,
+    "reported_without_src": 0,
+    "inferred_without_src": 0,
+    "entry_objects": 9110,
+    "entry_objects_with_tier": 9110
+   }
+  },
+  {
+   "check": "every REPORTED word form and lemma in the words rows occurs in its named source",
+   "result": "PASS",
+   "detail": {
+    "checked": 39460,
+    "missing": 0
+   }
+  },
+  {
+   "check": "every stored lexicon entry equals the source bytes at its offset and length, and its sha256 (no silent cut)",
+   "result": "PASS",
+   "detail": {
+    "entries": 9110,
+    "bad": 0
+   }
+  },
+  {
+   "check": "every named Hebrew form is copied from the entry that names it",
+   "result": "PASS",
+   "detail": {
+    "forms": 3013,
+    "bad": 0
+   }
+  }
+ ],
+ "findings": [
+  {
+   "finding": "set A parse codes that no staged file decodes (TEGMC has no line for them and the suffix rule does not apply)",
+   "codes": [
+    "HEB",
+    "N-NPM-S"
+   ],
+   "tokens": 18,
+   "declared_by_caller_with_--accept-undecoded": []
+  }
+ ]
+}

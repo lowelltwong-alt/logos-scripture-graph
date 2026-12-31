@@ -1,0 +1,78 @@
+{
+ "attempt_id": "rev_close_proposer_a1",
+ "execution_id": "rev_close_proposer_a1#e1",
+ "verdict": "delivered_with_gaps",
+ "deliverables": [
+  {
+   "name": "method_change_proposals.Rev.candidate.jsonl",
+   "sha256": "f268fde38e235c517a66b5cf236f659b292b0d68c2498dd478bdf6f02a1575a4",
+   "bytes": 43130
+  },
+  {
+   "name": "proposer_notes.json",
+   "sha256": "584b0b1f106125829357c148136b3b3f0f176720939e792805f1abf1bc83b13f",
+   "bytes": 39250
+  }
+ ],
+ "verification": [
+  {
+   "claim": "model",
+   "how": "the runtime's own statement of its model id",
+   "result": "claude-fable-5-2"
+  },
+  {
+   "claim": "the brief and the efficiency contract match their digests",
+   "how": "sha256sum before reading",
+   "result": "both match (80170dd3... and 4577a873...)"
+  },
+  {
+   "claim": "every pinned input matches its digest",
+   "how": "work/s1_hash.py, sha256 of bytes on disk",
+   "result": "35 of 35 match; record in work/pinned_hashes.json"
+  },
+  {
+   "claim": "every packet opened from the manifest matches the manifest's digest",
+   "how": "work/s5_extract.py re-hashed each file as it was opened",
+   "result": "83 of 83 match; list in proposer_notes.json packets_read"
+  },
+  {
+   "claim": "the method record v10 was read in full",
+   "how": "one call of the file-reading tool on the whole file (1040 lines returned, no truncation notice)",
+   "result": "read"
+  },
+  {
+   "claim": "every EXTRACTED quotation in the proposals stands in the file named",
+   "how": "work/build.py searches each quotation in the file's text and refuses to write if one is missing",
+   "result": "62 quotations, 0 missing"
+  },
+  {
+   "claim": "the proposals file conforms to m8_method_change_proposal.v1 as the shared log's schema row gives it",
+   "how": "work/s11_result.py: key set, book, id form and non-empty evidence on each line; LF only",
+   "result": "7 lines, all pass"
+  },
+  {
+   "claim": "no proposal repeats an adjudicated one",
+   "how": "the 28 logged proposals were listed by id, target and head of change and compared by reading; overlaps are recorded in proposer_notes.json observations_not_proposed and inside Rev-P04 and Rev-P05",
+   "result": "7 proposals filed; 4 observations withheld as repeats of Rom-P01, Rom-P03, Rom-P06 and John-P01"
+  },
+  {
+   "claim": "deliverable digests",
+   "how": "re-hashed from disk after writing",
+   "result": "equal to the build's own"
+  },
+  {
+   "e19_selfreport": "No listing, no glob, no existence check and no recursive search was run. Every file was opened by an exact path from the brief or from the pinned manifest. Grep and Glob tools were not used; shell grep ran on four exact file paths only. No session or agent transcript, .output file or compaction summary was opened. Disclosure: the harness saved the long output of five of my commands to files of its own under the session's tool-results folder, outside OUT; early in the run I read one of them (bb0h0cnoa.txt, the key shapes printed by my own work/s4_shapes.py) twice with grep and cut, by its exact path. It holds only what my script printed from pinned and manifest-named files. I opened none of the others and afterwards sent long output to files in OUT/work. No command of mine wrote outside OUT; mkdir -p made OUT/work/tmp as the brief orders. No git, no receipt, no registry. No code was passed to Python on standard input or with -c: each script was written to a file in OUT/work (by a shell cat here-document or the file-writing tool) and run with python -B."
+  }
+ ],
+ "unresolved_uncertainty": [
+  "Gap: the 614 lens findings, the per-row check narratives and the single rulings were counted and searched by pattern, not read one by one. The uncertainty fields (235 lens entries and those of 41 ruling files), summaries and the class rules were read whole.",
+  "Gap: about 780 of the manifest's 860 outputs are Phase 0 and tooling packets (strategy checks, toolkit, tool port, lexical layer, writer and review tooling, close kit, record checks). They were not read, so a method lesson that stands only there is not proposed.",
+  "The strategy was read whole only in sections 8 to 11 and its tail; routed_items.v1.jsonl only as counts; the ledger and the close gate by one search each with no hit. The OW-36 and OW-42 ledger ranges were not opened; the grant was taken from the launch message.",
+  "Rev/close/reviewed_book_changes.v1.json and Rev/review/coverage/read_coverage_rev.v1.json are named in the brief or the boss record but are neither pinned nor in the manifest; they were not opened. Rev-P07 says so.",
+  "Whether Revelation's Phase 0 held method v9 or v10 is unknown to me; four observations repeat v10 rules from Romans and are withheld for that reason.",
+  "Pattern counts depend on my regular expressions (work/s7_measure.py); each lists what it matched.",
+  "progress.json was not opened at the start: the launch did not say this was a continuation, and opening a file that may not exist would have been an existence check. This run was not a continuation.",
+  "Budget: about 30 tool calls against about 70.",
+  "Rev-P01 is rated NECESSARY by its proposer and the other six USEFUL; all seven rest on lanes of one model family, and five prescribe a control this book did not run in the form given (each says so in its text)."
+ ]
+}

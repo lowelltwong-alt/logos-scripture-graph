@@ -1,0 +1,499 @@
+{
+ "identity": {
+  "attempt_id": "rev_lexical_revise_x1r2_a1",
+  "execution_id": "rev_lexical_revise_x1r2_a1#e1",
+  "model": "claude-opus-5-5 (as named by the harness to this agent; REPORTED)",
+  "role": "Opus revision lane X1R2: exactly the changes S1-S8 of ruling_x1rb.json (Fable boss X1RB), fix-up round 2 of 2, the last (OW-40)"
+ },
+ "inputs_verified": {
+  "tier": "MEASURED",
+  "brief": [
+   "BRIEF_X1R2.md",
+   "3f868d64d5c8ea524c20846f10e8dd03bd09dd4076618c16a28582a069f6e8ba",
+   "equal"
+  ],
+  "efficiency_contract": [
+   "REVIEWER_CONTINUATION_CONTRACT.v1.md",
+   "4577a87363a9dc378bf07d0055b85eac70a3139f9cec97f7bfb22cbdb9ab9d66",
+   "equal"
+  ],
+  "pinned_count": 26,
+  "pinned_all_equal": true,
+  "how": "sha256sum of every pinned path against the brief's table before any use",
+  "staged_files": {
+   "how": "the selftest's first check: every file of STAGING_RECEIPT.v1.json and STAGING_RECEIPT_F.v1.json, size and raw sha256; every staged file the tool or my scripts read went through Ctx.staged, which checks the same before returning bytes",
+   "detail": {
+    "files": 65,
+    "bad": []
+   },
+   "result": "PASS"
+  }
+ },
+ "products": [
+  {
+   "file": "products/rev_words.v1.jsonl",
+   "sha256": "18be8aac1fe8bb69cb71a9267acbd9c70b7de76cc86e81c7fe7843e2abc0301d",
+   "sha256_raw_equal_lf": true,
+   "rows": 19730,
+   "build2_byte_equal": true
+  },
+  {
+   "file": "products/rev_lemmas.v1.jsonl",
+   "sha256": "7fb2192df755201e0cc2af46210706f0c7ecbf4f1d4a6ce9ee8f6516257c34b9",
+   "sha256_raw_equal_lf": true,
+   "rows": 938,
+   "build2_byte_equal": true
+  },
+  {
+   "file": "products/MANIFEST.v1.json",
+   "sha256": "bf17db1af23317930aea56dc67125849ba8329dd992f75c35c133aa7f8aa94af",
+   "sha256_raw_equal_lf": true,
+   "rows": null,
+   "build2_byte_equal": true
+  },
+  {
+   "file": "lexical_layer.py",
+   "sha256": "269d7aec2138c8338ea707d242423ff01149b898590b1ff91e852be5bb63ce52",
+   "sha256_raw_equal_lf": true,
+   "rows": null
+  },
+  {
+   "file": "revision_record.json",
+   "sha256": "f1b617845bc0e0c01f3aff58b6f884e1ec0c49c9ec5aa70d0a1440159aa0c3c2",
+   "sha256_raw_equal_lf": true,
+   "rows": null
+  },
+  {
+   "file": "selftest_result_strict.json",
+   "sha256": "3c7136dee1f8f6b3158dcecd99acf234db13463ec30b695770c94c00466ee668",
+   "sha256_raw_equal_lf": true,
+   "rows": null
+  },
+  {
+   "file": "selftest_result_declared.json",
+   "sha256": "a01e9a7f3e3c697fb6af0b536d5550065ec93e7daf2baa592286ac2ac9ed98a4",
+   "sha256_raw_equal_lf": true,
+   "rows": null
+  },
+  {
+   "file": "tests_x1r2.json",
+   "sha256": "f240c86ae87013b942518687fa8c2699c745b01b0ae369b4c6489b010bf35369",
+   "sha256_raw_equal_lf": true,
+   "rows": null
+  },
+  {
+   "file": "final_message.md",
+   "sha256": "d6bf1a2522d213a46169379ed036726e991071abd338f358eb8e57fee36daf40",
+   "sha256_raw_equal_lf": true,
+   "rows": null
+  }
+ ],
+ "selftest": {
+  "tier": "MEASURED",
+  "strict": {
+   "command": "python -I -X utf8 -B lexical_layer.py --selftest --book Rev --home <SP>/Rev/lexical --workdir OUT/st_strict",
+   "result": "FAIL",
+   "checks": 28,
+   "failed_checks": [
+    "every set A parse code that occurs is decoded (TEGMC, or the declared suffix rule); a code is excused only when the caller names it with --accept-undecoded, and the verdict lists it"
+   ]
+  },
+  "declared": {
+   "command": "python -I -X utf8 -B lexical_layer.py --selftest --book Rev --home <SP>/Rev/lexical --workdir OUT/st_declared --accept-undecoded HEB --accept-undecoded N-NPM-S",
+   "result": "PASS",
+   "checks": 28,
+   "failed_checks": []
+  },
+  "builds": "OUT/products and OUT/products_build2 by the build command (python -I -X utf8 -B lexical_layer.py build --book Rev OUTDIR --home <SP>/Rev/lexical), byte-equal; each selftest also built twice in its workdir, and its build1 products equal OUT/products byte for byte",
+  "selftest_build1_equal_products": {
+   "rev_words.v1.jsonl": true,
+   "rev_lemmas.v1.jsonl": true,
+   "MANIFEST.v1.json": true
+  }
+ },
+ "coverage": {
+  "tier": "MEASURED",
+  "before": {
+   "tier": "MEASURED",
+   "rp": {
+    "tokens": 9897,
+    "aligned": 9897,
+    "lemma": {
+     "REPORTED K_A_LEMMA_AS": 3,
+     "REPORTED K_A_LEMMA_TBESG": 9894
+    },
+    "strongs": {
+     "REPORTED K_A_STRONG": 9897
+    },
+    "parse_decoded": {
+     "INFERRED K_A_DECODE_TEGMC_SUFFIX": 4,
+     "REPORTED K_A_DECODE_TEGMC": 9875,
+     "UNRESOLVED": 18
+    }
+   },
+   "sbl": {
+    "tokens": 9833,
+    "aligned": 9833,
+    "lemma": {
+     "REPORTED": 9833
+    },
+    "strongs": {
+     "INFERRED K_B_STRONG_AS_LEMMA": 53,
+     "INFERRED K_B_STRONG_RP_TWIN": 83,
+     "INFERRED K_B_STRONG_TBESG_FORM": 9627,
+     "UNRESOLVED": 70
+    },
+    "parse_decoded": {
+     "REPORTED K_B_DECODE_README": 9833
+    }
+   },
+   "lemmas": {
+    "rows": 938,
+    "strongs_rows": 931,
+    "unlinked_sbl_lemma_rows": 7,
+    "with_abbott_smith": 928,
+    "with_tbesg": 931,
+    "with_lsj": 931,
+    "hebrew_named_items": {
+     "RESOLVED K_HEB_FORM_AS_SAME_ROW": 1117,
+     "RESOLVED K_HEB_FORM_TBESH": 246,
+     "RESOLVED K_HEB_STRONG": 1431,
+     "UNRESOLVED -": 262
+    },
+    "hebrew_named_by_tier": {
+     "INFERRED K_HEB_FORM_AS_SAME_ROW": 1117,
+     "INFERRED K_HEB_FORM_TBESH": 246,
+     "REPORTED K_HEB_STRONG": 1431,
+     "UNRESOLVED -": 262
+    },
+    "hebrew_named_resolved": 2794,
+    "hebrew_named_unresolved": 262,
+    "hebrew_entries_distinct_keys": 982
+   },
+   "source": "X1R manifest 39ea6a42... (pinned)"
+  },
+  "after": {
+   "tier": "MEASURED",
+   "rp": {
+    "tokens": 9897,
+    "aligned": 9897,
+    "lemma": {
+     "REPORTED K_A_LEMMA_AS": 3,
+     "REPORTED K_A_LEMMA_TBESG": 9894
+    },
+    "strongs": {
+     "REPORTED K_A_STRONG": 9897
+    },
+    "parse_decoded": {
+     "INFERRED K_A_DECODE_TEGMC_SUFFIX": 4,
+     "REPORTED K_A_DECODE_TEGMC": 9875,
+     "UNRESOLVED": 18
+    }
+   },
+   "sbl": {
+    "tokens": 9833,
+    "aligned": 9833,
+    "lemma": {
+     "REPORTED": 9833
+    },
+    "strongs": {
+     "INFERRED K_B_STRONG_AS_LEMMA": 53,
+     "INFERRED K_B_STRONG_RP_TWIN": 83,
+     "INFERRED K_B_STRONG_TBESG_FORM": 9627,
+     "UNRESOLVED": 70
+    },
+    "parse_decoded": {
+     "REPORTED K_B_DECODE_README": 9833
+    }
+   },
+   "lemmas": {
+    "rows": 938,
+    "strongs_rows": 931,
+    "unlinked_sbl_lemma_rows": 7,
+    "with_abbott_smith": 928,
+    "with_tbesg": 931,
+    "with_lsj": 931,
+    "hebrew_named_items": {
+     "RESOLVED K_HEB_FORM_AS_SAME_ROW": 1117,
+     "RESOLVED K_HEB_FORM_TBESH": 246,
+     "RESOLVED K_HEB_STRONG": 1411,
+     "RESOLVED K_HEB_USTRONG_TBESH": 20,
+     "UNRESOLVED -": 262
+    },
+    "hebrew_named_by_tier": {
+     "INFERRED K_HEB_FORM_AS_SAME_ROW": 1117,
+     "INFERRED K_HEB_FORM_TBESH": 246,
+     "REPORTED K_HEB_STRONG": 1411,
+     "REPORTED K_HEB_USTRONG_TBESH": 20,
+     "UNRESOLVED -": 262
+    },
+    "hebrew_named_resolved": 2794,
+    "hebrew_named_unresolved": 262,
+    "hebrew_entries_distinct_keys": 982
+   }
+  },
+  "hebrew_bridge_after": {
+   "tier": "MEASURED",
+   "named_items_by_status_tier_key": {
+    "RESOLVED INFERRED K_HEB_FORM_AS_SAME_ROW": 1117,
+    "RESOLVED INFERRED K_HEB_FORM_TBESH": 246,
+    "RESOLVED REPORTED K_HEB_STRONG": 1411,
+    "RESOLVED REPORTED K_HEB_USTRONG_TBESH": 20,
+    "UNRESOLVED UNRESOLVED -": 262
+   },
+   "lexical_index_links": {
+    "how": "per lemma row element, and distinct (hebrew key, LexicalIndex entry) pairs, by link tier, key and aug_relation",
+    "per_lemma_row_element": {
+     "INFERRED K_HEB_LEXINDEX_DIGITS no_aug": 18,
+     "INFERRED K_HEB_LEXINDEX_DIGITS other_letter": 24,
+     "INFERRED K_HEB_LEXINDEX_DIGITS same_letter": 18,
+     "REPORTED K_HEB_STRONG key_has_no_letter": 1535
+    },
+    "distinct_key_entry_pairs": {
+     "INFERRED K_HEB_LEXINDEX_DIGITS no_aug": 17,
+     "INFERRED K_HEB_LEXINDEX_DIGITS other_letter": 23,
+     "INFERRED K_HEB_LEXINDEX_DIGITS same_letter": 17,
+     "REPORTED K_HEB_STRONG key_has_no_letter": 1094
+    },
+    "elements_without_link": 0
+   },
+   "ustrong_keys": {
+    "how": "upper-case lettered keys: TBESH rows stored by K_HEB_USTRONG_TBESH, and how many have dstrong_id_equals_named true",
+    "keys": 19,
+    "rows": 39,
+    "by_key": {
+     "H1109A": {
+      "rows": 1,
+      "dstrong_id_equals_named": 1
+     },
+     "H1144G": {
+      "rows": 6,
+      "dstrong_id_equals_named": 1
+     },
+     "H1410G": {
+      "rows": 2,
+      "dstrong_id_equals_named": 1
+     },
+     "H1463H": {
+      "rows": 1,
+      "dstrong_id_equals_named": 1
+     },
+     "H1471G": {
+      "rows": 1,
+      "dstrong_id_equals_named": 1
+     },
+     "H3063G": {
+      "rows": 4,
+      "dstrong_id_equals_named": 1
+     },
+     "H3064G": {
+      "rows": 2,
+      "dstrong_id_equals_named": 1
+     },
+     "H3091G": {
+      "rows": 3,
+      "dstrong_id_equals_named": 1
+     },
+     "H3130G": {
+      "rows": 3,
+      "dstrong_id_equals_named": 1
+     },
+     "H3485G": {
+      "rows": 1,
+      "dstrong_id_equals_named": 1
+     },
+     "H4031H": {
+      "rows": 1,
+      "dstrong_id_equals_named": 1
+     },
+     "H4317Q": {
+      "rows": 1,
+      "dstrong_id_equals_named": 1
+     },
+     "H4436G": {
+      "rows": 1,
+      "dstrong_id_equals_named": 1
+     },
+     "H4519G": {
+      "rows": 2,
+      "dstrong_id_equals_named": 1
+     },
+     "H4519H": {
+      "rows": 1,
+      "dstrong_id_equals_named": 1
+     },
+     "H4714G": {
+      "rows": 5,
+      "dstrong_id_equals_named": 1
+     },
+     "H5321G": {
+      "rows": 1,
+      "dstrong_id_equals_named": 1
+     },
+     "H7614J": {
+      "rows": 1,
+      "dstrong_id_equals_named": 1
+     },
+     "H8095G": {
+      "rows": 2,
+      "dstrong_id_equals_named": 1
+     }
+    }
+   },
+   "no_tbesh_row_items": [],
+   "letter_in_no_tbesh_estrong_or_ustrong_items": []
+  }
+ },
+ "romans_digests": {
+  "as_added": {
+   "witness_sha256": {
+    "rp": "4013bb8f1b08fe296c60d8d7ef19bc2d7404231bb78e72c505f321dd5f48e203",
+    "sbl": "9c179cfd84670f12f1067da89a22404816e9651997039f9bfa4f34425bc316e6"
+   },
+   "tier": "REPORTED",
+   "source": "the Romans orchestration session's own sha256sum output, relayed in BRIEF_X1R (attempt rev_lexical_revise_x1r_a1); not verified by lane X1R, which never opened SP/Rom; the tool still refuses any witness whose disk digest differs",
+   "align_sha256": null
+  },
+  "tier": "REPORTED",
+  "source": "the Romans orchestration session's own sha256sum output (relayed in BRIEF_X1R and again in BRIEF_X1R2); unchanged from X1R's BOOKS; not verified by this lane, which never opened SP/Rom; the tool fails closed on any difference from disk",
+  "equal_to_brief": true
+ },
+ "unresolved": [
+  {
+   "what": "Hebrew named items UNRESOLVED (D3, kept)",
+   "count": 262
+  },
+  {
+   "what": "found_not_fixed N1 (manifest tiers.INFERRED wording omits K_HEB_LEXINDEX_DIGITS) and N2 (four latent Hebrew-bridge cases, 0 in Revelation; Romans must measure)",
+   "file": "revision_record.json"
+  },
+  {
+   "what": "S7 differs from X1RB's expected list by one name (module docstring), recorded in differences_from_expected"
+  },
+  {
+   "what": "carried forward unchanged: 8 SBLGNT tokens without a twin, 62 contested tokens, 18 undecoded set A tokens (D1), X1B's two owner questions (SBLGNT licence; Robinson's parsing key), X1RB's unmeasured question on bare numbers named by TBESG's uStrong column (left to fable_end_review), X1RA2-07's multi-number-twin case for Romans"
+  }
+ ],
+ "scope_limits": [
+  "Built, run and tested for Rev only; no file under SP/Rom was opened; the Romans digests are REPORTED, not verified.",
+  "Read whole: the brief, the contract, ruling_x1rb.json, X1RB's final message and unit_01_f1_f2_aug.json, ruling_x1b.json, X1R's revision_record.json, report_x1r.json, final_message.md and both selftest results; ledger OW-36 (3412-3434), OW-42 (3974-4012), OW-18 (1417-1467).",
+  "Read in part: X1R's lexical_layer.py (lines 1-135, 196-281, 336-441, 627-836, 876-1047, 1109-1358, i.e. every function S1-S8 touch and their callers). X1's tool by AST script only. X1's and X1R's products by script only (field comparisons).",
+  "Not opened: check_x1ra1.json and check_x1ra2.json (digest only). The brief allowed reading by script the findings X1RB cites. I relied on X1RB's ruling, which states each cited finding with its own measurement. Also not opened: STAGING_RECEIPT.v1.json, STAGING_RECEIPT_F.v1.json and the SBLGNT README (each digest-checked; the tool reads them by code), the witnesses (digest only; the tool reads them), lexical_candidates.v1.json and rev_alignment_check.v1.json (digest-checked; the tool reads them).",
+  "Staged TBESH, LexicalIndex and BDB were read only through the tool's Ctx.staged (size and raw sha256 equal to the receipt before use).",
+  "Expected figures in the ruling were predictions; the one difference (S7) is recorded with both figures and the reason.",
+  "Read three user-level governance files by exact path outside the brief (WORKSPACE_LIFECYCLE.md in part, plus the sizes of WINDOWS_ADAPTER.md and ACTIVE_WORKTREES.yaml), because the user-level policy requires them before a temporary directory is created. No git, worktree or cleanup action was taken."
+ ],
+ "faithfulness_selfcheck": {
+  "tier": "MEASURED",
+  "greek_or_hebrew_in_files_this_lane_wrote": {
+   "lexical_layer.py": {
+    "code_points": 0,
+    "json_escapes": 18
+   },
+   "tests_x1r2.py": {
+    "code_points": 0,
+    "json_escapes": 0
+   },
+   "gen_record.py": {
+    "code_points": 0,
+    "json_escapes": 0
+   },
+   "gen_report.py": {
+    "code_points": 0,
+    "json_escapes": 8
+   },
+   "explore1.py": {
+    "code_points": 0,
+    "json_escapes": 0
+   },
+   "ast_diff.py": {
+    "code_points": 0,
+    "json_escapes": 0
+   },
+   "ast_index.py": {
+    "code_points": 0,
+    "json_escapes": 0
+   },
+   "final_message.md": {
+    "code_points": 0,
+    "json_escapes": 0
+   },
+   "revision_record.json": {
+    "code_points": 0,
+    "json_escapes": 0
+   },
+   "tests_x1r2.json": {
+    "code_points": 0,
+    "json_escapes": 0
+   },
+   "delta_01.json": {
+    "code_points": 0,
+    "json_escapes": 0
+   },
+   "delta_02.json": {
+    "code_points": 0,
+    "json_escapes": 0
+   }
+  },
+  "json_escapes_note": "json_escapes counts backslash-u escapes whose code point lies in the Greek or Hebrew ranges. In lexical_layer.py they are the range bounds of N1's GREEK character class, of norm()'s final-sigma rule and of the selftest's code-point check (X1R's tool holds 18, the revised tool 18: unchanged). In gen_report.py they are the bounds of this very check. None spells a Greek or Hebrew word.",
+  "note": "the tool's own selftest also asserts 0 Greek or Hebrew code points in lexical_layer.py; every Greek or Hebrew string in the products is copied by code (selftest copy checks PASS: 39460 forms and lemmas, 9153 entries byte-equal to source, 3013 named Hebrew forms)",
+  "tiers": "new fields: link {tier REPORTED or INFERRED, key, ...}; dstrong_id_equals_named {value, tier MEASURED, how}; stored uStrong rows tier REPORTED with src E:TBESH; named items REPORTED by K_HEB_USTRONG_TBESH with src. The R14 walk passes (152017 objects, 0 without tier, 0 REPORTED or INFERRED without src)."
+ },
+ "e19_selfreport": "I ran no listing and no glob, no recursive search and no existence test. Glob was not used. Each of the two Grep calls named one exact file (my own OUT/lexical_layer.py). Every Read and script opened an exact path written in the brief or in my own OUT. The only directories created were OUT and folders inside it (products, products_build2, st_strict, st_declared). The harness saved one over-long ledger output to a file; I did not open it and re-read the ranges with shorter output. Deviation: my first digest check wrote two scratch files (/tmp/x1r2_got.txt, /tmp/x1r2_exp.txt) holding only the pinned digests, outside OUT. I removed both in the next call. No git, no receipt, no registry or ledger write, nothing written under SP or M8, no network.",
+ "workspace": {
+  "worktree_used": "none written; M8 worktree C:/wt/logos-t423-m8-fable read only",
+  "temporary_root": "C:\\Users\\lowel\\AppData\\Local\\Temp\\claude\\s\\436798171448\\scratchpad\\rev_p0\\lane_X1R2",
+  "created_by": "this lane (directory assigned by the orchestrator's brief)",
+  "retained_paths": "all of OUT, for the X1R2 delta checks and the boss confirmation",
+  "dirty_untracked": "not a git checkout (no git run)",
+  "disposition": "active (held for the X1R2 delta checks and the boss confirmation; owner: the Revelation orchestrator)"
+ },
+ "revision_record": {
+  "file": "revision_record.json",
+  "sha256": "f1b617845bc0e0c01f3aff58b6f884e1ec0c49c9ec5aa70d0a1440159aa0c3c2",
+  "equal_to_expected": {
+   "S1": true,
+   "S2": true,
+   "S3": true,
+   "S4": true,
+   "S5": true,
+   "S6": true,
+   "S7": false,
+   "S8": true
+  },
+  "not_made": []
+ },
+ "final_message": {
+  "file": "final_message.md",
+  "sha256": "d6bf1a2522d213a46169379ed036726e991071abd338f358eb8e57fee36daf40",
+  "lines": 17,
+  "written_before_this_file": true
+ },
+ "efficiency_records": {
+  "deltas": [
+   "delta_01.json",
+   "delta_02.json",
+   "delta_03.json"
+  ],
+  "scripts": [
+   "ast_index.py",
+   "explore1.py",
+   "tests_x1r2.py",
+   "ast_diff.py",
+   "gen_record.py",
+   "gen_report.py"
+  ],
+  "kept": [
+   "lexical_layer.x1r_base.py (byte copy of X1R's tool, 1a33365c...)",
+   "ast_x1_x1r.json",
+   "ast_x1r_x1r2.json",
+   "st_strict.log",
+   "st_declared.log"
+  ]
+ },
+ "tool_calls_used": {
+  "value": 54,
+  "tier": "TRANSCRIBED",
+  "how": "my own tally, including the call that writes this file and one check after it; budget about 70"
+ }
+}

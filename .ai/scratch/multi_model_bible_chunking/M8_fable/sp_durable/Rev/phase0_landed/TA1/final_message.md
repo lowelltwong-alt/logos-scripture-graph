@@ -1,0 +1,18 @@
+# TA1 final message: check of lane T2 by running the tools (rev_p0_t2_accept_ta1_a1#e1, Fable CHECKER, OW-42)
+- Verdict: **not_fit**. 10 DEFECTS stand: 1 is T2's own, 1 follows from T2's design and T2 disclosed it, 8 sit on lines unchanged from Romans.
+- Inputs: 53/53 pinned digests equal; 26 mirror copies verified.
+- Stage (1 run of 3): 14 of 14 staged files byte-identical to the landed ones; residual_count 0, equal to T2's.
+- Self-tests: web_quotes 8 vectors and A6 7/7, refs_mirror 62/62, universals 11, register 72, role_tokens 15, placeholders: all PASS. brief_vs_suite fails 2 of 6, deferred (no suite yet); PASS 6/6 with a stub suite of mine.
+- Adversarial rows: 322 runs, 23 with an unexpected verdict (22 map to the DEFECTS, 1 is an observation).
+- D1 check_tiling 27/63 (T2's): an rp:-prefixed span to 12:18 or 22:25 is still clamped and tiles GREEN. Exact spec correction given; simulated, not re-staged.
+- D2 check_tiling 52: a --range written to end at 12:18 is clamped silently.
+- D3 check_refs_mirror 229: Rev.12.17-13.1 is also read as a dotted list member, so a mirrored row is flagged (exit 1).
+- D4 check_refs_mirror 505-513: an unmirrored sbl:Rev.12.18 is always far-side, never a worklist item (T2 disclosed).
+- D5 check_role_tokens 129-139, 154: sbl:Rev.12.18 can never be an onset or close anchor; 12.17/12.18 is 'not adjacent'. Hard member; not disclosed.
+- D6 check_role_tokens 70: KeyError crash on a chapter outside the book. D7 check_atomic_isolation 90-91: crash on a single-verse or web: span.
+- D8 sweep 47: --web returns 0 for a phrase across a [fn] marker or with an apostrophe ('Then I stood on the sand': 0; it is in 13:1).
+- D9 ngram7 67: bare Rev.C.V is not stripped (the pattern still names Ps.); ten rows listing seven bare refs go RED. D10 check_universals 105: the tier dampener knows nfd, not nfc.
+- ngram7 on the landed, unaccepted inventory: runs; it strips 102 formulae keys. Predecessor scan: no Romans, John or 1 Corinthians count, zone or file name drives logic.
+- Not done: _audit_book_token_transform.py not run (E-19); spec substitutions not judged (the other lane's).
+- sha256 of t2_check_ta1.json: 5354610fb0481746c8a117d7093cf2f8eb4e861b51667d51580acd1fdf2d7d5e
+- E-19: I ran no listing and no glob, and tested no path for existence; disclosures are in e19_selfreport.

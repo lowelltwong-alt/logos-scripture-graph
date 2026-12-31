@@ -1,0 +1,158 @@
+{
+ "attempt_id": "rev_close_atlas_a1",
+ "execution_id": "rev_close_atlas_a1#e1",
+ "verdict": "delivered",
+ "deliverables": [
+  {
+   "name": "deliverables/gen_atlas_rows.py",
+   "sha256": "466928a040840e418f700828c06cf75436d78ed42e4dc27f79ae505579dcefbb",
+   "bytes": 45222
+  },
+  {
+   "name": "deliverables/check_atlas_rows.py",
+   "sha256": "d8c3fbd760fd9d321926654cc309e2fe638ae013c1bfc402543e675b77ab8580",
+   "bytes": 27954
+  },
+  {
+   "name": "deliverables/gen_sidecars.py",
+   "sha256": "f322ea6f0a93dfdfb1d13c7ed1b68699133edc91fb62e9afe9b487c5d9821ac7",
+   "bytes": 9571
+  },
+  {
+   "name": "deliverables/atlas_candidate_feed_rows.jsonl",
+   "sha256": "912c3d2fbbe6b5cae9498ae100d8c3c00b0ff71e5da6b0edb1a8806f9bb134f3",
+   "bytes": 67629
+  },
+  {
+   "name": "deliverables/Rev_atlas_dimensions.v1.jsonl",
+   "sha256": "372f2282bfcb52cd1047761e89bca2d2b97dd8ec6142f4b87b69781138a28359",
+   "bytes": 2294934
+  },
+  {
+   "name": "deliverables/Rev_sidecar_derivation.v1.jsonl",
+   "sha256": "20dbc0ee7515a46dde4b78ef88efbb7d70407c45ef3b1ee08913a4cf35c153bb",
+   "bytes": 114324
+  },
+  {
+   "name": "deliverables/atlas_rows_check.v1.json",
+   "sha256": "ae2dd020f17b9abbc41e2e3a3f1e9e4df23f6fb0706f95a5267c5e5f244a3fb8",
+   "bytes": 10203
+  },
+  {
+   "name": "deliverables/book_params.v1.json",
+   "sha256": "661cea1b45b3c55017bbdbc42ccb678913778257f3791d76e3bcb5109fa4802c",
+   "bytes": 9101
+  },
+  {
+   "name": "deliverables/README.md",
+   "sha256": "768fe06efe1318163746eb39b87d8c4e1483fe062ff2dea0d3a920e2fd116baa",
+   "bytes": 9952
+  },
+  {
+   "name": "sidecar_src_rev.jsonl",
+   "sha256": "ea7397692231c2ed757f27b64b1274674381f6258d0e89978786191708e39188",
+   "bytes": 58718
+  },
+  {
+   "name": "build_notes.json",
+   "sha256": "e2a39ef76a3681a1fac59eb0ae29f6ae7258e6768fbe03fb48b8d0e9256d2ef6",
+   "bytes": 10564
+  }
+ ],
+ "verification": [
+  {
+   "claim": "lane model",
+   "how": "launch message and brief name claude-opus-5-5; this lane ran as claude-opus-5-5",
+   "result": "claude-opus-5-5"
+  },
+  {
+   "claim": "brief and contract digests match the launch message",
+   "how": "sha256sum of both exact paths",
+   "result": "MATCH (6b3db962..., 4577a873...)"
+  },
+  {
+   "claim": "all 41 pinned inputs match the brief's digests",
+   "how": "sha256sum -c over work/pins.sha256 (exact paths)",
+   "result": "41 OK, 0 mismatch"
+  },
+  {
+   "claim": "feed rows are exactly the final rows graded low or medium_low",
+   "how": "generator selection by recorded confidence; checker A3 re-derives",
+   "result": "50 rows (low 5, medium_low 45); A3 PASS"
+  },
+  {
+   "claim": "candidate_hold_state and review_packet_final_state come from each row's own landed state",
+   "how": "hold = row field; final state = final audit verdict via final_state_map, unmapped refused; checker A4 re-reads the audit",
+   "result": "held 0; final states {\"accepted_candidate\": 50}; A4 PASS"
+  },
+  {
+   "claim": "measured components recorded separately from judged ratings; risk rating left out and said so",
+   "how": "checker B2",
+   "result": "PASS; hardness {\"high\": 33, \"medium\": 47, \"low\": 15} (JUDGED_BY_RULE)"
+  },
+  {
+   "claim": "contested between blind lanes",
+   "how": "generator per lane pair via fix-up id maps; checker B4 independent re-read via span overlap",
+   "result": "42 of 95 units; B4 PASS"
+  },
+  {
+   "claim": "every open question carries a blast-radius class; no convention question filed one_unit; a routed item naming no unit filed one_book or wider",
+   "how": "checker C1-C6 (own convention words over routed text)",
+   "result": "756 questions {\"one_unit\": 121, \"several_units\": 44, \"one_book\": 491, \"campaign_wide\": 100}; C1-C6 PASS"
+  },
+  {
+   "claim": "linkages harvested from packets only; every divergent linked pair carries a statement",
+   "how": "checker D1 re-opens each source at its locator; D2/D3",
+   "result": "277 linkages, 217 treated differently, statements {\"possible_inconsistency_unruled/a source that names both units uses a wo\": 4, \"real_distinction/different_recorded_kind\": 18, \"real_distinction/no_packet_alleges_inconsistency\": 28, \"real_distinction/standing_after_controlling_ruling\": 167, \"same_treatment/recorded confidence and unit_type are eq\": 60}; D1-D3 PASS"
+  },
+  {
+   "claim": "sidecar has exactly the low and medium_low rows, six fields non-empty, every why_low_confidence unique",
+   "how": "gen_sidecars refusals; checker S1; A6",
+   "result": "50 rows; why_frontier 40 from alternative, 10 from boundary rationale; S1 PASS"
+  },
+  {
+   "claim": "why_low_confidence is transcribed from the row's own prose",
+   "how": "checker A7 finds each sentence verbatim in device_notes or strongest_rejected_alternative",
+   "result": "PASS; 149 sentences kept, 0 fallback"
+  },
+  {
+   "claim": "deterministic regeneration",
+   "how": "gen_atlas_rows.py --check and gen_sidecars.py --check (also with a differently spelled book root and params path)",
+   "result": "DETERMINISTIC: MATCH; MATCH"
+  },
+  {
+   "claim": "checker self-test",
+   "how": "16 in-memory tampers",
+   "result": "PASS; 24 checks, 0 failed, 0 tampers uncaught"
+  },
+  {
+   "claim": "outputs LF-only with final newline",
+   "how": "work/verify.py counts CR bytes with Python; checker A1",
+   "result": "0 CR bytes in every listed file"
+  },
+  {
+   "claim": "SP untouched; no git, no receipt, no registry",
+   "how": "every write targeted OUT by exact path",
+   "result": "REPORTED by this lane"
+  },
+  {
+   "note": "e19_selfreport",
+   "text": "No listing, no glob, no recursive search and no existence check was run on SP, OUT or anywhere else. Every Read, Grep and Bash call named one exact file path from the brief or from the pinned manifest. No session or agent transcript, .output file or compaction summary was opened. This was a single uninterrupted execution, so no continuation cursor was resumed."
+  }
+ ],
+ "unresolved_uncertainty": [
+  "The shared atlas feed was not a pinned input and was not read; its 16 field names and the reviewer/action vocabulary are constants carried in the form of the closed book's tool (UNAVAILABLE: comparison with the shared feed).",
+  "Blast-radius classes, linkage statements and hardness are JUDGED_BY_RULE over word matches; a rule can misfile. No one re-read a passage or question to produce them.",
+  "Contested-between-lanes compares whether each paired lane lodged a DEFECT finding on the unit; it does not compare the defects' content. A finding on a pre-fix-up unit that a fix-up split counts on both final halves.",
+  "Severity: 0 of the book's lane findings carry a severity field (MEASURED); kind x tier plus disposition in the controlling ruling stand in. The controlling ruling per row is REPORTED from the final audit.",
+  "Routed items' decision_ids are taken as final ids (ASSUMED); a verse-containment test (work/verify.json) found 0 of 282 routed items with verses outside their named units (246 inside, 36 not comparable); of the 15 sourced from pre-fix-up rulings, 14 inside, 0 outside, 1 not comparable (MEASURED).",
+  "Harvest is by unit id and finding id; a cross-reference written only as chapter:verse is not harvested. draft_book_after_WBC.jsonl (a rows draft, .jsonl) and the decision-trail reader outputs are outside the packet pattern and were not read.",
+  "ruling_WBT.json is in the manifest but not among the brief's pinned controlling rulings; it is read as a packet (digest checked against the manifest), so its entries feed harvest and open questions but not the statement rule's controlling-ruling test.",
+  "The install re-run with default roots was not executed (SP is read-only for this lane). Root independence was tested by re-running --check with a differently spelled book root and params path: both generators printed MATCH. Output bytes carry only manifest-relative paths and the params digest.",
+  "ids_carried_by_a_fixup_map counts id occurrences carried through a fix-up map across every read the generator makes; it is not a count of distinct ids.",
+  "The checker shares no code with the generators but one builder on one model family (claude-opus-5-5) wrote all three; it is not independent review. Gate item 22's Fable completeness/linkage check is still owed.",
+  "No witness text is carried in any output; the witnesses' licence terms were not examined in this build.",
+  "4 linked pairs are possible_inconsistency_unruled (Rev.6.1-6.2 with 7.9-12 and with 8.2-5; Rev.9.1-12 and 9.13-21 with 11.7-13): rule output for the end review, not findings.",
+  "Bytes identical after install at SP\\Rev\\deliverables with default roots is INFERRED from the root-spelling test, not executed."
+ ]
+}

@@ -1,0 +1,21 @@
+{
+ "schema": "m8_review_delta.v1",
+ "reviewer_id": "rev_review_tooling_boss_r2b2_a1",
+ "execution_id": "rev_review_tooling_boss_r2b2_a1#e1",
+ "input_identities": {
+  "BRIEF_R2B2.md": "5c74ce738ad22b899abadbd543b0f65848f7f881ea398c365baee0438ad05a48",
+  "REVIEWER_CONTINUATION_CONTRACT.v1.md": "4577a87363a9dc378bf07d0055b85eac70a3139f9cec97f7bfb22cbdb9ab9d66",
+  "pinned_inputs": "43/43 equal on disk, 0 CR bytes (inputs_verified.json)"
+ },
+ "previous": null,
+ "completed_units": [
+  {"id": "U1_inputs", "evidence": "verify_pins.py: 43 pinned rows, 0 mismatches; brief and contract digests equal"},
+  {"id": "U2_reading", "evidence": "read whole: BRIEF_R2R, BRIEF_R2, OW-47 entry, R2A2 check + final + contested_parts, R2RA1 check + final, R2RA2 check + final, R2R change_record + report + final"},
+  {"id": "U3_static_diff", "evidence": "setup_copies.py: R2 -> R2R diff: builder +2/-1 (one WS_TEXT clause), tool +29/-5, harness +147/-18, three templates identical; I read all three diffs whole; every hunk is C1, C2, C3, C4 or the disclosed T1 layer switch; installed SP/Rev/review still lane R0's 13 files (13/13 equal to BRIEF_R2R's pins)"},
+  {"id": "U4_expected_rows", "evidence": "boss_expected.py (my own, from the installed layer; no R2R code): 19,730 word rows (rp 9,897, sbl 9,833), only two *_keys fields on word rows (lexeme_keys 19,730, contested_keys 62, all sbl, each holding 2 keys); 938 lemma rows, no duplicate key; ten bodies equal R2RA1's and R2RA2's body_sha256; counts equal R2R's; 24 contested-only lemma rows with the same keys per part; keys without a lemma row 0; every word row in exactly one part; manifest G1 says lexeme_keys is empty and contested_keys holds both numbers"}
+ ],
+ "next_cursor": "wait for my harness run (background), then boss_post.py: harness result, mirror extracts against my bodies, second make, real-plan digest rebuild; then final_message.md and ruling_r2b2.json",
+ "pending_checks": ["harness 24/24 in my OUT", "mirror extract equality", "R2R real-plan digests rebuilt", "ruling"],
+ "status": "partial",
+ "accepted": false
+}

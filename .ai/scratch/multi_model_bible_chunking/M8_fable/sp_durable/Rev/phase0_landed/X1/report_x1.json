@@ -1,0 +1,373 @@
+{
+ "identity": {
+  "attempt_id": "rev_lexical_build_x1_a1",
+  "execution_id": "rev_lexical_build_x1_a1#e1",
+  "model": "claude-opus-5-5",
+  "role": "Opus bounded build lane X1 (OW-36 authority; checked by Fable under OW-42)"
+ },
+ "inputs_verified": {
+  "tier": "MEASURED",
+  "how": "Get-FileHash SHA256 on each exact path before use; the tool re-checks the receipt and every staged file it reads",
+  "brief": [
+   "BRIEF_X1.md",
+   "6cfdfc3ffd6f1b3dbc7d6a60a9f190169a676ef7a005812627a1a8bc3aacb58c",
+   "equal"
+  ],
+  "efficiency_contract": [
+   "REVIEWER_CONTINUATION_CONTRACT.v1.md",
+   "4577a87363a9dc378bf07d0055b85eac70a3139f9cec97f7bfb22cbdb9ab9d66",
+   "equal"
+  ],
+  "pinned_inputs_equal": [
+   "owner_words_2026-12-09.md",
+   "owner_decisions_2026-12-09.md",
+   "lexical_candidates.v1.json",
+   "STAGING_RECEIPT.v1.json",
+   "compare_rev_words.py",
+   "rev_alignment_check.v1.json",
+   "Rev_rp.txt",
+   "Rev_sbl.txt",
+   "TOOLKIT.md",
+   "rev_lib.py",
+   "ERROR_PATTERN_LEDGER.v1.md"
+  ],
+  "staged_files": "63 of 63 equal the receipt in size and raw sha256 (selftest check 1); candidates sha256 equals the receipt's candidates_sha256",
+  "authority": "ledger read at OW-36 (lines 3412-3434), OW-42 (3974-4012), OW-18 (1417-1467) only"
+ },
+ "products": [
+  {
+   "file": "rev_words.v1.jsonl",
+   "sha256": "003fe614d88b887b5218288c12ed48c019a8677f702d6cabca3507410dae85df",
+   "rows": 19730
+  },
+  {
+   "file": "rev_lemmas.v1.jsonl",
+   "sha256": "23347bcd688791ca498cdab05f7f87af00cc0932fa16aea68a59b1738134eda8",
+   "rows": 965
+  },
+  {
+   "file": "MANIFEST.v1.json",
+   "sha256": "0d336e0c25d6c1c5f1ed26cf5765f730b4a87e0af06faa821037694023d39761",
+   "rows": null
+  },
+  {
+   "file": "lexical_layer.py",
+   "sha256": "45d0d64da875631632c16315e28f72638d03ed4ff07ae2529eb8624456d8c4c8",
+   "rows": null
+  }
+ ],
+ "products_note": "OUT root holds the install image: lexical_layer.py and its products side by side (verse and lemma read products from the tool's folder by default). Final build bytes equal the selftest's build1 bytes (cmp, MEASURED). sha256 is of LF-only bytes.",
+ "selftest": {
+  "command_strict": "PYTHONUTF8=1 python -I -B -X utf8 lexical_layer.py --selftest --book Rev --home \"C:/wt/logos-t423-m8-fable/.ai/scratch/multi_model_bible_chunking/M8_fable/sp_durable/Rev/lexical\" --workdir selftest",
+  "result_strict": "FAIL",
+  "failed_checks_strict": [
+   "every set A parse code that occurs is decoded (TEGMC, or the declared suffix rule); a code is excused only when the caller names it with --accept-undecoded, and the verdict lists it"
+  ],
+  "command_declared": "PYTHONUTF8=1 python -I -B -X utf8 lexical_layer.py --selftest --book Rev --home \"C:/wt/logos-t423-m8-fable/.ai/scratch/multi_model_bible_chunking/M8_fable/sp_durable/Rev/lexical\" --workdir selftest --accept-undecoded HEB --accept-undecoded N-NPM-S",
+  "result_declared": "PASS",
+  "checks": [
+   [
+    "receipt self-digest and every staged file's size and raw sha256 equal the receipt",
+    "PASS"
+   ],
+   [
+    "candidates file sha256 equals the receipt's candidates_sha256",
+    "PASS"
+   ],
+   [
+    "rp witness sha256 equals the pinned value",
+    "PASS"
+   ],
+   [
+    "sbl witness sha256 equals the pinned value",
+    "PASS"
+   ],
+   [
+    "this tool's source holds no Greek or Hebrew code point",
+    "PASS"
+   ],
+   [
+    "two builds give identical bytes",
+    "PASS"
+   ],
+   [
+    "every product line is LF, UTF-8, and each jsonl line is one JSON value (splitlines agrees)",
+    "PASS"
+   ],
+   [
+    "products match their MANIFEST sha256",
+    "PASS"
+   ],
+   [
+    "rp: every staged token has exactly one row and each row's token equals the staged token at its index",
+    "PASS"
+   ],
+   [
+    "sbl: every staged token has exactly one row and each row's token equals the staged token at its index",
+    "PASS"
+   ],
+   [
+    "rp: every token with a Greek letter aligned (V1 under N1)",
+    "PASS"
+   ],
+   [
+    "sbl: every token with a Greek letter aligned (V1 under N1)",
+    "PASS"
+   ],
+   [
+    "re-measured alignment compared with the orchestrator's pinned measurement (difference = finding)",
+    "PASS"
+   ],
+   [
+    "every set A parse code that occurs is decoded (TEGMC, or the declared suffix rule); a code is excused only when the caller names it with --accept-undecoded, and the verdict lists it",
+    "FAIL"
+   ],
+   [
+    "every set B parse code that occurs is decoded (MORPHGNT_DECODE)",
+    "PASS"
+   ],
+   [
+    "every REPORTED word form and lemma in the words rows occurs in its named source",
+    "PASS"
+   ],
+   [
+    "every stored lexicon entry equals the source bytes at its offset and length, and its sha256 (no silent cut)",
+    "PASS"
+   ],
+   [
+    "every named Hebrew form is copied from the entry that names it",
+    "PASS"
+   ]
+  ],
+  "findings": [
+   {
+    "finding": "set A parse codes that no staged file decodes (TEGMC has no line for them and the suffix rule does not apply)",
+    "codes": [
+     "HEB",
+     "N-NPM-S"
+    ],
+    "tokens": 18,
+    "declared_by_caller_with_--accept-undecoded": []
+   }
+  ],
+  "result_files": {
+   "selftest_result_strict.json": "72f95185d69be4e8eaca1bd963a6b2eda2142a4cd65c8fd18c3f9eddf92ff88e",
+   "selftest/selftest_result.json (declared run)": "6dc05b020a810a696376e7c6a436434373a14d46b97fdc9ccd355e0d5fe8b5fe"
+  },
+  "alignment_vs_pinned": {
+   "pinned_file_sha256": "a5224a2a981988ba38302caa32d5b05f6269c0bb9ae22ad43667668cd5b9a37e",
+   "fields_compared": 21,
+   "differences": {}
+  }
+ },
+ "coverage": {
+  "tier": "MEASURED",
+  "words": {
+   "rp": {
+    "tokens": 9897,
+    "aligned": 9897,
+    "lemma": {
+     "REPORTED K_A_LEMMA_AS": 3,
+     "REPORTED K_A_LEMMA_TBESG": 9894
+    },
+    "strongs": {
+     "REPORTED K_A_STRONG": 9897
+    },
+    "parse_decoded": {
+     "REPORTED K_A_DECODE_TEGMC": 9875,
+     "REPORTED K_A_DECODE_TEGMC_SUFFIX": 4,
+     "UNRESOLVED": 18
+    }
+   },
+   "sbl": {
+    "tokens": 9833,
+    "aligned": 9833,
+    "lemma": {
+     "REPORTED": 9833
+    },
+    "strongs": {
+     "REPORTED K_B_STRONG_AS_LEMMA": 59,
+     "REPORTED K_B_STRONG_TBESG_FORM": 9689,
+     "UNRESOLVED": 85
+    },
+    "parse_decoded": {
+     "ASSUMED K_B_DECODE_TABLE": 9833
+    }
+   }
+  },
+  "lemmas": {
+   "rows": 965,
+   "strongs_rows": 932,
+   "unlinked_sbl_lemma_rows": 33,
+   "with_abbott_smith": 932,
+   "with_tbesg": 932,
+   "with_lsj": 932,
+   "hebrew_named_items": {
+    "RESOLVED K_HEB_FORM_AS_SAME_ROW": 1117,
+    "RESOLVED K_HEB_FORM_TBESH": 246,
+    "RESOLVED K_HEB_STRONG": 1431,
+    "UNRESOLVED -": 262
+   },
+   "hebrew_named_resolved": 2794,
+   "hebrew_named_unresolved": 262,
+   "hebrew_entries_distinct_keys": 949
+  },
+  "alignment": {
+   "rp": {
+    "verses_parsed": 404,
+    "verses_staged": 404,
+    "common": 404,
+    "tokens_parsed": 9897,
+    "tokens_staged": 9897,
+    "verses_equal": 404,
+    "verses_differ": 0,
+    "tokens_aligned": 9897,
+    "tokens_total": 9897
+   },
+   "sbl": {
+    "verses_parsed": 405,
+    "verses_staged": 405,
+    "common": 405,
+    "tokens_parsed": 9833,
+    "tokens_staged": 9833,
+    "verses_equal": 405,
+    "verses_differ": 0,
+    "tokens_aligned": 9833,
+    "tokens_total": 9833
+   }
+  },
+  "b_decode_corroboration": {
+   "verses_and_tokens_compared": [
+    142,
+    3159
+   ],
+   "per_element": {
+    "part_of_speech": {
+     "compared": 3159,
+     "equal": 3021,
+     "one_side_absent": 8,
+     "both_present_unequal": 130
+    },
+    "person": {
+     "compared": 430,
+     "equal": 359,
+     "one_side_absent": 71,
+     "both_present_unequal": 0
+    },
+    "tense": {
+     "compared": 508,
+     "equal": 501,
+     "one_side_absent": 7,
+     "both_present_unequal": 0
+    },
+    "voice": {
+     "compared": 508,
+     "equal": 496,
+     "one_side_absent": 7,
+     "both_present_unequal": 5
+    },
+    "mood": {
+     "compared": 508,
+     "equal": 501,
+     "one_side_absent": 7,
+     "both_present_unequal": 0
+    },
+    "case": {
+     "compared": 2019,
+     "equal": 1985,
+     "one_side_absent": 33,
+     "both_present_unequal": 1
+    },
+    "number": {
+     "compared": 2385,
+     "equal": 2344,
+     "one_side_absent": 40,
+     "both_present_unequal": 1
+    },
+    "gender": {
+     "compared": 1957,
+     "equal": 1920,
+     "one_side_absent": 33,
+     "both_present_unequal": 4
+    },
+    "degree": {
+     "compared": 19,
+     "equal": 2,
+     "one_side_absent": 17,
+     "both_present_unequal": 0
+    }
+   }
+  }
+ },
+ "unresolved": [
+  {
+   "what": "set A parse codes HEB and N-NPM-S (18 RP tokens: HEB at G0239 x4; HEB at G0281 x11; HEB at G3131 x1; N-NPM-S at G3175 x2)",
+   "why": "TEGMC has no full-code line for them and the declared suffix rule does not apply; no staged file decodes them. Strict selftest FAILS on this; the --accept-undecoded declaration is the caller's act"
+  },
+  {
+   "what": "Strong's number of 85 SBLGNT tokens (33 lemma rows of kind sbl_lemma_unlinked)",
+   "why": "the MorphGNT lemma equals no TBESG form of a single eStrong and no numbered Abbott-Smith lemma carrying a single number; these rows carry no TBESG/LSJ entry, Abbott-Smith only by unnumbered lemma"
+  },
+  {
+   "what": "262 named Hebrew items",
+   "why": "a form with no number: {'form_ambiguous': 88, 'keys_disagree': 5, 'form_matches_none': 169}; by naming source {'tbesg_meaning': 244, 'abbott_smith_heb': 11, 'abbott_smith_arc': 7}"
+  },
+  {
+   "what": "set B decode tier",
+   "why": "MorphGNT's code key is not staged; the decode table is the tool author's transcription, labelled ASSUMED (the brief names three tiers; ASSUMED is the true one, OW-18). Needs a Fable ruling or a staged key"
+  }
+ ],
+ "scope_limits": [
+  "No tagged Hebrew Old Testament text and no Septuagint text were downloaded: Old Testament usage reaches this layer only through the lexicons' own references (Abbott-Smith's LXX notes, TBESG's 'in LXX for' notes, LSJ and BDB citations), REPORTED, never measured.",
+  "Moulton-Milligan (papyri) was UNAVAILABLE (no open structured copy); period usage rests on LSJ (set D) alone.",
+  "Set B's parse codes are decoded by a table transcribed by the tool author (ASSUMED), not by a staged key; see b_decode.corroboration.",
+  "The New Testament concordance counts set A words by Strong's number and set B words by lemma linked by a declared key; set B words whose lemma no key links are counted only under their own unlinked lemma.",
+  "Book labels in the concordance are each set's own file-name labels (set A file stem; set B file name without '-morphgnt.txt'); the tool pairs no set A book with a set B book.",
+  "A lemma or Strong's number is filled only by the declared keys; where none applies the field is UNRESOLVED with the candidates the keys met.",
+  "Hebrew links follow only numbers and forms named by Abbott-Smith (foreign elements in Hebrew or Aramaic) and by TBESG (uStrong column, H-numbers and Hebrew-script words in the meaning column); TFLSJ is not searched for Hebrew.",
+  "Glosses and definitions are the lexicons' words (REPORTED); the layer writes no gloss of its own."
+ ],
+ "faithfulness_selfcheck": {
+  "tiers": "every word-row field is {value, tier, src, key}: MEASURED (alignment, counts, concordance), REPORTED (copied: edition word, Strong's, parse code, TEGMC decode, lemma, lexicon entries, glosses), UNRESOLVED (with why and candidates). One deviation: the set B decode is ASSUMED, disclosed in every such field, in the manifest and here. No INFERRED gloss is written; glosses are TBESG's gloss column.",
+  "no_typed_greek_or_hebrew": "selftest asserts the tool source holds no Greek or Hebrew code point; this report and final_message.md are asserted free of them by this generator; words are named by row id or Strong's number",
+  "no_silent_cuts": "every lexicon entry (Abbott-Smith, TBESG, TFLSJ, TBESH, LexicalIndex, BDB) is stored whole with byte offset, byte length and sha256; the selftest re-reads the source bytes at each offset and compares (all equal). Plain text is an added field; the lemma command labels any display shortening",
+  "declared_conversions": "to_plain() applies rules R1-R9 stated in MANIFEST conversion_rules; normalisation N1/T1/V1/NFC stated in MANIFEST normalisation (N1 identical to compare_rev_words.py)",
+  "scope_honesty": "MANIFEST scope_limits lists the absent Hebrew OT/LXX text, the unavailable Moulton-Milligan, the ASSUMED set B decode, the unpaired concordance labels and the Hebrew-link limits; licence notes carry the set B share-alike consequence as INFERRED",
+  "keys": "every filled lemma or Strong's number names its key (K_A_LEMMA_TBESG, K_A_LEMMA_AS, K_B_STRONG_TBESG_FORM, K_B_STRONG_AS_LEMMA); two Hebrew keys that disagree leave the item UNRESOLVED"
+ },
+ "other_findings": [
+  "python -I implies -E, so PYTHONUTF8=1 is ignored; runs used -X utf8 and the tool reconfigures stdout to UTF-8 itself",
+  "Rom's witness digests are None in the BOOKS table: the tool refuses --book Rom until the Romans orchestration pins them there (changing the tool digest); the receipt digest is a constant too, so a receipt re-version needs a tool update",
+  "products are large (words 16.3 MB, lemmas 29.2 MB); like the staged data they are probably not for commit (the orchestrator's call)",
+  "set B licence recorded as CC BY-SA 3.0: share-alike travels with fields carrying set B data (INFERRED; owner question, not legal advice)"
+ ],
+ "e19_selfreport": "No directory listing, glob, recursive search or existence test was run: Glob and Grep were not used; every Read named one exact file; shell commands named exact files (hash, cmp, wc, cp) inside OUT or pinned paths. Directories were created only inside OUT (mkdir, the tool's build/selftest output folders). One exact-path deletion of my own stale OUT subfolder (build_dev) was made. Nothing under SP\\Rom was opened.",
+ "authority_selfreport": "no git, no receipt, no registry or ledger write, no write outside OUT, no network fetch",
+ "retained_temporary_paths_in_OUT": [
+  "explore1.py",
+  "explore2.py",
+  "explore3.py",
+  "explore4.py",
+  "stats_x1.py",
+  "stats_x1.json",
+  "gen_report_x1.py",
+  "selftest/ (build1, build2, selftest_result.json)",
+  "selftest_result_strict.json",
+  "selftest_strict.out.txt",
+  "selftest_declared.out.txt",
+  "build_final.out.txt",
+  "lemma_602.out.txt",
+  "delta_01.json",
+  "delta_02.json"
+ ],
+ "final_message": {
+  "file": "final_message.md",
+  "sha256": "878daecd543aa3df459ab9c5fb2307068588342307daf881235f62ff5faf8a32",
+  "written_before_this_report": true
+ },
+ "tool_calls_used": {
+  "value": 52,
+  "tier": "TRANSCRIBED",
+  "how": "my own tally of tool calls in this session's context (no tool measures it), including this one; budget about 90"
+ }
+}

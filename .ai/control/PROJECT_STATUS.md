@@ -52,6 +52,8 @@
 
 > **M8 desktop lane, finished Romans in place of the lean one (T981, 2026-12-31):** 83 chunks (84 at the close, then four approved changes); no person has read them. The lean version is kept in sp_durable/Rom/lean_superseded/. The count of books doesn't change.
 
+> **M8 desktop lane, Revelation, part 1 of 2 (T978, 2026-12-31):** working records of Revelation published; the book is not counted as complete until the last part is merged.
+
 > **M8 lane B, Malachi closed (T861, 2026-12-14):** 9 chunks tile all 55 WEB verses; Opus writer, Sonnet full read (outline matched all 8 seams, no boundary change; 2 text fixes), Opus fix pass, Sonnet confirm;
 > disputes record (8 entries, checked by a fresh Sonnet reader); 22/22 gates lean gates. Lane B ends here (owner direction 2026-12-14: stop after Malachi).
 

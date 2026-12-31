@@ -1,0 +1,697 @@
+{
+ "schema": "m8_x1r2_revision_record.v1",
+ "attempt_id": "rev_lexical_revise_x1r2_a1",
+ "execution_id": "rev_lexical_revise_x1r2_a1#e1",
+ "ruling": {
+  "file": "ruling_x1rb.json",
+  "sha256": "6b9c4727e387c1b8fab195cc969111883929b8b306434a43d39d3b7f7160df3e",
+  "execution_id": "rev_lexical_boss_x1rb_a1#e1"
+ },
+ "tool": {
+  "file": "lexical_layer.py",
+  "sha256": "269d7aec2138c8338ea707d242423ff01149b898590b1ff91e852be5bb63ce52",
+  "revised_from": "1a33365c9c294e384ea4e6eb6626cbf281738002a0813dfaff2154b59205305c"
+ },
+ "tested_on": {
+  "products_dir": "products",
+  "tests_file": "tests_x1r2.json",
+  "tests_sha256": "f240c86ae87013b942518687fa8c2699c745b01b0ae369b4c6489b010bf35369"
+ },
+ "changes": [
+  {
+   "id": "S1",
+   "change_made": "New declared key K_HEB_USTRONG_TBESH (KEYS). Layer.__init__ builds tbesh_by_u: TBESH rows by uStrong cell with surrounding whitespace removed, case kept, in file order. heb_resolve: a named number with an upper-case letter suffix takes the rows whose uStrong cell equals it exactly (no case folding); the item's key K_HEB_STRONG becomes K_HEB_USTRONG_TBESH, tier REPORTED, status RESOLVED, src the entry naming it (as before). heb_entries stores every such row under hebrew.entries[<the named number>].tbesh with key K_HEB_USTRONG_TBESH, matched = the named number, tier REPORTED, src E:TBESH, and dstrong_id_equals_named. That boolean is carried as {value, tier MEASURED, how} so it states its own tier inside an entry object whose tier (REPORTED) belongs to the stored bytes (OW-18); the test reads .value.",
+   "where": [
+    {
+     "name": "KEYS",
+     "lines": "81-101",
+     "block": "K_HEB_USTRONG_TBESH at line 93"
+    },
+    {
+     "name": "Layer.__init__",
+     "lines": "386-446",
+     "block": "tbesh_by_u at line 407"
+    },
+    {
+     "name": "Layer.heb_resolve",
+     "lines": "674-694",
+     "block": "lines 676-679"
+    },
+    {
+     "name": "Layer.heb_entries",
+     "lines": "696-726",
+     "block": "lines 699-707"
+    },
+    {
+     "name": "PARENT",
+     "lines": "39-40"
+    },
+    {
+     "name": "ATTEMPT",
+     "lines": "38-38"
+    }
+   ],
+   "test": "named items with an upper-case lettered number: count, distinct, items storing rows, rows per item, rows in all, exactly one row with dstrong_id_equals_named true per item, X1's stored row among the stored rows, key/tier/status/src of items and rows, coverage by key",
+   "test_result": {
+    "items": 20,
+    "distinct": 19,
+    "items_storing_rows": 20,
+    "rows_per_item_sorted": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     2,
+     2,
+     2,
+     3,
+     3,
+     4,
+     4,
+     5,
+     6
+    ],
+    "rows_total": 43,
+    "items_with_exactly_one_dstrong_true": 20,
+    "items_key_tier_status_src_ok": 20,
+    "items_all_rows_keyed_matched_REPORTED_src_ustrong_equal": 20,
+    "x1_items_with_stored_row": 18,
+    "x1_row_among_stored": 18,
+    "coverage_RESOLVED_K_HEB_STRONG": 1411,
+    "coverage_RESOLVED_K_HEB_USTRONG_TBESH": 20,
+    "evidence_tier": "MEASURED"
+   },
+   "expected_by_x1rb": {
+    "items": 20,
+    "distinct": 19,
+    "items_storing_rows": 20,
+    "rows_per_item_sorted": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     2,
+     2,
+     2,
+     3,
+     3,
+     4,
+     4,
+     5,
+     6
+    ],
+    "rows_total": 43,
+    "items_with_exactly_one_dstrong_true": 20,
+    "x1_items_with_stored_row": 18,
+    "x1_row_among_stored": 18,
+    "coverage_RESOLVED_K_HEB_STRONG": 1411,
+    "coverage_RESOLVED_K_HEB_USTRONG_TBESH": 20
+   },
+   "equal_to_expected": true
+  },
+  {
+   "id": "S2",
+   "change_made": "The field letter_not_in_tbesh is removed from the tool (heb_resolve), so from the products and the manifest. no_tbesh_row is written only when no TBESH row is stored under any declared key (eStrong keys or K_HEB_USTRONG_TBESH). A lettered named number that matches neither an eStrong nor a uStrong cell gets letter_in_no_tbesh_estrong_or_ustrong true beside no_tbesh_row. The manifest lists every no_tbesh_row item and every flagged item (hebrew_bridge).",
+   "where": [
+    {
+     "name": "Layer.heb_resolve",
+     "lines": "674-694",
+     "block": "lines 690-692"
+    },
+    {
+     "name": "hebrew_bridge",
+     "lines": "1082-1109"
+    }
+   ],
+   "test": "occurrences of the string letter_not_in_tbesh in both products and the manifest; no_tbesh_row and new-flag counts; manifest case lists",
+   "test_result": {
+    "string_letter_not_in_tbesh": {
+     "rev_words.v1.jsonl": 0,
+     "rev_lemmas.v1.jsonl": 0,
+     "MANIFEST.v1.json": 0
+    },
+    "no_tbesh_row": 0,
+    "letter_in_no_tbesh_estrong_or_ustrong": 0,
+    "manifest_lists": [
+     0,
+     0
+    ],
+    "evidence_tier": "MEASURED"
+   },
+   "expected_by_x1rb": {
+    "string_letter_not_in_tbesh": 0,
+    "no_tbesh_row": "0 for Revelation, or each case listed in the manifest",
+    "letter_in_no_tbesh_estrong_or_ustrong": "0 for Revelation, or each case listed"
+   },
+   "equal_to_expected": true
+  },
+  {
+   "id": "S3",
+   "change_made": "heb_entries: every lexical_index element gains link {tier, key, xref_aug, aug_relation}. xref_aug copies by code the aug attribute (null where absent) of each xref of that LexicalIndex entry whose strong attribute, read as a decimal integer, equals the number (the same predicate as the existing join; LexicalIndex writes the attribute without leading zeros, MEASURED 9291 of 9291). Key with no letter: REPORTED, K_HEB_STRONG, 'key_has_no_letter'. Lettered key (either case): INFERRED, K_HEB_LEXINDEX_DIGITS, aug_relation same_letter / other_letter / no_aug (case-sensitive); index_entry and bdb objects carry key K_HEB_LEXINDEX_DIGITS and keep tier REPORTED for their own bytes. No entry dropped. New declared key K_HEB_LEXINDEX_DIGITS (KEYS).",
+   "where": [
+    {
+     "name": "Layer.heb_entries",
+     "lines": "696-726",
+     "block": "lines 712-725"
+    },
+    {
+     "name": "KEYS",
+     "lines": "81-101",
+     "block": "K_HEB_LEXINDEX_DIGITS at line 94"
+    }
+   ],
+   "test": "distinct (key, entry) pairs by case and aug_relation; elements under lettered keys per lemma row; elements without link; xref_aug re-derived independently with ElementTree from each stored index_entry text",
+   "test_result": {
+    "distinct_key_entry_pairs": {
+     "UPPER|none": 17,
+     "UPPER|other": 4,
+     "lower|other": 19,
+     "lower|same": 17
+    },
+    "per_lemma_row_elements": {
+     "UPPER|none": 18,
+     "UPPER|other": 4,
+     "lower|other": 20,
+     "lower|same": 18
+    },
+    "distinct_keys": {
+     "UPPER|none": 17,
+     "UPPER|other": 2,
+     "lower|other": 17,
+     "lower|same": 17
+    },
+    "elements_under_lettered_keys": 60,
+    "elements_total": 1595,
+    "elements_without_link": 0,
+    "xref_aug_differs_from_independent_ET_parse": 0,
+    "links_by_tier_key_relation": {
+     "INFERRED K_HEB_LEXINDEX_DIGITS no_aug": 18,
+     "INFERRED K_HEB_LEXINDEX_DIGITS other_letter": 24,
+     "INFERRED K_HEB_LEXINDEX_DIGITS same_letter": 18,
+     "REPORTED K_HEB_STRONG key_has_no_letter": 1535
+    },
+    "evidence_tier": "MEASURED"
+   },
+   "expected_by_x1rb": {
+    "distinct_key_entry_pairs": {
+     "UPPER|none": 17,
+     "UPPER|other": 4,
+     "lower|same": 17,
+     "lower|other": 19
+    },
+    "elements_under_lettered_keys": 60,
+    "elements_without_link": 0
+   },
+   "equal_to_expected": true
+  },
+  {
+   "id": "S4",
+   "change_made": "Manifest: K_HEB_STRONG text corrected (its LexicalIndex step belongs to it only for a number with no letter; a lower-case suffix keeps the eStrong lookup, an upper-case suffix takes K_HEB_USTRONG_TBESH); K_HEB_USTRONG_TBESH and K_HEB_LEXINDEX_DIGITS declared with their inputs; new section hebrew_bridge (MEASURED) with named items by status, tier and key, lexical_index links by tier, key and aug_relation (per lemma row element and distinct key-entry pairs), elements without link, the uStrong keys' row counts, and the S2 case lists; one scope limit added; built_by names the round-2 ruling (revision_ruling_round_2).",
+   "where": [
+    {
+     "name": "KEYS",
+     "lines": "81-101",
+     "block": "K_HEB_STRONG at line 92"
+    },
+    {
+     "name": "hebrew_bridge",
+     "lines": "1082-1109"
+    },
+    {
+     "name": "build",
+     "lines": "909-1050",
+     "block": "hebrew_bridge at line 1027; scope limit at line 1043; revision_ruling_round_2 at line 982"
+    },
+    {
+     "name": "RULING_2",
+     "lines": "42-42"
+    }
+   ],
+   "test": "manifest strings and counts",
+   "test_result": {
+    "K_HEB_STRONG_says_no_letter_only": true,
+    "K_HEB_USTRONG_TBESH_declared_with_inputs": true,
+    "K_HEB_LEXINDEX_DIGITS_declared_with_inputs": true,
+    "named_items_by_key": {
+     "RESOLVED INFERRED K_HEB_FORM_AS_SAME_ROW": 1117,
+     "RESOLVED INFERRED K_HEB_FORM_TBESH": 246,
+     "RESOLVED REPORTED K_HEB_STRONG": 1411,
+     "RESOLVED REPORTED K_HEB_USTRONG_TBESH": 20,
+     "UNRESOLVED UNRESOLVED -": 262
+    },
+    "scope_limit_present": 1,
+    "revision_ruling_round_2": {
+     "file": "ruling_x1rb.json",
+     "execution_id": "rev_lexical_boss_x1rb_a1#e1",
+     "changes": "S1-S8"
+    },
+    "evidence_tier": "MEASURED"
+   },
+   "expected_by_x1rb": {
+    "K_HEB_STRONG_corrected": true,
+    "two_keys_declared_with_inputs": true,
+    "counts_by_key_and_by_tier_aug_relation": true,
+    "scope_limit": 1
+   },
+   "equal_to_expected": true
+  },
+  {
+   "id": "S5",
+   "change_made": "cmd_lemma prints, for every LexicalIndex entry, a header line with its link tier, key, aug_relation and xref_aug, and the same link words on every BDB header line; every TBESH row stored by K_HEB_USTRONG_TBESH shows its key and dstrong_id_equals_named. TBESH rows stored by other keys print as before.",
+   "where": [
+    {
+     "name": "cmd_lemma",
+     "lines": "1173-1221",
+     "block": "lines 1212-1221"
+    }
+   ],
+   "test": "'lemma --book Rev G0125' (row holding upper-case key H4714G): INFERRED beside its LexicalIndex entry; no line naming that key gives K_HEB_STRONG",
+   "test_result": {
+    "row": "G0125",
+    "upper_keys": [
+     "H4714G"
+    ],
+    "exit": 0,
+    "output_lines": 50,
+    "lexicalindex_lines": 1,
+    "lexicalindex_lines_with_INFERRED": 1,
+    "bdb_lines": 1,
+    "bdb_lines_with_INFERRED": 1,
+    "lines_naming_upper_key_with_K_HEB_STRONG": 0,
+    "tbesh_lines": 5,
+    "tbesh_lines_with_key_and_dstrong": 5,
+    "sample_headers": [
+     "  [H4714G LexicalIndex: link INFERRED by K_HEB_LEXINDEX_DIGITS, aug_relation no_aug; entry bytes 868265+189 REPORTED E:LexicalIndex; xref_aug [None]",
+     "  [H4714G BDB id m.df.ab: link INFERRED by K_HEB_LEXINDEX_DIGITS, aug_relation no_aug; entry bytes 1506753+510 REPORTED E:BDB]",
+     "  [H4714G TBESH REPORTED key K_HEB_USTRONG_TBESH, dstrong_id_equals_named False [MEASURED]"
+    ],
+    "evidence_tier": "MEASURED"
+   },
+   "expected_by_x1rb": {
+    "INFERRED_beside_LexicalIndex": true,
+    "lines_giving_REPORTED_by_K_HEB_STRONG": 0
+   },
+   "equal_to_expected": true
+  },
+  {
+   "id": "S6",
+   "change_made": "selftest adds (a) no object field named letter_not_in_tbesh in either product or the manifest; (b) every lexical_index element has link, INFERRED by K_HEB_LEXINDEX_DIGITS under a lettered key (index_entry and bdb keyed so) and REPORTED by K_HEB_STRONG under a key with no letter; (c) every upper-case lettered named item stores at least one TBESH row or carries letter_in_no_tbesh_estrong_or_ustrong; (d) the R14 walk is unchanged and still runs.",
+   "where": [
+    {
+     "name": "selftest",
+     "lines": "1225-1438",
+     "block": "lines 1366-1396"
+    }
+   ],
+   "test": "strict and declared selftests",
+   "test_result": {
+    "strict": {
+     "result": "FAIL",
+     "checks": 28,
+     "failed": [
+      "every set A parse code that occurs is decoded (TEGMC, or the declared suffix rule); a code is excused only when the caller names it with --accept-undecoded, and the verdict lists it"
+     ]
+    },
+    "declared": {
+     "result": "PASS",
+     "checks": 28,
+     "failed": []
+    },
+    "new_checks_declared": [
+     {
+      "check": "no object field named letter_not_in_tbesh in either product or the manifest (S6a, S2)",
+      "result": "PASS",
+      "detail": {
+       "fields": 0
+      }
+     },
+     {
+      "check": "every lexical_index element has link; under a lettered key its tier is INFERRED by K_HEB_LEXINDEX_DIGITS (index_entry and bdb keyed so), under a key with no letter REPORTED by K_HEB_STRONG (S6b, S3)",
+      "result": "PASS",
+      "detail": {
+       "elements": 1595,
+       "without_link": 0,
+       "tier_or_key_wrong": 0
+      }
+     },
+     {
+      "check": "every upper-case lettered named item stores at least one TBESH row or carries letter_in_no_tbesh_estrong_or_ustrong (S6c, S1, S2)",
+      "result": "PASS",
+      "detail": {
+       "items": 20,
+       "bad": []
+      }
+     }
+    ],
+    "r14_walk_declared": [
+     {
+      "check": "every value-bearing object in both products carries a tier, and every REPORTED one a src (R14)",
+      "result": "PASS",
+      "detail": {
+       "objects": 152017,
+       "without_tier": 0,
+       "reported_without_src": 0,
+       "inferred_without_src": 0,
+       "entry_objects": 9153,
+       "entry_objects_with_tier": 9153
+      }
+     }
+    ],
+    "evidence_tier": "MEASURED"
+   },
+   "expected_by_x1rb": {
+    "strict": "FAIL on the undecoded-code check only",
+    "declared": "PASS"
+   },
+   "equal_to_expected": true
+  },
+  {
+   "id": "S7",
+   "change_made": "This new file (X1R's revision_record.json is not overwritten). It states that X1R's sentence about dStrong was wrong and lists every changed or added function, constant and import of both revisions, measured by an AST comparison (ast_diff.py), including those X1R left unlisted.",
+   "where": [
+    {
+     "name": "module docstring",
+     "lines": "2-33"
+    },
+    {
+     "name": "ATTEMPT",
+     "lines": "38-38"
+    },
+    {
+     "name": "PARENT",
+     "lines": "39-40"
+    },
+    {
+     "name": "RULING_2",
+     "lines": "42-42"
+    }
+   ],
+   "x1r_sentence_corrected": {
+    "x1r_sentence": "X1R revision_record.json found_not_fixed F1 says the 20 upper-case lettered numbers equal 'no TBESH eStrong ... or a TBESH dStrong'. The dStrong part was wrong.",
+    "x1rb_measurement": {
+     "tier": "REPORTED",
+     "src": "ruling_x1rb.json f1_f2.F1.measured and unit_01_f1_f2_aug.json",
+     "with_d_match": 20,
+     "items": 20,
+     "with_u_match": 20,
+     "u_rows_total": 43,
+     "with_e_exact": 0
+    },
+    "x1r2_measurement": {
+     "tier": "MEASURED",
+     "items_with_exactly_one_row_whose_dStrong_identifier_equals_the_number": 20,
+     "items": 20
+    },
+    "also_ruled_by_x1rb": "X1R's F2 sentence 'LexicalIndex has no letters' was also wrong: aug values a, b, c, d occur under these keys (ruling_x1rb.json f1_f2.F2.decision, REPORTED); S3's xref_aug now copies them."
+   },
+   "test": "AST comparison of top-level functions, methods, constants, imports and the module docstring: X1 -> X1R against X1R's own 'where' lists, and X1R -> X1R2",
+   "test_result": {
+    "tier": "MEASURED",
+    "x1_to_x1r": {
+     "changed": {
+      "ATTEMPT": "36-36",
+      "BOOKS": "50-63",
+      "CONVERSION": "123-133",
+      "Ctx.__init__": "215-234",
+      "Ctx.staged": "236-252",
+      "ENTRY_A": "189-189",
+      "KEYS": "77-95",
+      "Layer.__init__": "380-438",
+      "Layer.corroborate_b": "834-868",
+      "Layer.heb_entries": "682-693",
+      "Layer.heb_resolve": "666-680",
+      "Layer.hebrew_named": "629-655",
+      "Layer.lemma_rows": "717-832",
+      "Layer.word_row": "554-626",
+      "Layer.words": "487-540",
+      "NORMALISATION": "113-120",
+      "build": "876-1015",
+      "cmd_lemma": "1109-1149",
+      "cmd_verse": "1069-1107",
+      "coverage": "1017-1045",
+      "decode_B": "176-185",
+      "module docstring": "2-31",
+      "parse_A": "283-297",
+      "selftest": "1153-1335",
+      "tsv_entry": "350-355",
+      "xml_entry": "369-373"
+     },
+     "added": {
+      "ALT_A": "190-190",
+      "ASSUMED_B": "97-97",
+      "D1_ACCEPTED": "39-39",
+      "Layer.a_decoded": "542-552",
+      "Layer.tbesh_keys": "657-664",
+      "PARENT": "37-37",
+      "README_B": "45-45",
+      "RECEIPT_F_NAME": "43-43",
+      "RECEIPT_F_SHA256": "44-44",
+      "RULING": "38-38",
+      "import :difflib": "32",
+      "readme_b_table": "153-174"
+     },
+     "removed": [
+      "MG_POS",
+      "MG_SLOTS"
+     ],
+     "changed_or_added_not_listed_by_x1r": [
+      "ATTEMPT",
+      "PARENT",
+      "README_B",
+      "RECEIPT_F_NAME",
+      "RECEIPT_F_SHA256",
+      "RULING",
+      "coverage",
+      "import :difflib",
+      "module docstring"
+     ],
+     "listed_by_x1r_but_ast_equal": [
+      "Layer.lemma_for_strong"
+     ]
+    },
+    "x1r_to_x1r2": {
+     "changed": {
+      "ATTEMPT": "38-38",
+      "KEYS": "81-101",
+      "Layer.__init__": "386-446",
+      "Layer.heb_entries": "696-726",
+      "Layer.heb_resolve": "674-694",
+      "PARENT": "39-40",
+      "build": "909-1050",
+      "cmd_lemma": "1173-1221",
+      "module docstring": "2-33",
+      "selftest": "1225-1438"
+     },
+     "added": {
+      "RULING_2": "42-42",
+      "hebrew_bridge": "1082-1109"
+     },
+     "removed": []
+    },
+    "line_ranges": "of the revised tool (x1r_to_x1r2) and of X1R's tool (x1_to_x1r)",
+    "evidence_tier": "MEASURED"
+   },
+   "expected_by_x1rb": {
+    "x1r_unlisted": [
+     "coverage",
+     "ATTEMPT",
+     "PARENT",
+     "RULING",
+     "README_B",
+     "RECEIPT_F_NAME",
+     "RECEIPT_F_SHA256",
+     "import :difflib"
+    ],
+    "also": "MG_POS and MG_SLOTS removed; lemma_for_strong listed but AST-equal"
+   },
+   "equal_to_expected": false
+  },
+  {
+   "id": "S8",
+   "change_made": "No code change: invariance checked. The words product is byte-equal to X1R's; in the lemmas product the 938 keys are the same, in order, and every top-level field other than hebrew is byte-equal row by row; inside hebrew only the allowed differences occur. Two builds byte-equal; products re-pinned in the new manifest.",
+   "where": [],
+   "test": "byte and field comparison against the X1R products (tests_x1r2.py), and the build-twice comparison",
+   "test_result": {
+    "words_sha256": "18be8aac1fe8bb69cb71a9267acbd9c70b7de76cc86e81c7fe7843e2abc0301d",
+    "words_sha256_X1R": "18be8aac1fe8bb69cb71a9267acbd9c70b7de76cc86e81c7fe7843e2abc0301d",
+    "words_byte_equal": true,
+    "lemmas_rows": 938,
+    "lemmas_keys_same_in_order": true,
+    "rows_with_top_level_field_order_changed": 0,
+    "non_hebrew_fields_differing_rows": {},
+    "hebrew": {
+     "elements_compared": 1595,
+     "lettered_elements_relabelled": 60,
+     "tbesh_differs_upper": 20
+    },
+    "named_items_differing": 20,
+    "named_items_differing_all_upper": true,
+    "named_item_field_changes": {
+     "key: K_HEB_STRONG -> K_HEB_USTRONG_TBESH": 20,
+     "letter_not_in_tbesh: True -> None": 20,
+     "no_tbesh_row: True -> None": 20
+    },
+    "lemmas_sha256": "7fb2192df755201e0cc2af46210706f0c7ecbf4f1d4a6ce9ee8f6516257c34b9",
+    "manifest_sha256": "bf17db1af23317930aea56dc67125849ba8329dd992f75c35c133aa7f8aa94af",
+    "builds_byte_equal": {
+     "rev_words.v1.jsonl": true,
+     "rev_lemmas.v1.jsonl": true,
+     "MANIFEST.v1.json": true
+    },
+    "evidence_tier": "MEASURED"
+   },
+   "expected_by_x1rb": {
+    "words_sha256": "18be8aac1fe8bb69cb71a9267acbd9c70b7de76cc86e81c7fe7843e2abc0301d",
+    "lemma_keys": 938,
+    "non_hebrew_fields_byte_equal": true,
+    "hebrew_differences_only": "the 20 items of S1/S2 and their entries' tbesh lists; the link field of S3; the key relabel of index_entry and bdb objects under lettered keys",
+    "two_builds_byte_equal": true
+   },
+   "equal_to_expected": true
+  }
+ ],
+ "differences_from_expected": [
+  {
+   "id": "S7",
+   "x1rb": [
+    "coverage",
+    "ATTEMPT",
+    "PARENT",
+    "RULING",
+    "README_B",
+    "RECEIPT_F_NAME",
+    "RECEIPT_F_SHA256",
+    "import :difflib"
+   ],
+   "measured": [
+    "ATTEMPT",
+    "PARENT",
+    "README_B",
+    "RECEIPT_F_NAME",
+    "RECEIPT_F_SHA256",
+    "RULING",
+    "coverage",
+    "import :difflib",
+    "module docstring"
+   ],
+   "why": "the measured list holds the eight names X1RB gave and also ['module docstring']: X1R changed the module docstring (it names lane X1R) without listing it; a docstring is a string expression, which an AST comparison of functions and constants alone does not show. Every name X1RB gave is in the measured list."
+  }
+ ],
+ "not_made": [],
+ "found_not_fixed": [
+  {
+   "id": "N1",
+   "finding": "The manifest's tiers.INFERRED text lists the INFERRED links ('every Strong's number on an SBLGNT word, the set A suffix-rule decode, Hebrew links by a form key') and does not name the LexicalIndex and BDB link under a lettered key (K_HEB_LEXINDEX_DIGITS, 60 elements in Revelation). The key's own text, the K_HEB_STRONG text and the new scope limit state that tier. The forms keys' texts still say a found number 'is then followed as K_HEB_STRONG'; under a lettered number that step's LexicalIndex part is K_HEB_LEXINDEX_DIGITS (said in the K_HEB_STRONG text).",
+   "evidence": "manifest tiers.INFERRED and keys strings (MEASURED by reading the built manifest); S4 orders only the K_HEB_STRONG text",
+   "tier": "MEASURED",
+   "not_fixed_because": "not ordered by S4 (wording; OW-40 routes it to fable_end_review)"
+  },
+  {
+   "id": "N2",
+   "finding": "Latent cases with 0 occurrences in Revelation: (i) an upper-case lettered named number with no uStrong match but a LexicalIndex entry would be RESOLVED, REPORTED by K_HEB_USTRONG_TBESH while its only stored link is the digits-only INFERRED one (the F2 class); (ii) a lower-case lettered named number with no eStrong match but a uStrong match would store no row and get no S2 flag (the flag requires matching neither column); (iii) an upper-case lettered item that is UNRESOLVED carries neither a row nor the flag, so selftest S6c would FAIL (fail closed); (iv) a form key reaching an upper-case lettered number would keep its form key at INFERRED and take the uStrong rows under that number's entries.",
+   "evidence": "explore1.py (MEASURED): 20 of 20 upper-case items store rows; 0 form-key items with an upper-case letter; 0 lower-case lettered items without an eStrong row. Romans: unmeasured (SP/Rom never opened).",
+   "tier": "MEASURED for Revelation; INFERRED from code for the latent behaviour",
+   "not_fixed_because": "no change in S1-S8 orders a behaviour for these cases; the Romans build must measure them before relying on the Hebrew bridge"
+  }
+ ],
+ "unchanged_fields_check": {
+  "tier": "MEASURED",
+  "how": "tests_x1r2.py: every row matched by id (words) or key (lemmas); each top-level field compared as compact JSON in stored key order",
+  "vs_X1R_S8": {
+   "words_byte_equal": true,
+   "words_sha256": "18be8aac1fe8bb69cb71a9267acbd9c70b7de76cc86e81c7fe7843e2abc0301d",
+   "words_sha256_X1R": "18be8aac1fe8bb69cb71a9267acbd9c70b7de76cc86e81c7fe7843e2abc0301d",
+   "lemmas_keys_same_in_order": true,
+   "non_hebrew_fields_differing_rows": {},
+   "hebrew": {
+    "elements_compared": 1595,
+    "lettered_elements_relabelled": 60,
+    "tbesh_differs_upper": 20
+   },
+   "named_items_differing": 20,
+   "named_item_field_changes": {
+    "key: K_HEB_STRONG -> K_HEB_USTRONG_TBESH": 20,
+    "letter_not_in_tbesh: True -> None": 20,
+    "no_tbesh_row: True -> None": 20
+   }
+  },
+  "vs_X1": {
+   "words": {
+    "rows": 19730,
+    "rows_not_in_X1": 0,
+    "fields_differing_rows": {
+     "rp.parse_decoded": 22,
+     "sbl.lexeme_keys": 145,
+     "sbl.parse_decoded": 9833,
+     "sbl.strongs": 9833
+    },
+    "fields_added_rows": {
+     "rp.alternative_parses": 1,
+     "rp.twin": 9897,
+     "sbl.contested_keys": 62,
+     "sbl.twin": 9833
+    },
+    "fields_byte_equal_in_every_row": [
+     "rp.aligned",
+     "rp.edition_word",
+     "rp.id",
+     "rp.index",
+     "rp.lemma",
+     "rp.lexeme_keys",
+     "rp.parse_code",
+     "rp.ref",
+     "rp.strongs",
+     "rp.token",
+     "rp.witness",
+     "sbl.aligned",
+     "sbl.edition_word",
+     "sbl.id",
+     "sbl.index",
+     "sbl.lemma",
+     "sbl.parse_code",
+     "sbl.ref",
+     "sbl.token",
+     "sbl.witness"
+    ]
+   },
+   "lemmas": {
+    "rows": 938,
+    "x1_rows": 965,
+    "rows_not_in_X1": 0,
+    "fields_differing_rows": {
+     "book_occurrences": 938,
+     "hebrew": 774,
+     "lexicon": 932,
+     "nt_occurrences": 938,
+     "sbl_lemmas": 37
+    },
+    "fields_added_rows": {
+     "see_also": 938
+    },
+    "fields_byte_equal_in_every_row": [
+     "headwords",
+     "key",
+     "kind",
+     "lexicon_unresolved_abbott_smith",
+     "lexicon_unresolved_lsj",
+     "lexicon_unresolved_tbesg"
+    ]
+   }
+  },
+  "reading": "Against X1, the fields round 1 (R1-R16) touched differ exactly as X1R recorded (words: rp.parse_decoded 22, sbl.lexeme_keys 145, sbl.parse_decoded 9833, sbl.strongs 9833; lemmas: book_occurrences, hebrew, lexicon, nt_occurrences, sbl_lemmas); round 2 adds no difference outside hebrew."
+ }
+}

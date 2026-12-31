@@ -1,0 +1,414 @@
+{
+ "schema": "m8_change_record.v1",
+ "attempt_id": "rev_review_tooling_r2_a1",
+ "execution_id": "rev_review_tooling_r2_a1#e1",
+ "changes": [
+  {
+   "id": "C1",
+   "file": "review/make_part_extract.py",
+   "what": "witness check (R1's open gap): every digest the manifest gives a Rev witness file (witnesses.<w>.sha256_raw or sha256, and book_table.books.Rev.witness_sha256.<w>) is compared with the raw bytes of that file, read from the plan's folder (SP/Rev); an absent witness, a name that is not a bare file name, a manifest digest with no file, or a digest that differs is REFUSED; the header lists the witness files in sources and gains witness_check (MEASURED)",
+   "why": "BRIEF_R2 item 1; OW-47 rule 4 (owner's choice 'Full inputs + extract (Recommended)'); OW-47 rule 5 (R1's tool reused)",
+   "test": [
+    "A16_extract_refusals",
+    "A15_extract_determinism",
+    "A17_extract_lanes"
+   ],
+   "result": [
+    "GREEN",
+    "GREEN",
+    "GREEN"
+   ]
+  },
+  {
+   "id": "C2",
+   "file": "review/make_part_extract.py",
+   "what": "LayerAbsent, a subclass of Refused, raised only when the layer manifest is absent, so the builder can tell 'layer not installed' (L1F works without it) from every other refusal (always refused); the CLI still prints REFUSED",
+   "why": "BRIEF_R2 item 2; OW-47 rule 4 (owner's choice 'Full inputs + extract (Recommended)') (L1F while the layer is not installed)",
+   "test": [
+    "A16_extract_refusals",
+    "A18_l1f_layer",
+    "A17_extract_lanes"
+   ],
+   "result": [
+    "GREEN",
+    "GREEN",
+    "GREEN"
+   ]
+  },
+  {
+   "id": "C3",
+   "file": "review/make_part_extract.py",
+   "what": "docstring: R1's OW-46 narrowed-input sentence replaced by the OW-47 statement (full input set plus the extract: L2, PB, PB2, and L1F once installed); refusal list and usage line updated; extract_bytes gains witness_dir (default: the plan's folder). Every other line of R1's tool is byte-unchanged, and its spec items (layer and manifest refusals, product digests, CR refusal, byte-copied word and lemma rows, deterministic LF output, create-only write) were reviewed and kept",
+   "why": "OW-47 rule 4 supersedes OW-46 rule 1 for Revelation",
+   "test": [
+    "A15_extract_determinism"
+   ],
+   "result": [
+    "GREEN"
+   ]
+  },
+  {
+   "id": "C4",
+   "file": "review/build_review_launch.py",
+   "what": "word_study(): L2, PB and PB2 (required) and L1F (when installed) re-make the part's extract in memory with make_part_extract.py loaded by exact path from beside the builder, from SP/Rev/lexical, and are REFUSED unless the layer is installed and SP/Rev/review/extracts/<PART>_word_study.v1.jsonl holds exactly those bytes; it is then pinned in PINNED INPUTS (path, sha256, use line) and described in the {{WORD_STUDY}} paragraph; L1F without the layer gets the one not-installed line; the dry-run and write reports gain word_study_extract",
+   "why": "BRIEF_R2 item 2; OW-47 rule 4 (owner's choice 'Full inputs + extract (Recommended)')",
+   "test": [
+    "A17_extract_lanes",
+    "A18_l1f_layer",
+    "A20_extract_briefs",
+    "A1_render_all"
+   ],
+   "result": [
+    "GREEN",
+    "GREEN",
+    "GREEN",
+    "GREEN"
+   ]
+  },
+  {
+   "id": "C5",
+   "file": "review/build_review_launch.py",
+   "what": "the L1, L1F, L2, PB and PB2 templates must carry {{WORD_STUDY}} exactly once, else REFUSED (fail closed: a template cannot silently drop the extract)",
+   "why": "BRIEF_R2 item 3; OW-47 rule 4 (owner's choice 'Full inputs + extract (Recommended)')",
+   "test": [
+    "A18_l1f_layer"
+   ],
+   "result": [
+    "GREEN"
+   ]
+  },
+  {
+   "id": "C6",
+   "file": "review/build_review_launch.py",
+   "what": "module docstring paragraph for OW-47 rule 4 and `import importlib.util`; nothing else outside main changed (AST-checked)",
+   "why": "BRIEF_R2 item 2; OW-47 rule 4 (owner's choice 'Full inputs + extract (Recommended)')",
+   "test": [
+    "A21_unchanged_core"
+   ],
+   "result": [
+    "GREEN"
+   ]
+  },
+  {
+   "id": "C7",
+   "file": "review/BRIEF_L1.template.md",
+   "what": "{{WORD_STUDY}} placed at the start of the '## The rows, your part and its edges' line (after {{PINS}} and its blank line), so L1's empty fill leaves lane R0's bytes and L1F's fill is a paragraph inside PINNED INPUTS",
+   "why": "BRIEF_R2 item 3; OW-47 rule 4 (owner's choice 'Full inputs + extract (Recommended)') (L1F shares L1's template)",
+   "test": [
+    "A19_unchanged_briefs",
+    "A18_l1f_layer",
+    "A20_extract_briefs"
+   ],
+   "result": [
+    "GREEN",
+    "GREEN",
+    "GREEN"
+   ]
+  },
+  {
+   "id": "C8",
+   "file": "review/BRIEF_L2.template.md",
+   "what": "the same placeholder; step 7's 'A grammatical label is INFERRED (no morphology layer is staged)' replaced by: a grammatical label or lexicon sense copied from the part's word-study extract keeps the tier and the source its row gives it (OW-18); a label of the lane's own is INFERRED (R1's wording reused, lexicon sense added). Nothing else taken from R1's templates",
+   "why": "BRIEF_R2 item 3; OW-47 rule 4 (owner's choice 'Full inputs + extract (Recommended)'); OW-18",
+   "test": [
+    "A20_extract_briefs",
+    "A17_extract_lanes"
+   ],
+   "result": [
+    "GREEN",
+    "GREEN"
+   ]
+  },
+  {
+   "id": "C9",
+   "file": "review/BRIEF_PB.template.md",
+   "what": "{{WORD_STUDY}} at the start of the '## Your round' line, after {{PINS}}",
+   "why": "BRIEF_R2 item 3; OW-47 rule 4 (owner's choice 'Full inputs + extract (Recommended)') (PB and PB2 pin the extract)",
+   "test": [
+    "A17_extract_lanes",
+    "A20_extract_briefs"
+   ],
+   "result": [
+    "GREEN",
+    "GREEN"
+   ]
+  },
+  {
+   "id": "C10",
+   "file": "review/_test_review_tooling_rev.py",
+   "what": "--baseline DIR (lane R0's installed tooling, digest-pinned: the unchanged files and the byte-identity reference); the changed files from its own folder; in the mirror: X1R's revised products as the stand-in layer (pinned), the staged witnesses Rev_rp.txt and Rev_sbl.txt (pinned) in place of one-line synthetic stand-ins, the ten extracts, and the ten landed rows files (pinned) for A22; arms A15-A22 added; the 14 existing arms' assertions untouched",
+   "why": "BRIEF_R2 item 4",
+   "test": [
+    "all 22 arms"
+   ],
+   "result": "22/22 GREEN"
+  },
+  {
+   "id": "C11",
+   "file": "review/harness_result.json",
+   "what": "regenerated by the harness run on OUT copies",
+   "why": "BRIEF_R2 item 4",
+   "test": [
+    "all 22 arms"
+   ],
+   "result": "all_ok=True"
+  }
+ ],
+ "unchanged_guarantees": [
+  {
+   "item": "L1, L3, FIXUP and RC briefs byte-identical to the installed builder's, every part",
+   "how": "A19: 43 dry-run renders (L1 W1-W10 with and without the layer, L3 ALL/A/B, FIXUP W1-W10, RC W1-W10) equal lane R0's builder's rendered_sha256 on its own templates in the same mirror state; A22 repeats L1 and L3 with the ten landed rows",
+   "result": [
+    "GREEN",
+    "GREEN"
+   ]
+  },
+  {
+   "item": "every other pin of L2, L1F, PB and PB2",
+   "how": "A17/A18/A21: dry-run reports equal lane R0's in every field but the pin count (+1) and the extract entry; A20: each written brief, less the extract's pin row, use line and paragraph, equals lane R0's builder's render of the same template less {{WORD_STUDY}}",
+   "result": [
+    "GREEN",
+    "GREEN",
+    "GREEN",
+    "GREEN"
+   ]
+  },
+  {
+   "item": "every lane's model and model line",
+   "how": "A21: LENS_MODEL, ROLE, MODEL_LINE and LINE_NAME AST-equal to lane R0's; 83 dry-run reports (all eight lanes) carry R0's model and model_line; A6 still refuses Opus in PB",
+   "result": [
+    "GREEN",
+    "GREEN"
+   ]
+  },
+  {
+   "item": "the per-part boss",
+   "how": "PB and PB2 still take --part only; PB reports (lens_inputs per part, W7 with L1F) equal R0's on W1-W10 (A21); A1 pb7 = [L1, L1F, L2]",
+   "result": [
+    "GREEN",
+    "GREEN"
+   ]
+  },
+  {
+   "item": "the blindness lists",
+   "how": "forbidden() AST-equal to lane R0's (A21, whose fail fixture drops CYCLE_STATE and is caught); A5 still refuses a brief naming lens_L2_W4.json",
+   "result": [
+    "GREEN",
+    "GREEN"
+   ]
+  },
+  {
+   "item": "the exact OW-36 check",
+   "how": "the six-name MESSAGE guard statement AST-equal (A21); A3 refuses the damaged list; every A20 written message says MATCH to the shared launch check",
+   "result": [
+    "GREEN",
+    "GREEN",
+    "GREEN"
+   ]
+  },
+  {
+   "item": "E-65",
+   "how": "OTHER_BOOK and the scan code AST-equal (main only gained extract lines, A21); A4 still refuses a prose Daniel line; reports' other_book_names_inside_verbatim_blocks equal R0's",
+   "result": [
+    "GREEN",
+    "GREEN"
+   ]
+  },
+  {
+   "item": "the seam-row checks",
+   "how": "seam_context() AST-equal (A21); A2 still refuses W5 opening at 8:7; with the landed rows the W4/W5 briefs carry the rows whose line digests ruling R0B P11 names (A22)",
+   "result": [
+    "GREEN",
+    "GREEN",
+    "GREEN"
+   ]
+  },
+  {
+   "item": "the 14 existing arms",
+   "how": "kept, assertions unchanged; only the mirror changed (stand-in layer, extracts, staged witnesses in place of one-line stand-ins, unchanged files from --baseline)",
+   "result": [
+    "GREEN",
+    "GREEN",
+    "GREEN",
+    "GREEN",
+    "GREEN",
+    "GREEN",
+    "GREEN",
+    "GREEN",
+    "GREEN",
+    "GREEN",
+    "GREEN",
+    "GREEN",
+    "GREEN",
+    "GREEN"
+   ]
+  },
+  {
+   "item": "apply_part_ruling.py, install_review_output.py, append_review_launch_row.py, append_review_landing_row.py and the L3, FIXUP and RC templates",
+   "how": "not changed and not in OUT/review; the harness copies them from --baseline at lane R0's installed digests",
+   "result": "unchanged"
+  }
+ ],
+ "diff_line_counts_vs_installed": {
+  "build_review_launch.py": {
+   "added": 72,
+   "removed": 0
+  },
+  "_test_review_tooling_rev.py": {
+   "added": 511,
+   "removed": 8
+  },
+  "BRIEF_L1.template.md": {
+   "added": 1,
+   "removed": 1
+  },
+  "BRIEF_L2.template.md": {
+   "added": 2,
+   "removed": 2
+  },
+  "BRIEF_PB.template.md": {
+   "added": 1,
+   "removed": 1
+  },
+  "make_part_extract.py (vs R1's landed copy)": {
+   "added": 66,
+   "removed": 16
+  }
+ },
+ "extract_size": {
+  "tier": "MEASURED",
+  "how": "the harness's build_mirror over the ten extracts the mirror's make_part_extract.py made from the stand-in layer (lane X1R's revised products) and the mirror plan (the pinned plan's parts)",
+  "per_part": {
+   "W1": {
+    "bytes": 10791746,
+    "sha256": "70a8ac671f1af028c861ae0e62d48e8ec497414af1d77059ae6c55a09d61b280",
+    "header_bytes": 2261,
+    "word_rows": 945,
+    "word_bytes": 895022,
+    "lemma_rows": 168,
+    "lemma_bytes": 9894463,
+    "keys_without_lemma_row": 0
+   },
+   "W2": {
+    "bytes": 16994713,
+    "sha256": "302b5af101c245ffcbda692e363b45373d2184fa2702ab05a5b3205108c3a5dd",
+    "header_bytes": 2264,
+    "word_rows": 2313,
+    "word_bytes": 2204806,
+    "lemma_rows": 283,
+    "lemma_bytes": 14787643,
+    "keys_without_lemma_row": 0
+   },
+   "W3": {
+    "bytes": 11145876,
+    "sha256": "6600c3b115850167058c58b760c7a3972ec10d173f9be3864f9fa985de004808",
+    "header_bytes": 2264,
+    "word_rows": 1269,
+    "word_bytes": 1204132,
+    "lemma_rows": 176,
+    "lemma_bytes": 9939480,
+    "keys_without_lemma_row": 0
+   },
+   "W4": {
+    "bytes": 13785935,
+    "sha256": "932d888d5583814401318ddf56cb8eb67fcca76c1d2e38b6d537b105c8677718",
+    "header_bytes": 2263,
+    "word_rows": 1843,
+    "word_bytes": 1751578,
+    "lemma_rows": 245,
+    "lemma_bytes": 12032094,
+    "keys_without_lemma_row": 0
+   },
+   "W5": {
+    "bytes": 17697673,
+    "sha256": "0e46cfc9953cd6f15995e478bc359547cad9d9f70113e5e300e17d8a8218ecf9",
+    "header_bytes": 2265,
+    "word_rows": 2679,
+    "word_bytes": 2548100,
+    "lemma_rows": 313,
+    "lemma_bytes": 15147308,
+    "keys_without_lemma_row": 0
+   },
+   "W6": {
+    "bytes": 16336443,
+    "sha256": "93220abd0582d114efbf279db0bfa0245bb77d91f662f3aeb10178ac23d223ad",
+    "header_bytes": 2267,
+    "word_rows": 2072,
+    "word_bytes": 1979287,
+    "lemma_rows": 259,
+    "lemma_bytes": 14354889,
+    "keys_without_lemma_row": 0
+   },
+   "W7": {
+    "bytes": 16963712,
+    "sha256": "b089ae663e9b7e22c5af4e19394836fe0c0e92219dd1677ad2dfde8c63a1a98a",
+    "header_bytes": 2266,
+    "word_rows": 2481,
+    "word_bytes": 2371327,
+    "lemma_rows": 289,
+    "lemma_bytes": 14590119,
+    "keys_without_lemma_row": 0
+   },
+   "W8": {
+    "bytes": 16920819,
+    "sha256": "12b463f27f180e920a432a748a47fdc3cc4513f724f6eaf475faffd0437fc563",
+    "header_bytes": 2266,
+    "word_rows": 2609,
+    "word_bytes": 2488703,
+    "lemma_rows": 313,
+    "lemma_bytes": 14429850,
+    "keys_without_lemma_row": 0
+   },
+   "W9": {
+    "bytes": 15227030,
+    "sha256": "1bdae1bd73a538c02bfced98f6f59af3d0b5a80bd48703a99c0aef4266a9f991",
+    "header_bytes": 2266,
+    "word_rows": 1798,
+    "word_bytes": 1715348,
+    "lemma_rows": 244,
+    "lemma_bytes": 13509416,
+    "keys_without_lemma_row": 0
+   },
+   "W10": {
+    "bytes": 14104069,
+    "sha256": "799888ccd7dc1921cc84e2ebdfad638d1754a3c26ad348a042a797ac0ff25861",
+    "header_bytes": 2267,
+    "word_rows": 1721,
+    "word_bytes": 1646398,
+    "lemma_rows": 249,
+    "lemma_bytes": 12455404,
+    "keys_without_lemma_row": 0
+   }
+  },
+  "total_bytes": 149968016
+ },
+ "coverage": {
+  "tier": "MEASURED",
+  "how": "the harness's own reading of the stand-in layer's word rows against the plan's ten part ranges",
+  "layer_word_rows": 19730,
+  "sum_extract_word_rows": 19730,
+  "rows_in_no_part": {},
+  "rows_in_two_parts": 0
+ },
+ "measured_controls": [
+  {
+   "what": "the shared _brief_pin_check.py on copies of the mirror's written BRIEF_L2_W6.md: the same bytes under a fixture name give MATCH; the extract's digest replaced by 64 zeros gives DRIFT whose entry names Rev\\review\\extracts\\W6_word_study.v1.jsonl, pinned 0*64, on disk its digest",
+   "tier": "MEASURED",
+   "how": "a one-off script after harness run 2, then built into arm A20 for run 3"
+  }
+ ],
+ "harness_runs": [
+  {
+   "run": 1,
+   "result": "crashed before A17: TypeError, the new helper r0() was shadowed by A12's local variable r0 in main; renamed r0_builder; no arm result was used"
+  },
+  {
+   "run": 2,
+   "result": "22/22 GREEN, 328 s"
+  },
+  {
+   "run": 3,
+   "result": "after A20 was tightened (DRIFT must name the extract; same-bytes control MATCH): all_ok=True, the result of record"
+  }
+ ]
+}
