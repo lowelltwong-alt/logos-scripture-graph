@@ -1,0 +1,33 @@
+id: T982
+phase: phase_4
+title: M8 desktop lane - refresh the Bible chunking campaign page
+mode: build
+status: complete_pending_merge
+owner: claude
+branch: claude/t982-m8-readme-refresh
+base_ref: origin/main
+summary: The campaign page on main still shows 29 of 66 books. This change rewrites it and its generator script, so it shows all 66 books and 5,929 candidate passages as they are on main. The owner approved refreshing the page once. No book, passage or receipt changes.
+scope:
+  allowed_paths:
+  - .ai/control/PROJECT_STATUS.md
+  - .ai/control/handoff_ledger.jsonl
+  - .ai/control/roadmap_events.jsonl
+  - .ai/handoffs/T982/handoff.md
+  - .ai/tasks/T982.task.yaml
+  - ROADMAP_STATE.yaml
+  - docs/bible-chunking-campaign/README.md
+  - docs/bible-chunking-campaign/refresh_campaign_status.py
+  forbidden_paths:
+  - .ai/control/MASTER_CONTEXT.md
+  - data/raw/
+  - .ai/scratch/
+  - .github/
+acceptance_criteria:
+- The generated block shows 66 of 66 books closed and no consistency warning.
+- Running the script again leaves the page unchanged.
+- Every file the page links to exists on main.
+- The page says the work is unfinished and that no human expert has reviewed the text.
+- No file under .ai/scratch/ changes.
+required_handoff: .ai/handoffs/T982/handoff.md
+created_at: '2026-12-31'
+updated_at: '2026-12-31'
