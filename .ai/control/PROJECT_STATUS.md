@@ -35,6 +35,8 @@
 > NAS, trustworthiness and church-fathers lists plus the T960 and T981 catalogs, with 109 new gaps
 > and 28 image/text pairs. Pointers only. README holds the goal and rules; Codex and Grok prompts sit beside it.
 
+> **M8 repair after the language review (T980, 2026-12-31):** 32 published books changed: 353 passages retired, 246 new, 141 other text changes, owner-approved 2026-12-30. Written by one model and read by a second; no person has read the rows. Record and crosswalk: `.ai/scratch/multi_model_bible_chunking/M8_fable/sp_durable/campaign/language_review_2026-12/`.
+
 > **M8 batch audit 2 (T862, 2026-12-14):** 22 lean books closed since audit 1; 182 rows sampled by judges independent of writer and reviewer;
 > 0 boundary defects; one continuation flag applied (Col 1:14/1:15, span kept).
 
