@@ -21,7 +21,7 @@ Three older review lists still marked 191 notes on Proverbs and Isaiah as open. 
 
 ## Still open
 
-- The same three lists also set aside 495 lower-severity findings (267 in the five-book list, 178 for Isaiah, 50 for Proverbs; the five-book list also covers Job, Psalms, Ecclesiastes and Song of Songs). They were not read for this change and stay open.
+- The same three lists also set aside 495 lower-severity findings (267 in the five-book list, 178 for Isaiah, 50 for Proverbs; the five-book list also covers Job, Psalms, Ecclesiastes and Song of Songs). They were not read for this change. They were read later: see `../lower_severity_findings_2027-01/`.
 - Proverbs 19:6-7 (one passage or two) and Isaiah 33 (one passage or more) were researched separately. The owner decided on 2027-01-01 to keep each as one passage; see `evidence_prov19_isa33.md`. The notes in `closing_record.json` are left as they were written.
 - The new passage has been read by one reader only. Two readers who work apart are still to come.
 - All readers were models from one company. No human expert has reviewed the text.

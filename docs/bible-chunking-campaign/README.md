@@ -3,8 +3,8 @@
 > **Status: all 66 books are chunked and closed. This is still unfinished
 > research and testing, not the final product.** No human expert has reviewed the
 > text of these records. Nothing here is ratified, canonical, or theologically
-> authoritative. Follow-up corrections were made on 2026-12-31, but some records
-> can still have mistakes.
+> authoritative. Follow-up corrections were made on 2026-12-31 and 2027-01-01, but
+> some records can still have mistakes.
 
 ## What this is
 
@@ -246,8 +246,8 @@ UNAVAILABLE is a value, not a blank. Corroboration does not upgrade a tier.
   boundary. `review_status: candidate_review_complete` means the campaign's own
   review finished its pass. All rows of Mark still say `pending`, although Mark
   was closed by the lean process (`receipts/Mark_lean_close.json`).
-- **Not finished.** Follow-up corrections were made on 2026-12-31 (T983, T985).
-  Do not assume any record is free of errors.
+- **Not finished.** Follow-up corrections were made on 2026-12-31 and
+  2027-01-01 (T983, T985, T987). Do not assume any record is free of errors.
 - **Not independent of itself.** All M8 sub-agents are Anthropic-family models.
   Agreement inside M8 is corroboration, never cross-provider evidence
   (`model_manifest.yaml`).
@@ -262,7 +262,15 @@ UNAVAILABLE is a value, not a blank. Corroboration does not upgrade a tier.
   Corinthians and Revelation record a transcript audit as owed and not met
   (field `transcript_audit`).
 - **Changes after close.** Passages added by later repairs did not all get new
-  review packets (`receipts/language_review_repair_2026-12-30.json`).
+  review packets. The newest receipt that names a book gives its current rows
+  file: `receipts/language_review_repair_2026-12-30.json`,
+  `receipts/language_review_repair_2026-12-31.json`,
+  `receipts/old_review_notes_2026-12-31.json`,
+  `receipts/prov19_isa33_decision_2027-01-01.json` and
+  `receipts/lower_severity_findings_2027-01-01.json`.
+- **A field that misleads.** `strong_or_hebrew_tags_used` says `false` in about
+  2,400 Old Testament records that do quote Hebrew. Do not use it to find records
+  with Hebrew in them.
 - **Working files record local paths.** Some files (for example
   `model_manifest.yaml`) contain absolute local workstation paths.
 - **Versification.** English (WEB) and Hebrew (MT) verse numbering differ in places;
@@ -285,10 +293,15 @@ agreement between different models. For Revelation a later ruling had each check
 done by two separate lanes, one on the stronger model and one on the other (see
 `receipts/Rev_completion.json`, field `grader_fallback`).
 
-A further end-of-campaign review by the designated reviewer model was deferred
-(OW-28). The receipts for Ezekiel, Daniel, John, Romans, 1 Corinthians and
-Revelation record it as deferred. No record that it has been done was found when
-this page was written.
+The end-of-campaign review was put off for a time (OW-28), and the receipts for
+Ezekiel, Daniel, John, Romans, 1 Corinthians and Revelation still say so. AI
+models reviewed all 66 books on 2026-12-30 and 2026-12-31, and the project owner
+accepted that as the end-of-campaign review. It has limits: the reviewers could
+see the record's own reasons, and all of them came from one company
+(`receipts/final_review_2026-12-31.json`).
+
+Hard passages can follow a stricter path, with reports from assistants made by
+different companies. See [`HARD_QUESTION_STANDARD.md`](HARD_QUESTION_STANDARD.md).
 
 ## Invitation to scholars and readers
 
