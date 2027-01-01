@@ -18,6 +18,14 @@ commit conventions, task-ID collisions, the lean M8 process and its two lanes, M
 a layer above M8, the WEB licence confirmation, source-intake rules, and the
 theological anthropology baseline (Scripture first, Nicene core, no default tradition).
 
+## Scripture is true (owner rule of 2027-01-01, read before writing about any passage)
+
+Read `docs/bible-chunking-campaign/SCRIPTURE_IS_TRUE_RULES.md`. No wording, label, note or
+data field of ours may say or hint that Scripture is untrue, legend, myth or
+exaggerated. Record every case you find in
+`docs/bible-chunking-campaign/SCRIPTURE_WORDING_ISSUES.md` as a major issue, and fix the
+source it came from as well.
+
 ## Standard agent outputs
 
 Each agent produces:

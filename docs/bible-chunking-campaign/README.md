@@ -303,6 +303,11 @@ see the record's own reasons, and all of them came from one company
 Hard passages can follow a stricter path, with reports from assistants made by
 different companies. See [`HARD_QUESTION_STANDARD.md`](HARD_QUESTION_STANDARD.md).
 
+This project holds that the Bible is entirely true. See
+[`SCRIPTURE_IS_TRUE_RULES.md`](SCRIPTURE_IS_TRUE_RULES.md) for the rules that
+follow from that, and [`SCRIPTURE_WORDING_ISSUES.md`](SCRIPTURE_WORDING_ISSUES.md)
+for the public record of our own wordings that broke them.
+
 ## Invitation to scholars and readers
 
 Academic review, corrections, and improvements are welcome. If you find a
