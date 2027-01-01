@@ -1,6 +1,6 @@
 # Wording that cast doubt on Scripture: public record
 
-This project holds that the Bible is the word of God, entirely true, and the definition of truth. Any wording of ours that says or hints otherwise is treated as a **major issue**. Cases are recorded here. SW-001 is given in full. SW-002 to SW-010 are summaries until they are settled, and each will then show its old and new wording. Entries stay after the fix.
+This project holds that the Bible is the word of God, entirely true, and the definition of truth. Any wording of ours that says or hints otherwise is treated as a **major issue**. Cases are recorded here. Entries stay after the fix.
 
 The rules are in [SCRIPTURE_IS_TRUE_RULES.md](SCRIPTURE_IS_TRUE_RULES.md).
 
@@ -9,9 +9,10 @@ The campaign's records were written mainly by AI models made by Anthropic, the C
 | Entry | What | Status |
 |---|---|---|
 | SW-001 | "Legend" and "mythic" used for biblical accounts | Fixed on 2027-01-01 |
-| SW-002 to SW-008 | More wordings of the same weight, found by a full search | Found, not yet fixed |
-| SW-009 | Milder wordings that can suggest doubt | Found, not yet fixed |
-| SW-010 | The same kinds of wording in old working records | Found, records kept as they were |
+| SW-002, SW-003, SW-004, SW-008 | More wordings of the same weight, found by a full search | Fixed on 2027-01-01 |
+| SW-005, SW-006, SW-007 | Wordings of the same weight in old working records | Corrected by a note on 2027-01-01; the old files are kept unchanged |
+| SW-009 | Milder wordings that can suggest doubt | Fixed on 2027-01-01 in the records in use |
+| SW-010 | The same kinds of wording in old working records | Notes added on 2027-01-01; the old files are kept unchanged |
 
 ## SW-001: "legend" and "mythic" used for biblical accounts
 
@@ -45,24 +46,68 @@ The planning notes now say "account" or "narrative" in the same places. Earlier 
 
 On 2027-01-01 an AI model searched the project's published records, labels, notes, prompts and data files for words that could suggest Scripture is untrue, invented or exaggerated. A second model read the serious and the milder finds again. The search looked for a long list of words. Doubt expressed without any of those words was only read for in a sample, so more cases may turn up. Some files were not searched, and older records were sorted by word pattern and not all read. No division was found that had been moved because of a theory that doubts Scripture.
 
-## SW-002 to SW-008: found, not yet fixed
+## SW-002, SW-003, SW-004 and SW-008: fixed
 
-All are treated as major. New wording has been drafted for each and is waiting for the owner's decision.
+All are treated as major. They were fixed on 2027-01-01 (T989).
 
-| Entry | Where | Our words | What is wrong |
+| Entry | Where | Was | Now | What was wrong |
+|---|---|---|---|---|
+| SW-002 | M8-Isa-057 (Isaiah 16:13-14), the record and the shared lists | "a known redactional-layering question in the literature" | "is left open by this row; both verses present Yahweh's own words" | Treated two sayings that the text gives as Yahweh's own words as the work of later editors. The words also stood in the written reason for the confidence label. |
+| SW-002 | the same | "carry distinct scribal or tradent hands" | "differ only in the time of speaking; both verses present Yahweh's own words, spoken at two times" | The same. |
+| SW-003 | M8-Josh-152 (Joshua 4:9), one shared list | "two originally distinct stone-memorial traditions" "later conflated" | "the text tells of two sets of stones, one carried to the lodging place and one set up in the Jordan" | Suggested that one story was made out of two. |
+| SW-003 | the same | "an unexplained doublet" | "two distinct memorials of the same crossing, and the text states no separate purpose for those in the Jordan" | "Doublet" means one story told twice. This stood in the written reason for the confidence label. |
+| SW-004 | M8-Isa-124 (Isaiah 38:21-22), one shared list | "between First and Second Isaiah" | "between Isaiah 1-39 and Isaiah 40-66" | Took for granted the theory that a second author wrote Isaiah 40-66. |
+| SW-008 | `config/ontology/evaluation/use_cases.yaml` | "mythic creatures" | "the great creatures named in Scripture" | Used for creatures that Scripture names. |
+
+In Isaiah 16:13-14 and Joshua 4:9 such a wording stood in the written reason for the confidence label. In Isaiah 30:6-7 and 38:21-22 it stood in the note that asks for a specialist. For Isaiah 30:6-7 the old words were "might indicate compositional layering or redactional insertion", which suggested that a later editor put the verses there. They now read "affects where this unit should begin". All four are reworded. The four labels are unchanged for now. Fresh readers are to look at them again after January 4, 2027.
+
+## SW-005, SW-006 and SW-007: corrected by a note
+
+All are treated as major. They stand in old working records, which show what was done at the time and are not rewritten. A `WORDING_NOTE.md` file in each folder now says that the wording was wrong and what is right.
+
+| Entry | Where | Our words | What is right |
 |---|---|---|---|
-| SW-002 | M8-Isa-057 (Isaiah 16:13-14), the record and the shared lists | "a known redactional-layering question in the literature"; "distinct scribal or tradent hands" | Treats two sayings that the text gives as Yahweh's own words as the work of later editors. The words also stand in the written reason for the confidence label. |
-| SW-003 | M8-Josh-152 (Joshua 4:9), one shared list | "two originally distinct stone-memorial traditions" "later conflated" | The text tells of two sets of stones. Our note suggests one story was made out of two. The quoted words stand in the note that asks for a specialist. The written reason for the confidence label calls the same stones an "unexplained doublet", meaning one story told twice. |
-| SW-004 | M8-Isa-124 (Isaiah 38:21-22), one shared list | "between First and Second Isaiah" | Takes for granted the theory that a second author wrote Isaiah 40-66. |
-| SW-005 | Daniel 11, a planning file and an older model's list | "an ex eventu historical survey in prophetic dress"; "a dating and prophecy-vs-vaticinium crux" | "Ex eventu" means written after the events. Daniel gives it as prophecy (Daniel 10:1, 14). |
-| SW-006 | Jonah, a planning file | "historicity is a live divide" | Leaves open whether Jonah is history. Scripture gives Jonah as a real prophet (2 Kings 14:25), and Jesus speaks of Jonah and Nineveh as real (Matthew 12:39-41). |
-| SW-007 | Planning notes of an older model folder for 1 and 2 Kings | "prophetic legend cycles" | The same word as SW-001. |
-| SW-008 | `config/ontology/evaluation/use_cases.yaml` | "mythic creatures" | Used for creatures that Scripture names. |
+| SW-005 | Daniel 11, a planning file and an older model's list | "an ex eventu historical survey in prophetic dress"; "a dating and prophecy-vs-vaticinium crux" | "Ex eventu" means written after the events. Daniel 11 is prophecy, given to Daniel before the events (Daniel 10:1, 14). |
+| SW-006 | Jonah, a planning file | "historicity is a live divide" | The line reported how churches differ, but it left open whether Jonah is history. It is. Scripture gives Jonah as a real prophet (2 Kings 14:25), and Jesus speaks of Jonah and Nineveh as real (Matthew 12:39-41). |
+| SW-007 | Planning notes of an older model folder for 1 and 2 Kings | "prophetic legend cycles" | The same word as SW-001. These are accounts of what the prophets said and did. |
 
-## SW-009: milder wordings, not yet fixed
+## SW-009: milder wordings
 
-The search also listed 379 different wordings in the published passages and lists (734 places) and 90 in planning and instruction files. Most are ordinary scholars' words, such as "tale", "etiology", "doublet" or "stands in tension with". They do not say the text is untrue, but a reader can take them that way. New wording has been drafted for each and is waiting for the owner's decision.
+The search also listed 379 different wordings in the published passages and lists (734 places) and 90 in planning and instruction files. Most are ordinary scholars' words, such as "tale", "etiology", "doublet" or "stands in tension with". They do not say the text is untrue, but a reader can take them that way.
+
+On 2027-01-01 (T989) the wording was changed in 248 passages in 35 books, 14 planning notes and two word lists. This count includes the fixes above. Ten labels were renamed, for example "miracle_story" to "miracle_account". A few wordings that the search had missed were changed too. In the word list for outside evidence, the value "challenges" now records a person's claim with its source. It is never our finding that Scripture is untrue.
+
+Every old and new wording is in `.ai/scratch/multi_model_bible_chunking/M8_fable/receipts/scripture_wording_T989_2027-01-01_LIST.md`. Claude Sonnet 5.6, which did not write the new wording, read the old and new wordings. What it questioned was changed or settled. No person has read them.
+
+Some places keep such a word because it is right there, for example "myths" in 1 Timothy 1:4, which is Scripture's own word, or a sentence that refuses a theory. 88 such places are listed with a reason in `.ai/scratch/multi_model_bible_chunking/M8_fable/checks/scripture_wording_places.json`. The same file lists 82 places where a record keeps its own earlier wording as history.
 
 ## SW-010: old working records
 
-Old working records, such as earlier reviews and model notes, hold the same kinds of wording. They show what was done at the time and are not rewritten. A note that points here is to be added instead.
+Old working records, such as earlier reviews and model notes, hold the same kinds of wording. They show what was done at the time and are not rewritten. The search by word pattern finds them in 79 files. On 2027-01-01 a `WORDING_NOTE.md` file was added in these folders under `.ai/scratch/multi_model_bible_chunking/`:
+
+- `M1_cursor/` (3 files)
+- `M2_claude_sonnet5/` (6 files)
+- `M3_claude_frontier/` (11 files)
+- `M6_fable5/` (12 files)
+- `M8_fable/reviews/` (14 files)
+- `M8_fable/sp_durable/` (20 files)
+
+These 13 other files hold a few milder wordings and have no note beside them:
+
+- `.ai/context/agent_work/WHOLE_BIBLE_CHUNKING_RISK_ATLAS_PILOT.md`
+- `.ai/context/recommendations/ADJUDICATION-orchestrator-skill-registry.md`
+- `.ai/context/recommendations/CLAUDE-orchestrator-skill-registry-design.md`
+- `.ai/control/bible_wide_chunking_research_registry.yaml`
+- `.ai/handoffs/T521_literary_scaffold_audit/handoff.md`
+- `.ai/scratch/multi_model_bible_chunking/M8_fable/method_change_proposals.v1.jsonl`
+- `.ai/scratch/multi_model_bible_chunking/M8_fable/model_quality_summary.md`
+- `.ai/scratch/multi_model_bible_chunking/M8_fable/retro_scans/2026-08-31_owner_warning/report.v1.json`
+- `.digital-asset/lessons/t521_dan_2_7_aramaic_wave.yaml`
+- `docs/architecture/RELATIONSHIP_TO_GOVERNANCE_REPO.md`
+- `scripts/augment_sol_candidate_literary_metadata.py`
+- `scripts/build_historical_books_candidate_chunks.py`
+- `scripts/refine_dan_2_7_aramaic_wave.py`
+
+## The automatic check
+
+`scripts/validate_scripture_wording.py` runs with the repository's other checks. It reads the published passages, the shared lists, the planning notes, the word lists and the public pages, and it fails when it finds one of a long list of words and labels. It finds words, not meaning, so a reader from another AI model also checks new wording before it is published.

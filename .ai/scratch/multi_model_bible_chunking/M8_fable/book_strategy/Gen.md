@@ -24,7 +24,7 @@ book's mechanical medium_low confidence cap rather than claiming spurious certai
 
 ## literature_type_or_mixed_genre
 
-Genesis is mixed genre throughout: cosmogonic narrative (Gen 1-2), prose etiological
+Genesis is mixed genre throughout: cosmogonic narrative (Gen 1-2), prose explanatory
 narrative (the bulk of the book), formulaic linear and segmented genealogies (Gen 5, 10, 11,
 25, 36, 46), embedded poetry (Gen 3:14-19 judgment oracles, 4:23-24 Lamech's sword song,
 9:25-27 Noah's curse/blessing, 27:27-29 and 27:39-40 Isaac's blessings, 48:15-16 Jacob's
@@ -74,7 +74,7 @@ units instead of over-slicing a repeating pattern.
 No Strong's numbers, lemma tags, or morphology codes are present in this cleaned WEB text
 substrate, so none were available to weigh directly. Where the underlying WEB footnotes gloss
 a Hebrew word or name-etymology (e.g. [fn 25:30] "Edom" means "red"; [fn 32:2] "Mahanaim"
-means "two camps"), I used that only as color confirming a naming-etiology beat already
+means "two camps"), I used that only as color confirming a naming beat already
 visible in the plain English text, never as the reason for a boundary. No boundary in
 draft_decisions.json rests on Strong's or lemma evidence; every boundary_evidence_refs entry
 cites either the WEB text itself or the chapter_profile substrate.
@@ -137,7 +137,7 @@ instruction), and Gen 30:1-13 merges Bilhah's and Zilpah's birth-notice cycles. 
 task's brief; I judged that outcome to be the honest one rather than force further merges,
 because Genesis is unusually dense in real, independently-attested seams — eleven distinct
 toledot formulas, dozens of itinerary notices, and a book-length habit of short self-contained
-type-scenes (three separate wife-sister endangerment episodes in Gen 12, 20, 26 alone) that a
+recurring scenes (three separate wife-sister endangerment episodes in Gen 12, 20, 26 alone) that a
 "larger unit" reading cannot honestly absorb into fewer chunks without erasing real boundaries
 the text itself marks. Where I was genuinely unsure whether a split was earning its keep
 (e.g. Gen 35:16-22, merging Rachel's death with Reuben's sin into one "itinerant crises"
@@ -213,7 +213,7 @@ sections above are the original, unaltered candidate authoring.
   discourse bracket around the intervening soliloquy. Two other shifts corrected an internal
   inconsistency in my own location-continuity reasoning: Gen.24's household scene now opens
   at 24:32 (the actual relocation into the house) rather than 24:29, and Gen.35's Rachel-death
-  unit now closes at 35:20 (its own etiological "to this day" formula) rather than 35:21,
+  unit now closes at 35:20 (its own explanatory "to this day" formula) rather than 35:21,
   which also resolved a stranded locative anaphor at the head of the following unit.
 - 9 spans in the final map exactly equal a whole chapter (Gen 3, 7, 10, 13, 16, 20, 23, plus
   two produced by the Gen 15 and Gen 40 merges); all 9 carry the pilot-book's mechanical

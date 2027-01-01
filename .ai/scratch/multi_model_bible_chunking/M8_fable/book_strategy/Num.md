@@ -66,7 +66,7 @@ uses a standard-and-ordinal register distinct from a pure census tally. Priestly
 (chs.5-6, 8-9, 15, 18-19, 28-30) is casuistic, protasis-driven material structurally close to
 Leviticus's own legal register, but interleaved with narrative rather than block-collected. A
 sustained rebellion-narrative cycle (chs.11-14, 16-17, 20, 25) supplies the book's dominant
-scene-by-scene prose, complete with named participants, direct dialogue, and etiological place-
+scene-by-scene prose, complete with named participants, direct dialogue, and explanatory place-
 naming closures. A discrete embedded narrative-with-oracles cycle (chs.22-24) supplies this
 book's most sustained poetic material, seven separate performed oracles inside one prose-framed
 diplomatic-and-supernatural narrative. Two large self-contained registers — the twelve-prince
@@ -102,7 +102,7 @@ and a station-by-station travel notice.
   formally distinct performed material rather than leaving them for a modern reader to infer
   from meter alone.
 - A participant, addressee, or location change in narrative material, with the underlying
-  scene's own cast, setting, or grievance genuinely changing, → new chunk; a naming-etiology
+  scene's own cast, setting, or grievance genuinely changing, → new chunk; a naming
   closure (וַיִּקְרָא שֵׁם הַמָּקוֹם, "the name of that place was called...") or a
   seven-day-mourning/thirty-day-mourning notice → closes the scene it belongs to rather than
   opening the next one.

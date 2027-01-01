@@ -284,8 +284,10 @@ above this line was altered.
 - epistle_unit_check_if_applicable: not applicable — the Psalter contains no
   epistolary units; recorded here as the explicit not-applicable finding.
 - source_metadata_evidence_only_check: §4 marker policy and §2d Selah
-  disclosure apply the owner tier rules — scribal/editorial layers corroborate,
-  never originate, a boundary; chapter/verse numbering is metadata only (§3).
+  disclosure apply the owner tier rules — the scribes' marks may corroborate
+  but never originate a boundary, and the same holds for Selah, which is verse
+  text (§2d); chapter/verse numbering is metadata only (§3), and so are the
+  headings and paragraphs of printed editions.
 - over_split_risk_check: §6 and §9 set the ~5–6 vv/row poetry norm with
   whole-psalm rows for short psalms and letter-stanza rows only for Ps 119,
   guarding against strophe-level over-splitting.

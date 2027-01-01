@@ -19,25 +19,25 @@ regions, hygiene rules, self-checks and a lens count of 3.
 
 Two macro-structures cross in Daniel. Both were measured against the bytes.
 
-Shape adopted: the GENRE frame for tiling. Court tales run 1:1-`web:Dan.6.28`=`oshb:Dan.6.29` (parents PA-PF, 196 verses) and dated vision
+Shape adopted: the GENRE frame for tiling. Court accounts run 1:1-`web:Dan.6.28`=`oshb:Dan.6.29` (parents PA-PF, 196 verses) and dated vision
 reports run 7:1-12:13 (parents PG-PJ, 161 verses) [MEASURED gen_strategy.py over verse_inventory.json]. The language
 runs are carried as a crossing overlay on every row (§3). They are never a tiling.
 
 Evidence for the genre frame:
-- Person. The tales narrate Daniel in the third person: 48 WEB verses in 1:1-`web:Dan.6.28`=`oshb:Dan.6.29` name "Daniel", and none has
+- Person. The accounts narrate Daniel in the third person: 48 WEB verses in 1:1-`web:Dan.6.28`=`oshb:Dan.6.29` name "Daniel", and none has
   "I, Daniel". Daniel names himself in the first person only in 7:1-12:13, in 9 verses (7:15, 7:28, 8:1, 8:15, 8:27, 9:2, 10:2, 10:7, 12:5); the string "I, Daniel" is in 5 of them, and the rest read "As for me, Daniel", "even to me, Daniel" or "I, even I Daniel" [MEASURED check lane C1 c1_measure.py]. The
   device inventory agrees: i_daniel_aram (7:15, 7:28) plus i_daniel_heb (seven verses, 8:1 to 12:5) [EXTRACTED]. The
-  one first-person voice in the tales is the king's (i_nebuchadnezzar_aram at `web:Dan.4.4`=`oshb:Dan.4.1`, `web:Dan.4.34`=`oshb:Dan.4.31`, `web:Dan.4.37`=`oshb:Dan.4.34`).
+  one first-person voice in the accounts is the king's (i_nebuchadnezzar_aram at `web:Dan.4.4`=`oshb:Dan.4.1`, `web:Dan.4.34`=`oshb:Dan.4.31`, `web:Dan.4.37`=`oshb:Dan.4.34`).
 - Chronology. 5:30 narrates Belshazzar's death, `web:Dan.5.31`=`oshb:Dan.6.1` brings in Darius and `web:Dan.6.28`=`oshb:Dan.6.29` reaches Cyrus. 7:1 then dates a
   vision to "the first year of Belshazzar", and the datelines 8:1, 9:1 and 10:1 run a second regnal sequence to Cyrus
   [EXTRACTED datelines; WEB slices, s09_probe.py]. A restart of the regnal sequence is the text's own signal of a new
   series [INFERRED].
 - Closure. WEB names Cyrus only at 1:21, `web:Dan.6.28`=`oshb:Dan.6.29` and 10:1 [MEASURED s10_probe2.py]. The first two are the closing
-  verses of the first and last tales: "even to the first year of King Cyrus" and "in the reign of Cyrus the Persian".
-  Reading them as a bracket around the tales is INFERRED.
+  verses of the first and last accounts: "even to the first year of King Cyrus" and "in the reign of Cyrus the Persian".
+  Reading them as a bracket around the accounts is INFERRED.
 
 Evidence against the genre frame:
-- Chapter 7 is Aramaic and shares the tales' formula stock [EXTRACTED; distribution MEASURED s10_probe2.py]:
+- Chapter 7 is Aramaic and shares the accounts' set phrases [EXTRACTED; distribution MEASURED s10_probe2.py]:
   - behold_aram: six of its nine verses are in chapter 7, the rest in chapters 2 and 4;
   - i_was_seeing_aram: eight of 12 verses are in chapter 7, the rest in chapters 2 and 4;
   - most_high_aram: four of 13 verses are in chapter 7;
@@ -51,9 +51,9 @@ Rival tested: the LANGUAGE shape. Its runs are Hebrew 1:1 to 2:4 word 4, Aramaic
   cohesive (above). The return to Hebrew at 8:1 word 1 falls on a dateline.
 - Against it: its first boundary falls inside a verse. MT 2:4 switches after word 4, and word 4 is the word "Aramaic"
   itself (OSHB/WLC אֲרָמִ֑ית; WEB "in the Syrian language") [MEASURED s10_probe2.py]. The switch sits inside the
-  Chaldeans' reply, in the middle of the tale that opens at the 2:1 dateline and closes at the 2:49 promotion. No row
+  Chaldeans' reply, in the middle of the account that opens at the 2:1 dateline and closes at the 2:49 promotion. No row
   boundary may fall inside a verse, so this shape cannot tile. At the one point where it would cut, it would sever
-  2:1-2:3 from the tale they open.
+  2:1-2:3 from the account they open.
 
 Verdict:
 - The genre frame tiles and the language runs are an overlay.
@@ -63,7 +63,7 @@ Verdict:
   Aramaic run by its language. Writer part W4 holds PG and PH so that one reviewer has both sides of the return to
   Hebrew.
 - A third candidate was not tested in this lane: the concentric reading of chapters 2 to 7 known from the scholarly
-  literature [ASSUMED, from model knowledge; UNAVAILABLE here]. It would move no parent seam. Its units are the tales
+  literature [ASSUMED, from model knowledge; UNAVAILABLE here]. It would move no parent seam. Its units are the accounts
   and the chapter 7 vision, which this plan already holds as whole parents (PB-PG) [INFERRED].
 
 ## §2 Device matrix
@@ -75,7 +75,7 @@ Tier-1 seam skeleton. These signals drive the parent seams.
 - Datelines that open a unit: 1:1, 2:1, 7:1, 8:1, 9:1 and 10:1. These are six of the inventory's eight dateline
   entries. The other two do not open a unit: 9:2 resumes 9:1 ("in the first year of his reign"), and 11:1 stands inside
   the messenger's direct speech.
-- Tale onsets without a dateline:
+- Account onsets without a dateline:
   - the subject-first royal clause at 3:1 and 5:1;
   - the epistolary prescript at `web:Dan.4.1`=`oshb:Dan.3.31` (to_all_peoples_nations_tongues_aram, peace_be_multiplied_aram);
   - the succession notice at `web:Dan.5.31`=`oshb:Dan.6.1`.
@@ -236,7 +236,7 @@ Notes:
     furnace of chapter 3;
   - the doxology of `web:Dan.4.3`=`oshb:Dan.3.33` is answered by `web:Dan.4.34`=`oshb:Dan.4.31` (generation_to_generation_aram at both verses; everlasting_kingdom_aram at `web:Dan.4.3`=`oshb:Dan.3.33` is answered by everlasting_dominion_aram at `web:Dan.4.34`=`oshb:Dan.4.31`) [EXTRACTED dan_device_inventory.json].
   The rival: the prescript closes chapter 3 as a further royal proclamation, like the decree of 3:29 and the letter of
-  `web:Dan.6.25`-`web:Dan.6.27`=`oshb:Dan.6.26`-`oshb:Dan.6.28`, which closes its own tale. Recorded for Fable.
+  `web:Dan.6.25`-`web:Dan.6.27`=`oshb:Dan.6.26`-`oshb:Dan.6.28`, which closes its own account. Recorded for Fable.
 - PF, the succession seam. `web:Dan.5.31`=`oshb:Dan.6.1` introduces "Darius the Mede". WEB has "the Mede" only at `web:Dan.5.31`=`oshb:Dan.6.1` and 11:1 [MEASURED
   s10_probe2.py]. Chapter 6 then says only "Darius", which reads as dependent on `web:Dan.5.31`=`oshb:Dan.6.1` [INFERRED]. The rival: `web:Dan.5.31`=`oshb:Dan.6.1`
   closes chapter 5 as the fulfilment of 5:28 (the kingdom "given to the Medes and Persians"). Recorded for Fable.
@@ -246,7 +246,7 @@ Notes:
 ## §6 unit_type vocabulary and granularity
 
 Closed vocabulary. A row takes exactly one type, and the writer names its evidence.
-- `narrative`: narrated action, third person in the tales and first person framing in the visions.
+- `narrative`: narrated action, third person in the accounts and first person framing in the visions.
 - `dialogue`: an exchange of speeches between parties, for example the king and the Chaldeans in 2:1-2:13.
 - `royal_proclamation`: a decree or encyclical, for example 3:29, `web:Dan.4.1`-`web:Dan.4.3`=`oshb:Dan.3.31`-`oshb:Dan.3.33` and `web:Dan.6.25`-`web:Dan.6.27`=`oshb:Dan.6.26`-`oshb:Dan.6.28`.
 - `doxology_or_prayer`: praise, blessing, confession or petition, for example 2:20-2:23, `web:Dan.4.34`-`web:Dan.4.35`=`oshb:Dan.4.31`-`oshb:Dan.4.32` and 9:4-9:19.

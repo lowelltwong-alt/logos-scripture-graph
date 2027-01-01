@@ -28,7 +28,7 @@ fixes no boundary. The writer decides every boundary against the text.
 
 - 1:1/1:2 (superscription vs. motto) and where 1:2 attaches.
 - Each nation-oracle boundary, especially 1:9-12 (Tyre, Edom: shorter forms) and 2:4-5 (Judah) vs. 2:6.
-- 3:8/3:9, 3:12/3:13, 4:3/4:4, 4:13/5:1, 5:7 (displaced by the doxology 5:8-9?), 5:17/5:18, 6:7/6:8.
+- 3:8/3:9, 3:12/3:13, 4:3/4:4, 4:13/5:1, 5:7 (parted from 5:10 by the doxology 5:8-9?), 5:17/5:18, 6:7/6:8.
 - 7:9/7:10 (the narrative is triggered by the plumb-line verdict on Jeroboam's house) and 8:3/8:4.
 - 9:6/9:7, 9:10/9:11 (petuha after 9:12, not 9:10).
 

@@ -306,7 +306,9 @@ different companies. See [`HARD_QUESTION_STANDARD.md`](HARD_QUESTION_STANDARD.md
 This project holds that the Bible is entirely true. See
 [`SCRIPTURE_IS_TRUE_RULES.md`](SCRIPTURE_IS_TRUE_RULES.md) for the rules that
 follow from that, and [`SCRIPTURE_WORDING_ISSUES.md`](SCRIPTURE_WORDING_ISSUES.md)
-for the public record of our own wordings that broke them.
+for the public record of our own wordings that broke them. An automatic check,
+`scripts/validate_scripture_wording.py`, looks for such wording whenever the
+repository is checked.
 
 ## Invitation to scholars and readers
 

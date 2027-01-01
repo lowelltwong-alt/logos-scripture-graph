@@ -110,7 +110,7 @@ No Strong's numbers, lemma tags, or morphology codes are present in this cleaned
 substrate, so none were available to weigh as direct evidence anywhere in this chunk map.
 Where WEB footnotes gloss a Hebrew word or name-etymology (e.g. [fn 2:10] "Moses" sounds like
 the Hebrew for "draw out"; [fn 15:23] "Marah" means bitter; [fn 17:7] "Massah" means testing
-and "Meribah" means quarreling), I used that only as color confirming a naming-etiology beat
+and "Meribah" means quarreling), I used that only as color confirming a naming beat
 already visible in the plain English narrative, never as the reason for a boundary. No
 decision in draft_decisions.json rests on Strong's or lemma evidence; every
 boundary_evidence_refs entry cites either the WEB text itself or the chapter_profile
