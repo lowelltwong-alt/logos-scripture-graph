@@ -35,6 +35,8 @@
 > NAS, trustworthiness and church-fathers lists plus the T960 and T981 catalogs, with 109 new gaps
 > and 28 image/text pairs. Pointers only. README holds the goal and rules; Codex and Grok prompts sit beside it.
 
+> **M8 older review notes (T985, 2026-12-31):** 191 old notes for Proverbs and Isaiah read again (495 lower-severity findings stay open), 95 passages corrected, and Proverbs 25:16-17 joined with the owner's approval. The 66 books now hold 5,921 passages. Task: `.ai/tasks/T985.task.yaml`; handoff: `.ai/handoffs/T985/handoff.md`.
+
 > **M8 campaign page and standard for hard questions (T984, 2026-12-31):** the page now says the follow-up corrections were made, and a new page holds the owner's standard for hard questions. No passage record changed. Task: `.ai/tasks/T984.task.yaml`; handoff: `.ai/handoffs/T984/handoff.md`.
 
 > **M8 follow-up corrections (T983, 2026-12-31):** 65 published books corrected: 21 changes of verses (38 passages retired, 31 new) and 2,810 text corrections in 2,206 kept passages. The owner approved the changes of verses (2 on 2026-12-30 and 19 on 2026-12-31). Written by one model and read by a second; no person has read the rows, and the two-reader review of the new passages is still to come. Record and crosswalk: `.ai/scratch/multi_model_bible_chunking/M8_fable/sp_durable/campaign/follow_up_corrections_2026-12/`.
