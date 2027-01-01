@@ -35,6 +35,8 @@
 > NAS, trustworthiness and church-fathers lists plus the T960 and T981 catalogs, with 109 new gaps
 > and 28 image/text pairs. Pointers only. README holds the goal and rules; Codex and Grok prompts sit beside it.
 
+> **M8 Proverbs 19:6-7 and Isaiah 33 (T986, 2027-01-01):** each stays one passage by the project owner's decision; notes added to both records, Proverbs 19:6-7 confidence medium_low to medium, evidence record published; candidate only. Task: `.ai/tasks/T986.task.yaml`; handoff: `.ai/handoffs/T986/handoff.md`.
+
 > **M8 older review notes (T985, 2026-12-31):** 191 old notes for Proverbs and Isaiah read again (495 lower-severity findings stay open), 95 passages corrected, and Proverbs 25:16-17 joined with the owner's approval. The 66 books now hold 5,921 passages. Task: `.ai/tasks/T985.task.yaml`; handoff: `.ai/handoffs/T985/handoff.md`.
 
 > **M8 campaign page and standard for hard questions (T984, 2026-12-31):** the page now says the follow-up corrections were made, and a new page holds the owner's standard for hard questions. No passage record changed. Task: `.ai/tasks/T984.task.yaml`; handoff: `.ai/handoffs/T984/handoff.md`.
