@@ -6,7 +6,7 @@
 
 ## literature_type_or_mixed_genre
 
-Mixed. Dominant register: narrative prose dense with direct discourse (court dialogue, messenger reports, oracles). Distinct embedded genres, each requiring its own tag rather than a uniform label: qinah lament poetry (1:19–27, plus the 3:33–34 fragment kept in-scene), dynastic oracle (7:4–17) with responding prayer (7:18–29), annalistic war/administration summaries (5:17–25 compressed battle etiologies, 8:1–14 catalogue, 8:15–18 + 20:23–26 officer registers), genealogical/name lists (3:2–5, 5:13–16), thanksgiving psalm (22), prophetic testament oracle (23:1–7), heroic register with narrative vignettes (21:15–22, 23:8–39), and theophanic census narrative closing on altar etiology (24). The Succession-Narrative chapters (11–20) are the longest continuous artistic prose in the book and are treated as high-continuity narrative, not as chapter-shaped blocks.
+Mixed. Dominant register: narrative prose dense with direct discourse (court dialogue, messenger reports, oracles). Distinct embedded genres, each requiring its own tag rather than a uniform label: qinah lament poetry (1:19–27, plus the 3:33–34 fragment kept in-scene), dynastic oracle (7:4–17) with responding prayer (7:18–29), annalistic war/administration summaries (5:17–25 compressed battle notices naming Baal Perazim, 8:1–14 catalogue, 8:15–18 + 20:23–26 officer registers), genealogical/name lists (3:2–5, 5:13–16), thanksgiving psalm (22), prophetic testament oracle (23:1–7), heroic register with narrative vignettes (21:15–22, 23:8–39), and theophanic census narrative closing on the account of the altar (24). The Succession-Narrative chapters (11–20) are the longest continuous artistic prose in the book and are treated as high-continuity narrative, not as chapter-shaped blocks.
 
 ## literary_form_decision_matrix
 
@@ -20,7 +20,7 @@ Mixed. Dominant register: narrative prose dense with direct discourse (court dia
 | Inclusio/refrain | 1:19/25/27; 3:21/22/23 "went in peace"; 7:8/16 covenant frame; 22:2–3/47–51 | Confirms/binds unit edges |
 | List/register formula | 3:2–5, 5:13–16, 8:16–18, 20:23–26, 21:15–22, 23:8–39, 23:24 ff. | Whole list = one register unit unless the list itself changes formula |
 | Regnal/annalistic summary notice | 2:10–11, 5:4–5, 8:15 | Own small unit (annalistic register) |
-| Etiological naming close | 2:16 (Helkath Hazzurim), 5:20 (Baal Perazim), 6:8 (Perez Uzzah) | Closes (never opens) its unit |
+| Naming close | 2:16 (Helkath Hazzurim), 5:20 (Baal Perazim), 6:8 (Perez Uzzah) | Closes (never opens) its unit |
 | Turn-marker inside one dialogue (named-speaker resets) | 1:3–10 Q&A; 2:1 fourfold inquiry exchange; 19:41–43 | NOT a boundary (campaign turn-marker principle) |
 | Wiederaufnahme/resumptive repetition | 3:6 resumes 3:1; 21:18 resumes 21:15 frame | Continuity signal, NOT a boundary |
 | Parashah marks (pe/samekh, WLC single-witness) | 141 marked verses | Weak corroboration only; never driver; disclose "(single-witness)" |
@@ -67,7 +67,7 @@ Not planned. Ch 22 (51 vv) is a single psalm and will be one decision spanning t
 
 ## frontier_or_atlas_candidate_expectations
 
-Portable cross-book conventions expected to feed the atlas: (a) the "ויהי אחרי־כן" episode-opening chain (shared with Judg/1Sam); (b) etiological naming closes (Helkath Hazzurim, Baal Perazim, Perez Uzzah — same device as Judg); (c) the officer-register duplicate frame (8:16–18 ‖ 20:23–26 — an inclusio bracketing the court narrative, a candidate cross-reference relation); (d) regnal summary formula (2:10–11, 5:4–5) shared with Kings; (e) the two-runner report scene (18:19–32) as a paradigm messenger-relay structure. Book-internal Leitwort candidates (shalom in ch 3; "eat bread at the king's table" in ch 9; sword-devours motif 2:26/11:25/18:8) flagged for a 2Sam-specific index rather than the cross-book frontier feed.
+Portable cross-book conventions expected to feed the atlas: (a) the "ויהי אחרי־כן" episode-opening chain (shared with Judg/1Sam); (b) naming closes (Helkath Hazzurim, Baal Perazim, Perez Uzzah — same device as Judg); (c) the officer-register duplicate frame (8:16–18 ‖ 20:23–26 — an inclusio bracketing the court narrative, a candidate cross-reference relation); (d) regnal summary formula (2:10–11, 5:4–5) shared with Kings; (e) the two-runner report scene (18:19–32) as a paradigm messenger-relay structure. Book-internal Leitwort candidates (shalom in ch 3; "eat bread at the king's table" in ch 9; sword-devours motif 2:26/11:25/18:8) flagged for a 2Sam-specific index rather than the cross-book frontier feed.
 
 ## post_adjudication_outcome
 

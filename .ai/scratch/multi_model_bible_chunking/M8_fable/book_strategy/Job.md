@@ -208,25 +208,26 @@ WEB 41 = MT 40:25-41:26, SAMEKH at MT 41:26) | Job's retraction 42:1-6
 (PE 42:6) | Epilogue 42:7-17 (verdict 42:7-9; restoration 42:10-17;
 S 42:11, 42:15).
 
-## §8 Expected low-confidence regions (the third-cycle disarray is the
-book's crux — hold with answerable questions, never "solve" from
+## §8 Expected low-confidence regions (the third speech cycle's different
+shape is the book's crux — hold with answerable questions, never "solve" from
 source-critical theories: canon/authorship is NON-AUTHORIZED)
 1. 2:7|2:8 vs 2:6|2:7 frame-scene edge (court-to-earth transition inside
    2:7).
 2. 3:1|3:2 double frame (פתח + ויען) — one seam or two rows.
-3. 12:9 the YHWH-in-dialogue anomaly at strophe scale (quote-like register
+3. 12:9 the one use of YHWH inside the dialogue, at strophe scale (quote-like register
    claims stay metadata).
-4. 24:18-25 Job voicing wicked-perish material (cycle-3 disarray begins).
-5. 25 (six verses) | 26: whether 26:5-14 continues Bildad in Job's-answer
-   frame — MT frame says Job (26:1 vaya'an); rival is register-based; hold
-   carries both.
+4. 24:18-25 Job voicing wicked-perish material (the third cycle's different shape begins here).
+5. 25 (six verses) | 26: Scripture gives 26:5-14 to Job (26:1 vaya'an). Some
+   interpreters give it to Bildad, arguing from register; the hold records that
+   view and it decides nothing.
 6. 27:13-23 Zophar-toned material inside Job's mashal (27:1 vayosef).
 7. 27|28: the wisdom poem's attachment — NO new speech formula at 28:1 (the
    MT continues the 27:1 span; ki 28:1 opens a mining excursus); rival:
    independent interlude. Parent grouping either way; 28:28 adonai
    singleton + refrain 28:12/28:20 argue internal structure.
-8. 31:38-40a after the 31:35-37 signature plea (the "misplaced" final
-   protasis — argued from the im-series positions, not from emendation).
+8. 31:38-40a after the 31:35-37 signature plea (the final
+   protasis, which some call "misplaced"; this entry is argued from the
+   im-series positions, not from emendation).
 9. 32:1-5|32:6 prose-to-poetry inside the Elihu intro (PE 32:1 AND 32:5).
 10. 35|36 vs 34|35 Elihu speech seams (35:1 defective spelling member;
     36:1 vayosef not vaya'an — the formula CHANGES, disclose it).
@@ -252,9 +253,9 @@ writer argues the shared seam; combine reconciles).
 - p07 Job.18.1-Job.19.29 (50) — Bildad 2 + Job (under band: seam purity).
 - p08 Job.20.1-Job.21.34 (63) — Zophar 2 + Job.
 - p09 Job.22.1-Job.24.25 (72) — Eliphaz 3 + Job (incl. crux 4).
-- p10 Job.25.1-Job.28.28 (71) — the disarray block: Bildad 3, Job 26,
+- p10 Job.25.1-Job.28.28 (71) — the block where the third cycle's shape differs: Bildad 3, Job 26,
   mashal 27, wisdom 28 (cruxes 5-7 live here — the part is deliberately
-  kept whole so ONE writer argues the whole collapse).
+  kept whole so ONE writer argues the whole block).
 - p11 Job.29.1-Job.31.40 (96) — Job's final defense, ONE vayosef speech
   (over band ~7%: the 29-31 diptych+oath coheres; colophon 31:40 closes).
 - p12 Job.32.1-Job.33.33 (55) — Elihu intro + speech 1.

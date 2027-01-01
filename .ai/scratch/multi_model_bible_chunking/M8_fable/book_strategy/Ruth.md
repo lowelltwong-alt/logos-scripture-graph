@@ -6,7 +6,7 @@ Ruth was chunked on text signals alone, per the freeze file's instruction that t
 
 ## literature_type_or_mixed_genre
 
-Predominantly narrative prose carrying direct discourse — most spans are tagged "narrative" or "narrative with embedded dialogue" rather than pure narration, since well over half the book's verses are quoted speech. Three spans break out of this pattern: 1:15-18 embeds one poetic/oath set-piece (Ruth's pledge) without being lifted out as standalone poetry, since it carries no independent scene-marker; 4:7 is a narrator's etiological aside explaining a legal custom, syntactically and temporally distinct from character speech; and 4:18-22 is a formal genealogical register (toledot list), the one span with no narrative or dialogue content whatsoever. So: single dominant genre (narrative-with-dialogue) at the macro scale, with two genuine micro-genre departures (aside, list) both clearly text-marked rather than merely thematically distinct.
+Predominantly narrative prose carrying direct discourse — most spans are tagged "narrative" or "narrative with embedded dialogue" rather than pure narration, since well over half the book's verses are quoted speech. Three spans break out of this pattern: 1:15-18 embeds one poetic/oath set-piece (Ruth's pledge) without being lifted out as standalone poetry, since it carries no independent scene-marker; 4:7 is a narrator's explanatory aside explaining a legal custom, syntactically and temporally distinct from character speech; and 4:18-22 is a formal genealogical register (toledot list), the one span with no narrative or dialogue content whatsoever. So: single dominant genre (narrative-with-dialogue) at the macro scale, with two genuine micro-genre departures (aside, list) both clearly text-marked rather than merely thematically distinct.
 
 ## literary_form_decision_matrix
 
@@ -56,7 +56,7 @@ The single biggest over-split risk in this book is the road dialogue of ch.1, wh
 
 ## sidecar_specificity_plan
 
-Each decision's literature_type_guess was written to be specific to its own span rather than a single genre tag applied uniformly: "narrator aside / character introduction," "narrator aside / etiological gloss," "narrative dialogue (favor/blessing exchange)," "narrative dialogue (instruction speech)," "narrative dialogue (report scene)," "genealogical register (toledot list)," etc. This is intended to give any downstream sidecar or atlas consumer real differentiation between spans that are superficially all "Ruth narrative" but function differently (background exposition vs. direct dialogue vs. legal-procedure formula vs. formal list).
+Each decision's literature_type_guess was written to be specific to its own span rather than a single genre tag applied uniformly: "narrator aside / character introduction," "narrator aside / explanation," "narrative dialogue (favor/blessing exchange)," "narrative dialogue (instruction speech)," "narrative dialogue (report scene)," "genealogical register (toledot list)," etc. This is intended to give any downstream sidecar or atlas consumer real differentiation between spans that are superficially all "Ruth narrative" but function differently (background exposition vs. direct dialogue vs. legal-procedure formula vs. formal list).
 
 ## chapter_only_fallback_reason_if_used
 

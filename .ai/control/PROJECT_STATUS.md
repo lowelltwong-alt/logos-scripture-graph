@@ -35,6 +35,8 @@
 > NAS, trustworthiness and church-fathers lists plus the T960 and T981 catalogs, with 109 new gaps
 > and 28 image/text pairs. Pointers only. README holds the goal and rules; Codex and Grok prompts sit beside it.
 
+> **M8 wording check (T989, 2027-01-01):** notes on 248 passages in 35 books, 14 planning notes and two word lists are reworded, old records have a correction note, and `scripts/validate_scripture_wording.py` is added. No verse, division or confidence label changes; candidate only. Task: `.ai/tasks/T989.task.yaml`; handoff: `.ai/handoffs/T989/handoff.md`.
+
 > **M8 wording that cast doubt on Scripture (T988, 2027-01-01):** twelve wordings in six passages and the two planning notes behind them corrected; public record `docs/bible-chunking-campaign/SCRIPTURE_WORDING_ISSUES.md` and rules `docs/bible-chunking-campaign/SCRIPTURE_IS_TRUE_RULES.md` added; more cases are listed there as not yet fixed; no verse division or confidence label changes; candidate only. Task: `.ai/tasks/T988.task.yaml`; handoff: `.ai/handoffs/T988/handoff.md`.
 
 > **M8 lower-severity findings (T987, 2027-01-01):** all 495 read again; 377 led to small text corrections in 254 passages of six books, and a wrong source label was corrected in 44 Isaiah passages; no verse division or confidence label changes; candidate only. Task: `.ai/tasks/T987.task.yaml`; handoff: `.ai/handoffs/T987/handoff.md`.

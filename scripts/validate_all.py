@@ -893,6 +893,10 @@ def build_gates(*, research_ci: bool = False) -> list[tuple[str, list[str]]]:
             [PY, str(ROOT / "scripts" / "validate_whole_bible_candidate_workflow.py"), *comparison_args],
         ),
         (
+            "validate_scripture_wording.py",
+            [PY, str(ROOT / "scripts" / "validate_scripture_wording.py")],
+        ),
+        (
             "validate_t513_portable_ocr_adoption.py",
             [PY, str(ROOT / "scripts" / "validate_t513_portable_ocr_adoption.py")],
         ),
