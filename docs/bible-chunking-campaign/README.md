@@ -3,8 +3,8 @@
 > **Status: all 66 books are chunked and closed. This is still unfinished
 > research and testing, not the final product.** No human expert has reviewed the
 > text of these records. Nothing here is ratified, canonical, or theologically
-> authoritative. Some records are known to have mistakes, and a follow-up
-> correction pull request is planned.
+> authoritative. Follow-up corrections were made on 2026-12-31, but some records
+> can still have mistakes.
 
 ## What this is
 
@@ -246,7 +246,7 @@ UNAVAILABLE is a value, not a blank. Corroboration does not upgrade a tier.
   boundary. `review_status: candidate_review_complete` means the campaign's own
   review finished its pass. All rows of Mark still say `pending`, although Mark
   was closed by the lean process (`receipts/Mark_lean_close.json`).
-- **Not finished.** A follow-up correction pull request is planned. Do not
+- **Not finished.** Follow-up corrections were made on 2026-12-31 (T983). Do not
   assume any record is free of errors.
 - **Not independent of itself.** All M8 sub-agents are Anthropic-family models.
   Agreement inside M8 is corroboration, never cross-provider evidence
