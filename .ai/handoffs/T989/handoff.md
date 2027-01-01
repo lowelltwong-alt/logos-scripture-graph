@@ -12,8 +12,8 @@
 - agent_name: claude
 - mode: build
 - stage: final
-- updated_at: 2027-01-01T18:11:05Z
-- handoff_id: dcb1c80cc2964185
+- updated_at: 2027-01-01T18:18:02Z
+- handoff_id: cc69bdcf5640fd4b
 
 ## Files read
 
@@ -111,7 +111,7 @@
 - The campaign's checks for all books (225 checks): 56 pass in both and the same 169 fail in both, for older reasons that this change does not touch.
 - The whole test suite: 235 test files before and 236 after. 191 passed before and 192 pass now. The same 44 fail in both, in a copy without git and without generated data. No test fails that passed before.
 - The repeated-wording count (runs of seven words shared by ten or more decisions, all fields): none is new.
-- Not run before the pull request: the automatic checks on GitHub.
+- GitHub's first run (2027-01-01) stopped at the task-scope check, because the form `runtime_language_preflight` was missing from the task file. It is required whenever a check script changes. Every other repository check in that run passed, the new check included. The form is added here. It records the choice to keep the check in Python and why.
 
 ## Known risks
 
