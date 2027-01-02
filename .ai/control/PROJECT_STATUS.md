@@ -35,6 +35,8 @@
 > NAS, trustworthiness and church-fathers lists plus the T960 and T981 catalogs, with 109 new gaps
 > and 28 image/text pairs. Pointers only. README holds the goal and rules; Codex and Grok prompts sit beside it.
 
+> **M8 plain labels (T994, 2027-01-02):** `docs/bible-chunking-campaign/PLAIN_LABELS.md` lists 32 plain labels for kinds of writing, 108 labels on 96 passages in 24 books are changed to plain words, and the rule in the working instructions points to it. No verse, division or confidence label changes; candidate only. Task: `.ai/tasks/T994.task.yaml`; handoff: `.ai/handoffs/T994/handoff.md`.
+
 > **M8 rule on instructions (T993, 2027-01-02):** 58 working instructions open with the Scripture-is-true rule, 10 notes carry it for files that can't change or can't change alone, and `scripts/validate_scripture_rule_on_instructions.py` checks it. 369 places in our notes that could be taken as doubt about Scripture are reworded. No verse, division or confidence label changes; candidate only. Task: `.ai/tasks/T993.task.yaml`; handoff: `.ai/handoffs/T993/handoff.md`.
 
 > **M8 wording fixes (T992, 2027-01-02):** notes on 9 passages in 8 books and 3 planning notes no longer call verses a later addition or displaced, old records have a correction note, and `scripts/validate_scripture_wording.py` has eight more rules. No verse, division or confidence label changes; candidate only. Task: `.ai/tasks/T992.task.yaml`; handoff: `.ai/handoffs/T992/handoff.md`.

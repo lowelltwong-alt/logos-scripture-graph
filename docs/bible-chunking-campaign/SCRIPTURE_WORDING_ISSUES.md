@@ -20,6 +20,7 @@ The campaign's records were written mainly by AI models made by Anthropic, the C
 | SW-015 | Most working instructions did not carry the rule at the top | Fixed on 2027-01-02; files that can't change, or can't change alone, have a note that holds the rule |
 | SW-016 | "Undecided" and similar words in notes on 163 passages | Fixed on 2027-01-02 |
 | SW-017 | "Short story", "tale" and "etiology" as labels in helper files and scripts | Fixed on 2027-01-02 in 5 files; one bound file keeps the label and has a note beside it |
+| SW-018 | Labels such as "story" and "frame narration" on 96 passages in 24 books | Fixed on 2027-01-02; there is now a fixed list of plain labels |
 
 ## SW-001: "legend" and "mythic" used for biblical accounts
 
@@ -86,7 +87,7 @@ On 2027-01-01 (T989) the wording was changed in 248 passages in 35 books, 14 pla
 
 Every old and new wording is in `.ai/scratch/multi_model_bible_chunking/M8_fable/receipts/scripture_wording_T989_2027-01-01_LIST.md`. Claude Sonnet 5.6, which did not write the new wording, read the old and new wordings. What it questioned was changed or settled. No person has read them.
 
-Some places keep such a word because it is right there, for example "myths" in 1 Timothy 1:4, which is Scripture's own word, or a sentence that refuses a theory. 80 such places are listed with a reason in `.ai/scratch/multi_model_bible_chunking/M8_fable/checks/scripture_wording_places.json`. The same file lists 82 places where a record keeps its own earlier wording as history.
+Some places keep such a word because it is right there, for example "myths" in 1 Timothy 1:4, which is Scripture's own word, or a sentence that refuses a theory. 78 such places are listed with a reason in `.ai/scratch/multi_model_bible_chunking/M8_fable/checks/scripture_wording_places.json`. The same file lists 82 places where a record keeps its own earlier wording as history.
 
 ## SW-010: old working records
 
@@ -214,6 +215,72 @@ What remains:
 - Older model folders, and the dated handoff and lesson of T521, keep their wording as history (see SW-010). Every folder of an earlier trial in which a search for these words found doubtful wording now has a note.
 
 The new check `scripts/validate_scripture_rule_on_instructions.py` now also fails when one of these labels, or "legend", "myth", "folklore" or "fable", stands in a listed instruction file, a bound file, a note beside one, or one of the two planning files for kinds of writing. It allows only exact places that it names: a sentence that forbids the words, the name of the AI model Fable, and the one label above. With a capital, "Fable" is not caught outside the two planning files, because it is also that model's name.
+
+## SW-018: labels for kinds of writing that did not fit Scripture
+
+This is a major issue. It was found on 2027-01-02. For each passage we record what kind of writing it is. Until then there was no fixed list, and the labels were written freely. Some were borrowed from schools of study that doubt Scripture. The rule at the top of our instructions named only 14 labels as examples, and nothing checked whether a label was one of them.
+
+The most common fault was the word "story". It stood in the labels of 38 passages, in one of them as "backstory". 36 of these passages tell of real events, such as the healing at the temple gate in Acts 3 and the raising of the synagogue ruler's daughter in Mark 5. These things happened. The other two passages hold what Jesus tells: the parable of the great supper (Luke 14:15-24), and the rich man and Lazarus (Luke 16:19-31), on which faithful readers differ whether it is a parable. Stronger words, such as "legend", stood in earlier labels and were taken out on 2027-01-01 (see SW-001). None was left. One label in 2 Samuel 14 said "fictional", for the words that Joab put in the woman's mouth. It now says just that.
+
+On 2027-01-02 108 labels were changed, on 96 passages in 24 books:
+
+| Word in the old label | Labels with the word | Not counted in a row above | Now | Why |
+|---|---|---|---|---|
+| story | 38 | 38 | account, miracle or the plain name of what is told | Many people hear "made up" in it |
+| apocalyptic | 16 | 16 | prophecy, prophetic or vision | many use it for visions that they hold to be invented |
+| epilogue | 18 | 18 | closing words or closing notice | it can hint at a second, later writer |
+| frame, frame narration, motto / frame quotation, chronicle-frame, parable_with_frame | 14 | 9 | opening words, closing words, or a plain name for what stands there | it can hint that someone else put these lines around the text |
+| pronouncement | 9 | 7 | saying of Jesus, or account with a saying of Jesus | it comes from a school that sorts the Gospels into fixed forms and often doubts them |
+| appendix, insert | 6 | 6 | a plain name, such as closing oracle, report or entry | it can hint that the lines were added later |
+| heroic | 3 | 3 | battle or mighty men | it belongs to made-up poems about heroes |
+| midrash | 2 | 2 | exposition | many use it for a free retelling |
+| wager | 2 | 2 | accusation | Satan accuses Job. The text shows no bet |
+| epiphany | 2 | 2 | transfiguration | the text shows the Lord transfigured |
+| editorial | 1 | 1 | opening words: the heading of the book | it takes it for granted that an editor added the line |
+| composite, tradition, satire, fictional | 4 | 4 | a plain name for each | the reason stands with each label in the full list |
+
+A label can hold more than one of these words. The third column counts each label once, so it adds up to 108. Four more labels, the last row of the table, were changed for reasons of their own, for example "the Jacob tradition" in Hosea 12, which is now "the Jacob account". Every old and new label is in `.ai/scratch/multi_model_bible_chunking/M8_fable/receipts/scripture_labels_T994_2027-01-02_LIST.md`, with the reason.
+
+There is now a fixed list of 32 plain labels, [PLAIN_LABELS.md](PLAIN_LABELS.md). Each label is a word that Scripture uses, or a kind that the text plainly shows. The rule at the top of our instructions now points to it.
+
+Do not use these words as a label for Scripture:
+
+| Don't write | Write | Why |
+|---|---|---|
+| tale | account | It suggests something made up. |
+| legend | account | It says the events grew in the telling. |
+| myth | account | Scripture warns against myths (1 Timothy 1:4). Keep the word only when quoting Scripture. |
+| saga | account or narrative | It treats the passage as old family lore. |
+| etiology | account, then "gives the reason for the name" | It is often used to say the event was made up to explain a name or custom. |
+| novella | narrative | It means a work of fiction. |
+| court tale | account at the king's court | It files Daniel, Esther or Joseph with fiction. |
+| short story | account | It means a work of fiction. |
+| power story | miracle | The term is often used of wonders held to be invented. Acts 19:11 says God did these. |
+| folklore | account | It says the people, not God, are the source. |
+| epic | narrative, song or poem | It files the passage with legends of heroes. |
+| story | account | Many hear "made up". Write "account" wherever the passage tells of something that happened. |
+| fable | account (for Judges 9:7-15 write speech, or parable) | It says the events are made up. Keep only when quoting Scripture. |
+| prophecy after the event (ex eventu) | prophecy | It denies that God told it beforehand. |
+| pseudonymous, pseudepigraphal (of a Bible book) | name the writer Scripture gives | It says the name is false. |
+| fictional | what the text says, such as "speech: the case Joab put in the woman's mouth" (2 Samuel 14:3) | It says the events are made up. |
+| editorial, redactional | heading, explanation or the writer's note | They take it for granted that others changed the text afterwards. |
+
+Where faithful readers differ, the label stays neutral and we say that they differ:
+
+- Luke 16:19-31: the text does not call it a parable, and readers differ on whether it is one. The label is "teaching: Jesus tells of the rich man and Lazarus". All of it is true teaching from the Lord.
+- Ecclesiastes 1:1-2 and 12:8-14: readers differ on whether the Preacher speaks of himself here or another inspired writer presents him. The labels are "opening words" and "closing words".
+- Revelation: readers differ on when and how parts are fulfilled. The plain labels are "vision" and "prophecy".
+- The new page names three more: the Song of Songs, the days of Genesis 1, and Jonah and Job.
+
+What remains:
+
+- A second AI model read every label change. No person outside the project has read them.
+- The 66 books were searched for labels that can cast doubt, not for labels that are plain but missing from the list. Such labels may still stand.
+- 18 of the 96 changed labels for the kind of writing don't use one of the 32 words on the list. A label counts as using a word of the list when that word, or its plural, stands anywhere in it; "prophetic" alone does not count. Those 18 labels describe what stands there, for example "opening words", "closing words" or "taunt". The other 12 changed labels are short names of a second kind, such as "closing_words", which the list does not cover.
+- The planning notes and the dated completion receipts of Ecclesiastes and Revelation keep the old unit labels "frame_narration" and "epilogue_exchange". New work uses the new list.
+- The automatic wording check does not look for the word "story", because the word also has an everyday sense. A reader has to catch it in a new label.
+
+Two places were taken off the list of exceptions for the wording check, because the label "fictional" is gone. 78 exceptions remain.
 
 ## The automatic check
 
