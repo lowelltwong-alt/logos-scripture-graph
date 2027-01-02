@@ -33,7 +33,7 @@ import argparse, hashlib, json, pathlib, re, sys
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 LIST = ".ai/scratch/multi_model_bible_chunking/M8_fable/checks/scripture_rule_instructions.json"
 RULE = "docs/bible-chunking-campaign/SCRIPTURE_IS_TRUE_RULE_TOP.md"
-RULE_SHA256 = "a419c7e2ad911c0166953e757a6ac5bc82704e971b66c5fcbf5351bccccb3536"  # a change of the rule must be made here too, in plain sight
+RULE_SHA256 = "df32eb4286943463b792462c200cfcf7e7981c78475e64768dfc14cb31d551a8"  # a change of the rule must be made here too, in plain sight
 MIN_CARRY = 58  # the list may grow. Taking a file off it means lowering this number in plain sight
 MIN_BOUND = 17  # the same for the bound files and folders
 WATCHED = (  # (folder, pattern, must there be at least one)
