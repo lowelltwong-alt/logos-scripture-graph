@@ -51,7 +51,7 @@ class Tree:
     def faults(self, **kw):
         self.put(v.LIST, json.dumps(self.listing))
         kw = {"places": (), "label_files": ("hints.yaml",), **kw}
-        faults, errors, self.read = v.check(self.root, min_carry=kw.pop("min_carry", len(FILES)), **kw)
+        faults, errors, self.read = v.check(self.root, min_carry=kw.pop("min_carry", len(FILES)), min_bound=kw.pop("min_bound", 1), **kw)
         return errors + faults
 
 
@@ -75,7 +75,9 @@ def test_the_repository_passes():
 
 
 def test_the_list_cannot_be_shorter_than_the_fixed_number():
-    assert len(v.load_list(ROOT / v.LIST)["carry"]) == v.MIN_CARRY
+    d = v.load_list(ROOT / v.LIST)
+    assert len(d["carry"]) == v.MIN_CARRY
+    assert sum(len(e["files"]) for e in d["bound"]) == v.MIN_BOUND
 
 
 @pytest.mark.parametrize("name", sorted(FILES))
@@ -148,6 +150,62 @@ def test_a_note_in_another_folder_fails(tree):
     tree.put(NOTE, "# Read\n\n" + REAL + "\n\n`bound/CONTRACT.md` `other/X.md`\n")
     tree.listing["bound"][0]["files"].append("other/X.md")
     only(tree.faults(), "other/X.md", "not in the same folder")
+
+
+ABOVE = "bound/deep/er/SKILL.md"
+
+
+def note_above(tree, named="`" + ABOVE + "`", note=NOTE, file=ABOVE):
+    """A note that stands in a folder above the file it governs."""
+    tree.put(file, "# Skill\n")
+    tree.put(note, "# Read\n\n" + REAL + "\n\nIt governs `bound/CONTRACT.md` and " + named + ".\n")
+    if note == NOTE:
+        tree.listing["bound"][0]["files"].append(file)
+    else:
+        tree.listing["bound"].append({"note": note, "files": [file], "why": "a shared register must change with it"})
+
+
+def test_a_note_in_a_folder_above_passes(tree):
+    note_above(tree)
+    assert tree.faults() == []
+
+
+@pytest.mark.parametrize("named", ["`SKILL.md`", "`deep/er/SKILL.md`", "`er/SKILL.md`", "`bound/deep/`", "`/" + ABOVE + "`", ABOVE, "the skill below"])
+def test_a_note_above_that_does_not_give_the_full_path_fails(tree, named):
+    note_above(tree, named)
+    only(tree.faults(), ABOVE, "does not name it")
+
+
+def test_a_missing_note_above_fails(tree):
+    note = "bound/deep/SCRIPTURE_IS_TRUE_READ_FIRST.md"
+    note_above(tree, note=note)
+    assert tree.faults() == []
+    (tree.root / note).unlink()
+    assert any(note in x and "cannot be read" in x for x in tree.faults())
+
+
+@pytest.mark.parametrize("note", ["SCRIPTURE_IS_TRUE_READ_FIRST.md", "bound/deep/er/below/SCRIPTURE_IS_TRUE_READ_FIRST.md", "bound/deep/other/SCRIPTURE_IS_TRUE_READ_FIRST.md", "bound/dee/SCRIPTURE_IS_TRUE_READ_FIRST.md"])
+def test_a_note_at_the_top_below_or_to_the_side_fails(tree, note):
+    note_above(tree, note=note)
+    only(tree.faults(), ABOVE, "not in the same folder or in a folder above it")
+
+
+def test_a_note_at_the_top_still_governs_a_file_at_the_top(tree):
+    note_above(tree, named="`TOP.md`", note="SCRIPTURE_IS_TRUE_READ_FIRST.md", file="TOP.md")
+    assert tree.faults() == []
+
+
+def test_a_note_above_cannot_govern_a_whole_folder(tree):
+    note_above(tree, named="`" + ABOVE + "` and `bound/deep/`")
+    tree.listing["bound"][0]["files"][1:] = ["bound/deep/"]
+    only(tree.faults(), "bound/deep/", "not in the same folder")
+
+
+def test_taking_a_bound_file_off_the_list_fails(tree):
+    note_above(tree)
+    assert tree.faults(min_bound=2) == []
+    tree.listing["bound"][0]["files"].remove(ABOVE)
+    only(tree.faults(min_bound=2), "bound files, fewer than the fixed")
 
 
 def test_a_whole_folder_can_be_governed_by_a_note_inside_it(tree):

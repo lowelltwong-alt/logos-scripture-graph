@@ -6,7 +6,7 @@ status: complete_pending_merge
 owner: claude
 branch: claude/t993-rule-on-instructions
 base_ref: origin/main
-summary: The working instructions carry the Scripture-is-true rule at their top, files that can't change have a note beside them, and an automatic check keeps it so. No verse, division or confidence label changes.
+summary: The working instructions carry the Scripture-is-true rule at their top, files that can't change, or can't change alone, have a note that holds it, and an automatic check keeps it so. No verse, division or confidence label changes.
 scope:
   allowed_paths:
   - .ai/README.md
@@ -21,11 +21,11 @@ scope:
   - .ai/handoffs/AGENT_ROUTING_GUIDE.md
   - .ai/handoffs/CONNECTION_DISCOVERY_AGENT.md
   - .ai/handoffs/T993/handoff.md
+  - .ai/prompts/SCRIPTURE_IS_TRUE_READ_FIRST.md
   - .ai/prompts/architecture_review_prompt.md
   - .ai/prompts/chunking_review_prompt.md
   - .ai/prompts/claude_weekly_architecture_chunking_audit_prompt.md
   - .ai/prompts/codex_daily_prep_review_prompt.md
-  - .ai/prompts/codex_promotion_packet_review_prompt.md
   - .ai/prompts/multi_model_whole_bible_chunking_delta_compare_prompt.md
   - .ai/prompts/multi_model_whole_bible_chunking_marathon_prompt.md
   - .ai/prompts/multi_model_whole_bible_chunking_postfix_audit_prompt.md
@@ -129,12 +129,9 @@ scope:
   - docs/governance/SCRIPTURE_IS_TRUE_READ_FIRST.md
   - docs/governance/T521_EXTERNAL_CONVERGENCE_HANDOFF_PROMPT.md
   - docs/governance/WHOLE_BIBLE_B01_REPLAY_RUNBOOK.md
-  - docs/methodology/CHUNKING_SKILL_SUPPLY_CHAIN.md
-  - docs/methodology/LOGOS_CHUNKING_WORKFLOW_RULES_REGISTRY.md
+  - docs/methodology/SCRIPTURE_IS_TRUE_READ_FIRST.md
   - docs/patches/web_usfm_patch_2a/CODEX_PROMPT_PATCH_2A_WEB_USFM_FEATURE_EXTRACTION.txt
-  - pipelines/chunking/skills/SKILL_CREATION_PLAYBOOK.md
-  - pipelines/chunking/skills/approved/monolith-pass2-v1/SKILL.md
-  - pipelines/chunking/skills/candidate/psalm-whole-then-stanza-v1/SKILL.md
+  - pipelines/SCRIPTURE_IS_TRUE_READ_FIRST.md
   - scripts/augment_sol_candidate_literary_metadata.py
   - scripts/build_historical_books_candidate_chunks.py
   - scripts/refine_dan_2_7_aramaic_wave.py
@@ -147,22 +144,21 @@ scope:
   - .github/
 acceptance_criteria:
 - No verse, division, confidence label or passage count changes.
-- Every listed instruction holds the exact rule at its top, or has a note beside it that does.
+- Every listed instruction holds the exact rule at its top, or has a note in its folder or in a folder above that does.
+- No file changes that may change only together with a shared register or as a release.
 - The new check passes on the changed files and fails on planted faults.
 - The wording check is not loosened and finds nothing.
 - Every changed wording is public.
 runtime_language_preflight:
   task_id: T993
   touched_paths:
-  - pipelines/chunking/skills/SKILL_CREATION_PLAYBOOK.md
-  - pipelines/chunking/skills/approved/monolith-pass2-v1/SKILL.md
-  - pipelines/chunking/skills/candidate/psalm-whole-then-stanza-v1/SKILL.md
+  - pipelines/SCRIPTURE_IS_TRUE_READ_FIRST.md
   - scripts/augment_sol_candidate_literary_metadata.py
   - scripts/build_historical_books_candidate_chunks.py
   - scripts/refine_dan_2_7_aramaic_wave.py
   - scripts/validate_all.py
   - scripts/validate_scripture_rule_on_instructions.py
-  expected_input_size_or_record_count: 71 instruction files and notes, about 619 KB, and the bound files.
+  expected_input_size_or_record_count: 68 instruction files and notes, about 480 KB, and the bound files.
   expected_runtime_or_memory_pressure: About 0.2 seconds measured on a desktop computer.
   rust_trigger_match:
   - repeated_gate_or_ci_hot_path

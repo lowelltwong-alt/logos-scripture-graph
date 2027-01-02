@@ -17,7 +17,7 @@ The campaign's records were written mainly by AI models made by Anthropic, the C
 | SW-012 | The same, in an earlier wording of Hosea 6:7-7:2 kept inside a passage in use | Fixed on 2027-01-02, with a note |
 | SW-013 | The same, in three planning notes | Fixed on 2027-01-02 |
 | SW-014 | The same, in old working records | Corrected by a note on 2027-01-02; the old files are kept unchanged |
-| SW-015 | Most working instructions did not carry the rule at the top | Fixed on 2027-01-02; files that can't change have a note beside them |
+| SW-015 | Most working instructions did not carry the rule at the top | Fixed on 2027-01-02; files that can't change, or can't change alone, have a note that holds the rule |
 | SW-016 | "Undecided" and similar words in notes on 163 passages | Fixed on 2027-01-02 |
 | SW-017 | "Short story", "tale" and "etiology" as labels in helper files and scripts | Fixed on 2027-01-02 in 5 files; one bound file keeps the label and has a note beside it |
 
@@ -148,17 +148,19 @@ What was not checked: some Greek and Dead Sea Scroll copies are said to place Jo
 
 ## SW-015: instructions without the rule
 
-This is a major issue. It was found on 2027-01-01. The rules page was made that day and `AGENTS.md` pointed to it, but most of our working instructions did not carry the rule. Of the 64 instruction files listed for this entry, only `AGENTS.md` named it. None of them had the full rule at the top. A helper who was given one of the others could write notes without ever seeing it. That left the way open for doubtful wording in our notes. We can't show that the missing rule caused any one of the sentences above.
+This is a major issue. It was found on 2027-01-01. The rules page was made that day and `AGENTS.md` pointed to it, but most of our working instructions did not carry the rule. Of the 58 instruction files listed for this entry, only `AGENTS.md` named it. None of them had the full rule at the top. A helper who was given one of the others could write notes without ever seeing it. That left the way open for doubtful wording in our notes. We can't show that the missing rule caused any one of the sentences above.
 
 What was done on 2027-01-02:
 
-- The rule stands at the top of 64 instruction files: the entry pages, prompts, commands, skills, review and method briefs, and the rules for dividing the text. The text is the same in each, and is kept in `docs/bible-chunking-campaign/SCRIPTURE_IS_TRUE_RULE_TOP.md`.
-- 10 more files and one folder can't change, because other records or tests name their exact bytes. Each of the 7 folders they stand in has a note, `SCRIPTURE_IS_TRUE_READ_FIRST.md`, that holds the rule and says which files it governs.
+- The rule stands at the top of 58 instruction files: the entry pages, prompts, commands, skills, review and method briefs, and the rules for dividing the text. The text is the same in each, and is kept in `docs/bible-chunking-campaign/SCRIPTURE_IS_TRUE_RULE_TOP.md`.
+- 10 more files and one folder can't change, because other records or tests name their exact bytes. Each of the folders they stand in has a note, `SCRIPTURE_IS_TRUE_READ_FIRST.md`, that holds the rule and says which files it governs.
+- Six more files can't change alone. A shared register of decisions or lessons has to change together with them, or GitHub's check treats the change as a release, because of a word in the file's name. They have such a note too, in the same folder or in a folder above. That makes 10 notes in all.
+- GitHub's check failed on the first version of this change, because six files may not change alone. They were taken out and have a note instead. No wording in our notes on passages, no division and no rating changed between the two versions.
 - A new automatic check, `scripts/validate_scripture_rule_on_instructions.py`, fails when a listed file or note loses the rule, or when a new prompt, command or skill is added without it.
 
 What remains:
 
-- A helper who opens one of the bound files directly sees the rule only if the note beside it is read too.
+- A helper who directly opens one of the files that have a note instead sees the rule only if the note is read too. For the three files about skills, that note stands in `pipelines/`, two or more folders above them.
 - The messages sent to helpers in December 2026, and older versions of the instructions, are kept as they were. They don't carry the rule.
 - The check proves that the rule is there. It can't prove that a helper obeyed it. New wording is still read for meaning.
 
@@ -219,4 +221,4 @@ The new check `scripts/validate_scripture_rule_on_instructions.py` now also fail
 
 On 2027-01-02 eight rules were added to it for "later addition", "displaced" and "reconstructed" wording, with planted examples that it must catch and ordinary sentences that it must let pass. Two listed places in the Joshua planning note were taken off the list, because their sentences are reworded.
 
-On 2027-01-02 a second check was added beside it, `scripts/validate_scripture_rule_on_instructions.py`. It checks that our working instructions carry the rule at the top (see SW-015) and don't use labels such as "short story" for Scripture (see SW-017).
+On 2027-01-02 a second check was added beside it, `scripts/validate_scripture_rule_on_instructions.py`. It checks that our working instructions carry the rule at the top, or have a note that holds it (see SW-015), and don't use labels such as "short story" for Scripture (see SW-017).

@@ -3,8 +3,11 @@
 The rule text is one file, docs/bible-chunking-campaign/SCRIPTURE_IS_TRUE_RULE_TOP.md.
 The list (LIST below) has two parts:
   carry  instruction files that hold the rule themselves;
-  bound  files whose bytes other records name by a check code, so they stay as they
-         are. A note beside them, in the same folder, carries the rule and names them.
+  bound  files that stay as they are, because other records name their bytes by a
+         check code, or because they may change only together with a shared register
+         or as a release. A note carries the rule and names each of them by its full
+         path. The note stands in the same folder or in a folder above the file, but
+         not at the top of the repository for a file further down.
 
   python scripts/validate_scripture_rule_on_instructions.py [--root DIR] [--list LIST.json]
 
@@ -31,7 +34,8 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 LIST = ".ai/scratch/multi_model_bible_chunking/M8_fable/checks/scripture_rule_instructions.json"
 RULE = "docs/bible-chunking-campaign/SCRIPTURE_IS_TRUE_RULE_TOP.md"
 RULE_SHA256 = "a419c7e2ad911c0166953e757a6ac5bc82704e971b66c5fcbf5351bccccb3536"  # a change of the rule must be made here too, in plain sight
-MIN_CARRY = 64  # the list may grow. Taking a file off it means lowering this number in plain sight
+MIN_CARRY = 58  # the list may grow. Taking a file off it means lowering this number in plain sight
+MIN_BOUND = 17  # the same for the bound files and folders
 WATCHED = (  # (folder, pattern, must there be at least one)
     (".ai/prompts", "**/*", True),
     (".cursor/commands", "**/*", True),
@@ -122,6 +126,14 @@ def good_path(x):
     return isinstance(x, str) and bool(x.strip()) and not x.startswith("/") and "\\" not in x and "*" not in x and ".." not in x.split("/")
 
 
+def note_fits(note, f):
+    """A whole folder needs its note inside it. A file's note stands beside it or in a folder above, short of the top of the repository."""
+    at, p = pathlib.PurePosixPath(note).parent, pathlib.PurePosixPath(f)
+    if f.endswith("/"):
+        return at == p
+    return at == p.parent or (at in p.parents and at != pathlib.PurePosixPath("."))
+
+
 def load_list(f):
     d = json.loads(read(f))
     if not isinstance(d, dict) or set(d) != {"about", "carry", "bound"} or not isinstance(d["carry"], list) or not isinstance(d["bound"], list):
@@ -135,7 +147,7 @@ def load_list(f):
     return d
 
 
-def check(root, listing=None, watched=WATCHED, rule_sha=RULE_SHA256, min_carry=MIN_CARRY, label_files=LABEL_FILES, places=LABEL_PLACES):
+def check(root, listing=None, watched=WATCHED, rule_sha=RULE_SHA256, min_carry=MIN_CARRY, min_bound=MIN_BOUND, label_files=LABEL_FILES, places=LABEL_PLACES):
     """Returns (faults, errors, number of files that hold the rule)."""
     root, faults, n = pathlib.Path(root), [], 0
     try:
@@ -151,6 +163,8 @@ def check(root, listing=None, watched=WATCHED, rule_sha=RULE_SHA256, min_carry=M
     faults += ["%s: listed twice" % x for x in sorted({x for x in every if every.count(x) > 1})]
     if len(carry) < min_carry:
         faults.append("the list names %d instruction files, fewer than the fixed %d" % (len(carry), min_carry))
+    if len(bound) < min_bound:
+        faults.append("the list names %d bound files, fewer than the fixed %d" % (len(bound), min_bound))
     for name in carry + notes:
         try:
             text = read(root / name)
@@ -169,8 +183,8 @@ def check(root, listing=None, watched=WATCHED, rule_sha=RULE_SHA256, min_carry=M
             p = root / f
             if not (p.is_dir() if f.endswith("/") else p.is_file()):
                 faults.append("%s: listed but not there" % f)
-            if pathlib.PurePosixPath(e["note"]).parent != (pathlib.PurePosixPath(f) if f.endswith("/") else pathlib.PurePosixPath(f).parent):
-                faults.append("%s: its note is not in the same folder" % f)
+            if not note_fits(e["note"], f):
+                faults.append("%s: its note is not in the same folder or in a folder above it" % f)
             if "`%s`" % f not in text:
                 faults.append("%s: its note does not name it" % f)
     look = set(label_files) | {x for x in every if not x.endswith("/")} | {x[0] for x in places}

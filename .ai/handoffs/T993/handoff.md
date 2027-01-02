@@ -12,12 +12,12 @@
 - agent_name: claude
 - mode: build
 - stage: final
-- updated_at: 2027-01-02T14:19:29Z
-- handoff_id: 48195a7210374785
+- updated_at: 2027-01-02T15:00:16Z
+- handoff_id: caa9f262e1a0be09
 
 ## Files read
 
-- The instruction files, the records that name files by check code, the public wording record, the rules page and the repository's check list.
+- The instruction files, the records that name files by check code, the checks that read the list of changed files, the public wording record, the rules page and the repository's check list.
 
 ## Files changed
 
@@ -33,11 +33,11 @@
 - `.ai/handoffs/AGENT_ROUTING_GUIDE.md`
 - `.ai/handoffs/CONNECTION_DISCOVERY_AGENT.md`
 - `.ai/handoffs/T993/handoff.md`
+- `.ai/prompts/SCRIPTURE_IS_TRUE_READ_FIRST.md`
 - `.ai/prompts/architecture_review_prompt.md`
 - `.ai/prompts/chunking_review_prompt.md`
 - `.ai/prompts/claude_weekly_architecture_chunking_audit_prompt.md`
 - `.ai/prompts/codex_daily_prep_review_prompt.md`
-- `.ai/prompts/codex_promotion_packet_review_prompt.md`
 - `.ai/prompts/multi_model_whole_bible_chunking_delta_compare_prompt.md`
 - `.ai/prompts/multi_model_whole_bible_chunking_marathon_prompt.md`
 - `.ai/prompts/multi_model_whole_bible_chunking_postfix_audit_prompt.md`
@@ -141,12 +141,9 @@
 - `docs/governance/SCRIPTURE_IS_TRUE_READ_FIRST.md`
 - `docs/governance/T521_EXTERNAL_CONVERGENCE_HANDOFF_PROMPT.md`
 - `docs/governance/WHOLE_BIBLE_B01_REPLAY_RUNBOOK.md`
-- `docs/methodology/CHUNKING_SKILL_SUPPLY_CHAIN.md`
-- `docs/methodology/LOGOS_CHUNKING_WORKFLOW_RULES_REGISTRY.md`
+- `docs/methodology/SCRIPTURE_IS_TRUE_READ_FIRST.md`
 - `docs/patches/web_usfm_patch_2a/CODEX_PROMPT_PATCH_2A_WEB_USFM_FEATURE_EXTRACTION.txt`
-- `pipelines/chunking/skills/SKILL_CREATION_PLAYBOOK.md`
-- `pipelines/chunking/skills/approved/monolith-pass2-v1/SKILL.md`
-- `pipelines/chunking/skills/candidate/psalm-whole-then-stanza-v1/SKILL.md`
+- `pipelines/SCRIPTURE_IS_TRUE_READ_FIRST.md`
 - `scripts/augment_sol_candidate_literary_metadata.py`
 - `scripts/build_historical_books_candidate_chunks.py`
 - `scripts/refine_dan_2_7_aramaic_wave.py`
@@ -156,8 +153,10 @@
 
 ## Decisions made
 
-- 64 instruction files now open with the same short rule: entry pages, prompts, commands, skills, review and method briefs, and the rules for dividing the text. Nothing else in those files changes, apart from two labels named below.
-- 10 files and one folder can't change, because other records or tests name their exact bytes. A note beside them, `SCRIPTURE_IS_TRUE_READ_FIRST.md`, holds the rule and names them (7 notes).
+- 58 instruction files now open with the same short rule: entry pages, prompts, commands, skills, review and method briefs, and the rules for dividing the text. Nothing else in those files changes, apart from two labels named below.
+- 10 files and one folder can't change, because other records or tests name their exact bytes. A note beside them, `SCRIPTURE_IS_TRUE_READ_FIRST.md`, holds the rule and names them.
+- Six more files can't change alone. A shared register of decisions or lessons has to change together with them, or GitHub's check treats the change as a release, because of a word in the file's name. They have such a note too, in the same folder or in a folder above. That makes 10 notes in all.
+- GitHub's check failed on the first version of this change, because six files may not change alone. They were taken out and have a note instead. No wording in our notes on passages, no division and no rating changed between the two versions.
 - A new check, `scripts/validate_scripture_rule_on_instructions.py`, fails when a listed file or note loses the rule, or when a new prompt, command or skill is added without it. It runs with the repository's other checks.
 - The script that makes the two calibration briefs of T1320 now puts the rule first, so that it still makes exactly those two files. The readers of that finished trial were sent the briefs without the rule.
 - 369 places in our notes that said "undecided", "not decided", "left open" or something similar, or that set a critical theory beside Scripture's own word, are reworded, for 163 passages. They now say what is meant, for example that the point is not discussed there or can be read in more than one way. For 12 passages in Isaiah and the Psalms, the new wording also names a place in the New Testament that speaks to the point.
@@ -168,9 +167,9 @@
 
 ## Validation run
 
-- On a full copy of `main` at bbff2771c0c3 (which holds update T992) with this change: the new check read 71 instruction files and notes and found no fault. Its own 184 tests pass, including planted faults that it has to catch, such as a label "short story" or "court_tale" in an instruction.
+- On a full copy of `main` at bbff2771c0c3 (which holds update T992) with this change: the new check read 68 instruction files and notes and found no fault. Its own 200 tests pass, including planted faults that it has to catch, such as a label "short story" or "court_tale" in an instruction.
 - The stricter wording check on the same copy: no doubtful wording found outside the 162 listed places. No phrase of seven words newly stands in ten or more notes of one book, in any of the 66 books.
-- Every one of the 64 instruction files was compared with its earlier text. Only the rule was added, apart from the reworded places and labels named above.
+- Every one of the 58 instruction files was compared with its earlier text. Only the rule was added, apart from the reworded places and labels named above.
 - The 369 reworded places stand in 295 rows and 8 planning notes. In each row only the named field differs. No verse range, division, confidence label or order changed.
 - No test or check code depends on the old labels, or on the exact bytes of the files that held them, apart from the one file named above. Older model folders hold some of the same labels as history, and each of those folders has a note about it.
 - All 7,324 files were searched for the 204 old wordings. Of these, 10 short ones, such as "is left open", still stand in other notes, in sentences that were read and kept. The rest are found only in the kept earlier text of a passage and in dated records of earlier changes.
@@ -179,11 +178,13 @@
 - The checks for the 31 books with changed passages: 211 before and 211 after. 38 pass in both, and the same 173 fail in both. These checks were made for a book while it is being divided, and they already failed for reasons that have nothing to do with this change. Two of the failing checks, both for 1 Samuel, have new error lines for the older review records of M8-1Sam-019 and M8-1Sam-173, which name the earlier text.
 - The repository's own checks (`scripts/validate_all.py`): 135 before and 136 after. 131 passed before and 132 pass now. The one more is the new check. The same four fail in both, in a copy without git and without some record folders.
 - The whole test suite: 236 test files before and 237 after. 190 passed before and 191 pass now. The one more is the new check's tests. The same 46 fail in both, in a copy without git and without generated data.
-- A first version also put the rule in `AI_FRONT_DOOR.md` and before the opening line of a YAML file. Two checks failed because of that, so the first file has a note beside it and the second carries the rule after its opening line.
+- An early draft also put the rule in `AI_FRONT_DOOR.md` and before the opening line of a YAML file. Two checks failed because of that, so the first file has a note beside it and the second carries the rule after its opening line.
+- The list of changed files was checked against GitHub's rules for files that may not change alone. None of the changed files is one of them. The six files that were taken out are the same as on `main`, byte for byte.
 - All these results, the full runs included, come from the final wording of this change.
 
 ## Known risks
 
+- A helper who directly opens one of the files that have a note instead sees the rule only if the note is read too.
 - `.ai/control/bible_wide_chunking_research_registry.yaml` still uses the label "court tales" in one question. Other records name its exact bytes, so it can't change by itself. The note beside it says to read "court accounts".
 - The new check proves that the rule is there. It can't prove that a helper obeyed it.
 - An instruction kept outside the watched folders is found only if someone adds it to the list.
