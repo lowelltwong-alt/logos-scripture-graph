@@ -13,6 +13,10 @@ The campaign's records were written mainly by AI models made by Anthropic, the C
 | SW-005, SW-006, SW-007 | Wordings of the same weight in old working records | Corrected by a note on 2027-01-01; the old files are kept unchanged |
 | SW-009 | Milder wordings that can suggest doubt | Fixed on 2027-01-01 in the records in use |
 | SW-010 | The same kinds of wording in old working records | Notes added on 2027-01-01; the old files are kept unchanged |
+| SW-011 | Verses called a later addition, moved from their place, or remade | Fixed on 2027-01-02 |
+| SW-012 | The same, in an earlier wording of Hosea 6:7-7:2 kept inside a passage in use | Fixed on 2027-01-02, with a note |
+| SW-013 | The same, in three planning notes | Fixed on 2027-01-02 |
+| SW-014 | The same, in old working records | Corrected by a note on 2027-01-02; the old files are kept unchanged |
 
 ## SW-001: "legend" and "mythic" used for biblical accounts
 
@@ -79,7 +83,7 @@ On 2027-01-01 (T989) the wording was changed in 248 passages in 35 books, 14 pla
 
 Every old and new wording is in `.ai/scratch/multi_model_bible_chunking/M8_fable/receipts/scripture_wording_T989_2027-01-01_LIST.md`. Claude Sonnet 5.6, which did not write the new wording, read the old and new wordings. What it questioned was changed or settled. No person has read them.
 
-Some places keep such a word because it is right there, for example "myths" in 1 Timothy 1:4, which is Scripture's own word, or a sentence that refuses a theory. 88 such places are listed with a reason in `.ai/scratch/multi_model_bible_chunking/M8_fable/checks/scripture_wording_places.json`. The same file lists 82 places where a record keeps its own earlier wording as history.
+Some places keep such a word because it is right there, for example "myths" in 1 Timothy 1:4, which is Scripture's own word, or a sentence that refuses a theory. 80 such places are listed with a reason in `.ai/scratch/multi_model_bible_chunking/M8_fable/checks/scripture_wording_places.json`. The same file lists 82 places where a record keeps its own earlier wording as history.
 
 ## SW-010: old working records
 
@@ -108,6 +112,37 @@ These 13 other files hold a few milder wordings and have no note beside them:
 - `scripts/build_historical_books_candidate_chunks.py`
 - `scripts/refine_dan_2_7_aramaic_wave.py`
 
+## SW-011 to SW-014: "later addition" and "displaced"
+
+These are major issues. They were found on 2027-01-01, after the full search described above. That search did not look for this family of words, and the automatic check did not know it either, so it passed them.
+
+The notes said or hinted that some verses were added later, or had been moved from their proper place. Apart from the note on 1 Samuel 13:1, which cites a footnote about Greek manuscripts, none of them gave evidence from the Hebrew or Greek text. No division of a passage was decided by them. Where a note weighs another division, it now gives that division and the reasons in the text.
+
+| Entry | Where | Was | Now | What was wrong |
+|---|---|---|---|---|
+| SW-011 | M8-Hos-043 (Hosea 6:7-7:7) | "may be an addition" | "At 6:11 Judah is addressed by name, as at 6:4" | Suggested, without evidence, that God's word to Judah was added later. |
+| SW-011 | M8-Joel-012 (Joel 3:4-8) | "often judged a prose expansion" | "speaks here to Tyre, Sidon and all the regions of Philistia by name" | Repeated an unchecked opinion that these words of the LORD were added as the book grew. |
+| SW-011 | M8-Ps-148 (Psalm 51:18-19) | "a later liturgical addition" | "David's prayer for himself can run straight on into his prayer for the city" | Left open that the end of David's psalm is not David's. |
+| SW-011 | M8-Job-108 (Job 27:13-23) | "displaced Zophar material" | "both are Job's words under the heading at 27:1" | Named as the chief alternative that these words are not Job's, though the text gives them to Job. |
+| SW-011 | M8-Job-128 (Job 31:38-40) | "displaced from its rhetorical position" | "the series of 'if' oaths resumes at 31:38" | Raised the idea that the verses had been moved, though it rejected it. |
+| SW-011 | M8-Josh-049 (Joshua 8:30-35) | "chronologically displaced material" | "Joshua's altar on Mount Ebal is a new act at a new place" | Presented the order of the account as an open question. |
+| SW-011 | M8-1Sam-067 (1 Samuel 13:1) | "a doubly reconstructed verse" | "two numerals are in question in this verse, not one" | Made a question about two numerals sound as if the verse had been made up again. |
+| SW-011 | M8-2Sam-104 (2 Samuel 17:23) | "a deliberately displaced epilogue" | "its own epilogue" | Suggested that the notice does not stand in its own place. |
+| SW-011 | M8-1Tim-020 (1 Timothy 6:17-19) | "displaced from 6:9-10" | "returns to the theme of riches in 6:9-10" | Suggested that Paul's words had been moved. |
+| SW-012 | M8-Hos-017, kept inside M8-Hos-043 (Hosea 6:11) | "often judged an addition" | "At 6:11 Judah is addressed by name, as at 6:4" | The same as in the passage in use. A note beside it says that the sentence was replaced. |
+| SW-013 | `book_strategy/Job.md` (Job 31:38-40) | "which some call 'misplaced'" | "read where it stands" | The same as in the passage it plans. |
+| SW-013 | `book_strategy/Joel.md` (Joel 3:4-8) | "often read as a prose insertion" | "the LORD turns to Tyre and Sidon by name" | The same as in the passage it plans. |
+| SW-013 | `book_strategy/Josh.md` (Joshua 8:30-35) | "the displaced-material hypothesis" | "The unit is kept where the received text places it" | The same as in the passage it plans. |
+| SW-013 | `book_strategy/Josh.md` (Joshua 24:2-13) | "a source-critical framework" | "a reviewer who gives more weight to its topical joints" | The same as in the passage it plans. |
+
+SW-014: all 1,342 readable files in the M8 folder were searched with the eight new rules. Eight old working records hold this kind of wording. They are kept unchanged, and each has a note in its folder. Five had no note before: two in `.ai/scratch/multi_model_bible_chunking/M8_fable/receipts/baselines/` and three in `.ai/scratch/multi_model_bible_chunking/M8_fable/sp_durable/campaign/`, on Hosea 6:11, Job 27:13-23, Job 31:38-40 and Psalm 51:18-19. Three were in folders with a note, which now names them: `.ai/scratch/multi_model_bible_chunking/M8_fable/sp_durable/campaign/hardness_batch_02.json` (Haggai 1:15 and John 1:1-18), `.ai/scratch/multi_model_bible_chunking/M8_fable/reviews/1Sam/review_packets.jsonl` (1 Samuel 13:1) and `.ai/scratch/multi_model_bible_chunking/M8_fable/reviews/Gen/review_packets.jsonl` (Genesis 11:1-9). Receipts that quote the old wording to show what was replaced are not counted.
+
+The complete old and new texts are in `.ai/scratch/multi_model_bible_chunking/M8_fable/receipts/scripture_wording_T992_2027-01-02_LIST.md`.
+
+What was not checked: some Greek and Dead Sea Scroll copies are said to place Joshua 8:30-35 elsewhere, and we have not compared them ourselves. At 1 Samuel 13:1 we rely on the footnote of the World English Bible for what the Greek manuscripts read. The new wordings were written by one AI model and read by another. No person has read them.
+
 ## The automatic check
 
 `scripts/validate_scripture_wording.py` runs with the repository's other checks. It reads the published passages, the shared lists, the planning notes, the word lists and the public pages, and it fails when it finds one of a long list of words and labels. It finds words, not meaning, so a reader from another AI model also checks new wording before it is published.
+
+On 2027-01-02 eight rules were added to it for "later addition", "displaced" and "reconstructed" wording, with planted examples that it must catch and ordinary sentences that it must let pass. Two listed places in the Joshua planning note were taken off the list, because their sentences are reworded.

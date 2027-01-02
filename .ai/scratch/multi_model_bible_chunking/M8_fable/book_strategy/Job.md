@@ -226,8 +226,8 @@ source-critical theories: canon/authorship is NON-AUTHORIZED)
    independent interlude. Parent grouping either way; 28:28 adonai
    singleton + refrain 28:12/28:20 argue internal structure.
 8. 31:38-40a after the 31:35-37 signature plea (the final
-   protasis, which some call "misplaced"; this entry is argued from the
-   im-series positions, not from emendation).
+   protasis, read where it stands; this entry is argued from the
+   im-series positions).
 9. 32:1-5|32:6 prose-to-poetry inside the Elihu intro (PE 32:1 AND 32:5).
 10. 35|36 vs 34|35 Elihu speech seams (35:1 defective spelling member;
     36:1 vayosef not vaya'an — the formula CHANGES, disclose it).

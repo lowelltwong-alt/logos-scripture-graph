@@ -35,6 +35,8 @@
 > NAS, trustworthiness and church-fathers lists plus the T960 and T981 catalogs, with 109 new gaps
 > and 28 image/text pairs. Pointers only. README holds the goal and rules; Codex and Grok prompts sit beside it.
 
+> **M8 wording fixes (T992, 2027-01-02):** notes on 9 passages in 8 books and 3 planning notes no longer call verses a later addition or displaced, old records have a correction note, and `scripts/validate_scripture_wording.py` has eight more rules. No verse, division or confidence label changes; candidate only. Task: `.ai/tasks/T992.task.yaml`; handoff: `.ai/handoffs/T992/handoff.md`.
+
 > **M8 changes at hard passages (T991, 2027-01-02):** 37 published books changed: 54 changes of verses (88 passages retired, 93 new) and 83 added notes and corrected texts in 81 kept passages. The owner approved the changes of verses (2027-01-01). Written by one model and read by a second; no person has read the rows, and the finished new passages have not yet had their own reading by two readers. Record and crosswalk: `.ai/scratch/multi_model_bible_chunking/M8_fable/sp_durable/campaign/hard_passages_2027-01/`.
 
 > **M8 wording check (T989, 2027-01-01):** notes on 248 passages in 35 books, 14 planning notes and two word lists are reworded, old records have a correction note, and `scripts/validate_scripture_wording.py` is added. No verse, division or confidence label changes; candidate only. Task: `.ai/tasks/T989.task.yaml`; handoff: `.ai/handoffs/T989/handoff.md`.

@@ -63,6 +63,14 @@ RULES = [  # class, family, pattern (run on normalised text: lower case kept, _ 
  ("B", "interpolation", r"(?i)\binterpolat\w+"),
  ("B", "hyperbole", r"(?i)\bhyperbol\w+"),
  ("B", "type-scene", r"(?i)\btype[- ]scenes?\b"),
+ ("B", "later addition", r"(?i)\b(?:judged|thought|considered|regarded|taken|seen|treated|read|viewed|held|said|suspected|dismissed|explained)(?: to be| as)? an? (?:\w+ ){0,2}(?:additions?|insertions?|expansions?|intrusions?|gloss(?:es)?|accretions?|supplements?)\b"),
+ ("B", "later addition", r"(?i)\b(?:may|might|could|must|would) (?:well |probably |possibly |perhaps )?(?:be|have been) an? (?:\w+ ){0,2}(?:additions?|insertions?|expansions?|intrusions?|gloss(?:es)?|accretions?|supplements?)\b"),
+ ("B", "later addition", r"(?i)\b(?:is|was|are|were) (?:probably |possibly |likely |perhaps |often )?an? (?:later|secondary|prose|liturgical|editorial|scribal|marginal|post[- ]?exilic) (?:\w+ )?(?:additions?|insertions?|expansions?|intrusions?|gloss(?:es)?|accretions?|supplements?)\b"),
+ ("B", "later addition", r"(?i)\b(?:later|secondary|subsequent|post[- ]?exilic) (?:\w+ ){1,2}(?:additions?|insertions?|expansions?|intrusions?|gloss(?:es)?|accretions?|supplements?)\b"),
+ ("B", "displaced text", r"(?i)\b(?:read|taken|treat(?:ed|ing)?|regarded|seen|judged|viewed|considered|explained|call(?:ed|s)?)\b(?: [\w:.,-]+){0,6}? [\x22'\u201c]?(?:chronologically )?(?:dis|mis)placed\b(?! (?:trust|faith|hope|confidence|zeal))"),
+ ("B", "displaced text", r"(?i)\b(?:dis|mis)placed[- ](?:\w+ ){0,2}(?:hypothesis|(?:verses?|text|words?|lines?|passages?|speech(?:es)?|material|sections?|oracles?|psalms?|songs?|sayings?|strophes?|stanzas?|fragments?|chapters?|notices?))\b|\b(?:dis|mis)placement of (?:the |these |this )?(?:\w+ ){0,2}(?:verses?|text|words?|lines?|passages?|speech(?:es)?|material|sections?|oracles?|psalms?|songs?|sayings?|strophes?|stanzas?|fragments?|chapters?|notices?)\b"),
+ ("B", "displaced text", r"(?i)\b(?:verses?|text|words?|lines?|passages?|speech(?:es)?|material|sections?|oracles?|psalms?|songs?|sayings?|strophes?|stanzas?|fragments?|chapters?|notices?) (?:\w+ ){0,2}(?:is|are|was|were|has been|have been) (?:\w+ ){0,2}(?:displaced|misplaced|dislocated|transposed)\b|\bout of (?:its |their )(?:original|proper) (?:place|position|order)\b"),
+ ("B", "rebuilt text", r"(?i)\breconstructed (?:verses?|text|lines?)\b|\bbook's growth\b|\bgrowth of the (?:book|text|psalm|collection)\b"),
 ]
 RULES = [(c, f, re.compile(p)) for c, f, p in RULES]
 TEXT = {".json", ".jsonl", ".yaml", ".yml", ".md", ".txt", ".py", ".toml", ".csv", ".ttl", ".html"}

@@ -21,6 +21,14 @@ PLANT = {  # every planted text must be found, with this class
     "the supposed miracle": "B", "Miracle/historicity/ethics remain undecided": "B", "two sources were joined": "B",
     "a later interpolation": "B", "betrothal_type_scene": "B", "courtTale": "B", "authorship disputed": "B", "court hyperbole": "B",
     "the third-cycle disarray": "B",
+    "The word to Judah may be an addition": "B", "The verse is often judged an addition": "B",
+    "The passage is often judged a prose expansion": "B", "often read as a prose insertion": "B",
+    "a later liturgical addition": "B", "this is a secondary prose supplement": "B", "the line was a marginal gloss": "B",
+    "Treating verses 13-23 as displaced Zophar material": "B", "This pair has sometimes been read as displaced from its position": "B",
+    "Reading 8:30-35 as chronologically displaced material": "B", "read 6:17-19 as displaced from 6:9-10": "B",
+    "which some call \"misplaced\"": "B", "favoring the displaced-material hypothesis": "B", "these verses are dislocated": "B",
+    "the verse stands out of its original place": "B", "this is a doubly reconstructed verse": "B",
+    "a judgement about the book's growth": "B", "the growth of the text": "B",
     "le\u00adgend": "A", "\uff2c\uff25\uff27\uff25\uff2e\uff24": "A", "ex\neventu": "A",
 }
 CLEAN = [
@@ -28,6 +36,11 @@ CLEAN = [
     "These words are missing from two early copies.", "They cast lots before the LORD",
     "Model: claude-fable-5-1, folder M8_fable, Fable boss", "the punctuation of printed editions", "retrospective summary",
     "Jonah was three days in the fish", "the prophecy is fulfilled", "the redacted copy",
+    "the psalm moves from misplaced trust to rightly placed trust", "the people were displaced from their land",
+    "The clause has a fronted topic, a dislocated construction", "v.21 has already displaced the scene to the next day",
+    "double-image simile mapped onto misplaced trust", "not as evidence the seam itself is misplaced",
+    "In addition, the king spoke", "the gloss in the lexicon is 'servant'", "God added fifteen years to his life",
+    "a reconstructed passage is a reading", "the growth of the church", "an addition to the list of cities",
 ]
 TEXT = "Cunningly devised myths"
 
