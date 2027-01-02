@@ -8,11 +8,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 PATH = ROOT / ".ai/scratch/multi_model_bible_chunking/M7_sol/book_chunks/Dan/chunks.jsonl"
 DETAILS = {
-    2: ("dream_report_and_court_tale", "Court crisis, dream report, interpretation, and royal response", ["narrative_frame", "Aramaic_language_onset", "dream_report", "interpretation", "response_closure"]),
-    3: ("court_tale_with_hymnic_insert", "Image dedication, refusal, furnace narrative, and deliverance hymn/response", ["decree", "refusal_dialogue", "hymnic_insert", "narrative_closure"]),
+    2: ("dream_report_and_court_narrative", "Court crisis, dream report, interpretation, and royal response", ["narrative_frame", "Aramaic_language_onset", "dream_report", "interpretation", "response_closure"]),
+    3: ("court_narrative_with_hymn", "Image dedication, refusal, furnace narrative, and deliverance hymn/response", ["decree", "refusal_dialogue", "hymnic_insert", "narrative_closure"]),
     4: ("royal_dream_testimony", "Royal proclamation, dream, interpretation, humiliation, and restoration", ["proclamation_frame", "dream_report", "interpretation", "first_person_testimony", "restoration_closure"]),
-    5: ("banquet_sign_and_judgment_tale", "Banquet, writing sign, interpretation, judgment, and succession", ["banquet_frame", "sign_event", "interpretation", "judgment_closure"]),
-    6: ("court_plot_and_lions_tale", "Administrative plot, decree, lions episode, and royal proclamation", ["administrative_frame", "decree", "night_intervention", "proclamation_closure"]),
+    5: ("banquet_sign_and_judgment_narrative", "Banquet, writing sign, interpretation, judgment, and succession", ["banquet_frame", "sign_event", "interpretation", "judgment_closure"]),
+    6: ("court_plot_and_lions_narrative", "Administrative plot, decree, lions episode, and royal proclamation", ["administrative_frame", "decree", "night_intervention", "proclamation_closure"]),
     7: ("aramaic_apocalyptic_vision", "Night vision of beasts, heavenly court, interpretation, and closure", ["vision_frame", "beast_sequence", "heavenly_court", "interpretation", "vision_closure"]),
 }
 
@@ -29,7 +29,7 @@ def main() -> int:
         row["working_title"] = title
         row["working_title_origin"] = "dan_2_7_aramaic_wave_v1"
         row["working_title_is_boundary_authority"] = False
-        row["boundary_rationale"] = "Chapter-sized outer candidate retained provisionally; Aramaic/Hebrew language shifts, court-tale frames, dream reports, hymnic inserts, and vision interpretations require independent review."
+        row["boundary_rationale"] = "Chapter-sized outer candidate retained provisionally; Aramaic/Hebrew language shifts, court-narrative frames, dream reports, hymns, and vision interpretations require independent review."
         row["candidate_internal_seams"] = seams
         row["original_language_translation_holds"] = ["Aramaic/Hebrew language boundary, court titles, dream/vision vocabulary, and textual variants require qualified review"]
         row["cross_reference_holds"] = ["Daniel/prophetic/apocalyptic parallels are leads only; symbol correspondence cannot authorize a seam"]

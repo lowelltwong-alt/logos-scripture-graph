@@ -17,6 +17,9 @@ The campaign's records were written mainly by AI models made by Anthropic, the C
 | SW-012 | The same, in an earlier wording of Hosea 6:7-7:2 kept inside a passage in use | Fixed on 2027-01-02, with a note |
 | SW-013 | The same, in three planning notes | Fixed on 2027-01-02 |
 | SW-014 | The same, in old working records | Corrected by a note on 2027-01-02; the old files are kept unchanged |
+| SW-015 | Most working instructions did not carry the rule at the top | Fixed on 2027-01-02; files that can't change have a note beside them |
+| SW-016 | "Undecided" and similar words in notes on 163 passages | Fixed on 2027-01-02 |
+| SW-017 | "Short story", "tale" and "etiology" as labels in helper files and scripts | Fixed on 2027-01-02 in 5 files; one bound file keeps the label and has a note beside it |
 
 ## SW-001: "legend" and "mythic" used for biblical accounts
 
@@ -112,6 +115,8 @@ These 13 other files hold a few milder wordings and have no note beside them:
 - `scripts/build_historical_books_candidate_chunks.py`
 - `scripts/refine_dan_2_7_aramaic_wave.py`
 
+On 2027-01-02 the labels in the three scripts were changed, and the research registry got a note beside it (see SW-017). The list of folders above did not name `M7_sol/`. It now has a `WORDING_NOTE.md` too (see SW-017).
+
 ## SW-011 to SW-014: "later addition" and "displaced"
 
 These are major issues. They were found on 2027-01-01, after the full search described above. That search did not look for this family of words, and the automatic check did not know it either, so it passed them.
@@ -141,8 +146,77 @@ The complete old and new texts are in `.ai/scratch/multi_model_bible_chunking/M8
 
 What was not checked: some Greek and Dead Sea Scroll copies are said to place Joshua 8:30-35 elsewhere, and we have not compared them ourselves. At 1 Samuel 13:1 we rely on the footnote of the World English Bible for what the Greek manuscripts read. The new wordings were written by one AI model and read by another. No person has read them.
 
+## SW-015: instructions without the rule
+
+This is a major issue. It was found on 2027-01-01. The rules page was made that day and `AGENTS.md` pointed to it, but most of our working instructions did not carry the rule. Of the 64 instruction files listed for this entry, only `AGENTS.md` named it. None of them had the full rule at the top. A helper who was given one of the others could write notes without ever seeing it. That left the way open for doubtful wording in our notes. We can't show that the missing rule caused any one of the sentences above.
+
+What was done on 2027-01-02:
+
+- The rule stands at the top of 64 instruction files: the entry pages, prompts, commands, skills, review and method briefs, and the rules for dividing the text. The text is the same in each, and is kept in `docs/bible-chunking-campaign/SCRIPTURE_IS_TRUE_RULE_TOP.md`.
+- 10 more files and one folder can't change, because other records or tests name their exact bytes. Each of the 7 folders they stand in has a note, `SCRIPTURE_IS_TRUE_READ_FIRST.md`, that holds the rule and says which files it governs.
+- A new automatic check, `scripts/validate_scripture_rule_on_instructions.py`, fails when a listed file or note loses the rule, or when a new prompt, command or skill is added without it.
+
+What remains:
+
+- A helper who opens one of the bound files directly sees the rule only if the note beside it is read too.
+- The messages sent to helpers in December 2026, and older versions of the instructions, are kept as they were. They don't carry the rule.
+- The check proves that the rule is there. It can't prove that a helper obeyed it. New wording is still read for meaning.
+
+The list of files is in `.ai/scratch/multi_model_bible_chunking/M8_fable/checks/scripture_rule_instructions.json`, and the receipt is `.ai/scratch/multi_model_bible_chunking/M8_fable/receipts/scripture_rule_T993_2027-01-02.json`.
+
+## SW-016: "undecided" and similar words in our notes
+
+Some notes said "undecided", "left open" or something similar where they left a point out, or where they did not choose between two or more readings. A few notes also set a critical theory about the date, author or meaning of a book beside Scripture's own word. A reader could take all this as doubt about Scripture itself. The project doesn't mean that. The notes now say what is meant, for example that the point is not discussed there or can be read in more than one way. For 12 passages in Isaiah and the Psalms, the new wording also names a place in the New Testament that speaks to the point. For 18 passages in Luke, "owner question" meant a question about our own grading method, and the notes now say so.
+
+369 places were changed on 2027-01-02, for 163 passages: 168 in the passages' own notes, 180 in the shared lists, which partly repeat those notes, and 21 in planning notes. No verse, division or confidence label changes. Every old and new wording, with its place, is in `.ai/scratch/multi_model_bible_chunking/M8_fable/receipts/scripture_wording_T993_2027-01-02_LIST.md`. Other notes still use words such as "left open" or "open question". They were read and kept on purpose, for the reasons given below. Each look was a search for words, and the last one still found sentences that the earlier ones had missed. A sentence that says the same in other words may still have been missed.
+
+The new wordings were read in two rounds. All the readers were AI helpers. In each round the reader had not written the wordings.
+
+In the first round a second reader read 56 different wordings, each next to the old sentence and its passage. That reader accepted 35 as written, corrected 21, and proposed 49 further corrections of the same kind in other places. Another reader then read the finished list. The five notes named in that reader's findings were put right.
+
+In the second round we searched the live notes for words such as "open", "unresolved" and "undecided", and read all 612 sentences found. Of these, 500 stay as they are. They speak of our own division, rating, method or records, or of an honest difference in manuscripts, hard words or faithful readers, or they use the word in its everyday sense. The other 112 were changed. A different reader then checked 116 wordings, accepted 101 and corrected 15. Of those 15 faults, one was serious: the new note on Acts 13:48 said that a point was not discussed, although the same note discusses it. That reader also named three more wordings, which stand in 10 places, and these were put right too.
+
+After those two rounds we looked once more. We read 68 more sentences with similar wording and 71 places that speak of authorship, date, sources or critical theories, and then searched the notes for more of the same kind. We put right 8 notes with similar wording, in 15 places, and 12 notes that set a critical theory about date, author or meaning beside Scripture's own word, or left such a question without an answer, in 25 places. Where Scripture itself speaks to the point, these notes now give its word first. Where such a theory is still named, they say that it decides nothing, or that it is only reported and not relied on. The notes on two passages from the earlier rounds were also improved. A different reader then checked these last wordings, notes and public sentences, accepted 26 and corrected 9.
+
+## SW-017: "short story" and "tale" as labels in helper files and scripts
+
+This is a major issue. It was found on 2027-01-02. Some of our own helper files and scripts gave true accounts a label that is used for made-up writing. Ruth was called a "short story", and the accounts in Daniel were called "court tales". A list for the Gospels said "miracle story". Two scripts used "etiology" for Esther 9, 1 Samuel 5-6 and 2 Kings 17. That word is often used for a story made up to explain a custom or a name. All these accounts are true.
+
+Our automatic wording check did not find these labels, because it does not read these files. It also did not know the label "short story". SW-010 had already listed the three scripts and the research registry as holding "milder wordings", but we left them as they were. That was our mistake.
+
+14 labels in 5 files were changed on 2027-01-02:
+
+| File | About | Old | New |
+|---|---|---|---|
+| `.ai/control/bible_book_literature_prompt_hints.yaml` | Ruth | [short_story, dialogue, genealogy] | [narrative, dialogue, genealogy] |
+| `docs/chunking/LITERARY_POLICIES.md` | the Gospels | parable, miracle story, discourse unit | parable, miracle account, discourse unit |
+| `scripts/augment_sol_candidate_literary_metadata.py` | Ruth | short_story_with_dialogue_and_genealogy | narrative_with_dialogue_and_genealogy |
+| `scripts/augment_sol_candidate_literary_metadata.py` | Daniel 1-6 | else "court_tale"), "Aramaic court tale or symbolic vision cycle" | else "court_narrative"), "Aramaic court account or symbolic vision cycle" |
+| `scripts/augment_sol_candidate_literary_metadata.py` | Daniel 2 | Dan 2 dream report/interpreted court tale | Dan 2 dream report and its interpretation at court |
+| `scripts/augment_sol_candidate_literary_metadata.py` | Esther 9 | Esth 9 festival etiology and chronology | Esth 9 account of how the feast began, and chronology |
+| `scripts/refine_dan_2_7_aramaic_wave.py` | Daniel 2 | dream_report_and_court_tale | dream_report_and_court_narrative |
+| `scripts/refine_dan_2_7_aramaic_wave.py` | Daniel 3 | court_tale_with_hymnic_insert | court_narrative_with_hymn |
+| `scripts/refine_dan_2_7_aramaic_wave.py` | Daniel 5 | banquet_sign_and_judgment_tale | banquet_sign_and_judgment_narrative |
+| `scripts/refine_dan_2_7_aramaic_wave.py` | Daniel 6 | court_plot_and_lions_tale | court_plot_and_lions_narrative |
+| `scripts/refine_dan_2_7_aramaic_wave.py` | Daniel 2-7 | court-tale frames, dream reports, hymnic inserts, | court-narrative frames, dream reports, hymns, |
+| `scripts/build_historical_books_candidate_chunks.py` | 1 Samuel 5-6 | etiological_narrative+ritual | narrative+ritual |
+| `scripts/build_historical_books_candidate_chunks.py` | 2 Samuel 8-10 | royal_annals+court_story | royal_annals+court_narrative |
+| `scripts/build_historical_books_candidate_chunks.py` | 2 Kings 17 | "deportation_formula","etiology"] | "deportation_formula","reason_for_exile"] |
+
+The three scripts were written for an older trial. The passage files they wrote are in the older folder `.ai/scratch/multi_model_bible_chunking/M7_sol/`. 54 files there still use "tale" or "etiology" as labels, for example "court tale" for Daniel. They are kept as history. That folder had no note about this. On 2027-01-02 a note was added, `.ai/scratch/multi_model_bible_chunking/M7_sol/WORDING_NOTE.md`. It also says how to read the word "historicity" in 321 files there, which mostly say that they do not decide it, and the words "mythic" and "myth/history" in 36 files. Scripture is not myth. What Scripture tells as an event did happen.
+
+What remains:
+
+- `.ai/control/bible_wide_chunking_research_registry.yaml` still asks "How should court tales, visions, interpretation speeches, and time-symbol passages be separated?" Other records name the exact bytes of that file, so it can't change by itself. The note beside it, `.ai/control/SCRIPTURE_IS_TRUE_READ_FIRST.md`, says to read "court accounts". It should be corrected when those records are next renewed.
+- `scripts/annotate_remaining_scaffold_review_holds.py` keeps the word "tale" in a list of words it searches for. It gives no passage that label.
+- Older model folders, and the dated handoff and lesson of T521, keep their wording as history (see SW-010). Every folder of an earlier trial in which a search for these words found doubtful wording now has a note.
+
+The new check `scripts/validate_scripture_rule_on_instructions.py` now also fails when one of these labels, or "legend", "myth", "folklore" or "fable", stands in a listed instruction file, a bound file, a note beside one, or one of the two planning files for kinds of writing. It allows only exact places that it names: a sentence that forbids the words, the name of the AI model Fable, and the one label above. With a capital, "Fable" is not caught outside the two planning files, because it is also that model's name.
+
 ## The automatic check
 
 `scripts/validate_scripture_wording.py` runs with the repository's other checks. It reads the published passages, the shared lists, the planning notes, the word lists and the public pages, and it fails when it finds one of a long list of words and labels. It finds words, not meaning, so a reader from another AI model also checks new wording before it is published.
 
 On 2027-01-02 eight rules were added to it for "later addition", "displaced" and "reconstructed" wording, with planted examples that it must catch and ordinary sentences that it must let pass. Two listed places in the Joshua planning note were taken off the list, because their sentences are reworded.
+
+On 2027-01-02 a second check was added beside it, `scripts/validate_scripture_rule_on_instructions.py`. It checks that our working instructions carry the rule at the top (see SW-015) and don't use labels such as "short story" for Scripture (see SW-017).

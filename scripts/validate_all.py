@@ -897,6 +897,10 @@ def build_gates(*, research_ci: bool = False) -> list[tuple[str, list[str]]]:
             [PY, str(ROOT / "scripts" / "validate_scripture_wording.py")],
         ),
         (
+            "validate_scripture_rule_on_instructions.py",
+            [PY, str(ROOT / "scripts" / "validate_scripture_rule_on_instructions.py")],
+        ),
+        (
             "validate_t513_portable_ocr_adoption.py",
             [PY, str(ROOT / "scripts" / "validate_t513_portable_ocr_adoption.py")],
         ),

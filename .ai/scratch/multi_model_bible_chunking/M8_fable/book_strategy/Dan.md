@@ -359,21 +359,21 @@ INFERRED.
     `web:Dan.4.34`-`web:Dan.4.37`=`oshb:Dan.4.31`-`oshb:Dan.4.34`. Expected: medium_low. Listed for Fable.
 
 Divided readings. Each is reported neutrally, with the attribution given in the hardness file or as general knowledge
-[REPORTED; not adjudicated]. None moves a seam, and the strategy takes no position on any of them.
+[REPORTED; not adjudicated]. None moves a seam. A theory that starts by doubting Scripture decides nothing here, and what Scripture itself says stands (Daniel's visions, Dan 7:1-2; Daniel the prophet, Matt 24:15); on differences among readers that Scripture does not settle, the strategy takes no position.
 - Canon. The book is placed among the Writings in the Jewish canon and among the Prophets in Christian Old Testaments.
   Catholic and Orthodox canons include the Greek additions; Protestant canons do not.
-- Date and authorship. A sixth-century setting and authorship is held in traditional Jewish and Christian reading. A
-  second-century (Maccabean) date for the final form is held in critical scholarship.
-- 9:24-9:27. The readings are messianic (traditional Christian), dispensational (a gap before the last week) and
-  Antiochene (critical scholarship).
-- 7:13. The one like a son of man is read as an individual (messianic readings) or as a corporate figure (the holy ones
-  of 7:18 and 7:27).
-- The fourth kingdom. It is read as Rome (traditional Jewish and Christian) or as Greece (critical scholarship).
+- Date and authorship. Daniel himself speaks in the book: he wrote the dream down (7:1-2) and is told to seal the book (12:4), and Jesus calls him Daniel the prophet (Matt 24:15). Traditional Jewish and Christian reading holds to a sixth-century setting and Daniel's authorship. A
+  second-century (Maccabean) date for the final form is a theory of critical scholarship; it decides nothing here.
+- 9:24-9:27. Jesus speaks of the abomination of desolation as something his hearers will yet see (Matt 24:15). The readings are messianic (traditional Christian) and dispensational (a gap before the last week). A third, the
+  Antiochene reading, belongs to critical scholarship and decides nothing here.
+- 7:13. Jesus speaks of the Son of Man coming on the clouds as himself (Matt 26:63-64; Mark 14:61-62), and messianic readings take the one like a son of man as an individual. A reading of him as a corporate figure (the holy ones
+  of 7:18 and 7:27) is reported only.
+- The fourth kingdom. Daniel counts Media and Persia as one, with Greece after them (8:20-21). Traditional Jewish and Christian reading takes the fourth kingdom as Rome. A view common in critical scholarship, that it is Greece, decides nothing here.
 - 8:14. The evenings and mornings are the basis of the Seventh-day Adventist sanctuary doctrine.
-- 12:2. The verse is used as a proof text for resurrection, as the hardness file reports; the file links it to John 5:28-29 [REPORTED hardness_batch_01.json]. Which traditions use it this way is not measured here.
+- 12:2. The verse promises that many who sleep in the dust will awake, and Jesus speaks of the same in John 5:28-29. The hardness file reports its use as a proof text for resurrection [REPORTED hardness_batch_01.json]. Which traditions use it this way is not measured here.
 - 3:25. WEB reads "a son of the gods"; KJV reads "the Son of God", which some Christian readings take
   christologically.
-- The abomination. The abomination of 9:27, 11:31 and 12:11 is identified in divided ways. The hardness file links the phrase to 1 Maccabees 1:54 and to Matthew 24:15 and Mark 13:14 [REPORTED hardness_batch_01.json]. This strategy takes no position among these readings.
+- The abomination. The abomination of 9:27, 11:31 and 12:11 is spoken of by Daniel at these verses, and Jesus speaks of the abomination of desolation spoken of through Daniel the prophet (Matt 24:15; compare Mark 13:14). Readers differ over how each of the three verses relates to his word. The hardness file also links the phrase to 1 Maccabees 1:54 [REPORTED hardness_batch_01.json]. How readers relate that event to Jesus' word is not discussed here.
 
 ## §8 Register and hygiene
 

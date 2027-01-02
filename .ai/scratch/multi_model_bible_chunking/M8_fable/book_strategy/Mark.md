@@ -338,7 +338,7 @@ Rowing rule (rule 3; INFERRED, for Fable). A row is one contiguous span, so the 
 **FLAGGED REGION:** 13:1-37 (13:14; 13:30-32)
 - P19 13:1-13:37; front seam 12:44/13:1 B, with the rival 13:2/13:3 recorded. The setting runs 13:1-4: the exit at 13:1 (s03), and the seat on the Mount of Olives at 13:3 (κατ ιδιαν, s04; RP pilcrow).
 - Rows inside the discourse: the hardness file's breaks 13:5-23 / 13:24-27 / 13:28-37 are REPORTED. They rest on time notices inside speech (13:17 and 13:24, TIME_NOTICE) and on RP pilcrows at 13:9, 13:14, 13:24 and 13:28, which inform. A speech-internal notice may open a row, never a parent.
-- 13:14: ἀναγινώσκων νοείτω- is an aside whose voice is left undecided and disclosed; it opens no row by itself.
+- 13:14: ἀναγινώσκων νοείτω- is an aside whose voice can be read two ways, which the row discloses without choosing; it opens no row by itself.
 - 13:30-32: the amen saying at 13:30 and περι δε at 13:32 (EXTRACTED: the inventory's rom_peri_de control hit) are row-onset candidates. 13:32 is a reception item.
 - The final checker reads the setting rows, each speech-internal row onset, and the 13:14 disclosure.
 - Expected: medium_low for 13:1-4 and the 13:24-27 seams.
