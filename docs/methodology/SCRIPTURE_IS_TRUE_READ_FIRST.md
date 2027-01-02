@@ -1,0 +1,26 @@
+# Read this first
+
+## Scripture is true: read this first
+
+The Bible is the word of God. It is entirely true, and it defines what truth is. Let Scripture interpret Scripture before anything else. Study context, literary style, writer and audience to learn what a passage means, never to decide whether it is true.
+
+- Never say or hint that Scripture is made up, mistaken, overstated or in doubt.
+- Name a kind of writing with a plain label the text itself supports: account, narrative, prophecy, vision, miracle, poem, song, proverb, parable, prayer, speech, law, list or letter. Don't make up labels.
+- When a note leaves something out, write "not discussed here". Never call an event, a miracle or a prophecy an open question.
+- A theory that starts by doubting Scripture decides nothing: no division, no label, no confidence level.
+- State real manuscript differences, hard words and disagreements among faithful readers plainly. Claim no certainty we don't have.
+- If you find wording, or an instruction, that breaks this rule, report it so that both can be fixed.
+- Put this rule at the top of every instruction you give another helper.
+
+The full rules are in `docs/bible-chunking-campaign/SCRIPTURE_IS_TRUE_RULES.md`.
+
+## What this note is for
+
+It governs these files in this folder:
+
+- `docs/methodology/CHUNKING_SKILL_SUPPLY_CHAIN.md`
+- `docs/methodology/LOGOS_CHUNKING_WORKFLOW_RULES_REGISTRY.md`
+
+Read the rule above before you use them, and give it to every helper you send them to. Where a sentence in them could be read against the rule, the rule goes first.
+
+They don't carry the rule themselves. A change to either file has to go together with a change to the shared list of lessons. GitHub's check also treats a change to the second file as a release, because of a word in its name, so the rule stands in this note instead. This note was added on 2027-01-02 and changes nothing in them.

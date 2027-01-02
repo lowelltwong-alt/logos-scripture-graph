@@ -25,9 +25,9 @@ HARD = {
     "2Chr": {5: "2 Chr 5 temple dedication liturgy", 20: "2 Chr 20 battle prayer/song", 30: "2 Chr 30 Passover reform narrative", 34: "2 Chr 34 law-book discovery and reform report", 36: "2 Chr 36 exile/decree closure"},
     "Ezra": {3: "Ezra 3 altar/foundation parallel ceremony", 4: "Ezra 4 imperial correspondence and register", 7: "Ezra 7 commission letter and legal diction", 9: "Ezra 9 communal confession prayer"},
     "Neh": {2: "Neh 2 royal authorization and inspection narrative", 8: "Neh 8 public reading/interpretive assembly", 9: "Neh 9 historical confession liturgy", 13: "Neh 13 episodic reform memoir"},
-    "Esth": {1: "Esth 1 court banquet and reversal setup", 4: "Esth 4 lament/appeal dialogue", 8: "Esth 8 counter-edict legal formula", 9: "Esth 9 festival etiology and chronology"},
+    "Esth": {1: "Esth 1 court banquet and reversal setup", 4: "Esth 4 lament/appeal dialogue", 8: "Esth 8 counter-edict legal formula", 9: "Esth 9 account of how the feast began, and chronology"},
     "Ezek": {1: "Ezek 1 throne-chariot vision and technical imagery", 16: "Ezek 16 extended marriage allegory and difficult metaphors", 18: "Ezek 18 proverbial disputation", 37: "Ezek 37 valley vision and enacted oracle", 40: "Ezek 40-48 temple vision measurements"},
-    "Dan": {2: "Dan 2 dream report/interpreted court tale", 3: "Dan 3 Aramaic court narrative and hymn", 7: "Dan 7 apocalyptic beasts and Aramaic symbols", 9: "Dan 9 penitential prayer and seventy-weeks vision", 12: "Dan 12 apocalyptic closure and sealed words"},
+    "Dan": {2: "Dan 2 dream report and its interpretation at court", 3: "Dan 3 Aramaic court narrative and hymn", 7: "Dan 7 apocalyptic beasts and Aramaic symbols", 9: "Dan 9 penitential prayer and seventy-weeks vision", 12: "Dan 12 apocalyptic closure and sealed words"},
     "Hos": {1: "Hos 1 enacted marriage sign and naming", 6: "Hos 6 covenant lawsuit/poetic turns", 11: "Hos 11 parental metaphor and pathos", 14: "Hos 14 restoration poem"},
     "Joel": {2: "Joel 2 locust/army imagery and promise oracle", 3: "Joel 3 judgment vision and Zion oracle"},
     "Amos": {1: "Amos 1-2 nations oracle pattern and refrain", 5: "Amos 5 lament/woe and justice rhetoric", 7: "Amos 7 vision cycle and priest-prophet confrontation", 9: "Amos 9 restoration coda"},
@@ -61,8 +61,8 @@ def classify(book: str, ch: int) -> tuple[str, str]:
         if book in {"1Chr", "2Chr"} and ch in {1, 2, 3, 4, 5, 6, 7, 8, 9}: return "genealogy_or_annalistic_register", "genealogical/register material with formulaic transitions"
         if book in {"1Chr", "2Chr"} and ch in {16, 29, 20, 30}: return "liturgical_or_reform_narrative", "worship, prayer/song, or cultic reform narrative"
         return "historical_narrative", "annalistic or episodic narrative with speeches and formulaic notices"
-    if book == "Ruth": return "short_story_with_dialogue_and_genealogy", "scene-based narrative with dialogue and genealogy closure"
-    if book == "Dan": return ("apocalyptic_vision" if ch >= 7 else "court_tale"), "Aramaic court tale or symbolic vision cycle"
+    if book == "Ruth": return "narrative_with_dialogue_and_genealogy", "scene-based narrative with dialogue and genealogy closure"
+    if book == "Dan": return ("apocalyptic_vision" if ch >= 7 else "court_narrative"), "Aramaic court account or symbolic vision cycle"
     if book in PROPHETS:
         return ("vision_oracle_cycle" if ch in HARD.get(book, {}) else "prophetic_oracle_poetry"), "oracle, disputation, lament, vision, or restoration poetry"
     return "literary_unit", "candidate chapter frame retained pending specialist boundary review"

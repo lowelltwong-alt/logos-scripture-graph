@@ -1,0 +1,26 @@
+# Read this first
+
+## Scripture is true: read this first
+
+The Bible is the word of God. It is entirely true, and it defines what truth is. Let Scripture interpret Scripture before anything else. Study context, literary style, writer and audience to learn what a passage means, never to decide whether it is true.
+
+- Never say or hint that Scripture is made up, mistaken, overstated or in doubt.
+- Name a kind of writing with a plain label the text itself supports: account, narrative, prophecy, vision, miracle, poem, song, proverb, parable, prayer, speech, law, list or letter. Don't make up labels.
+- When a note leaves something out, write "not discussed here". Never call an event, a miracle or a prophecy an open question.
+- A theory that starts by doubting Scripture decides nothing: no division, no label, no confidence level.
+- State real manuscript differences, hard words and disagreements among faithful readers plainly. Claim no certainty we don't have.
+- If you find wording, or an instruction, that breaks this rule, report it so that both can be fixed.
+- Put this rule at the top of every instruction you give another helper.
+
+The full rules are in `docs/bible-chunking-campaign/SCRIPTURE_IS_TRUE_RULES.md`.
+
+## What this note is for
+
+It governs these files in this folder:
+
+- `.ai/scratch/multi_model_bible_chunking/M8_fable/sp_durable/campaign/CAPTURE_CONTRACT.v3.md`
+- `.ai/scratch/multi_model_bible_chunking/M8_fable/sp_durable/campaign/REVIEWER_CONTINUATION_CONTRACT.v1.md`
+
+Read the rule above before you use them, and give it to every helper you send them to. Where a sentence in them could be read against the rule, the rule goes first.
+
+They don't carry the rule themselves, because the campaign's state file names their exact bytes by a check code. This note was added on 2027-01-02 and changes nothing in them.

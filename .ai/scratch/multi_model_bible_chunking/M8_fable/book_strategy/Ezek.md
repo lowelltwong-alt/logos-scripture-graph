@@ -11,7 +11,7 @@
   NFD-stripped `[֑-ׇ]`, verses-containing-the-form).
 - Status: no theology, no canon/authorship/redaction positions (the "school of Ezekiel", a
   Palestinian versus Babylonian setting, and the relation of chs 40-48 to the Priestly legislation are
-  never argued or assumed), no preferred readings. Interpretive alternatives are uncertainty under the
+  never argued or assumed; the book itself names Ezekiel, 1:1-3 and 24:24, and no theory decides anything against that here), no preferred readings. Interpretive alternatives are uncertainty under the
   schema, not errors.
 
 ## §1 Objective and shape

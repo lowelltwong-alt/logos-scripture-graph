@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Blind calibration briefs (T1320). Original-language text only: no English, no M8 or M9 spans.
 
-Writes calibration/briefs/{hebrew,greek}.md. Each token is shown with its address so a writer can
+Writes calibration/briefs/{hebrew,greek}.md. The project's rule on Scripture stands first. Each token is shown with its address so a writer can
 place a boundary inside a verse. Hebrew lines carry OSHB morphology codes; Greek (RP2018) has none
 staged, which the brief says. Text is reproduced from the governed source views under their licences
 (OSHB CC BY 4.0; Robinson-Pierpont public domain).
@@ -23,6 +23,8 @@ OUT = PILOT / "calibration" / "briefs"
 
 HEB = [("Gen", (1, 1), (2, 25)), ("Ps", (51, 1), (51, 21)), ("Dan", (2, 1), (2, 49)), ("Joel", (3, 1), (4, 21))]
 GRK = [("Rom", (14, 23), (16, 24)), ("Phlm", (1, 1), (1, 25))]
+
+RULE = (L.ROOT / "docs/bible-chunking-campaign/SCRIPTURE_IS_TRUE_RULE_TOP.md").read_text(encoding="utf-8")
 
 COMMON = """You are an independent original-language reader. Divide each passage below into reading units
 (coherent units of discourse a reader would study together) using ONLY the {lang} text given here.
@@ -80,14 +82,14 @@ def grk_lines(book, a, b):
 
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
-    h = [COMMON.format(lang="Hebrew and Aramaic"),
+    h = [RULE, COMMON.format(lang="Hebrew and Aramaic"),
          "Text: OSHB (Westminster Leningrad Codex 4.20), CC BY 4.0. Each token: number, form, OSHB morphology "
          "code (H = Hebrew, A = Aramaic). <פ>/<ס> are received Masoretic paragraph marks: an ancient scribal "
          "layer you may weigh, but not a binding authority. Ketiv forms are shown as printed.\n"]
     for book, a, b in HEB:
         h.append(f"\n## Passage {book} {a[0]}:{a[1]} to {b[0]}:{b[1]} (MT numbering)\n")
         h += heb_lines(book, a, b)
-    g = [COMMON.format(lang="Greek"),
+    g = [RULE, COMMON.format(lang="Greek"),
          "Text: Robinson-Pierpont Byzantine Textform 2018, public domain. Each token: number, form. No "
          "morphology layer is staged: any grammatical label is your reading (INFERRED). In this edition "
          "Rom 14:24-26 is printed after 14:23; another edition omits it there.\n"]

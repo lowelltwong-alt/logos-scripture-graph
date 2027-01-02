@@ -5,7 +5,7 @@
   sp_durable/Jer/freeze/CYCLE_STATE.md §OWNER GATE REPORT 2026-08-28.
 - Substrate: WEB (T421 canonical USFM) + OSHB/WLC (T430 lane), staged and byte-verified at
   sp_durable/Jer/ (Phase 0 complete, smoke-proven; live SP rebuilt per session).
-- Status: candidate-only, NON-AUTHORIZING research. No theology, no canon/authorship positions,
+- Status: candidate-only, NON-AUTHORIZING research. No theology, no canon/authorship positions beyond what the book itself says (the words of Jeremiah, 1:1-3; Baruch wrote them on a scroll at his word, 36:4, 36:32),
   no preferred readings. The ERROR_PATTERN_LEDGER forward-application law was re-derived from the
   ledger at brief-authoring time (E-01..E-18 + B8-RECORD; this document and the briefs carry the
   ledger-named behaviors).
@@ -217,7 +217,7 @@ pattern, applied to the whole Baruch complex). Chapter divisions NEVER cut (tier
 **The two ruled zones (Q4)**: (a) Baruch-narrative complex chs 26-45 — narrative_prose units at
 scene/participant/date seams per the dated-header spine; ch 29 as letter_document; ch 36 scroll
 narrative and ch 45 Baruch oracle each their own units; the 27:1 defective-Jehoiakim setting
-crux HELD OPEN (never silently corrected); 40:7-43:7 Gedaliah-Johanan arc = one narrative chain
+crux DISCLOSED, with the name kept as the text has it (never silently corrected); 40:7-43:7 Gedaliah-Johanan arc = one narrative chain
 with internal scene seams. (b) OAN block chs 46-51 — header-bounded nations_oracle parents per
 the 6+4 header inventory; internal cuts at tier-1 (koh-amar frame changes, hoy onsets,
 vocatives); the 50-51 Babylon complex (110 vv) gets internal stanza discipline with the doxology
