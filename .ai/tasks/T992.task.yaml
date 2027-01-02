@@ -1,0 +1,68 @@
+id: T992
+phase: phase_4
+title: 'M8: reword notes that call verses a later addition or displaced, and make the automatic check stricter'
+mode: build
+status: complete_pending_merge
+owner: claude
+branch: claude/t992-wording-later-addition
+base_ref: origin/main
+summary: Notes that call verses a later addition or displaced are reworded, old working records get a correction note, and the automatic check gets eight more rules. No verse, division or confidence label changes.
+scope:
+  allowed_paths:
+  - .ai/control/PROJECT_STATUS.md
+  - .ai/control/handoff_ledger.jsonl
+  - .ai/control/roadmap_events.jsonl
+  - .ai/handoffs/T992/handoff.md
+  - .ai/scratch/multi_model_bible_chunking/M8_fable/book_chunks/1Sam/chunks.jsonl
+  - .ai/scratch/multi_model_bible_chunking/M8_fable/book_chunks/1Tim/chunks.jsonl
+  - .ai/scratch/multi_model_bible_chunking/M8_fable/book_chunks/2Sam/chunks.jsonl
+  - .ai/scratch/multi_model_bible_chunking/M8_fable/book_chunks/Hos/chunks.jsonl
+  - .ai/scratch/multi_model_bible_chunking/M8_fable/book_chunks/Job/chunks.jsonl
+  - .ai/scratch/multi_model_bible_chunking/M8_fable/book_chunks/Joel/chunks.jsonl
+  - .ai/scratch/multi_model_bible_chunking/M8_fable/book_chunks/Josh/chunks.jsonl
+  - .ai/scratch/multi_model_bible_chunking/M8_fable/book_chunks/Ps/chunks.jsonl
+  - .ai/scratch/multi_model_bible_chunking/M8_fable/book_strategy/Job.md
+  - .ai/scratch/multi_model_bible_chunking/M8_fable/book_strategy/Joel.md
+  - .ai/scratch/multi_model_bible_chunking/M8_fable/book_strategy/Josh.md
+  - .ai/scratch/multi_model_bible_chunking/M8_fable/checks/scripture_wording_places.json
+  - .ai/scratch/multi_model_bible_chunking/M8_fable/receipts/WORDING_NOTE.md
+  - .ai/scratch/multi_model_bible_chunking/M8_fable/receipts/scripture_wording_T992_2027-01-02.json
+  - .ai/scratch/multi_model_bible_chunking/M8_fable/receipts/scripture_wording_T992_2027-01-02_LIST.md
+  - .ai/scratch/multi_model_bible_chunking/M8_fable/reviews/WORDING_NOTE.md
+  - .ai/scratch/multi_model_bible_chunking/M8_fable/sp_durable/WORDING_NOTE.md
+  - .ai/scratch/multi_model_bible_chunking/M8_fable/whole_bible_chunk_map.jsonl
+  - .ai/tasks/T992.task.yaml
+  - ROADMAP_STATE.yaml
+  - docs/bible-chunking-campaign/SCRIPTURE_WORDING_ISSUES.md
+  - scripts/validate_scripture_wording.py
+  - tests/test_validate_scripture_wording.py
+  forbidden_paths:
+  - .ai/control/MASTER_CONTEXT.md
+  - data/raw/
+  - .github/
+acceptance_criteria:
+- No verse, division, confidence label or passage count changes.
+- The automatic check passes on the changed files and fails on planted wording.
+- Every old and new wording is public.
+runtime_language_preflight:
+  task_id: T992
+  touched_paths:
+  - scripts/validate_scripture_wording.py
+  expected_input_size_or_record_count: 251 text files holding 610,464 text values, about 55 MB.
+  expected_runtime_or_memory_pressure: About 40 seconds measured on a desktop computer, one file at a time.
+  rust_trigger_match:
+  - repeated_gate_or_ci_hot_path
+  - records_100k
+  - deterministic_streaming_parse_hash_or_compare
+  chosen_language: python_only_due_to_semantic_policy_complexity
+  expected_rust_time_saved_or_reason_not_applicable: Not measured. The word list and its allowed places are a policy that people must be able to read and review, so the check stays in Python. Reconsider if it takes more than 60 seconds on GitHub.
+  interop_boundary: No Rust boundary is added or changed.
+  python_fallback_or_wrapper_plan: Python only.
+  validation_plan:
+  - python scripts/validate_scripture_wording.py
+  - python -m pytest -q tests/test_validate_scripture_wording.py
+  - python scripts/validate_task_scope.py --task-id T992
+  maintenance_tradeoffs: Every allowed place names one exact text and needs the owner's approval. A reworded place must leave the list.
+required_handoff: .ai/handoffs/T992/handoff.md
+created_at: '2027-01-02'
+updated_at: '2027-01-02'

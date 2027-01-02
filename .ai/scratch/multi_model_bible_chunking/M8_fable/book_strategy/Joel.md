@@ -33,7 +33,7 @@ fixes no boundary. The writer decides every boundary against the text.
 - 1:12/1:13 (MT mark after 1:12; new addressees, the priests) and 1:14/1:15 (the "Alas for the day" cry).
 - 2:11/2:12 ("Yet even now", oracle formula) and 2:17/2:18 (narrative turn: "Then Yahweh was jealous").
 - 2:27/2:28 (MT chapter break; "afterward").
-- 3:3/3:4 (address to Tyre and Sidon, often read as a prose insertion), 3:8/3:9 (MT mark), 3:17/3:18 ("in that day").
+- 3:3/3:4 (the LORD turns to Tyre and Sidon by name), 3:8/3:9 (MT mark), 3:17/3:18 ("in that day").
 
 ## Rules carried
 
